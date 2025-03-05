@@ -1,52 +1,77 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Yuxuan Shui" <yshuiv7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] librewolf: 134.0 -> 136.0-1
-Date: Wed, 05 Mar 2025 20:23:42 +0000
-Message-ID: <387387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] librewolf: 134.0 -> 134.0.1
+Date: Wed, 05 Mar 2025 20:23:43 +0000
+Message-ID: <387387.patch.6b2b74aaa768@nixpkgs.nixlore.dev>
+In-Reply-To: <387387@nixpkgs.nixlore.dev>
+References: <387387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387387/commits/6b2b74aaa7688fa467822d44e998065fec841923
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Backport updates from master branch:
-
-- **librewolf: 134.0 -> 134.0.1**
-- **librewolf: 134.0.1-1 -> 135.0-1**
-- **librewolf: 135.0-1 -> 135.0.1-1**
-- **librewolf: 135.0.1-1 -> 136.0-1**
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Franz Pletz <fpletz@fnordicwalking.de>
+(cherry picked from commit ded5473358c3a080fd7df17341b71ce53f1cb2eb)
 ---
+ .../networking/browsers/librewolf/src.json    | 10 +++----
+ .../networking/browsers/librewolf/src.nix     | 26 +++++++++++--------
+ 2 files changed, 20 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387387
-base-commit: a460ab30fd58e9b723b14cd5fa124e03d4a903c6
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index 5c645dc7165c..c97fdea4af83 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "134.0-1",
++  "packageVersion": "134.0.1-1",
+   "source": {
+-    "rev": "134.0-1",
+-    "sha256": "bu9ec9gK4b1OkC2Z1ycr/lmhrSB5TcIqcHXaZxf0Vmw="
++    "rev": "134.0.1-1",
++    "hash": "sha256-YtZb+VaJu+zofIjJUUx6FjVsEb1sCgFsGlxgP++Yki0="
+   },
+   "firefox": {
+-    "version": "134.0",
+-    "sha512": "EnWmhtwKJ7SN9K4FYWURUS9nbgNHTjCVslIerCWjhdNFqj6HhnFtvoEq9J4H1ysydyR5CJ1kiWjiAEygycNTRA=="
++    "version": "134.0.1",
++    "hash": "sha512-P0DKWnU6ZuCK9OixLXX+q2ewVn7P/TT1zwE/Sa64CczUWMgBHpRW3JAsJOr2JgeBF4dFFOtAzuVXTq/Ok+53LQ=="
+   }
+ }
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.nix b/pkgs/applications/networking/browsers/librewolf/src.nix
+index ead541fa36d6..da05c980e09b 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.nix
++++ b/pkgs/applications/networking/browsers/librewolf/src.nix
+@@ -8,15 +8,19 @@ let
+ in
+ {
+   inherit (src) packageVersion;
+-  source = fetchFromGitea {
+-    domain = "codeberg.org";
+-    owner = "librewolf";
+-    repo = "source";
+-    fetchSubmodules = true;
+-    inherit (src.source) rev sha256;
+-  };
+-  firefox = fetchurl {
+-    url = "mirror://mozilla/firefox/releases/${src.firefox.version}/source/firefox-${src.firefox.version}.source.tar.xz";
+-    inherit (src.firefox) sha512;
+-  };
++  source = fetchFromGitea (
++    src.source
++    // {
++      domain = "codeberg.org";
++      owner = "librewolf";
++      repo = "source";
++      fetchSubmodules = true;
++    }
++  );
++  firefox = fetchurl (
++    src.firefox
++    // {
++      url = "mirror://mozilla/firefox/releases/${src.firefox.version}/source/firefox-${src.firefox.version}.source.tar.xz";
++    }
++  );
+ }

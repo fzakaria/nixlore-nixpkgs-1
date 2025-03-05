@@ -1,58 +1,131 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tsm-client: 8.1.25.0 -> 8.1.27.0, drop old migration code
-Date: Wed, 05 Mar 2025 19:18:06 +0000
-Message-ID: <387363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tsm-client: drop migration code from 2023 freeform update
+Date: Wed, 05 Mar 2025 19:18:07 +0000
+Message-ID: <387363.patch.c9ebaf5c581b@nixpkgs.nixlore.dev>
+In-Reply-To: <387363@nixpkgs.nixlore.dev>
+References: <387363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363/commits/c9ebaf5c581b1da4cdff833caac5cabfec5c6c25
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*   `tsm-client` module: drop migration code that [got added in 2023 for freeform settings](https://github.com/NixOS/nixpkgs/pull/253428)
-*   ~~`tsm-client-gui` vm test: [migrate to `runTest`](https://github.com/NixOS/nixpkgs/issues/386873)~~
-    Edit 2025-05-29: Meanwhile [done in another pull request](https://github.com/NixOS/nixpkgs/pull/410569) and [already merged](https://github.com/NixOS/nixpkgs/pull/410569#event-17830837270), so the corresponding commit is now dropped from the pull request at hand.
-*   Edit 2025-03-31: `tsm-client` package: update to newest version 8.1.26.0
-*   Edit 2025-06-21: `tsm-client` package: update to newest version 8.1.27.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-`nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` tries to rebuild 3000+ package and was therefore skipped.
-
-Edit 2025-03-31 & Edit 2025-06-21: More:
-
-- [x] Both test derivations (cli and gui) build/pass.
-- [x] Successfully tested with a real tsm-server: uploaded some files for backup without errors/problems.
-
+This manually reverts
+20a9a21b246ca684e4e5a45e543a8a53be46e1d2.
+Automatic revert is not possible due to nixfmt in
+4f0dadbf38ee4cf4cc38cbc232b7708fddf965bc.
 ---
+ nixos/modules/programs/tsm-client.nix | 61 +--------------------------
+ 1 file changed, 2 insertions(+), 59 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387363
-base-commit: 1a6b0ac8544ded5124504aba36098a3459f5b998
+diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
+index abbcfa9055eb..e35dce45ff66 100644
+--- a/nixos/modules/programs/tsm-client.nix
++++ b/nixos/modules/programs/tsm-client.nix
+@@ -1,13 +1,9 @@
+ {
+   config,
+   lib,
+-  options,
+   pkgs,
+   ...
+-}: # XXX migration code for freeform settings: `options` can be removed in 2025
+-let
+-  optionsGlobal = options;
+-in
++}:
+ 
+ let
+ 
+@@ -150,27 +146,6 @@ let
+       };
+       config.commmethod = mkDefault "v6tcpip"; # uses v4 or v6, based on dns lookup result
+       config.passwordaccess = if config.genPasswd then "generate" else "prompt";
+-      # XXX migration code for freeform settings, these can be removed in 2025:
+-      options.warnings = optionsGlobal.warnings;
+-      options.assertions = optionsGlobal.assertions;
+-      imports =
+-        let
+-          inherit (lib.modules) mkRemovedOptionModule mkRenamedOptionModule;
+-        in
+-        [
+-          (mkRemovedOptionModule [ "extraConfig" ]
+-            "Please just add options directly to the server attribute set, cf. the description of `programs.tsmClient.servers`."
+-          )
+-          (mkRemovedOptionModule [ "text" ]
+-            "Please just add options directly to the server attribute set, cf. the description of `programs.tsmClient.servers`."
+-          )
+-          (mkRenamedOptionModule [ "name" ] [ "servername" ])
+-          (mkRenamedOptionModule [ "server" ] [ "tcpserveraddress" ])
+-          (mkRenamedOptionModule [ "port" ] [ "tcpport" ])
+-          (mkRenamedOptionModule [ "node" ] [ "nodename" ])
+-          (mkRenamedOptionModule [ "passwdDir" ] [ "passworddir" ])
+-          (mkRenamedOptionModule [ "includeExclude" ] [ "inclexcl" ])
+-        ];
+     };
+ 
+   options.programs.tsmClient = {
+@@ -291,16 +266,7 @@ let
+         contain duplicate names
+         (note that setting names are case insensitive).
+       '';
+-    }) cfg.servers)
+-    # XXX migration code for freeform settings, this can be removed in 2025:
+-    ++ (enrichMigrationInfos "assertions" (
+-      addText:
+-      { assertion, message }:
+-      {
+-        inherit assertion;
+-        message = addText message;
+-      }
+-    ));
++    }) cfg.servers);
+ 
+   makeDsmSysLines =
+     key: value:
+@@ -340,17 +306,6 @@ let
+       attrs = removeAttrs serverCfg [
+         "servername"
+         "genPasswd"
+-        # XXX migration code for freeform settings, these can be removed in 2025:
+-        "assertions"
+-        "warnings"
+-        "extraConfig"
+-        "text"
+-        "name"
+-        "server"
+-        "port"
+-        "node"
+-        "passwdDir"
+-        "includeExclude"
+       ];
+     in
+     ''
+@@ -369,16 +324,6 @@ let
+     ${concatLines (map makeDsmSysStanza (attrValues cfg.servers))}
+   '';
+ 
+-  # XXX migration code for freeform settings, this can be removed in 2025:
+-  enrichMigrationInfos =
+-    what: how:
+-    concatLists (
+-      mapAttrsToList (
+-        name: serverCfg:
+-        map (how (text: "In `programs.tsmClient.servers.${name}`: ${text}")) serverCfg."${what}"
+-      ) cfg.servers
+-    );
+-
+ in
+ 
+ {
+@@ -393,8 +338,6 @@ in
+       dsmSysApi = dsmSysCli;
+     };
+     environment.systemPackages = [ cfg.wrappedPackage ];
+-    # XXX migration code for freeform settings, this can be removed in 2025:
+-    warnings = enrichMigrationInfos "warnings" (addText: addText);
+   };
+ 
+   meta.maintainers = [ lib.maintainers.yarny ];

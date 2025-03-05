@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/61] home-assistant: 2025.2.5 -> 2025.3.0
-Date: Wed, 05 Mar 2025 22:24:35 +0000
-Message-ID: <386461.c2702215807@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 22:27:50 +0000
+Message-ID: <386461.c2702221049@nixpkgs.nixlore.dev>
 In-Reply-To: <386461@nixpkgs.nixlore.dev>
 References: <386461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461#issuecomment-2702215807
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386461#issuecomment-2702221049
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,15 +19,18 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 386461`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :fast_forward: 3 packages marked as broken and skipped:
 
 - cura
+- mkchromecast
+- mkchromecast.dist
 
-  :fast_forward: 1 package blacklisted:
+  :fast_forward: 2 packages blacklisted:
 
 - nixos-install-tools
+- tests.nixos-functions.nixos-test
 
   :x: 5 packages failed to build:
 
@@ -37,16 +40,8 @@ Command: `nixpkgs-review pr 386461`
 - home-assistant-component-tests.homeassistant_hardware
 - home-assistant-component-tests.sensor
 
-  :white_check_mark: 1511 packages built:
+  :white_check_mark: 1500 packages built:
 
-- beets
-- beets-unstable
-- beets-unstable.dist
-- beets-unstable.doc
-- beets-unstable.man
-- beets.dist
-- beets.doc
-- beets.man
 - calibre
 - catt
 - catt.dist
@@ -1003,8 +998,6 @@ Command: `nixpkgs-review pr 386461`
 - octoprint.dist
 - onthespot
 - onthespot.dist
-- opendrop
-- opendrop.dist
 - openswitcher
 - openswitcher.man
 - platformio
@@ -1537,7 +1530,6 @@ Command: `nixpkgs-review pr 386461`
 - soco-cli.dist
 - sublime-music
 - sublime-music.dist
-- supergee
 - tauon
 - tauon.dist
 - unbook

@@ -1,26 +1,15 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umurmur: add patch that fixes the crash
-Date: Wed, 05 Mar 2025 20:36:49 +0000
-Message-ID: <387384.c2702008768@nixpkgs.nixlore.dev>
-In-Reply-To: <387384@nixpkgs.nixlore.dev>
-References: <387384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 5.8.7 -> 5.8.8
+Date: Wed, 05 Mar 2025 20:36:59 +0000
+Message-ID: <387381.merged.1741207019@nixpkgs.nixlore.dev>
+In-Reply-To: <387381@nixpkgs.nixlore.dev>
+References: <387381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387384#issuecomment-2702008768
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387381
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387384`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- umurmur
+Merged into master as 4b160f388ddc183851bcc0181a0215b91dcb858c.

@@ -1,15 +1,15 @@
-From: "retrry" <retrry@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: 2.0.1 -> 2.1.1
-Date: Wed, 05 Mar 2025 19:23:43 +0000
-Message-ID: <387217.c2701864387@nixpkgs.nixlore.dev>
-In-Reply-To: <387217@nixpkgs.nixlore.dev>
-References: <387217@nixpkgs.nixlore.dev>
+Subject: Re: notmuch: version 0.38.3 fails to build
+Date: Wed, 05 Mar 2025 19:24:16 +0000
+Message-ID: <387345.c2701865482@nixpkgs.nixlore.dev>
+In-Reply-To: <387345@nixpkgs.nixlore.dev>
+References: <387345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217#issuecomment-2701864387
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387345#issuecomment-2701865482
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I've added patch from main branch to poetry-plugin-export, because the tests were failing.
+It seems to be persistent - I'm experiencing it as a result of both `neomutt ` and `aerc`  being in Home Manager.  I'll try again, but this time without the NixOS cache, just to see if that makes a difference.

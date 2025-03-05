@@ -1,19 +1,26 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bundle-licenses: 3.0.0 -> 3.1.0
-Date: Wed, 05 Mar 2025 07:50:55 +0000
-Message-ID: <387144.r2660237568@nixpkgs.nixlore.dev>
-In-Reply-To: <387144@nixpkgs.nixlore.dev>
-References: <387144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.43.0 -> 11.44.0
+Date: Wed, 05 Mar 2025 07:51:46 +0000
+Message-ID: <387205.c2700130858@nixpkgs.nixlore.dev>
+In-Reply-To: <387205@nixpkgs.nixlore.dev>
+References: <387205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387144#pullrequestreview-2660237568
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387205#issuecomment-2700130858
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 387205`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cnspec

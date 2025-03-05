@@ -1,15 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "bhansconnect" <bhansconnect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unwritten style guides should be written
-Date: Wed, 05 Mar 2025 21:55:14 +0000
-Message-ID: <387072.c2702168457@nixpkgs.nixlore.dev>
-In-Reply-To: <387072@nixpkgs.nixlore.dev>
-References: <387072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] roc: init at alpha3
+Date: Wed, 05 Mar 2025 21:56:15 +0000
+Message-ID: <387308.c2702170161@nixpkgs.nixlore.dev>
+In-Reply-To: <387308@nixpkgs.nixlore.dev>
+References: <387308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-2702168457
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#issuecomment-2702170161
+X-GitHub-Login: bhansconnect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to arbitrarily expand the scope of this, but I think guideline discoverability is a big part of this. Simply expanding the existing `contributing.md` docs just makes them more monolithic and harder to parse to a first-time contributor. At some point, I think restructuring the docs to be formatted similarly to `nix.dev` may be helpful.
+> @bhansconnect, @rtfeldman, could you confirm that you are affiliated to @Anton-4 and accept the responsibility of maintaining the roc package?
+
+Yep. Richard is the creator of Roc and I am a core developer.

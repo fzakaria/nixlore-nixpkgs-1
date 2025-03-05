@@ -1,50 +1,42 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dotnet-{sdk,runtime,aspnetcore}_10: init at 10.0.0-preview.1.25080.5
-Date: Wed, 05 Mar 2025 14:04:00 +0000
-Message-ID: <387303.patch.d5053a343e70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dotnetCorePackages.dotnet_10.vmr: init at 10.0.0-preview.1
+Date: Wed, 05 Mar 2025 14:04:01 +0000
+Message-ID: <387303.patch.680356a3d989@nixpkgs.nixlore.dev>
 In-Reply-To: <387303@nixpkgs.nixlore.dev>
 References: <387303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387303/commits/d5053a343e70c1be15cd4f96369e7561fc3b9abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387303/commits/680356a3d98993b68adcd0059e88b4bfa603727f
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d084c2cfa4c85fe3eb0a3f888d6c9c9c57f80362)
+(cherry picked from commit 3035099d790b20e7e4f83447876171456b124f9e)
 ---
- pkgs/development/compilers/dotnet/default.nix |   2 +
- .../compilers/dotnet/versions/10.0.nix        | 526 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   3 +
- 3 files changed, 531 insertions(+)
- create mode 100644 pkgs/development/compilers/dotnet/versions/10.0.nix
+ .../compilers/dotnet/10/bootstrap-sdk.nix     | 528 ++++++++++++++++++
+ .../compilers/dotnet/10/default.nix           |  12 +
+ .../development/compilers/dotnet/10/deps.json |  50 ++
+ .../compilers/dotnet/10/release-info.json     |   5 +
+ .../compilers/dotnet/10/release.json          |  10 +
+ .../compilers/dotnet/build-dotnet.nix         |   2 +-
+ pkgs/development/compilers/dotnet/default.nix |   1 +
+ .../development/compilers/dotnet/packages.nix |   5 +
+ pkgs/development/compilers/dotnet/stage0.nix  |   7 +
+ pkgs/development/compilers/dotnet/vmr.nix     |  53 +-
+ 10 files changed, 657 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
+ create mode 100644 pkgs/development/compilers/dotnet/10/default.nix
+ create mode 100644 pkgs/development/compilers/dotnet/10/deps.json
+ create mode 100644 pkgs/development/compilers/dotnet/10/release-info.json
+ create mode 100644 pkgs/development/compilers/dotnet/10/release.json
 
-diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index 90c474f6ae20..71bb8a7bb38d 100644
---- a/pkgs/development/compilers/dotnet/default.nix
-+++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -37,6 +37,7 @@ makeScopeWithSplicing' {
-       dotnet_7_0 = buildDotnetSdk ./versions/7.0.nix;
-       dotnet_8_0 = buildDotnetSdk ./versions/8.0.nix;
-       dotnet_9_0 = buildDotnetSdk ./versions/9.0.nix;
-+      dotnet_10_0 = buildDotnetSdk ./versions/10.0.nix;
- 
-       runtimeIdentifierMap = {
-         "x86_64-linux" = "linux-x64";
-@@ -82,5 +83,6 @@ makeScopeWithSplicing' {
-     // dotnet_7_0
-     // dotnet_8_0
-     // dotnet_9_0
-+    // dotnet_10_0
-   );
- }
-diff --git a/pkgs/development/compilers/dotnet/versions/10.0.nix b/pkgs/development/compilers/dotnet/versions/10.0.nix
+diff --git a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
 new file mode 100644
-index 000000000000..1c5b9d85a271
+index 000000000000..29cf6c6be691
 --- /dev/null
-+++ b/pkgs/development/compilers/dotnet/versions/10.0.nix
-@@ -0,0 +1,526 @@
++++ b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
+@@ -0,0 +1,528 @@
 +{
 +  buildAspNetCore,
 +  buildNetRuntime,
@@ -569,29 +561,280 @@ index 000000000000..1c5b9d85a271
 +    aspnetcore = aspnetcore_10_0;
 +  };
 +
++  sdk = sdk_10_0;
++
 +  sdk_10_0 = sdk_10_0_1xx;
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54d50d0b01d9..dd243568a9db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -430,16 +430,19 @@ with pkgs;
-   dotnet-sdk_7 = dotnetCorePackages.sdk_7_0;
-   dotnet-sdk_8 = dotnetCorePackages.sdk_8_0;
-   dotnet-sdk_9 = dotnetCorePackages.sdk_9_0;
-+  dotnet-sdk_10 = dotnetCorePackages.sdk_10_0;
+diff --git a/pkgs/development/compilers/dotnet/10/default.nix b/pkgs/development/compilers/dotnet/10/default.nix
+new file mode 100644
+index 000000000000..4ddfa0489237
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/10/default.nix
+@@ -0,0 +1,12 @@
++{
++  callPackage,
++  dotnetCorePackages,
++}:
++callPackage ../dotnet.nix {
++  releaseManifestFile = ./release.json;
++  releaseInfoFile = ./release-info.json;
++  bootstrapSdkFile = ./bootstrap-sdk.nix;
++  allowPrerelease = true;
++  depsFile = ./deps.json;
++  fallbackTargetPackages = dotnetCorePackages.sdk_10_0-bin.targetPackages;
++}
+diff --git a/pkgs/development/compilers/dotnet/10/deps.json b/pkgs/development/compilers/dotnet/10/deps.json
+new file mode 100644
+index 000000000000..119379ca0e80
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/10/deps.json
+@@ -0,0 +1,50 @@
++[
++  {
++    "pname": "runtime.linux-arm64.Microsoft.NETCore.ILAsm",
++    "sha256": "d38531cbaa10ee29e2d7fdcbfdb3475ab98656cf61eb7e8cac7776b591f14087",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/10.0.0-alpha.1.25073.13/runtime.linux-arm64.microsoft.netcore.ilasm.10.0.0-alpha.1.25073.13.nupkg",
++    "version": "10.0.0-alpha.1.25073.13"
++  },
++  {
++    "pname": "runtime.linux-arm64.Microsoft.NETCore.ILDAsm",
++    "sha256": "723a02d68af031016f2f714614a6c2fb71bd11213a8b47748c2d35a61a5b62c0",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/10.0.0-alpha.1.25073.13/runtime.linux-arm64.microsoft.netcore.ildasm.10.0.0-alpha.1.25073.13.nupkg",
++    "version": "10.0.0-alpha.1.25073.13"
++  },
++  {
++    "hash": "sha256-E7StxfoPJuDc5I7z/QKuiqHT4kthGQ2EvI2o408NhHw=",
++    "pname": "runtime.linux-x64.Microsoft.NETCore.ILAsm",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/10.0.0-alpha.1.25073.13/runtime.linux-x64.microsoft.netcore.ilasm.10.0.0-alpha.1.25073.13.nupkg",
++    "version": "10.0.0-alpha.1.25073.13"
++  },
++  {
++    "hash": "sha256-U3FiCdmLIJxvd7dy2A2Tn2XVjOE/ZfUt88VavrfGoqY=",
++    "pname": "runtime.linux-x64.Microsoft.NETCore.ILDAsm",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/10.0.0-alpha.1.25073.13/runtime.linux-x64.microsoft.netcore.ildasm.10.0.0-alpha.1.25073.13.nupkg",
++    "version": "10.0.0-alpha.1.25073.13"
++  },
++  {
++    "pname": "runtime.osx-arm64.Microsoft.NETCore.ILAsm",
++    "sha256": "11c7151ad97cb1af9b3f4ea0f19424090b9c52eae70cc6f4f2a89e456c060753",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/10.0.0-alpha.1.25073.13/runtime.osx-arm64.microsoft.netcore.ilasm.10.0.0-alpha.1.25073.13.nupkg",
++    "version": "10.0.0-alpha.1.25073.13"
++  },
++  {
++    "pname": "runtime.osx-arm64.Microsoft.NETCore.ILDAsm",
++    "sha256": "6b61e2867d03df14c7093cdbe96b059f4fb6384678d75244cb0107d5f6a8dc90",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/10.0.0-alpha.1.25073.13/runtime.osx-arm64.microsoft.netcore.ildasm.10.0.0-alpha.1.25073.13.nupkg",
++    "version": "10.0.0-alpha.1.25073.13"
++  },
++  {
++    "pname": "runtime.osx-x64.Microsoft.NETCore.ILAsm",
++    "sha256": "f3e226d57403e870edd98516dbed0f540a9a1b7d9442edc2059245a7ef00ffdc",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/10.0.0-alpha.1.25073.13/runtime.osx-x64.microsoft.netcore.ilasm.10.0.0-alpha.1.25073.13.nupkg",
++    "version": "10.0.0-alpha.1.25073.13"
++  },
++  {
++    "pname": "runtime.osx-x64.Microsoft.NETCore.ILDAsm",
++    "sha256": "712c9f21199f1707a890a190b30dfb5e7e24a918751209d45f4ce2ca80b0d7c6",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/10.0.0-alpha.1.25073.13/runtime.osx-x64.microsoft.netcore.ildasm.10.0.0-alpha.1.25073.13.nupkg",
++    "version": "10.0.0-alpha.1.25073.13"
++  }
++]
+diff --git a/pkgs/development/compilers/dotnet/10/release-info.json b/pkgs/development/compilers/dotnet/10/release-info.json
+new file mode 100644
+index 000000000000..cbd52e03f7fd
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/10/release-info.json
+@@ -0,0 +1,5 @@
++{
++  "tarballHash": "sha256-JJMGyXFJPJYOD9c+V6M8ZkHXjvbBgfeUSqRatuMhhWQ=",
++  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.10.0.100-preview.1.25078.1.centos.9-x64.tar.gz",
++  "artifactsHash": "sha256-q8wMaUmbcDbvCKjm1oliz7/HGqf5X4rnympuG18HzgE="
++}
+diff --git a/pkgs/development/compilers/dotnet/10/release.json b/pkgs/development/compilers/dotnet/10/release.json
+new file mode 100644
+index 000000000000..a76ab39b388c
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/10/release.json
+@@ -0,0 +1,10 @@
++{
++  "release": "10.0.0-preview.1",
++  "channel": "10.0",
++  "tag": "v10.0.0-preview.1.25080.5",
++  "sdkVersion": "10.0.100-preview.1.25121.1",
++  "runtimeVersion": "10.0.0-preview.1.25080.5",
++  "aspNetCoreVersion": "10.0.0-preview.1.25120.3",
++  "sourceRepository": "https://github.com/dotnet/dotnet",
++  "sourceVersion": "cd6837f843092ac26057787149a098851e8dc9c9"
++}
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index 5a7418709aec..224d849e18a4 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -137,7 +137,7 @@ mkWrapper type (
+               -i \$prev -t attr -n Project -v "${extraTargets}" \
+               sdk/*/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets
+           ''
+-          + lib.optionalString stdenv.hostPlatform.isDarwin ''
++          + lib.optionalString (stdenv.hostPlatform.isDarwin && lib.versionOlder version "10") ''
+             codesign --remove-signature packs/Microsoft.NETCore.App.Host.osx-*/*/runtimes/osx-*/native/{apphost,singlefilehost}
+           ''
+         )
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index 71bb8a7bb38d..23aa21a2af4e 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -70,6 +70,7 @@ makeScopeWithSplicing' {
  
-   dotnet-runtime_6 = dotnetCorePackages.runtime_6_0;
-   dotnet-runtime_7 = dotnetCorePackages.runtime_7_0;
-   dotnet-runtime_8 = dotnetCorePackages.runtime_8_0;
-   dotnet-runtime_9 = dotnetCorePackages.runtime_9_0;
-+  dotnet-runtime_10 = dotnetCorePackages.runtime_10_0;
+       dotnet_8 = recurseIntoAttrs (callPackage ./8 { });
+       dotnet_9 = recurseIntoAttrs (callPackage ./9 { });
++      dotnet_10 = recurseIntoAttrs (callPackage ./10 { });
+     }
+     // lib.optionalAttrs config.allowAliases {
+       # EOL
+diff --git a/pkgs/development/compilers/dotnet/packages.nix b/pkgs/development/compilers/dotnet/packages.nix
+index 716721bdebe3..e7f04e956f4d 100644
+--- a/pkgs/development/compilers/dotnet/packages.nix
++++ b/pkgs/development/compilers/dotnet/packages.nix
+@@ -153,6 +153,11 @@ let
+       runHook postInstall
+     '';
  
-   dotnet-aspnetcore_6 = dotnetCorePackages.aspnetcore_6_0;
-   dotnet-aspnetcore_7 = dotnetCorePackages.aspnetcore_7_0;
-   dotnet-aspnetcore_8 = dotnetCorePackages.aspnetcore_8_0;
-   dotnet-aspnetcore_9 = dotnetCorePackages.aspnetcore_9_0;
-+  dotnet-aspnetcore_10 = dotnetCorePackages.aspnetcore_10_0;
++    ${if stdenvNoCC.isDarwin && lib.versionAtLeast version "10" then "postInstall" else null} = ''
++      mkdir -p "$out"/nix-support
++      cp "$src"/nix-support/manual-sdk-deps "$out"/nix-support/manual-sdk-deps
++    '';
++
+     passthru = {
+       inherit (vmr) icu targetRid hasILCompiler;
  
-   dotnet-sdk = dotnetCorePackages.sdk_8_0;
-   dotnet-runtime = dotnetCorePackages.runtime_8_0;
+diff --git a/pkgs/development/compilers/dotnet/stage0.nix b/pkgs/development/compilers/dotnet/stage0.nix
+index 4f439c0a4285..acc28a0025c9 100644
+--- a/pkgs/development/compilers/dotnet/stage0.nix
++++ b/pkgs/development/compilers/dotnet/stage0.nix
+@@ -12,6 +12,7 @@
+   xmlstarlet,
+   patchNupkgs,
+   symlinkJoin,
++  openssl,
+ 
+   baseName ? "dotnet",
+   releaseManifestFile,
+@@ -83,6 +84,12 @@ let
+             "-p:SkipErrorOnPrebuilts=true"
+           ];
+ 
++        # https://github.com/dotnet/source-build/issues/4920
++        ${if stdenv.isLinux && lib.versionAtLeast old.version "10" then "postFixup" else null} = ''
++          find $out \( -name crossgen2 -or -name ilc \) -type f -print0 |
++            xargs -0 patchelf --add-needed libssl.so --add-rpath "${lib.makeLibraryPath [ openssl ]}"
++        '';
++
+         passthru = old.passthru or { } // {
+           fetch-deps =
+             let
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+index d6d86c0b1837..7e24f57cf67c 100644
+--- a/pkgs/development/compilers/dotnet/vmr.nix
++++ b/pkgs/development/compilers/dotnet/vmr.nix
+@@ -24,6 +24,7 @@
+   python3,
+   xmlstarlet,
+   nodejs,
++  cpio,
+   callPackage,
+   unzip,
+   yq,
+@@ -90,6 +91,9 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (lib.versionAtLeast version "9") [
+       nodejs
+     ]
++    ++ lib.optionals (lib.versionAtLeast version "10") [
++      cpio
++    ]
+     ++ lib.optionals isDarwin [
+       getconf
+     ];
+@@ -143,7 +147,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   patches =
+-    lib.optionals (lib.versionAtLeast version "9") [
++    lib.optionals (lib.versionAtLeast version "9" && lib.versionOlder version "10") [
+       ./UpdateNuGetConfigPackageSourcesMappings-don-t-add-em.patch
+     ]
+     ++ lib.optionals (lib.versionOlder version "9") [
+@@ -283,7 +287,10 @@ stdenv.mkDerivation rec {
+ 
+         substituteInPlace \
+           src/runtime/src/installer/managed/Microsoft.NET.HostModel/HostModelUtils.cs \
+-          src/sdk/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.Sdk.targets \
++      ''
++      + lib.optionalString (lib.versionAtLeast version "10") "  src/runtime/src/installer/managed/Microsoft.NET.HostModel/Bundle/Codesign.cs \\\n"
++      + lib.optionalString (lib.versionOlder version "10") "  src/sdk/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.Sdk.targets \\\n"
++      + ''
+           --replace-fail '/usr/bin/codesign' '${sigtool}/bin/codesign'
+ 
+         # fix: strip: error: unknown argument '-n'
+@@ -297,6 +304,15 @@ stdenv.mkDerivation rec {
+           -s //Project -t elem -n PropertyGroup \
+           -s \$prev -t elem -n SkipInstallerBuild -v true \
+           src/runtime/Directory.Build.props
++      ''
++      + lib.optionalString (lib.versionAtLeast version "10") ''
++        xmlstarlet ed \
++          --inplace \
++          -s //Project -t elem -n PropertyGroup \
++          -s \$prev -t elem -n SkipInstallerBuild -v true \
++          src/aspnetcore/Directory.Build.props
++      ''
++      + ''
+ 
+         # stop passing -sdk without a path
+         # stop using xcrun
+@@ -308,19 +324,21 @@ stdenv.mkDerivation rec {
+           --replace-fail ' -sdk ''${CMAKE_OSX_SYSROOT}' "" \
+           --replace-fail 'xcrun swiftc' 'swiftc -module-cache-path "$ENV{HOME}/.cache/module-cache"'
+       ''
+-      + lib.optionalString (lib.versionAtLeast version "9") ''
+-        # fix: strip: error: unknown argument '-n'
+-        substituteInPlace \
+-          src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.targets \
+-          src/runtime/src/native/managed/native-library.targets \
+-          --replace-fail ' -no_code_signature_warning' ""
+-
+-        # ld: library not found for -ld_classic
+-        substituteInPlace \
+-          src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.Unix.targets \
+-          src/runtime/src/coreclr/tools/aot/ILCompiler/ILCompiler.csproj \
+-          --replace-fail 'Include="-ld_classic"' ""
+-      ''
++      + lib.optionalString (lib.versionAtLeast version "9") (
++        ''
++          # fix: strip: error: unknown argument '-n'
++          substituteInPlace \
++            src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.targets \
++            src/runtime/src/native/managed/native-library.targets \
++            --replace-fail ' -no_code_signature_warning' ""
++
++          # ld: library not found for -ld_classic
++          substituteInPlace \
++            src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.Unix.targets \
++        ''
++        + lib.optionalString (lib.versionOlder version "10") "  src/runtime/src/coreclr/tools/aot/ILCompiler/ILCompiler.csproj \\\n"
++        + "  --replace-fail 'Include=\"-ld_classic\"' \"\"\n"
++      )
+       + lib.optionalString (lib.versionOlder version "9") ''
+         # [...]/build.proj(123,5): error : Did not find PDBs for the following SDK files:
+         # [...]/build.proj(123,5): error : sdk/8.0.102/System.Resources.Extensions.dll
+@@ -450,6 +468,11 @@ stdenv.mkDerivation rec {
+       runHook postInstall
+     '';
+ 
++  ${if stdenv.isDarwin && lib.versionAtLeast version "10" then "postInstall" else null} = ''
++    mkdir -p "$out"/nix-support
++    echo ${sigtool} > "$out"/nix-support/manual-sdk-deps
++  '';
++
+   # dotnet cli is in the root, so we need to strip from there
+   # TODO: should we install in $out/share/dotnet?
+   stripDebugList = [ "." ];

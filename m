@@ -1,17 +1,15 @@
-From: "encode42" <encode42@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] windsend-rs: init at 1.4.9
-Date: Tue, 04 Mar 2025 21:20:20 +0000
-Message-ID: <383919.r2659046214@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 02:26:36 +0000
+Message-ID: <383919.merged.1741141596@nixpkgs.nixlore.dev>
 In-Reply-To: <383919@nixpkgs.nixlore.dev>
 References: <383919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383919#pullrequestreview-2659046214
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383919
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: encode42 <encode42@users.noreply.github.com>
+Merged into master as 5af44182f87a6f5ef3d1292e4303fe2ba41f530f.

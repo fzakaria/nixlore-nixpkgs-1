@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.py-ocsf-models: 0.2.0 -> 0.3.0
-Date: Tue, 04 Mar 2025 21:06:02 +0000
-Message-ID: <379781.closed.1741122362@nixpkgs.nixlore.dev>
-In-Reply-To: <379781@nixpkgs.nixlore.dev>
-References: <379781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strip-ansi: init at unstable-2024-09-01
+Date: Wed, 05 Mar 2025 01:37:13 +0000
+Message-ID: <379684.rc1980525850@nixpkgs.nixlore.dev>
+In-Reply-To: <379684.rc1943844039@nixpkgs.nixlore.dev>
+References: <379684@nixpkgs.nixlore.dev> <379684.rc1943844039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379781
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379684#discussion_r1980525850
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/st/strip-ansi/package.nix b/pkgs/by-name/st/strip-ansi/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    homepage = "https://github.com/KSXGitHub/strip-ansi-cli";
+> +    description = "Strip ANSI escape sequences from text";
+> +    license = [ lib.licenses.mit ];
+> +    maintainers = [ lib.maintainers._9999years ];
+> +    mainProgram = "strip-ansi";
+> +  };
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+That is somewhere written down. When I find it, I'll let you know :)

@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] build-support/php: refactor build scripts
-Date: Wed, 05 Mar 2025 08:18:24 +0000
-Message-ID: <386757.merged.1741162704@nixpkgs.nixlore.dev>
-In-Reply-To: <386757@nixpkgs.nixlore.dev>
-References: <386757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.guidata: skip crashing tests on darwin
+Date: Wed, 05 Mar 2025 08:42:09 +0000
+Message-ID: <387050.rc1980941880@nixpkgs.nixlore.dev>
+In-Reply-To: <387050.patch.04e9a8e5ba8b@nixpkgs.nixlore.dev>
+References: <387050@nixpkgs.nixlore.dev> <387050.patch.04e9a8e5ba8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386757
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387050#discussion_r1980941880
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 349333d269ec2b3ffad192c40f6f6997a8b349f9.
+> diff --git a/pkgs/development/python-modules/guidata/default.nix b/pkgs/development/python-modules/guidata/default.nix
+> @@ -62,6 +65,19 @@ buildPythonPackage rec {
+>      export QT_QPA_PLATFORM=offscreen
+>    '';
+>  
+> +  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+
+Would have been nice to notify upstream about this. Although they'd probably wouldn't have responded fast enough to solve this, broadly speaking they are very helpful and kind.

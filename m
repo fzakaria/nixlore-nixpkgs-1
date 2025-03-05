@@ -1,47 +1,94 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.nutpie: 0.13.4 -> 0.14.2
-Date: Wed, 05 Mar 2025 15:34:23 +0000
-Message-ID: <387320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.paramax: init at 0.0.0
+Date: Wed, 05 Mar 2025 15:34:24 +0000
+Message-ID: <387320.patch.047f9a45c457@nixpkgs.nixlore.dev>
+In-Reply-To: <387320@nixpkgs.nixlore.dev>
+References: <387320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387320/commits/047f9a45c457116ff3c70cd381af86f52db0cf29
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/pymc-devs/nutpie/blob/v0.14.2/CHANGELOG.md
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/paramax/default.nix        | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/paramax/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387320
-base-commit: de28f7bf78c9e5827d3396074ce5a912f4b4c4e4
+diff --git a/pkgs/development/python-modules/paramax/default.nix b/pkgs/development/python-modules/paramax/default.nix
+new file mode 100644
+index 000000000000..70a91c6e61ec
+--- /dev/null
++++ b/pkgs/development/python-modules/paramax/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  hatchling,
++
++  # dependencies
++  equinox,
++  jax,
++  jaxtyping,
++
++  # tests
++  beartype,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "paramax";
++  version = "0.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "danielward27";
++    repo = "paramax";
++    tag = "v${version}";
++    hash = "sha256-w6F9XuQEwRfOei6gDAyCHt2HUY7I4H92AlEv1Xddv54=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    equinox
++    jax
++    jaxtyping
++  ];
++
++  pythonImportsCheck = [ "paramax" ];
++
++  nativeCheckInputs = [
++    beartype
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "A small library of paramaterizations and parameter constraints for PyTrees";
++    homepage = "https://github.com/danielward27/paramax";
++    changelog = "https://github.com/danielward27/paramax/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6304c7fb628c..8656a88b2547 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10243,6 +10243,8 @@ self: super: with self; {
+ 
+   param = callPackage ../development/python-modules/param { };
+ 
++  paramax = callPackage ../development/python-modules/paramax { };
++
+   parameter-expansion-patched = callPackage ../development/python-modules/parameter-expansion-patched { };
+ 
+   parameterized = callPackage ../development/python-modules/parameterized { };

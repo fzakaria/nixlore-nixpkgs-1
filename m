@@ -1,27 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Wed, 05 Mar 2025 11:48:47 +0000
-Message-ID: <386368.rc1981256043@nixpkgs.nixlore.dev>
-In-Reply-To: <386368.rc1981171188@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev> <386368.rc1981171188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frigate: 0.14.1 -> 0.15.0
+Date: Wed, 05 Mar 2025 11:52:32 +0000
+Message-ID: <386266.c2700713248@nixpkgs.nixlore.dev>
+In-Reply-To: <386266@nixpkgs.nixlore.dev>
+References: <386266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1981256043
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386266#issuecomment-2700713248
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-> @@ -0,0 +1,271 @@
-> [...]
-> +      defaultText = lib.literalExpression "pkgs.stdenv.hostPlatform.isEfi";
-> +      description = ''
-> +        Whether or not to install the limine EFI files.
-> +      '';
-> +    };
-> +
-> +    efiInstallAsRemovable = lib.mkEnableOption null // {
-> +      default = true;
-
-Should this default to false?
+I can't possibly test this any further, so I'm merging and we'll have to see if any regressions turn up.

@@ -1,28 +1,17 @@
-From: "Anton-4" <Anton-4@users.noreply.github.com>
+From: "jhol" <jhol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] roc: init at alpha3
-Date: Wed, 05 Mar 2025 17:17:34 +0000
-Message-ID: <387308.rc1981847654@nixpkgs.nixlore.dev>
-In-Reply-To: <387308.rc1981824045@nixpkgs.nixlore.dev>
-References: <387308@nixpkgs.nixlore.dev> <387308.rc1981824045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
+Date: Wed, 05 Mar 2025 17:19:36 +0000
+Message-ID: <387173.rc1981850881@nixpkgs.nixlore.dev>
+In-Reply-To: <387173.patch.97e14a10acaf@nixpkgs.nixlore.dev>
+References: <387173@nixpkgs.nixlore.dev> <387173.patch.97e14a10acaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#discussion_r1981847654
-X-GitHub-Login: Anton-4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#discussion_r1981850881
+X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    else
-> +      ''
-> +        wrapProgram $out/bin/roc --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}
-> +      '';
-> +
-> +  # skip running rust tests, due to:
-> +  #   zig AccessDenied error github.com/ziglang/zig/issues/6810
-> +  doCheck = false;
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
 
-Nice, thanks, I'll check that out.
-The full test suite may take up substantial CI time; ~25 mins, should I just run a small subset of tests?
+Could the formatting changes be done in a separate commit to the functional changes?

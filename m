@@ -1,100 +1,49 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.lld: move patches out of common
-Date: Wed, 05 Mar 2025 05:13:54 +0000
-Message-ID: <387179.patch.bedea3bd31d7@nixpkgs.nixlore.dev>
-In-Reply-To: <387179@nixpkgs.nixlore.dev>
-References: <387179@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_llvmPackages=5F{12,13,14,15,16,17,18,19,20,git}.lib?= =?utf-8?q?unwind:_move_patches=E2=80=A6?=
+Date: Wed, 05 Mar 2025 05:20:57 +0000
+Message-ID: <387180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387179/commits/bedea3bd31d7e166a158643df8d2cd6934b90073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387180
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/common/default.nix         | 17 --------------
- .../compilers/llvm/common/lld/default.nix     | 23 +++++++++++++++++--
- 2 files changed, 21 insertions(+), 19 deletions(-)
+… out of common
 
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 06a38b45064e..6d2195c1628a 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -658,23 +658,6 @@ let
-       };
- 
-       lld = callPackage ./lld {
--        patches =
--          [ (metadata.getVersionFile "lld/gnu-install-dirs.patch") ]
--          ++ lib.optional (lib.versions.major metadata.release_version == "14") (
--            metadata.getVersionFile "lld/fix-root-src-dir.patch"
--          )
--          ++ lib.optional (
--            lib.versionAtLeast metadata.release_version "16" && lib.versionOlder metadata.release_version "18"
--          ) (metadata.getVersionFile "lld/add-table-base.patch")
--          ++ lib.optional (lib.versions.major metadata.release_version == "18") (
--            # https://github.com/llvm/llvm-project/pull/97122
--            fetchpatch {
--              name = "more-openbsd-program-headers.patch";
--              url = "https://github.com/llvm/llvm-project/commit/d7fd8b19e560fbb613159625acd8046d0df75115.patch";
--              stripLen = 1;
--              hash = "sha256-7wTy7XDTx0+fhWQpW1KEuz7xJvpl42qMTUfd20KGOfA=";
--            }
--          );
-       };
- 
-       lldbPlugins = lib.makeExtensible (
-diff --git a/pkgs/development/compilers/llvm/common/lld/default.nix b/pkgs/development/compilers/llvm/common/lld/default.nix
-index 49371bb24883..7c8906e2439e 100644
---- a/pkgs/development/compilers/llvm/common/lld/default.nix
-+++ b/pkgs/development/compilers/llvm/common/lld/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , llvm_meta
- , release_version
--, patches ? []
- , buildLlvmTools
- , monorepoSrc ? null
- , src ? null
-@@ -13,6 +12,8 @@
- , libllvm
- , version
- , devExtraCmakeFlags ? []
-+, getVersionFile
-+, fetchpatch
- }:
- let
-   pname = "lld";
-@@ -35,12 +36,30 @@ let
-   '';
- in
- stdenv.mkDerivation (rec {
--  inherit pname version patches;
-+  inherit pname version;
- 
-   src = src';
- 
-   sourceRoot = "${src.name}/${pname}";
- 
-+  patches =
-+    [ (getVersionFile "lld/gnu-install-dirs.patch") ]
-+    ++ lib.optional (lib.versions.major release_version == "14") (
-+      getVersionFile "lld/fix-root-src-dir.patch"
-+    )
-+    ++ lib.optional (
-+      lib.versionAtLeast release_version "16" && lib.versionOlder release_version "18"
-+    ) (getVersionFile "lld/add-table-base.patch")
-+    ++ lib.optional (lib.versions.major release_version == "18") (
-+      # https://github.com/llvm/llvm-project/pull/97122
-+      fetchpatch {
-+        name = "more-openbsd-program-headers.patch";
-+        url = "https://github.com/llvm/llvm-project/commit/d7fd8b19e560fbb613159625acd8046d0df75115.patch";
-+        stripLen = 1;
-+        hash = "sha256-7wTy7XDTx0+fhWQpW1KEuz7xJvpl42qMTUfd20KGOfA=";
-+      }
-+    );
-+
-   nativeBuildInputs = [ cmake ] ++ lib.optional (lib.versionAtLeast release_version "15") ninja;
-   buildInputs = [ libllvm libxml2 ];
- 
+## Things done
+
+This is a part of working towards #375431.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387180
+base-commit: d325772e9e7213ee7e003dba641e664899c7b790

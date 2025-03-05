@@ -1,64 +1,45 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] chromium: move gnChromium to nativeBuildInputs,
-Date: Wed, 05 Mar 2025 13:42:38 +0000
-Message-ID: <387294.patch.2a66805e83a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] electron: node_module_version should be int
+Date: Wed, 05 Mar 2025 13:42:39 +0000
+Message-ID: <387294.patch.5213e7eef40a@nixpkgs.nixlore.dev>
 In-Reply-To: <387294@nixpkgs.nixlore.dev>
 References: <387294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294/commits/2a66805e83a0c89903c74754279ab63348cbd1a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294/commits/5213e7eef40ae3d1c058e7be377ce9e30c46c713
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because electron 35+ needs gn in PATH at build time
-
-[41984/43140] ACTION //third_party/electron_node:generate_config_gypi(//build/toolchain/linux/unbundle:default)
 FAILED: gen/third_party/electron_node/config.gypi
 python3 ../../third_party/electron_node/tools/generate_config_gypi.py gen/third_party/electron_node/config.gypi --out-dir . --dep-file gen/third_party/electron_node/generate_config_gypi.d --node-gn-path //third_party/electron_node
 Traceback (most recent call last):
   File "/build/src/out/Release/../../third_party/electron_node/tools/generate_config_gypi.py", line 113, in <module>
     main()
-  File "/build/src/out/Release/../../third_party/electron_node/tools/generate_config_gypi.py", line 100, in main
-    config = get_gn_config(args.out_dir)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/build/src/out/Release/../../third_party/electron_node/tools/generate_config_gypi.py", line 32, in get_gn_config
-    gn_args = subprocess.check_output(
-              ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/lib/python3.12/subprocess.py", line 468, in check_output
-    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/lib/python3.12/subprocess.py", line 550, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/lib/python3.12/subprocess.py", line 1028, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/lib/python3.12/subprocess.py", line 1963, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'gn'
----
- pkgs/applications/networking/browsers/chromium/common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+  File "/build/src/out/Release/../../third_party/electron_node/tools/generate_config_gypi.py", line 105, in main
+    f.write(repr(translate_config(args.out_dir, config, v8_config)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/src/out/Release/../../third_party/electron_node/tools/generate_config_gypi.py", line 62, in translate_config
+    'node_module_version': int(config['node_module_version']),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '"133"'
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index cc500e14ffd4..c0860758d2b3 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -294,6 +294,7 @@ let
-     nativeBuildInputs =
-       [
-         ninja
-+        gnChromium
-       ]
-       ++ lib.optionals needsCompgen [
-         bashInteractive # needed for compgen in buildPhase -> process_template
-@@ -793,7 +794,7 @@ let
-       # This is to ensure expansion of $out.
-       libExecPath="${libExecPath}"
-       ${python3.pythonOnBuildForHost}/bin/python3 build/linux/unbundle/replace_gn_files.py --system-libraries ${toString gnSystemLibraries}
--      ${gnChromium}/bin/gn gen --args=${lib.escapeShellArg gnFlags} out/Release | tee gn-gen-outputs.txt
-+      gn gen --args=${lib.escapeShellArg gnFlags} out/Release | tee gn-gen-outputs.txt
- 
-       # Fail if `gn gen` contains a WARNING.
-       grep -o WARNING gn-gen-outputs.txt && echo "Found gn WARNING, exiting nix build" && exit 1
+Co-authored-by: Ljuzig <diamond.bertelli@gmail.com>
+---
+ pkgs/development/tools/electron/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index b786122dd541..62d45ac18574 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -185,7 +185,7 @@ in
+     # build/args/all.gn
+     is_electron_build = true;
+     root_extra_deps = [ "//electron" ];
+-    node_module_version = info.modules;
++    node_module_version = lib.toInt info.modules;
+     v8_promise_internal_field_count = 1;
+     v8_embedder_string = "-electron.0";
+     v8_enable_snapshot_native_code_counters = false;

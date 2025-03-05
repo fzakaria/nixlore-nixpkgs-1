@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgeotiff: 1.7.3 -> 1.7.4
-Date: Wed, 05 Mar 2025 02:50:30 +0000
-Message-ID: <387159.patch.a7bb3d664844@nixpkgs.nixlore.dev>
-In-Reply-To: <387159@nixpkgs.nixlore.dev>
-References: <387159@nixpkgs.nixlore.dev>
+Subject: Re: Unwritten style guides should be written
+Date: Wed, 05 Mar 2025 02:52:56 +0000
+Message-ID: <387072.c2699633525@nixpkgs.nixlore.dev>
+In-Reply-To: <387072@nixpkgs.nixlore.dev>
+References: <387072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387159/commits/a7bb3d664844dd9b782f1fb0cced3506a1973c5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-2699633525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgeotiff/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I was probably thinking about totally different things then. 
 
-diff --git a/pkgs/by-name/li/libgeotiff/package.nix b/pkgs/by-name/li/libgeotiff/package.nix
-index 14c3204dcdf5..c591b0cb7c1e 100644
---- a/pkgs/by-name/li/libgeotiff/package.nix
-+++ b/pkgs/by-name/li/libgeotiff/package.nix
-@@ -11,14 +11,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.7.3";
-+  version = "1.7.4";
-   pname = "libgeotiff";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "libgeotiff";
-     rev = version;
--    hash = "sha256-FUvWZR5BrGEMnApxCBQBwmmi9NU7Tx6Ziq3mbIxjqfc=";
-+    hash = "sha256-oiuooLejCRI1DFTjhgYoePtKS+OAGnW6OBzgITcY500=";
-   };
- 
-   outputs = [
+> Another issue is people are enforcing to squash
+
+The contributing guide already mentions that each logical change should be one commit. I think what might be missing there is that we fixup and squash review feedback to get a cleanish commit history without the review cycles visible.

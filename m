@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.38.0 -> 1.40.1
-Date: Wed, 05 Mar 2025 15:23:54 +0000
-Message-ID: <386655.c2701261902@nixpkgs.nixlore.dev>
-In-Reply-To: <386655@nixpkgs.nixlore.dev>
-References: <386655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] otb: init at 9.0.0
+Date: Wed, 05 Mar 2025 15:37:14 +0000
+Message-ID: <386719.closed.1741189034@nixpkgs.nixlore.dev>
+In-Reply-To: <386719@nixpkgs.nixlore.dev>
+References: <386719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386655#issuecomment-2701261902
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386719
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closed without merging.

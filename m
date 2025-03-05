@@ -1,48 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tyler-Hardin" <Tyler-Hardin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pdm-build-locked: 0.3.4 -> 0.3.5
-Date: Wed, 05 Mar 2025 21:09:11 +0000
-Message-ID: <387402.patch.66079e780254@nixpkgs.nixlore.dev>
-In-Reply-To: <387402@nixpkgs.nixlore.dev>
-References: <387402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.{exchange-calendars,pyluach}: init
+Date: Wed, 05 Mar 2025 21:12:29 +0000
+Message-ID: <387403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387402/commits/66079e7802549f5ebe3c44e81b9d6ca75c687287
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387403
+X-GitHub-Login: Tyler-Hardin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pdm-build-locked/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+pyluach is a hebrew calendar/date library.
 
-diff --git a/pkgs/development/python-modules/pdm-build-locked/default.nix b/pkgs/development/python-modules/pdm-build-locked/default.nix
-index db6929aa35b5..a497d6f658d6 100644
---- a/pkgs/development/python-modules/pdm-build-locked/default.nix
-+++ b/pkgs/development/python-modules/pdm-build-locked/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pdm-build-locked";
--  version = "0.3.4";
-+  version = "0.3.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-build-locked";
-     tag = version;
--    hash = "sha256-22p9QQZOiDp4IlMK7tn4eSws3lKcThcHvIQpIX/cYrU=";
-+    hash = "sha256-TfQYWpeE+rN1GR84W89LFAs6Bs68E9FYQm0b6kPZH2E=";
-   };
- 
-   postPatch = ''
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Pdm-build-locked is a pdm plugin to publish locked dependencies as optional-dependencies";
-     homepage = "https://github.com/pdm-project/pdm-build-locked";
--    changelog = "https://github.com/pdm-project/pdm-build-locked/releases/tag/${version}";
-+    changelog = "https://github.com/pdm-project/pdm-build-locked/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ natsukium ];
-   };
+exchange_calendars is a library for exchange holidays/half days/etc. It's a super business day calendar. pyluach is a dependency.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387403
+base-commit: 396cd353446cbaf45fd56e5c312ea4d11735bfc4

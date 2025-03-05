@@ -1,26 +1,26 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "H3cth0r" <H3cth0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] testers.shellcheck: refactor, update docs, and simplify tests
-Date: Wed, 05 Mar 2025 20:50:17 +0000
-Message-ID: <385940.rc1982167152@nixpkgs.nixlore.dev>
-In-Reply-To: <385940.rc1978801329@nixpkgs.nixlore.dev>
-References: <385940@nixpkgs.nixlore.dev> <385940.rc1978801329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.wrapcco: init at 0.1.3
+Date: Wed, 05 Mar 2025 21:26:35 +0000
+Message-ID: <385673.c2702115890@nixpkgs.nixlore.dev>
+In-Reply-To: <385673@nixpkgs.nixlore.dev>
+References: <385673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385940#discussion_r1982167152
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385673#issuecomment-2702115890
+X-GitHub-Login: H3cth0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -154,12 +154,20 @@ testers.shellcheck {
->  
->  ### Inputs {#tester-shellcheck-inputs}
->  
-> -[`src` (path or string)]{#tester-shellcheck-param-src}
-> +`name` (string, optional)
-> +: The name of the test, optionally prefixed with `shellcheck-` if `useNamePrefix` is `true`.
+Hi @drupol ,
 
-I did :(
+I hope you're doing well.
 
-Pushed it this time :)
+Regarding the missing tests, I'm not sure why `Address review feedback, Address review feedback.passthru.tests..` tests are not progressing. Could you help clarify what I might be missing? Your guidance would be greatly appreciated.
+
+Additionally, should I proceed with creating a new PR following the correct commit procedure?
+
+Thank you for your time and support—I truly appreciate your review and assistance.
+
+Best regards,
+h3cth0r

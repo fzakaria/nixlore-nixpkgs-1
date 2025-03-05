@@ -1,13 +1,13 @@
-From: "pseudocc" <pseudocc@users.noreply.github.com>
+From: "nmouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] intel-npu-driver: init at 1.26.0
-Date: Wed, 05 Mar 2025 10:07:56 +0000
-Message-ID: <382756.rc1981088030@nixpkgs.nixlore.dev>
-In-Reply-To: <382756.patch.9486d5ee384e@nixpkgs.nixlore.dev>
-References: <382756@nixpkgs.nixlore.dev> <382756.patch.9486d5ee384e@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 16:14:15 +0000
+Message-ID: <382756.rc1981741456@nixpkgs.nixlore.dev>
+In-Reply-To: <382756.rc1981088030@nixpkgs.nixlore.dev>
+References: <382756@nixpkgs.nixlore.dev> <382756.rc1981088030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382756#discussion_r1981088030
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382756#discussion_r1981741456
+X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    hardware.firmware = [ pkgs.intel-npu-firmware ];
 > +    hardware.graphics.extraPackages = [ pkgs.intel-npu-driver ];
 
-@nmouha with this, user wouldn't need to pass `LD_LIBRARY_PATH` to the `npu-umd-test`.
+Yes, nobody should be using `LD_LIBRARY_PATH`. I just wanted to point out that the some tests were failing in #348739, but they are now fixed.
+
+Moreover, I'm not suggesting to provide `npu-kmd-test` and `umd-kmd-test` as commands by intel-npu-driver...
+
+I was expecting that these would be [package tests](https://nixos.org/manual/nixpkgs/stable/#ssec-check-phase) (if compiled on a platform where the Intel NPU is available).

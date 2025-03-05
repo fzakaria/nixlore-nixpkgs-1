@@ -1,47 +1,74 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.torch-cluster: init at 1.6.3
-Date: Wed, 05 Mar 2025 19:47:01 +0000
-Message-ID: <387371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.torch-cluster: init at 1.6.3
+Date: Wed, 05 Mar 2025 19:47:02 +0000
+Message-ID: <387371.patch.c9d9a02f0ab5@nixpkgs.nixlore.dev>
+In-Reply-To: <387371@nixpkgs.nixlore.dev>
+References: <387371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387371/commits/c9d9a02f0ab520711b272a7cda21e03103a541d0
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the https://github.com/rusty1s/pytorch_cluster package. Note that the package oddly requires torch in `setup.py`, and this may lead to weird interactions with CUDA, etc. For my purposes thus far the package builds and works fine thus far.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/torch-cluster/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torch-cluster/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387371
-base-commit: 69636b1317a2702b6a4319eb9ec5b2bf5d258be0
+diff --git a/pkgs/development/python-modules/torch-cluster/default.nix b/pkgs/development/python-modules/torch-cluster/default.nix
+new file mode 100644
+index 000000000000..f9d7a6311e85
+--- /dev/null
++++ b/pkgs/development/python-modules/torch-cluster/default.nix
+@@ -0,0 +1,35 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  scipy,
++  setuptools,
++  torch,
++}:
++
++buildPythonPackage rec {
++  pname = "torch-cluster";
++  version = "1.6.3";
++  src = fetchFromGitHub {
++    owner = "rusty1s";
++    repo = "pytorch_cluster";
++    tag = version;
++    hash = "sha256-+1IJKO4Oq+soLAznsVnKy1Of7gcmZ7G48eJJIL4eKM8=";
++  };
++  pyproject = true;
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    scipy
++    torch
++  ];
++
++  pythonImportsCheck = [ "torch_cluster" ];
++
++  meta = with lib; {
++    description = "PyTorch Extension Library for High-Performance Clustering Algorithms";
++    homepage = "https://github.com/rusty1s/pytorch_cluster";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ebf54b29e2d1..644c158327fc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16649,6 +16649,8 @@ self: super: with self; {
+ 
+   torch-audiomentations = callPackage ../development/python-modules/torch-audiomentations { };
+ 
++  torch-cluster = callPackage ../development/python-modules/torch-cluster { };
++
+   torch-geometric = callPackage ../development/python-modules/torch-geometric { };
+ 
+   torch-pitch-shift = callPackage ../development/python-modules/torch-pitch-shift { };

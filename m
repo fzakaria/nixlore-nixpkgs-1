@@ -1,30 +1,42 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/44] rPackages.watcher: fixed build
-Date: Wed, 05 Mar 2025 21:37:33 +0000
-Message-ID: <387412.patch.32a835396afd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/44] rPackages.arcpbf: fixed build
+Date: Wed, 05 Mar 2025 21:37:34 +0000
+Message-ID: <387412.patch.fc8a513efa1f@nixpkgs.nixlore.dev>
 In-Reply-To: <387412@nixpkgs.nixlore.dev>
 References: <387412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387412/commits/32a835396afdd728efb5b7d703659c70c048b606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387412/commits/fc8a513efa1fe1718bfc09d2b3d3817ba18a3c8e
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/r-modules/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 615ddf5e866c..3dde649a1023 100644
+index 615ddf5e866c..e2a7739add44 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -600,6 +600,7 @@ let
-     qqconf = [ pkgs.pkg-config ];
-     qspray = [ pkgs.pkg-config ];
-     ratioOfQsprays = [ pkgs.pkg-config ];
-+    watcher = with pkgs; [ cmake which ];
-     symbolicQspray = [ pkgs.pkg-config ];
-     sphereTessellation = [ pkgs.pkg-config ];
-     vapour = [ pkgs.pkg-config ];
+@@ -498,7 +498,7 @@ let
+     SAVE = with pkgs; [ zlib bzip2 icu xz pcre ];
+     salso = [ pkgs.cargo ];
+     ymd = with pkgs; [ cargo rustc ];
+-    arcpbf = [ pkgs.cargo ];
++    arcpbf = with pkgs; [ cargo rustc ];
+     sdcTable = with pkgs; [ gmp glpk ];
+     seewave = with pkgs; [ fftw.dev libsndfile.dev ];
+     seqinr = [ pkgs.zlib.dev ];
+@@ -1082,6 +1082,10 @@ let
+       ];
+     });
+ 
++    arcpbf = old.arcpbf.overrideAttrs (attrs: {
++      postPatch = "patchShebangs configure";
++    });
++
+     stringi = old.stringi.overrideAttrs (attrs: {
+       postInstall = let
+         icuName = "icudt52l";

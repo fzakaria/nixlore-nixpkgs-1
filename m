@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rummik" <rummik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tint2: fix build
-Date: Wed, 05 Mar 2025 15:07:14 +0000
-Message-ID: <386987.merged.1741187234@nixpkgs.nixlore.dev>
-In-Reply-To: <386987@nixpkgs.nixlore.dev>
-References: <386987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] godot_4{,-mono}: 4.3-stable -> 4.4-stable
+Date: Wed, 05 Mar 2025 15:17:30 +0000
+Message-ID: <387031.c2701242788@nixpkgs.nixlore.dev>
+In-Reply-To: <387031@nixpkgs.nixlore.dev>
+References: <387031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386987
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387031#issuecomment-2701242788
+X-GitHub-Login: rummik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81874c55a8f35905b790ffb6fd78287ce2ac3cbb.
+It seems like it might also be off-putting to be working on a project in 4.3 and suddenly have the package become 4.4 while on a stable nixpkgs release

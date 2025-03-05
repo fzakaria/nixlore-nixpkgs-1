@@ -1,48 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docling: 2.25.1 -> 2.25.2
-Date: Wed, 05 Mar 2025 17:02:17 +0000
-Message-ID: <387335.patch.aadce7cfb002@nixpkgs.nixlore.dev>
-In-Reply-To: <387335@nixpkgs.nixlore.dev>
-References: <387335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [24.11] nixos/osquery: fix database_path + logger_path opts per systemd docs
+Date: Wed, 05 Mar 2025 17:02:29 +0000
+Message-ID: <387336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387335/commits/aadce7cfb002ac9dfb7e90a4a35f65bef0bf6c5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387336
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/docling/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport of #370003 with conflicts resolved.
 
-diff --git a/pkgs/development/python-modules/docling/default.nix b/pkgs/development/python-modules/docling/default.nix
-index e878ac9cfb87..b98043ed23f2 100644
---- a/pkgs/development/python-modules/docling/default.nix
-+++ b/pkgs/development/python-modules/docling/default.nix
-@@ -48,14 +48,14 @@
- 
- buildPythonPackage rec {
-   pname = "docling";
--  version = "2.25.1";
-+  version = "2.25.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "DS4SD";
-     repo = "docling";
-     tag = "v${version}";
--    hash = "sha256-uJZIwXVwGd9xDBQkZ/uz2XLJ+lL1ZAZHJv/jHtW/LCk=";
-+    hash = "sha256-QHjcyHxfpmz65EfzNNEmjonGs3YOyMY43J2pIi65LNo=";
-   };
- 
-   build-system = [
-@@ -163,7 +163,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Get your documents ready for gen AI";
-     homepage = "https://github.com/DS4SD/docling";
--    changelog = "https://github.com/DS4SD/docling/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/DS4SD/docling/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ happysalada ];
-     mainProgram = "docling";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387336
+base-commit: 23abdbd928e704b0a6581a2583d10593ecac18c4

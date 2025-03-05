@@ -1,15 +1,19 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefetch-yarn-deps: fix resolving of local packages using file:
-Date: Wed, 05 Mar 2025 15:15:04 +0000
-Message-ID: <387313.c2701235151@nixpkgs.nixlore.dev>
-In-Reply-To: <387313@nixpkgs.nixlore.dev>
-References: <387313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/restic: unlock database before doing pruning
+Date: Wed, 05 Mar 2025 15:22:29 +0000
+Message-ID: <387116.r2661489232@nixpkgs.nixlore.dev>
+In-Reply-To: <387116@nixpkgs.nixlore.dev>
+References: <387116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387313#issuecomment-2701235151
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387116#pullrequestreview-2661489232
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to https://github.com/NixOS/nixpkgs/issues/324246, https://github.com/nix-community/yarn2nix/issues/122 and https://github.com/NixOS/nixpkgs/issues/307840
+Approved.
+
+Tested on `nixos-24.11`
+
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>

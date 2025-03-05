@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pspg: 5.8.7 -> 5.8.8
-Date: Wed, 05 Mar 2025 20:05:24 +0000
-Message-ID: <387381.patch.1a6033418101@nixpkgs.nixlore.dev>
-In-Reply-To: <387381@nixpkgs.nixlore.dev>
-References: <387381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: add vimPlugins.img-clip-nvim dependency
+Date: Wed, 05 Mar 2025 20:06:19 +0000
+Message-ID: <387283.c2701950448@nixpkgs.nixlore.dev>
+In-Reply-To: <387283@nixpkgs.nixlore.dev>
+References: <387283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387381/commits/1a603341810121a5f53b743019f040df9ed50e9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387283#issuecomment-2701950448
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pspg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @jaredmontoya can you provide context about how you had that issue before? img-clip is an optional dependency and you shouldnt have issues but looks like theres an issue with it im trying to debug
 
-diff --git a/pkgs/by-name/ps/pspg/package.nix b/pkgs/by-name/ps/pspg/package.nix
-index a7b2aa02f4b4..9fefda96285d 100644
---- a/pkgs/by-name/ps/pspg/package.nix
-+++ b/pkgs/by-name/ps/pspg/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pspg";
--  version = "5.8.7";
-+  version = "5.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-SE+62EODKWcKFpMMbWDw+Dp5b2D/XKbMFiJiD/ObrhU=";
-+    sha256 = "sha256-8Wi8fMEBc1A0foEzwO5Dq6c3yC0pJ9hbzCjjMp+Lapg=";
-   };
- 
-   nativeBuildInputs = [
+My nixvim avante configuration is pretty much default apart from configuring LLM backends and a file picker provider(telescope).
+
+Just like I described, I updated nixpkgs and my avante version jumped straight from the one that did not need img-clip as a dependency to the one that now does.
+
+Like you said, avante's README.md says that img-clip is supposed to be optional, but for some reason it is not and causes an error.
+The error happens on neovim startup.
+
+I think that this can be caused by avante.nvim accidentally trying to use img-clip and failing when it is not found even if it should use some fallback instead when that happens.

@@ -1,15 +1,67 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.orgmode: fix tree-sitter-org error
-Date: Wed, 05 Mar 2025 09:23:31 +0000
-Message-ID: <387235.merged.1741166611@nixpkgs.nixlore.dev>
-In-Reply-To: <387235@nixpkgs.nixlore.dev>
-References: <387235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tahoe-lafs: unstable-2021-07-09 -> 1.19.0
+Date: Wed, 05 Mar 2025 09:30:48 +0000
+Message-ID: <387244.c2700355188@nixpkgs.nixlore.dev>
+In-Reply-To: <387244@nixpkgs.nixlore.dev>
+References: <387244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387244#issuecomment-2700355188
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35a219fc36ed5faa9594442be7a43a4b31c1d4ca.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387244`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.collections-extended
+- python312Packages.collections-extended.dist
+- python313Packages.collections-extended
+- python313Packages.collections-extended.dist
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.collections-extended
+- python312Packages.collections-extended.dist
+- python313Packages.collections-extended
+- python313Packages.collections-extended.dist
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.collections-extended
+- python312Packages.collections-extended.dist
+- python313Packages.collections-extended
+- python313Packages.collections-extended.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.collections-extended
+- python312Packages.collections-extended.dist
+- python313Packages.collections-extended
+- python313Packages.collections-extended.dist

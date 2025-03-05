@@ -1,27 +1,16 @@
-From: "GameDungeon" <GameDungeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] recon-ng: init at 5.1.2
-Date: Sun, 02 Mar 2025 21:44:04 +0000
-Message-ID: <365416.rc1976725042@nixpkgs.nixlore.dev>
-In-Reply-To: <365416.rc1976720607@nixpkgs.nixlore.dev>
-References: <365416@nixpkgs.nixlore.dev> <365416.rc1976720607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.eamodio.gitlens: 15.6.0 -> 16.0.5
+Date: Wed, 05 Mar 2025 08:48:40 +0000
+Message-ID: <365408.c2700251472@nixpkgs.nixlore.dev>
+In-Reply-To: <365408@nixpkgs.nixlore.dev>
+References: <365408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365416#discussion_r1976725042
-X-GitHub-Login: GameDungeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365408#issuecomment-2700251472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recon-ng/setup.py b/pkgs/by-name/re/recon-ng/setup.py
-> @@ -0,0 +1,25 @@
-> [...]
-> +    version='@version@',
-> +    install_requires=[
-> +        "pyyaml",
-> +        "dnspython",
-> +        "lxml",
-> +        "mechanize",
-> +        "requests",
-> +        "flask"
-
-I can't believe nothing made this obvious, thanks
+Successfully created backport PR for `release-24.11`:
+- #387239

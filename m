@@ -1,138 +1,47 @@
-From: "Anton-4" <17049058+Anton-4@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] roc: init at alpha3
+Subject: [PATCH 0/1] python312Packages.langgraph: skip failing tests
 Date: Wed, 05 Mar 2025 14:24:14 +0000
-Message-ID: <387308.patch.f0dc3caaa43a@nixpkgs.nixlore.dev>
-In-Reply-To: <387308@nixpkgs.nixlore.dev>
-References: <387308@nixpkgs.nixlore.dev>
+Message-ID: <387309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308/commits/f0dc3caaa43a94ab1432f2a5c9b6e207ebf523a8
-X-GitHub-Login: Anton-4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387309
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roc/package.nix | 113 ++++++++++++++++++++++++++++++++
- 1 file changed, 113 insertions(+)
- create mode 100755 pkgs/by-name/ro/roc/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
-new file mode 100755
-index 000000000000..f65a958d3032
---- /dev/null
-+++ b/pkgs/by-name/ro/roc/package.nix
-@@ -0,0 +1,113 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  libffi,
-+  libxml2,
-+  makeBinaryWrapper,
-+  cmake,
-+  glibc,
-+  rustPlatform,
-+  zig_0_13,
-+  llvmPackages_18,
-+  writableTmpDirAsHomeHook,
-+  valgrind,
-+  autoPatchelfHook,
-+}:
-+
-+let
-+  llvmPackages = llvmPackages_18;
-+  rocVersion = "alpha3";
-+in
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "roc";
-+  version = "0-${rocVersion}";
-+
-+  src = fetchFromGitHub {
-+    owner = "roc-lang";
-+    repo = "roc";
-+    rev = "9a0238e0f34c09e27e3ca89e8fc5a684a21bf456";
-+    hash = "sha256-iM16DlTf+1yXBZVH7QqzhKuSkn1n/ZDosnZj3t+io0E=";
-+  };
-+
-+  nativeBuildInputs =
-+    [
-+      cmake
-+      zig_0_13
-+    ]
-+    ++ lib.optionals stdenv.isLinux [
-+      autoPatchelfHook
-+    ];
-+
-+  buildInputs =
-+    [
-+      libffi
-+      libxml2
-+      llvmPackages.clang
-+      llvmPackages.llvm.dev
-+      makeBinaryWrapper
-+    ]
-+    ++ lib.optionals stdenv.isLinux [
-+      glibc
-+      stdenv.cc.cc.lib
-+    ];
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-9cOJ79GrnrMEIhFikvCfXa2SI4O0fy50cr4Fb6p4Vho=";
-+
-+  # prevents zig AccessDenied error github.com/ziglang/zig/issues/6810
-+  XDG_CACHE_HOME = "xdg_cache";
-+
-+  preBuild =
-+    let
-+      llvmVersion = builtins.splitVersion llvmPackages.release_version;
-+      llvmMajorMinorStr = builtins.elemAt llvmVersion 0 + "0";
-+    in
-+    ''
-+      export LLVM_SYS_${llvmMajorMinorStr}_PREFIX=${llvmPackages.llvm.dev}
-+    '';
-+
-+  postInstall =
-+    lib.optionalString stdenv.isLinux ''
-+      wrapProgram $out/bin/roc \
-+        --set NIX_GLIBC_PATH ${glibc.out}/lib \
-+        --set NIX_LIBGCC_S_PATH ${stdenv.cc.cc.lib}/lib \
-+        --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}
-+    ''
-+    + lib.optionalString (!stdenv.isLinux) ''
-+      wrapProgram $out/bin/roc --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}
-+    '';
-+
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+    llvmPackages.clang
-+    valgrind
-+  ];
-+
-+  checkPhase =
-+    lib.optionalString stdenv.isLinux ''
-+      runHook preCheck
-+      NIX_GLIBC_PATH=${glibc.out}/lib NIX_LIBGCC_S_PATH=${stdenv.cc.cc.lib}/lib cargo test --release --workspace --exclude test_mono --exclude uitest -- --skip glue_cli_tests
-+      runHook postCheck
-+    ''
-+    + lib.optionalString (!stdenv.isLinux) ''
-+      runHook preCheck
-+      cargo test --release --workspace --exclude test_mono --exclude uitest -- --skip glue_cli_tests
-+      runHook postCheck
-+    '';
-+
-+  meta = {
-+    description = "Fast, friendly, functional programming language";
-+    mainProgram = "roc";
-+    homepage = "https://www.roc-lang.org/";
-+    changelog = "https://github.com/roc-lang/roc/releases/tag/${rocVersion}";
-+    license = lib.licenses.upl;
-+    maintainers = [
-+      lib.maintainers.anton-4
-+      lib.maintainers.bhansconnect
-+      lib.maintainers.rtfeldman
-+    ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+cc @sarahec
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387309
+base-commit: 4f48368f11e7329735ab76d890f18f8d4be3f60f

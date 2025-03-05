@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python312Packages.llama-index-core: 0.12.17.post2 -> 0.12.22.post1
-Date: Wed, 05 Mar 2025 15:55:08 +0000
-Message-ID: <387228.merged.1741190108@nixpkgs.nixlore.dev>
-In-Reply-To: <387228@nixpkgs.nixlore.dev>
-References: <387228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.schema-salad: 8.8.20241206093842 -> 8.8.20250205075315, python313Packages.cwl-utils: 0.36 -> 0.37
+Date: Wed, 05 Mar 2025 15:55:36 +0000
+Message-ID: <387226.merged.1741190136@nixpkgs.nixlore.dev>
+In-Reply-To: <387226@nixpkgs.nixlore.dev>
+References: <387226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387226
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ceea833f490766472d48b294f8824dc7625e942f.
+Merged into master as 6db8a686869b9d662c376bcd15794659f0feae81.

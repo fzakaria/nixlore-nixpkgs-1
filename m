@@ -1,24 +1,15 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: add vimPlugins.img-clip-nvim dependency
-Date: Wed, 05 Mar 2025 20:06:19 +0000
-Message-ID: <387283.c2701950448@nixpkgs.nixlore.dev>
-In-Reply-To: <387283@nixpkgs.nixlore.dev>
-References: <387283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] floorp: 11.23.1 -> 11.24.0
+Date: Wed, 05 Mar 2025 20:07:22 +0000
+Message-ID: <387329.merged.1741205242@nixpkgs.nixlore.dev>
+In-Reply-To: <387329@nixpkgs.nixlore.dev>
+References: <387329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387283#issuecomment-2701950448
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387329
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jaredmontoya can you provide context about how you had that issue before? img-clip is an optional dependency and you shouldnt have issues but looks like theres an issue with it im trying to debug
-
-My nixvim avante configuration is pretty much default apart from configuring LLM backends and a file picker provider(telescope).
-
-Just like I described, I updated nixpkgs and my avante version jumped straight from the one that did not need img-clip as a dependency to the one that now does.
-
-Like you said, avante's README.md says that img-clip is supposed to be optional, but for some reason it is not and causes an error.
-The error happens on neovim startup.
-
-I think that this can be caused by avante.nvim accidentally trying to use img-clip and failing when it is not found even if it should use some fallback instead when that happens.
+Merged into release-24.11 as 3362ec1102b3e5fceb3b708fe39eae99ad3ad2a3.

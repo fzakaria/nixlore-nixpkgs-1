@@ -1,50 +1,52 @@
-From: "Lippiece" <Lippiece@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notmuch: version 0.38.3 fails to build
-Date: Wed, 05 Mar 2025 20:21:58 +0000
-Message-ID: <387345.c2701981502@nixpkgs.nixlore.dev>
-In-Reply-To: <387345@nixpkgs.nixlore.dev>
-References: <387345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] librewolf: 134.0 -> 136.0-1
+Date: Wed, 05 Mar 2025 20:23:42 +0000
+Message-ID: <387387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387345#issuecomment-2701981502
-X-GitHub-Login: Lippiece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387387
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The relevant tests:
+## Things done
 
-1
-```
- FAIL   Term escaping
-	--- T310-emacs.62.expected	2025-03-05 20:08:21.982067107 +0000
-	+++ T310-emacs.62.output	2025-03-05 20:08:21.982067107 +0000
-	@@ -1 +1,2 @@
-	-("\"\"" "abc`~!@#$%^&*-=_+123" "\"(abc\"" "\")abc\"" "\"\"\"abc\"" "\"xyz\"" "\"“xyz”\"")
-	+("\"\"" "abc`~!@#$%^&*-=_+123" "\"(abc\"" "\")abc\"" "\"\"\"abc\""
-	+ "\"xyz\"" "\"“xyz”\"")
-```2
-```
- FAIL   notmuch-show: before-tag-hook is run, variables are defined
-	--- T315-emacs-tagging.8.expected	2025-03-05 20:08:25.820106669 +0000
-	+++ T315-emacs-tagging.8.output	2025-03-05 20:08:25.820106669 +0000
-	@@ -1,2 +1,4 @@
-	-(("id:ddd65cda0911171950o4eea4389v86de9525e46052d3@mail.gmail.com" "-activate-hook")
-	- ("id:ddd65cda0911171950o4eea4389v86de9525e46052d3@mail.gmail.com" "+activate-hook"))
-	+(("id:ddd65cda0911171950o4eea4389v86de9525e46052d3@mail.gmail.com"
-	+  "-activate-hook")
-	+ ("id:ddd65cda0911171950o4eea4389v86de9525e46052d3@mail.gmail.com"
-	+  "+activate-hook"))
-```3
-```
- FAIL   notmuch-show: after-tag-hook is run, variables are defined
-	--- T315-emacs-tagging.9.expected	2025-03-05 20:08:25.873107216 +0000
-	+++ T315-emacs-tagging.9.output	2025-03-05 20:08:25.873107216 +0000
-	@@ -1,2 +1,4 @@
-	-(("id:ddd65cda0911171950o4eea4389v86de9525e46052d3@mail.gmail.com" "-activate-hook")
-	- ("id:ddd65cda0911171950o4eea4389v86de9525e46052d3@mail.gmail.com" "+activate-hook"))
-	+(("id:ddd65cda0911171950o4eea4389v86de9525e46052d3@mail.gmail.com"
-	+  "-activate-hook")
-	+ ("id:ddd65cda0911171950o4eea4389v86de9525e46052d3@mail.gmail.com"
-	+  "+activate-hook"))
-```
+Backport updates from master branch:
+
+- **librewolf: 134.0 -> 134.0.1**
+- **librewolf: 134.0.1-1 -> 135.0-1**
+- **librewolf: 135.0-1 -> 135.0.1-1**
+- **librewolf: 135.0.1-1 -> 136.0-1**
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387387
+base-commit: a460ab30fd58e9b723b14cd5fa124e03d4a903c6

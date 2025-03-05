@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiohttp-middlewares: relax async-timeout
-Date: Wed, 05 Mar 2025 10:43:15 +0000
-Message-ID: <387258.c2700538288@nixpkgs.nixlore.dev>
-In-Reply-To: <387258@nixpkgs.nixlore.dev>
-References: <387258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.energyflow: disable failing tests on darwin
+Date: Wed, 05 Mar 2025 10:44:27 +0000
+Message-ID: <387253.c2700541153@nixpkgs.nixlore.dev>
+In-Reply-To: <387253@nixpkgs.nixlore.dev>
+References: <387253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387258#issuecomment-2700538288
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387253#issuecomment-2700541153
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 387258`
+Command: `nixpkgs-review pr 387253`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- opsdroid
-- opsdroid.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.aiohttp-middlewares
-- python312Packages.aiohttp-middlewares.dist
-- python313Packages.aiohttp-middlewares
-- python313Packages.aiohttp-middlewares.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist

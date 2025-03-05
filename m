@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erigon: 2.61.1 -> 2.61.2
-Date: Wed, 05 Mar 2025 00:07:54 +0000
-Message-ID: <387140.patch.48a038e76ef1@nixpkgs.nixlore.dev>
-In-Reply-To: <387140@nixpkgs.nixlore.dev>
-References: <387140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.13.5-lqx1 -> 6.13.6-lqx1
+Date: Wed, 05 Mar 2025 00:20:31 +0000
+Message-ID: <387141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387140/commits/48a038e76ef1bac4c659f592dd952d074d9c391f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387141
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/er/erigon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After upstream deleted and re-released **6.13.5-lqx1**, neither that or the new **6.13.5-lqx2** will build on my system, so ensure OfBorg is successful before merging.
 
-diff --git a/pkgs/by-name/er/erigon/package.nix b/pkgs/by-name/er/erigon/package.nix
-index 6b277ab3305e..34b22d9936ed 100644
---- a/pkgs/by-name/er/erigon/package.nix
-+++ b/pkgs/by-name/er/erigon/package.nix
-@@ -7,7 +7,7 @@
- 
- let
-   pname = "erigon";
--  version = "2.61.1";
-+  version = "2.61.2";
- in
- buildGoModule {
-   inherit pname version;
-@@ -16,7 +16,7 @@ buildGoModule {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-fSDAUdhSFTzqZji2bYxky8Orf64ZWvuQLZ/GqoPwNTM=";
-+    hash = "sha256-r9BAhoQn51IUPAWDxcc19LHWNyxf5aj/uoDzpdy2GUA=";
-     fetchSubmodules = true;
-   };
- 
+If OfBorg fails, I suggest reverting back to an older version as the broken package has already made it to `nixos-unstable`, and should be fixed as soon as possible to ensure that people can get their systems building again. I am fairly new to Nixpkgs however, so I am not sure exactly how these kinds of situations are typically handled.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387141
+base-commit: 148a4d136cbe6cd202386f9ad8f6a79397db0683

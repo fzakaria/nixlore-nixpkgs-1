@@ -1,31 +1,30 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport 24.11] teleport_15: 15.4.26 -> 15.4.29; teleport_16: 16.4.14 -> 16.4.16; teleport_17: 17.2.1 -> 17.2.9
-Date: Wed, 05 Mar 2025 19:18:44 +0000
-Message-ID: <387339.c2701854308@nixpkgs.nixlore.dev>
-In-Reply-To: <387339@nixpkgs.nixlore.dev>
-References: <387339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: 2.0.1 -> 2.1.1
+Date: Wed, 05 Mar 2025 19:18:45 +0000
+Message-ID: <387217.rc1982056469@nixpkgs.nixlore.dev>
+In-Reply-To: <387217.patch.166585287555@nixpkgs.nixlore.dev>
+References: <387217@nixpkgs.nixlore.dev> <387217.patch.166585287555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387339#issuecomment-2701854308
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217#discussion_r1982056469
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
+> @@ -45,14 +47,14 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+>    patches = [
+>      # https://github.com/python-poetry/poetry/pull/9939
+>      (fetchpatch2 {
+> -      url = "https://github.com/python-poetry/poetry/commit/89c0d02761229a8aa7ac5afcbc8935387bde4c5b.patch?full_index=1";
+> -      hash = "sha256-YuAevkmCSTGuFPfuKrJfcLUye1YGpnHSb9TFSW7F1SU=";
+> +      url = "https://github.com/python-poetry/poetry/pull/9939/commits/c2387ff3c878ab608d7616e4984fc01c4226416c.patch?full_index=1";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387339`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- teleport (teleport_16)
-- teleport.client (teleport_16.client)
-- teleport_15
-- teleport_15.client
-- teleport_17
-- teleport_17.client
+```suggestion
+      url = "https://github.com/python-poetry/poetry/commit/c2387ff3c878ab608d7616e4984fc01c4226416c.patch?full_index=1";
+```
+Otherwise the URL will result in a 404 if I force push the PR's branch.

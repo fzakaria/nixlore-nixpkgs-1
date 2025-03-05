@@ -1,28 +1,31 @@
-From: "BlueskyFR" <BlueskyFR@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/light: add minBrightness option
-Date: Wed, 05 Mar 2025 09:03:04 +0000
-Message-ID: <386182.rc1980976971@nixpkgs.nixlore.dev>
-In-Reply-To: <386182.rc1980256861@nixpkgs.nixlore.dev>
-References: <386182@nixpkgs.nixlore.dev> <386182.rc1980256861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Wed, 05 Mar 2025 09:04:32 +0000
+Message-ID: <386368.rc1980979501@nixpkgs.nixlore.dev>
+In-Reply-To: <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev> <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386182#discussion_r1980976971
-X-GitHub-Login: BlueskyFR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1980979501
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
-> @@ -63,13 +72,14 @@ in
+> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+> @@ -0,0 +1,411 @@
 > [...]
->          [
->            {
->              keys = [ 224 ];
->              events = [ "key" ];
-> -            # Use minimum brightness 0.1 so the display won't go totally black.
-> -            command = "${light} -N 0.1 && ${light} -U ${step}";
-> +            # -N is used to ensure that value >= minBrightness
-> +            command = "${light} -N ${minBrightness} && ${light} -U ${step}";
+> +    return fs_type.startswith('vfat')
+> +
+> +
+> +def get_copied_path_uri(path: str, target: str) -> str:
+> +    result = ''
+> +
+> +    if can_use_direct_paths:
+> +        result = f'uuid://{root_fs_uuid}{path}'
 
-In Nix the documentation is often the source code 😂
-https://github.com/NixOS/nixpkgs/blob/master/lib%2Ftypes.nix#L431-L443
+This is using the old limine config format's paths.
+```suggestion
+        result = f'uuid({root_fs_uuid}):{path}'
+```
+This code path should be tested

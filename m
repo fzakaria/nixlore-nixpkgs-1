@@ -1,19 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] mangojuice: 0.8.1 -> 0.8.2
-Date: Wed, 05 Mar 2025 11:25:13 +0000
-Message-ID: <386734.c2700638278@nixpkgs.nixlore.dev>
-In-Reply-To: <386734@nixpkgs.nixlore.dev>
-References: <386734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binwalk: add PATH wrapper
+Date: Wed, 05 Mar 2025 11:38:44 +0000
+Message-ID: <386768.rc1981241865@nixpkgs.nixlore.dev>
+In-Reply-To: <386768.rc1979494536@nixpkgs.nixlore.dev>
+References: <386768@nixpkgs.nixlore.dev> <386768.rc1979494536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386734#issuecomment-2700638278
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386768#discussion_r1981241865
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm it's not in 0.8.1 on 1d2fe0135f360c970aee1d57a53f816f3c9bddae, so I don't think it's a regression. Might be a good idea to hold off on any bumps though until it's fixed (hopefully) soon in master
+> diff --git a/pkgs/by-name/bi/binwalk/package.nix b/pkgs/by-name/bi/binwalk/package.nix
+> @@ -110,6 +96,31 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +        lz4
+> +        lzfse
+> +        lzop
+> +        sasquatch
+> +        srec2bin
+> +        gnutar
+> +        sleuthkit
+> +        unrar
 
-I'll leave it up to you though
-
-Edit: https://github.com/NixOS/nixpkgs/pull/387287
+As far as I know, only to extract rar files, but I've never gone through the code, so I could be wrong.

@@ -1,23 +1,249 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.5.0 -> 4.5.1
-Date: Wed, 05 Mar 2025 18:40:24 +0000
-Message-ID: <387356.c2701772006@nixpkgs.nixlore.dev>
-In-Reply-To: <387356@nixpkgs.nixlore.dev>
-References: <387356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.testcontainers: 4.9.1 -> 4.9.2
+Date: Wed, 05 Mar 2025 18:40:55 +0000
+Message-ID: <387301.c2701773190@nixpkgs.nixlore.dev>
+In-Reply-To: <387301@nixpkgs.nixlore.dev>
+References: <387301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387356#issuecomment-2701772006
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387301#issuecomment-2701773190
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Draft as currently the binary shows only a completely white screen:
-```
-[transcaffeine@coffeepot nixpkgs]$ DISPLAY=":0" result/bin/cinny
-(process:136981): Gtk-WARNING **: 19:39:07.044: Locale not supported by C library.
-        Using the fallback 'C' locale.
-** (cinny:136981): WARNING **: 19:39:07.074: webkit_settings_set_enable_offline_web_application_cache is deprecated and does nothing.
-(process:136994): Gtk-WARNING **: 19:39:07.108: Locale not supported by C library.
-        Using the fallback 'C' locale.
-Could not create default EGL display: EGL_BAD_PARAMETER. Aborting...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387301`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 52 packages built:
+
+- home-assistant-component-tests.mcp
+- home-assistant-component-tests.mcp_server
+- open-webui
+- open-webui.dist
+- oterm
+- oterm.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.httpx-sse
+- python312Packages.httpx-sse.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python312Packages.sse-starlette
+- python312Packages.sse-starlette.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist
+- python313Packages.aio-pika
+- python313Packages.aio-pika.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.httpx-sse
+- python313Packages.httpx-sse.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.sse-starlette
+- python313Packages.sse-starlette.dist
+- python313Packages.testcontainers
+- python313Packages.testcontainers.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 50 packages built:
+
+- home-assistant-component-tests.mcp
+- home-assistant-component-tests.mcp_server
+- oterm
+- oterm.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.httpx-sse
+- python312Packages.httpx-sse.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python312Packages.sse-starlette
+- python312Packages.sse-starlette.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist
+- python313Packages.aio-pika
+- python313Packages.aio-pika.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.httpx-sse
+- python313Packages.httpx-sse.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.sse-starlette
+- python313Packages.sse-starlette.dist
+- python313Packages.testcontainers
+- python313Packages.testcontainers.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 52 packages built:
+
+- open-webui
+- open-webui.dist
+- oterm
+- oterm.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.httpx-sse
+- python312Packages.httpx-sse.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python312Packages.sse-starlette
+- python312Packages.sse-starlette.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist
+- python313Packages.aio-pika
+- python313Packages.aio-pika.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.httpx-sse
+- python313Packages.httpx-sse.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.langgraph.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.sse-starlette
+- python313Packages.sse-starlette.dist
+- python313Packages.testcontainers
+- python313Packages.testcontainers.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 52 packages built:
+
+- open-webui
+- open-webui.dist
+- oterm
+- oterm.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.httpx-sse
+- python312Packages.httpx-sse.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python312Packages.sse-starlette
+- python312Packages.sse-starlette.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist
+- python313Packages.aio-pika
+- python313Packages.aio-pika.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.httpx-sse
+- python313Packages.httpx-sse.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.langgraph.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.sse-starlette
+- python313Packages.sse-starlette.dist
+- python313Packages.testcontainers
+- python313Packages.testcontainers.dist

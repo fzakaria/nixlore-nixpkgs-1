@@ -1,24 +1,19 @@
-From: "tjkeller-xyz" <tjkeller-xyz@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport Mesa dril fixes for #342763 and #282155
-Date: Wed, 05 Mar 2025 12:45:27 +0000
-Message-ID: <386450.rc1981332839@nixpkgs.nixlore.dev>
-In-Reply-To: <386450.rc1981001943@nixpkgs.nixlore.dev>
-References: <386450@nixpkgs.nixlore.dev> <386450.rc1981001943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Wed, 05 Mar 2025 12:53:54 +0000
+Message-ID: <386368.r2661021839@nixpkgs.nixlore.dev>
+In-Reply-To: <386368@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386450#discussion_r1981332839
-X-GitHub-Login: tjkeller-xyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#pullrequestreview-2661021839
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -231,8 +231,9 @@
->  
->  - The NVIDIA driver no longer defaults to the proprietary kernel module with versions >= 560. You will need to manually set `hardware.nvidia.open` to select the proprietary or open modules.
->  
-> -- The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
-> -  All users are strongly encouraged to switch to the generic `modesetting` driver (the default one) whenever possible, for more information see the manual chapter on [Intel Graphics](#sec-x11--graphics-cards-intel) and issue [#342763](https://github.com/NixOS/nixpkgs/issues/342763).
-> +- ~~The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
+Approved.
 
-This is fixed. My bad. Thanks
+Python code, bootspec stuff and initrd secrets need reviewing from someone who knows more about them. Otherwise looks good to me, trying to set up a semi-automated testing environment for myself but I'm having issues with `nixos-rebuild build-vm-with-bootloader` on my device (freezes when building the disk image, issue not related to this PR) so I haven't tested BIOS, i686 or aarch64. I'll comment when I can confirm these work. In the meantime, testing on real hardware would be appreciated.
+
+Reviewed-by: lzcunt <lzcunt@users.noreply.github.com>

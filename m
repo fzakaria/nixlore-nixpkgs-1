@@ -1,17 +1,15 @@
-From: "svobot" <svobot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nautilus: Can't open files
-Date: Wed, 05 Mar 2025 13:50:08 +0000
-Message-ID: <379277.c2701003232@nixpkgs.nixlore.dev>
-In-Reply-To: <379277@nixpkgs.nixlore.dev>
-References: <379277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python313Packages.thinqconnect: 1.0.3 -> 1.0.4
+Date: Wed, 05 Mar 2025 19:39:30 +0000
+Message-ID: <379526.c2701895765@nixpkgs.nixlore.dev>
+In-Reply-To: <379526@nixpkgs.nixlore.dev>
+References: <379526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379277#issuecomment-2701003232
-X-GitHub-Login: svobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379526#issuecomment-2701895765
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. Adding `exec ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd PATH` to my `wayland.windowManager.sway.extraConfig` fixes the issue. (Using `XDG_DATA_DIRS` didn't work.)
-
-I guess knowing what broke will remain a mystery.
+included in https://github.com/NixOS/nixpkgs/pull/386461

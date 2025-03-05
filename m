@@ -1,19 +1,31 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: switch to openexr_3
-Date: Wed, 05 Mar 2025 16:14:18 +0000
-Message-ID: <375774.c2701416958@nixpkgs.nixlore.dev>
-In-Reply-To: <375774@nixpkgs.nixlore.dev>
-References: <375774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: 2025.01.13 -> 2025.02.14
+Date: Wed, 05 Mar 2025 21:24:22 +0000
+Message-ID: <375644.c2702112002@nixpkgs.nixlore.dev>
+In-Reply-To: <375644@nixpkgs.nixlore.dev>
+References: <375644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375774#issuecomment-2701416958
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375644#issuecomment-2702112002
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I've added an external file for wolfram to my store, and then the set of failing packages is not the same 😅 
+## `nixpkgs-review` result
 
-I guess it's as good as it'll get!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@SuperSandro2000 do you think we can merge this?
+Command: `nixpkgs-review pr 375644`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- imgui
+- imgui.lib
+- imnodes
+- imnodes.dev
+- implot
+- vcpkg

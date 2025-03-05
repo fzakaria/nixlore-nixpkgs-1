@@ -1,52 +1,55 @@
-From: "nyukuru" <nyukuru@users.noreply.github.com>
+From: "nyukuru" <nicholasod@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.lackluster-nvim: init at 2024-12-29
-Date: Wed, 05 Mar 2025 17:45:23 +0000
-Message-ID: <387347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.lackluster-nvim: init at 2024-12-29
+Date: Wed, 05 Mar 2025 17:45:24 +0000
+Message-ID: <387347.patch.3321bb6c544e@nixpkgs.nixlore.dev>
+In-Reply-To: <387347@nixpkgs.nixlore.dev>
+References: <387347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387347/commits/3321bb6c544ebbea2550f178cea7f276cde968e2
 X-GitHub-Login: nyukuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Initialize lackluster.nvim plugin, a customizable neovim colorscheme.
-
-- This commit was made with
-```bash
-nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "slugbyte/lackluster.nvim"'
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387347
-base-commit: 8a605d3c6149276623699da16a5a790d2cee2f4b
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 417ac9211472..fcfd7988e6b0 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6401,6 +6401,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  lackluster-nvim = buildVimPlugin {
++    pname = "lackluster.nvim";
++    version = "2024-12-29";
++    src = fetchFromGitHub {
++      owner = "slugbyte";
++      repo = "lackluster.nvim";
++      rev = "662fba7e6719b7afc155076385c00d79290bc347";
++      sha256 = "1jp02km6hmryb9g36z239qkv34hmjx0hbwmg2ns1aq7cqzy1m5x1";
++    };
++    meta.homepage = "https://github.com/slugbyte/lackluster.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   lalrpop-vim = buildVimPlugin {
+     pname = "lalrpop.vim";
+     version = "2017-11-22";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 3f9b9da1386a..d39bb1fe6a6a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -490,6 +490,7 @@ https://github.com/frabjous/knap/,HEAD,
+ https://github.com/b3nj5m1n/kommentary/,,
+ https://github.com/udalov/kotlin-vim/,,
+ https://github.com/mistweaverco/kulala.nvim/,HEAD,
++https://github.com/slugbyte/lackluster.nvim/,HEAD,
+ https://github.com/qnighy/lalrpop.vim/,,
+ https://github.com/Wansmer/langmapper.nvim/,HEAD,
+ https://github.com/sk1418/last256/,,

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.guidata: skip crashing tests on darwin
-Date: Wed, 05 Mar 2025 07:16:53 +0000
-Message-ID: <387050.merged.1741159013@nixpkgs.nixlore.dev>
-In-Reply-To: <387050@nixpkgs.nixlore.dev>
-References: <387050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.pannotator: fixed build
+Date: Wed, 05 Mar 2025 07:43:17 +0000
+Message-ID: <386796.merged.1741160597@nixpkgs.nixlore.dev>
+In-Reply-To: <386796@nixpkgs.nixlore.dev>
+References: <386796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387050
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386796
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8833b8d6619fd6cac7b88dd177205d6eb5042b5b.
+Merged into r-updates as 436ae2302418ccc590b9e858915565c986f4b900.

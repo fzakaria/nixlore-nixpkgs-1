@@ -1,47 +1,74 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] countryguess: init at 0-unstable-2025-03-04
-Date: Wed, 05 Mar 2025 04:42:55 +0000
-Message-ID: <387174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] countryguess: init at 0-unstable-2025-03-04
+Date: Wed, 05 Mar 2025 04:42:56 +0000
+Message-ID: <387174.patch.b5377afcbb36@nixpkgs.nixlore.dev>
+In-Reply-To: <387174@nixpkgs.nixlore.dev>
+References: <387174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387174/commits/b5377afcbb36f81f0d90157d203fd6eb8627e1b8
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Related https://github.com/NixOS/nixpkgs/issues/380688
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/co/countryguess/package.nix | 48 ++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/co/countryguess/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387174
-base-commit: 5d9b5431f967007b3952c057fc92af49a4c5f3b2
+diff --git a/pkgs/by-name/co/countryguess/package.nix b/pkgs/by-name/co/countryguess/package.nix
+new file mode 100644
+index 000000000000..22cf4135f4db
+--- /dev/null
++++ b/pkgs/by-name/co/countryguess/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  makeWrapper,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "countryguess";
++  version = "0-unstable-2025-03-04";
++  # upstream pyproject.toml is nonsense. Copied from another project
++  # without customizing it for this project.
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "swarbler";
++    repo = "countryguess";
++    rev = "28f45231bc3d8bedeb7d1b51d56ca1b56796ff8c";
++    hash = "sha256-S/fy94aRoVI2CvICrviQ2ZgVESWYLuREb5mwsfXL6Hc=";
++  };
++
++  dependencies = with python3Packages; [
++    art
++    colorama
++  ];
++
++  # upstream python file lacks shebang
++  postPatch = ''
++    echo '#!/usr/bin/env python3' | cat - countryguess.py > temp && mv temp countryguess.py
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm744 countryguess.py $out/bin/countryguess
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Guess the 193 U.N. recognised countries";
++    homepage = "https://github.com/swarbler/countryguess";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    mainProgram = "countryguess";
++  };
++}

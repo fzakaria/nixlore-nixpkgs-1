@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ha-mqtt-discoverable-cli: 0.16.4.1 -> 0.18.0
-Date: Wed, 05 Mar 2025 11:25:13 +0000
-Message-ID: <387152.r2660801882@nixpkgs.nixlore.dev>
-In-Reply-To: <387152@nixpkgs.nixlore.dev>
-References: <387152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Enable systemd-firstboot
+Date: Wed, 05 Mar 2025 11:26:08 +0000
+Message-ID: <387265.rc1981208625@nixpkgs.nixlore.dev>
+In-Reply-To: <387265.patch.7f3f0fafcd7c@nixpkgs.nixlore.dev>
+References: <387265@nixpkgs.nixlore.dev> <387265.patch.7f3f0fafcd7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387152#pullrequestreview-2660801882
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387265#discussion_r1981208625
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -108,8 +108,7 @@
+>    withDocumentation ? true,
+>    withEfi ? stdenv.hostPlatform.isEfi,
+>    withFido2 ? true,
+> -  # conflicts with the NixOS /etc management
+> -  withFirstboot ? false,
+> +  withFirstboot ? true,
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+So that comment was wrong? If so please explain (in the commit message).

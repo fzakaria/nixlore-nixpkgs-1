@@ -1,12 +1,12 @@
 From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizinc: 2.8.7 -> 2.9.0
-Date: Tue, 04 Mar 2025 21:54:44 +0000
-Message-ID: <381150.c2699028489@nixpkgs.nixlore.dev>
-In-Reply-To: <381150@nixpkgs.nixlore.dev>
-References: <381150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ubi_reader: 0.8.9 -> 0.8.10
+Date: Wed, 05 Mar 2025 00:18:01 +0000
+Message-ID: <381211.c2699327625@nixpkgs.nixlore.dev>
+In-Reply-To: <381211@nixpkgs.nixlore.dev>
+References: <381211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381150#issuecomment-2699028489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381211#issuecomment-2699327625
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +16,61 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 381150`
+Command: `nixpkgs-review pr 381211`
 
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13663497318
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13663488238
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 10 packages built:
 
-- minizinc
-- minizincide
+- binwalk
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- garble
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- ubi_reader
+- ubi_reader.dist
+- unblob
+- unblob.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- minizinc
-- minizincide
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- ubi_reader
+- ubi_reader.dist
+- unblob
+- unblob.dist
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :x: 1 package failed to build:
 
-- minizinc
-- minizincide
+- ghidra-extensions.ghidraninja-ghidra-scripts
+
+  :white_check_mark: 5 packages built:
+
+- binwalk
+- ubi_reader
+- ubi_reader.dist
+- unblob
+- unblob.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- minizinc
-- minizincide
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- ubi_reader
+- ubi_reader.dist
+- unblob
+- unblob.dist

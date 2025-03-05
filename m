@@ -1,27 +1,19 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Wed, 05 Mar 2025 19:12:18 +0000
-Message-ID: <386368.rc1982047769@nixpkgs.nixlore.dev>
-In-Reply-To: <386368.rc1981935990@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev> <386368.rc1981935990@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_code-cursor_0.45.11_=E2=86=92_0.46.8?=
+Date: Wed, 05 Mar 2025 19:39:12 +0000
+Message-ID: <386176.c2701895180@nixpkgs.nixlore.dev>
+In-Reply-To: <386176@nixpkgs.nixlore.dev>
+References: <386176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1982047769
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386176#issuecomment-2701895180
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-> @@ -0,0 +1,407 @@
-> [...]
-> +    return BootSpec(
-> +        **bootjson['org.nixos.bootspec.v1'],
-> +        specialisations=specialisations,
-> +    )
-> +
-> +
-> +def config_entry(levels: int, bootspec: BootSpec, label: str, time: str) -> str:
-> +    entry = '/' * levels + label + '\n'
+I tried an update today and we can't get past 0.45.14. The problem is they've changed the route we've used for downloads. (We had to reverse-engineer access to the downloads and new release discovery).
 
-nope
+I've sent an email into support to see if I can regain access to what we need. Until then, we won't be able to update.
+
+P.S. Apparently, they're still using todesktop.com and [just generated a new cert](https://www.reddit.com/r/cursor/comments/1iyjiwo/has_there_been_a_recent_change_in_ownership_of/). That probably changed the UID in the todesktop download URL.

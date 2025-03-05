@@ -1,19 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
-Date: Wed, 05 Mar 2025 13:16:53 +0000
-Message-ID: <387173.c2700904498@nixpkgs.nixlore.dev>
-In-Reply-To: <387173@nixpkgs.nixlore.dev>
-References: <387173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
+Date: Wed, 05 Mar 2025 13:18:03 +0000
+Message-ID: <387274.rc1981378811@nixpkgs.nixlore.dev>
+In-Reply-To: <387274.rc1981368460@nixpkgs.nixlore.dev>
+References: <387274@nixpkgs.nixlore.dev> <387274.rc1981368460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#issuecomment-2700904498
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387274#discussion_r1981378811
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixosTests.docker-tools-nix-shell
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -644,6 +644,7 @@ in {
+>    matter-server = handleTest ./matter-server.nix {};
+>    matomo = runTest ./matomo.nix;
+>    matrix-appservice-irc = runTest ./matrix/appservice-irc.nix;
+> +  matrix-authentication-service = handleTest ./matrix/matrix-authentication-service.nix {};
 
-@commiterate Could you add a test case in `nixos/tests/docker-tools-nix-shell.nix` for the behavior you depend on?
-
-cc author @infinisil for review
+Thanks, done.

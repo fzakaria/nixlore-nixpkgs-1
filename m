@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.403 -> 0.0.405
-Date: Wed, 05 Mar 2025 16:22:55 +0000
-Message-ID: <387178.c2701440139@nixpkgs.nixlore.dev>
-In-Reply-To: <387178@nixpkgs.nixlore.dev>
-References: <387178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: 2.0.1 -> 2.1.1
+Date: Wed, 05 Mar 2025 16:28:42 +0000
+Message-ID: <387217.rc1981767284@nixpkgs.nixlore.dev>
+In-Reply-To: <387217.patch.166585287555@nixpkgs.nixlore.dev>
+References: <387217@nixpkgs.nixlore.dev> <387217.patch.166585287555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387178#issuecomment-2701440139
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217#discussion_r1981767284
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
+> @@ -136,6 +131,11 @@ buildPythonPackage rec {
+>      "test_env_system_packages_are_relative_to_lib"
+>      "test_install_warning_corrupt_root"
+>      "test_project_plugins_are_installed_in_project_folder"
+> +    # https://github.com/python-poetry/poetry/pull/9939
+> +    # The PR is outdated and the test are failing, so disable it for now
+
+I rebased the PR.

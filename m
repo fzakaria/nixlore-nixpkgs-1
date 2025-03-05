@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.29.2.4915 -> 1.30.2.4939
-Date: Tue, 04 Mar 2025 13:52:19 +0000
-Message-ID: <377156.c2697674842@nixpkgs.nixlore.dev>
-In-Reply-To: <377156@nixpkgs.nixlore.dev>
-References: <377156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] megasync: 5.6.1.0 -> 5.7.1.0
+Date: Wed, 05 Mar 2025 01:52:36 +0000
+Message-ID: <377302.c2699531369@nixpkgs.nixlore.dev>
+In-Reply-To: <377302@nixpkgs.nixlore.dev>
+References: <377302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377156#issuecomment-2697674842
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377302#issuecomment-2699531369
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Section 2 of the [license](https://github.com/meganz/MEGAsync/blob/master/LICENCE.md) allows "non-commercial distribution." 
+Section 1 says:
+> “non-commercial distribution” means distribution of the code or any compilation of the code, or of any other application or program containing the code or any compilation of the code, where such distribution is not intended for or directed towards commercial advantage or monetary compensation.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-377156-to-release-24.11 origin/release-24.11
-cd .worktree/backport-377156-to-release-24.11
-git switch --create backport-377156-to-release-24.11
-git cherry-pick -x 67ead92f4a53625a8afbead0107a6139c4f668b6
-```
+Is it possible that the license could be switched to `unfreeRedistributable`? I'm not sure if this is also strong enough to allow distribution from the official binary cache, is there anyone who could confidently make this decision?

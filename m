@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.ha-mqtt-discoverable: 0.16.4 -> 0.18.0
-Date: Wed, 05 Mar 2025 07:26:37 +0000
-Message-ID: <387209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pybrowsers: 0.6.0 -> 0.7.0
+Date: Wed, 05 Mar 2025 07:26:45 +0000
+Message-ID: <387210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387210
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/unixorn/ha-mqtt-discoverable/compare/refs/tags/v0.16.4...v0.18.0
+Diff: https://github.com/roniemartinez/browsers/compare/refs/tags/0.6.0...0.7.0
 
-Changelog: https://github.com/unixorn/ha-mqtt-discoverable/releases/tag/v0.18.0
+Changelog: https://github.com/roniemartinez/browsers/releases/tag/0.7.0
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/387209
-base-commit: 62ed28eab0e6bf5116bfe52c529aec9c1cd30709
+GitHub: https://github.com/NixOS/nixpkgs/pull/387210
+base-commit: 8833b8d6619fd6cac7b88dd177205d6eb5042b5b

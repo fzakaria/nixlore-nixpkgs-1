@@ -1,31 +1,36 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mangohud: use `--replace-fail`
-Date: Wed, 05 Mar 2025 14:47:45 +0000
-Message-ID: <387311.patch.390370750451@nixpkgs.nixlore.dev>
-In-Reply-To: <387311@nixpkgs.nixlore.dev>
-References: <387311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] dotnet: add 10.0 preview.1 packages
+Date: Wed, 05 Mar 2025 14:47:51 +0000
+Message-ID: <387303.c2701158800@nixpkgs.nixlore.dev>
+In-Reply-To: <387303@nixpkgs.nixlore.dev>
+References: <387303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387311/commits/3903707504514b2cfa7c3bad5429e56fe3c7fb46
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387303#issuecomment-2701158800
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/mangohud/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-index 16c09eaac462..d491698cc40f 100644
---- a/pkgs/tools/graphics/mangohud/default.nix
-+++ b/pkgs/tools/graphics/mangohud/default.nix
-@@ -217,7 +217,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # layer under the same name.
-     lib.optionalString (layerPlatform != null) ''
-       substituteInPlace $out/share/vulkan/implicit_layer.d/MangoHud.${layerPlatform}.json \
--        --replace "VK_LAYER_MANGOHUD_overlay" "VK_LAYER_MANGOHUD_overlay_${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+        --replace-fail "VK_LAYER_MANGOHUD_overlay" "VK_LAYER_MANGOHUD_overlay_${toString stdenv.hostPlatform.parsed.cpu.bits}"
-     ''
-     + ''
-       # Add OpenGL driver and libXNVCtrl paths to RUNPATH to support NVIDIA cards
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387303`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0)
+- dotnet-runtime_10 (dotnetCorePackages.runtime_10_0)
+- dotnet-sdk_10 (dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0_1xx)
+- dotnetCorePackages.dotnet_10.aspnetcore
+- dotnetCorePackages.dotnet_10.aspnetcore.man
+- dotnetCorePackages.dotnet_10.runtime
+- dotnetCorePackages.dotnet_10.runtime.man
+- dotnetCorePackages.dotnet_10.sdk
+- dotnetCorePackages.dotnet_10.sdk.man
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man

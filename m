@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openpace: init at 1.1.3
-Date: Wed, 05 Mar 2025 04:50:54 +0000
-Message-ID: <386287.r2659878359@nixpkgs.nixlore.dev>
-In-Reply-To: <386287@nixpkgs.nixlore.dev>
-References: <386287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.illixion.vscode-vibrancy-continued: init at 1.1.44
+Date: Wed, 05 Mar 2025 06:57:51 +0000
+Message-ID: <386350.c2700037735@nixpkgs.nixlore.dev>
+In-Reply-To: <386350@nixpkgs.nixlore.dev>
+References: <386350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386287#pullrequestreview-2659878359
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386350#issuecomment-2700037735
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Please add the extension in alphabetical order.
+
+How do I sort it in alphabetical order again? Would I have to do it manually by going through each extension name?

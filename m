@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kuzu, python3Packages.kuzu: init at 0.9.0
-Date: Wed, 05 Mar 2025 15:46:10 +0000
-Message-ID: <386879.c2701338889@nixpkgs.nixlore.dev>
-In-Reply-To: <386879@nixpkgs.nixlore.dev>
-References: <386879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spral: 2025.01.08 -> 2025.05.20
+Date: Wed, 05 Mar 2025 16:30:35 +0000
+Message-ID: <386858.r2661712057@nixpkgs.nixlore.dev>
+In-Reply-To: <386858@nixpkgs.nixlore.dev>
+References: <386858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386879#issuecomment-2701338889
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386858#pullrequestreview-2661712057
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5263
+seems to be breaking ipopt on darwin

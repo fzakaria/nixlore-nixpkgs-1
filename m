@@ -1,15 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdparanoia: Fix build for FreeBSD
-Date: Wed, 05 Mar 2025 19:42:01 +0000
-Message-ID: <387243.c2701900562@nixpkgs.nixlore.dev>
-In-Reply-To: <387243@nixpkgs.nixlore.dev>
-References: <387243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: 2.0.1 -> 2.1.1
+Date: Wed, 05 Mar 2025 19:44:14 +0000
+Message-ID: <387217.c2701904877@nixpkgs.nixlore.dev>
+In-Reply-To: <387217@nixpkgs.nixlore.dev>
+References: <387217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387243#issuecomment-2701900562
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217#issuecomment-2701904877
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased to staging.
+> @dotlambda I've added patch from main branch to poetry-plugin-export, because the tests were failing.
+
+That should be done in a separate commit.

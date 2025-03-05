@@ -1,78 +1,87 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.duration-parser: init at 1.0.1
-Date: Wed, 05 Mar 2025 20:30:09 +0000
-Message-ID: <387392.patch.30ad414f5281@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.deezer-python-async: init at 0.3.0
+Date: Wed, 05 Mar 2025 20:30:10 +0000
+Message-ID: <387392.patch.b5930cb68f5c@nixpkgs.nixlore.dev>
 In-Reply-To: <387392@nixpkgs.nixlore.dev>
 References: <387392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387392/commits/30ad414f52814b97168246f2befee144e09f6726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387392/commits/b5930cb68f5c37383a892307cf4c3b26c6dbbc34
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../duration-parser/default.nix               | 39 +++++++++++++++++++
+ .../deezer-python-async/default.nix           | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/duration-parser/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deezer-python-async/default.nix
 
-diff --git a/pkgs/development/python-modules/duration-parser/default.nix b/pkgs/development/python-modules/duration-parser/default.nix
+diff --git a/pkgs/development/python-modules/deezer-python-async/default.nix b/pkgs/development/python-modules/deezer-python-async/default.nix
 new file mode 100644
-index 000000000000..9d8eb744024e
+index 000000000000..b9be379b016e
 --- /dev/null
-+++ b/pkgs/development/python-modules/duration-parser/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/deezer-python-async/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  aiohttp,
++  asyncio-throttle,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "duration-parser";
-+  version = "1.0.1";
++  pname = "deezer-python-async";
++  version = "0.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "adriansahlman";
-+    repo = "duration-parser";
++    owner = "music-assistant";
++    repo = "deezer-python-async";
 +    tag = "v${version}";
-+    hash = "sha256-Vn3H2JEMrJ6b/7eNG+h9tG5QzslGvaV3sunM7UO9Bok=";
++    hash = "sha256-uuAB+SC/ECG50ox/6Bi+94bAt+YZokeQChpDQUAK+zc=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    poetry-core
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  dependencies = [
++    aiohttp
++    asyncio-throttle
 +  ];
++
++  doCheck = false; # requires access to the deezer api
 +
 +  pythonImportsCheck = [
-+    "duration_parser"
++    "deezer"
 +  ];
 +
 +  meta = {
-+    description = "A minimal duration parser written in python";
-+    homepage = "https://github.com/adriansahlman/duration-parser";
++    description = "Deezer client for python *but async";
++    homepage = "https://github.com/music-assistant/deezer-python-async";
++    changelog = "https://github.com/music-assistant/deezer-python-async/blob/${src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1033c0c9b275..5b2ff1f206f4 100644
+index 5b2ff1f206f4..000ba7645a60 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4036,6 +4036,8 @@ self: super: with self; {
+@@ -3194,6 +3194,8 @@ self: super: with self; {
  
-   duo-client = callPackage ../development/python-modules/duo-client { };
+   deezer-python = callPackage ../development/python-modules/deezer-python { };
  
-+  duration-parser = callPackage ../development/python-modules/duration-parser { };
++  deezer-python-async = callPackage ../development/python-modules/deezer-python-async { };
 +
-   durationpy = callPackage ../development/python-modules/durationpy { };
+   defang = callPackage ../development/python-modules/defang { };
  
-   durus = callPackage ../development/python-modules/durus {  };
+   defcon = callPackage ../development/python-modules/defcon { };

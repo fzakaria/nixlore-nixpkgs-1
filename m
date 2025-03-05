@@ -1,19 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: disable notmuch by default
-Date: Wed, 05 Mar 2025 22:29:36 +0000
-Message-ID: <387406.r2662648742@nixpkgs.nixlore.dev>
-In-Reply-To: <387406@nixpkgs.nixlore.dev>
-References: <387406@nixpkgs.nixlore.dev>
+Subject: Re: aider-chat: missing `/help` (among others?)
+Date: Wed, 05 Mar 2025 22:29:47 +0000
+Message-ID: <387315.c2702223866@nixpkgs.nixlore.dev>
+In-Reply-To: <387315@nixpkgs.nixlore.dev>
+References: <387315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387406#pullrequestreview-2662648742
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387315#issuecomment-2702223866
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for coming by and taking the time to post !
 
-The diff LGTM but I would wait a bit for another review from a maintainer because I personally don't use this.
+At first glance this looks like we need to add an optional depedency attribute of help.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Would you know where to start ?
+
+There are other optional dependencies in the package , its a matter of checking what is needed in the original upstream requirements.
+
+If you need more precisions, feel free to ask !
+
+If you dont have time , no worries at all, ill pick this up when i have free cycles .

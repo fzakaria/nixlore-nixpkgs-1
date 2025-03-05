@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.nutpie: 0.13.4 -> 0.14.2
-Date: Wed, 05 Mar 2025 23:09:20 +0000
-Message-ID: <387320.rc1982314593@nixpkgs.nixlore.dev>
-In-Reply-To: <387320.rc1982254901@nixpkgs.nixlore.dev>
-References: <387320@nixpkgs.nixlore.dev> <387320.rc1982254901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyperspeedcube: use fetchCargoVendor & 1.0.7 -> 1.0.12
+Date: Wed, 05 Mar 2025 23:11:17 +0000
+Message-ID: <387424.rc1982316151@nixpkgs.nixlore.dev>
+In-Reply-To: <387424.rc1982310874@nixpkgs.nixlore.dev>
+References: <387424@nixpkgs.nixlore.dev> <387424.rc1982310874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387320#discussion_r1982314593
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387424#discussion_r1982316151
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paramax/default.nix b/pkgs/development/python-modules/paramax/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/by-name/hy/hyperspeedcube/package.nix b/pkgs/by-name/hy/hyperspeedcube/package.nix
+> @@ -41,20 +41,18 @@
 > [...]
-> +  pname = "paramax";
-> +  version = "0.0.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "danielward27";
-> +    repo = "paramax";
-> +    rev = "v${version}";
+> -    lockFile = ./Cargo.lock;
+> -    outputHashes = {
+> -      "key-names-1.5.1" = "sha256-ZO3mlCoUHCaMnxD2vQno6GNx0+JmwZ8OiqpyveiVfvc=";
+> -    };
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit pname version src;
+> +    hash = "sha256-ebjkEWYeeXHuKQzqbMe8+zVol2vPyLiu7ke5Ng7gbs8=";
+>    };
 
-Oops, fixed. Also in `flowjax`.
+thanks. adjusted as well.

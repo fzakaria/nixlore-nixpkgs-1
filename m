@@ -1,27 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web,desktop}: use yarnConfigHook
-Date: Wed, 05 Mar 2025 20:33:52 +0000
-Message-ID: <387319.c2702003359@nixpkgs.nixlore.dev>
-In-Reply-To: <387319@nixpkgs.nixlore.dev>
-References: <387319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.awa: 0.4.0 -> 0.5.0
+Date: Wed, 05 Mar 2025 20:34:34 +0000
+Message-ID: <387341.r2662426951@nixpkgs.nixlore.dev>
+In-Reply-To: <387341@nixpkgs.nixlore.dev>
+References: <387341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387319#issuecomment-2702003359
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387341#pullrequestreview-2662426951
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387319`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
+That’s harassing.

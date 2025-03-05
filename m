@@ -1,19 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.7.9 -> 2.7.10
-Date: Wed, 05 Mar 2025 16:46:11 +0000
-Message-ID: <387184.r2661755477@nixpkgs.nixlore.dev>
-In-Reply-To: <387184@nixpkgs.nixlore.dev>
-References: <387184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp: 11.23.1 -> 11.24.0
+Date: Wed, 05 Mar 2025 16:47:38 +0000
+Message-ID: <387250.r2661759330@nixpkgs.nixlore.dev>
+In-Reply-To: <387250@nixpkgs.nixlore.dev>
+References: <387250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387184#pullrequestreview-2661755477
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387250#pullrequestreview-2661759330
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Can't test the darwin changes, but everything seems to work!
+![Screenshot of about page](https://scrumplex.rocks/img/1741193231_Ohhoh0.png)
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

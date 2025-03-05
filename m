@@ -1,88 +1,48 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mealie: 2.6.0 -> 2.7.1
-Date: Wed, 05 Mar 2025 16:41:12 +0000
-Message-ID: <387327.patch.034a3c9835c1@nixpkgs.nixlore.dev>
-In-Reply-To: <387327@nixpkgs.nixlore.dev>
-References: <387327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obsidian: 1.8.7 -> 1.8.9
+Date: Wed, 05 Mar 2025 16:42:29 +0000
+Message-ID: <387328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387327/commits/034a3c9835c18c7ee8fa756612c295b69311812a
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387328
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mealie/0000_openai_1.63.0.patch | 13 -------------
- pkgs/by-name/me/mealie/package.nix              | 17 ++++++++---------
- 2 files changed, 8 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/by-name/me/mealie/0000_openai_1.63.0.patch
+https://obsidian.md/changelog/2025-03-05-desktop-v1.8.9/
+note that the link in their [github release](https://github.com/obsidianmd/obsidian-releases/releases/tag/v1.8.9) is incorrect
 
-diff --git a/pkgs/by-name/me/mealie/0000_openai_1.63.0.patch b/pkgs/by-name/me/mealie/0000_openai_1.63.0.patch
-deleted file mode 100644
-index 3d6489dcf2d0..000000000000
---- a/pkgs/by-name/me/mealie/0000_openai_1.63.0.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/mealie/services/openai/openai.py b/mealie/services/openai/openai.py
--index 09c391d5..5d74d930 100644
----- a/mealie/services/openai/openai.py
--+++ b/mealie/services/openai/openai.py
--@@ -7,7 +7,7 @@ from pathlib import Path
-- from textwrap import dedent
-- 
-- from openai import NOT_GIVEN, AsyncOpenAI
---from openai.resources.chat.completions import ChatCompletion
--+from openai.types.chat import ChatCompletion
-- from pydantic import BaseModel, field_validator
-- 
-- from mealie.core.config import get_app_settings
-diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index 5d0c08933aae..29cdd1213523 100644
---- a/pkgs/by-name/me/mealie/package.nix
-+++ b/pkgs/by-name/me/mealie/package.nix
-@@ -7,15 +7,16 @@
-   nixosTests,
-   python3Packages,
-   writeShellScript,
-+  nix-update-script,
- }:
- 
- let
--  version = "2.6.0";
-+  version = "2.7.1";
-   src = fetchFromGitHub {
-     owner = "mealie-recipes";
-     repo = "mealie";
-     tag = "v${version}";
--    hash = "sha256-txkHCQ/xTakPXXFki161jNOKwAH9p9z1hCNEEkbqQtM=";
-+    hash = "sha256-nN8AuSzxHjIDKc8rGN+O2/vlzkH/A5LAr4aoAlOTLlk=";
-   };
- 
-   frontend = callPackage (import ./mealie-frontend.nix src version) { };
-@@ -55,11 +56,6 @@ pythonpkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = true;
- 
--  patches = [
--      # compatibility with openai 1.63.0
--      ./0000_openai_1.63.0.patch
--  ];
--
-   dependencies = with pythonpkgs; [
-     aiofiles
-     alembic
-@@ -141,8 +137,11 @@ pythonpkgs.buildPythonApplication rec {
-     "tests/unit_tests/test_security.py"
-   ];
- 
--  passthru.tests = {
--    inherit (nixosTests) mealie;
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      inherit (nixosTests) mealie;
-+    };
-   };
- 
-   meta = with lib; {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387328
+base-commit: 5ca7fffe87d042042f1961a24c64da4579b9ecc4

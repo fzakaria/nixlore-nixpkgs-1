@@ -1,22 +1,19 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.minired: mark as broken
-Date: Wed, 05 Mar 2025 19:12:11 +0000
-Message-ID: <386806.rc1982047643@nixpkgs.nixlore.dev>
-In-Reply-To: <386806.rc1981306849@nixpkgs.nixlore.dev>
-References: <386806@nixpkgs.nixlore.dev> <386806.rc1981306849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 7.1 -> 7.1.1
+Date: Wed, 05 Mar 2025 19:22:13 +0000
+Message-ID: <386577.r2662268271@nixpkgs.nixlore.dev>
+In-Reply-To: <386577@nixpkgs.nixlore.dev>
+References: <386577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386806#discussion_r1982047643
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386577#pullrequestreview-2662268271
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -985,6 +985,7 @@ let
->      "HiveR"
->  
->      # Impure network access during build
-> +    "minired" # is also marked as deprecated on CRAN
+Approved.
 
-done
+Would be nice if the commits could be squashed, but if not, we can also just squash merge, otherwise this looks good to me.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

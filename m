@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "BlueskyFR" <BlueskyFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/light: add minBrightness option
-Date: Wed, 05 Mar 2025 08:56:57 +0000
-Message-ID: <386182.rc1980965639@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 09:03:04 +0000
+Message-ID: <386182.rc1980976971@nixpkgs.nixlore.dev>
 In-Reply-To: <386182.rc1980256861@nixpkgs.nixlore.dev>
 References: <386182@nixpkgs.nixlore.dev> <386182.rc1980256861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386182#discussion_r1980965639
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386182#discussion_r1980976971
+X-GitHub-Login: BlueskyFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +            # -N is used to ensure that value >= minBrightness
 > +            command = "${light} -N ${minBrightness} && ${light} -U ${step}";
 
-> numbers.between means either int or float, and 0 <= value <= 100
-
-Where do you see this in the documentation?
+In Nix the documentation is often the source code 😂
+https://github.com/NixOS/nixpkgs/blob/master/lib%2Ftypes.nix#L431-L443

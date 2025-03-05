@@ -1,27 +1,17 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] actual-server: 25.1.0 -> 25.3.1; adapt to git repo restructuring
-Date: Wed, 05 Mar 2025 10:58:15 +0000
-Message-ID: <386680.rc1981168722@nixpkgs.nixlore.dev>
-In-Reply-To: <386680.rc1977330347@nixpkgs.nixlore.dev>
-References: <386680@nixpkgs.nixlore.dev> <386680.rc1977330347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woke: init at 0.19.0
+Date: Wed, 05 Mar 2025 11:16:58 +0000
+Message-ID: <386750.r2660783105@nixpkgs.nixlore.dev>
+In-Reply-To: <386750@nixpkgs.nixlore.dev>
+References: <386750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386680#discussion_r1981168722
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386750#pullrequestreview-2660783105
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -77,10 +77,10 @@ let
-> [...]
-> -        x86_64-linux = "sha256-N31aAAkznncKlygyeH5A3TrnOinXVz7CTQ8/G4QX6hY=";
-> -        aarch64-linux = "sha256-j7BFAKXi+TKIlmHBjbx6rwaKuAo6gnOlv6FV8rnlld0=";
-> -        aarch64-darwin = "sha256-YpUQYOLJHYxWuE6ToLFkXWEloAau9bLBvdbpNh8jRZQ=";
-> -        x86_64-darwin = "sha256-AioO82Y6mK0blSQRhhZZtWmduUcYwyVAewcXEVClJUg=";
-> +        x86_64-linux = "sha256-me0v+RuoleOKFRyJ7iyLTKRnV2Cz2Q1MLc/SE2sSSH8=";
-> +        aarch64-linux = "sha256-djE2lt/o/7kd7ci2TW3mhjSptD3etChbvtdbiWqp/wo=";
-> +        aarch64-darwin = "";
-> +        x86_64-darwin = "";
+Approved.
 
-Ah indeed. Thank you. The values are now filled.
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

@@ -1,37 +1,35 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xrsh: init at 0.143
-Date: Wed, 05 Mar 2025 07:37:54 +0000
-Message-ID: <375328.rc1980853354@nixpkgs.nixlore.dev>
-In-Reply-To: <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
-References: <375328@nixpkgs.nixlore.dev> <375328.patch.75507ec6f8c4@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 07:59:40 +0000
+Message-ID: <375328.c2700145509@nixpkgs.nixlore.dev>
+In-Reply-To: <375328@nixpkgs.nixlore.dev>
+References: <375328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#discussion_r1980853354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375328#issuecomment-2700145509
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xrsh/package.nix b/pkgs/by-name/xr/xrsh/package.nix
-> @@ -0,0 +1,65 @@
-> +{
-> +  stdenv,
-> +  fetchFromGitea,
-> +  makeWrapper,
-> +  writeShellApplication,
-> +  python3Packages,
-> +  lib,
-> +  unstableGitUpdater,
+@coderofsalvation 
 
-Alphabetical and logical ordering.
+I just tested the package
 
-```suggestion
-  lib,
-  stdenv,
-  fetchFromGitea,
-  makeWrapper,
-  unstableGitUpdater,
-  writeShellApplication,
+```
+nix-build -A xrsh
+/nix/store/9w46iwzjh37gawj2lmbx2rmq5z83bwlr-xrsh-0.143-unstable-2025-02-28
 
-  python3Packages,
+./result/bin/xrsh
+```
+
+App is loading in my Firefox browser, but doesn't allow me to type any character to select choice from
+
+```
+1) boot xrsh.iso Linux ❤️
+f) other awesome NLnet FOSS projects ❤️
+j) just give me an javascript-console in WebXR instantly
+k) connect a remote keyboard
+ 
+enter choice>
 ```

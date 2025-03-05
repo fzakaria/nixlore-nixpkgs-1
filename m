@@ -1,15 +1,15 @@
-From: "GKHWB" <GKHWB@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: 1.1.2 -> 1.1.3
-Date: Tue, 04 Mar 2025 23:38:02 +0000
-Message-ID: <386419.closed.1741131482@nixpkgs.nixlore.dev>
-In-Reply-To: <386419@nixpkgs.nixlore.dev>
-References: <386419@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/direwolf
+Date: Wed, 05 Mar 2025 00:13:17 +0000
+Message-ID: <386286.c2699321961@nixpkgs.nixlore.dev>
+In-Reply-To: <386286@nixpkgs.nixlore.dev>
+References: <386286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386419
-X-GitHub-Login: GKHWB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386286#issuecomment-2699321961
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It looks like there are [some other](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=services.*.instances) modules that solve the problem of supporting multiple service instances by providing a `instances` option that's an attribute set used to generate multiple service units, so that might be a good approach.

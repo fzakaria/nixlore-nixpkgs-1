@@ -1,56 +1,49 @@
-From: "Manuel Hutter" <manuel@hutter.io>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3status-rust: Make "notmuch" support optional
-Date: Wed, 05 Mar 2025 14:01:34 +0000
-Message-ID: <387302.patch.bf90882e7577@nixpkgs.nixlore.dev>
-In-Reply-To: <387302@nixpkgs.nixlore.dev>
-References: <387302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] dotnet: add 10.0 preview.1 packages
+Date: Wed, 05 Mar 2025 14:03:59 +0000
+Message-ID: <387303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387302/commits/bf90882e7577e4d55aea3a69cf0d44ccfa8578d5
-X-GitHub-Login: mhutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387303
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabling the "notmuch" feature pulls in a bunch of additional
-dependencies, which might not be desirable.
+Backport of #385259
 
-Signed-off-by: Manuel Hutter <manuel@hutter.io>
+Cc: @NixOS/dotnet
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../window-managers/i3/status-rust.nix             | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
-index 273a5900dde4..c652ddda6c23 100644
---- a/pkgs/applications/window-managers/i3/status-rust.nix
-+++ b/pkgs/applications/window-managers/i3/status-rust.nix
-@@ -13,6 +13,7 @@
- , iproute2
- , pipewire
- , withICUCalendar ? false
-+, withNotmuch ? true
- , withPipewire ? true
- }:
- 
-@@ -33,15 +34,14 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config makeWrapper ]
-     ++ (lib.optionals withPipewire [ rustPlatform.bindgenHook ]);
- 
--  buildInputs = [ dbus libpulseaudio notmuch openssl lm_sensors ]
-+  buildInputs = [ dbus libpulseaudio openssl lm_sensors ]
-+    ++ (lib.optionals withNotmuch [ notmuch ])
-     ++ (lib.optionals withPipewire [ pipewire ]);
- 
--  buildFeatures = [
--    "notmuch"
--    "maildir"
--    "pulseaudio"
--  ] ++ (lib.optionals withICUCalendar [ "icu_calendar" ])
--  ++ (lib.optionals withPipewire [ "pipewire" ]);
-+  buildFeatures = [ "maildir" "pulseaudio" ]
-+    ++ (lib.optionals withICUCalendar [ "icu_calendar" ])
-+    ++ (lib.optionals withNotmuch [ "notmuch" ])
-+    ++ (lib.optionals withPipewire [ "pipewire" ]);
- 
-   prePatch = ''
-     substituteInPlace src/util.rs \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387303
+base-commit: bb1b98cea759f3739d88b1a6a0d379d61aaf5573

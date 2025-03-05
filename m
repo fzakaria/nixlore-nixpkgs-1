@@ -1,49 +1,49 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/types: check paths in pathWith with hasStorePathPrefix
-Date: Wed, 05 Mar 2025 14:05:20 +0000
-Message-ID: <387304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/path: properly handle /. in hasStorePathPrefix
+Date: Wed, 05 Mar 2025 14:05:21 +0000
+Message-ID: <387304.patch.bf790d1a7fff@nixpkgs.nixlore.dev>
+In-Reply-To: <387304@nixpkgs.nixlore.dev>
+References: <387304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387304/commits/bf790d1a7fffcfd5c6a92711179d644119128a61
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This permits usage of content‐addressed derivations and has the added benefit of checking normalised paths.
-
-We could as an alternative introduce a function to check if a string is a store path _prefix_ that works directly on strings, without producing a temporary path.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/path/default.nix    | 2 +-
+ lib/path/tests/unit.nix | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387304
-base-commit: b179a7a07f9d69237ec60982983ebf4d1a5e02ff
+diff --git a/lib/path/default.nix b/lib/path/default.nix
+index be559eadf182..1284bed94bb0 100644
+--- a/lib/path/default.nix
++++ b/lib/path/default.nix
+@@ -165,7 +165,7 @@ let
+     # This is a workaround for https://github.com/NixOS/nix/issues/12361 which
+     # was needed during the experimental phase of ca-derivations and should be
+     # removed once the issue has been resolved.
+-    || match "[0-9a-z]{52}" (head components) != null;
++    || components != [ ] && match "[0-9a-z]{52}" (head components) != null;
+ 
+ in
+ # No rec! Add dependencies on this file at the top.
+diff --git a/lib/path/tests/unit.nix b/lib/path/tests/unit.nix
+index a52b4f44e51d..fa2e004e9c3a 100644
+--- a/lib/path/tests/unit.nix
++++ b/lib/path/tests/unit.nix
+@@ -110,6 +110,12 @@ let
+       expected = false;
+     };
+ 
++    # Root path (empty path components list)
++    testHasStorePathPrefixRoot = {
++      expr = hasStorePathPrefix /.;
++      expected = false;
++    };
++
+     testHasStorePathPrefixExample1 = {
+       expr = hasStorePathPrefix (storeDirPath + "/nvl9ic0pj1fpyln3zaqrf4cclbqdfn1j-foo/bar/baz");
+       expected = true;

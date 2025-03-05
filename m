@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: init at 2.139.1
-Date: Wed, 05 Mar 2025 16:33:37 +0000
-Message-ID: <383390.merged.1741192417@nixpkgs.nixlore.dev>
-In-Reply-To: <383390@nixpkgs.nixlore.dev>
-References: <383390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libjaylink: Rework package and init module
+Date: Wed, 05 Mar 2025 17:19:09 +0000
+Message-ID: <383510.c2701588089@nixpkgs.nixlore.dev>
+In-Reply-To: <383510@nixpkgs.nixlore.dev>
+References: <383510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383390
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510#issuecomment-2701588089
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 304e9bd027442d0081cf26846f9a8832c6d80612.
+> @bjornfor Do you want me to do anything else?
+
+I guess I was waiting for a response to https://github.com/NixOS/nixpkgs/pull/383510#issuecomment-2673768408?

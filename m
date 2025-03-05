@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.cfn-lint: 1.22.5 -> 1.27.0
-Date: Wed, 05 Mar 2025 20:33:25 +0000
-Message-ID: <387391.merged.1741206805@nixpkgs.nixlore.dev>
-In-Reply-To: <387391@nixpkgs.nixlore.dev>
-References: <387391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: use yarnConfigHook
+Date: Wed, 05 Mar 2025 20:33:52 +0000
+Message-ID: <387319.c2702003359@nixpkgs.nixlore.dev>
+In-Reply-To: <387319@nixpkgs.nixlore.dev>
+References: <387319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387391
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387319#issuecomment-2702003359
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as cdc2f3df6a535b01ff4bef906b0a556fb046f5ac.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387319`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- element-desktop
+- element-web (element-web-unwrapped)

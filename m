@@ -1,19 +1,15 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 7.1 -> 7.1.1
-Date: Wed, 05 Mar 2025 19:52:52 +0000
-Message-ID: <386577.c2701922145@nixpkgs.nixlore.dev>
-In-Reply-To: <386577@nixpkgs.nixlore.dev>
-References: <386577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_21.0.0-unstable-2025-02-23_?= =?utf-8?q?->_21.0.0-unstable-2025-=E2=80=A6?=
+Date: Wed, 05 Mar 2025 19:57:29 +0000
+Message-ID: <386602.merged.1741204649@nixpkgs.nixlore.dev>
+In-Reply-To: <386602@nixpkgs.nixlore.dev>
+References: <386602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386577#issuecomment-2701922145
-X-GitHub-Login: nmouha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386602
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your approval, @jopejoe1!
-
-I was wondering if this pull request should get the "severity: security" label?
-
-(It patches a CVE that has been acknowledged by the FFmpeg project team.)
+Merged into master as 4d293acdbf8f5bd2fcab848106c32f91ec0ba7dd.

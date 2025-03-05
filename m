@@ -1,39 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Wed, 05 Mar 2025 04:42:52 +0000
-Message-ID: <386368.rc1980679670@nixpkgs.nixlore.dev>
-In-Reply-To: <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev> <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guesswidth: init at 0.4.0
+Date: Wed, 05 Mar 2025 04:44:26 +0000
+Message-ID: <386322.c2699806055@nixpkgs.nixlore.dev>
+In-Reply-To: <386322@nixpkgs.nixlore.dev>
+References: <386322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1980679670
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386322#issuecomment-2699806055
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-> @@ -0,0 +1,191 @@
-> [...]
-> +  meta.maintainers = with lib.maintainers; [
-> +    lzcunt
-> +    phip1611
-> +    programmerlexi
-> +  ];
-> +
-> +  options.boot.loader.limine = {
-> +    enable = lib.mkEnableOption "Whether to enable the Limine bootloader.";
+## `nixpkgs-review` result
 
-```suggestion
-    enable = lib.mkEnableOption "Limine bootloader";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Without this patch:
+Command: `nixpkgs-review pr 386322`
 
-![image](https://github.com/user-attachments/assets/bdd23b50-50e4-4751-a252-43682522fa2e)
+---
+### `aarch64-darwin`
 
-Also I would recommend building NixOS manual and checking the options.html in `$out/share/doc/`.
+  :white_check_mark: 1 package built:
 
-```bash
-nix build .#htmlDocs.nixosManual.x86_64-linux --print-out-paths
-```
+- guesswidth

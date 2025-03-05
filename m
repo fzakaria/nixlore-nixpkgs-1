@@ -1,17 +1,17 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alire:_2.0.2_=E2=86=92_2.1.0?=
-Date: Wed, 05 Mar 2025 05:04:37 +0000
-Message-ID: <386989.r2659903895@nixpkgs.nixlore.dev>
-In-Reply-To: <386989@nixpkgs.nixlore.dev>
-References: <386989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woke: init at 0.19.0
+Date: Wed, 05 Mar 2025 05:17:31 +0000
+Message-ID: <386750.c2699869691@nixpkgs.nixlore.dev>
+In-Reply-To: <386750@nixpkgs.nixlore.dev>
+References: <386750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386989#pullrequestreview-2659903895
-X-GitHub-Login: atalii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386750#issuecomment-2699869691
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also there is a file called docs in $out/bin. Intentional?
 
-Reviewed-by: atalii <atalii@users.noreply.github.com>
+Nope, it wasn't. Thanks for catching that!

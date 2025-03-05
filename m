@@ -1,32 +1,19 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk 1.3.1 -> 1.3.8
-Date: Wed, 05 Mar 2025 11:23:05 +0000
-Message-ID: <387034.r2660796833@nixpkgs.nixlore.dev>
-In-Reply-To: <387034@nixpkgs.nixlore.dev>
-References: <387034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] mangojuice: 0.8.1 -> 0.8.2
+Date: Wed, 05 Mar 2025 11:25:13 +0000
+Message-ID: <386734.c2700638278@nixpkgs.nixlore.dev>
+In-Reply-To: <386734@nixpkgs.nixlore.dev>
+References: <386734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387034#pullrequestreview-2660796833
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386734#issuecomment-2700638278
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can confirm it's not in 0.8.1 on 1d2fe0135f360c970aee1d57a53f816f3c9bddae, so I don't think it's a regression. Might be a good idea to hold off on any bumps though until it's fixed (hopefully) soon in master
 
-Does start.
+I'll leave it up to you though
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387034`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rustdesk
-
-Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
+Edit: https://github.com/NixOS/nixpkgs/pull/387287

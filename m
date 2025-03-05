@@ -1,27 +1,20 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmware-manager: use fetchCargoVendor
-Date: Wed, 05 Mar 2025 23:15:18 +0000
-Message-ID: <387426.rc1982319250@nixpkgs.nixlore.dev>
-In-Reply-To: <387426.patch.7a6115076d20@nixpkgs.nixlore.dev>
-References: <387426@nixpkgs.nixlore.dev> <387426.patch.7a6115076d20@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] edukai: 4.0 -> 5.0
+Date: Wed, 05 Mar 2025 23:15:39 +0000
+Message-ID: <387437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387426#discussion_r1982319250
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387437
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firmware-manager/package.nix b/pkgs/by-name/fi/firmware-manager/package.nix
-> @@ -23,13 +23,8 @@ stdenv.mkDerivation rec {
-> [...]
-> -    lockFile = ./Cargo.lock;
-> -    outputHashes = {
-> -      "ecflash-0.1.0" = "sha256-W613wbW54R65/rs6oiPAH/qov2OVEjMMszpUJdX4TxI=";
-> -      "system76-firmware-1.0.51" = "sha256-+GPz7uKygGnFUptQEGYWkEdHgxBc65kLZqpwZqtwets=";
-> -    };
-> -  };
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-LooE5jU4G1QHYTa/sB95W6VJs7lY7sjHI9scUaZRmq4=";
+Bot-based backport to `release-24.11`, triggered by a label in #382315.
 
-I don't think this works with `mkDerivation`, but not sure though
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387437
+base-commit: a460ab30fd58e9b723b14cd5fa124e03d4a903c6

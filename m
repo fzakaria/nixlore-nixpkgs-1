@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pyfronius: 0.7.3 -> 0.7.5
-Date: Wed, 05 Mar 2025 01:42:19 +0000
-Message-ID: <387147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pyfronius: 0.7.3 -> 0.7.5
+Date: Wed, 05 Mar 2025 01:42:20 +0000
+Message-ID: <387147.patch.eae9c56b072b@nixpkgs.nixlore.dev>
+In-Reply-To: <387147@nixpkgs.nixlore.dev>
+References: <387147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387147/commits/eae9c56b072b48a245aaa027eb1332926bd2d933
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,61 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/nielstron/pyfronius/compare/refs/tags/release-0.7.3...0.7.5
 
 Changelog: https://github.com/nielstron/pyfronius/releases/tag/0.7.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyfronius/default.nix         | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387147
-base-commit: d471c11dd15859b2d19445f8cb5909ccd02ccc16
+diff --git a/pkgs/development/python-modules/pyfronius/default.nix b/pkgs/development/python-modules/pyfronius/default.nix
+index b9d1d7ffb3c3..01d22fb7be14 100644
+--- a/pkgs/development/python-modules/pyfronius/default.nix
++++ b/pkgs/development/python-modules/pyfronius/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   aiohttp,
++  aiounittest,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
+@@ -10,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyfronius";
+-  version = "0.7.3";
++  version = "0.7.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,25 +19,26 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "nielstron";
+     repo = "pyfronius";
+-    tag = "release-${version}";
+-    hash = "sha256-7GtY/6uuLe7K9T7xMVt2ytpA6MKVWnyEoLtA5dSMiH4=";
++    tag = version;
++    hash = "sha256-dwqFT6UuXYTTaJxDTe5sH8FJxANw6pJakOadHplBFog=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [ aiohttp ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    aiounittest
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "pyfronius" ];
+ 
+   meta = with lib; {
+     description = "Python module to communicate with Fronius Symo";
+     homepage = "https://github.com/nielstron/pyfronius";
+-    changelog = "https://github.com/nielstron/pyfronius/releases/tag/release-${version}";
++    changelog = "https://github.com/nielstron/pyfronius/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+-    # https://github.com/nielstron/pyfronius/issues/18
+-    broken = versionAtLeast aiohttp.version "3.10.1";
+   };
+ }

@@ -1,21 +1,29 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] youtube-tui: use fetchCargoVendor & 0.8.0 -> 0.8.1
-Date: Wed, 05 Mar 2025 23:52:01 +0000
-Message-ID: <387438.r2662750826@nixpkgs.nixlore.dev>
-In-Reply-To: <387438@nixpkgs.nixlore.dev>
-References: <387438@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 23:53:27 +0000
+Message-ID: <387438.rc1982347191@nixpkgs.nixlore.dev>
+In-Reply-To: <387438.rc1982342749@nixpkgs.nixlore.dev>
+References: <387438@nixpkgs.nixlore.dev> <387438.rc1982342749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387438#pullrequestreview-2662750826
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387438#discussion_r1982347191
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/youtube-tui/default.nix b/pkgs/applications/video/youtube-tui/default.nix
+> @@ -17,21 +17,17 @@
+> [...]
+>    pname = "youtube-tui";
+> -  version = "0.8.0";
+> +  version = "0.8.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Siriusmart";
+>      repo = "youtube-tui";
+>      rev = "v${version}";
 
-Message for 3b93286 is misspelled :-)
+> Wow when was that added? Nixpkgs changes so fast 👀
 
-Thanks
-
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Quite recently, in #362692

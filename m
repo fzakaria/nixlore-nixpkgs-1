@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todesk: bind tmpfs on /opt/todesk
-Date: Wed, 05 Mar 2025 11:38:48 +0000
-Message-ID: <383023.c2700683307@nixpkgs.nixlore.dev>
-In-Reply-To: <383023@nixpkgs.nixlore.dev>
-References: <383023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ragenix: init at 0-unstable-2024-09-19
+Date: Wed, 05 Mar 2025 15:17:49 +0000
+Message-ID: <383042.rc1981615271@nixpkgs.nixlore.dev>
+In-Reply-To: <383042.rc1979821490@nixpkgs.nixlore.dev>
+References: <383042@nixpkgs.nixlore.dev> <383042.rc1979821490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383023#issuecomment-2700683307
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383042#discussion_r1981615271
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #387275
+> diff --git a/pkgs/by-name/ra/ragenix/package.nix b/pkgs/by-name/ra/ragenix/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  postInstall = ''
+> +    set -euo pipefail
+> +
+> +    # Provide a symlink from `agenix` to `ragenix` for compat
+> +    ln -sr "$out/bin/ragenix" "$out/bin/agenix"
+> +
+> +    # Stdout of build.rs
+> +    buildOut=$(grep -m 1 -Rl 'RAGENIX_COMPLETIONS_BASH=/' target/ | head -n 1)
+
+Then we keep it. Not to terrible.

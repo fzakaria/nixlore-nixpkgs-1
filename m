@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ParsaNobahari" <ParsaNobahari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opa-envoy-plugin: 1.1.0-envoy-1 -> 1.2.0-envoy-2
-Date: Wed, 05 Mar 2025 19:53:07 +0000
-Message-ID: <387373.patch.41f990cb8295@nixpkgs.nixlore.dev>
-In-Reply-To: <387373@nixpkgs.nixlore.dev>
-References: <387373@nixpkgs.nixlore.dev>
+Subject: Package request: Cromite
+Date: Wed, 05 Mar 2025 19:53:27 +0000
+Message-ID: <387374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387373/commits/41f990cb8295fd9c3e2cb609ff7cdef616e372ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387374
+X-GitHub-Login: ParsaNobahari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opa-envoy-plugin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/op/opa-envoy-plugin/package.nix b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-index 07df9758c624..cce97e930864 100644
---- a/pkgs/by-name/op/opa-envoy-plugin/package.nix
-+++ b/pkgs/by-name/op/opa-envoy-plugin/package.nix
-@@ -14,13 +14,13 @@ assert
- 
- buildGoModule rec {
-   pname = "opa-envoy-plugin";
--  version = "1.1.0-envoy-1";
-+  version = "1.2.0-envoy-2";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa-envoy-plugin";
-     tag = "v${version}";
--    hash = "sha256-IGB3m3xXZnDs8Vb38MYnS01yt/Nk3jHiPn+QjrPIfuQ=";
-+    hash = "sha256-b3JaPd435VgLEMpkK79CkLGTvQmZpi8Eavj0ybPrBcs=";
-   };
- 
-   vendorHash = null;
+Cromite a Bromite fork with ad blocking and privacy enhancements; take back your browser! 
+
+### Upstream homepage
+
+https://www.cromite.org/
+
+### Source URL
+
+https://github.com/uazo/cromite
+
+### License
+
+GPL-3.0 license 
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387374

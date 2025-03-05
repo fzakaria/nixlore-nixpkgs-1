@@ -1,17 +1,26 @@
-From: "rummik" <rummik@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] godot_4{,-mono}: 4.3-stable -> 4.4-stable
-Date: Wed, 05 Mar 2025 14:06:53 +0000
-Message-ID: <387031.c2701049489@nixpkgs.nixlore.dev>
-In-Reply-To: <387031@nixpkgs.nixlore.dev>
-References: <387031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.225.0 -> 1.226.0
+Date: Wed, 05 Mar 2025 14:15:07 +0000
+Message-ID: <386988.c2701070655@nixpkgs.nixlore.dev>
+In-Reply-To: <386988@nixpkgs.nixlore.dev>
+References: <386988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387031#issuecomment-2701049489
-X-GitHub-Login: rummik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386988#issuecomment-2701070655
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe `godot_4-export-templates` is supposed to be updated in tandem with `godot_4`, as it references `godot_4.version` in its construction 
+## `nixpkgs-review` result
 
-In 24.11 it looks like `pixelorama` is the only package that depends on `godot_4-export-templates`, and that version of Pixelorama breaks with Godot 4.4's templates
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386988`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-tools

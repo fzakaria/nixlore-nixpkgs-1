@@ -1,49 +1,74 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flaresolverr: fix startup issue by disabling GPU acceleration
-Date: Wed, 05 Mar 2025 07:54:40 +0000
-Message-ID: <387225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flaresolverr: fix startup issue by disabling GPU acceleration
+Date: Wed, 05 Mar 2025 07:54:41 +0000
+Message-ID: <387225.patch.992ce001c3e8@nixpkgs.nixlore.dev>
+In-Reply-To: <387225@nixpkgs.nixlore.dev>
+References: <387225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387225/commits/992ce001c3e8a7280c9dd5a6fdcc46f8168830bb
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm able to use `flaresolverr` after wrapping chromium with `--disable-gpu` flag.
-
-Fix #332776
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flaresolverr/package.nix | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387225
-base-commit: e7de44d62a13ba9e45ea5586912d1af16533ec59
+diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
+index 85b2d93857c1..7dfda97b46f7 100644
+--- a/pkgs/by-name/fl/flaresolverr/package.nix
++++ b/pkgs/by-name/fl/flaresolverr/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+ 
+   makeWrapper,
++  runCommand,
+ 
+   chromium,
+   python3,
+@@ -29,6 +30,20 @@ let
+       websockets
+     ]
+   );
++
++  chromium-wrapped =
++    runCommand "chromium-wrapped"
++      {
++        nativeBuildInputs = [ makeWrapper ];
++        meta.mainProgram = "chromium";
++      }
++      ''
++        mkdir -p $out/bin
++        makeWrapper \
++          ${chromium}/bin/chromium \
++          $out/bin/chromium \
++          --add-flags "--disable-gpu"
++      '';
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flaresolverr";
+@@ -52,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace src/utils.py \
+       --replace-fail \
+         'CHROME_EXE_PATH = None' \
+-        'CHROME_EXE_PATH = "${lib.getExe chromium}"' \
++        'CHROME_EXE_PATH = "${lib.getExe chromium-wrapped}"' \
+       --replace-fail \
+         'PATCHED_DRIVER_PATH = None' \
+         'PATCHED_DRIVER_PATH = "${lib.getExe undetected-chromedriver}"'
+@@ -77,9 +92,10 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/FlareSolverr/FlareSolverr/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     mainProgram = "flaresolverr";
+-    maintainers = with maintainers; [ paveloom ];
++    maintainers = with maintainers; [
++      paveloom
++      xddxdd
++    ];
+     inherit (undetected-chromedriver.meta) platforms;
+-    # See https://github.com/NixOS/nixpkgs/issues/332776
+-    broken = true;
+   };
+ })

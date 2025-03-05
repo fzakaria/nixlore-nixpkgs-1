@@ -1,37 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/44] rPackages.metahdep: fix build
-Date: Wed, 05 Mar 2025 21:37:54 +0000
-Message-ID: <387412.patch.4c5b9debbd9d@nixpkgs.nixlore.dev>
-In-Reply-To: <387412@nixpkgs.nixlore.dev>
-References: <387412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 1.0.1 -> 1.1.0
+Date: Wed, 05 Mar 2025 21:38:17 +0000
+Message-ID: <387398.r2662553229@nixpkgs.nixlore.dev>
+In-Reply-To: <387398@nixpkgs.nixlore.dev>
+References: <387398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387412/commits/4c5b9debbd9d49201e2b876dc006e46cb82be11a
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387398#pullrequestreview-2662553229
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 890112c4d635..b9a4d05f7eee 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1330,6 +1330,14 @@ let
-       '';
-     });
- 
-+    metahdep = old.metahdep.overrideAttrs (attrs: {
-+      env = (attrs.env or { }) // {
-+        # Avoid incompatible pointer type error
-+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -Wno-int-conversion";
-+      };
-+    });
-+
-+
-     ModelMetrics = old.ModelMetrics.overrideAttrs (attrs: {
-       env = (attrs.env or { }) // {
-         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + lib.optionalString stdenv.hostPlatform.isDarwin " -fopenmp";
+Reviewed-by: yuyuyureka <yuyuyureka@users.noreply.github.com>

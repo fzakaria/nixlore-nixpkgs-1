@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unwritten style guides should be written
-Date: Wed, 05 Mar 2025 02:10:53 +0000
-Message-ID: <387072.c2699566849@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 02:13:42 +0000
+Message-ID: <387072.c2699569966@nixpkgs.nixlore.dev>
 In-Reply-To: <387072@nixpkgs.nixlore.dev>
 References: <387072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-2699566849
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-2699569966
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, to be clear I agree with the substance of most of the suggestions I see, I just want them to be documented and (if possible) automated. 
+> There are other values for a package like readability, maintainability, updateability or overrideability. Disregarding anything that doesn't produce a different result as low-value is very short sighted. Fun fact: meta or passthru don't influence the output at all but eg: meta ends up on the search page so its content is valued differently.
 
-I don't know you personally or how you are writing texts and where you are putting emphasis. I usually do it by talking a lot about something, so what I wrote most is the important bit and usually by the mid of the text my point is clear. Before that comment your standing wasn't obvious to me, since it were just a few short sentences under limitations. I am probably burned from writing ADRs where limitations are just the counter arguments you desperately trying to find especially when they don't exist. 😅
+I don't think the intent is to *disregard* these comments - rather, it's about improving the contributor's experience. If someone's first contribution is met with a ton of nitpicks around a relatively simple version bump, they won't leave with a very positive impression. Future PRs can always be created for these nitpicks- but rather than dumping all of these jobs on the contributor, we can automate these processes and create a better feedback loop between contributors and committers, that makes the contributor more likely to return in the future.

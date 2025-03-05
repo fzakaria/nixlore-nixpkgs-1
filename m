@@ -1,19 +1,33 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tytools: 0.9.8 -> 0.9.9
-Date: Wed, 05 Mar 2025 11:00:09 +0000
-Message-ID: <385393.c2700579295@nixpkgs.nixlore.dev>
-In-Reply-To: <385393@nixpkgs.nixlore.dev>
-References: <385393@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 11:03:13 +0000
+Message-ID: <385393.rc1981175967@nixpkgs.nixlore.dev>
+In-Reply-To: <385393.patch.c14ca4ae7f94@nixpkgs.nixlore.dev>
+References: <385393@nixpkgs.nixlore.dev> <385393.patch.c14ca4ae7f94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385393#issuecomment-2700579295
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385393#discussion_r1981175967
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made the requested changes (including the contentious `with lib;` one).
+> diff --git a/pkgs/development/embedded/tytools/default.nix b/pkgs/development/embedded/tytools/default.nix
+> @@ -5,34 +5,58 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "Koromix";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-MKhh0ooDZI1Ks8vVuPRiHhpOqStetGaAhE2ulvBstxA=";
+> +    repo = "rygel";
+> +    tag = "tytools/${version}";
+> +    sha256 = "sha256-nQZaNYOTkx79UC0RHencKIQFSYUnQ9resdmmWTmgQxA=";
 
-I tested by copying the final patch onto nixos-24.11 and flashing a board with `tyUploader`.
+Optional:
 
-While I wholly agree with the sentiments expressed in #387072, I don't really have enough of a stake in nixpkgs to have an opinion on this, so I just made the requested change here to end the discussion in this PR.  I personally hope the discussion reaches a consensus on the other PR and a style guide is published.
+```suggestion
+    hash = "sha256-nQZaNYOTkx79UC0RHencKIQFSYUnQ9resdmmWTmgQxA=";
+```
+
+Disclaimer: Yeah I know that it should be done automatically in `nixpkgs`, but since we don't have the tool to do it and that this line has been modified, as a maintainer, I have to notify it. And this is optional, so, it's a nice to have, but not blocking for proceeding further.

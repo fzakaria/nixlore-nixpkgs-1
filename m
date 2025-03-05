@@ -1,236 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.keras: 3.8.0 -> 3.9.0
-Date: Wed, 05 Mar 2025 14:00:54 +0000
-Message-ID: <387270.c2701032225@nixpkgs.nixlore.dev>
-In-Reply-To: <387270@nixpkgs.nixlore.dev>
-References: <387270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: Make "notmuch" support optional
+Date: Wed, 05 Mar 2025 14:01:33 +0000
+Message-ID: <387302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387270#issuecomment-2701032225
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387302
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Enabling the "notmuch" feature pulls in a bunch of additional dependencies, which might not be desirable.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This PR exposes the `withNotmuch` option (defaulting to `true` for backwards-compatibility), allowing users to build i3status-rust without `notmuch` support.
 
-Command: `nixpkgs-review pr 387270`
+## Things done
 
----
-### `x86_64-linux`
-
-  :fast_forward: 10 packages marked as broken and skipped:
-
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.objax
-- python312Packages.objax.dist
-- python312Packages.oryx
-- python312Packages.oryx.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :white_check_mark: 62 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
-- python312Packages.tf2onnx
-- python312Packages.tf2onnx.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 10 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.objax
-- python312Packages.objax.dist
-- python312Packages.oryx
-- python312Packages.oryx.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :white_check_mark: 62 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
-- python312Packages.tf2onnx
-- python312Packages.tf2onnx.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :fast_forward: 10 packages marked as broken and skipped:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.objax
-- python312Packages.objax.dist
-- python312Packages.oryx
-- python312Packages.oryx.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :white_check_mark: 36 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
-- python312Packages.tf2onnx
-- python312Packages.tf2onnx.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/387302
+base-commit: 4f48368f11e7329735ab76d890f18f8d4be3f60f

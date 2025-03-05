@@ -1,78 +1,45 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ratman.dashboard: use yarnConfigHook
-Date: Wed, 05 Mar 2025 15:31:43 +0000
-Message-ID: <387317.patch.462a565261bd@nixpkgs.nixlore.dev>
-In-Reply-To: <387317@nixpkgs.nixlore.dev>
-References: <387317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab.assets: use yarnConfigHook
+Date: Wed, 05 Mar 2025 15:32:02 +0000
+Message-ID: <387318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387317/commits/462a565261bd22fe08e344ffd6782684d8069882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387318
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ratman/package.nix | 28 +++++-----------------------
- 1 file changed, 5 insertions(+), 23 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ra/ratman/package.nix b/pkgs/by-name/ra/ratman/package.nix
-index af18458d95f6..00561582016d 100644
---- a/pkgs/by-name/ra/ratman/package.nix
-+++ b/pkgs/by-name/ra/ratman/package.nix
-@@ -7,9 +7,9 @@
-   protobuf,
-   rustPlatform,
-   fetchYarnDeps,
--  fixup-yarn-lock,
-+  yarnConfigHook,
-+  yarnBuildHook,
-   stdenv,
--  yarn,
-   nodejs_20,
- }:
- 
-@@ -54,15 +54,15 @@ rustPlatform.buildRustPackage rec {
-     inherit version src;
-     sourceRoot = "${src.name}/ratman/dashboard";
- 
--    yarnDeps = fetchYarnDeps {
-+    yarnOfflineCache = fetchYarnDeps {
-       yarnLock = src + "/ratman/dashboard/yarn.lock";
-       sha256 = "sha256-pWjKL41r/bTvWv+5qCgCFVL9+o64BiV2/ISdLeKEOqE=";
-     };
- 
-     nativeBuildInputs = [
--      yarn
-       nodejs_20
--      fixup-yarn-lock
-+      yarnConfigHook
-+      yarnBuildHook
-     ];
- 
-     outputs = [
-@@ -70,24 +70,6 @@ rustPlatform.buildRustPackage rec {
-       "dist"
-     ];
- 
--    buildPhase = ''
--      # Yarn writes temporary files to $HOME. Copied from mkYarnModules.
--      export HOME=$NIX_BUILD_TOP/yarn_home
--
--      # Make yarn install packages from our offline cache, not the registry
--      yarn config --offline set yarn-offline-mirror ${yarnDeps}
--
--      # Fixup "resolved"-entries in yarn.lock to match our offline cache
--      fixup-yarn-lock yarn.lock
--
--      yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
--
--      patchShebangs node_modules/
--
--      # Build into `./dist/`, suppress formatting.
--      yarn --offline build | cat
--    '';
--
-     installPhase = ''
-       cp -R . $out
- 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387318
+base-commit: f6304d35e2d439ef9acb9a2435a8bfe8584377cc

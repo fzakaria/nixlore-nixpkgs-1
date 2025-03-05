@@ -1,35 +1,21 @@
-From: "kagehisa" <kagehisa@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbip-ssh: init at 0-unstable-2024-10-09
-Date: Wed, 05 Mar 2025 07:47:58 +0000
-Message-ID: <374864.rc1980865389@nixpkgs.nixlore.dev>
-In-Reply-To: <374864.rc1974427632@nixpkgs.nixlore.dev>
-References: <374864@nixpkgs.nixlore.dev> <374864.rc1974427632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.jaconv + python312Packages.macfsevents: fix data_files conflict
+Date: Wed, 05 Mar 2025 08:53:23 +0000
+Message-ID: <375046.c2700262307@nixpkgs.nixlore.dev>
+In-Reply-To: <375046@nixpkgs.nixlore.dev>
+References: <375046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374864#discussion_r1980865389
-X-GitHub-Login: kagehisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375046#issuecomment-2700262307
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usbip-ssh/package.nix b/pkgs/by-name/us/usbip-ssh/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "turistu";
-> +    repo = "usbip-ssh";
-> +    rev = "1b38f2d7854048bf6129ffe992f3c9caa630e377";
-> +    hash = "sha256-3kGGMlIMTXnBVLgsZijc0yLbyaZZSDf7lr46mg0viWw=";
-> +  };
-> +
+> LGTM.
+> 
+> I am not a darwin user so the last commit [6622fe2](https://github.com/NixOS/nixpkgs/commit/6622fe2ee092e43d996c1acca4acb4095a80221b) is a bit confusing for me. Can you explain?
 
-I patched the path with:
-```
-  postPatch = ''
-      substituteInPlace usbip-ssh --replace-fail "my \$SSH = 'ssh';" "my \$SSH = '${lib.getExe openssh}';"
-      substituteInPlace usbip-ssh --replace-fail "my \$PERL = 'perl';" "my \$PERL = '${lib.getExe perl}';"
-      substituteInPlace usbip-ssh --replace-fail "my \$modprobe = 'modprobe';" "my \$modprobe = '${lib.getExe' kmod "modprobe"}';"
-  '';
-```
-Unfortunately this results in a defective script. The path for the binaries need to be the same on client and server, therefore using the store path of the binaries that exist on the build host is not possible.
+Thanks for taking a look @Stunkymonkey! Concerning the last commit:
+
+A few months back, the Darwin `stdenv` (which was/is quite special) got a big overhaul, allowing to eliminate a lot of Darwin-specific code that was required before. This is also described in the corresponding [section in the manual](https://nixos.org/manual/nixpkgs/stable/#sec-darwin). Specifically [this](https://nixos.org/manual/nixpkgs/stable/#sec-darwin-legacy-frameworks) explains that references to `darwin.apple_sdk.frameworks` are now simple stubs doing nothing and can be deleted. Thus, one can find quite a few such cleanup commits at the moment (e.g., ebb139f).

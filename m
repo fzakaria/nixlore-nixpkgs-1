@@ -1,49 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.arcam-fmj: 1.8.0 -> 1.8.1
-Date: Wed, 05 Mar 2025 09:43:52 +0000
-Message-ID: <387248.patch.89228fed26cb@nixpkgs.nixlore.dev>
-In-Reply-To: <387248@nixpkgs.nixlore.dev>
-References: <387248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.11] python312Packages.ariadne: 0.23.0 -> 0.24
+Date: Wed, 05 Mar 2025 09:44:56 +0000
+Message-ID: <387249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387248/commits/89228fed26cb0272c157ed3954a3db354dea73a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387249
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arcam-fmj/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The build of python3.pkgs.ariadne is extremely flaky on nixos-24.11. Cherry-picking the update, since it fixes the flakiness of the tests (I suspect specifically [this commit](https://github.com/mirumee/ariadne/commit/146e7d71560f6256a0a42e15007e1ddb4a6c6848)).
 
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-index e7d6d11e9708..fb867ef1c71a 100644
---- a/pkgs/development/python-modules/arcam-fmj/default.nix
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "arcam-fmj";
--  version = "1.8.0";
-+  version = "1.8.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "elupus";
-     repo = "arcam_fmj";
-     tag = version;
--    hash = "sha256-G+TbZ95KiAunvzhpY6IRZy6xrBn4ceZwixZw37KB298=";
-+    hash = "sha256-sNV2k3cbQe60Jpq1J2T6TQAz+NEyLXvS97//vXJ17TM=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -65,7 +65,7 @@ buildPythonPackage rec {
-     description = "Python library for speaking to Arcam receivers";
-     mainProgram = "arcam-fmj";
-     homepage = "https://github.com/elupus/arcam_fmj";
--    changelog = "https://github.com/elupus/arcam_fmj/releases/tag/${version}";
-+    changelog = "https://github.com/elupus/arcam_fmj/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387249
+base-commit: 3362ec1102b3e5fceb3b708fe39eae99ad3ad2a3

@@ -1,17 +1,15 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflared: add option for cert.pem and use dynamic user
-Date: Wed, 05 Mar 2025 13:55:52 +0000
-Message-ID: <383499.c2701018630@nixpkgs.nixlore.dev>
-In-Reply-To: <383499@nixpkgs.nixlore.dev>
-References: <383499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libjaylink: Rework package and init module
+Date: Wed, 05 Mar 2025 15:08:08 +0000
+Message-ID: <383510.c2701215241@nixpkgs.nixlore.dev>
+In-Reply-To: <383510@nixpkgs.nixlore.dev>
+References: <383510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383499#issuecomment-2701018630
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510#issuecomment-2701215241
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not too familiar with refactoring modules with breaking changes (`mkRemovedOptionModule`), so it would be nice if some other maintainers/commiters checked it out.
-
-I asked on Matrix a week or so ago and was told there's no problem if it's on master/unstable. Either way I tried to make it fail loudly in this case, to avoid having the module build but then lead to issues starting the tunnel.
+@bjornfor Do you want me to do anything else?

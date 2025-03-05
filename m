@@ -1,12 +1,12 @@
 From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] orca-slicer: Don't show update dialog by default
-Date: Wed, 05 Mar 2025 23:14:42 +0000
-Message-ID: <378396.rc1982318779@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 23:16:00 +0000
+Message-ID: <378396.rc1982319798@nixpkgs.nixlore.dev>
 In-Reply-To: <378396.rc1982311662@nixpkgs.nixlore.dev>
 References: <378396@nixpkgs.nixlore.dev> <378396.rc1982311662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378396#discussion_r1982318779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378396#discussion_r1982319798
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "pr-7650-configurable-update-check.patch";
 > +      url = "https://github.com/SoftFever/OrcaSlicer/pull/7650.patch";
 
-Why?
+the /pull/ url is more clear whats going on

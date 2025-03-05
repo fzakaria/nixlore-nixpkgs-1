@@ -1,17 +1,15 @@
-From: "just1602" <just1602@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3status-rust: make notmuch optional
-Date: Wed, 05 Mar 2025 15:40:25 +0000
-Message-ID: <387062.c2701323525@nixpkgs.nixlore.dev>
-In-Reply-To: <387062@nixpkgs.nixlore.dev>
-References: <387062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: fix typo in runHook
+Date: Wed, 05 Mar 2025 15:41:23 +0000
+Message-ID: <387278.merged.1741189283@nixpkgs.nixlore.dev>
+In-Reply-To: <387278@nixpkgs.nixlore.dev>
+References: <387278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387062#issuecomment-2701323525
-X-GitHub-Login: just1602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387278
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol before #386738 got merged, every package that were relying on notmuch failed to build. This patch make it possible to disable notmuch support for people who don't use it or want to override neomutt attrs to make it build anyways even if notmuch doesn't build again.
-
-@mhutter beat me
+Merged into master as da2d09d8736e3c206c171558ae0f2e453cc4d0b1.

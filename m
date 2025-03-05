@@ -1,40 +1,77 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcu: 2025.001r -> 2025.001s
-Date: Wed, 05 Mar 2025 10:39:50 +0000
-Message-ID: <387261.patch.aca6eaec1087@nixpkgs.nixlore.dev>
-In-Reply-To: <387261@nixpkgs.nixlore.dev>
-References: <387261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django-js-asset: 3.1 -> 3.1.2
+Date: Wed, 05 Mar 2025 10:40:10 +0000
+Message-ID: <387255.c2700530668@nixpkgs.nixlore.dev>
+In-Reply-To: <387255@nixpkgs.nixlore.dev>
+References: <387255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387261/commits/aca6eaec1087a2f61a01d65dbc855501fa9e90f2
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387255#issuecomment-2700530668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rcu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 7722b1c8344f..a34559c31e47 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -20,7 +20,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "rcu";
--  version = "2025.001r";
-+  version = "2025.001s";
- 
-   format = "other";
- 
-@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
-     let
-       src-tarball = requireFile {
-         name = "rcu-d${version}-source.tar.gz";
--        hash = "sha256-3pTfe0ytcvLnO65S0Uqrv/IBoidpEIQXqkcIG354hUU=";
-+        hash = "sha256-QC9ieulYAmE9pwt1/eZmyI5MZfRV0f24Pe5oKtuXNok=";
-         url = "https://www.davisr.me/projects/rcu/";
-       };
-     in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387255`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- netbox_3_7
+- netbox_4_0
+- python312Packages.django-ckeditor
+- python312Packages.django-ckeditor.dist
+- python313Packages.django-ckeditor
+- python313Packages.django-ckeditor.dist
+
+  :white_check_mark: 43 packages built:
+
+- netbox (netbox_4_1)
+- python312Packages.django-js-asset
+- python312Packages.django-js-asset.dist
+- python312Packages.django-mptt
+- python312Packages.django-mptt.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python312Packages.strawberry-django
+- python312Packages.strawberry-django.dist
+- python313Packages.django-js-asset
+- python313Packages.django-js-asset.dist
+- python313Packages.django-mptt
+- python313Packages.django-mptt.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.strawberry-django
+- python313Packages.strawberry-django.dist

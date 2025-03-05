@@ -1,47 +1,232 @@
-From: "DavidPesticcio" <DavidPesticcio@users.noreply.github.com>
+From: "David Pesticcio" <david.pesticcio+github.com@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freac: fix codec support
-Date: Wed, 05 Mar 2025 02:46:19 +0000
-Message-ID: <387158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freac: fix codec support
+Date: Wed, 05 Mar 2025 02:46:20 +0000
+Message-ID: <387158.patch.e73c559af612@nixpkgs.nixlore.dev>
+In-Reply-To: <387158@nixpkgs.nixlore.dev>
+References: <387158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387158/commits/e73c559af612773cf47a6ac0b033f3b8459ae988
 X-GitHub-Login: DavidPesticcio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing freac codecs
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fr/freac/package.nix | 179 ++++++++++++++++++++++++++++--
+ 1 file changed, 170 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387158
-base-commit: 7259a5bcae38b243dfad12832f57dfa625cf53c2
+diff --git a/pkgs/by-name/fr/freac/package.nix b/pkgs/by-name/fr/freac/package.nix
+index ebbf7cbd2a29..e41d76899e76 100644
+--- a/pkgs/by-name/fr/freac/package.nix
++++ b/pkgs/by-name/fr/freac/package.nix
+@@ -3,39 +3,200 @@
+   stdenv,
+   fetchFromGitHub,
+ 
+-  boca,
+-  smooth,
++  boca, # Required for freac
++  smooth, # Required for boca
+   systemd,
+   wrapGAppsHook3,
++
++  curl,
++  gnome-icon-theme,
++  openssl,
++
++  # Codecs
++  # exhale # Missing from nixpkgs as of 2025/07/21 ?
++  faac, # free = false
++  faad2,
++  fdk_aac,
++  ffmpeg,
++  flac,
++  lame,
++  libcdio,
++  libcdio-paranoia,
++  # libcdrip, # Missing from nixpkgs as of 2025/07/21 ?
++  libogg,
++  libopus,
++  libsamplerate,
++  libsndfile,
++  libvorbis,
++  # mac, # Same APE codec as monkeysAudio ?
++  monkeysAudio,
++  mp4v2,
++  mpg123,
++  # musepack, # Missing from nixpkgs as of 2025/07/21 ? or libmpcdec ?
++  rnnoise,
++  rubberband,
++  speex,
++  wavpack,
+ }:
+ 
+-stdenv.mkDerivation rec {
++# NOTE: For more details on building fre:ac for Linux & MacOS visit the following URLs:
++#   https://github.com/enzo1982/freac/blob/master/.github/workflows/tools/build-appimage
++#   https://github.com/enzo1982/freac/blob/master/.github/workflows/tools/build-macos
++#   https://github.com/enzo1982/freac/blob/master/tools/build-codecs
++
++# TODO: Add freac_latest to to make continuous build version available
++# TODO: Instead of copying external libs into the package derivation, can we instead link them to the package somehow?
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "freac";
+   version = "1.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "enzo1982";
+     repo = "freac";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-bHoRxxhSM7ipRkiBG7hEa1Iw8Z3tOHQ/atngC/3X1a4=";
+   };
+ 
+-  buildInputs = [
+-    boca
+-    smooth
++  nativeBuildInputs = [
++    boca # Required for freac
++    smooth # Required for boca
+     systemd
+     wrapGAppsHook3
++
++    curl
++    gnome-icon-theme
++    openssl
+   ];
+ 
++  buildInputs = [
++    # exhale # 1.2.0 - https://gitlab.com/ecodis/exhale
++    faac # 1.30 - https://github.com/knik0/faac
++    faad2 # 2.10.0 - https://github.com/knik0/faad2
++    fdk_aac # 2.0.3 - https://sourceforge.net/projects/opencore-amr/files/fdk-aac
++    ffmpeg # 7.1 - https://ffmpeg.org/releases
++    flac # 1.4.3 - https://ftp.osuosl.org/pub/xiph/releases/flac
++    lame # 3.100 - https://sourceforge.net/projects/lame/files/lame
++    libcdio # 2.1.0 - https://ftp.gnu.org/gnu/libcdio/
++    libcdio-paranoia # 10.2+2.0.1 - https://ftp.gnu.org/gnu/libcdio
++    # libcdrip # 2.4a - http://cdrip.org/releases/
++    libogg # 1.3.5 - https://ftp.osuosl.org/pub/xiph/releases/ogg
++    libopus # 1.5.2 - https://ftp.osuosl.org/pub/xiph/releases/opus
++    libsamplerate # 0.2.2 - https://github.com/libsndfile/libsamplerate
++    libsndfile # 1.2.2 - https://github.com/libsndfile/libsndfile
++    libvorbis # 1.3.7 - https://ftp.osuosl.org/pub/xiph/releases/vorbis
++    # mac # 10.82 - https://freac.org/patches
++    monkeysAudio # 10.82 - https://freac.org/patches
++    mp4v2 # 2.1.3 - https://github.com/enzo1982/mp4v2
++    mpg123 # 32.9 - https://mpg123.org/download
++    # musepack # 4.75 - https://files.musepack.net/source
++    rnnoise # 9acc1e5 - https://codeload.github.com/xiph/rnnoise
++    rubberband # 1.8.2 - https://breakfastquay.com/files/releases
++    speex # 1.2.1 - https://ftp.osuosl.org/pub/xiph/releases/speex
++    wavpack # 5.7.0 -https://www.wavpack.com/
++  ];
++  # TODO: Conditionally include per platform/system deps.
++  # ++ (lib.optional stdenv.hostPlatform.isDarwin wavpack)
++
+   makeFlags = [
+     "prefix=$(out)"
++    # "config=release"
+   ];
+ 
++  # Note: Non-standard references to files by fre:ac requires following the structure as described in;
++  #       https://github.com/enzo1982/freac/blob/master/.github/workflows/tools/build-appimage
++  postBuild = ''
++    codecs=$out/bin/codecs
++    cmdline=$codecs/cmdline
++
++    mkdir -p $out/boca
++    mkdir -p $out/lang
++    mkdir -p $cmdline
++    mkdir -p $out/icons/gnome/32x32/status
++    mkdir -p $out/usr/share/applications
++    mkdir -p $out/usr/share/metainfo
++
++    ##########
++    # Install codecs
++    install -Dm 444 ${lib.getLib flac}/lib/libFLAC.so                 $codecs/FLAC.so
++    # install -Dm 444 $\{mac}/lib/libMAC.so                             $codecs/MAC.so
++    # install -Dm 444 $\{mac}/lib/libmac.so                             $codecs/MAC.so
++    install -Dm 444 ${faad2}/lib/libfaad.so                           $codecs/faad.so
++    install -Dm 444 ${fdk_aac}/lib/libfdk-aac.so                      $codecs/fdk-aac.so
++    install -Dm 444 ${lib.getLib lame}/lib/libmp3lame.so              $codecs/mp3lame.so
++    install -Dm 444 ${mp4v2}/lib/libmp4v2.so                          $codecs/mp4v2.so
++    install -Dm 444 ${mpg123}/lib/libmpg123.so                        $codecs/mpg123.so
++    install -Dm 444 ${libogg}/lib/libogg.so                           $codecs/ogg.so
++    install -Dm 444 ${libopus}/lib/libopus.so                         $codecs/opus.so
++    install -Dm 444 ${rnnoise}/lib/librnnoise.so                      $codecs/rnnoise.so
++    install -Dm 444 ${rubberband}/lib/librubberband.so                $codecs/rubberband.so
++    install -Dm 444 ${lib.getLib libsamplerate}/lib/libsamplerate.so  $codecs/samplerate.so
++    install -Dm 444 ${lib.getLib libsndfile}/lib/libsndfile.so        $codecs/sndfile.so
++    install -Dm 444 ${speex}/lib/libspeex.so                          $codecs/speex.so
++    install -Dm 444 ${libvorbis}/lib/libvorbis.so                     $codecs/vorbis.so
++    install -Dm 444 ${libvorbis}/lib/libvorbisenc.so                  $codecs/vorbisenc.so
++
++    install -Dm 0755 ${ffmpeg}/bin/ffmpeg                             $cmdline/ffmpeg
++    # install -Dm 0755 $\{PACKAGE_NAME}/bin/mpcdec                      $cmdline/mpcdec # Musepack decode
++    # install -Dm 0755 $\{PACKAGE_NAME}/bin/mpcenc                      $cmdline/mpcenc # Musepack encode
++    install -Dm 0755 ${wavpack}/bin/wavpack                           $cmdline/wavpack
++    install -Dm 0755 ${wavpack}/bin/wvunpack                          $cmdline/wvunpack
++
++    ##########
++    # Copy icons
++    install -Dm 444 ${gnome-icon-theme}/share/icons/gnome/32x32/status/dialog-error.png        $out/icons/gnome/32x32/status/
++    install -Dm 444 ${gnome-icon-theme}/share/icons/gnome/32x32/status/dialog-information.png  $out/icons/gnome/32x32/status/
++    install -Dm 444 ${gnome-icon-theme}/share/icons/gnome/32x32/status/dialog-question.png     $out/icons/gnome/32x32/status/
++    install -Dm 444 ${gnome-icon-theme}/share/icons/gnome/32x32/status/dialog-warning.png      $out/icons/gnome/32x32/status/
++
++    ##########
++    # Copy smooth
++    cp ${lib.getLib smooth}/lib/libsmooth*.so.? $out
++
++    ##########
++    # Copy BoCA
++    cp -r ${lib.getLib boca}/lib/boca $out
++    ln -s $out/boca/boca.1.0.so       $out/libboca-1.0.so.3
++
++    ##########
++    # Copy fre:ac
++    install -Dm 444 COPYING Readme* $out
++    rm $out/Readme.md
++
++    # FIXME: Locate paths and files for the two lines below - doesn't appear to be critical.
++    echo "##########"
++    find / -type d -name freac -ls || true
++    echo "##########"
++    #    cp -r lib/freac/*   $out/boca/
++    cp -r i18n/freac/*  $out/lang
++    cp -r icons         $out
++    cp -r manual        $out
++
++
++    install -Dm 0755 ${smooth}/bin/smooth-translator $out/translator
++
++    install -Dm 444 metadata/org.freac.freac.desktop           $out/usr/share/applications/
++    install -Dm 444 metadata/org.freac.freac.appdata.xml       $out/usr/share/metainfo/
++    ln -s $out/usr/share/applications/org.freac.freac.desktop  $out/org.freac.freac.desktop
++    install -Dm 444 icons/freac.png                            $out/org.freac.freac.png
++
++    ##########
++    # Copy other dependencies
++    install -Dm 444 ${lib.getLib libcdio}/lib/libcdio.so.19        $out
++    install -Dm 444 ${libcdio-paranoia}/lib/libcdio_cdda.so.2      $out
++    install -Dm 444 ${libcdio-paranoia}/lib/libcdio_paranoia.so.2  $out
++    install -Dm 444 ${lib.getLib curl}/lib/libcurl.so.4            $out
++
++    install -Dm 444 ${lib.getLib openssl}/lib/libcrypto.so*        $out
++    install -Dm 444 ${lib.getLib openssl}/lib/libssl.so*           $out
++  '';
++
+   meta = {
++    changelog = "https://github.com/enzo1982/freac/releases/tag/v${finalAttrs.version}";
+     description = "Audio converter and CD ripper with support for various popular formats and encoders";
+-    license = lib.licenses.gpl2Plus;
+     homepage = "https://www.freac.org/";
++    license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ shamilton ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})

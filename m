@@ -1,29 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalene: 1.5.51 -> 1.5.52
-Date: Wed, 05 Mar 2025 18:10:01 +0000
-Message-ID: <387064.c2701706025@nixpkgs.nixlore.dev>
-In-Reply-To: <387064@nixpkgs.nixlore.dev>
-References: <387064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.keras: 3.8.0 -> 3.9.0
+Date: Wed, 05 Mar 2025 18:11:03 +0000
+Message-ID: <387270.r2661992470@nixpkgs.nixlore.dev>
+In-Reply-To: <387270@nixpkgs.nixlore.dev>
+References: <387270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387064#issuecomment-2701706025
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387270#pullrequestreview-2661992470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387064`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- scalene (python312Packages.scalene)
-- scalene.dist (python312Packages.scalene.dist)
-- python313Packages.scalene
-- python313Packages.scalene.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

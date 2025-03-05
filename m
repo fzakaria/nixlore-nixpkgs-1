@@ -1,19 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "TheOddler" <TheOddler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_32-bin, electron-chromedriver_32: 32.3.2 -> 32.3.3
-Date: Wed, 05 Mar 2025 13:24:17 +0000
-Message-ID: <387264.c2700922712@nixpkgs.nixlore.dev>
-In-Reply-To: <387264@nixpkgs.nixlore.dev>
-References: <387264@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_DeaDBeeF_1.9.6_=E2=86=92_1.9.6_with_Mediali?= =?utf-8?q?b?=
+Date: Wed, 05 Mar 2025 13:30:07 +0000
+Message-ID: <387130.c2700937849@nixpkgs.nixlore.dev>
+In-Reply-To: <387130@nixpkgs.nixlore.dev>
+References: <387130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387264#issuecomment-2700922712
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387130#issuecomment-2700937849
+X-GitHub-Login: TheOddler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilylange I intended no offense here. Please know that I saw all the work you put into electron these past weeks / months and I'm thankful for that.
-
-If you feel like going for non-source, bin-only for now is preferable, I have no objections. My intention here was to give some of my time as well, not to offend anyone.
-
-EDIT: "Solving the underlying issue" - I'd like to know your thoughts what would be required to achieve that. Feel free to re-open that linked issue with a comment.
+Looks like this medialib plugin is something that will be part of deadbeef 1.10, so probably best to wait until then. For now it's possible to use the release candidate of 1.10 if people really want. So closing this and we should just wait a bit.

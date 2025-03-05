@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpspeeder: init at 20230206.0
-Date: Wed, 05 Mar 2025 08:34:00 +0000
-Message-ID: <385260.merged.1741163640@nixpkgs.nixlore.dev>
-In-Reply-To: <385260@nixpkgs.nixlore.dev>
-References: <385260@nixpkgs.nixlore.dev>
+Subject: Re: cloudflare-warp: add services.cloudflare-warp.taskbar
+Date: Wed, 05 Mar 2025 10:18:52 +0000
+Message-ID: <385352.c2700478918@nixpkgs.nixlore.dev>
+In-Reply-To: <385352@nixpkgs.nixlore.dev>
+References: <385352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385260
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385352#issuecomment-2700478918
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f122272670a3d588c28787071afea18c632f3e46.
+I don't mind this, PR welcome ;)

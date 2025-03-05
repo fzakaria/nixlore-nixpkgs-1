@@ -1,22 +1,17 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Wed, 05 Mar 2025 20:06:27 +0000
-Message-ID: <386368.rc1982116367@nixpkgs.nixlore.dev>
-In-Reply-To: <386368.rc1981960580@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev> <386368.rc1981960580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayws: 1.2.0 -> 1.3.0
+Date: Wed, 05 Mar 2025 20:26:08 +0000
+Message-ID: <386382.r2662410977@nixpkgs.nixlore.dev>
+In-Reply-To: <386382@nixpkgs.nixlore.dev>
+References: <386382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1982116367
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386382#pullrequestreview-2662410977
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -598,6 +598,7 @@ in {
->    lightdm = handleTest ./lightdm.nix {};
->    lighttpd = handleTest ./lighttpd.nix {};
->    limesurvey = handleTest ./limesurvey.nix {};
-> +  limine = recurseIntoAttrs (handleTest ./limine {});
+Approved.
 
-I didn't know about that.
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

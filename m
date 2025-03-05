@@ -1,27 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python313Packages.evohome-async: 0.4.21 -> 1.0.2
-Date: Wed, 05 Mar 2025 08:45:33 +0000
-Message-ID: <380350.rc1980947062@nixpkgs.nixlore.dev>
-In-Reply-To: <380350.rc1978094957@nixpkgs.nixlore.dev>
-References: <380350@nixpkgs.nixlore.dev> <380350.rc1978094957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yek: 0.16.0 -> 0.21.0
+Date: Wed, 05 Mar 2025 09:19:52 +0000
+Message-ID: <380294.c2700328048@nixpkgs.nixlore.dev>
+In-Reply-To: <380294@nixpkgs.nixlore.dev>
+References: <380294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380350#discussion_r1980947062
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380294#issuecomment-2700328048
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/evohome-async/default.nix b/pkgs/development/python-modules/evohome-async/default.nix
-> @@ -1,45 +1,62 @@
-> [...]
-> -  propagatedBuildInputs = [
-> +  dependencies = [
-> +    aiofiles
->      aiohttp
-> -    click
-> +    aiozoneinfo
-> +    asyncclick
->      voluptuous
-
-Can we make those optional instead? The upstream does not propagate them either.
+> > > the aarch64-build fails, it also seems to be the case on hydra: [hydra.nixos.org/build/290725707](https://hydra.nixos.org/build/290725707). Could you look into it?
+> >
+> >
+> > I'm not familiar with how aarch64 is built, I'm able to cross-compile with `nix build --expr 'with import <nixpkgs> { crossSystem = { config = "aarch64-unknown-linux-gnu"; }; }; callPackage ./package.nix {}'` without error. How can I reproduce the issue ?
+>
+> i was able to reproduce the issue by using binfmt emulation on nixos can be done via `boot.binfmt.emulatedSystems = ["aarch64-linux"]` and then build via `nix-build --argstr system aarch64-linux`
+>
+> searching nixpkgs for similar issue found this workaround
+>
+> ```
+>   # error: linker `aarch64-linux-gnu-gcc` not found
+>   postPatch = ''
+>     rm .cargo/config.toml
+>   '';
+> ```
+Even that builds without error for me somehow.
+I'll add the fix

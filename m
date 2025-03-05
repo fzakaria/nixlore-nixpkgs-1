@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Wed, 05 Mar 2025 13:51:54 +0000
-Message-ID: <367695.rc1981449646@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 13:54:04 +0000
+Message-ID: <367695.rc1981453261@nixpkgs.nixlore.dev>
 In-Reply-To: <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev> <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1981449646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1981453261
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/llvm/default.nix b/pkgs/development/rocm-modules/6/llvm/default.nix
-> @@ -1,142 +1,527 @@
+> diff --git a/pkgs/development/rocm-modules/6/rccl/default.nix b/pkgs/development/rocm-modules/6/rccl/default.nix
+> @@ -40,54 +62,76 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> -  };
-> -  libunwind = callPackage ./stage-2/libunwind.nix {
-> -    inherit rocmUpdateScript;
-> -    stdenv = rStdenv;
-> +  inherit (llvmPackagesRocm) libunwind;
-> +  inherit (llvmPackagesRocm) libcxx;
-> +  # Pass through original attrs for debugging where non-overridden llvm/clang is getting used
-> +  # llvm-orig = llvmPackagesRocm.llvm; # nix why-depends --derivation .#rocmPackages.clr .#rocmPackages.llvm.llvm-orig
+>      patchShebangs src tools
+> 
+>      # Really strange behavior, `#!/usr/bin/env perl` should work...
+>      substituteInPlace CMakeLists.txt \
+> -      --replace "\''$ \''${hipify-perl_executable}" "${perl}/bin/perl ${hipify}/bin/hipify-perl" \
+> -      --replace-warn "-parallel-jobs=12" "-parallel-jobs=1" \
+> -      --replace-warn "-parallel-jobs=16" "-parallel-jobs=1"
+> +      --replace "\''$ \''${hipify-perl_executable}" "${perl}/bin/perl ${hipify}/bin/hipify-perl"
 
-Should we keep them active or delete the code?
+use --replace-fail

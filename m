@@ -1,17 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "tjkeller-xyz" <tjkeller-xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.illixion.vscode-vibrancy-continued: init at 1.1.44
-Date: Wed, 05 Mar 2025 12:26:41 +0000
-Message-ID: <386350.r2660959434@nixpkgs.nixlore.dev>
-In-Reply-To: <386350@nixpkgs.nixlore.dev>
-References: <386350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Backport Mesa dril fixes for #342763 and #282155
+Date: Wed, 05 Mar 2025 12:45:27 +0000
+Message-ID: <386450.rc1981332839@nixpkgs.nixlore.dev>
+In-Reply-To: <386450.rc1981001943@nixpkgs.nixlore.dev>
+References: <386450@nixpkgs.nixlore.dev> <386450.rc1981001943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386350#pullrequestreview-2660959434
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386450#discussion_r1981332839
+X-GitHub-Login: tjkeller-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After you move it to a proper spot, please squash your commits. (Look up on Google if you don't know how)
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -231,8 +231,9 @@
+>  
+>  - The NVIDIA driver no longer defaults to the proprietary kernel module with versions >= 560. You will need to manually set `hardware.nvidia.open` to select the proprietary or open modules.
+>  
+> -- The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
+> -  All users are strongly encouraged to switch to the generic `modesetting` driver (the default one) whenever possible, for more information see the manual chapter on [Intel Graphics](#sec-x11--graphics-cards-intel) and issue [#342763](https://github.com/NixOS/nixpkgs/issues/342763).
+> +- ~~The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
 
-There should be two commits, one adding you to maintainers list, and then one adding this extension. Second commit, which adds this extension should be same as the PR title (I just renamed the PR)
+This is fixed. My bad. Thanks

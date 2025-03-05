@@ -1,104 +1,67 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.flowjax: init at 17.1.1
-Date: Wed, 05 Mar 2025 15:34:25 +0000
-Message-ID: <387320.patch.70686a808a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.nutpie: 0.13.4 -> 0.14.0
+Date: Wed, 05 Mar 2025 15:34:26 +0000
+Message-ID: <387320.patch.eb33998cda32@nixpkgs.nixlore.dev>
 In-Reply-To: <387320@nixpkgs.nixlore.dev>
 References: <387320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387320/commits/70686a808a3be0f197ce53eb1c0cea94194f2371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387320/commits/eb33998cda3230755d33996fe48033d9647f6271
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flowjax/default.nix        | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/flowjax/default.nix
+Diff: https://github.com/pymc-devs/nutpie/compare/refs/tags/v0.13.4...v0.14.0
 
-diff --git a/pkgs/development/python-modules/flowjax/default.nix b/pkgs/development/python-modules/flowjax/default.nix
-new file mode 100644
-index 000000000000..c8a3a4ebd1f6
---- /dev/null
-+++ b/pkgs/development/python-modules/flowjax/default.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  hatchling,
-+
-+  # dependencies
+Changelog: https://github.com/pymc-devs/nutpie/blob/v0.14.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/nutpie/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nutpie/default.nix b/pkgs/development/python-modules/nutpie/default.nix
+index fed4b7ea809d..2bd63ddf6b84 100644
+--- a/pkgs/development/python-modules/nutpie/default.nix
++++ b/pkgs/development/python-modules/nutpie/default.nix
+@@ -16,6 +16,8 @@
+ 
+   # tests
+   # bridgestan, (not packaged)
 +  equinox,
-+  jax,
-+  jaxtyping,
-+  optax,
-+  paramax,
-+  tqdm,
-+
-+  # tests
-+  beartype,
-+  numpyro,
-+  pytest-xdist,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flowjax";
-+  version = "17.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "danielward27";
-+    repo = "flowjax";
-+    tag = "v${version}";
-+    hash = "sha256-CLtkO7Lr+FpC/RHnqDSmevpJ3/3EfuILrQSbcdNTqsI=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
++  flowjax,
+   jax,
+   jaxlib,
+   numba,
+@@ -27,20 +29,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "nutpie";
+-  version = "0.13.4";
++  version = "0.14.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pymc-devs";
+     repo = "nutpie";
+     tag = "v${version}";
+-    hash = "sha256-BpKt/EWBefCQUGDxyqF6Xjrj/HUvY4M26gk79R/CyZo=";
++    hash = "sha256-6D+6+GbtTw4piWFseigEHK7PxmCHXKS0pgW6PrkLPg4=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-d0Qk01YwosHlOy3yb/2PV5Op1Wz+yB5ROVbUWfHooEk=";
++    hash = "sha256-kmssvkrB44mCvNw54LominTNRhgUI6KFaRYjzKy+eNo=";
+   };
+ 
+   build-system = [
+@@ -66,6 +68,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     # bridgestan
 +    equinox
-+    jax
-+    jaxtyping
-+    optax
-+    paramax
-+    tqdm
-+  ];
-+
-+  pythonImportsCheck = [ "flowjax" ];
-+
-+  nativeCheckInputs = [
-+    beartype
-+    numpyro
-+    pytest-xdist
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Distributions, bijections and normalizing flows using Equinox and JAX";
-+    homepage = "https://github.com/danielward27/flowjax";
-+    changelog = "https://github.com/danielward27/flowjax/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8656a88b2547..de00c9d97ee5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4934,6 +4934,8 @@ self: super: with self; {
- 
-   flower = callPackage ../development/python-modules/flower { };
- 
-+  flowjax = callPackage ../development/python-modules/flowjax { };
-+
-   flowlogs-reader = callPackage ../development/python-modules/flowlogs-reader { };
- 
-   flowmc = callPackage ../development/python-modules/flowmc { };
++    flowjax
+     numba
+     jax
+     jaxlib

@@ -1,17 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woke: init at 0.19.0
-Date: Wed, 05 Mar 2025 05:17:31 +0000
-Message-ID: <386750.c2699869691@nixpkgs.nixlore.dev>
-In-Reply-To: <386750@nixpkgs.nixlore.dev>
-References: <386750@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.idea-ultimate: missing libGL.so.1: cannot open shared object file: No such file or directory
+Date: Wed, 05 Mar 2025 05:31:49 +0000
+Message-ID: <386974.c2699897239@nixpkgs.nixlore.dev>
+In-Reply-To: <386974@nixpkgs.nixlore.dev>
+References: <386974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386750#issuecomment-2699869691
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386974#issuecomment-2699897239
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also there is a file called docs in $out/bin. Intentional?
+Downloaded binaries often don't work on NixOS by default because of missing `/usr/lib`.
 
-Nope, it wasn't. Thanks for catching that!
+The simplest fix would be to enable `nix-ld`: https://github.com/NixOS/nixpkgs/issues/240444#issuecomment-1988645885

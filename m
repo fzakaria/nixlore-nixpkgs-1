@@ -1,15 +1,24 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notmuch: version 0.38.3 fails to build
-Date: Wed, 05 Mar 2025 19:24:16 +0000
-Message-ID: <387345.c2701865482@nixpkgs.nixlore.dev>
-In-Reply-To: <387345@nixpkgs.nixlore.dev>
-References: <387345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdparanoia: Fix build for FreeBSD
+Date: Wed, 05 Mar 2025 19:27:25 +0000
+Message-ID: <387243.rc1982067088@nixpkgs.nixlore.dev>
+In-Reply-To: <387243.rc1981097270@nixpkgs.nixlore.dev>
+References: <387243@nixpkgs.nixlore.dev> <387243.rc1981097270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387345#issuecomment-2701865482
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387243#discussion_r1982067088
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be persistent - I'm experiencing it as a result of both `neomutt ` and `aerc`  being in Home Manager.  I'll try again, but this time without the NixOS cache, just to see if that makes a difference.
+> diff --git a/pkgs/applications/audio/cdparanoia/default.nix b/pkgs/applications/audio/cdparanoia/default.nix
+> @@ -62,13 +63,77 @@ stdenv.mkDerivation rec {
+>          hash = "sha256-krfprwls0L3hsNfoj2j69J5k1RTKEQtzE0fLYG9EJKo=";
+>        })
+>      ]
+> -    ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch;
+> +    ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch
+> +    ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+
+The patches needed some massaging, but I was able to make them unconditional.

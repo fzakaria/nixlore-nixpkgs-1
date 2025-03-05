@@ -1,19 +1,47 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Anton-4" <Anton-4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkg: remove unicode arrow
-Date: Wed, 05 Mar 2025 14:21:19 +0000
-Message-ID: <387148.c2701087113@nixpkgs.nixlore.dev>
-In-Reply-To: <387148@nixpkgs.nixlore.dev>
-References: <387148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] roc: init at alpha3
+Date: Wed, 05 Mar 2025 14:24:10 +0000
+Message-ID: <387308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387148#issuecomment-2701087113
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308
+X-GitHub-Login: Anton-4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no obligation to use it whatsoever. i see no reason to relitigate this requirement when committers (e.g. @jtojnar) have been using the alternate form since long before it was added to the docs. Don't we have anything better to do?
+Adds [roc compiler](https://www.roc-lang.org/) to nixpkgs along with a roc team and maintainers. Roc is currently versioned alpha3 because we'd like to make it very reliable before our 0.1 release. Roc is definitely [not a new project](https://github.com/roc-lang/roc) though and people will make use of the roc nix package. I tried to follow all the rules but let me know if I missed something :)
 
-> instead of an unicode character that may not be rendered in certain setups.
+## Things done
 
-You have to try pretty hard to end up with a setup broken enough that it can't render an arrow character in 2025. If we go down the route of insisting that plain text means 1960s ASCII then we had better also tell contributors to change their name, because there are lots of accent characters in Git author metadata already (and authors are probably even more common to search for than version bumps).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387308
+base-commit: 7c7a17048d9bce7541607b68e47b9f421978319e

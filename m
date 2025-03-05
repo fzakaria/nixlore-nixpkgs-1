@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quartus-prime-lite: not using system theme
-Date: Wed, 05 Mar 2025 20:42:57 +0000
-Message-ID: <387393.c2702026111@nixpkgs.nixlore.dev>
-In-Reply-To: <387393@nixpkgs.nixlore.dev>
-References: <387393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: use yarnConfigHook
+Date: Wed, 05 Mar 2025 20:43:12 +0000
+Message-ID: <387319.merged.1741207392@nixpkgs.nixlore.dev>
+In-Reply-To: <387319@nixpkgs.nixlore.dev>
+References: <387319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387393#issuecomment-2702026111
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387319
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know anything about this (themes), sorry, but can review patches.
+Merged into master as caf3f8bbe954e419ba4e3c8b660ef9e42efecf14.

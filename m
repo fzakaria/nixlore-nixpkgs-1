@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.65.2 -> 1.65.3
-Date: Wed, 05 Mar 2025 20:37:51 +0000
-Message-ID: <387376.merged.1741207071@nixpkgs.nixlore.dev>
-In-Reply-To: <387376@nixpkgs.nixlore.dev>
-References: <387376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgmatic: 1.9.12 -> 1.9.13
+Date: Wed, 05 Mar 2025 20:38:46 +0000
+Message-ID: <387104.r2662434547@nixpkgs.nixlore.dev>
+In-Reply-To: <387104@nixpkgs.nixlore.dev>
+References: <387104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387376
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387104#pullrequestreview-2662434547
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 555605340241399ee896e4216521ed46361984a4.
+Approved.
+
+Looks good to me.  Also a good opportunity to see how this `updateScript` stuff works that you see everywhere nowadays. ;)
+
+Reviewed-by: herrwiese <herrwiese@users.noreply.github.com>

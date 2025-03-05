@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stunner: init at 0.0.8
-Date: Wed, 05 Mar 2025 16:20:08 +0000
-Message-ID: <387280.merged.1741191608@nixpkgs.nixlore.dev>
-In-Reply-To: <387280@nixpkgs.nixlore.dev>
-References: <387280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.403 -> 0.0.405
+Date: Wed, 05 Mar 2025 16:22:46 +0000
+Message-ID: <387178.c2701439690@nixpkgs.nixlore.dev>
+In-Reply-To: <387178@nixpkgs.nixlore.dev>
+References: <387178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387178#issuecomment-2701439690
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355c8762a93057a605d31f3a1182295ae36a08be.
+@NixOS/nixpkgs-merge-bot merge

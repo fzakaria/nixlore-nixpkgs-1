@@ -1,30 +1,35 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] ghostty: pin to zig 0.13
-Date: Wed, 05 Mar 2025 02:37:11 +0000
-Message-ID: <387154.patch.ed7c190d98a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] flow-editor: pin to zig 0.13
+Date: Wed, 05 Mar 2025 02:37:12 +0000
+Message-ID: <387154.patch.1cc776321f86@nixpkgs.nixlore.dev>
 In-Reply-To: <387154@nixpkgs.nixlore.dev>
 References: <387154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387154/commits/ed7c190d98a314df0c126f3daf71dfa0f6bd5072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387154/commits/1cc776321f86d48fbd77a9cb65ef465ec7b42209
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/ghostty/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/fl/flow-editor/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gh/ghostty/package.nix b/pkgs/by-name/gh/ghostty/package.nix
-index bf8359959186..eb48e995a235 100644
---- a/pkgs/by-name/gh/ghostty/package.nix
-+++ b/pkgs/by-name/gh/ghostty/package.nix
-@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   deps = callPackage ./deps.nix {
-     name = "${finalAttrs.pname}-cache-${finalAttrs.version}";
-+    zig = zig_0_13;
+diff --git a/pkgs/by-name/fl/flow-editor/package.nix b/pkgs/by-name/fl/flow-editor/package.nix
+index a5631a0bd4be..2186ffded5e0 100644
+--- a/pkgs/by-name/fl/flow-editor/package.nix
++++ b/pkgs/by-name/fl/flow-editor/package.nix
+@@ -17,7 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-D1pFP5tw323UJgWvLvh2sTiZG1hq5DP0FakdXEISRxs=";
    };
+   postPatch = ''
+-    ln -s ${callPackage ./build.zig.zon.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
++    ln -s ${
++      callPackage ./build.zig.zon.nix {
++        zig = zig_0_13;
++      }
++    } $ZIG_GLOBAL_CACHE_DIR/p
+   '';
  
-   strictDeps = true;
+   nativeBuildInputs = [

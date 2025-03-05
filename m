@@ -1,30 +1,19 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btop: add cuda version
-Date: Wed, 05 Mar 2025 13:24:01 +0000
-Message-ID: <387291.patch.ad5170c1465e@nixpkgs.nixlore.dev>
-In-Reply-To: <387291@nixpkgs.nixlore.dev>
-References: <387291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_32-bin, electron-chromedriver_32: 32.3.2 -> 32.3.3
+Date: Wed, 05 Mar 2025 13:24:17 +0000
+Message-ID: <387264.c2700922712@nixpkgs.nixlore.dev>
+In-Reply-To: <387264@nixpkgs.nixlore.dev>
+References: <387264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387291/commits/ad5170c1465e5d167c3f7e4360ac6a46311d3146
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387264#issuecomment-2700922712
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+@emilylange I intended no offense here. Please know that I saw all the work you put into electron these past weeks / months and I'm thankful for that.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e61798edb6ab..7977f35e7709 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11954,6 +11954,7 @@ with pkgs;
-   };
- 
-   btop = darwin.apple_sdk_11_0.callPackage ../tools/system/btop { };
-+  btop-cuda = btop.override { cudaSupport = true; };
-   btop-rocm = btop.override { rocmSupport = true; };
- 
-   i7z = qt5.callPackage ../os-specific/linux/i7z { };
+If you feel like going for non-source, bin-only for now is preferable, I have no objections. My intention here was to give some of my time as well, not to offend anyone.
+
+EDIT: "Solving the underlying issue" - I'd like to know your thoughts what would be required to achieve that. Feel free to re-open that linked issue with a comment.

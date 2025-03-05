@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Anton-4" <Anton-4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.awa: 0.4.0 -> 0.5.0
-Date: Wed, 05 Mar 2025 17:16:17 +0000
-Message-ID: <387341.patch.8e3bab29b19e@nixpkgs.nixlore.dev>
-In-Reply-To: <387341@nixpkgs.nixlore.dev>
-References: <387341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] roc: init at alpha3
+Date: Wed, 05 Mar 2025 17:17:34 +0000
+Message-ID: <387308.rc1981847654@nixpkgs.nixlore.dev>
+In-Reply-To: <387308.rc1981824045@nixpkgs.nixlore.dev>
+References: <387308@nixpkgs.nixlore.dev> <387308.rc1981824045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387341/commits/8e3bab29b19eb05aabba52308abe1af60dc808d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#discussion_r1981847654
+X-GitHub-Login: Anton-4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/awa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    else
+> +      ''
+> +        wrapProgram $out/bin/roc --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}
+> +      '';
+> +
+> +  # skip running rust tests, due to:
+> +  #   zig AccessDenied error github.com/ziglang/zig/issues/6810
+> +  doCheck = false;
 
-diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
-index 41e17d575c57..78f31a36e283 100644
---- a/pkgs/development/ocaml-modules/awa/default.nix
-+++ b/pkgs/development/ocaml-modules/awa/default.nix
-@@ -20,13 +20,13 @@
- 
- buildDunePackage rec {
-   pname = "awa";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   minimalOCamlVersion = "4.10";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/awa-ssh/releases/download/v${version}/awa-${version}.tbz";
--    hash = "sha256-uATKGr+J18jBx5vErB93Q9+BCR7ezi1Q+ueQGolpybQ=";
-+    hash = "sha256-SYSkhB43KmYaCEYGwFihMPLvh1Zr9xeWFio5atY19A8=";
-   };
- 
-   propagatedBuildInputs = [
+Nice, thanks, I'll check that out.
+The full test suite may take up substantial CI time; ~25 mins, should I just run a small subset of tests?

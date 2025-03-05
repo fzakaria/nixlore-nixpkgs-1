@@ -1,22 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] mesa: 24.3.4 -> 25.0.1
-Date: Wed, 05 Mar 2025 15:33:37 +0000
-Message-ID: <383432.rc1981663292@nixpkgs.nixlore.dev>
-In-Reply-To: <383432.rc1981598150@nixpkgs.nixlore.dev>
-References: <383432@nixpkgs.nixlore.dev> <383432.rc1981598150@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 15:39:04 +0000
+Message-ID: <383432.c2701319827@nixpkgs.nixlore.dev>
+In-Reply-To: <383432@nixpkgs.nixlore.dev>
+References: <383432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383432#discussion_r1981663292
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383432#issuecomment-2701319827
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
-> @@ -245,5 +245,6 @@ stdenv.mkDerivation rec {
->        chessai
->        twesterhout
->      ];
-> +    broken = true;
+> OK, some of the shenanigans will probably have to be delayed, as there's _something_ going on with XWayland that I don't fully understand yet. The remaining changes still save a few hundred rebuilds, so they're staying in.
 
-(and hasn't for ages)
+Does this mean that it's no longer necessary to build chromium 3 times when touching mesa? That was my main problem with mesa testing before, since that eats massive amounts of memory and takes hours to complete even on a high end system. And QtWebView and different versions of gtk webview all required separate builds...

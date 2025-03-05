@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Wed, 05 Mar 2025 22:42:31 +0000
-Message-ID: <367433.rc1982290418@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 22:44:49 +0000
+Message-ID: <367433.rc1982292329@nixpkgs.nixlore.dev>
 In-Reply-To: <367433.rc1895052681@nixpkgs.nixlore.dev>
 References: <367433@nixpkgs.nixlore.dev> <367433.rc1895052681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1982290418
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1982292329
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        };
 >        };
 
-Pushed a fix that implements this.
+Thank you

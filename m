@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] various: extremely lightweight fixes to support FreeBSD build
-Date: Wed, 05 Mar 2025 23:02:21 +0000
-Message-ID: <387230.r2662694478@nixpkgs.nixlore.dev>
-In-Reply-To: <387230@nixpkgs.nixlore.dev>
-References: <387230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyperspeedcube: use fetchCargoVendor & 1.0.7 -> 1.0.12
+Date: Wed, 05 Mar 2025 23:04:32 +0000
+Message-ID: <387424.rc1982310874@nixpkgs.nixlore.dev>
+In-Reply-To: <387424.patch.b6d691cfa05e@nixpkgs.nixlore.dev>
+References: <387424@nixpkgs.nixlore.dev> <387424.patch.b6d691cfa05e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387230#pullrequestreview-2662694478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387424#discussion_r1982310874
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/hy/hyperspeedcube/package.nix b/pkgs/by-name/hy/hyperspeedcube/package.nix
+> @@ -41,20 +41,18 @@
+> [...]
+> -    lockFile = ./Cargo.lock;
+> -    outputHashes = {
+> -      "key-names-1.5.1" = "sha256-ZO3mlCoUHCaMnxD2vQno6GNx0+JmwZ8OiqpyveiVfvc=";
+> -    };
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit pname version src;
+> +    hash = "sha256-ebjkEWYeeXHuKQzqbMe8+zVol2vPyLiu7ke5Ng7gbs8=";
+>    };
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Same as https://github.com/NixOS/nixpkgs/pull/387431#discussion_r1982296664

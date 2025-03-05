@@ -1,30 +1,37 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] opencv: mark support for FreeBSD
-Date: Wed, 05 Mar 2025 08:22:26 +0000
-Message-ID: <387230.patch.406efa04433b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] openblas: enable support for x86_64-freebsd
+Date: Wed, 05 Mar 2025 08:22:27 +0000
+Message-ID: <387230.patch.f094dbd787f1@nixpkgs.nixlore.dev>
 In-Reply-To: <387230@nixpkgs.nixlore.dev>
 References: <387230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387230/commits/406efa04433b53a09a2b88a34431bbc44cf4bafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387230/commits/f094dbd787f1590a969d74f7e43262dd72798723
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/opencv/4.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/science/math/openblas/default.nix           | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index dbb6be5efad9..264fad638389 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -668,6 +668,6 @@ effectiveStdenv.mkDerivation {
-     homepage = "https://opencv.org/";
-     license = if enableUnfree then lib.licenses.unfree else lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ basvandijk ];
--    platforms = with lib.platforms; linux ++ darwin;
-+    platforms = lib.platforms.unix;
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 9ceec2d760d0..9a07f5355219 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -128,6 +128,14 @@ let
+       DYNAMIC_ARCH = setDynamicArch true;
+       USE_OPENMP = true;
+     };
++
++    x86_64-freebsd = {
++      BINARY = 64;
++      TARGET = setTarget "ATHLON";
++      DYNAMIC_ARCH = setDynamicArch true;
++      NO_AVX512 = !enableAVX512;
++      USE_OPENMP = true;
++    };
    };
- }
+ in
+ 

@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "pabloaul" <pabloaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 3.7.17 -> 3.9.2
-Date: Wed, 05 Mar 2025 16:21:49 +0000
-Message-ID: <385440.merged.1741191709@nixpkgs.nixlore.dev>
-In-Reply-To: <385440@nixpkgs.nixlore.dev>
-References: <385440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parsec-bin: 150_95 -> 150_97c
+Date: Wed, 05 Mar 2025 16:39:15 +0000
+Message-ID: <385410.c2701485265@nixpkgs.nixlore.dev>
+In-Reply-To: <385410@nixpkgs.nixlore.dev>
+References: <385410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385440
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385410#issuecomment-2701485265
+X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 480daed563a0950eeedd518404f2c41a976ddc49.
+through the magic of waiting for archive, it should work now again

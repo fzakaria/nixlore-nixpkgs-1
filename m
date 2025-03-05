@@ -1,46 +1,106 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chromium,chromedriver: 133.0.6943.141 -> 134.0.6998.35
-Date: Wed, 05 Mar 2025 19:45:24 +0000
-Message-ID: <387370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: prepare for M134
+Date: Wed, 05 Mar 2025 19:45:25 +0000
+Message-ID: <387370.patch.062eb42eba19@nixpkgs.nixlore.dev>
+In-Reply-To: <387370@nixpkgs.nixlore.dev>
+References: <387370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387370/commits/062eb42eba19a38847f16cf52dd3477d8987e593
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2025/03/stable-channel-update-for-desktop.html
-
-This update includes 14 security fixes.
-
-CVEs:
-CVE-2025-1914 CVE-2025-1915 CVE-2025-1916 CVE-2025-1917 CVE-2025-1918
-CVE-2025-1919 CVE-2025-1921 CVE-2025-1922 CVE-2025-1923
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/387370
-base-commit: a99d0352de4e053b0880a8b891be98c91ea4912e
+ .../networking/browsers/chromium/common.nix   | 21 +++++++++++++++++--
+ .../browsers/chromium/depot_tools.py          |  2 +-
+ .../patches/chromium-134-rust-adler2.patch    | 13 ++++++++++++
+ 3 files changed, 33 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/patches/chromium-134-rust-adler2.patch
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index e77128287c77..84053f289853 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -216,6 +216,7 @@ let
+ 
+   isElectron = packageName == "electron";
+   needsCompgen = chromiumVersionAtLeast "133";
++  rustcVersion = buildPackages.rustc.version;
+ 
+   chromiumDeps = lib.mapAttrs (
+     path: args:
+@@ -522,6 +523,9 @@ let
+           revert = true;
+           hash = "sha256-PuinMLhJ2W4KPXI5K0ujw85ENTB1wG7Hv785SZ55xnY=";
+         })
++      ]
++      ++ lib.optionals (chromiumVersionAtLeast "134" && lib.versionOlder rustcVersion "1.86") [
++        ./patches/chromium-134-rust-adler2.patch
+       ];
+ 
+     postPatch =
+@@ -726,7 +730,20 @@ let
+         # Disable PGO because the profile data requires a newer compiler version (LLVM 14 isn't sufficient):
+         chrome_pgo_phase = 0;
+         clang_base_path = "${llvmCcAndBintools}";
+-        use_qt = false;
++      }
++      // (
++        # M134 changed use_qt to use_qt5 (and use_qt6)
++        if chromiumVersionAtLeast "134" then
++          {
++            use_qt5 = false;
++            use_qt6 = false;
++          }
++        else
++          {
++            use_qt = false;
++          }
++      )
++      // {
+         # To fix the build as we don't provide libffi_pic.a
+         # (ld.lld: error: unable to find library -l:libffi_pic.a):
+         use_system_libffi = true;
+@@ -738,7 +755,7 @@ let
+         enable_rust = true;
+         # While we technically don't need the cache-invalidation rustc_version provides, rustc_version
+         # is still used in some scripts (e.g. build/rust/std/find_std_rlibs.py).
+-        rustc_version = buildPackages.rustc.version;
++        rustc_version = rustcVersion;
+       }
+       // lib.optionalAttrs (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) {
+         # https://www.mail-archive.com/v8-users@googlegroups.com/msg14528.html
+diff --git a/pkgs/applications/networking/browsers/chromium/depot_tools.py b/pkgs/applications/networking/browsers/chromium/depot_tools.py
+index 077d59077c7c..0b097a8daffd 100755
+--- a/pkgs/applications/networking/browsers/chromium/depot_tools.py
++++ b/pkgs/applications/networking/browsers/chromium/depot_tools.py
+@@ -114,7 +114,7 @@ chromium.get_deps(
+         },
+         **{
+         f"checkout_{arch}": True
+-        for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64"]
++        for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64", "ppc"]
+         },
+     },
+     "",
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/chromium-134-rust-adler2.patch b/pkgs/applications/networking/browsers/chromium/patches/chromium-134-rust-adler2.patch
+new file mode 100644
+index 000000000000..3487954ec998
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/patches/chromium-134-rust-adler2.patch
+@@ -0,0 +1,13 @@
++diff --git a/build/rust/std/BUILD.gn b/build/rust/std/BUILD.gn
++index 6b996aa1fe3865187d02c017e56c0918bcc9b8f4..68b085be200fa4f116aa709b9157c4d2efdf7d6a 100644
++--- a/build/rust/std/BUILD.gn
+++++ b/build/rust/std/BUILD.gn
++@@ -89,7 +89,7 @@ if (toolchain_has_rust) {
++     # These are no longer present in the Windows toolchain.
++     stdlib_files += [
++       "addr2line",
++-      "adler2",
+++      "adler",
++       "gimli",
++       "libc",
++       "memchr",

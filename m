@@ -1,47 +1,84 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbox-routing: init at 0.2.3
-Date: Wed, 05 Mar 2025 22:37:51 +0000
-Message-ID: <387430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbox-routing: init at 0.2.3
+Date: Wed, 05 Mar 2025 22:37:52 +0000
+Message-ID: <387430.patch.4a58b0cf48a4@nixpkgs.nixlore.dev>
+In-Reply-To: <387430@nixpkgs.nixlore.dev>
+References: <387430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387430/commits/4a58b0cf48a405da48b81bce21df929e1b88dd41
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New package, a plugin for NetBox: netbox-routing
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/netbox-routing/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/netbox-routing/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387430
-base-commit: f30411fef6340cd23d1d1a0cd9d49e392a4ad2b8
+diff --git a/pkgs/development/python-modules/netbox-routing/default.nix b/pkgs/development/python-modules/netbox-routing/default.nix
+new file mode 100644
+index 000000000000..80c5192a9d4f
+--- /dev/null
++++ b/pkgs/development/python-modules/netbox-routing/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  netbox,
++  pytestCheckHook,
++  python,
++  django-polymorphic,
++}:
++
++buildPythonPackage rec {
++  pname = "netbox-routing";
++  version = "0.2.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "DanSheps";
++    repo = "netbox-routing";
++    tag = "v${version}";
++    hash = "sha256-63twRJNVCdZHHMbZ1jzK5RRn9KRK4uGeHJJok/u4zIA=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ netbox ];
++
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++
++  pythonImportsCheck = [ "netbox_routing" ];
++
++  dependencies = [ django-polymorphic ];
++
++  meta = {
++    description = "A NetBox plugin for tracking all kinds of routing information";
++    homepage = "https://github.com/DanSheps/netbox-routing";
++    changelog = "https://github.com/DanSheps/netbox-routing/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ benley ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3062a20eb24b..e962af8a8dda 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9365,6 +9365,8 @@ self: super: with self; {
+ 
+   netbox-reorder-rack = callPackage ../development/python-modules/netbox-reorder-rack { };
+ 
++  netbox-routing = callPackage ../development/python-modules/netbox-routing { };
++
+   netbox-topology-views = callPackage ../development/python-modules/netbox-topology-views { };
+ 
+   netcdf4 = callPackage ../development/python-modules/netcdf4 { };

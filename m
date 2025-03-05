@@ -1,59 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.schema-salad: 8.8.20241206093842 -> 8.8.20250205075315
-Date: Wed, 05 Mar 2025 08:02:59 +0000
-Message-ID: <387226.patch.a6f4ddb593b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.cwl-utils: 0.36 -> 0.37
+Date: Wed, 05 Mar 2025 08:03:00 +0000
+Message-ID: <387226.patch.2b254336c216@nixpkgs.nixlore.dev>
 In-Reply-To: <387226@nixpkgs.nixlore.dev>
 References: <387226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387226/commits/a6f4ddb593b18d80ba6d3f97637ec2f49daecbb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387226/commits/2b254336c216b5ef0e7d1d42891a851d2092856c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/common-workflow-language/schema_salad/compare/refs/tags/8.8.20241206093842...8.8.20250205075315
+Diff: https://github.com/common-workflow-language/cwl-utils/compare/refs/tags/v0.36...v0.37
 
-Changelog: https://github.com/common-workflow-language/schema_salad/releases/tag/8.8.20250205075315
+Changelog: https://github.com/common-workflow-language/cwl-utils/releases/tag/v0.37
 ---
- pkgs/development/python-modules/schema-salad/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cwl-utils/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
-index 736c77f9c133..019a86f9a05e 100644
---- a/pkgs/development/python-modules/schema-salad/default.nix
-+++ b/pkgs/development/python-modules/schema-salad/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/cwl-utils/default.nix b/pkgs/development/python-modules/cwl-utils/default.nix
+index bc8ee3baf3e5..7fe9475b469e 100644
+--- a/pkgs/development/python-modules/cwl-utils/default.nix
++++ b/pkgs/development/python-modules/cwl-utils/default.nix
+@@ -4,6 +4,7 @@
+   cwl-upgrader,
+   cwlformat,
+   fetchFromGitHub,
++  jsonschema,
+   packaging,
+   pytest-mock,
+   pytest-xdist,
+@@ -18,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "schema-salad";
--  version = "8.8.20241206093842";
-+  version = "8.8.20250205075315";
+   pname = "cwl-utils";
+-  version = "0.36";
++  version = "0.37";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -31,12 +31,14 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
+@@ -27,7 +28,7 @@ buildPythonPackage rec {
      owner = "common-workflow-language";
-     repo = "schema_salad";
-     tag = version;
--    hash = "sha256-DUBrKBFphOa5hbEtsLVSI186TrhCkiNPtqlA61MENx0=";
-+    hash = "sha256-Lev5daC3RCuXN1GJjOwplTx9PB3HTNZdNNzusn2dBaI=";
+     repo = "cwl-utils";
+     tag = "v${version}";
+-    hash = "sha256-ZSRwkZkBZ2cM0ZBvyI628xjbiho2FuFJnCYDZl3IrHs=";
++    hash = "sha256-OD8Nz8SIqB0Ie3S5663sQg3GjlCkC+qBvOXM9HZNuQU=";
    };
  
-+  pythonRelaxDeps = [ "mistune" ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "mypy[mypyc]==1.13.0" "mypy"
-+      --replace-fail "mypy[mypyc]==1.15.0" "mypy"
-   '';
+   build-system = [ setuptools ];
+@@ -43,6 +44,7 @@ buildPythonPackage rec {
  
-   build-system = [ setuptools-scm ];
-@@ -65,6 +67,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     cwlformat
++    jsonschema
+     pytest-mock
+     pytest-xdist
+     pytestCheckHook
+@@ -60,6 +62,7 @@ buildPythonPackage rec {
+     # Don't run tests which require network access
+     "test_remote_packing"
+     "test_remote_packing_github_soft_links"
++    "test_cwl_inputs_to_jsonschema"
+   ];
  
-   disabledTests = [
-     "test_load_by_yaml_metaschema"
-+    "test_detect_changes_in_html"
-     # Setup for these tests requires network access
-     "test_secondaryFiles"
-     "test_outputBinding"
+   meta = with lib; {

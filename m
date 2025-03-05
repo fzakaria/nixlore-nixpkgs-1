@@ -1,36 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] dotnet: add 10.0 preview.1 packages
-Date: Wed, 05 Mar 2025 14:47:51 +0000
-Message-ID: <387303.c2701158800@nixpkgs.nixlore.dev>
-In-Reply-To: <387303@nixpkgs.nixlore.dev>
-References: <387303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3status-rust: make notmuch optional
+Date: Wed, 05 Mar 2025 14:49:55 +0000
+Message-ID: <387062.c2701164413@nixpkgs.nixlore.dev>
+In-Reply-To: <387062@nixpkgs.nixlore.dev>
+References: <387062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387303#issuecomment-2701158800
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387062#issuecomment-2701164413
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@just1602 I see that the CI succeeded to build `i3status-rust` correctly on `x86_64-linux` and `aarch64-linux`. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In your original message, you mention:
 
-Command: `nixpkgs-review pr 387303`
+> With notmuch recently failling to build, it makes i3status-rust failling to build too.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0)
-- dotnet-runtime_10 (dotnetCorePackages.runtime_10_0)
-- dotnet-sdk_10 (dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0_1xx)
-- dotnetCorePackages.dotnet_10.aspnetcore
-- dotnetCorePackages.dotnet_10.aspnetcore.man
-- dotnetCorePackages.dotnet_10.runtime
-- dotnetCorePackages.dotnet_10.runtime.man
-- dotnetCorePackages.dotnet_10.sdk
-- dotnetCorePackages.dotnet_10.sdk.man
-- dotnetCorePackages.dotnet_10.vmr
-- dotnetCorePackages.dotnet_10.vmr.man
+Can you please let us know more? Which arch/platform is failing for you?

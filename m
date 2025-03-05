@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dmarcoux" <dmarcoux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.29.2.4915 -> 1.30.2.4939
-Date: Wed, 05 Mar 2025 08:41:22 +0000
-Message-ID: <377156.c2700235271@nixpkgs.nixlore.dev>
-In-Reply-To: <377156@nixpkgs.nixlore.dev>
-References: <377156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.1.0 -> 2.1.10
+Date: Wed, 05 Mar 2025 12:42:21 +0000
+Message-ID: <377312.c2700823765@nixpkgs.nixlore.dev>
+In-Reply-To: <377312@nixpkgs.nixlore.dev>
+References: <377312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377156#issuecomment-2700235271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377312#issuecomment-2700823765
+X-GitHub-Login: dmarcoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #387236
+I've built this locally and tested the `kotlinc` binary (`/nix/store/75vj9150gww3ndkrn2x39aj6jcl37znq-kotlin-2.1.10/bin/kotlinc`) by compiling a Kotlin file.
+
+It works. Could we get this merged?

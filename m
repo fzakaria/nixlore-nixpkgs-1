@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alpaca: 5.0.5 -> 5.0.6
-Date: Wed, 05 Mar 2025 04:27:55 +0000
-Message-ID: <387171.patch.3ba95d5d5115@nixpkgs.nixlore.dev>
-In-Reply-To: <387171@nixpkgs.nixlore.dev>
-References: <387171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.0-rc3 -> 20.1.1
+Date: Wed, 05 Mar 2025 04:36:14 +0000
+Message-ID: <387155.c2699791433@nixpkgs.nixlore.dev>
+In-Reply-To: <387155@nixpkgs.nixlore.dev>
+References: <387155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387171/commits/3ba95d5d51155694e6a78f69c95405f4ed3c2770
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387155#issuecomment-2699791433
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alpaca/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+broken on aarch64-darwin since rc2. https://hydra.nixos.org/build/291636334 due to a check of the triple:
 
-diff --git a/pkgs/by-name/al/alpaca/package.nix b/pkgs/by-name/al/alpaca/package.nix
-index ec7471afc2ea..c2aacf0663e9 100644
---- a/pkgs/by-name/al/alpaca/package.nix
-+++ b/pkgs/by-name/al/alpaca/package.nix
-@@ -20,14 +20,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "alpaca";
--  version = "5.0.5";
-+  version = "5.0.6";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "Jeffser";
-     repo = "Alpaca";
-     tag = version;
--    hash = "sha256-VfD10mMlRNi6Ye3IXy60ygx9DGTpzG06T6zQLm+8dFo=";
-+    hash = "sha256-iBce9ROWajUBq3GX/IU7yMoWTFNw98HnaE0kp+t73G0=";
-   };
- 
-   nativeBuildInputs = [
+`llvm/test/lit.cfg.py`:
+```
+   if platform.system() == "Darwin":
+        
+        assert (
+            "arm64" in config.host_triple <-- fails
+            or "x86_64" in config.host_triple
+        )
+```
+this is due to us setting `config.host_triple` to `aarch64-apple-darwin`.

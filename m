@@ -1,49 +1,106 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_llvmPackages=5F{12,13,14,15,16,17,18,19,20,git}.ope?= =?utf-8?q?nmp:_move_patches_ou=E2=80=A6?=
-Date: Wed, 05 Mar 2025 05:24:23 +0000
-Message-ID: <387181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.openmp: move patches out of common
+Date: Wed, 05 Mar 2025 05:24:24 +0000
+Message-ID: <387181.patch.fc1f1093993d@nixpkgs.nixlore.dev>
+In-Reply-To: <387181@nixpkgs.nixlore.dev>
+References: <387181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387181/commits/fc1f1093993d46addf7c31dc9cea376ba380a53d
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…t of common
-
-## Things done
-
-This is a part of working towards #375431.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/llvm/common/default.nix         | 19 --------------
+ .../compilers/llvm/common/openmp/default.nix  | 25 +++++++++++++++++--
+ 2 files changed, 23 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387181
-base-commit: d325772e9e7213ee7e003dba641e664899c7b790
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index 06a38b45064e..92d3219cfc90 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -1198,25 +1198,6 @@ let
+         };
+ 
+         openmp = callPackage ./openmp {
+-          patches =
+-            lib.optional (
+-              lib.versionAtLeast metadata.release_version "15" && lib.versionOlder metadata.release_version "19"
+-            ) (metadata.getVersionFile "openmp/fix-find-tool.patch")
+-            ++ lib.optional (
+-              lib.versionAtLeast metadata.release_version "14" && lib.versionOlder metadata.release_version "18"
+-            ) (metadata.getVersionFile "openmp/gnu-install-dirs.patch")
+-            ++ lib.optional (lib.versionAtLeast metadata.release_version "14") (
+-              metadata.getVersionFile "openmp/run-lit-directly.patch"
+-            )
+-            ++
+-              lib.optional (lib.versionOlder metadata.release_version "14")
+-                # Fix cross.
+-                (
+-                  fetchpatch {
+-                    url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
+-                    hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
+-                  }
+-                );
+         };
+       }
+       // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "20") {
+diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
+index d1fc8f74b9d3..2e04551a3f7b 100644
+--- a/pkgs/development/compilers/llvm/common/openmp/default.nix
++++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , llvm_meta
+ , release_version
+-, patches ? []
+ , monorepoSrc ? null
+ , src ? null
+ , runCommand
+@@ -19,6 +18,8 @@
+ , devExtraCmakeFlags ? []
+ , ompdSupport ? true
+ , ompdGdbSupport ? ompdSupport
++, getVersionFile
++, fetchpatch
+ }:
+ 
+ assert lib.assertMsg (ompdGdbSupport -> ompdSupport) "OMPD GDB support requires OMPD support!";
+@@ -36,7 +37,7 @@ let
+       '') else src;
+ in
+ stdenv.mkDerivation (rec {
+-  inherit pname version patches;
++  inherit pname version;
+ 
+   src = src';
+ 
+@@ -49,6 +50,26 @@ stdenv.mkDerivation (rec {
+     if lib.versionOlder release_version "14" then [ "-p2" ]
+     else null;
+ 
++  patches =
++    lib.optional (
++      lib.versionAtLeast release_version "15" && lib.versionOlder release_version "19"
++    ) (getVersionFile "openmp/fix-find-tool.patch")
++    ++ lib.optional (
++      lib.versionAtLeast release_version "14" && lib.versionOlder release_version "18"
++    ) (getVersionFile "openmp/gnu-install-dirs.patch")
++    ++ lib.optional (lib.versionAtLeast release_version "14") (
++      getVersionFile "openmp/run-lit-directly.patch"
++    )
++    ++
++      lib.optional (lib.versionOlder release_version "14")
++        # Fix cross.
++        (
++          fetchpatch {
++            url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
++            hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
++          }
++       );
++
+   nativeBuildInputs = [
+     cmake
+     python3.pythonOnBuildForHost

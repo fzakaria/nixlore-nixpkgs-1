@@ -1,55 +1,79 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libayatana-common: 0.9.10 -> 0.9.11
-Date: Wed, 05 Mar 2025 20:27:25 +0000
-Message-ID: <387390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libayatana-common: 0.9.10 -> 0.9.11
+Date: Wed, 05 Mar 2025 20:27:26 +0000
+Message-ID: <387390.patch.d39c54503422@nixpkgs.nixlore.dev>
+In-Reply-To: <387390@nixpkgs.nixlore.dev>
+References: <387390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387390/commits/d39c54503422dfc0696c376684f8ea1469a26183
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AyatanaIndicators/libayatana-common/blob/0.9.11/ChangeLog
-
-Also do some general maintenance:
-
-- `src.rev` -> `src.tag`
-- Update `pkg_get_variable` patching, we can now define `prefix`
-- Use `lib.cmake*` for `cmakeFlags`
-- Drop `meta`-wide `with lib`
-- Add `meta.changelog`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libayatana-common/package.nix | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387390
-base-commit: 08a3810a7c832b870278531f53325b8852d32bf3
+diff --git a/pkgs/by-name/li/libayatana-common/package.nix b/pkgs/by-name/li/libayatana-common/package.nix
+index 687917e1bdd3..e188da82d7b4 100644
+--- a/pkgs/by-name/li/libayatana-common/package.nix
++++ b/pkgs/by-name/li/libayatana-common/package.nix
+@@ -17,19 +17,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libayatana-common";
+-  version = "0.9.10";
++  version = "0.9.11";
+ 
+   src = fetchFromGitHub {
+     owner = "AyatanaIndicators";
+     repo = "libayatana-common";
+-    rev = finalAttrs.version;
+-    hash = "sha256-qi3xsnZjqSz3I7O+xPxDnI91qDIA0XFJ3tCQQF84vIg=";
++    tag = finalAttrs.version;
++    hash = "sha256-o5datBxGaGnvNvz8hvPY14DvjiFJdB7k93MumXuol0I=";
+   };
+ 
+   postPatch = ''
+     # Queries via pkg_get_variable, can't override prefix
+     substituteInPlace data/CMakeLists.txt \
+-      --replace 'pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemd_user_unit_dir)' 'set(SYSTEMD_USER_UNIT_DIR ''${CMAKE_INSTALL_PREFIX}/lib/systemd/user)'
++      --replace 'pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemd_user_unit_dir)' 'pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemd_user_unit_dir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})'
+   '';
+ 
+   strictDeps = true;
+@@ -54,10 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DENABLE_TESTS=${lib.boolToString finalAttrs.finalPackage.doCheck}"
+-    "-DENABLE_LOMIRI_FEATURES=ON"
+-    "-DGSETTINGS_LOCALINSTALL=ON"
+-    "-DGSETTINGS_COMPILE=ON"
++    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "ENABLE_LOMIRI_FEATURES" true)
++    (lib.cmakeBool "GSETTINGS_LOCALINSTALL" true)
++    (lib.cmakeBool "GSETTINGS_COMPILE" true)
+   ];
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+@@ -67,12 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = gitUpdater { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Common functions for Ayatana System Indicators";
+     homepage = "https://github.com/AyatanaIndicators/libayatana-common";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ OPNA2608 ];
+-    platforms = platforms.linux;
++    changelog = "https://github.com/AyatanaIndicators/libayatana-common/blob/${finalAttrs.version}/ChangeLog";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ OPNA2608 ];
++    platforms = lib.platforms.linux;
+     pkgConfigModules = [
+       "libayatana-common"
+     ];

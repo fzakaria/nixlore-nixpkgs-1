@@ -1,15 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] mesa: 24.3.4 -> 25.0.1
-Date: Wed, 05 Mar 2025 22:46:39 +0000
-Message-ID: <383432.c2702250830@nixpkgs.nixlore.dev>
-In-Reply-To: <383432@nixpkgs.nixlore.dev>
-References: <383432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: init at 1.3.7
+Date: Wed, 05 Mar 2025 23:26:46 +0000
+Message-ID: <383450.c2702308362@nixpkgs.nixlore.dev>
+In-Reply-To: <383450@nixpkgs.nixlore.dev>
+References: <383450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383432#issuecomment-2702250830
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383450#issuecomment-2702308362
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-25.0.1 got released just now
+Can someone rerun the eval CI job, please?

@@ -1,38 +1,81 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] famistudio: 4.3.2 -> 4.3.3
-Date: Wed, 05 Mar 2025 20:03:16 +0000
-Message-ID: <387378.patch.a0c008926295@nixpkgs.nixlore.dev>
-In-Reply-To: <387378@nixpkgs.nixlore.dev>
-References: <387378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium,chromedriver: 133.0.6943.141 -> 134.0.6998.35
+Date: Wed, 05 Mar 2025 20:03:19 +0000
+Message-ID: <387370.c2701942875@nixpkgs.nixlore.dev>
+In-Reply-To: <387370@nixpkgs.nixlore.dev>
+References: <387370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387378/commits/a0c008926295de55bc7e79cb1f4874e207aaac6d
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387370#issuecomment-2701942875
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/famistudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/famistudio/package.nix b/pkgs/by-name/fa/famistudio/package.nix
-index 76b1bb156199..c7e7d9344884 100644
---- a/pkgs/by-name/fa/famistudio/package.nix
-+++ b/pkgs/by-name/fa/famistudio/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildDotnetModule (finalAttrs: {
-   pname = "famistudio";
--  version = "4.3.2";
-+  version = "4.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "BleuBleu";
-     repo = "FamiStudio";
-     tag = finalAttrs.version;
--    hash = "sha256-on1x7wrcol8rlGWZs+/DndxjhqotDiTXXEbCZx7a3Bw=";
-+    hash = "sha256-jxxZIWdP/j707Zxv/3UESMDIdnsP5h4XLhyYepl6CkI=";
-   };
- 
-   postPatch =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387370`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 7 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+- flaresolverr
+- froide
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :x: 1 package failed to build:
+
+- sitespeed-io
+
+  :white_check_mark: 40 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- puppeteer-cli
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.pytest-playwright
+- python313Packages.pytest-playwright.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- undetected-chromedriver
+- vhs
+- wayback
+
+No new breakages :)

@@ -1,12 +1,12 @@
 From: "BlueskyFR" <BlueskyFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/light: add minBrightness option
-Date: Wed, 05 Mar 2025 08:27:27 +0000
-Message-ID: <386182.rc1980919445@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 08:29:47 +0000
+Message-ID: <386182.rc1980923115@nixpkgs.nixlore.dev>
 In-Reply-To: <386182.rc1980256861@nixpkgs.nixlore.dev>
 References: <386182@nixpkgs.nixlore.dev> <386182.rc1980256861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386182#discussion_r1980919445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386182#discussion_r1980923115
 X-GitHub-Login: BlueskyFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            # -N is used to ensure that value >= minBrightness
 > +            command = "${light} -N ${minBrightness} && ${light} -U ${step}";
 
-Well isn't the `types.numbers.between 0 100` made for that?
+And if you are talking about values like 0.001 I really think this is up to the user

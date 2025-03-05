@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql-backup: add backupAllExcept option
-Date: Wed, 05 Mar 2025 16:30:50 +0000
-Message-ID: <386876.rc1981771021@nixpkgs.nixlore.dev>
-In-Reply-To: <386876.rc1980300974@nixpkgs.nixlore.dev>
-References: <386876@nixpkgs.nixlore.dev> <386876.rc1980300974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] godot_4{,-mono}: 4.3-stable -> 4.4-stable
+Date: Wed, 05 Mar 2025 16:35:02 +0000
+Message-ID: <387031.c2701474045@nixpkgs.nixlore.dev>
+In-Reply-To: <387031@nixpkgs.nixlore.dev>
+References: <387031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386876#discussion_r1981771021
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387031#issuecomment-2701474045
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-> @@ -155,45 +162,58 @@ in
-> [...]
-> +  config = lib.mkIf cfg.enable {
-> +    assertions = [
-> +      {
-> +        assertion = cfg.backupAll -> cfg.databases == [ ];
-> +        message = "config.services.postgresqlBackup.backupAll cannot be used together with config.services.postgresqlBackup.databases";
-> +      }
-> +      {
-> +        assertion = cfg.backupAllExcept != [ ] -> cfg.databases != [ ];
+Fair enough.  I'll remove the backport label for now. 
 
-Yeah, I wonder why that didn't trigger when I deployed
+> I believe godot_4-export-templates is supposed to be updated in tandem with godot_4, as it references godot_4.version in its construction
+
+This seems pretty fragile:
+
+```
+  url = "https://github.com/godotengine/godot/releases/download/${godot_4.version}/Godot_v${godot_4.version}_export_templates.tpz";
+  hash = "sha256-XRnKii+eexIkbGf7bqc42SR0NBULFvgMdOpSRNNk6kg=";
+```
+
+I'll update it, and I think I can probably add a version test to it.

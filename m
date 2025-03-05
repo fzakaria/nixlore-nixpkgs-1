@@ -1,15 +1,27 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: marked as broken on 32-bit systems
-Date: Wed, 05 Mar 2025 10:09:54 +0000
-Message-ID: <386961.c2700455560@nixpkgs.nixlore.dev>
-In-Reply-To: <386961@nixpkgs.nixlore.dev>
-References: <386961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] actual-server: 25.1.0 -> 25.3.1; adapt to git repo restructuring
+Date: Wed, 05 Mar 2025 10:58:15 +0000
+Message-ID: <386680.rc1981168722@nixpkgs.nixlore.dev>
+In-Reply-To: <386680.rc1977330347@nixpkgs.nixlore.dev>
+References: <386680@nixpkgs.nixlore.dev> <386680.rc1977330347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386961#issuecomment-2700455560
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386680#discussion_r1981168722
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh good point, I even forgot that this system was 32 bits. I managed to install `firefox-bin` at least, I don't know if there is anything you can/want to do to support again 32 bits plateform. If not I guess we can close, unless we can display a specific error message suggesting firefox-bin on 32 bits systems?
+> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+> @@ -77,10 +77,10 @@ let
+> [...]
+> -        x86_64-linux = "sha256-N31aAAkznncKlygyeH5A3TrnOinXVz7CTQ8/G4QX6hY=";
+> -        aarch64-linux = "sha256-j7BFAKXi+TKIlmHBjbx6rwaKuAo6gnOlv6FV8rnlld0=";
+> -        aarch64-darwin = "sha256-YpUQYOLJHYxWuE6ToLFkXWEloAau9bLBvdbpNh8jRZQ=";
+> -        x86_64-darwin = "sha256-AioO82Y6mK0blSQRhhZZtWmduUcYwyVAewcXEVClJUg=";
+> +        x86_64-linux = "sha256-me0v+RuoleOKFRyJ7iyLTKRnV2Cz2Q1MLc/SE2sSSH8=";
+> +        aarch64-linux = "sha256-djE2lt/o/7kd7ci2TW3mhjSptD3etChbvtdbiWqp/wo=";
+> +        aarch64-darwin = "";
+> +        x86_64-darwin = "";
+
+Ah indeed. Thank you. The values are now filled.

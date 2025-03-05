@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet-dbus: init at 0.21.2
-Date: Sun, 02 Mar 2025 11:12:31 +0000
-Message-ID: <360047.r2652694263@nixpkgs.nixlore.dev>
-In-Reply-To: <360047@nixpkgs.nixlore.dev>
-References: <360047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] psst: add darwin support; unstable-2024-10-24 -> 0-unstable-2025-02-22
+Date: Wed, 05 Mar 2025 22:12:00 +0000
+Message-ID: <359804.c2702196261@nixpkgs.nixlore.dev>
+In-Reply-To: <359804@nixpkgs.nixlore.dev>
+References: <359804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360047#pullrequestreview-2652694263
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359804#issuecomment-2702196261
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also make sure your commit message follows [nixpkgs' conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+any blockers to merging this?

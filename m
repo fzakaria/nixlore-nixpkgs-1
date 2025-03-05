@@ -1,46 +1,19 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libmodsecurity: 3.0.13 -> 3.0.14
-Date: Wed, 05 Mar 2025 16:48:50 +0000
-Message-ID: <385139.c2701510590@nixpkgs.nixlore.dev>
-In-Reply-To: <385139@nixpkgs.nixlore.dev>
-References: <385139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet: add 10.0 preview.1 packages
+Date: Wed, 05 Mar 2025 16:56:37 +0000
+Message-ID: <385259.c2701531481@nixpkgs.nixlore.dev>
+In-Reply-To: <385259@nixpkgs.nixlore.dev>
+References: <385259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385139#issuecomment-2701510590
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385259#issuecomment-2701531481
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nignx does not catch up the module:
+> I wasn't really thinking about changing the CIL objects.  I was essentially just thinking of grepping all the /nix/store/* paths that it contains, and writing them to e.g. `$out/nix-support/cil-deps`  That will allow nix to find the dependency.
 
-```
-adding module in /nix/store/573igljdk2grkyjilgblzyq9pdwwbkkw-modsecurity-nginx
-checking for ModSecurity library ... not found
-checking for ModSecurity library in /usr/local/modsecurity ... not found
- ./configure: error: ngx_http_modsecurity_module requires the ModSecurity library.
- ```
+Oh, I see, my bad, totally misunderstood your intentions 😔 
 
-despite
-
-```
-]$ tree result
-result
-├── bin
-│   └── modsec-rules-check
-├── lib
-│   ├── libmodsecurity.la
-│   ├── libmodsecurity.so -> libmodsecurity.so.3.0.14
-│   ├── libmodsecurity.so.3 -> libmodsecurity.so.3.0.14
-│   └── libmodsecurity.so.3.0.14
-└── share
-    └── modsecurity
-        ├── AUTHORS
-        ├── CHANGES
-        ├── LICENSE
-        ├── modsecurity.conf-recommended
-        ├── README.md
-        └── unicode.mapping
-```
-
-(when trying to build `libmodsecurity.tests`)
+That would definitely be possible, however I'd make a different tool for it, perhaps a `cil-strings` or something similar. One thing that we need to consider is the [new Roslyn compiler feature](https://github.com/dotnet/roslyn/blob/main/docs/features/string-literals-data-section.md) that stores string literals differently as UTF-8 in the `.data` section instead of UTF-16 strings in the string interning table.

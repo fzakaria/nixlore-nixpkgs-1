@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Wed, 05 Mar 2025 13:56:16 +0000
-Message-ID: <367695.rc1981457191@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 13:58:07 +0000
+Message-ID: <367695.rc1981460316@nixpkgs.nixlore.dev>
 In-Reply-To: <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev> <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1981457191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1981460316
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/rocgdb/default.nix b/pkgs/development/rocm-modules/6/rocgdb/default.nix
-> @@ -74,25 +79,32 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/rocm-modules/6/rocm-docs-core/default.nix b/pkgs/development/rocm-modules/6/rocm-docs-core/default.nix
+> @@ -1,36 +1,37 @@
 > [...]
->      "--disable-gprofng"
->      "--disable-shared"
->    ];
+>  }:
 >  
-> +  postPatch = ''
-> +    for file in *; do
-> +      if [ -f "$file" ]; then
-> +        patchShebangs "$script"
+>  # FIXME: Move to rocmPackages_common
+>  buildPythonPackage rec {
+>    pname = "rocm-docs-core";
+> -  version = "1.12.0";
+> +  version = "1.17.0";
+>    format = "pyproject";
 
-Should script be file?
+Something for another PR: switch to pyproject = true

@@ -1,63 +1,60 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rustPlatform.fetchCargoVendor: allow duplicated dependencies
-Date: Wed, 05 Mar 2025 17:04:07 +0000
-Message-ID: <387337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rustPlatform.fetchCargoVendor: make manifest discovery deterministic
+Date: Wed, 05 Mar 2025 17:04:08 +0000
+Message-ID: <387337.patch.f9d76b2d6626@nixpkgs.nixlore.dev>
+In-Reply-To: <387337@nixpkgs.nixlore.dev>
+References: <387337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337/commits/f9d76b2d6626a0266cc8faa4b1b7236d5616f9fb
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a breaking change (even if mostly internal). Because of this, it's not really backportable either.
-
-Reviews are welcome.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/359340
-Fixes https://github.com/NixOS/nixpkgs/issues/30742
-
-Related:
-- https://github.com/NixOS/nixpkgs/issues/30742
-- https://github.com/NixOS/nixpkgs/issues/183344
-- https://github.com/NixOS/nixpkgs/issues/359340
-- https://github.com/NixOS/nixpkgs/pull/282798
-
+Sort Cargo.toml paths by depth/name for traversal.
+Skip manifests where cargo metadata fails to avoid aborting on
+invalid or unsupported example crates.
+Fix mainfest/manifest typo in helper name.
 ---
+ .../rust/fetch-cargo-vendor-util.py            | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-This PR contains the simpler but arguably more important part of https://github.com/NixOS/nixpkgs/pull/282798.
-The other PR tries to migrate both `importCargoLock` and `fetchCargoVendor`, but this one only does the `fetchCargoVendor` change.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387337
-base-commit: e01fd759266abe11692d3459772be994666ed7f3
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+index 183b587c4217..eed3675f3186 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
++++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+@@ -172,8 +172,12 @@ def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
+     return json.loads(output)
+ 
+ 
+-def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
+-    metadata = get_manifest_metadata(manifest_path)
++def try_get_crate_manifest_path_from_manifest_path(manifest_path: Path, crate_name: str) -> Path | None:
++    try:
++        metadata = get_manifest_metadata(manifest_path)
++    except subprocess.CalledProcessError:
++        eprint(f"Warning: cargo metadata failed for {manifest_path}, skipping")
++        return None
+ 
+     for pkg in metadata["packages"]:
+         if pkg["name"] == crate_name:
+@@ -183,11 +187,15 @@ def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_na
+ 
+ 
+ def find_crate_manifest_in_tree(tree: Path, crate_name: str) -> Path:
+-    # in some cases Cargo.toml is not located at the top level, so we also look at subdirectories
+-    manifest_paths = tree.glob("**/Cargo.toml")
++    # Scan all Cargo.toml files; sort by depth/path to make ordering deterministic
++    # and prefer less-nested manifests first.
++    manifest_paths = sorted(
++        tree.glob("**/Cargo.toml"),
++        key=lambda path: (len(path.parts), str(path)),
++    )
+ 
+     for manifest_path in manifest_paths:
+-        res = try_get_crate_manifest_path_from_mainfest_path(manifest_path, crate_name)
++        res = try_get_crate_manifest_path_from_manifest_path(manifest_path, crate_name)
+         if res is not None:
+             return res
+ 

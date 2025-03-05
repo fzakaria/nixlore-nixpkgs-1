@@ -1,19 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] fish: 3.7.1 -> 4.0
-Date: Tue, 04 Mar 2025 21:56:31 +0000
-Message-ID: <367229.c2699036034@nixpkgs.nixlore.dev>
-In-Reply-To: <367229@nixpkgs.nixlore.dev>
-References: <367229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
+Date: Wed, 05 Mar 2025 14:23:21 +0000
+Message-ID: <367433.rc1981505290@nixpkgs.nixlore.dev>
+In-Reply-To: <367433.rc1895052681@nixpkgs.nixlore.dev>
+References: <367433@nixpkgs.nixlore.dev> <367433.rc1895052681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229#issuecomment-2699036034
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#discussion_r1981505290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SHU-red let's not turn this into a fish support thread, there's many people monitoring this thread. If you can't make it happen on your own, wait until it reaches unstable. It's not like the rewrite is revolutionary in any way, it's just fish but rust.
+> diff --git a/nixos/modules/services/web-apps/nextcloud-notify_push.nix b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+> @@ -78,60 +78,73 @@ in
+> [...]
+> +        serviceConfig = {
+> +          Type = "oneshot";
+> +          User = "nextcloud";
+> +          Group = "nextcloud";
+> +          ExecStart = "${lib.getExe cfgN.occ} notify_push:setup ${cfg.nextcloudUrl}/push";
+> +          LoadCredential = config.systemd.services.nextcloud-cron.serviceConfig.LoadCredential;
+> +        };
+>        };
 
-sorry I had to improve this message, If you need support with fish on nixos please move your conversion from here to matrix as many people are monitoring this thread as said many times before for specifically for contributing 4.0 fish package not support with it. 
-
-Matrix link: https://matrix.to/#/#users:nixos.org
+Thanks for the explanation. That sounds like what we want :)

@@ -1,108 +1,49 @@
 From: "Tadas Barzdzius" <tadas@barzdzius.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] poetry: 2.0.1 -> 2.1.1
-Date: Wed, 05 Mar 2025 07:34:22 +0000
-Message-ID: <387217.patch.166585287555@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] poetryPlugins.poetry-plugin-export: add upstream patch to build with poetry 2.1.1
+Date: Wed, 05 Mar 2025 07:34:23 +0000
+Message-ID: <387217.patch.596e44dab33d@nixpkgs.nixlore.dev>
 In-Reply-To: <387217@nixpkgs.nixlore.dev>
 References: <387217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217/commits/1665852875559ba9c355d290b16b487bb21ecc25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217/commits/596e44dab33df8db7e1af3b21fe2360f35fa5585
 X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/poetry/package.nix   |  4 ++--
- pkgs/by-name/po/poetry/unwrapped.nix | 16 +++++++++++-----
- 2 files changed, 13 insertions(+), 7 deletions(-)
+ .../po/poetry/plugins/poetry-plugin-export.nix      | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
-index 117b24bcc87d..42d10140e5ad 100644
---- a/pkgs/by-name/po/poetry/package.nix
-+++ b/pkgs/by-name/po/poetry/package.nix
-@@ -17,12 +17,12 @@ let
-       # We keep the override around even when the versions match, as
-       # it's likely to become relevant again after the next Poetry update.
-       poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
--        version = "2.0.1";
-+        version = "2.1.1";
-         src = fetchFromGitHub {
-           owner = "python-poetry";
-           repo = "poetry-core";
-           tag = version;
--          hash = "sha256-X3HFvnjbQ8An856QwSsWm5bmzs9KuscPE9LaVebNfgk=";
-+          hash = "sha256-DeDfDaP+jPrN6F/lv6shVOG6+4VdD1nL9mz1wJn55Sc=";
-         };
-       });
-     }
-diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
-index eaf89ada9a74..21a7e9032ccb 100644
---- a/pkgs/by-name/po/poetry/unwrapped.nix
-+++ b/pkgs/by-name/po/poetry/unwrapped.nix
-@@ -5,6 +5,7 @@
-   pythonOlder,
+diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
+index 370bf96a33d1..7bea1fc4f59c 100644
+--- a/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
++++ b/pkgs/by-name/po/poetry/plugins/poetry-plugin-export.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
    fetchFromGitHub,
-   fetchpatch2,
-+  findpython,
-   installShellFiles,
-   build,
-   cachecontrol,
-@@ -14,6 +15,7 @@
-   installer,
-   keyring,
-   packaging,
-+  pbs-installer,
-   pkginfo,
-   platformdirs,
++  fetchpatch,
+   poetry,
    poetry-core,
-@@ -36,7 +38,7 @@
- 
- buildPythonPackage rec {
-   pname = "poetry";
--  version = "2.0.1";
-+  version = "2.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -45,14 +47,14 @@ buildPythonPackage rec {
-     owner = "python-poetry";
-     repo = "poetry";
-     tag = version;
--    hash = "sha256-RpAoADxZmH9hQSEjufLBoKJsxIc74RnRxZB3RVNk/iE=";
-+    hash = "sha256-2u0idmnXY0FNvc8peDMWIFAeGH/xdIfMrMErUdxc0UA=";
+   pytest-mock,
+@@ -21,6 +22,18 @@ buildPythonPackage rec {
+     hash = "sha256-AP3/njzbLEi2s4pOUSLLLzqNprvxwLe9LSY7qh08EWc=";
    };
  
-   patches = [
-     # https://github.com/python-poetry/poetry/pull/9939
-     (fetchpatch2 {
--      url = "https://github.com/python-poetry/poetry/commit/89c0d02761229a8aa7ac5afcbc8935387bde4c5b.patch?full_index=1";
--      hash = "sha256-YuAevkmCSTGuFPfuKrJfcLUye1YGpnHSb9TFSW7F1SU=";
-+      url = "https://github.com/python-poetry/poetry/commit/c2387ff3c878ab608d7616e4984fc01c4226416c.patch?full_index=1";
-+      hash = "sha256-cxTDbFykRr+kGk4jYzKwhU8QEZvK5A/P8zxliXpE+Sg=";
-     })
++  patches = [
++    # Remove after next release of poetry-plugin-export
++    (fetchpatch {
++      url = "https://github.com/python-poetry/poetry-plugin-export/commit/16637f194e86708913ec6e09064c713eb0715bb6.patch";
++      includes = [
++        "tests/test_exporter.py"
++        "tests/markers.py"
++      ];
++      hash = "sha256-ncz9kqp18+yeRXlhmLEcWfO1bDavjohhmVw6DwTy1hA=";
++    })
++  ];
++
+   build-system = [
+     poetry-core
    ];
- 
-@@ -77,9 +79,11 @@ buildPythonPackage rec {
-       cleo
-       dulwich
-       fastjsonschema
-+      findpython
-       installer
-       keyring
-       packaging
-+      pbs-installer
-       pkginfo
-       platformdirs
-       poetry-core
-@@ -100,7 +104,9 @@ buildPythonPackage rec {
-     ++ lib.optionals (pythonOlder "3.10") [
-       importlib-metadata
-     ]
--    ++ cachecontrol.optional-dependencies.filecache;
-+    ++ cachecontrol.optional-dependencies.filecache
-+    ++ pbs-installer.optional-dependencies.download
-+    ++ pbs-installer.optional-dependencies.install;
- 
-   postInstall = ''
-     installShellCompletion --cmd poetry \

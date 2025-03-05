@@ -1,49 +1,24 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ollama (aarch64-darwin, sandbox)
-Date: Sat, 01 Mar 2025 21:07:05 +0000
-Message-ID: <345333.c2692419911@nixpkgs.nixlore.dev>
-In-Reply-To: <345333@nixpkgs.nixlore.dev>
-References: <345333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop: add apple emojis
+Date: Wed, 05 Mar 2025 14:16:43 +0000
+Message-ID: <345265.rc1981493521@nixpkgs.nixlore.dev>
+In-Reply-To: <345265@nixpkgs.nixlore.dev>
+References: <345265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345333#issuecomment-2692419911
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345265#discussion_r1981493521
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently succeeds in hydra but still fails locally with a strict sandbox
+> diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop-apple-emoji.nix b/pkgs/by-name/si/signal-desktop/signal-desktop-apple-emoji.nix
+> @@ -0,0 +1,9 @@
+> +{ callPackage }:
+> +callPackage ./generic.nix { } rec {
+> +  pname = "signal-desktop";
+> +  dir = "Signal";
+> +  version = "7.34.0";
+> +  url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
 
-https://hydra.nixos.org/build/285587019
-
-```console
-$ nix build  --rebuild    --option sandbox true     --option extra-sandbox-paths ''     github:nixos/nixpkgs/master#ollama
-error: builder for '/nix/store/r73rz1f8np02skvvfa0vh1fxkzw5g56f-ollama-0.5.12.drv' failed with exit code 1;
-       last 25 log lines:
-       > r11     0x1ffe2000000000
-       > r12     0x600003b49d38
-       > r13     0x60002000000102
-       > r14     0x1000002032081a1
-       > r15     0x2032081a0
-       > r16     0x1998f59f8
-       > r17     0x20b82ab58
-       > r18     0x0
-       > r19     0x0
-       > r20     0x0
-       > r21     0x3
-       > r22     0x13
-       > r23     0x3cb9d69707
-       > r24     0x8e41dc0be9fcd734
-       > r25     0xbe71521dac
-       > r26     0x100e13690
-       > r27     0x820
-       > r28     0x100f63380
-       > r29     0x16f2307a0
-       > lr      0x1998f5a7c
-       > sp      0x16f230790
-       > pc      0x199ad4ed8
-       > fault   0x199ad4ed8
-       > FAIL   github.com/ollama/ollama/discover       0.181s
-       > FAIL
-       For full logs, run 'nix log /nix/store/r73rz1f8np02skvvfa0vh1fxkzw5g56f-ollama-0.5.12.drv'.
-```
+I don't like that we are duplicating so much information. Maybe we can just record the hash for the different FOD? Or maybe tackle it more clever to only require one FOD?

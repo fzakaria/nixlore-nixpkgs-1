@@ -1,21 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3status-rust: make notmuch optional
-Date: Wed, 05 Mar 2025 14:49:55 +0000
-Message-ID: <387062.c2701164413@nixpkgs.nixlore.dev>
-In-Reply-To: <387062@nixpkgs.nixlore.dev>
-References: <387062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tahoe-lafs: unstable-2021-07-09 -> 1.19.0
+Date: Wed, 05 Mar 2025 14:55:02 +0000
+Message-ID: <387244.rc1981565025@nixpkgs.nixlore.dev>
+In-Reply-To: <387244.rc1981088159@nixpkgs.nixlore.dev>
+References: <387244@nixpkgs.nixlore.dev> <387244.rc1981088159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387062#issuecomment-2701164413
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387244#discussion_r1981565025
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@just1602 I see that the CI succeeded to build `i3status-rust` correctly on `x86_64-linux` and `aarch64-linux`. 
+> diff --git a/pkgs/by-name/ta/tahoe-lafs/package.nix b/pkgs/by-name/ta/tahoe-lafs/package.nix
+> @@ -150,11 +105,34 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +    ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/tahoe";
+> +  versionCheckProgramArg = "--version";
+> +
+>    checkPhase = ''
+> +    runHook preCheck
+> +
+> +    runHook versionCheckHook
 
-In your original message, you mention:
-
-> With notmuch recently failling to build, it makes i3status-rust failling to build too.
-
-Can you please let us know more? Which arch/platform is failing for you?
+Yes, I guess this is good enough for now? wdyt?

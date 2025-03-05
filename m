@@ -1,44 +1,40 @@
 From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/44] rPackages.SharedObject: fix build
-Date: Wed, 05 Mar 2025 21:37:38 +0000
-Message-ID: <387412.patch.6b9f15e4b3e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/44] rPackages.EBSeq: backport fix
+Date: Wed, 05 Mar 2025 21:37:39 +0000
+Message-ID: <387412.patch.2debac024e8b@nixpkgs.nixlore.dev>
 In-Reply-To: <387412@nixpkgs.nixlore.dev>
 References: <387412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387412/commits/6b9f15e4b3e3d2ba9233847f173ee5725a8542bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387412/commits/2debac024e8b934b3f101c69e4686428833e7f66
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove backport patches
 ---
- pkgs/development/r-modules/default.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ pkgs/development/r-modules/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 615ddf5e866c..4a33fa79b441 100644
+index 615ddf5e866c..bc6f9e5cfafc 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1834,20 +1834,6 @@ let
+@@ -1179,6 +1179,17 @@ let
        postPatch = "patchShebangs configure";
      });
  
--    SharedObject = old.SharedObject.overrideAttrs (attrs: {
--      # backport PR resolving build issues: https://github.com/Jiefei-Wang/SharedObject/pull/17
--      patches = let inherit (pkgs) fetchpatch; in [
--        (fetchpatch {
--          url = "https://github.com/Jiefei-Wang/SharedObject/pull/17/commits/50c4b2964649d7f5a14d843bd7089ab62650fcd3.patch";
--          sha256 = "sha256-zn535IeOYRvyQ2yxgoGEq2wccrl9xdu9nREmy7sV+PQ=";
--        })
--        (fetchpatch {
--          url = "https://github.com/Jiefei-Wang/SharedObject/pull/17/commits/bf096a39858e9210cbe246d4b136905d4cfbfaf4.patch";
--          sha256 = "sha256-Z+BZOkFnLgIBiVuPsAHp7bMXzADcvuHV4hILdmLvd+k=";
--        })
--      ];
--    });
--
-     httr2 = old.httr2.overrideAttrs (attrs: {
-       preConfigure = "patchShebangs configure";
++    EBSeq = old.EBSeq.overrideAttrs (attrs: {
++      postPatch = ''
++        # https://code.bioconductor.org/browse/EBSeq/commit/d18c41cc3eb96ca82a7c55f0d60287e28785281e
++        substituteInPlace "DESCRIPTION" \
++          --replace-fail "c++11" "c++14"
++        # https://code.bioconductor.org/browse/EBSeq/commit/fd9ccf425b3c8c0f209de77e7d6e9a1d0c839d68
++        substituteInPlace "src/Makevars" \
++          --replace-fail "#CXX_STD = CXX11" "CXX_STD = CXX14"
++      '';
++    });
++
+    gmailr = old.gmailr.overrideAttrs (attrs: {
+       postPatch = "patchShebangs configure";
      });

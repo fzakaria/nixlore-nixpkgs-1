@@ -1,19 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] saxon: add query and transform binaries; clean-up
-Date: Wed, 05 Mar 2025 02:19:28 +0000
-Message-ID: <386860.r2659679400@nixpkgs.nixlore.dev>
-In-Reply-To: <386860@nixpkgs.nixlore.dev>
-References: <386860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_godot=5F4_4.3-stable_=E2=86=92_4.4-stable?=
+Date: Wed, 05 Mar 2025 02:29:00 +0000
+Message-ID: <387021.c2699592938@nixpkgs.nixlore.dev>
+In-Reply-To: <387021@nixpkgs.nixlore.dev>
+References: <387021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386860#pullrequestreview-2659679400
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387021#issuecomment-2699592938
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah, this isn't a regression and it's totally clear to me if the upstream issues are fixed, so I don't think we need to hold up the update.
 
-Excellent, thanks @afh.
-
-Reviewed-by: rvl <rvl@users.noreply.github.com>
+I'll try to investigate this at some point, but a new issue is still a good idea.

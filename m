@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.64.5 -> 1.64.6
-Date: Wed, 05 Mar 2025 13:04:24 +0000
-Message-ID: <387091.merged.1741179864@nixpkgs.nixlore.dev>
-In-Reply-To: <387091@nixpkgs.nixlore.dev>
-References: <387091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
+Date: Wed, 05 Mar 2025 13:10:48 +0000
+Message-ID: <387274.rc1981368460@nixpkgs.nixlore.dev>
+In-Reply-To: <387274.patch.c3fcdfde109b@nixpkgs.nixlore.dev>
+References: <387274@nixpkgs.nixlore.dev> <387274.patch.c3fcdfde109b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387091
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387274#discussion_r1981368460
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc92a937335bddd1bf5a477bc83622605cad7a1d.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -644,6 +644,7 @@ in {
+>    matter-server = handleTest ./matter-server.nix {};
+>    matomo = runTest ./matomo.nix;
+>    matrix-appservice-irc = runTest ./matrix/appservice-irc.nix;
+> +  matrix-authentication-service = handleTest ./matrix/matrix-authentication-service.nix {};
+
+```suggestion
+  matrix-authentication-service = runTest ./matrix/matrix-authentication-service.nix;
+```

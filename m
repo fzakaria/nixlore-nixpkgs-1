@@ -1,50 +1,76 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tahoe-lafs: unstable-2021-07-09 -> 1.19.0
-Date: Wed, 05 Mar 2025 09:18:17 +0000
-Message-ID: <387244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.collections-extended: fix for python>=3.11
+Date: Wed, 05 Mar 2025 09:18:18 +0000
+Message-ID: <387244.patch.581106f28a96@nixpkgs.nixlore.dev>
+In-Reply-To: <387244@nixpkgs.nixlore.dev>
+References: <387244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387244/commits/581106f28a964ef274371145589bb00cc029cd2f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.collections-extended: fix for python>=3.11**
-- **tahoe-lafs: unstable-2021-07-09 -> 1.20.0**
-
-cc @MostAwesomeDude @exarkun
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../collections-extended/default.nix          | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387244
-base-commit: 0b19dd9eec022f897da0bffd9837ce4ab6a69731
+diff --git a/pkgs/development/python-modules/collections-extended/default.nix b/pkgs/development/python-modules/collections-extended/default.nix
+index 72648a5268d4..8ec5841773c5 100644
+--- a/pkgs/development/python-modules/collections-extended/default.nix
++++ b/pkgs/development/python-modules/collections-extended/default.nix
+@@ -5,26 +5,29 @@
+   hypothesis,
+   poetry-core,
+   pytestCheckHook,
+-  pythonOlder,
+-  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "collections-extended";
+   version = "2.0.2";
+-  format = "pyproject";
+-
+-  # https://github.com/mlenzen/collections-extended/issues/198
+-  disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mlenzen";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "collections-extended";
++    tag = "v${version}";
+     hash = "sha256-cK13+CQUELKSiLpG747+C+RB5b6luu0mWLLXTT+uGH4=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  # shuffle's random option has been removed in python 3.11
++  postPatch = ''
++    substituteInPlace collections_extended/setlists.py \
++      --replace-fail \
++        "random_.shuffle(self._list, random=random)" \
++        "random_.shuffle(self._list)"
++  '';
++
++  build-system = [ poetry-core ];
+ 
+   nativeCheckInputs = [
+     hypothesis
+@@ -33,10 +36,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "collections_extended" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Extra Python Collections - bags (multisets), setlists (unique list/indexed set), RangeMap and IndexedDict";
+     homepage = "https://github.com/mlenzen/collections-extended";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ exarkun ];
++    changelog = "https://github.com/mlenzen/collections-extended/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ exarkun ];
+   };
+ }

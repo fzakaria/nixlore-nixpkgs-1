@@ -1,31 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] granted: remove withFish flag completely
-Date: Wed, 05 Mar 2025 16:56:25 +0000
-Message-ID: <387013.rc1981813821@nixpkgs.nixlore.dev>
-In-Reply-To: <387013.patch.bf5a2b16aefc@nixpkgs.nixlore.dev>
-References: <387013@nixpkgs.nixlore.dev> <387013.patch.bf5a2b16aefc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracelinks: 1.0.1 -> 1.0.2
+Date: Wed, 05 Mar 2025 17:48:56 +0000
+Message-ID: <386943.r2661926900@nixpkgs.nixlore.dev>
+In-Reply-To: <386943@nixpkgs.nixlore.dev>
+References: <386943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387013#discussion_r1981813821
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386943#pullrequestreview-2661926900
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/granted/package.nix b/pkgs/by-name/gr/granted/package.nix
-> @@ -75,12 +72,11 @@ buildGoModule rec {
-> [...]
-> -    ''
-> -    + lib.optionalString withFish ''
-> +
->        # Install fish script
->        install -Dm755 $src/scripts/assume.fish $out/share/assume.fish
->        substituteInPlace $out/share/assume.fish \
-> -        --replace /bin/fish ${fish}/bin/fish
-> +        --replace-fail "#!/bin/fish" "#!/usr/bin/env fish"
+Approved.
 
-```suggestion
-        --replace-fail "#!/bin/fish" "#!${coreutils}/bin/env fish"
-```
+@NixOS/nixpkgs-merge-bot merge
 
-This is more explicit.
+Reviewed-by: limeytexan <limeytexan@users.noreply.github.com>

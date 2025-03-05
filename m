@@ -1,35 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langgraph: skip failing tests
-Date: Wed, 05 Mar 2025 14:32:14 +0000
-Message-ID: <387309.c2701117091@nixpkgs.nixlore.dev>
-In-Reply-To: <387309@nixpkgs.nixlore.dev>
-References: <387309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: Make "notmuch" support optional
+Date: Wed, 05 Mar 2025 14:40:20 +0000
+Message-ID: <387302.c2701138795@nixpkgs.nixlore.dev>
+In-Reply-To: <387302@nixpkgs.nixlore.dev>
+References: <387302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387309#issuecomment-2701117091
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387302#issuecomment-2701138795
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387309`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.langgraph
-- python312Packages.langgraph.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.langgraph
-- python312Packages.langgraph.dist
+Duplicate of https://github.com/NixOS/nixpkgs/pull/387062

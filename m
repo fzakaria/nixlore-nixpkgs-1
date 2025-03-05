@@ -1,52 +1,63 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] edukai: 4.0 -> 5.0
-Date: Wed, 05 Mar 2025 23:48:02 +0000
-Message-ID: <387437.r2662746782@nixpkgs.nixlore.dev>
-In-Reply-To: <387437@nixpkgs.nixlore.dev>
-References: <387437@nixpkgs.nixlore.dev>
+Subject: Package request: apio-udev-rules
+Date: Wed, 05 Mar 2025 23:48:54 +0000
+Message-ID: <387440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387437#pullrequestreview-2662746782
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387440
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the package
 
-It builds successfully on x86_64-linux (NixOS):
+Per https://github.com/FPGAwars/apio/issues/534, `apio`'s built-in method of adding udev rules for FPGA devices won't work. 2 approaches were considered:
 
-```console
-[shamrock@nixos-20250125:~/Projects/NixOS/nixpkgs]$ nix build --impure --no-link --print-out-paths -L nixpkgs-local-unstable#edukai
-trace: Unfree package edukai found.
-edukai> trying https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/edukai-5.0.zip
-edukai>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-edukai>                                  Dload  Upload   Total   Spent    Left  Speed
-edukai> 100  9.8M  100  9.8M    0     0  1649k      0  0:00:06  0:00:06 --:--:-- 1776k
-edukai> unpacking source archive /build/edukai-5.0.zip
-edukai> Running phase: unpackPhase
-edukai> unpacking source archive /nix/store/7l9rc1dnxqzisdmw8gkhp2b0q126bdqw-edukai-5.0
-edukai> source root is edukai-5.0
-edukai> Running phase: patchPhase
-edukai> Running phase: updateAutotoolsGnuConfigScriptsPhase
-edukai> Running phase: configurePhase
-edukai> no configure script, doing nothing
-edukai> Running phase: buildPhase
-edukai> no Makefile or custom buildPhase, doing nothing
-edukai> Running phase: installPhase
-edukai> Running phase: fixupPhase
-edukai> shrinking RPATHs of ELF executables and libraries in /nix/store/0hcx193wylra2wal2zqsp4zmi1nf1b64-edukai-5.0
-edukai> checking for references to /build/ in /nix/store/0hcx193wylra2wal2zqsp4zmi1nf1b64-edukai-5.0...
-edukai> patching script interpreter paths in /nix/store/0hcx193wylra2wal2zqsp4zmi1nf1b64-edukai-5.0
-/nix/store/0hcx193wylra2wal2zqsp4zmi1nf1b64-edukai-5.0
+1. Bundle / inline udev rules into a NixOS program that includes `apio`.
+2. Create a separate package for udev rules.
 
-[shamrock@nixos-20250125:~/Projects/NixOS/nixpkgs]$ nix run nixpkgs-local#tree -- -a /nix/store/0hcx193wylra2wal2zqsp4zmi1nf1b64-edukai-5.0
-/nix/store/0hcx193wylra2wal2zqsp4zmi1nf1b64-edukai-5.0
-└── share
-    └── fonts
-        └── edukai-5.0.ttf
+We're going with the latter approach because it doesn't preclude adding a NixOS program later on, but also allows the user to `nix run apio` when desired.
 
-3 directories, 1 file
-```
+The udev rules files will be sourced from the original repo, based on the currently published version of `apio`. Future versions are expected to use a different build approach (PyInstaller), but this package should function independently of those changes.
 
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+### Upstream homepage
+
+https://github.com/FPGAwars/apio/wiki
+
+### Source URL
+
+https://github.com/FPGAwars/apio/
+
+### License
+
+GNU General Public License v2.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+This package is a set of udev rules intended only for use in NixOS.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387440

@@ -1,17 +1,32 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Wed, 05 Mar 2025 09:16:31 +0000
-Message-ID: <386368.r2660419679@nixpkgs.nixlore.dev>
-In-Reply-To: <386368@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Backport Mesa dril fixes for #342763 and #282155
+Date: Wed, 05 Mar 2025 09:18:11 +0000
+Message-ID: <386450.rc1981001943@nixpkgs.nixlore.dev>
+In-Reply-To: <386450.patch.1e306f31e316@nixpkgs.nixlore.dev>
+References: <386450@nixpkgs.nixlore.dev> <386450.patch.1e306f31e316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#pullrequestreview-2660419679
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386450#discussion_r1981001943
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -231,8 +231,9 @@
+>  
+>  - The NVIDIA driver no longer defaults to the proprietary kernel module with versions >= 560. You will need to manually set `hardware.nvidia.open` to select the proprietary or open modules.
+>  
+> -- The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
+> -  All users are strongly encouraged to switch to the generic `modesetting` driver (the default one) whenever possible, for more information see the manual chapter on [Intel Graphics](#sec-x11--graphics-cards-intel) and issue [#342763](https://github.com/NixOS/nixpkgs/issues/342763).
+> +- ~~The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
 
-There's an issue I missed. Will test on x86_64 UEFI, UEFI w/CSM on real hardware and BIOS in a VM later today hopefully. Still needs testing on i686 and aarch64. The `useStorePaths` code path needs testing. We could potentially drop `useStorePaths`, I doubt any NixOS user is using FAT32 for the nix store, will likely never be used by anyone. Can the nix store even be placed in a filesystem without POSIX permissions? We can reintroduce it if upstream Limine supports other file systems at some point (unlikely, see [PHILOSOPHY.md](https://github.com/limine-bootloader/limine/blob/v9.x/PHILOSOPHY.md))
+```suggestion
+- The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
+  All users are strongly encouraged to switch to the generic `modesetting` driver (the default one) whenever possible, for more information see the manual chapter on [Intel Graphics](#sec-x11--graphics-cards-intel) and issue [#342763](https://github.com/NixOS/nixpkgs/issues/342763).
+
+  Edit: the issue has been fixed in [#386450](https://github.com/NixOS/nixpkgs/pull/386450).
+
+```
+
+It seems CommonMark doesn't support the strikethrough syntax. Better to add a note.

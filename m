@@ -1,34 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.langgraph: skip failing tests
-Date: Wed, 05 Mar 2025 14:24:15 +0000
-Message-ID: <387309.patch.6b2edad081c3@nixpkgs.nixlore.dev>
-In-Reply-To: <387309@nixpkgs.nixlore.dev>
-References: <387309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catcli: 0.9.6 -> 1.0
+Date: Wed, 05 Mar 2025 14:28:26 +0000
+Message-ID: <387284.c2701106984@nixpkgs.nixlore.dev>
+In-Reply-To: <387284@nixpkgs.nixlore.dev>
+References: <387284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387309/commits/6b2edad081c3e04745da031cb022c28b18ffb064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387284#issuecomment-2701106984
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langgraph/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
-index 7b6eca4f8834..f99b92d1de14 100644
---- a/pkgs/development/python-modules/langgraph/default.nix
-+++ b/pkgs/development/python-modules/langgraph/default.nix
-@@ -90,6 +90,11 @@ let
-       "ignore::DeprecationWarning"
-     ];
- 
-+    disabledTestPaths = [
-+      # psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5442 failed: Connection refused
-+      # Is the server running on that host and accepting TCP/IP connections?
-+      "tests/test_react_agent.py"
-+    ];
-   };
- in
- buildPythonPackage rec {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387284`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- catcli
+- catcli.dist

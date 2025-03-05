@@ -1,15 +1,15 @@
-From: "Arbel-arad" <Arbel-arad@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
-Date: Sun, 22 Dec 2024 11:44:38 +0000
-Message-ID: <264454.c2558427190@nixpkgs.nixlore.dev>
+Date: Wed, 05 Mar 2025 21:03:19 +0000
+Message-ID: <264454.c2702071209@nixpkgs.nixlore.dev>
 In-Reply-To: <264454@nixpkgs.nixlore.dev>
 References: <264454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#issuecomment-2558427190
-X-GitHub-Login: Arbel-arad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#issuecomment-2702071209
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe we should ask them for a progress update directly
+v2.0 is coming soon, so me and @griffi-gh are going to try packaging that :3

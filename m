@@ -1,42 +1,30 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/44] rPackages.arcpbf: fixed build
-Date: Wed, 05 Mar 2025 21:37:34 +0000
-Message-ID: <387412.patch.fc8a513efa1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/44] rPackages.flint: fixed build
+Date: Wed, 05 Mar 2025 21:37:35 +0000
+Message-ID: <387412.patch.ba049fb49338@nixpkgs.nixlore.dev>
 In-Reply-To: <387412@nixpkgs.nixlore.dev>
 References: <387412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387412/commits/fc8a513efa1fe1718bfc09d2b3d3817ba18a3c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387412/commits/ba049fb49338b4b1702bc61f514fd1d409ac5c41
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 615ddf5e866c..e2a7739add44 100644
+index 615ddf5e866c..c784697e4804 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -498,7 +498,7 @@ let
-     SAVE = with pkgs; [ zlib bzip2 icu xz pcre ];
-     salso = [ pkgs.cargo ];
-     ymd = with pkgs; [ cargo rustc ];
--    arcpbf = [ pkgs.cargo ];
-+    arcpbf = with pkgs; [ cargo rustc ];
-     sdcTable = with pkgs; [ gmp glpk ];
-     seewave = with pkgs; [ fftw.dev libsndfile.dev ];
-     seqinr = [ pkgs.zlib.dev ];
-@@ -1082,6 +1082,10 @@ let
-       ];
-     });
- 
-+    arcpbf = old.arcpbf.overrideAttrs (attrs: {
-+      postPatch = "patchShebangs configure";
-+    });
-+
-     stringi = old.stringi.overrideAttrs (attrs: {
-       postInstall = let
-         icuName = "icudt52l";
+@@ -375,6 +375,7 @@ let
+     fcl = with pkgs; [ cargo rustc ];
+     fftw = [ pkgs.fftw.dev ];
+     fftwtools = with pkgs; [ fftw.dev pkg-config ];
++    flint = with pkgs; [ pkg-config gmp.dev mpfr.dev flint3 ];
+     fingerPro = [ pkgs.gsl ];
+     Formula = [ pkgs.gmp ];
+     frailtyMMpen = [ pkgs.gsl ];

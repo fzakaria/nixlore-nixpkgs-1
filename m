@@ -1,58 +1,125 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] protobuf: 29.3 -> 30.1
-Date: Wed, 05 Mar 2025 07:11:13 +0000
-Message-ID: <387201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] protobuf_30: init at 30.0
+Date: Wed, 05 Mar 2025 07:11:14 +0000
+Message-ID: <387201.patch.70cfa4feeb73@nixpkgs.nixlore.dev>
+In-Reply-To: <387201@nixpkgs.nixlore.dev>
+References: <387201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387201/commits/70cfa4feeb736144afca22e10cdd6a5db9275757
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **protobuf_30: init at 30.0**
-- **protobuf: 29.3 -> 30.0**
-- **protobuf: 30.0 -> 30.1**
-- **protobuf: 30.2 -> 30.2**
-
-Diff: https://github.com/protocolbuffers/protobuf/compare/v29.3...v30.1
-Changelogs:
-- https://github.com/protocolbuffers/protobuf/releases/tag/v30.0
-- https://github.com/protocolbuffers/protobuf/releases/tag/v30.1
-- https://github.com/protocolbuffers/protobuf/releases/tag/v30.2
-
 ---
+ pkgs/development/libraries/protobuf/30.nix    |  9 ++++
+ .../development/python-modules/protobuf/6.nix | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  5 +++
+ 4 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/30.nix
+ create mode 100644 pkgs/development/python-modules/protobuf/6.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387201
-base-commit: bcf07bec86e79c71bba40058f3cb8c0e3a7d38d2
+diff --git a/pkgs/development/libraries/protobuf/30.nix b/pkgs/development/libraries/protobuf/30.nix
+new file mode 100644
+index 000000000000..cf64be20cfb5
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/30.nix
+@@ -0,0 +1,9 @@
++{ callPackage, ... }@args:
++
++callPackage ./generic.nix (
++  {
++    version = "30.0";
++    hash = "sha256-DJhShzuyR7svzxx7hV8INBPFfU4B/0aFCM6foPOINvo=";
++  }
++  // args
++)
+diff --git a/pkgs/development/python-modules/protobuf/6.nix b/pkgs/development/python-modules/protobuf/6.nix
+new file mode 100644
+index 000000000000..df3d8c33b6d6
+--- /dev/null
++++ b/pkgs/development/python-modules/protobuf/6.nix
+@@ -0,0 +1,45 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  lib,
++  setuptools,
++  protobuf,
++}:
++
++buildPythonPackage rec {
++  pname = "protobuf";
++  version = "6.30.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-hStnXSdqfQKPZg2gda8YQcdoYY92uQr3cajiwp5vWWU=";
++  };
++
++  build-system = [ setuptools ];
++
++  propagatedNativeBuildInputs = [
++    protobuf
++  ];
++
++  # the pypi source archive does not ship tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "google.protobuf"
++    "google.protobuf.compiler"
++    "google.protobuf.internal"
++    "google.protobuf.pyext"
++    "google.protobuf.testdata"
++    "google.protobuf.util"
++    "google._upb._message"
++  ];
++
++  meta = {
++    description = "Protocol Buffers are Google's data interchange format";
++    homepage = "https://developers.google.com/protocol-buffers/";
++    changelog = "https://github.com/protocolbuffers/protobuf/releases/v${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e1655d4fde1..3ebb51e3d0d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10951,6 +10951,7 @@ with pkgs;
+ 
+   inherit
+     ({
++      protobuf_30 = callPackage ../development/libraries/protobuf/30.nix { };
+       protobuf_29 = callPackage ../development/libraries/protobuf/29.nix { };
+       protobuf_28 = callPackage ../development/libraries/protobuf/28.nix { };
+       protobuf_27 = callPackage ../development/libraries/protobuf/27.nix { };
+@@ -10964,6 +10965,7 @@ with pkgs;
+         abseil-cpp = abseil-cpp_202103;
+       };
+     })
++    protobuf_30
+     protobuf_29
+     protobuf_28
+     protobuf_27
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0909b96ce52a..191d895a32b4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11405,6 +11405,11 @@ self: super: with self; {
+     inherit (pkgs.__splicedPackages) protobuf;
+   };
+ 
++  # Protobuf 6.x
++  protobuf6 = callPackage ../development/python-modules/protobuf/6.nix {
++    inherit (pkgs.__splicedPackages) protobuf_30;
++  };
++
+   proton-client = callPackage ../development/python-modules/proton-client { };
+ 
+   proton-core = callPackage ../development/python-modules/proton-core { };

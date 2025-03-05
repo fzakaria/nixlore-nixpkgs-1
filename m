@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{cairocffi,pycairo,pygal}: fix darwin sandbox builds
-Date: Wed, 05 Mar 2025 16:36:29 +0000
-Message-ID: <381538.r2661728442@nixpkgs.nixlore.dev>
-In-Reply-To: <381538@nixpkgs.nixlore.dev>
-References: <381538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Wed, 05 Mar 2025 17:06:42 +0000
+Message-ID: <381224.c2701557704@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381538#pullrequestreview-2661728442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-2701557704
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Updated to v1.54.1

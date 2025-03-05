@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-cursors: 0-unstable-2022-06-17 -> 0-unstable-2025-01-13
-Date: Wed, 05 Mar 2025 22:45:04 +0000
-Message-ID: <387310.merged.1741214704@nixpkgs.nixlore.dev>
-In-Reply-To: <387310@nixpkgs.nixlore.dev>
-References: <387310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.cf-private: remove alias
+Date: Wed, 05 Mar 2025 22:45:47 +0000
+Message-ID: <387125.merged.1741214747@nixpkgs.nixlore.dev>
+In-Reply-To: <387125@nixpkgs.nixlore.dev>
+References: <387125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387310
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387125
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b672f84f371906ae4fa9878196bc5139576e9b27.
+Merged into master as 5b67dad13c7fc4f8e56da28d382e0af4f2f4accc.

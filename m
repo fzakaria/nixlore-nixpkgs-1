@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: add 10.0 preview.1 packages
-Date: Wed, 05 Mar 2025 13:04:41 +0000
-Message-ID: <385259.c2700876359@nixpkgs.nixlore.dev>
-In-Reply-To: <385259@nixpkgs.nixlore.dev>
-References: <385259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quill-log: 8.1.1 -> 8.2.0
+Date: Wed, 05 Mar 2025 13:44:20 +0000
+Message-ID: <385449.merged.1741182260@nixpkgs.nixlore.dev>
+In-Reply-To: <385449@nixpkgs.nixlore.dev>
+References: <385449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385259#issuecomment-2700876359
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385449
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-385259-to-release-24.11 origin/release-24.11
-cd .worktree/backport-385259-to-release-24.11
-git switch --create backport-385259-to-release-24.11
-git cherry-pick -x d084c2cfa4c85fe3eb0a3f888d6c9c9c57f80362 3035099d790b20e7e4f83447876171456b124f9e
-```
+Merged into master as 4467422d111010006c5935db23a561d90e3ac268.

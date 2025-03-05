@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calamares: 3.3.13 -> 3.3.14
-Date: Wed, 05 Mar 2025 16:51:48 +0000
-Message-ID: <387331.patch.7366bb5218fd@nixpkgs.nixlore.dev>
-In-Reply-To: <387331@nixpkgs.nixlore.dev>
-References: <387331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] roc: init at alpha3
+Date: Wed, 05 Mar 2025 16:52:28 +0000
+Message-ID: <387308.rc1981807134@nixpkgs.nixlore.dev>
+In-Reply-To: <387308.patch.f0dc3caaa43a@nixpkgs.nixlore.dev>
+References: <387308@nixpkgs.nixlore.dev> <387308.patch.f0dc3caaa43a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387331/commits/7366bb5218fda4185b26fd3986b5b98d1c5efe98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#discussion_r1981807134
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/calamares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    in
+> +    ''
+> +      export LLVM_SYS_${llvmMajorMinorStr}_PREFIX=${llvmPackages.llvm.dev}
+> +    '';
+> +
+> +  # help roc find glibc files
+> +  glibcPath = if stdenv.isLinux then "${glibc.out}/lib" else "";
+> +  libGccSPath = if stdenv.isLinux then "${stdenv.cc.cc.lib}/lib" else "";
 
-diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
-index 73c779d9fe33..f1ab1365b2be 100644
---- a/pkgs/tools/misc/calamares/default.nix
-+++ b/pkgs/tools/misc/calamares/default.nix
-@@ -7,12 +7,12 @@
- 
- mkDerivation rec {
-   pname = "calamares";
--  version = "3.3.13";
-+  version = "3.3.14";
- 
-   # release including submodule
-   src = fetchurl {
-     url = "https://github.com/calamares/calamares/releases/download/v${version}/calamares-${version}.tar.gz";
--    sha256 = "sha256-5Jz32JTgK6BImM0HcMtXi04k39CAirdmC/lbskVmSNQ=";
-+    sha256 = "sha256-VUf4DbBn3qkjrmk7pruI6ysu6sHaPr7EL85FPjHCkMA=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* :
+Are these used implicitly in the `buildPhase`? If they're just used in the `postInstall` step, then they don't need to be added as environment variables.
+
+If they are needed as environment variables, use `lib.optionalString` instead of `if` statements.

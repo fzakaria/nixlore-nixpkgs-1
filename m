@@ -1,17 +1,29 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.7.4 -> 0.7.5
-Date: Wed, 05 Mar 2025 01:13:16 +0000
-Message-ID: <382251.c2699454274@nixpkgs.nixlore.dev>
-In-Reply-To: <382251@nixpkgs.nixlore.dev>
-References: <382251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonRelaxBuildDepsHook: init
+Date: Wed, 05 Mar 2025 01:55:23 +0000
+Message-ID: <382125.rc1980542529@nixpkgs.nixlore.dev>
+In-Reply-To: <382125.patch.ae996a9b3b6e@nixpkgs.nixlore.dev>
+References: <382125@nixpkgs.nixlore.dev> <382125.patch.ae996a9b3b6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382251#issuecomment-2699454274
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125#discussion_r1980542529
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The change you've made to fetch-cargo-vendor.nix has already been added, so there's no need to include it, once you've rebased.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -363,6 +373,9 @@ let
+>          ++ nativeBuildInputs
+>          ++ build-system;
+>  
+> +      # pythonRelaxBuildDepsHook expects attrs in JSON
+> +      __structuredAttrs = relaxBuildDeps;
+> +
 
-@TomaSajt I did not see anything. Could you please point it out for me?
+As stated in a previous review, dytamic change of __structuredAttrs based on other flags would be surprising.
+
+Now that we have the error message, let's remove these lines.
+
+```suggestion
+```

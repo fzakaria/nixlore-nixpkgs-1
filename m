@@ -1,17 +1,61 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] roc: init at alpha3
-Date: Wed, 05 Mar 2025 17:07:38 +0000
-Message-ID: <387308.r2661764062@nixpkgs.nixlore.dev>
-In-Reply-To: <387308@nixpkgs.nixlore.dev>
-References: <387308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.nutpie: 0.13.4 -> 0.14.2
+Date: Wed, 05 Mar 2025 17:08:35 +0000
+Message-ID: <387320.c2701562076@nixpkgs.nixlore.dev>
+In-Reply-To: <387320@nixpkgs.nixlore.dev>
+References: <387320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#pullrequestreview-2661764062
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387320#issuecomment-2701562076
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs! Thank you for packaging your compiler.
+## `nixpkgs-review` result
 
-@bhansconnect, @rtfeldman, could you confirm that you are affiliated to @Anton-4 and accept the responsibility of maintaining the `roc` package?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387320`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist

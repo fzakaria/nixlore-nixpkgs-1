@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3status-rust: make notmuch optional
-Date: Wed, 05 Mar 2025 15:43:09 +0000
-Message-ID: <387062.c2701330697@nixpkgs.nixlore.dev>
-In-Reply-To: <387062@nixpkgs.nixlore.dev>
-References: <387062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineapple-pictures: 0.9.1 -> 0.9.2
+Date: Wed, 05 Mar 2025 15:43:36 +0000
+Message-ID: <387307.r2661573293@nixpkgs.nixlore.dev>
+In-Reply-To: <387307@nixpkgs.nixlore.dev>
+References: <387307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387062#issuecomment-2701330697
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387307#pullrequestreview-2661573293
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, definitely split the patch. Formatting should happen in a different commit.
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>

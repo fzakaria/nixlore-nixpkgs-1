@@ -1,40 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python312Packages.llama-index-readers-file: 0.4.5 -> 0.4.6
-Date: Wed, 05 Mar 2025 08:17:41 +0000
-Message-ID: <387228.patch.4c607a062460@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python312Packages.llama-index: relax llama-index-multi-modal-llms-openai
+Date: Wed, 05 Mar 2025 08:17:42 +0000
+Message-ID: <387228.patch.9dd5d4cc68fd@nixpkgs.nixlore.dev>
 In-Reply-To: <387228@nixpkgs.nixlore.dev>
 References: <387228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387228/commits/4c607a0624608cc9d02ce5292db2b55ce50c5531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387228/commits/9dd5d4cc68fdc7685d43bb56d3673448968b9d03
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/llama-index/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-index 5f092dee3231..1f048da4af11 100644
---- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-readers-file";
--  version = "0.4.5";
-+  version = "0.4.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_readers_file";
-     inherit version;
--    hash = "sha256-POXIrX8oW7f/goxbLiAIiFasZc+WZAKH7Kdwtpoh34g=";
-+    hash = "sha256-UBGf3/t/WqRjjdoiJ8ea1qXzJrnFWn5GBU35n0anCeA=";
-   };
+diff --git a/pkgs/development/python-modules/llama-index/default.nix b/pkgs/development/python-modules/llama-index/default.nix
+index e8bc753eb273..73cbb09fdcc3 100644
+--- a/pkgs/development/python-modules/llama-index/default.nix
++++ b/pkgs/development/python-modules/llama-index/default.nix
+@@ -26,6 +26,7 @@ buildPythonPackage {
  
    pythonRelaxDeps = [
+     "llama-index-core"
++    "llama-index-multi-modal-llms-openai"
+   ];
+ 
+   dependencies = [

@@ -1,39 +1,27 @@
-From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edukai: 4.0 -> 5.0
-Date: Wed, 05 Mar 2025 23:15:40 +0000
-Message-ID: <387437.patch.ae40213396fd@nixpkgs.nixlore.dev>
-In-Reply-To: <387437@nixpkgs.nixlore.dev>
-References: <387437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmware-manager: use fetchCargoVendor
+Date: Wed, 05 Mar 2025 23:20:36 +0000
+Message-ID: <387426.rc1982323213@nixpkgs.nixlore.dev>
+In-Reply-To: <387426.rc1982319250@nixpkgs.nixlore.dev>
+References: <387426@nixpkgs.nixlore.dev> <387426.rc1982319250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387437/commits/ae40213396fd6703095767c8364c7d8489ca8f22
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387426#discussion_r1982323213
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 992f37867062d8ffde722795fe65041ec81f10b4)
----
- pkgs/by-name/ed/edukai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fi/firmware-manager/package.nix b/pkgs/by-name/fi/firmware-manager/package.nix
+> @@ -23,13 +23,8 @@ stdenv.mkDerivation rec {
+> [...]
+> -    lockFile = ./Cargo.lock;
+> -    outputHashes = {
+> -      "ecflash-0.1.0" = "sha256-W613wbW54R65/rs6oiPAH/qov2OVEjMMszpUJdX4TxI=";
+> -      "system76-firmware-1.0.51" = "sha256-+GPz7uKygGnFUptQEGYWkEdHgxBc65kLZqpwZqtwets=";
+> -    };
+> -  };
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-LooE5jU4G1QHYTa/sB95W6VJs7lY7sjHI9scUaZRmq4=";
 
-diff --git a/pkgs/by-name/ed/edukai/package.nix b/pkgs/by-name/ed/edukai/package.nix
-index 6abb9723f8ef..a1d6eb5c728a 100644
---- a/pkgs/by-name/ed/edukai/package.nix
-+++ b/pkgs/by-name/ed/edukai/package.nix
-@@ -6,12 +6,12 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "edukai";
--  version = "4.0";
-+  version = "5.0";
- 
-   src = fetchzip {
-     name = "${pname}-${version}";
--    url = "http://language.moe.gov.tw/001/Upload/Files/site_content/M0001/edukai-4.0.zip";
--    sha256 = "10m9srvbazvg9gc43943dc89rjzcfc8mm4lx9gb5hnplrn22zrcn";
-+    url = "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/edukai-${version}.zip";
-+    sha256 = "sha256-3+w9n6GJQg9+HfHYukC7tlm4GVs8vEOO23hrLw6qjTY=";
-   };
- 
-   installPhase = ''
+you are correct. I was just passing through all my opened MRs. thanks for your thorough reviews.

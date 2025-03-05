@@ -1,50 +1,80 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] SDL_compat: patch sdl-config to use setup-hook
-Date: Wed, 05 Mar 2025 18:42:43 +0000
-Message-ID: <387357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] SDL_compat: patch sdl-config to use setup-hook
+Date: Wed, 05 Mar 2025 18:42:44 +0000
+Message-ID: <387357.patch.35065f107014@nixpkgs.nixlore.dev>
+In-Reply-To: <387357@nixpkgs.nixlore.dev>
+References: <387357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387357/commits/35065f107014dde0c4ead784d7ffd7b2396f7394
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The setup hook creating SDL_PATH variable was copied from the SDL1, however, the necessary patch to `sdl-config.in` was not adapted making the hook useless.
-
-This will allow to use the SDL_compat as SDL replacement without manual hacks like this:
-https://github.com/NixOS/nixpkgs/blob/d223cfb7425424a17207bd6255fbb3690be5129d/pkgs/games/rott/default.nix#L47-L51
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The setup hook creating SDL_PATH variable was copied from the SDL1,
+however, the necessary patch to `sdl-config.in` was not adapted making
+the hook useless.
 ---
+ pkgs/by-name/sd/SDL_compat/find-headers.patch | 26 +++++++++++++++++++
+ pkgs/by-name/sd/SDL_compat/package.nix        |  8 ++++--
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL_compat/find-headers.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387357
-base-commit: 540dc267cac29b5de700475a638d97ae2a8f9e08
+diff --git a/pkgs/by-name/sd/SDL_compat/find-headers.patch b/pkgs/by-name/sd/SDL_compat/find-headers.patch
+new file mode 100644
+index 000000000000..92b48fb1c2ab
+--- /dev/null
++++ b/pkgs/by-name/sd/SDL_compat/find-headers.patch
+@@ -0,0 +1,26 @@
++diff --git a/sdl-config.in b/sdl-config.in
++index ce332b3..359d574 100755
++--- a/sdl-config.in
+++++ b/sdl-config.in
++@@ -50,14 +50,18 @@ while test $# -gt 0; do
++       echo @PROJECT_VERSION@
++       ;;
++     --cflags)
++-      echo -I${includedir}/SDL @SDL_CFLAGS@
+++      SDL_CFLAGS=""
+++      for i in @includedir@/SDL $SDL_PATH; do
+++        SDL_CFLAGS="$SDL_CFLAGS -I$i"
+++      done
+++      echo $SDL_CFLAGS @SDL_CFLAGS@
++       ;;
++ @ENABLE_SHARED_TRUE@    --libs)
++-@ENABLE_SHARED_TRUE@      echo -L${libdir} @SDL_RLD_FLAGS@ @SDL_LIBS@
+++@ENABLE_SHARED_TRUE@      echo -L${libdir} @SDL_RLD_FLAGS@ @SDL_LIBS@ $SDL_LIB_PATH
++ @ENABLE_SHARED_TRUE@      ;;
++ @ENABLE_STATIC_TRUE@@ENABLE_SHARED_TRUE@    --static-libs)
++ @ENABLE_STATIC_TRUE@@ENABLE_SHARED_FALSE@    --libs|--static-libs)
++-@ENABLE_STATIC_TRUE@      echo -L${libdir} @SDL_LIBS@ @SDL_STATIC_LIBS@
+++@ENABLE_STATIC_TRUE@      echo -L${libdir} @SDL_LIBS@ @SDL_STATIC_LIBS@ $SDL_LIB_PATH
++ @ENABLE_STATIC_TRUE@      ;;
++     *)
++       echo "${usage}" 1>&2
+diff --git a/pkgs/by-name/sd/SDL_compat/package.nix b/pkgs/by-name/sd/SDL_compat/package.nix
+index 235613fa3d8d..c1d02ce324b6 100644
+--- a/pkgs/by-name/sd/SDL_compat/package.nix
++++ b/pkgs/by-name/sd/SDL_compat/package.nix
+@@ -48,14 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  setupHook = ./setup-hook.sh;
+-
+   postInstall = ''
+     # allow as a drop in replacement for SDL
+     # Can be removed after treewide switch from pkg-config to pkgconf
+     ln -s $out/lib/pkgconfig/sdl12_compat.pc $out/lib/pkgconfig/sdl.pc
+   '';
+ 
++  # The setup hook scans paths of buildInputs to find SDL related packages and
++  # adds their include and library paths to environment variables. The sdl-config
++  # is patched to use these variables to produce correct flags for compiler.
++  patches = [ ./find-headers.patch ];
++  setupHook = ./setup-hook.sh;
++
+   postFixup = ''
+     for lib in $out/lib/*${stdenv.hostPlatform.extensions.sharedLibrary}* ; do
+       if [[ -L "$lib" ]]; then

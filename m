@@ -1,41 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python313Packages.aiorun: 2024.8.1 -> 2025.1.1
-Date: Wed, 05 Mar 2025 20:30:08 +0000
-Message-ID: <387392.patch.8e590dd68c87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.duration-parser: init at 1.0.1
+Date: Wed, 05 Mar 2025 20:30:09 +0000
+Message-ID: <387392.patch.30ad414f5281@nixpkgs.nixlore.dev>
 In-Reply-To: <387392@nixpkgs.nixlore.dev>
 References: <387392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387392/commits/8e590dd68c874faab2b0f07dbb4b6b8f4b5f10a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387392/commits/30ad414f52814b97168246f2befee144e09f6726
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cjrh/aiorun/blob/v2025.1.1/CHANGES
 ---
- pkgs/development/python-modules/aiorun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../duration-parser/default.nix               | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/duration-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/aiorun/default.nix b/pkgs/development/python-modules/aiorun/default.nix
-index 0ec07882d17e..911c97e0af4e 100644
---- a/pkgs/development/python-modules/aiorun/default.nix
-+++ b/pkgs/development/python-modules/aiorun/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/duration-parser/default.nix b/pkgs/development/python-modules/duration-parser/default.nix
+new file mode 100644
+index 000000000000..9d8eb744024e
+--- /dev/null
++++ b/pkgs/development/python-modules/duration-parser/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "duration-parser";
++  version = "1.0.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "adriansahlman";
++    repo = "duration-parser";
++    tag = "v${version}";
++    hash = "sha256-Vn3H2JEMrJ6b/7eNG+h9tG5QzslGvaV3sunM7UO9Bok=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "duration_parser"
++  ];
++
++  meta = {
++    description = "A minimal duration parser written in python";
++    homepage = "https://github.com/adriansahlman/duration-parser";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1033c0c9b275..5b2ff1f206f4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4036,6 +4036,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "aiorun";
--  version = "2024.8.1";
-+  version = "2025.1.1";
-   pyproject = true;
+   duo-client = callPackage ../development/python-modules/duo-client { };
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "cjrh";
-     repo = "aiorun";
-     tag = "v${version}";
--    hash = "sha256-D+4IceCdPg1Akq1YgPuSGF7yAOhDe8PmioNBE5X7yuQ=";
-+    hash = "sha256-YqUlWf79EbC47BETBDjo8hzg5jhL4LiWLKGr1Qy4AbM=";
-   };
++  duration-parser = callPackage ../development/python-modules/duration-parser { };
++
+   durationpy = callPackage ../development/python-modules/durationpy { };
  
-   build-system = [ flit-core ];
+   durus = callPackage ../development/python-modules/durus {  };

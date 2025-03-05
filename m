@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pybrowsers: 0.6.0 -> 0.7.0
-Date: Wed, 05 Mar 2025 16:01:09 +0000
-Message-ID: <387210.merged.1741190469@nixpkgs.nixlore.dev>
-In-Reply-To: <387210@nixpkgs.nixlore.dev>
-References: <387210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.kasa-crypt: 0.5.0 -> 0.6.1
+Date: Wed, 05 Mar 2025 16:02:12 +0000
+Message-ID: <387208.merged.1741190532@nixpkgs.nixlore.dev>
+In-Reply-To: <387208@nixpkgs.nixlore.dev>
+References: <387208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387208
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e30fb3059696f2b8b2879421cb9cafcb62c7f6bd.
+Merged into master as 4335e240aee3be78ec1f9272cbcc24dc759cde23.

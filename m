@@ -1,23 +1,27 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?The_build_failure_issue_template_doesn=E2=80=99t_have_a_good_op?= =?utf-8?q?tion_for_packages_without_a_Hydra_build_status?=
-Date: Wed, 05 Mar 2025 14:05:36 +0000
-Message-ID: <387305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 30.0.0 -> 30.0.2
+Date: Wed, 05 Mar 2025 14:05:44 +0000
+Message-ID: <387196.c2701046356@nixpkgs.nixlore.dev>
+In-Reply-To: <387196@nixpkgs.nixlore.dev>
+References: <387196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387305
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387196#issuecomment-2701046356
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[The issue template for reporting build failures](https://github.com/NixOS/nixpkgs/blob/4f48368f11e7329735ab76d890f18f8d4be3f60f/.github/ISSUE_TEMPLATE/04_build_failure.yml) requires that you select a Hydra status for the build failure. These are the current options that the template gives you:
+## `nixpkgs-review` result
 
-- Yes, Hydra can reproduce this build failure.
-- No, Hydra cannot reproduce this build failure.
-- Hydra is currently rebuilding this package.
-- The last build job was manually cancelled.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For some build failures, none of those options are accurate. For example, [Hydra doesn’t attempt to build many packages on `i686-linux`](https://discourse.nixos.org/t/limited-cache-availability-for-i686-32-bits-x86-architecture/37626?u=jasonyundt). When a user reports an `i686-linux`-specific build failure, it’s not clear which of those options they should select. The “No, Hydra cannot reproduce this build failure.” option is probably the closest, but it would be more accurate to say that Hydra doesn’t try to build the package in the first place.
+Command: `nixpkgs-review pr 387196`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/387305
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wasmtime
+- wasmtime.dev

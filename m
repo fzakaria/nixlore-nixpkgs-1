@@ -1,31 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "NewDawn0" <NewDawn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] addr-book-combine: init at 0-unstable-2022-12-14
-Date: Fri, 21 Feb 2025 21:54:07 +0000
-Message-ID: <364890.rc1966248942@nixpkgs.nixlore.dev>
-In-Reply-To: <364890.rc1966059457@nixpkgs.nixlore.dev>
-References: <364890@nixpkgs.nixlore.dev> <364890.rc1966059457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add newdawn pkgs
+Date: Wed, 05 Mar 2025 13:51:23 +0000
+Message-ID: <364975.c2701006640@nixpkgs.nixlore.dev>
+In-Reply-To: <364975@nixpkgs.nixlore.dev>
+References: <364975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364890#discussion_r1966248942
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975#issuecomment-2701006640
+X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/addr-book-combine/package.nix b/pkgs/by-name/ad/addr-book-combine/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    owner = "~jcc";
-> +    repo = "addr-book-combine";
-> +    rev = "11696f4726b981c774ad1d4858f1a935ac71e9ac";
-> +    hash = "sha256-SENur3p5LxMNnjo/+qiVdrEs+i+rI1PT1wYYdLLqWrg=";
-> +  };
-> +
-> +  vendorHash = null;
-> +
+Thank you for the update. I understand why the issue was closed. At the moment, I have some more urgent tasks to attend to. Could you please advise whether I should reopen the issue with a commit once I have time, or if I should go ahead and make a commit now to keep it open?
 
-I tried adding `nix-update-script`, but it fails with
-```
-nix_update.errors.VersionError: Please specify the version. We can only get the latest version from codeberg/crates.io/gitea/github/gitlab/pypi/savannah/sourcehut/rubygems/npm projects right now
-```
-which confuses me, since this _is_ on Sourcehut. Do you know the reason for this maybe?
+Best regards

@@ -1,40 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serial-studio: enable on darwin
+Subject: Re: [PATCH 0/1] oci-cli: 3.51.8 -> 3.52.0
 Date: Wed, 05 Mar 2025 19:21:46 +0000
-Message-ID: <387123.c2701860509@nixpkgs.nixlore.dev>
-In-Reply-To: <387123@nixpkgs.nixlore.dev>
-References: <387123@nixpkgs.nixlore.dev>
+Message-ID: <387355.merged.1741202506@nixpkgs.nixlore.dev>
+In-Reply-To: <387355@nixpkgs.nixlore.dev>
+References: <387355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387123#issuecomment-2701860509
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387355
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387123`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- serial-studio
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- serial-studio
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- serial-studio
+Merged into master as a99d0352de4e053b0880a8b891be98c91ea4912e.

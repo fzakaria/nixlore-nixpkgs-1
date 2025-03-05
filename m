@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/soft-serve: restart trigger added
-Date: Wed, 05 Mar 2025 17:54:05 +0000
-Message-ID: <384829.merged.1741197245@nixpkgs.nixlore.dev>
-In-Reply-To: <384829@nixpkgs.nixlore.dev>
-References: <384829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgedb: change name to gel, 6.1.2 -> 7.0.3
+Date: Wed, 05 Mar 2025 19:55:07 +0000
+Message-ID: <384703.merged.1741204507@nixpkgs.nixlore.dev>
+In-Reply-To: <384703@nixpkgs.nixlore.dev>
+References: <384703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384829
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384703
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0217b0c5fdb7542aa75503903872ed08fc6378.
+Merged into master as 42ee0656c21b7ff7927e62a304b005b5e0090b9a.

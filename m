@@ -1,69 +1,47 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] garage: 1.0.1 -> 1.1.0
-Date: Wed, 05 Mar 2025 20:45:38 +0000
-Message-ID: <387398.patch.cbf8fb2f3fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <387398@nixpkgs.nixlore.dev>
-References: <387398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] find-billy: 1.0.12 -> 1.0.13
+Date: Wed, 05 Mar 2025 20:46:10 +0000
+Message-ID: <387399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387398/commits/cbf8fb2f3fe869582739b96e41739f3deb13fb3e
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387399
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v1.1.0
----
- pkgs/tools/filesystems/garage/default.nix | 11 +++++------
- pkgs/top-level/all-packages.nix           |  2 +-
- 2 files changed, 6 insertions(+), 7 deletions(-)
+Updated find-billy and added an update script for automatic update PRs.
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index a157107b6a1e..d21d509e2416 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -7,7 +7,6 @@
-   pkg-config,
-   protobuf,
-   cacert,
--  garage,
-   nixosTests,
- }:
- let
-@@ -133,10 +132,10 @@ rec {
-     broken = stdenv.hostPlatform.isDarwin;
-   };
- 
--  garage_1_0_1 = generic {
--    version = "1.0.1";
--    hash = "sha256-f6N2asycN04I6U5XQ5LEAqYu/v5jYZiFCxZ8YQ32XyM=";
--    cargoHash = "sha256-DX20Uv4g8JO3PlRsTbvr8nF4g9aw1/hW0bfQm6zGBd4=";
-+  garage_1_1_0 = generic {
-+    version = "1.1.0";
-+    hash = "sha256-ysf/GYR39trXTPRdw8uB6E4YDp4nAR8dbU9k9rQTxz0=";
-+    cargoHash = "sha256-SkDr/e9YZ3raTGucaiv/RV2zF9tEDIeqZeri6Xk3xEU=";
-     broken = stdenv.hostPlatform.isDarwin;
-   };
- 
-@@ -144,7 +143,7 @@ rec {
- 
-   garage_0_9 = garage_0_9_4;
- 
--  garage_1_x = garage_1_0_1;
-+  garage_1_x = garage_1_1_0;
- 
-   garage = garage_1_x;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a53e50bc9eb..2e7a8f3a2045 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3348,7 +3348,7 @@ with pkgs;
-     garage
-       garage_0_8 garage_0_9
-       garage_0_8_7 garage_0_9_4
--      garage_1_0_1 garage_1_x;
-+      garage_1_1_0 garage_1_x;
- 
-   gauge-unwrapped = callPackage ../development/tools/gauge { };
-   gauge = callPackage ../development/tools/gauge/wrapper.nix { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387399
+base-commit: 417e36729f76ef8db61049abf9f277e8a2bae17f

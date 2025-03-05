@@ -1,45 +1,17 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] youtube-tui: 0.8.0 -> 0.8.1
-Date: Wed, 05 Mar 2025 23:27:58 +0000
-Message-ID: <387438.patch.6ab11f86fb4f@nixpkgs.nixlore.dev>
-In-Reply-To: <387438@nixpkgs.nixlore.dev>
-References: <387438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyperspeedcube: use fetchCargoVendor & 1.0.7 -> 1.0.12
+Date: Wed, 05 Mar 2025 23:28:59 +0000
+Message-ID: <387424.r2662726872@nixpkgs.nixlore.dev>
+In-Reply-To: <387424@nixpkgs.nixlore.dev>
+References: <387424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387438/commits/6ab11f86fb4fc4f7be56891f1a668ddd46ababbc
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387424#pullrequestreview-2662726872
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Siriusmart/youtube-tui/compare/v0.8.0...v0.8.1
----
- pkgs/applications/video/youtube-tui/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/youtube-tui/default.nix b/pkgs/applications/video/youtube-tui/default.nix
-index ac37ecd9cd03..b2e2f38bc33d 100644
---- a/pkgs/applications/video/youtube-tui/default.nix
-+++ b/pkgs/applications/video/youtube-tui/default.nix
-@@ -17,17 +17,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "youtube-tui";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "Siriusmart";
-     repo = "youtube-tui";
--    rev = "v${version}";
--    hash = "sha256-FOiK3yQcQuwdCEjBtRPW4iBd+8uNsvZ6l5tclHVzL+M=";
-+    tag = "v${version}";
-+    hash = "sha256-PAQkFg9SV6q3No5drYPPJZXzQ/XqtOhMr3eQOCnM+7Q=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-hzCVMP8RDpdwK6OlYKBvKmJXPImaeevdAFRG0fRa780=";
-+  cargoHash = "sha256-AjqxuNEyuDkYYuvi6Oii3/BfKFNUoJiBH4cS8cb7yMs=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>

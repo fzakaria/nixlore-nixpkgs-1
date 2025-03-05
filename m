@@ -1,45 +1,27 @@
-From: "wxt" <3264117476@qq.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todesk: bind tmpfs on /opt/todesk
-Date: Wed, 05 Mar 2025 11:38:48 +0000
-Message-ID: <387275.patch.933137e052b2@nixpkgs.nixlore.dev>
-In-Reply-To: <387275@nixpkgs.nixlore.dev>
-References: <387275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
+Date: Wed, 05 Mar 2025 11:39:48 +0000
+Message-ID: <387274.rc1981243140@nixpkgs.nixlore.dev>
+In-Reply-To: <387274.rc1981236992@nixpkgs.nixlore.dev>
+References: <387274@nixpkgs.nixlore.dev> <387274.rc1981236992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387275/commits/933137e052b2cd9cd8bc7004580a698cc805477f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387274#discussion_r1981243140
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a565d6b1fa930b69b8a4a79f036dfd1e6493726)
----
- pkgs/by-name/to/todesk/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/services/matrix/matrix-authentication-service.nix b/nixos/modules/services/matrix/matrix-authentication-service.nix
+> @@ -0,0 +1,291 @@
+> [...]
+> +          };
+> +          http.issuer = mkOption {
+> +            type = types.str;
+> +            default = "http://[::]:8080/";
+> +          };
+> +          http.trusted_proxies = mkOption {
+> +            type = types.listOf (types.str);
+> +            default = [ "192.168.0.0/16" "172.16.0.0/12" "10.0.0.0/10" "127.0.0.1/8" "fd00::/8" "::1/128" ];
 
-diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
-index 24f9ec992a41..3e1e0a0806d5 100644
---- a/pkgs/by-name/to/todesk/package.nix
-+++ b/pkgs/by-name/to/todesk/package.nix
-@@ -41,12 +41,8 @@ let
-     pname = "todesk-unwrapped";
-     version = version;
-     src = fetchurl {
--      url = "https://newdl.todesk.com/linux/todesk-v${finalAttrs.version}-amd64.deb";
-+      url = "https://web.archive.org/web/20250302114501if_/https://newdl.todesk.com/linux/todesk-v4.7.2.0-amd64.deb";
-       hash = "sha256-v7VpXXFVaKI99RpzUWfAc6eE7NHGJeFrNeUTbVuX+yg=";
--      curlOptsList = [
--        "--user-agent"
--        "Mozilla/5.0"
--      ];
-     };
-     nativeBuildInputs = [ dpkg ];
- 
-@@ -108,6 +104,7 @@ buildFHSEnv {
-     libva
-   ];
-   extraBwrapArgs = [
-+    "--tmpfs /opt/todesk"
-     "--bind /var/lib/todesk /opt/todesk/config" # create the folder before bind to avoid permission denided.
-     "--bind ${todesk-unwrapped}/bin /opt/todesk/bin"
-     "--bind /var/lib/todesk /etc/todesk" # service write uuid here. Such a pain!
+Took this default from [upstream docs](https://element-hq.github.io/matrix-authentication-service/setup/reverse-proxy.html?highlight=trusted#x-forwarded-for-header), will fix.

@@ -1,22 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop(aarch64-linux): 7.36.0 -> 7.46.0-1 from COPR
-Date: Wed, 05 Mar 2025 17:57:30 +0000
-Message-ID: <384032.rc1981904400@nixpkgs.nixlore.dev>
-In-Reply-To: <384032.rc1981363105@nixpkgs.nixlore.dev>
-References: <384032@nixpkgs.nixlore.dev> <384032.rc1981363105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wootility: 4.7.3 -> 5.0.3
+Date: Wed, 05 Mar 2025 22:34:53 +0000
+Message-ID: <384005.c2702231719@nixpkgs.nixlore.dev>
+In-Reply-To: <384005@nixpkgs.nixlore.dev>
+References: <384005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384032#discussion_r1981904400
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384005#issuecomment-2702231719
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop-aarch64.nix b/pkgs/by-name/si/signal-desktop/signal-desktop-aarch64.nix
-> @@ -1,8 +1,16 @@
->  { callPackage }:
->  callPackage ./generic.nix { } rec {
->    pname = "signal-desktop";
-> +  version = "7.43.0-1";
-
-It is now :)
+@sodiboo friendly reminder you wanted to have a look at this :wink:, I updated it to the latest version

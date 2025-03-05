@@ -1,42 +1,15 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfn-lint: 1.22.5 -> 1.27.0
-Date: Wed, 05 Mar 2025 20:26:15 +0000
-Message-ID: <387389.patch.7a4807793592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] cfn-lint: 1.22.5 -> 1.27.0
+Date: Wed, 05 Mar 2025 20:26:28 +0000
+Message-ID: <387389.closed.1741206388@nixpkgs.nixlore.dev>
 In-Reply-To: <387389@nixpkgs.nixlore.dev>
 References: <387389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387389/commits/7a48077935929ab9e0810e223adfb9be91b53961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387389
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build is broken with the staging-next update, updating is the easiest
-fix. 1.27.0 is the first working version.
----
- pkgs/development/python-modules/cfn-lint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
-index 6fe93f7eec16..f5d698dc0532 100644
---- a/pkgs/development/python-modules/cfn-lint/default.nix
-+++ b/pkgs/development/python-modules/cfn-lint/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "cfn-lint";
--  version = "1.22.5";
-+  version = "1.27.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "aws-cloudformation";
-     repo = "cfn-lint";
-     tag = "v${version}";
--    hash = "sha256-OkgnwZwcRzwYmBq8yCR89iTB3vm0BHWPMTszrr1tYLU=";
-+    hash = "sha256-UUbIDThzjlypwHvAv6ry2ppBTQp3/4EXRnn570/s0Xo=";
-   };
- 
-   build-system = [ setuptools ];
+Closed without merging.

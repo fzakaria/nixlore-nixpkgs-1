@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cfn-lint: 1.22.5 -> 1.24.0
-Date: Wed, 05 Mar 2025 22:04:31 +0000
-Message-ID: <379835.closed.1741212271@nixpkgs.nixlore.dev>
-In-Reply-To: <379835@nixpkgs.nixlore.dev>
-References: <379835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdfind: 1.6.0 -> 1.7.0
+Date: Thu, 06 Mar 2025 00:06:35 +0000
+Message-ID: <379725.c2702361315@nixpkgs.nixlore.dev>
+In-Reply-To: <379725@nixpkgs.nixlore.dev>
+References: <379725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379835
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379725#issuecomment-2702361315
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379725`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- cryptpad
+- rdfind

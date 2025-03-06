@@ -1,19 +1,25 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: add a patch to fix upstream bug#63288 and bug#76523
-Date: Thu, 06 Mar 2025 15:38:11 +0000
-Message-ID: <387574.r2664843236@nixpkgs.nixlore.dev>
-In-Reply-To: <387574@nixpkgs.nixlore.dev>
-References: <387574@nixpkgs.nixlore.dev>
+Subject: Re: Package request: copasi
+Date: Thu, 06 Mar 2025 15:39:55 +0000
+Message-ID: <387624.c2704211407@nixpkgs.nixlore.dev>
+In-Reply-To: <387624@nixpkgs.nixlore.dev>
+References: <387624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387574#pullrequestreview-2664843236
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387624#issuecomment-2704211407
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Now I see this search hit: https://github.com/NixOS/nixpkgs/pull/118157#issuecomment-811428978
 
-I'm running into simillar issues as what's described in #387345, this seems to fix it on NixOS, so LGTM, thanks!
+Hey @teto 
 
-Reviewed-by: Erethon <Erethon@users.noreply.github.com>
+Can you please let me know if you are using copasi in nixos somehow?
+I'd like to get it working.
+
+Even distrobox nor wrapping it with `qt5.wrapQtAppsHook` worked.
+My last resort is `wine`
+
+Also copasi has `basico` an python API, kinda using that for now.

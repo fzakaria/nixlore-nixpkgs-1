@@ -1,47 +1,55 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "Pedro Alves" <pta2002@pta2002.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autobrr: 1.58.0->1.59.0
-Date: Thu, 06 Mar 2025 09:44:16 +0000
-Message-ID: <387548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autobrr: 1.58.0->1.59.0
+Date: Thu, 06 Mar 2025 09:44:17 +0000
+Message-ID: <387548.patch.b52dbceafbe8@nixpkgs.nixlore.dev>
+In-Reply-To: <387548@nixpkgs.nixlore.dev>
+References: <387548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387548/commits/b52dbceafbe833f5294833fc3693fc2268f8c09a
 X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update autobrr to 1.59.0. Changelog: https://github.com/autobrr/autobrr/releases/tag/v1.59.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/au/autobrr/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387548
-base-commit: f7ec008d7573b090632c70e966bd30fb6cbb523a
+diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
+index 1ec76b96fd95..13d5453eda32 100644
+--- a/pkgs/by-name/au/autobrr/package.nix
++++ b/pkgs/by-name/au/autobrr/package.nix
+@@ -13,12 +13,12 @@
+ 
+ let
+   pname = "autobrr";
+-  version = "1.58.0";
++  version = "1.59.0";
+   src = fetchFromGitHub {
+     owner = "autobrr";
+     repo = "autobrr";
+     tag = "v${version}";
+-    hash = "sha256-NH3BVD/wZH5L6x6GcXZrynKFiirLRC6u434EBYQs4qQ=";
++    hash = "sha256-etVhOgE8H8bWuraBepwDSZZzo9Xl819w2sT+UwpUVjM=";
+   };
+ 
+   autobrr-web = stdenvNoCC.mkDerivation {
+@@ -40,7 +40,7 @@ let
+         src
+         sourceRoot
+         ;
+-      hash = "sha256-ESMrd+2oqytC1dQDQvncoqHGAvIFlH/1sTLrUTuSyDg=";
++      hash = "sha256-FzYgJvPk2RYC55LON9Wk6q6Fm2RpVeNKm/EH+KZF1hM=";
+     };
+ 
+     postBuild = ''
+@@ -60,7 +60,7 @@ buildGoModule rec {
+     src
+     ;
+ 
+-  vendorHash = "sha256-ifi4KFectr4UC1e+VJKnAWsx0f19XN2T3Paf2ud2/To=";
++  vendorHash = "sha256-fX2bXF2buXt/T1tfkybq8r9t5MWLGa3Wa+qVMx7z1Jc=";
+ 
+   preBuild = ''
+     cp -r ${autobrr-web}/* web/dist

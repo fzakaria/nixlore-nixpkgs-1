@@ -1,18 +1,49 @@
-From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: notmuch: version 0.38.3 fails to build
-Date: Thu, 06 Mar 2025 09:17:55 +0000
-Message-ID: <387345.c2703260173@nixpkgs.nixlore.dev>
-In-Reply-To: <387345@nixpkgs.nixlore.dev>
-References: <387345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: Fix native linux build targeted for FreeBSD
+Date: Thu, 06 Mar 2025 09:18:18 +0000
+Message-ID: <387543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387345#issuecomment-2703260173
-X-GitHub-Login: antoniocorbi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387543
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should have been fixed with [#387012](https://github.com/NixOS/nixpkgs/pull/387012)
+iirc this also fixes gfortran and libgcc
 
-Hi!
-And when is this fix going to be available? I need to rebuild my system config and this error is not allowing me to do that for several days now :(
+Still doesn't fix pkgsCross.x86_64-freebsd.gcc due to invoking clang with the gcc-only -dumpspecs flag, but progress is progress.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387543
+base-commit: 8f6e2308cf52a79cedb0712164d4a0ec0519ba98

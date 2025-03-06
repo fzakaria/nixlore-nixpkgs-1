@@ -1,28 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] statping-ng: init at 0.92.0
-Date: Thu, 06 Mar 2025 18:07:24 +0000
-Message-ID: <371906.rc1983835546@nixpkgs.nixlore.dev>
-In-Reply-To: <371906.patch.24c2ce0e33ce@nixpkgs.nixlore.dev>
-References: <371906@nixpkgs.nixlore.dev> <371906.patch.24c2ce0e33ce@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 18:07:52 +0000
+Message-ID: <371906.r2665253639@nixpkgs.nixlore.dev>
+In-Reply-To: <371906@nixpkgs.nixlore.dev>
+References: <371906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906#discussion_r1983835546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906#pullrequestreview-2665253639
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/statping-ng/package.nix b/pkgs/by-name/st/statping-ng/package.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +    yarn config set cacheFolder $offlineCache
-> +    yarn install --immutable-cache --offline
-> +    export NODE_OPTIONS=--max_old_space_size=4096
-> +    cd -
-> +  '';
-> +  postBuild = ''
-> +    cd frontend
-> +    #yarn local build
-
-```suggestion
-```
+Please take the new lines serious. Otherwise your code is way harder to read and understand than it needs to be.

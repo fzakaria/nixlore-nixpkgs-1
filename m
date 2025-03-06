@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] mangojuice: 0.8.1 -> 0.8.2
-Date: Thu, 06 Mar 2025 19:04:48 +0000
-Message-ID: <386734.r2665382065@nixpkgs.nixlore.dev>
-In-Reply-To: <386734@nixpkgs.nixlore.dev>
-References: <386734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-bigtable: 2.28.1 -> 2.29.0
+Date: Thu, 06 Mar 2025 20:12:20 +0000
+Message-ID: <387039.r2665514074@nixpkgs.nixlore.dev>
+In-Reply-To: <387039@nixpkgs.nixlore.dev>
+References: <387039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386734#pullrequestreview-2665382065
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387039#pullrequestreview-2665514074
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

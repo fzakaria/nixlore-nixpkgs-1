@@ -1,52 +1,84 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] cosmic-files: 1.0.0-alpha.1 -> 1.0.0-alpha.6
-Date: Thu, 06 Mar 2025 00:27:28 +0000
-Message-ID: <387450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] cosmic-files: refactor
+Date: Thu, 06 Mar 2025 00:27:29 +0000
+Message-ID: <387450.patch.3364a2d2dd04@nixpkgs.nixlore.dev>
+In-Reply-To: <387450@nixpkgs.nixlore.dev>
+References: <387450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387450/commits/3364a2d2dd04821c6fc2a02143a3f962c823bffc
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bump `cosmic-files` to `1.0.0-alpha.6`
-- Build desktop items applet
-- Use `libcosmicAppHook`
-- Add myself as one of the maintainers
-- Add `meta.mainProgram`
-- add updateScript
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/cosmic-files/package.nix | 27 +++++++++++-------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387450
-base-commit: 53abe0f4b673c78aa2181c2d5555d8ff84147665
+diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
+index 350071d1f625..b9974db63274 100644
+--- a/pkgs/by-name/co/cosmic-files/package.nix
++++ b/pkgs/by-name/co/cosmic-files/package.nix
+@@ -13,34 +13,31 @@
+   xorg,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-files";
+   version = "1.0.0-alpha.1";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-files";
+-    rev = "epoch-${version}";
++    tag = "epoch-${finalAttrs.version}";
+     hash = "sha256-UwQwZRzOyMvLRRmU2noxGrqblezkR8J2PNMVoyG0M0w=";
+   };
+ 
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-me/U4LtnvYtf77qxF2Z1ncHRVOLp3inDVlwnCjwlj08=";
+ 
+-  # COSMIC applications now uses vergen for the About page
+-  # Update the COMMIT_DATE to match when the commit was made
+-  env.VERGEN_GIT_COMMIT_DATE = "2024-08-05";
+-  env.VERGEN_GIT_SHA = src.rev;
+-
+-  postPatch = ''
+-    substituteInPlace justfile --replace '#!/usr/bin/env' "#!$(command -v env)"
+-  '';
++  env = {
++    VERGEN_GIT_COMMIT_DATE = "2024-08-05";
++    VERGEN_GIT_SHA = finalAttrs.src.tag;
++  };
+ 
+   nativeBuildInputs = [
+     just
+     pkg-config
+     makeBinaryWrapper
+   ];
++
+   buildInputs = [
+     glib
+     libxkbcommon
+@@ -73,14 +70,14 @@ rustPlatform.buildRustPackage rec {
+       }
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pop-os/cosmic-files";
+     description = "File Manager for the COSMIC Desktop Environment";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
+       ahoneybun
+       nyabinary
+     ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+-}
++})

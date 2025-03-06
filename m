@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "charlieegan3" <charlieegan3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aider-chat: flake8 usage is broken
-Date: Thu, 06 Mar 2025 12:03:56 +0000
-Message-ID: <387492.c2703655629@nixpkgs.nixlore.dev>
-In-Reply-To: <387492@nixpkgs.nixlore.dev>
-References: <387492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.1.0-envoy-1 -> 1.2.0-envoy-2
+Date: Thu, 06 Mar 2025 12:22:52 +0000
+Message-ID: <387373.c2703698262@nixpkgs.nixlore.dev>
+In-Reply-To: <387373@nixpkgs.nixlore.dev>
+References: <387373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387492#issuecomment-2703655629
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387373#issuecomment-2703698262
+X-GitHub-Login: charlieegan3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some patching is indeed required, i just havent had the time to go through it.
+@NixOS/nixpkgs-merge-bot merge

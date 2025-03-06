@@ -1,73 +1,27 @@
-From: "LachCrafter" <LachCrafter@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nvidia open: driver won't start after update `570.124.04`
-Date: Thu, 06 Mar 2025 13:34:43 +0000
-Message-ID: <387592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pmbootstrap: 3.2.0 -> 3.3.1
+Date: Thu, 06 Mar 2025 13:37:00 +0000
+Message-ID: <387591.c2703876518@nixpkgs.nixlore.dev>
+In-Reply-To: <387591@nixpkgs.nixlore.dev>
+References: <387591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387592
-X-GitHub-Login: LachCrafter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387591#issuecomment-2703876518
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-The operating system will load but the drivers won't on startup.
-When I switch to a tty, the nvidia drm gives the an error shown down below.
-
-### Steps to reproduce
-
-1. install the latest open nvidia driver package on nixos-unstable
-2. restart
-
-### Expected behaviour
-
-The drivers load
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-[drm:nv_drm_atomic_commit [nvidia_drm]] *ERROR* [nvidia-drm] [GPU ID 0x00000100] Flip Event timout on head 1
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.13.5, NixOS, 25.05 (Warbler), 25.05beta762848.d69ab0d71b22`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.24.12`
-- channels(root): `"nixos"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 387591`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/387592
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pmbootstrap
+- pmbootstrap.dist

@@ -1,19 +1,15 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opa-envoy-plugin: 1.1.0-envoy-1 -> 1.2.0-envoy-2
-Date: Thu, 06 Mar 2025 11:57:46 +0000
-Message-ID: <387373.r2664222746@nixpkgs.nixlore.dev>
-In-Reply-To: <387373@nixpkgs.nixlore.dev>
-References: <387373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: Refactor update.sh to decrease manual work burden
+Date: Thu, 06 Mar 2025 11:59:19 +0000
+Message-ID: <387535.c2703645263@nixpkgs.nixlore.dev>
+In-Reply-To: <387535@nixpkgs.nixlore.dev>
+References: <387535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387373#pullrequestreview-2664222746
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387535#issuecomment-2703645263
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built this locally (darwin, arm64) and it works for me!
-
-Reviewed-by: charlieegan3 <charlieegan3@users.noreply.github.com>
+@savannidgerinel Are you maybe able to provide us with the url/some basic info on your update-server? So we can automate the whole processs

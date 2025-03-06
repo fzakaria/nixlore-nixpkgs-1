@@ -1,829 +1,436 @@
 From: "Bert Proesmans" <bert.proesmans@e-powerinternational.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add missing dependencies and restore working runtimes
-Date: Thu, 06 Mar 2025 16:04:13 +0000
-Message-ID: <387629.patch.7683f25460db@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Windmill 1.473.1 -> 1.474.0
+Date: Thu, 06 Mar 2025 16:04:14 +0000
+Message-ID: <387629.patch.e3e6db3de963@nixpkgs.nixlore.dev>
 In-Reply-To: <387629@nixpkgs.nixlore.dev>
 References: <387629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387629/commits/7683f25460db1f54d5cddc1911fd61bd3dc26092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387629/commits/e3e6db3de963184dbcb046b091afcf82c1fe612c
 X-GitHub-Login: Bert-Proesmans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../windmill/download.py.config.proto.patch   |  37 ++++++
- pkgs/by-name/wi/windmill/package.nix          | 105 ++++++++++++++----
- .../by-name/wi/windmill/python_executor.patch | 100 +++++++++++++++++
- .../windmill/run.ansible.config.proto.patch   |  44 ++++++++
- .../wi/windmill/run.bash.config.proto.patch   |  39 ++++---
- .../wi/windmill/run.bun.config.proto.patch    |  37 ++++++
- .../wi/windmill/run.csharp.config.proto.patch |  37 ++++++
- .../wi/windmill/run.go.config.proto.patch     |  37 +++---
- .../wi/windmill/run.php.config.proto.patch    |  37 ++++++
- .../run.powershell.config.proto.patch         |  38 +++++++
- .../windmill/run.python3.config.proto.patch   |  37 +++---
- .../wi/windmill/run.rust.config.proto.patch   |  37 ++++++
- pkgs/by-name/wi/windmill/rust_executor.patch  |  13 +++
- 13 files changed, 526 insertions(+), 72 deletions(-)
- create mode 100644 pkgs/by-name/wi/windmill/download.py.config.proto.patch
- create mode 100644 pkgs/by-name/wi/windmill/python_executor.patch
- create mode 100644 pkgs/by-name/wi/windmill/run.ansible.config.proto.patch
- create mode 100644 pkgs/by-name/wi/windmill/run.bun.config.proto.patch
- create mode 100644 pkgs/by-name/wi/windmill/run.csharp.config.proto.patch
- create mode 100644 pkgs/by-name/wi/windmill/run.php.config.proto.patch
- create mode 100644 pkgs/by-name/wi/windmill/run.powershell.config.proto.patch
- create mode 100644 pkgs/by-name/wi/windmill/run.rust.config.proto.patch
- create mode 100644 pkgs/by-name/wi/windmill/rust_executor.patch
+ pkgs/by-name/wi/windmill/Cargo.lock  | 96 ++++++++++++++--------------
+ pkgs/by-name/wi/windmill/package.nix |  6 +-
+ 2 files changed, 51 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/by-name/wi/windmill/download.py.config.proto.patch b/pkgs/by-name/wi/windmill/download.py.config.proto.patch
-new file mode 100644
-index 000000000000..435d7313d10d
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/download.py.config.proto.patch
-@@ -0,0 +1,37 @@
-+diff --git a/windmill-worker/nsjail/download.py.config.proto b/windmill-worker/nsjail/download.py.config.proto
-+index 5c2989417..7896bde7a 100644
-+--- a/windmill-worker/nsjail/download.py.config.proto
-++++ b/windmill-worker/nsjail/download.py.config.proto
-+@@ -22,17 +22,24 @@ keep_caps: true
-+ keep_env: true
-+ mount_proc: true
-+ 
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
-++	is_bind: true
-++}
-+ 
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+     src: "/lib"
-+     dst: "/lib"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+@@ -46,6 +53,7 @@ mount {
-+     src: "/usr"
-+     dst: "/usr"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
+diff --git a/pkgs/by-name/wi/windmill/Cargo.lock b/pkgs/by-name/wi/windmill/Cargo.lock
+index ad874e8ee242..7772b5172cd4 100644
+--- a/pkgs/by-name/wi/windmill/Cargo.lock
++++ b/pkgs/by-name/wi/windmill/Cargo.lock
+@@ -1273,7 +1273,7 @@ dependencies = [
+  "lazy_static",
+  "lazycell",
+  "log",
+- "prettyplease 0.2.29",
++ "prettyplease 0.2.30",
+  "proc-macro2",
+  "quote",
+  "regex",
+@@ -1294,7 +1294,7 @@ dependencies = [
+  "clang-sys",
+  "itertools 0.13.0",
+  "log",
+- "prettyplease 0.2.29",
++ "prettyplease 0.2.30",
+  "proc-macro2",
+  "quote",
+  "regex",
+@@ -1767,7 +1767,7 @@ version = "9.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e11c675378efb449ed3ce8de78d75d0d80542fc98487c26aba28eb3b82feac72"
+ dependencies = [
+- "semver 1.0.25",
++ "semver 1.0.26",
+  "serde",
+  "toml 0.7.8",
+  "url",
+@@ -6355,9 +6355,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "itoa"
+-version = "1.0.14"
++version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
++checksum = "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
+ 
+ [[package]]
+ name = "jni-sys"
+@@ -8569,9 +8569,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "prettyplease"
+-version = "0.2.29"
++version = "0.2.30"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6924ced06e1f7dfe3fa48d57b9f74f55d8915f5036121bef647ef4b204895fac"
++checksum = "f1ccf34da56fc294e7d4ccf69a85992b7dfb826b7cf57bac6a70bba3494cc08a"
+ dependencies = [
+  "proc-macro2",
+  "syn 2.0.99",
+@@ -8793,7 +8793,7 @@ dependencies = [
+  "multimap",
+  "once_cell",
+  "petgraph 0.7.1",
+- "prettyplease 0.2.29",
++ "prettyplease 0.2.30",
+  "prost",
+  "prost-types",
+  "regex",
+@@ -9645,7 +9645,7 @@ version = "0.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+ dependencies = [
+- "semver 1.0.25",
++ "semver 1.0.26",
+ ]
+ 
+ [[package]]
+@@ -9866,9 +9866,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustversion"
+-version = "1.0.19"
++version = "1.0.20"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f7c45b9784283f1b2e7fb61b42047c2fd678ef0960d4f6f1eba131594cc369d4"
++checksum = "eded382c5f5f786b989652c49544c4877d9f015cc22e145a5ea8ea66c2921cd2"
+ 
+ [[package]]
+ name = "rustyline"
+@@ -9894,9 +9894,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ryu"
+-version = "1.0.19"
++version = "1.0.20"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd"
++checksum = "28d3b2b1366ec20994f1fd18c3c594f05c5dd4bc44d8bb0c1c632c8d6829481f"
+ 
+ [[package]]
+ name = "ryu-js"
+@@ -10112,9 +10112,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "semver"
+-version = "1.0.25"
++version = "1.0.26"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f79dfe2d285b0488816f30e700a7438c5a73d816b5b7d3ac72fbc48b0d185e03"
++checksum = "56e6fa9c48d24d85fb3de5ad847117517440f6beceb7798af16b4a87d616b8d0"
+ dependencies = [
+  "serde",
+ ]
+@@ -10127,9 +10127,9 @@ checksum = "388a1df253eca08550bef6c72392cfe7c30914bf41df5269b68cbd6ff8f570a3"
+ 
+ [[package]]
+ name = "seq-macro"
+-version = "0.3.5"
++version = "0.3.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a3f0bf26fd526d2a95683cd0f87bf103b8539e2ca1ef48ce002d67aad59aa0b4"
++checksum = "1bc711410fbe7399f390ca1c3b60ad0f53f80e95c5eb935e52268a0e2cd49acc"
+ 
+ [[package]]
+ name = "serde"
+@@ -10269,9 +10269,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_repr"
+-version = "0.1.19"
++version = "0.1.20"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6c64451ba24fc7a6a2d60fc75dd9c83c90903b19028d4eff35e88fc1e86564e9"
++checksum = "175ee3e80ae9982737ca543e96133087cbd9a485eecc3bc4de9c1a37b47ea59c"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -12375,7 +12375,7 @@ dependencies = [
+  "home",
+  "once_cell",
+  "regex",
+- "semver 1.0.25",
++ "semver 1.0.26",
+  "walkdir",
+ ]
+ 
+@@ -12849,9 +12849,9 @@ checksum = "2f322b60f6b9736017344fa0635d64be2f458fbc04eef65f6be22976dd1ffd5b"
+ 
+ [[package]]
+ name = "unicode-ident"
+-version = "1.0.17"
++version = "1.0.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "00e2473a93778eb0bad35909dff6a10d28e63f792f16ed15e404fca9d5eeedbe"
++checksum = "5a5f39404a5da50712a4c1eecf25e90dd62b613502b7e925fd4e4d19b5c96512"
+ 
+ [[package]]
+ name = "unicode-normalization"
+@@ -13497,7 +13497,7 @@ checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+ 
+ [[package]]
+ name = "windmill"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -13540,7 +13540,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-api"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "argon2",
+@@ -13636,7 +13636,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-api-client"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "base64 0.22.1",
+  "chrono",
+@@ -13654,7 +13654,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-audit"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "chrono",
+  "serde",
+@@ -13667,7 +13667,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-autoscaling"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "serde",
+@@ -13681,7 +13681,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-common"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "async-stream",
+@@ -13721,7 +13721,7 @@ dependencies = [
+  "rand 0.9.0",
+  "regex",
+  "reqwest 0.12.12",
+- "semver 1.0.25",
++ "semver 1.0.26",
+  "serde",
+  "serde_json",
+  "sha2 0.10.8",
+@@ -13742,7 +13742,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-git-sync"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "regex",
+  "serde",
+@@ -13756,7 +13756,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-indexer"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "bytes",
+@@ -13779,7 +13779,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-macros"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "itertools 0.14.0",
+  "lazy_static",
+@@ -13791,7 +13791,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "convert_case 0.6.0",
+  "serde",
+@@ -13800,7 +13800,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-bash"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "lazy_static",
+@@ -13812,7 +13812,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-csharp"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "serde_json",
+@@ -13824,7 +13824,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-go"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "gosyn",
+@@ -13836,7 +13836,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-graphql"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "lazy_static",
+@@ -13848,7 +13848,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-php"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "itertools 0.14.0",
+@@ -13859,7 +13859,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-py"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "itertools 0.14.0",
+@@ -13870,7 +13870,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-py-imports"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "async-recursion",
+@@ -13890,7 +13890,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-rust"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "convert_case 0.6.0",
+@@ -13907,7 +13907,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-sql"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "lazy_static",
+@@ -13919,7 +13919,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-ts"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "lazy_static",
+@@ -13937,7 +13937,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-wasm"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "getrandom 0.2.15",
+@@ -13959,7 +13959,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-parser-yaml"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "serde_json",
+@@ -13969,7 +13969,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-queue"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "async-recursion",
+@@ -14002,7 +14002,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-sql-datatype-parser-wasm"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "wasm-bindgen",
+  "wasm-bindgen-test",
+@@ -14012,7 +14012,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "windmill-worker"
+-version = "1.473.1"
++version = "1.474.0"
+ dependencies = [
+  "anyhow",
+  "async-recursion",
 diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
-index 9452a1797f37..b480d0500a86 100644
+index b480d0500a86..47d9fea138a2 100644
 --- a/pkgs/by-name/wi/windmill/package.nix
 +++ b/pkgs/by-name/wi/windmill/package.nix
-@@ -22,6 +22,7 @@
-   rustfmt,
-   stdenv,
-   swagger-cli,
-+  perl,
-   _experimental-update-script-combinators,
-   nix-update-script,
-   writeScript,
-@@ -30,6 +31,19 @@
-       inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
-     }
-   ),
-+  libxml2,
-+  xmlsec,
-+  libxslt,
-+  flock,
-+  powershell,
-+  uv,
-+  bun,
-+  dotnet-sdk_9,
-+  php,
-+  procps,
-+  cargo,
-+  coreutils,
-+  withEnterpriseFeatures ? false,
- }:
+@@ -48,13 +48,13 @@
  
  let
-@@ -42,8 +56,6 @@ let
+   pname = "windmill";
+-  version = "1.473.1";
++  version = "1.474.0";
+ 
+   src = fetchFromGitHub {
+     owner = "windmill-labs";
+     repo = "windmill";
      rev = "v${version}";
-     hash = "sha256-JhgqBXiX0ClEQZkWl7YBsBlQHk2Jp4jIdHy5CDvdoAM=";
+-    hash = "sha256-JhgqBXiX0ClEQZkWl7YBsBlQHk2Jp4jIdHy5CDvdoAM=";
++    hash = "sha256-9BtItmqyW4NbG4istssAYn4CWlfYAv33CE1enL+5LtE=";
    };
--
--  pythonEnv = python3.withPackages (ps: [ ps.pip-tools ]);
  in
  rustPlatform.buildRustPackage (finalAttrs: {
-   inherit pname version src;
-@@ -65,22 +77,62 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     };
-   };
+@@ -189,7 +189,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-+  buildFeatures =
-+    [
-+      "embedding"
-+      "parquet"
-+      "prometheus"
-+      "openidconnect"
-+      "cloud"
-+      "jemalloc"
-+      "deno_core"
-+      "license"
-+      "http_trigger"
-+      "zip"
-+      "oauth2"
-+      "kafka"
-+      "otel"
-+      "dind"
-+      "php"
-+      "mysql"
-+      "mssql"
-+      "bigquery"
-+      "websocket"
-+      "python"
-+      "smtp"
-+      "csharp"
-+      "static_frontend"
-+      # "rust" # compiler environment is incomplete
-+    ]
-+    ++ (lib.optionals withEnterpriseFeatures [
-+      "enterprise"
-+      "enterprise_saml"
-+      "tantivy"
-+      "stripe"
-+    ]);
-+
-   patches = [
--    ./swagger-cli.patch
-+    ./download.py.config.proto.patch
-+    ./python_executor.patch
-+    ./run.ansible.config.proto.patch
-+    ./run.bash.config.proto.patch
-+    ./run.bun.config.proto.patch
-+    ./run.csharp.config.proto.patch
-     ./run.go.config.proto.patch
-+    ./run.php.config.proto.patch
-+    ./run.powershell.config.proto.patch
-     ./run.python3.config.proto.patch
--    ./run.bash.config.proto.patch
-+    ./run.rust.config.proto.patch
-+    ./rust_executor.patch
-+    ./swagger-cli.patch
-   ];
+     sourceRoot = "${src.name}/frontend";
  
-   postPatch = ''
--    substituteInPlace windmill-worker/src/bash_executor.rs \
--      --replace '"/bin/bash"' '"${bash}/bin/bash"'
--
--    substituteInPlace windmill-api/src/lib.rs \
--      --replace 'unknown-version' 'v${version}'
-+    substituteInPlace windmill-common/src/utils.rs \
-+      --replace-fail 'unknown-version' 'v${version}'
+-    npmDepsHash = "sha256-mNXWBNRY56w/y4ZPG99COLsLLwGJW7UbT7pDymV5mNE=";
++    npmDepsHash = "sha256-liWoAgAIgU8+J1x2mR7bGl9MOpCuGIf0Qa1nEouFnBU=";
  
--    substituteInPlace src/main.rs \
--      --replace 'unknown-version' 'v${version}'
-+    substituteInPlace windmill-worker/src/python_executor.rs \
-+      --replace-fail 'unknown_system_python_version' '${python3.version}'
-   '';
- 
-   buildInputs = [
-@@ -88,35 +140,46 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rustfmt
-     lld
-     (lib.getLib stdenv.cc.cc)
-+    libxml2
-+    xmlsec
-+    libxslt
-   ];
- 
-   nativeBuildInputs = [
-     pkg-config
-     makeWrapper
-     cmake # for libz-ng-sys crate
-+    perl
-   ];
- 
-   # needs a postgres database running
-   doCheck = false;
- 
-+  # TODO; Check if the rpath is still required
-+  # patchelf --set-rpath ${lib.makeLibraryPath [ openssl ]} $out/bin/windmill
-   postFixup = ''
--    patchelf --set-rpath ${lib.makeLibraryPath [ openssl ]} $out/bin/windmill
--
-     wrapProgram "$out/bin/windmill" \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ stdenv.cc.cc ]} \
-       --prefix PATH : ${
-         lib.makeBinPath [
--          go
--          pythonEnv
--          deno
--          nsjail
--          bash
-+          python3 # uv searches PATH for system python
-+          procps # bash_executor
-+          coreutils # bash_executor
-         ]
-       } \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ stdenv.cc.cc ]} \
--      --set PYTHON_PATH "${pythonEnv}/bin/python3" \
-+      --set PYTHON_PATH "${python3}/bin/python3" \
-       --set GO_PATH "${go}/bin/go" \
-       --set DENO_PATH "${deno}/bin/deno" \
--      --set NSJAIL_PATH "${nsjail}/bin/nsjail"
-+      --set NSJAIL_PATH "${nsjail}/bin/nsjail" \
-+      --set FLOCK_PATH "${flock}/bin/flock" \
-+      --set BASH_PATH "${bash}/bin/bash" \
-+      --set POWERSHELL_PATH "${powershell}/bin/pwsh" \
-+      --set BUN_PATH "${bun}/bin/bun" \
-+      --set UV_PATH "${uv}/bin/uv" \
-+      --set DOTNET_PATH "${dotnet-sdk_9}/bin/dotnet" \
-+      --set DOTNET_ROOT "${dotnet-sdk_9}/share/dotnet" \
-+      --set PHP_PATH "${php}/bin/php" \
-+      --set CARGO_PATH "${cargo}/bin/cargo"
-   '';
- 
-   passthru.web-ui = buildNpmPackage {
-diff --git a/pkgs/by-name/wi/windmill/python_executor.patch b/pkgs/by-name/wi/windmill/python_executor.patch
-new file mode 100644
-index 000000000000..14a1f502e725
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/python_executor.patch
-@@ -0,0 +1,100 @@
-+diff --git a/windmill-worker/src/python_executor.rs b/windmill-worker/src/python_executor.rs
-+index 1180652d3..7b4ccf6cf 100644
-+--- a/windmill-worker/src/python_executor.rs
-++++ b/windmill-worker/src/python_executor.rs
-+@@ -290,70 +290,8 @@ impl PyVersion {
-+         occupancy_metrics: &mut Option<&mut OccupancyMetrics>,
-+     ) -> error::Result<()> {
-+         let v = self.to_string_with_dot();
-+-        append_logs(job_id, w_id, format!("\nINSTALLING PYTHON ({})", v), db).await;
-+-        // Create dirs for newly installed python
-+-        // If we dont do this, NSJAIL will not be able to mount cache
-+-        // For the default version directory created during startup (main.rs)
-+-        DirBuilder::new()
-+-            .recursive(true)
-+-            .create(self.to_cache_dir())
-+-            .await
-+-            .expect("could not create initial worker dir");
-+-
-+-        let logs = String::new();
-+-
-+-        #[cfg(windows)]
-+-        let uv_cmd = "uv";
-+-
-+-        #[cfg(unix)]
-+-        let uv_cmd = UV_PATH.as_str();
-+-
-+-        let mut child_cmd = Command::new(uv_cmd);
-+-        child_cmd
-+-            .env_clear()
-+-            .env("HOME", HOME_ENV.to_string())
-+-            .env("PATH", PATH_ENV.to_string())
-+-            .envs(PROXY_ENVS.clone())
-+-            .args(["python", "install", v, "--python-preference=only-managed"])
-+-            // TODO: Do we need these?
-+-            .envs([("UV_PYTHON_INSTALL_DIR", PY_INSTALL_DIR)])
-+-            .stdout(Stdio::piped())
-+-            .stderr(Stdio::piped());
-+-
-+-        #[cfg(windows)]
-+-        {
-+-            child_cmd
-+-                .env("SystemRoot", SYSTEM_ROOT.as_str())
-+-                .env("USERPROFILE", crate::USERPROFILE_ENV.as_str())
-+-                .env(
-+-                    "TMP",
-+-                    std::env::var("TMP").unwrap_or_else(|_| String::from("/tmp")),
-+-                )
-+-                .env(
-+-                    "LOCALAPPDATA",
-+-                    std::env::var("LOCALAPPDATA")
-+-                        .unwrap_or_else(|_| format!("{}\\AppData\\Local", HOME_ENV.as_str())),
-+-                );
-+-        }
-+-
-+-        let child_process = start_child_process(child_cmd, "uv").await?;
-+-
-+-        append_logs(&job_id, &w_id, logs, db).await;
-+-        handle_child(
-+-            job_id,
-+-            db,
-+-            mem_peak,
-+-            &mut None,
-+-            child_process,
-+-            false,
-+-            worker_name,
-+-            &w_id,
-+-            "uv",
-+-            None,
-+-            false,
-+-            occupancy_metrics,
-+-        )
-+-        .await
-++        append_logs(job_id, w_id, format!("\nREQUESTED PYTHON INSTALL IGNORED ({})", v), db).await;
-++        Err(error::Error::BadConfig(format!("Python is managed through the NixOS system configuration. Change the Windmill instance setting to version 'unknown_system_python_version'")))
-+     }
-+     async fn find_python(self) -> error::Result<Option<String>> {
-+         #[cfg(windows)]
-+@@ -391,11 +329,11 @@ impl PyVersion {
-+                 "find",
-+                 self.to_string_with_dot(),
-+                 "--system",
-+-                "--python-preference=only-managed",
-++                "--python-preference=only-system",
-+             ])
-+             .envs([
-+                 ("UV_PYTHON_INSTALL_DIR", PY_INSTALL_DIR),
-+-                ("UV_PYTHON_PREFERENCE", "only-managed"),
-++                ("UV_PYTHON_PREFERENCE", "only-system"),
-+             ])
-+             // .stdout(Stdio::piped())
-+             .stderr(Stdio::piped())
-+@@ -561,7 +499,7 @@ pub async fn uv_pip_compile(
-+             "-p",
-+             &py_version.to_string_with_dot(),
-+             "--python-preference",
-+-            "only-managed",
-++            "only-system",
-+         ]);
-+ 
-+         if no_cache {
-diff --git a/pkgs/by-name/wi/windmill/run.ansible.config.proto.patch b/pkgs/by-name/wi/windmill/run.ansible.config.proto.patch
-new file mode 100644
-index 000000000000..39800486d8f8
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/run.ansible.config.proto.patch
-@@ -0,0 +1,44 @@
-+diff --git a/windmill-worker/nsjail/run.ansible.config.proto b/windmill-worker/nsjail/run.ansible.config.proto
-+index 65a8ea700..d4c8c2afc 100644
-+--- a/windmill-worker/nsjail/run.ansible.config.proto
-++++ b/windmill-worker/nsjail/run.ansible.config.proto
-+@@ -18,16 +18,24 @@ keep_caps: false
-+ keep_env: true
-+ mount_proc: true
-+ 
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
-++    is_bind: true
-++}
-++
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+     is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+     src: "/lib"
-+     dst: "/lib"
-+     is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ 
-+@@ -42,12 +50,14 @@ mount {
-+     src: "/root/.local/share/uv/tools/ansible"
-+     dst: "/root/.local/share/uv/tools/ansible"
-+     is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+     src: "/usr"
-+     dst: "/usr"
-+     is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/run.bash.config.proto.patch b/pkgs/by-name/wi/windmill/run.bash.config.proto.patch
-index 874fe0607ee7..5b893c407305 100644
---- a/pkgs/by-name/wi/windmill/run.bash.config.proto.patch
-+++ b/pkgs/by-name/wi/windmill/run.bash.config.proto.patch
-@@ -1,41 +1,46 @@
--diff --git a/windmill-worker/nsjail/run.bash.config.proto b/backend/windmill-worker/nsjail/run.bash.config.proto
--index e93e6b45..bbedb165 100644
-+diff --git a/windmill-worker/nsjail/run.bash.config.proto b/windmill-worker/nsjail/run.bash.config.proto
-+index 63018f765..d8bb0c0a7 100644
- --- a/windmill-worker/nsjail/run.bash.config.proto
- +++ b/windmill-worker/nsjail/run.bash.config.proto
--@@ -18,6 +18,12 @@ clone_newuser: {CLONE_NEWUSER}
-- keep_caps: false
-+@@ -15,10 +15,17 @@ keep_caps: false
-  keep_env: true
-+ mount_proc: true
-  
- +mount {
--+	src: "/nix/store"
--+	dst: "/nix/store"
-++    src: "/nix/store"
-++    dst: "/nix/store"
- +	is_bind: true
- +}
- +
-  mount {
-      src: "/bin"
-      dst: "/bin"
--@@ -25,6 +31,7 @@ mount {
-+ 	is_bind: true
-++    mandatory: false
-  }
-  
-  mount {
-+@@ -32,6 +39,7 @@ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+ 	is_bind: true
- +    mandatory: false
-+ }
-+ 
-+ mount {
-+@@ -45,6 +53,7 @@ mount {
-      src: "/lib"
-      dst: "/lib"
-  	is_bind: true
--@@ -32,6 +39,7 @@ mount {
-- 
-- 
-- mount {
- +    mandatory: false
--     src: "/lib64"
--     dst: "/lib64"
-- 	is_bind: true
--@@ -39,6 +47,7 @@ mount {
-+ }
-  
-  
-- mount {
--+    mandatory: false
-+@@ -60,6 +69,7 @@ mount {
-      src: "/usr"
-      dst: "/usr"
-  	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/run.bun.config.proto.patch b/pkgs/by-name/wi/windmill/run.bun.config.proto.patch
-new file mode 100644
-index 000000000000..20367ab458dc
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/run.bun.config.proto.patch
-@@ -0,0 +1,37 @@
-+diff --git a/windmill-worker/nsjail/run.bun.config.proto b/windmill-worker/nsjail/run.bun.config.proto
-+index 527d49cf7..b5e64beec 100644
-+--- a/windmill-worker/nsjail/run.bun.config.proto
-++++ b/windmill-worker/nsjail/run.bun.config.proto
-+@@ -17,16 +17,24 @@ clone_newcgroup: false
-+ keep_caps: false
-+ keep_env: true
-+ 
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
-++	is_bind: true
-++}
-++
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+     src: "/lib"
-+     dst: "/lib"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+@@ -47,6 +55,7 @@ mount {
-+     src: "/usr"
-+     dst: "/usr"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/run.csharp.config.proto.patch b/pkgs/by-name/wi/windmill/run.csharp.config.proto.patch
-new file mode 100644
-index 000000000000..954a8bb017b4
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/run.csharp.config.proto.patch
-@@ -0,0 +1,37 @@
-+diff --git a/windmill-worker/nsjail/run.csharp.config.proto b/windmill-worker/nsjail/run.csharp.config.proto
-+index 389448eff..ee51c1bfb 100644
-+--- a/windmill-worker/nsjail/run.csharp.config.proto
-++++ b/windmill-worker/nsjail/run.csharp.config.proto
-+@@ -15,16 +15,24 @@ keep_caps: false
-+ keep_env: true
-+ mount_proc: true
-+ 
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
-++    is_bind: true
-++}
-++
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+     is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+     src: "/lib"
-+     dst: "/lib"
-+     is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ 
-+@@ -40,6 +48,7 @@ mount {
-+     src: "/usr"
-+     dst: "/usr"
-+     is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/run.go.config.proto.patch b/pkgs/by-name/wi/windmill/run.go.config.proto.patch
-index a5e3b68b07d7..99973f7ec2f3 100644
---- a/pkgs/by-name/wi/windmill/run.go.config.proto.patch
-+++ b/pkgs/by-name/wi/windmill/run.go.config.proto.patch
-@@ -1,34 +1,37 @@
- diff --git a/windmill-worker/nsjail/run.go.config.proto b/windmill-worker/nsjail/run.go.config.proto
--index 3af548d1..39ff4da7 100644
-+index 1ba6f52d5..21614fabb 100644
- --- a/windmill-worker/nsjail/run.go.config.proto
- +++ b/windmill-worker/nsjail/run.go.config.proto
--@@ -25,6 +25,13 @@ mount {
-- }
-+@@ -14,16 +14,24 @@ clone_newuser: {CLONE_NEWUSER}
-+ keep_caps: false
-+ keep_env: true
-  
-- mount {
--+	src: "/nix/store"
--+	dst: "/nix/store"
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
- +	is_bind: true
- +}
- +
--+mount {
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+ 	is_bind: true
- +    mandatory: false
-+ }
-+ 
-+ mount {
-      src: "/lib"
-      dst: "/lib"
-  	is_bind: true
--@@ -32,6 +39,7 @@ mount {
-- 
-- 
-- mount {
- +    mandatory: false
--     src: "/lib64"
--     dst: "/lib64"
-- 	is_bind: true
--@@ -39,6 +47,7 @@ mount {
-+ }
-  
-  
-- mount {
--+    mandatory: false
-+@@ -39,6 +47,7 @@ mount {
-      src: "/usr"
-      dst: "/usr"
-  	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/run.php.config.proto.patch b/pkgs/by-name/wi/windmill/run.php.config.proto.patch
-new file mode 100644
-index 000000000000..bd867b8b7871
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/run.php.config.proto.patch
-@@ -0,0 +1,37 @@
-+diff --git a/windmill-worker/nsjail/run.php.config.proto b/windmill-worker/nsjail/run.php.config.proto
-+index d3752d33b..9e4b19793 100644
-+--- a/windmill-worker/nsjail/run.php.config.proto
-++++ b/windmill-worker/nsjail/run.php.config.proto
-+@@ -15,16 +15,24 @@ keep_caps: false
-+ keep_env: true
-+ mount_proc: true
-+ 
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
-++	is_bind: true
-++}
-++
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+     src: "/lib"
-+     dst: "/lib"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ 
-+@@ -40,6 +48,7 @@ mount {
-+     src: "/usr"
-+     dst: "/usr"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/run.powershell.config.proto.patch b/pkgs/by-name/wi/windmill/run.powershell.config.proto.patch
-new file mode 100644
-index 000000000000..68fc124b6544
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/run.powershell.config.proto.patch
-@@ -0,0 +1,38 @@
-+diff --git a/windmill-worker/nsjail/run.powershell.config.proto b/windmill-worker/nsjail/run.powershell.config.proto
-+index 93a48d4fe..97dc236e5 100644
-+--- a/windmill-worker/nsjail/run.powershell.config.proto
-++++ b/windmill-worker/nsjail/run.powershell.config.proto
-+@@ -15,10 +15,17 @@ keep_caps: false
-+ keep_env: true
-+ mount_proc: true
-+ 
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
-++	is_bind: true
-++}
-++
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+@@ -38,6 +45,7 @@ mount {
-+     src: "/lib"
-+     dst: "/lib"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ 
-+@@ -53,6 +61,7 @@ mount {
-+     src: "/usr"
-+     dst: "/usr"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/run.python3.config.proto.patch b/pkgs/by-name/wi/windmill/run.python3.config.proto.patch
-index 85e87d7b3433..454250875230 100644
---- a/pkgs/by-name/wi/windmill/run.python3.config.proto.patch
-+++ b/pkgs/by-name/wi/windmill/run.python3.config.proto.patch
-@@ -1,34 +1,37 @@
- diff --git a/windmill-worker/nsjail/run.python3.config.proto b/windmill-worker/nsjail/run.python3.config.proto
--index 9f106c23..9da2d2a8 100644
-+index b49b9cfbf..35241bbd0 100644
- --- a/windmill-worker/nsjail/run.python3.config.proto
- +++ b/windmill-worker/nsjail/run.python3.config.proto
--@@ -27,6 +27,13 @@ mount {
-- }
-+@@ -18,16 +18,24 @@ keep_caps: false
-+ keep_env: true
-+ mount_proc: true
-  
-- mount {
--+	src: "/nix/store"
--+	dst: "/nix/store"
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
- +	is_bind: true
- +}
- +
--+mount {
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+ 	is_bind: true
- +    mandatory: false
-+ }
-+ 
-+ mount {
-      src: "/lib"
-      dst: "/lib"
-  	is_bind: true
--@@ -34,6 +35,7 @@ mount {
-- 
-- 
-- mount {
- +    mandatory: false
--     src: "/lib64"
--     dst: "/lib64"
-- 	is_bind: true
--@@ -41,6 +43,7 @@ mount {
-+ }
-  
-  
-- mount {
--+    mandatory: false
-+@@ -43,6 +51,7 @@ mount {
-      src: "/usr"
-      dst: "/usr"
-  	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/run.rust.config.proto.patch b/pkgs/by-name/wi/windmill/run.rust.config.proto.patch
-new file mode 100644
-index 000000000000..b5d4924ef083
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/run.rust.config.proto.patch
-@@ -0,0 +1,37 @@
-+diff --git a/windmill-worker/nsjail/run.rust.config.proto b/windmill-worker/nsjail/run.rust.config.proto
-+index 3357cd88a..c0a1e9534 100644
-+--- a/windmill-worker/nsjail/run.rust.config.proto
-++++ b/windmill-worker/nsjail/run.rust.config.proto
-+@@ -14,16 +14,24 @@ clone_newuser: {CLONE_NEWUSER}
-+ keep_caps: false
-+ keep_env: true
-+ 
-++mount {
-++    src: "/nix/store"
-++    dst: "/nix/store"
-++	is_bind: true
-++}
-++
-+ mount {
-+     src: "/bin"
-+     dst: "/bin"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-+     src: "/lib"
-+     dst: "/lib"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ 
-+@@ -39,6 +47,7 @@ mount {
-+     src: "/usr"
-+     dst: "/usr"
-+ 	is_bind: true
-++    mandatory: false
-+ }
-+ 
-+ mount {
-diff --git a/pkgs/by-name/wi/windmill/rust_executor.patch b/pkgs/by-name/wi/windmill/rust_executor.patch
-new file mode 100644
-index 000000000000..7fdd2fe8f1d0
---- /dev/null
-+++ b/pkgs/by-name/wi/windmill/rust_executor.patch
-@@ -0,0 +1,13 @@
-+diff --git a/windmill-worker/src/rust_executor.rs b/windmill-worker/src/rust_executor.rs
-+index 95fd82210..ed7b298e1 100644
-+--- a/windmill-worker/src/rust_executor.rs
-++++ b/windmill-worker/src/rust_executor.rs
-+@@ -29,7 +29,7 @@ use crate::SYSTEM_ROOT;
-+ const NSJAIL_CONFIG_RUN_RUST_CONTENT: &str = include_str!("../nsjail/run.rust.config.proto");
-+ 
-+ lazy_static::lazy_static! {
-+-    static ref HOME_DIR: String = std::env::var("HOME").expect("Could not find the HOME environment variable");
-++    static ref HOME_DIR: String = std::env::var("HOME").unwrap_or_else(|_| format!("{}/cargo", windmill_common::worker::ROOT_CACHE_DIR));
-+     static ref CARGO_HOME: String = std::env::var("CARGO_HOME").unwrap_or_else(|_| { CARGO_HOME_DEFAULT.clone() });
-+     static ref RUSTUP_HOME: String = std::env::var("RUSTUP_HOME").unwrap_or_else(|_| { RUSTUP_HOME_DEFAULT.clone() });
-+     static ref CARGO_PATH: String = std::env::var("CARGO_PATH").unwrap_or_else(|_| format!("{}/bin/cargo", CARGO_HOME.as_str()));
+     # without these you get a
+     # FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wizardlink" <wizardlink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partio: 1.17.3 -> 1.19.0
-Date: Thu, 06 Mar 2025 09:48:50 +0000
-Message-ID: <377751.merged.1741254530@nixpkgs.nixlore.dev>
-In-Reply-To: <377751@nixpkgs.nixlore.dev>
-References: <377751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: 1.2.2 -> 0-unstable-2025-01-28
+Date: Thu, 06 Mar 2025 19:06:22 +0000
+Message-ID: <377643.c2704712431@nixpkgs.nixlore.dev>
+In-Reply-To: <377643@nixpkgs.nixlore.dev>
+References: <377643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377751
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377643#issuecomment-2704712431
+X-GitHub-Login: wizardlink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0134b4f56f3833b4ee824c4dfd435bd9799e5673.
+That's true, I had forgotten about that versioning rule. I will abstain from making the change for now though, I don't want to trigger the CI just because of a version change; once reviews come in and my questions are quelled I'll make sure to include that, thanks!

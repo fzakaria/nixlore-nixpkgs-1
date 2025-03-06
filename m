@@ -1,15 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: change name to gel, 6.1.2 -> 7.0.3
-Date: Wed, 05 Mar 2025 19:55:07 +0000
-Message-ID: <384703.merged.1741204507@nixpkgs.nixlore.dev>
-In-Reply-To: <384703@nixpkgs.nixlore.dev>
-References: <384703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mumble: Enable build on Darwin
+Date: Thu, 06 Mar 2025 08:59:22 +0000
+Message-ID: <384691.rc1982955748@nixpkgs.nixlore.dev>
+In-Reply-To: <384691.r2663777669@nixpkgs.nixlore.dev>
+References: <384691@nixpkgs.nixlore.dev> <384691.r2663777669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384703
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691#discussion_r1982955748
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42ee0656c21b7ff7927e62a304b005b5e0090b9a.
+> diff --git a/pkgs/applications/networking/mumble/fix-displayed-version.patch b/pkgs/applications/networking/mumble/fix-displayed-version.patch
+> @@ -0,0 +1,12 @@
+> +diff --git a/macx/scripts/osxdist.py b/macx/scripts/osxdist.py
+> +index bdc7fcbd2..2114caf37 100755
+> +--- a/macx/scripts/osxdist.py
+> ++++ b/macx/scripts/osxdist.py
+
+This patchfile is not needed as it's fetched via fetchpatch.

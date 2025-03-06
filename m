@@ -1,48 +1,43 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {cfitsio,libvmaf}: fix cross build for FreeBSD
-Date: Thu, 06 Mar 2025 06:13:18 +0000
-Message-ID: <387505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cfitsio: fix cross build for FreeBSD
+Date: Thu, 06 Mar 2025 06:13:19 +0000
+Message-ID: <387505.patch.16a4d9cc0f47@nixpkgs.nixlore.dev>
+In-Reply-To: <387505@nixpkgs.nixlore.dev>
+References: <387505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387505/commits/16a4d9cc0f471877480062b7384c744b0e8d83c3
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can provide a more detailed report on request but the long and short of it is that XOPEN_SOURCE=700 (as per upstream) actually hides gethostbyname(3), and there's no "normal" define (i.e. only one underscore prefix) that can get it back because of the way sys/cdefs.h works as far as I can tell.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd (cross)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cf/cfitsio/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387505
-base-commit: 1b62ace430b41cbbea55eded028a7f0756b6027c
+diff --git a/pkgs/by-name/cf/cfitsio/package.nix b/pkgs/by-name/cf/cfitsio/package.nix
+index 3cc37833a80b..d2b6324d92c4 100644
+--- a/pkgs/by-name/cf/cfitsio/package.nix
++++ b/pkgs/by-name/cf/cfitsio/package.nix
+@@ -31,6 +31,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-reentrant"
+   ];
+ 
++  env = lib.optionalAttrs stdenv.hostPlatform.isFreeBSD {
++    # concerning. upstream defines XOPEN_SOURCE=700 which makes FreeBSD very insistent on
++    # not showing us gethostbyname()
++    NIX_CFLAGS_COMPILE = "-D__BSD_VISIBLE=1";
++  };
++
+   hardeningDisable = [ "format" ];
+ 
+   # Shared-only build
+@@ -58,6 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
+       xbreak
+       hjones2199
+     ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    platforms = lib.platforms.unix;
+   };
+ })

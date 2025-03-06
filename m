@@ -1,15 +1,18 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "M0ustach3" <M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mjolnir: add configuration options for native encryption
-Date: Wed, 05 Mar 2025 12:51:18 +0000
-Message-ID: <358219.c2700844613@nixpkgs.nixlore.dev>
-In-Reply-To: <358219@nixpkgs.nixlore.dev>
-References: <358219@nixpkgs.nixlore.dev>
+Subject: Re: Module request: crowdsec firewall bouncer
+Date: Thu, 06 Mar 2025 15:52:38 +0000
+Message-ID: <358457.c2704246166@nixpkgs.nixlore.dev>
+In-Reply-To: <358457@nixpkgs.nixlore.dev>
+References: <358457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358219#issuecomment-2700844613
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358457#issuecomment-2704246166
+X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Any progress here? This is exactly what I was looking for :)
+Hi,
+I've created a PR for the Crowdsec Security Engine, feel free to review it ! :)
+
+Thanks,

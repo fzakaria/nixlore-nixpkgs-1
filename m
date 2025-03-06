@@ -1,48 +1,90 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nss: fix build for FreeBSD
-Date: Thu, 06 Mar 2025 07:26:14 +0000
-Message-ID: <387520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 07:26:15 +0000
+Message-ID: <387520.patch.f4299e69b382@nixpkgs.nixlore.dev>
+In-Reply-To: <387520@nixpkgs.nixlore.dev>
+References: <387520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387520/commits/f4299e69b382eb79987f1f2e87441969065a9dfe
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to https://github.com/NixOS/nixpkgs/pull/387505 but contains some concerning enough stuff I wanted to pull it to its own PR for discussion. Without the cpu feature flags, it literally throws compiler errors.
+Without the cpu feature flags, it literally throws compiler errors.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd (cross)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, convert the build.sh flags definitions into a nix list that we
+later concatenate into a bash script instead of directly building a bash
+script.
 ---
+ pkgs/development/libraries/nss/generic.nix | 43 ++++++++++++++++------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387520
-base-commit: 867c5f5bc7aba045ed212d291e3d86db971b77f7
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index 2aaf6600dcda..d54c9e709267 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -102,24 +102,35 @@ stdenv.mkDerivation rec {
+           platform.parsed.cpu.name;
+       # yes, this is correct. nixpkgs uses "host" for the platform the binary will run on whereas nss uses "host" for the platform that the build is running on
+       target = getArch stdenv.hostPlatform;
++      target_system = stdenv.hostPlatform.uname.system;
+       host = getArch stdenv.buildPlatform;
++
++      buildFlags =
++        [
++          "-v"
++          "--opt"
++          "--with-nspr=${nspr.dev}/include:${nspr.out}/lib"
++          "--system-sqlite"
++          "--enable-legacy-db"
++          "--target ${target}"
++          "-Dhost_arch=${host}"
++          "-Duse_system_zlib=1"
++          "--enable-libpkix"
++          "-j"
++          "$NIX_BUILD_CORES"
++        ]
++        ++ lib.optional enableFIPS "--enable-fips"
++        ++ lib.optional stdenv.hostPlatform.isDarwin "--clang"
++        ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++          "-DOS=${target_system}"
++          "--disable-tests"
++        ];
+     in
+     ''
+       runHook preBuild
+ 
+       sed -i 's|nss_dist_dir="$dist_dir"|nss_dist_dir="'$out'"|;s|nss_dist_obj_dir="$obj_dir"|nss_dist_obj_dir="'$out'"|' build.sh
+-      ./build.sh -v --opt \
+-        --with-nspr=${nspr.dev}/include:${nspr.out}/lib \
+-        --system-sqlite \
+-        --enable-legacy-db \
+-        --target ${target} \
+-        -Dhost_arch=${host} \
+-        -Duse_system_zlib=1 \
+-        --enable-libpkix \
+-        -j $NIX_BUILD_CORES \
+-        ${lib.optionalString enableFIPS "--enable-fips"} \
+-        ${lib.optionalString stdenv.hostPlatform.isDarwin "--clang"} \
+-        ${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "--disable-tests"}
++      ./build.sh ${lib.concatStringsSep " " buildFlags}
+ 
+       runHook postBuild
+     '';
+@@ -135,6 +146,14 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals stdenv.hostPlatform.isILP32 [
+       "-DNS_PTR_LE_32=1" # See RNG_RandomUpdate() in drdbg.c
+     ]
++    ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
++      "-D_XOPEN_SOURCE=700"
++      "-D__BSD_VISIBLE"
++      # uses compiler intrinsics gated behind runtime checks for cpu feature flags
++      "-mavx2"
++      "-maes"
++      "-mpclmul"
++    ]
+   );
+ 
+   installPhase = ''

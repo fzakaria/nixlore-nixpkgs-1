@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] element-{web,desktop}: 1.11.91 -> 1.11.95
-Date: Wed, 05 Mar 2025 23:24:06 +0000
-Message-ID: <381196.c2702304840@nixpkgs.nixlore.dev>
-In-Reply-To: <381196@nixpkgs.nixlore.dev>
-References: <381196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
+Date: Thu, 06 Mar 2025 06:05:10 +0000
+Message-ID: <381333.c2702897431@nixpkgs.nixlore.dev>
+In-Reply-To: <381333@nixpkgs.nixlore.dev>
+References: <381333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381196#issuecomment-2702304840
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#issuecomment-2702897431
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried rebasing this locally but still hit the same git error as described in the comment.
+rebased and squashed the suggestion int the commits

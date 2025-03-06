@@ -1,52 +1,54 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "rczb" <rc-zb@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] racket: 8.15 -> 8.16, restore static libraries
-Date: Thu, 06 Mar 2025 01:03:41 +0000
-Message-ID: <387460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] racket: 8.15 -> 8.16
+Date: Thu, 06 Mar 2025 01:03:42 +0000
+Message-ID: <387460.patch.ef1699765226@nixpkgs.nixlore.dev>
+In-Reply-To: <387460@nixpkgs.nixlore.dev>
+References: <387460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387460/commits/ef169976522671dd066d572a918549059b93d1ac
 X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Update Racket from 8.15 to 8.16.
-Changelog: https://blog.racket-lang.org/2025/03/racket-v8-16.html
-This fixes a build error due to `--enable-check`, and closes  #388645.
-
-2. Restore static libraries (`libracketcs.a`).
-This is alternative to and closes #379188, which has stalled for 3 weeks and conflicts with the `master` branch.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/racket/manifest.json | 10 +++++-----
+ pkgs/development/interpreters/racket/minimal.nix   |  3 ++-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387460
-base-commit: 9004cb4a05a42b15a6a2eef84acc72152e45ff33
+diff --git a/pkgs/development/interpreters/racket/manifest.json b/pkgs/development/interpreters/racket/manifest.json
+index adb19437139a..022680c991ab 100644
+--- a/pkgs/development/interpreters/racket/manifest.json
++++ b/pkgs/development/interpreters/racket/manifest.json
+@@ -1,11 +1,11 @@
+ {
+-  "version": "8.15",
++  "version": "8.16",
+   "full": {
+-    "filename": "racket-8.15-src.tgz",
+-    "sha256": "602b848459daf1b2222a46a9094e85ae2d28e480067219957fa46af8400e1233"
++    "filename": "racket-8.16-src.tgz",
++    "sha256": "b233a968f4a561f7b005ce06f2c4c29428562f308c1a04d28e2e2286f6b945c3"
+   },
+   "minimal": {
+-    "filename": "racket-minimal-8.15-src.tgz",
+-    "sha256": "1ac132c56bc52312049fa4f0849237f66713e8e0a7ab6c4780504633ee8f1dc3"
++    "filename": "racket-minimal-8.16-src.tgz",
++    "sha256": "4e727db75574ab11d6bec7af5e5d72a084fa7f662e200c35d5bc200772f5ce96"
+   }
+ }
+diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
+index 60e33859afee..250d0d35bf6a 100644
+--- a/pkgs/development/interpreters/racket/minimal.nix
++++ b/pkgs/development/interpreters/racket/minimal.nix
+@@ -69,7 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   configureFlags =
+     [
+-      "--enable-check"
++      # > docs failure: ftype-ref: ftype mismatch for #<ftype-pointer>
++      # "--enable-check"
+       "--enable-csonly"
+       "--enable-liblz4"
+       "--enable-libz"

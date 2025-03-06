@@ -1,53 +1,129 @@
-From: "lilioid" <lilioid@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [backport-24.11] cinny-{unwrapped,desktop}: 4.2.3 -> 4.5.0
-Date: Thu, 06 Mar 2025 20:29:53 +0000
-Message-ID: <387718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cinny-{unwrapped,desktop}: 4.2.3 -> 4.3.0
+Date: Thu, 06 Mar 2025 20:29:54 +0000
+Message-ID: <387718.patch.3e875cac7da6@nixpkgs.nixlore.dev>
+In-Reply-To: <387718@nixpkgs.nixlore.dev>
+References: <387718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387718/commits/3e875cac7da6750bf552fde97248c6cd1054c7cd
 X-GitHub-Login: lilioid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of recent cinny updates to release-24.11 which was failing to backport automatically (see [here](https://github.com/NixOS/nixpkgs/pull/381087#issuecomment-2656404119)).
-
-Includes the following changes:
-- https://github.com/NixOS/nixpkgs/pull/381087
-- https://github.com/NixOS/nixpkgs/pull/382804
-- https://github.com/NixOS/nixpkgs/pull/384503
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7b58efdeb98c6508a75226b277b1f4a602612bfd)
 ---
+ pkgs/by-name/ci/cinny-desktop/package.nix   | 25 +++++++++------------
+ pkgs/by-name/ci/cinny-unwrapped/package.nix |  8 +++----
+ 2 files changed, 14 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-(cherry picked from commit 7b58efd)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387718
-base-commit: 5a956fa805a17f18d14bd22d36918c0ba7e171d6
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index 5109a12a6eba..e11bf85c123d 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  darwin,
+   fetchFromGitHub,
+   rustPlatform,
+   cargo-tauri_1,
+@@ -14,32 +13,34 @@
+   dbus,
+   glib,
+   glib-networking,
+-  libayatana-appindicator,
+   webkitgtk_4_0,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cinny-desktop";
+   # We have to be using the same version as cinny-web or this isn't going to work.
+-  version = "4.2.3";
++  # TODO: this is temporarily not true for Cinny Desktop v4.3.1
++  version = "4.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny-desktop";
+     tag = "v${version}";
+-    hash = "sha256-yNGzgkZXz/VroGGnZFqo5n2v3cE6/tvpQv5U4p27row=";
++    hash = "sha256-lVBKzajxsQ33zC6NhRLMbWK81GxCbIQPtSR61yJHUL4=";
+   };
+ 
+   sourceRoot = "${src.name}/src-tauri";
+ 
+-  cargoHash = "sha256-0EIKozFwy7XihFRpjLZ3Am7h1wOU7ZGcHSoTnFnYzTU=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-a2IyJ5a11cxgHpb2WRDxVF+aoL8kNnjBNwaQpgT3goo=";
+ 
+   postPatch =
+     let
+       cinny' =
+-        assert lib.assertMsg (
+-          cinny.version == version
+-        ) "cinny.version (${cinny.version}) != cinny-desktop.version (${version})";
++        # TODO: temporarily disabled for Cinny Desktop v4.3.1 (cinny-unwrapped is still at 4.3.0)
++        # assert lib.assertMsg (
++        #   cinny.version == version
++        # ) "cinny.version (${cinny.version}) != cinny-desktop.version (${version})";
+         cinny.override {
+           conf = {
+             hashRouter.enabled = true;
+@@ -81,16 +82,12 @@ rustPlatform.buildRustPackage rec {
+   buildInputs =
+     [
+       openssl
+-      dbus
+-      glib
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
++      dbus
++      glib
+       glib-networking
+       webkitgtk_4_0
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      darwin.DarwinTools
+-      darwin.apple_sdk.frameworks.WebKit
+     ];
+ 
+   meta = {
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index 515638274145..731f1d678934 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -9,21 +9,20 @@
+   cairo,
+   pango,
+   stdenv,
+-  olm,
+ }:
+ 
+ buildNpmPackage rec {
+   pname = "cinny-unwrapped";
+-  version = "4.2.3";
++  version = "4.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     rev = "v${version}";
+-    hash = "sha256-BoUQURCfEu5kocMm8T25cVl8hgZGxcxrMzQZOl2fAbY=";
++    hash = "sha256-cRsjzIq8uFipyYYmxK4JzmG3Ba/0NaScyiebGqoZJFE=";
+   };
+ 
+-  npmDepsHash = "sha256-fDoia6evCmXZgeIKL0coRo3yunX1dfud31ROgmop2Sc=";
++  npmDepsHash = "sha256-ZmeXZN9sW17y4aIeIthvs4YiFF77xabeVXGwr6O49lQ=";
+ 
+   # Fix error: no member named 'aligned_alloc' in the global namespace
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (
+@@ -55,6 +54,5 @@ buildNpmPackage rec {
+     maintainers = with lib.maintainers; [ abbe ];
+     license = lib.licenses.agpl3Only;
+     platforms = lib.platforms.all;
+-    inherit (olm.meta) knownVulnerabilities;
+   };
+ }

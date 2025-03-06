@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] statping-ng: init at 0.92.0
-Date: Thu, 06 Mar 2025 18:04:52 +0000
-Message-ID: <371906.rc1983832355@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 18:05:04 +0000
+Message-ID: <371906.rc1983832612@nixpkgs.nixlore.dev>
 In-Reply-To: <371906.patch.24c2ce0e33ce@nixpkgs.nixlore.dev>
 References: <371906@nixpkgs.nixlore.dev> <371906.patch.24c2ce0e33ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906#discussion_r1983832355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906#discussion_r1983832612
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,24 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/st/statping-ng/package.nix b/pkgs/by-name/st/statping-ng/package.nix
 > @@ -0,0 +1,138 @@
 > [...]
-> +    owner = "statping-ng";
-> +    repo = "statping-ng";
-> +    tag = "v${version}";
-> +    hash = "sha256-1jfllhy6/1SED9SEqtVQFF0i/K2POwM+kRhI9ZMFjvo=";
-> +  };
-> +  env = {
-> +    CYPRESS_INSTALL_BINARY = 0;
-> +  };
+> +    nativeBuildInputs = [
+> +      yarn
+> +      nodejs
+> +      cacert
+> +      jq
+> +      go
+> +      git
+> +    ];
 
 ```suggestion
 
-  env = {
-    CYPRESS_INSTALL_BINARY = 0;
-  };
+    nativeBuildInputs = [
+      yarn
+      nodejs
+      cacert
+      jq
+      go
+      git
+    ];
 
 ```

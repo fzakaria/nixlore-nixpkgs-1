@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] psst: add darwin support; unstable-2024-10-24 -> 0-unstable-2025-02-22
-Date: Wed, 05 Mar 2025 22:12:00 +0000
-Message-ID: <359804.c2702196261@nixpkgs.nixlore.dev>
-In-Reply-To: <359804@nixpkgs.nixlore.dev>
-References: <359804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages/cupy: Fix it
+Date: Thu, 06 Mar 2025 19:28:27 +0000
+Message-ID: <359647.closed.1741289307@nixpkgs.nixlore.dev>
+In-Reply-To: <359647@nixpkgs.nixlore.dev>
+References: <359647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359804#issuecomment-2702196261
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359647
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any blockers to merging this?
+Closed without merging.

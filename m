@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.eventlet: use libredirect.hook
-Date: Thu, 06 Mar 2025 17:44:38 +0000
-Message-ID: <385610.rc1983805849@nixpkgs.nixlore.dev>
-In-Reply-To: <385610.rc1982760744@nixpkgs.nixlore.dev>
-References: <385610@nixpkgs.nixlore.dev> <385610.rc1982760744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ent-go: 0.14.0 -> 0.14.3
+Date: Thu, 06 Mar 2025 17:46:01 +0000
+Message-ID: <385834.c2704540449@nixpkgs.nixlore.dev>
+In-Reply-To: <385834@nixpkgs.nixlore.dev>
+References: <385834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385610#discussion_r1983805849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385834#issuecomment-2704540449
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-> @@ -43,16 +43,17 @@ buildPythonPackage rec {
-> [...]
-> +    libredirect.hook
-> +    pytestCheckHook
-> +  ];
->  
-> -  # libredirect is not available on darwin
->    # tests hang on pypy indefinitely
-> -  doCheck = !stdenv.hostPlatform.isDarwin && !isPyPy;
-> +  doCheck = !isPyPy;
-
-#387665
+Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.

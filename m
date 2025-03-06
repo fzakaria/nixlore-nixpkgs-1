@@ -1,48 +1,51 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cinny: 4.3.2 -> 4.5.0
-Date: Thu, 06 Mar 2025 20:29:57 +0000
-Message-ID: <387718.patch.9d63f5dfeb8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cinny-desktop: 4.3.2 -> 4.5.0
+Date: Thu, 06 Mar 2025 20:29:58 +0000
+Message-ID: <387718.patch.1f7fa63ff05b@nixpkgs.nixlore.dev>
 In-Reply-To: <387718@nixpkgs.nixlore.dev>
 References: <387718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387718/commits/9d63f5dfeb8c10ca35c732db8911e17327b13767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387718/commits/1f7fa63ff05bfc6c8b378a6f16cdeded948b4a3f
 X-GitHub-Login: lilioid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes:
-- https://github.com/cinnyapp/cinny/releases/tag/v4.4.0
-- https://github.com/cinnyapp/cinny/releases/tag/v4.5.0
-Changelog: https://github.com/cinnyapp/cinny/compare/v4.3.2...v4.5.0
+- https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.4.0
+- https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.5.0
+Full changelog: https://github.com/cinnyapp/cinny-desktop/compare/v4.3.2...v4.5.0
 
-(cherry picked from commit edf89ef18f2e01db45747b5b88ab246e32216a59)
+(cherry picked from commit cc3b4b394ce84bcdcc5b40a430dfe4884ab9eba0)
 ---
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index 1c383751547a..d1a2e2d8a081 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage rec {
-   pname = "cinny-unwrapped";
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index 39b03424d322..c274d415311a 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -19,19 +19,19 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "cinny-desktop";
+   # We have to be using the same version as cinny-web or this isn't going to work.
 -  version = "4.3.2";
 +  version = "4.5.0";
  
    src = fetchFromGitHub {
      owner = "cinnyapp";
-     repo = "cinny";
-     rev = "v${version}";
--    hash = "sha256-PXh3ouPPgSm4BFq6lE4vr2L+Eu7rsANvhXzqYY0rpVw=";
-+    hash = "sha256-Mb9TEQAFtP73rBBP6gLwEdAtWKSoxP2lNcrs4qsnp5g=";
+     repo = "cinny-desktop";
+     tag = "v${version}";
+-    hash = "sha256-GwLfeQG19s35sEfeZmWa+PkJtAcSUHcbe05KnJ+jttY=";
++    hash = "sha256-FXGziCGd3537VcO4dzO8ZvsFSK/k6QSyQlcEC4RyQto=";
    };
  
--  npmDepsHash = "sha256-Ktz82HzbWeMvx5McWS11qpqWNVWJU6yxIFzUkMoT6WE=";
-+  npmDepsHash = "sha256-sXwqNKm7j/Ju70l2Zk5uIByVO3ldN7HkDoGX/01vID0=";
+   sourceRoot = "${src.name}/src-tauri";
  
-   # Fix error: no member named 'aligned_alloc' in the global namespace
-   env.NIX_CFLAGS_COMPILE = lib.optionalString (
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-cX6nVNdSpy1Kbccuiv0XG+MysCjrLem42osTvhn2aMA=";
++  cargoHash = "sha256-NESiUh8ylGna2uasyyo59TpViRorE7Cxo0ivmIKkUdU=";
+ 
+   postPatch =
+     let

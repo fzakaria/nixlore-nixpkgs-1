@@ -1,31 +1,41 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] tslib: avoid using finalAttrs.pname
+Subject: [PATCH 1/1] rcu: 2025.001r -> 2025.001s
 Date: Thu, 06 Mar 2025 20:52:10 +0000
-Message-ID: <387725.patch.8b218a7bf728@nixpkgs.nixlore.dev>
-In-Reply-To: <387725@nixpkgs.nixlore.dev>
-References: <387725@nixpkgs.nixlore.dev>
+Message-ID: <387726.patch.fe8be7372516@nixpkgs.nixlore.dev>
+In-Reply-To: <387726@nixpkgs.nixlore.dev>
+References: <387726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387725/commits/8b218a7bf728b78d98e271f525381ca5aad04702
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387726/commits/fe8be73725161b4719a56cad0cf1c5781999636f
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit aca6eaec1087a2f61a01d65dbc855501fa9e90f2)
 ---
- pkgs/by-name/ts/tslib/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/rc/rcu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ts/tslib/package.nix b/pkgs/by-name/ts/tslib/package.nix
-index 3e94b24e5dca..4ab8ddda9b62 100644
---- a/pkgs/by-name/ts/tslib/package.nix
-+++ b/pkgs/by-name/ts/tslib/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
+index 7722b1c8344f..a34559c31e47 100644
+--- a/pkgs/by-name/rc/rcu/package.nix
++++ b/pkgs/by-name/rc/rcu/package.nix
+@@ -20,7 +20,7 @@
  
-   src = fetchFromGitHub {
-     owner = "libts";
--    repo = finalAttrs.pname;
-+    repo = "tslib";
-     rev = finalAttrs.version;
-     sha256 = finalAttrs.hash;
-   };
+ python3Packages.buildPythonApplication rec {
+   pname = "rcu";
+-  version = "2025.001r";
++  version = "2025.001s";
+ 
+   format = "other";
+ 
+@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
+     let
+       src-tarball = requireFile {
+         name = "rcu-d${version}-source.tar.gz";
+-        hash = "sha256-3pTfe0ytcvLnO65S0Uqrv/IBoidpEIQXqkcIG354hUU=";
++        hash = "sha256-QC9ieulYAmE9pwt1/eZmyI5MZfRV0f24Pe5oKtuXNok=";
+         url = "https://www.davisr.me/projects/rcu/";
+       };
+     in

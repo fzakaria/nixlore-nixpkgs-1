@@ -1,29 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/umurmur: init
-Date: Thu, 06 Mar 2025 17:47:02 +0000
-Message-ID: <387580.rc1983808988@nixpkgs.nixlore.dev>
-In-Reply-To: <387580.patch.095da00b2d97@nixpkgs.nixlore.dev>
-References: <387580@nixpkgs.nixlore.dev> <387580.patch.095da00b2d97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gymnasium: 1.1.0 -> 1.1.1
+Date: Thu, 06 Mar 2025 17:47:14 +0000
+Message-ID: <387631.r2665217064@nixpkgs.nixlore.dev>
+In-Reply-To: <387631@nixpkgs.nixlore.dev>
+References: <387631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387580#discussion_r1983808988
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387631#pullrequestreview-2665217064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/umurmur.nix b/nixos/modules/services/networking/umurmur.nix
-> @@ -0,0 +1,226 @@
-> [...]
-> +    systemd.services.umurmur = {
-> +      description = "uMurmur Mumble Server";
-> +      wants = [ "network.target" ];
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        Type = "exec";
-> +        ExecStart = "${lib.getExe cfg.package} -d -c ${configFile}";
+Approved.
 
-```suggestion
-        ExecStart = "${lib.getExe cfg.package} -d -c ${cfg.configFile}";
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

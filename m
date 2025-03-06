@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nguyen-quang-phu" <nguyen-quang-phu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smartgithg: 24.1.1 -> 24.1.2
-Date: Thu, 06 Mar 2025 18:10:36 +0000
-Message-ID: <384989.c2704592535@nixpkgs.nixlore.dev>
-In-Reply-To: <384989@nixpkgs.nixlore.dev>
-References: <384989@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kulala-ls
+Date: Thu, 06 Mar 2025 22:00:32 +0000
+Message-ID: <384673.closed.1741298432@nixpkgs.nixlore.dev>
+In-Reply-To: <384673@nixpkgs.nixlore.dev>
+References: <384673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384989#issuecomment-2704592535
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384673
+X-GitHub-Login: nguyen-quang-phu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Closed.

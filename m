@@ -1,17 +1,25 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: 2.2.0-unstable-2025-01-23 -> 2.3.0-rc
-Date: Wed, 05 Mar 2025 22:03:59 +0000
-Message-ID: <385289.r2662609137@nixpkgs.nixlore.dev>
-In-Reply-To: <385289@nixpkgs.nixlore.dev>
-References: <385289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/iosched: exclude loop devices by default; mention in release notes
+Date: Thu, 06 Mar 2025 10:55:23 +0000
+Message-ID: <385106.rc1983140958@nixpkgs.nixlore.dev>
+In-Reply-To: <385106.rc1981480863@nixpkgs.nixlore.dev>
+References: <385106@nixpkgs.nixlore.dev> <385106.rc1981480863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385289#pullrequestreview-2662609137
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385106#discussion_r1983140958
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/hardware/iosched.nix b/nixos/modules/hardware/iosched.nix
+> @@ -121,7 +137,11 @@ in
+>            (pkgs.writeTextDir "etc/udev/rules.d/98-block-io-scheduler.rules" (
+>              concatLines (
+>                map (concatStringsSep ", ") (
+> -                optional (cfg.defaultScheduler != null) [
+> +                optional (cfg.defaultSchedulerExclude != null) [
+> +                  ''KERNEL=="${escape cfg.defaultSchedulerExclude}"''
+> +                  ''GOTO="defaults_end"''
 
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+Do you want me to merge as is first?

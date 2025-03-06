@@ -1,47 +1,43 @@
-From: "sweiglbosker" <sweiglbosker@users.noreply.github.com>
+From: "Stefan Weigl-Bosker" <stefan@s00.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wmenu: 0.1.9 -> 0.1.9-unstable-2025-03-01
-Date: Thu, 06 Mar 2025 21:41:38 +0000
-Message-ID: <387736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wmenu: 0.1.9 -> 0.1.9-unstable-2025-03-01
+Date: Thu, 06 Mar 2025 21:41:39 +0000
+Message-ID: <387736.patch.a44fc64c5fed@nixpkgs.nixlore.dev>
+In-Reply-To: <387736@nixpkgs.nixlore.dev>
+References: <387736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387736/commits/a44fc64c5fedd443fecffc5274a8ada068de4cb1
 X-GitHub-Login: sweiglbosker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes a rendering issue that affects all upstream wlroots compositors: https://codeberg.org/adnano/wmenu/issues/14.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wm/wmenu/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387736
-base-commit: e407e9b3c792e2f6a62839a87940c24dbef0258d
+diff --git a/pkgs/by-name/wm/wmenu/package.nix b/pkgs/by-name/wm/wmenu/package.nix
+index faa58a57799a..e5704bc65656 100644
+--- a/pkgs/by-name/wm/wmenu/package.nix
++++ b/pkgs/by-name/wm/wmenu/package.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wmenu";
+-  version = "0.1.9";
++  version = "0.1.9-unstable-2025-03-01";
+ 
+   strictDeps = true;
+ 
+@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
+     domain = "codeberg.org";
+     owner = "adnano";
+     repo = "wmenu";
+-    rev = version;
+-    hash = "sha256-TF5BvgThvTOqxyfz5Zt/Z1cqjFJwvla+dgdyvz7Zhrg=";
++    rev = "fc69aa6e2bccca461a0bd0c10b448b64ccda1d42";
++    hash = "sha256-ZssptllD6LPQUinKZime9A1dZJ3CkQvp+DUmk+iyaOA=";
+   };
+ 
+   nativeBuildInputs = [

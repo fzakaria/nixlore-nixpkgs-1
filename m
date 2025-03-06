@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passepartui: 0.1.5 -> 0.1.7
-Date: Thu, 06 Mar 2025 16:44:03 +0000
-Message-ID: <373864.c2704380904@nixpkgs.nixlore.dev>
-In-Reply-To: <373864@nixpkgs.nixlore.dev>
-References: <373864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stellarsolver: switch to qt6, by-name path, add myself to maintainers; kstars: switch to qt6, by-name path, add myself to maintainers, 3.7.4 -> 3.7.5
+Date: Thu, 06 Mar 2025 18:59:18 +0000
+Message-ID: <373694.c2704697918@nixpkgs.nixlore.dev>
+In-Reply-To: <373694@nixpkgs.nixlore.dev>
+References: <373694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373864#issuecomment-2704380904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373694#issuecomment-2704697918
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-373864-to-release-24.11 origin/release-24.11
-cd .worktree/backport-373864-to-release-24.11
-git switch --create backport-373864-to-release-24.11
-git cherry-pick -x a14ef5f53f620cece65d40b2605bfab2bced6796
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373694`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kstars
+- stellarsolver

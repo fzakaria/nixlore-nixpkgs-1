@@ -1,15 +1,45 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alass: remove
-Date: Wed, 05 Mar 2025 16:04:18 +0000
-Message-ID: <376639.c2701389674@nixpkgs.nixlore.dev>
-In-Reply-To: <376639@nixpkgs.nixlore.dev>
-References: <376639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argparse: 3.1 -> 3.2
+Date: Thu, 06 Mar 2025 08:25:40 +0000
+Message-ID: <376843.c2703140268@nixpkgs.nixlore.dev>
+In-Reply-To: <376843@nixpkgs.nixlore.dev>
+References: <376843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376639#issuecomment-2701389674
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376843#issuecomment-2703140268
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has a `Cargo.lock` in an old format. We had to move to new Rust packaging tooling urgently because of changes in upstream Rust breaking our lock file hashes. This package consequently crossed the threshold from “unmaintained in a harmless way that causes no work for us” to “unmaintained in a way that causes maintenance burden and would require downstream maintenance to keep it working”. In this case there was also no interest from the listed Nixpkgs package maintainer in keeping it going.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376843`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- python312Packages.dataprep-ml
+- python312Packages.dataprep-ml.dist
+- python312Packages.mindsdb-evaluator
+- python312Packages.mindsdb-evaluator.dist
+- python312Packages.tabcmd
+- python312Packages.tabcmd.dist
+- python313Packages.dataprep-ml
+- python313Packages.dataprep-ml.dist
+- python313Packages.mindsdb-evaluator
+- python313Packages.mindsdb-evaluator.dist
+- python313Packages.tabcmd
+- python313Packages.tabcmd.dist
+
+  :white_check_mark: 5 packages built:
+
+- argparse
+- python312Packages.pydateinfer
+- python312Packages.pydateinfer.dist
+- python313Packages.pydateinfer
+- python313Packages.pydateinfer.dist

@@ -1,26 +1,49 @@
-From: "Nindouja" <Nindouja@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adding maintainers for managarr
-Date: Thu, 06 Mar 2025 22:53:16 +0000
-Message-ID: <387723.c2705119080@nixpkgs.nixlore.dev>
-In-Reply-To: <387723@nixpkgs.nixlore.dev>
-References: <387723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mujoco: 3.2.7 -> 3.3.0
+Date: Thu, 06 Mar 2025 22:54:15 +0000
+Message-ID: <387752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387723#issuecomment-2705119080
-X-GitHub-Login: Nindouja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387752
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the infos @drupol. I admit I rush the PR and I can see how it's lacking in details.
+## Things done
 
-The idea was to add maintainers specifically for the `managarr` package. So we would be adopting the package indeed.
-* @Dark-Alex-17 is the owner of the package but does not use nixos daily
-* I am myself planing to contribute to that package and try to maintain it up to date on nixpkgs
+Changelog: https://mujoco.readthedocs.io/en/3.3.0/changelog.html
 
-The package is already in nixpkgs, so there is nothing for us to do there right now. @Dark-Alex-17 published a new version recently, and before it was merged, I was looking into ways to make it so. And adding ourselves to the maintainers list should unlock the power to invoke the auto merge command next time.
+cc @samuela @tmplt
 
-In the future I may contribute again for small things related to my needs like I did in #352979
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+---
 
-If you confirm that reopening a PR with the same 2 commits is the way to go, I'll do so. Otherwise, I'll gladly take any direction into the right way.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387752
+base-commit: 6b1a950a08665bc7f82eb31f8ab7c41f6ec07e85

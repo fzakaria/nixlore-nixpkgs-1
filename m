@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.materialx: 1.38.10 -> 1.39.2
-Date: Thu, 06 Mar 2025 05:01:10 +0000
-Message-ID: <387388.closed.1741237270@nixpkgs.nixlore.dev>
-In-Reply-To: <387388@nixpkgs.nixlore.dev>
-References: <387388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecspresso: init at 2.4.6
+Date: Thu, 06 Mar 2025 05:03:15 +0000
+Message-ID: <387350.c2702820437@nixpkgs.nixlore.dev>
+In-Reply-To: <387350@nixpkgs.nixlore.dev>
+References: <387350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387388
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387350#issuecomment-2702820437
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+thanks @emaryn , updated the syntax in the latest commit

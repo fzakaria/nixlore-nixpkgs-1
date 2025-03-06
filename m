@@ -1,69 +1,83 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pipewire: 1.2.7 -> 1.4.0
-Date: Thu, 06 Mar 2025 13:50:29 +0000
-Message-ID: <387599.patch.57cc1b49faeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/pipewire: remove client-rt.conf support
+Date: Thu, 06 Mar 2025 13:50:30 +0000
+Message-ID: <387599.patch.c63e1d1dafd3@nixpkgs.nixlore.dev>
 In-Reply-To: <387599@nixpkgs.nixlore.dev>
 References: <387599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387599/commits/57cc1b49faeb8d6e67b0e353847ccd70d790b31d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387599/commits/c63e1d1dafd34f47f93e15c52f83fbf1528b16ba
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pipewire/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../services/desktops/pipewire/pipewire.nix   | 40 +++++--------------
+ 1 file changed, 10 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 44cf13bddebe..7693d9866569 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -34,6 +34,7 @@
-   libdrm,
-   gst_all_1,
-   ffmpeg,
-+  fftwFloat,
-   bluez,
-   sbc,
-   libfreeaptx,
-@@ -56,6 +57,7 @@
-   ffadoSupport ? x11Support && lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform,
-   ffado,
-   libselinux,
-+  libebur128,
- }:
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+index 91ac32e79c35..bc7072361777 100644
+--- a/nixos/modules/services/desktops/pipewire/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
+@@ -58,15 +58,12 @@ let
  
- let
-@@ -67,7 +69,7 @@ in
+   configPackages = cfg.configPackages;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pipewire";
--  version = "1.2.7";
-+  version = "1.4.0";
+-  extraConfigPkg =
+-    extraConfigPkgFromFiles [ "pipewire" "client" "client-rt" "jack" "pipewire-pulse" ]
+-      (
+-        mapToFiles "pipewire" cfg.extraConfig.pipewire
+-        // mapToFiles "client" cfg.extraConfig.client
+-        // mapToFiles "client-rt" cfg.extraConfig.client-rt
+-        // mapToFiles "jack" cfg.extraConfig.jack
+-        // mapToFiles "pipewire-pulse" cfg.extraConfig.pipewire-pulse
+-      );
++  extraConfigPkg = extraConfigPkgFromFiles [ "pipewire" "client" "jack" "pipewire-pulse" ] (
++    mapToFiles "pipewire" cfg.extraConfig.pipewire
++    // mapToFiles "client" cfg.extraConfig.client
++    // mapToFiles "jack" cfg.extraConfig.jack
++    // mapToFiles "pipewire-pulse" cfg.extraConfig.pipewire-pulse
++  );
  
-   outputs = [
-     "out"
-@@ -83,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pipewire";
-     repo = "pipewire";
-     rev = finalAttrs.version;
--    sha256 = "sha256-TV+2nz44a742bUfGnWt7zJAnO15eED5kAwyAgE5CQZ0=";
-+    sha256 = "sha256-xhlRwodW79mD6Vj+NLvcWxuK9+W+4M5DeZUaU36OiQE=";
-   };
+   configs = pkgs.buildEnv {
+     name = "pipewire-configs";
+@@ -205,27 +202,6 @@ in
+             [wiki]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-client
+           '';
+         };
+-        client-rt = mkOption {
+-          type = attrsOf json.type;
+-          default = { };
+-          example = {
+-            "10-alsa-linear-volume" = {
+-              "alsa.properties" = {
+-                "alsa.volume-method" = "linear";
+-              };
+-            };
+-          };
+-          description = ''
+-            Additional configuration for the PipeWire client library, used by real-time applications and legacy ALSA clients.
+-
+-            Every item in this attrset becomes a separate drop-in file in `/etc/pipewire/client-rt.conf.d`.
+-
+-            See the [PipeWire wiki][wiki] for examples of general configuration, and [PipeWire wiki - ALSA][wiki-alsa] for ALSA clients.
+-
+-            [wiki]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-client
+-            [wiki-alsa]: https://gitlab.freedesktop.org/pipewire/pipewire/-/wikis/Config-ALSA
+-          '';
+-        };
+         jack = mkOption {
+           type = attrsOf json.type;
+           default = { };
+@@ -341,6 +317,10 @@ in
+       pipewire-media-session is no longer supported upstream and has been removed.
+       Please switch to `services.pipewire.wireplumber` instead.
+     '')
++    (mkRemovedOptionModule [ "services" "pipewire" "extraConfig" "client-rt" ] ''
++      `services.pipewire.extraConfig.client-rt` is no longer applicable, as `client-rt.conf` has been
++      removed upstream. Please move your customizations to `services.pipewire.extraConfig.client`.
++    '')
+   ];
  
-   patches = [
-@@ -112,10 +114,12 @@ stdenv.mkDerivation (finalAttrs: {
-       dbus
-       fdk_aac
-       ffmpeg
-+      fftwFloat
-       glib
-       gst_all_1.gst-plugins-base
-       gst_all_1.gstreamer
-       libcamera
-+      libebur128
-       libjack2
-       libfreeaptx
-       liblc3
+   ###### implementation

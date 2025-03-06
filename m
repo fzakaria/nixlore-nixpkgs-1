@@ -1,71 +1,246 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib.attrsets.recurse: init
-Date: Thu, 06 Mar 2025 23:45:29 +0000
-Message-ID: <387760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib.attrsets.recurse: init
+Date: Thu, 06 Mar 2025 23:45:30 +0000
+Message-ID: <387760.patch.f0ebff22a2fa@nixpkgs.nixlore.dev>
+In-Reply-To: <387760@nixpkgs.nixlore.dev>
+References: <387760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387760/commits/f0ebff22a2fa2aaf511072010c1cc116e0d108d5
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds `lib.attrsets.recurse` function (based on `mapAttrsRecursiveCond`) that performs graph traversal on nested attribute sets and allows converting other functions like `mapAttrs`, `concatMapAttrs`, `mapAttrsToList`, etc, to recursive versions.
-
-It also updates `mapAttrsRecursiveCond` and `filterAttrsRecursive` implementations to use `recurse`. In particular, this allows reusing `filterAttrs` for recursive implementation and should benefit from https://github.com/NixOS/nixpkgs/pull/345547.
-
-See also #237776
-
-Supersedes #221608 (`lib.{collect',flattenAttrs}` can be implemented using `attrsets.recurse`). E.g.
-```nix
-lib.attrsets.recurse lib.concatMapAttrs
-  (_: v: v != { })
-  (p: v: { ${lib.concatStringsSep "/" p} = v; })
-  { a = 1; b.c.d = 2; x.y = { }; }
-⇒ { a = 1; "b/c/d" = 2; "x/y" = { }; }
-```
-```nix
-concatMapAttrsToList = f: attrs: builtins.concatMap (name: f name attrs.${name}) (builtins.attrNames attrs)
-lib.attrsets.recurse concatMapAttrsToList
-  (_: v: v != { })
-  (path: value: [{ inherit path value; }])
-  { a = 1; b.c.d = 2; x.y = { }; }
-⇒ [
-    { path = [ "a" ]; value = 1; }
-    { path = [ "b" "c" "d" ]; value = 2; }
-    { path = [ "x" "y" ]; value = { }; }
-  ]
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/attrsets.nix   | 96 ++++++++++++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 95 +++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 191 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387760
-base-commit: 399359196502b86ea34eb7fb74867a0d2bf30ba5
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 180c585961d7..a8b271262ba5 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -871,6 +871,102 @@ rec {
+     else
+       [];
+ 
++  /**
++    Recursively apply `fAttrs` function to a potentially nested attribute set
++    graph’s root and branches, and apply `f` to leaf attributes. The traversal
++    is depth-first pre-order, controlled by the `isBranch` predicate.
++
++    The root of a graph is a final argument `attrs`. Every attribute value that
++    is not an attribute set or does not satisfy `isBranch` is considered a leaf.
++    Branches are always attribute sets.
++
++    # Inputs
++
++    `fAttrs :: (String -> a -> b) -> AttrSet -> c`
++
++    : Given a function and an attribute set, produce the value by applying the
++      function to the set's attribute names and values.
++
++      The first argument is a function that either recurses into a branch using
++      `fAttrs` or applies `f` to a leaf attribute.
++
++    `isBranch :: [String] -> AttrSet -> Bool`
++
++    : Given a nested attribute set's path and value, determine if recursion
++      should continue, that is, whether the value is a branch.
++
++      If the predicate returns false, `recurse` does not recurse, but instead
++      applies the `f` mapping function.
++
++      If the predicate returns true, it does recurse, and does not apply the
++      mapping function.
++
++      If `isBranch` always returns false, `recurse` behaves like a non-recursive
++      `fAttrs` function.
++
++    `f :: [String] -> a -> b`
++
++    : Given an attribute's path and value, produce the value for a leaf
++      attribute mapped with `fAttrs`.
++
++      Note that `isAttrs value` implies `isBranch path value == false`.
++
++    `attrs`
++
++    : The attribute set to recurse into.
++
++    # Type
++
++    ```
++    recurse :: ((String -> a -> b) -> AttrSet -> c) -> ([String] -> AttrSet -> Bool) -> ([String] -> a -> b) -> AttrSet -> c
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.attrsets.recurse` usage example
++
++    ```nix
++    attrs = {
++      a = 1;
++      b = attrs;
++    }
++    attrsets.recurse mapAttrs
++      (path: _: length path < 3)
++      (path: value: { inherit path value; })
++      attrs
++    => {
++         a = { path = [ "a" ]; value = 1; };
++         b = {
++           a = { path = [ "b" "a" ]; value = 1; };
++           b = {
++             a = { path = [ "b" "b" "a" ]; value = 1; };
++             b = { path = [ "b" "b" "b" ]; value = attrs; };
++           };
++         };
++       }
++    attrsets.recurse (_: attrs: attrs) (_: _: throw "no recursion") (_: _: throw "no recursion") { a = { }; }
++    => { a = { }; }
++    ```
++
++    :::
++  */
++  recurse =
++    fAttrs: isBranch: f: attrs:
++    let
++      recurse' =
++        path:
++        fAttrs (
++          name: value:
++          let
++            pathToValue = path ++ [ name ];
++            valueIsBranch = isAttrs value && isBranch pathToValue value;
++            visit = if valueIsBranch then recurse' else f;
++          in
++          visit pathToValue value
++        );
++    in
++    recurse' [ ] attrs;
++
+   /**
+     Return the cartesian product of attribute set value combinations.
+ 
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index fde2d44e3efe..9008c6867ebf 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -68,6 +68,7 @@ let
+     hasInfix
+     id
+     ifilter0
++    init
+     isStorePath
+     lazyDerivation
+     length
+@@ -77,6 +78,7 @@ let
+     makeIncludePath
+     makeOverridable
+     mapAttrs
++    mapAttrsToList
+     mapCartesianProduct
+     matchAttrs
+     mergeAttrs
+@@ -1227,6 +1229,99 @@ runTests {
+       expected = foldl' mergeAttrs { } list;
+     };
+ 
++  ## code from the example
++  testRecurseExample =
++    let
++      attrs = {
++        a = 1;
++        b = attrs;
++      };
++    in
++    {
++      expr = attrsets.recurse mapAttrs (path: _: length path < 3) (path: value: {
++        inherit path value;
++      }) attrs;
++      expected = {
++        a = {
++          path = [ "a" ];
++          value = 1;
++        };
++        b = {
++          a = {
++            path = [
++              "b"
++              "a"
++            ];
++            value = 1;
++          };
++          b = {
++            a = {
++              path = [
++                "b"
++                "b"
++                "a"
++              ];
++              value = 1;
++            };
++            b = {
++              path = [
++                "b"
++                "b"
++                "b"
++              ];
++              value = attrs;
++            };
++          };
++        };
++      };
++    };
++
++  testRecurseWithId = {
++    expr =
++      attrsets.recurse (_: attrs: attrs) (_: _: throw "isBranch not needed") (_: _: throw "f not needed")
++        {
++          a.b.c = 1;
++        };
++    expected = {
++      a.b.c = 1;
++    };
++  };
++
++  testRecurseMapAttrs = {
++    expr = attrNames (
++      attrsets.recurse mapAttrs (_: v: true) (_: v: v) {
++        a = "ok";
++        b = throw "not lazy enough";
++      }
++    );
++    expected = [
++      "a"
++      "b"
++    ];
++  };
++
++  testRecurseMapAttrsToList = {
++    expr = init (
++      attrsets.recurse mapAttrsToList (_: v: true) (_: v: v) {
++        a = "a";
++        b.x = "b.x";
++        b.y = "b.y";
++        c.c.c = "c.c.c";
++        d = "d";
++        e = throw "not lazy enough";
++      }
++    );
++    expected = [
++      "a"
++      [
++        "b.x"
++        "b.y"
++      ]
++      [ [ "c.c.c" ] ]
++      "d"
++    ];
++  };
++
+   # code from the example
+   testRecursiveUpdateUntil = {
+     expr = recursiveUpdateUntil (path: l: r: path == ["foo"]) {

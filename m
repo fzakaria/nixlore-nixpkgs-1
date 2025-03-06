@@ -1,171 +1,297 @@
-From: "Bert-Proesmans" <Bert-Proesmans@users.noreply.github.com>
+From: "Bert Proesmans" <bert.proesmans@e-powerinternational.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Windmill 1.410.3 -> 1.474.0
-Date: Thu, 06 Mar 2025 16:04:10 +0000
-Message-ID: <387629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Add updater procedure
+Date: Thu, 06 Mar 2025 16:04:11 +0000
+Message-ID: <387629.patch.ac1f52746a77@nixpkgs.nixlore.dev>
+In-Reply-To: <387629@nixpkgs.nixlore.dev>
+References: <387629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387629/commits/ac1f52746a77848be48e4c362241affbc10420da
 X-GitHub-Login: Bert-Proesmans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added an updater script to the windmill package and fixed+verified the interpreted script runtimes.
-The package source is updated to latest release using the updater code.
-
-# Discussion topics
-
-Some choices were made for which I request feedback, but leaving these topics inconclusive should not block merging the changes.
-
-## Python distribution footgun
-
-Windmill changed from directly calling python with included pip distribution to using `uv`. `uv` dynamically manages python distributions and packages for the user, but the downloaded python binaries do not work on NixOS.
-
-I have patched some `uv` calls, with the result that windmill runs python scripts as expected when the system python version matches the windmill instance settings. In other words, the windmill admin operator must configure a python version that matches the python used during package build.
-This setting is required at initialisation and every time a new nixpkgs pull updates the python3 package to a new minor version (every one or two years?)
-
-Suggestions to automate these steps welcomed.
-
-## Rust runtime currently disabled
-
-I'm not sure how to properly wrap rustc, cargo, cc, linker into a package so the windmill worker can construct a crate from the script. The cargo feature that enables the rust runtime on worker processes has been left as a comment.
-Attempts to execute a rust script fail immediately with the message "rust feature is not enabled during build".
-
-It should be possible to create a CC environment for static builds with rustc. Suggestions to enable the rust runtime welcomed.
-
-# Updated components
-
-## Updater script
-
-The commits are ordered so the updater script can run to reproduce my results. The updater can be run manually from within the nixpkgs tree with command;
-```shell
-nix-shell maintainers/scripts/update.nix --argstr package windmill
-```
-## Build fixes
-
-The windmill software build procedure has changed to improve build times. Their repository now has a flake with a defined devshell from where i took new dependencies for this package.
-
-- Moved ui package to passthru for compatibility with updater script
-- Moved V8 binary archive retrieval into seperate files (similar to deno package) for compatibility with updater script
-- Added packages for new build requirements
-- Added package attribute `withEnterpriseFeatures` (default: false) that builds windmill with enterprise features enabled**
-
-**Note that most enterprise features are not implemented in the open sourced code. This approach can never lead to a functional equivalent build as the provided docker images!
-
-## Runtime fixes
-
-- Added working runtimes; bash, powershell, php, bun, deno, dotnet, go(?)
-- Fixed flock dependency
-- Fixed incorrect and changed version replacing hook
-- Fixed changed approach to python package handling (system python -> uv)
-
-Go runtime goes out of disk space during build, maybe this is related to the test-vm setup but have not dug deep into the issue.
-Rust runtime support is incomplete and disabled.
-
-## Testing
-
-I tested manually both version 1.473.1 and 1.474.0 using a nixos-vm. Qemu forwards data on port 8001 to the host.
-Browse to http://localhost:8001/ to open windmill. The community build does not implement the APIs for user management so you can skip the setup and test straight from within the admin workspace.
-
-data and commands for testing
-```nix
-# configuration of test host
-{ config, pkgs, lib, modulesPath, ... }:
-
-{
-  imports = [
-    (modulesPath + "/virtualisation/qemu-vm.nix")
-  ];
-
-  services.windmill = {
-    enable = true;
-    serverPort = 8001;
-    database.createLocally = true;
-  };
-
-  users.users.nixosvmtest.isNormalUser = true;
-  users.users.nixosvmtest.group = "nixosvmtest";
-  users.users.nixosvmtest.initialPassword = "test";
-  users.groups.nixosvmtest = {};
-
-  security.sudo.enable = true;
-  security.sudo.wheelNeedsPassword = false;
-  users.users.nixosvmtest.extraGroups = [ "wheel" "docker" ];
-
-  virtualisation.qemu.networkingOptions = lib.mkForce [
-    "-device e1000,netdev=net0"
-    "-netdev user,id=net0,hostfwd=tcp:127.0.0.1:8001-:8001,\${QEMU_NET_OPTS:+,$QEMU_NET_OPTS}"
-  ];
-
-  virtualisation.vmVariant = {
-    # following configuration is added only when building VM with build-vm
-    virtualisation = {
-      memorySize = 2048; # Use 2048MiB memory.
-      cores = 3;
-    };
-  };
-
-  networking.firewall.allowedTCPPorts = [
-    8001
-  ];
-}
-```
-Save the file above as `windmill-test.nix` somewhere on your host. `/home/bert-proesmans/nixpkgs` is the location of my nixpkgs fork on the last commit of this PR.
-```shell
-NIX_PATH="nixpkgs=/home/bert-proesmans/nixpkgs" nixos-rebuild build-vm -I nixos-config="/home/bert-proesmans/nixpkgs/windmill-test.nix" --max-jobs 4 --show-trace
-```
-```text
-..omitted..
-building '/nix/store/6kcm2vhxf28w7ii9vikgr1r0s5155abh-etc.drv'...
-building '/nix/store/m43ppnn2svg9lxhpywvkc2g3yjrw6w67-nixos-system-nixos-25.05pre-git.drv'...
-building '/nix/store/q5sfaw9axkx05yhfv6vna6cmdhrihaqh-closure-info.drv'...
-structuredAttrs is enabled
-building '/nix/store/3h9plp8sn2xsv6yh96h61xdx2qai2m5s-run-nixos-vm.drv'...
-building '/nix/store/8jhilz74nc1q3xrf1gp4iap2d8d8b5nj-nixos-vm.drv'...
-
-Done.  The virtual machine can be started by running /nix/store/ky3s0sdz0r35l36hrvlcszr51kmp6n7r-nixos-vm/bin/run-nixos-vm
-```
-```shell
-rm -f nixos.qcow2; /nix/store/ky3s0sdz0r35l36hrvlcszr51kmp6n7r-nixos-vm/bin/run-nixos-vm -nographic
-```
-## Untested
-
-There are new functionalities added to the platform, these are untested.
-
-- HTTP routes
-- Websockets
-- Postgres triggers
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/windmill/fetchers.nix       |  20 +++
+ pkgs/by-name/wi/windmill/librusty_v8.nix    |  11 ++
+ pkgs/by-name/wi/windmill/package.nix        | 133 +++++++++-----------
+ pkgs/by-name/wi/windmill/update-librusty.sh |  38 ++++++
+ 4 files changed, 130 insertions(+), 72 deletions(-)
+ create mode 100644 pkgs/by-name/wi/windmill/fetchers.nix
+ create mode 100644 pkgs/by-name/wi/windmill/librusty_v8.nix
+ create mode 100755 pkgs/by-name/wi/windmill/update-librusty.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387629
-base-commit: b4169ef93639accf45cdda218ddbf0db87558ac6
+diff --git a/pkgs/by-name/wi/windmill/fetchers.nix b/pkgs/by-name/wi/windmill/fetchers.nix
+new file mode 100644
+index 000000000000..41b800a6e63c
+--- /dev/null
++++ b/pkgs/by-name/wi/windmill/fetchers.nix
+@@ -0,0 +1,20 @@
++# not a stable interface, do not reference outside the windmill package but make a copy if you need
++{
++  lib,
++  stdenv,
++  fetchurl,
++}:
++
++{
++  fetchLibrustyV8 =
++    args:
++    fetchurl {
++      name = "librusty_v8-${args.version}";
++      url = "https://github.com/denoland/rusty_v8/releases/download/v${args.version}/librusty_v8_release_${stdenv.hostPlatform.rust.rustcTarget}.a.gz";
++      sha256 = args.shas.${stdenv.hostPlatform.system};
++      meta = {
++        inherit (args) version;
++        sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++      };
++    };
++}
+diff --git a/pkgs/by-name/wi/windmill/librusty_v8.nix b/pkgs/by-name/wi/windmill/librusty_v8.nix
+new file mode 100644
+index 000000000000..62a3dd11ba25
+--- /dev/null
++++ b/pkgs/by-name/wi/windmill/librusty_v8.nix
+@@ -0,0 +1,11 @@
++# auto-generated file -- DO NOT EDIT!
++{ fetchLibrustyV8 }:
++
++fetchLibrustyV8 {
++  version = "0.106.0";
++  shas = {
++    # NOTE; Follows supported platforms of package (see meta.platforms attribute)!
++    x86_64-linux = "18r0bdsl5xpf0x9q6kkylgq52azqmqg9d6danya9znb94by2bdlc";
++    aarch64-linux = "175p9ly6fvfy04vhx2rif0riv8drxlq4yz5p42d0yp491qr022dq";
++  };
++}
+diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
+index ec030845cc00..6609bb372ea2 100644
+--- a/pkgs/by-name/wi/windmill/package.nix
++++ b/pkgs/by-name/wi/windmill/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  callPackage,
+   rustPlatform,
+   fetchFromGitHub,
+   buildNpmPackage,
+@@ -21,6 +22,14 @@
+   rustfmt,
+   stdenv,
+   swagger-cli,
++  _experimental-update-script-combinators,
++  nix-update-script,
++  writeScript,
++  librusty_v8 ? (
++    callPackage ./librusty_v8.nix {
++      inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
++    }
++  ),
+ }:
+ 
+ let
+@@ -35,72 +44,15 @@ let
+   };
+ 
+   pythonEnv = python3.withPackages (ps: [ ps.pip-tools ]);
+-
+-  frontend-build = buildNpmPackage {
+-    inherit version src;
+-
+-    pname = "windmill-ui";
+-
+-    sourceRoot = "${src.name}/frontend";
+-
+-    npmDepsHash = "sha256-3AeDGd/4dGHm8kGKEH3sqNOuQ1LPjP5n4qOEaqVMm0w=";
+-
+-    # without these you get a
+-    # FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+-    env.NODE_OPTIONS = "--max-old-space-size=8192";
+-
+-    preBuild = ''
+-      npm run generate-backend-client
+-    '';
+-
+-    buildInputs = [
+-      pixman
+-      cairo
+-      pango
+-      giflib
+-    ];
+-    nativeBuildInputs = [
+-      python3
+-      pkg-config
+-    ];
+-
+-    installPhase = ''
+-      mkdir -p $out/share
+-      mv build $out/share/windmill-frontend
+-    '';
+-  };
+ in
+-rustPlatform.buildRustPackage {
+-  inherit pname version;
+-  src = "${src}/backend";
++rustPlatform.buildRustPackage (finalAttrs: {
++  inherit pname version src;
++  sourceRoot = "${src.name}/backend";
+ 
+   env = {
+     SQLX_OFFLINE = "true";
+-    RUSTY_V8_ARCHIVE =
+-      let
+-        fetch_librusty_v8 =
+-          args:
+-          fetchurl {
+-            name = "librusty_v8-${args.version}";
+-            url = "https://github.com/denoland/rusty_v8/releases/download/v${args.version}/librusty_v8_release_${stdenv.hostPlatform.rust.rustcTarget}.a";
+-            sha256 =
+-              args.shas.${stdenv.hostPlatform.system}
+-                or (throw "Unsupported platform ${stdenv.hostPlatform.system}");
+-            meta = {
+-              inherit (args) version;
+-              sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-            };
+-          };
+-      in
+-      fetch_librusty_v8 {
+-        version = "0.83.2";
+-        shas = {
+-          x86_64-linux = "sha256-RJNdy5jRZK3dTgrHsWuZZAHUyy1EogyNNuBekZ3Arrk=";
+-          aarch64-linux = "sha256-mpOmuqtd7ob6xvrgH4P/6GLa/hXTS/ok0WOYo7+7ZhI=";
+-          x86_64-darwin = "sha256-2o8CvJ3r5+4PLNGTySqPPDTqbU0piX4D1UtZMscMdHU=";
+-          aarch64-darwin = "sha256-WHeITWSHjZxfQJndxcjsp4yIERKrKXSHFZ0UBc43p8o=";
+-        };
+-      };
++    FRONTEND_BUILD_DIR = "${finalAttrs.passthru.web-ui}/share/windmill-frontend";
++    RUSTY_V8_ARCHIVE = librusty_v8;
+   };
+ 
+   cargoLock = {
+@@ -130,14 +82,6 @@ rustPlatform.buildRustPackage {
+ 
+     substituteInPlace src/main.rs \
+       --replace 'unknown-version' 'v${version}'
+-
+-    pushd ..
+-
+-    mkdir -p frontend/build
+-    cp -R ${frontend-build}/share/windmill-frontend/* frontend/build
+-    cp ${src}/openflow.openapi.yaml .
+-
+-    popd
+   '';
+ 
+   buildInputs = [
+@@ -150,7 +94,6 @@ rustPlatform.buildRustPackage {
+   nativeBuildInputs = [
+     pkg-config
+     makeWrapper
+-    swagger-cli
+     cmake # for libz-ng-sys crate
+   ];
+ 
+@@ -177,6 +120,52 @@ rustPlatform.buildRustPackage {
+       --set NSJAIL_PATH "${nsjail}/bin/nsjail"
+   '';
+ 
++  passthru.web-ui = buildNpmPackage {
++    inherit version src;
++
++    pname = "windmill-ui";
++
++    sourceRoot = "${src.name}/frontend";
++
++    npmDepsHash = "sha256-3AeDGd/4dGHm8kGKEH3sqNOuQ1LPjP5n4qOEaqVMm0w=";
++
++    # without these you get a
++    # FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
++    env.NODE_OPTIONS = "--max-old-space-size=8192";
++
++    postUnpack = ''
++      cp ${src}/openflow.openapi.yaml .
++    '';
++
++    preBuild = ''
++      npm run generate-backend-client
++    '';
++
++    buildInputs = [
++      pixman
++      cairo
++      pango
++    ];
++    nativeBuildInputs = [
++      pkg-config
++    ];
++
++    installPhase = ''
++      mkdir -p $out/share
++      mv build $out/share/windmill-frontend
++    '';
++  };
++
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    (nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "web-ui"
++      ];
++    })
++    (./update-librusty.sh)
++  ];
++
+   meta = {
+     changelog = "https://github.com/windmill-labs/windmill/blob/${src.rev}/CHANGELOG.md";
+     description = "Open-source developer platform to turn scripts into workflows and UIs";
+@@ -194,4 +183,4 @@ rustPlatform.buildRustPackage {
+       "aarch64-linux"
+     ];
+   };
+-}
++})
+diff --git a/pkgs/by-name/wi/windmill/update-librusty.sh b/pkgs/by-name/wi/windmill/update-librusty.sh
+new file mode 100755
+index 000000000000..7ee601b4c573
+--- /dev/null
++++ b/pkgs/by-name/wi/windmill/update-librusty.sh
+@@ -0,0 +1,38 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p gnugrep gnused nix
++# shellcheck shell=bash
++
++set -eu -o pipefail
++
++# ASSUMES; The Cargo.lock file inside this directory holds the correct librusty version
++
++PACKAGE_DIR=$(dirname "$(readlink --canonicalize-existing "${BASH_SOURCE[0]}")")
++OUTPUT_FILE="$PACKAGE_DIR/librusty_v8.nix"
++NEW_VERSION="$(grep --after-context 5 'name = "v8"' "$PACKAGE_DIR/Cargo.lock" | grep 'version =' | sed -E 's/version = "//;s/"//')"
++
++CURRENT_VERSION=""
++if [ -f "$OUTPUT_FILE" ]; then
++    CURRENT_VERSION="$(grep 'version ='  "$OUTPUT_FILE" | sed -E 's/version = "//;s/"//')"
++fi
++
++if [ "$CURRENT_VERSION" == "$NEW_VERSION" ]; then
++    echo "No update needed, $CURRENT_VERSION is already latest"
++    exit 0
++fi
++
++TEMP_FILE="$OUTPUT_FILE.tmp"
++cat > "$TEMP_FILE" <<EOF
++# auto-generated file -- DO NOT EDIT!
++{ fetchLibrustyV8 }:
++
++fetchLibrustyV8 {
++  version = "$NEW_VERSION";
++  shas = {
++    # NOTE; Follows supported platforms of package (see meta.platforms attribute)!
++    x86_64-linux = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/librusty_v8_release_x86_64-unknown-linux-gnu.a.gz)";
++    aarch64-linux = "$(nix-prefetch-url --type sha256 https://github.com/denoland/rusty_v8/releases/download/v"$NEW_VERSION"/librusty_v8_release_aarch64-unknown-linux-gnu.a.gz)";
++  };
++}
++EOF
++
++mv "$TEMP_FILE" "$OUTPUT_FILE"

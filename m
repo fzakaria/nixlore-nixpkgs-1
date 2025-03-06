@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: udev-rules on latest `nixpkgs-unstable`
-Date: Tue, 04 Mar 2025 12:22:20 +0000
-Message-ID: <370915.c2697385574@nixpkgs.nixlore.dev>
-In-Reply-To: <370915@nixpkgs.nixlore.dev>
-References: <370915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: Stackage LTS 22 -> 23; ghc: 9.6.6 -> 9.8.4
+Date: Thu, 06 Mar 2025 22:09:37 +0000
+Message-ID: <371032.c2705053224@nixpkgs.nixlore.dev>
+In-Reply-To: <371032@nixpkgs.nixlore.dev>
+References: <371032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370915#issuecomment-2697385574
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2705053224
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/services-udev-extrarules-causes-semi-novel-error/61147/1
+@sternenseemann what is right now preventing a merge / is a merge planned soon? It would be nice to get back to more regular merges every few weeks, so that we have the latest haskell packages in the binary cache (right now I'm using this branch and it always causes lot's of rebuilding as it's not in the cache yet)

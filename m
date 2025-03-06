@@ -1,47 +1,82 @@
-From: "stusmall" <stusmall@users.noreply.github.com>
+From: "Stu Small" <stuart.alan.small@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add option for using AMF with handbrake
-Date: Thu, 06 Mar 2025 17:04:31 +0000
-Message-ID: <387650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add option for using AMF with handbrake
+Date: Thu, 06 Mar 2025 17:04:32 +0000
+Message-ID: <387650.patch.c55044c5e0a2@nixpkgs.nixlore.dev>
+In-Reply-To: <387650@nixpkgs.nixlore.dev>
+References: <387650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387650/commits/c55044c5e0a27eeb0776c89d34128cf3a4503232
 X-GitHub-Login: stusmall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows accelerated encoding with AMD graphics cards.  This feature relies on a proprietary SDK so is disabled by default.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows accelerated encoding with AMD graphics cards.  This feature
+relies on a proprietary SDK so is disabled by default.
 ---
+ pkgs/by-name/ha/handbrake/package.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387650
-base-commit: e1b788a9cb57e7834c5cd1188db07f162e295f3f
+diff --git a/pkgs/by-name/ha/handbrake/package.nix b/pkgs/by-name/ha/handbrake/package.nix
+index 46153f48d145..5da39aa2434a 100644
+--- a/pkgs/by-name/ha/handbrake/package.nix
++++ b/pkgs/by-name/ha/handbrake/package.nix
+@@ -27,6 +27,8 @@
+   writeText,
+   # Processing, video codecs, containers
+   ffmpeg_7-full,
++  amf,
++  amf-headers,
+   nv-codec-headers,
+   libogg,
+   x264,
+@@ -81,6 +83,8 @@
+   udev,
+   libgudev,
+   hicolor-icon-theme,
++  # Use AMD's advanced media framework.  This is a proprietary framework so disabled by default.
++  useAmf ? false,
+   # FDK
+   useFdk ? false,
+   fdk_aac,
+@@ -295,6 +299,10 @@ let
+         udev
+       ]
+       ++ optional useFdk fdk_aac
++      ++ optional useAmf [
++        amf
++        amf-headers
++      ]
+       ++ optionals stdenv.hostPlatform.isDarwin [
+         AudioToolbox
+         Foundation
+@@ -310,6 +318,7 @@ let
+         "--disable-df-fetch"
+         "--disable-df-verify"
+       ]
++      ++ optional useAmf "--enable-vce"
+       ++ optional (!useGtk) "--disable-gtk"
+       ++ optional useFdk "--enable-fdk-aac"
+       ++ optional stdenv.hostPlatform.isDarwin "--disable-xcode"
+@@ -326,6 +335,11 @@ let
+ 
+     makeFlags = [ "--directory=build" ];
+ 
++    postFixup = optional useAmf ''
++      patchelf $out/bin/.HandBrakeCLI-wrapped --add-rpath ${lib.getLib amf}/lib/
++      patchelf $out/bin/.ghb-wrapped --add-rpath ${lib.getLib amf}/lib/
++    '';
++
+     passthru = {
+       # for convenience
+       inherit ffmpeg-hb x265-hb;
+@@ -364,7 +378,7 @@ let
+         CLI - `HandbrakeCLI`
+         GTK GUI - `ghb`
+       '';
+-      license = lib.licenses.gpl2Only;
++      license = [ lib.licenses.gpl2Only ] ++ optional useAmf lib.licenses.unfree;
+       maintainers = with lib.maintainers; [
+         Anton-Latukha
+         wmertens

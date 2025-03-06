@@ -1,16 +1,44 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17.{clang,tblgen}: fix builds on aarch64
-Date: Thu, 06 Mar 2025 17:26:57 +0000
-Message-ID: <381163.c2704491900@nixpkgs.nixlore.dev>
-In-Reply-To: <381163@nixpkgs.nixlore.dev>
-References: <381163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/opendkim: Add selector in multi domain
+Date: Thu, 06 Mar 2025 18:55:59 +0000
+Message-ID: <381432.rc1983899070@nixpkgs.nixlore.dev>
+In-Reply-To: <381432.rc1983363500@nixpkgs.nixlore.dev>
+References: <381432@nixpkgs.nixlore.dev> <381432.rc1983363500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381163#issuecomment-2704491900
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381432#discussion_r1983899070
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
-cc @zvolin @RossComputerGuy
+> diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
+> @@ -9,28 +9,57 @@ let
+> [...]
+> +        "${cfg.keyPath}/${cfg.selector}.private"
+> +        "-s"
+> +        cfg.selector
+> +      ]
+> +      ++ lib.optionals (cfg.configFile != null) [
+> +        "-x"
+> +        cfg.configFile
+> +      ];
+
+```suggestion
+  [
+    "-f"
+    "-l"
+    "-p"
+    cfg.socket
+  ] ++ lib.optionals (cfg.domainConfigs == { }) [
+    "-d"
+    cfg.domains
+    "-k"
+    "${cfg.keyPath}/${cfg.selector}.private"
+    "-s"
+    cfg.selector
+  ] ++ lib.optionals (cfg.configFile != null) [
+    "-x"
+    cfg.configFile
+  ];
+```

@@ -1,15 +1,16 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] sdl3: 3.2.2 -> 3.2.6, fix version regex
-Date: Thu, 06 Mar 2025 17:36:17 +0000
-Message-ID: <387238.merged.1741282577@nixpkgs.nixlore.dev>
-In-Reply-To: <387238@nixpkgs.nixlore.dev>
-References: <387238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosage-tracker: 1.9.1 -> 1.9.3
+Date: Thu, 06 Mar 2025 17:42:32 +0000
+Message-ID: <387499.c2704533386@nixpkgs.nixlore.dev>
+In-Reply-To: <387499@nixpkgs.nixlore.dev>
+References: <387499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387238
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387499#issuecomment-2704533386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as d349ea7d67c9493d3162c57848b5a8503382458d.
+Successfully created backport PR for `release-24.11`:
+- #387663

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pynecil: 4.0.1 -> 4.1.0
-Date: Thu, 06 Mar 2025 18:13:44 +0000
-Message-ID: <387558.merged.1741284824@nixpkgs.nixlore.dev>
-In-Reply-To: <387558@nixpkgs.nixlore.dev>
-References: <387558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libid3tag: 0.15.1b -> 0.16.3
+Date: Thu, 06 Mar 2025 18:16:27 +0000
+Message-ID: <387670.c2704605470@nixpkgs.nixlore.dev>
+In-Reply-To: <387670@nixpkgs.nixlore.dev>
+References: <387670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387558
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387670#issuecomment-2704605470
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b2d2f082d3222a3c8a663b491dadba21848a3ab.
+Built with ease on x86_64-freebsd

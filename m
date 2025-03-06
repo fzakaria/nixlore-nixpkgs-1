@@ -1,55 +1,48 @@
-From: "ostrolucky" <ostrolucky@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildPerlPackage should automatically call patchShebangs
-Date: Thu, 06 Mar 2025 09:27:52 +0000
-Message-ID: <387545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portaudio: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 09:29:28 +0000
+Message-ID: <387546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387545
-X-GitHub-Login: ostrolucky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387546
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's say we have this derivation
-```nix
-{ lib
-, fetchurl
-, pkgs
-,
-}:
-# Generated via nix run nixpkgs#nix-generate-from-cpan
-# See https://nixos.wiki/wiki/Perl
-pkgs.perlPackages.buildPerlPackage {
-  pname = "App-GitHubPullRequest";
-  version = "0.6.0";
-  src = pkgs.fetchurl {
-    url = "mirror://cpan/authors/id/R/RO/ROBINS/App-GitHubPullRequest-0.6.0.tar.gz";
-    sha256 = "c47ab674f5242b58429afb2e05487b0f547dce2de24c18dda4ee97d23e1228a1";
-  };
-  propagatedBuildInputs = [ pkgs.perlPackages.JSON ];
-  meta = {
-    homepage = "https://metacpan.org/module/App::GitHubPullRequest";
-    description = "Command-line tool to query GitHub pull requests";
-    license = with pkgs.lib.licenses; [ artistic1 gpl1Plus ];
-  };
-}
-```
+The key fact here is that alsa-lib builds just fine on FreeBSD.
 
-Once you build this, running resulting $out/bin/git-pr binary you would get this
-```
-Can't locate App/GitHubPullRequest.pm in @INC (you may need to install the App::GitHubPullRequest module) (@INC contains: /nix/store/i07kjh13x2qsgb3h9b73q3xx9dqsqy7c-perl5.40.0-App-GitHubPullRequest-0.6.0/bin/../lib /nix/store/i07kjh13x2qsgb3h9b73q3xx9dqsqy7c-perl5.40.0-App-GitHubPullRequest-0.6.0/lib/perl5/site_perl /nix/store/5a4rg15lgg8r31gcpzkcgm2c5wi8zzgd-perl5.40.0-JSON-4.10/lib/perl5/site_perl /nix/store/cwlch1mxd40ayx8qy7hl8q2scrwgqhg6-perl-5.40.0/lib/perl5/site_perl /Library/Perl/5.34/darwin-thread-multi-2level /Library/Perl/5.34 /Network/Library/Perl/5.34/darwin-thread-multi-2level /Network/Library/Perl/5.34 /Library/Perl/Updates/5.34.1 /System/Library/Perl/5.34/darwin-thread-multi-2level /System/Library/Perl/5.34 /System/Library/Perl/Extras/5.34/darwin-thread-multi-2level /System/Library/Perl/Extras/5.34) at /nix/store/i07kjh13x2qsgb3h9b73q3xx9dqsqy7c-perl5.40.0-App-GitHubPullRequest-0.6.0/bin/.git-pr-wrapped line 12.
-BEGIN failed--compilation aborted at /nix/store/i07kjh13x2qsgb3h9b73q3xx9dqsqy7c-perl5.40.0-App-GitHubPullRequest-0.6.0/bin/.git-pr-wrapped line 12.
-```
+## Things done
 
-This is because shebang has `bin/env perl`, which uses default, system used Perl version. It can be fixed by adjusting derivation like so
-```nix
-postPatch = ''
-    patchShebangs .
-  '';
-```
-
-
-Why not do this automatically?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd (cross)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/387545
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387546
+base-commit: 1904c72642c8de5fc6e764b8097b501c86418a63

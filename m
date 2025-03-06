@@ -1,30 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "float3" <float3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db: 20240701 -> 20250124
-Date: Thu, 06 Mar 2025 08:49:44 +0000
-Message-ID: <376696.c2703192352@nixpkgs.nixlore.dev>
-In-Reply-To: <376696@nixpkgs.nixlore.dev>
-References: <376696@nixpkgs.nixlore.dev>
+Subject: Re: shadps4: Emulator crashes when trying to boot Bloodborne
+Date: Thu, 06 Mar 2025 23:53:34 +0000
+Message-ID: <376814.c2705195959@nixpkgs.nixlore.dev>
+In-Reply-To: <376814@nixpkgs.nixlore.dev>
+References: <376814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376696#issuecomment-2703192352
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376814#issuecomment-2705195959
+X-GitHub-Login: float3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+this is happening for me too
+the logs mention trophy decryption
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+also this
 
-Command: `nixpkgs-review pr 376696`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- libosinfo
-- libosinfo.dev
-- libosinfo.devdoc
-- osinfo-db
-- virt-manager
+```
+─> λ shadps4
+qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
+qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
+(fish: Job 1, 'shadps4' terminated by signal SIGSEGV (Address boundary error)
+```

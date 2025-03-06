@@ -1,22 +1,29 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: add enableTPM2 option and tpm2-tss library
-Date: Thu, 06 Mar 2025 20:25:17 +0000
-Message-ID: <387637.rc1984004017@nixpkgs.nixlore.dev>
-In-Reply-To: <387637.rc1983726058@nixpkgs.nixlore.dev>
-References: <387637@nixpkgs.nixlore.dev> <387637.rc1983726058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/crowdsec: init
+Date: Thu, 06 Mar 2025 20:25:34 +0000
+Message-ID: <387625.rc1984004292@nixpkgs.nixlore.dev>
+In-Reply-To: <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
+References: <387625@nixpkgs.nixlore.dev> <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387637#discussion_r1984004017
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1984004292
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/strongswan/package.nix b/pkgs/by-name/st/strongswan/package.nix
-> @@ -5,6 +5,7 @@
->  , systemd, pam
->  , curl
->  , enableTNC            ? false, trousers, sqlite, libxml2
-> +, enableTPM2           ? true, tpm2-tss
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -0,0 +1,841 @@
+> [...]
+> +  localParsersS02EnrichDir = "${parsersDir}/s02-enrich/";
+> +  localContextsDir = "${confDir}/contexts/";
+> +
+> +in
+> +{
+> +
+> +  options.services.crowdsec = with lib; {
+> +    enable = mkEnableOption "CrowSec Security Engine";
 
-I thought it's a small enough change, not adding that many dependency to just enable it. but we can also disable by default and then provide a `strongswanTPM` similar to `strongswanTNC`.
+```suggestion
+    enable = mkEnableOption "CrowdSec Security Engine";
+```

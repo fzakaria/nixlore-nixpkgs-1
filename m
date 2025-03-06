@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pprof: 0-unstable-2024-09-25 -> 0-unstable-2025-03-02
-Date: Thu, 06 Mar 2025 17:46:36 +0000
-Message-ID: <387655.rc1983808377@nixpkgs.nixlore.dev>
-In-Reply-To: <387655.patch.16dee171ff68@nixpkgs.nixlore.dev>
-References: <387655@nixpkgs.nixlore.dev> <387655.patch.16dee171ff68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/umurmur: init
+Date: Thu, 06 Mar 2025 17:47:02 +0000
+Message-ID: <387580.rc1983808988@nixpkgs.nixlore.dev>
+In-Reply-To: <387580.patch.095da00b2d97@nixpkgs.nixlore.dev>
+References: <387580@nixpkgs.nixlore.dev> <387580.patch.095da00b2d97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387655#discussion_r1983808377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387580#discussion_r1983808988
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pp/pprof/package.nix b/pkgs/by-name/pp/pprof/package.nix
-> @@ -2,19 +2,26 @@
+> diff --git a/nixos/modules/services/networking/umurmur.nix b/nixos/modules/services/networking/umurmur.nix
+> @@ -0,0 +1,226 @@
 > [...]
-> +    hash = "sha256-pvjKxBHIL1wq24Hsq3UOtYh+MEH4G1dOSz4lEyiTPRc=";
->    };
->  
-> +  buildInputs = [
-> +    libllvm
-> +  ];
-> +
-> +  nativeCheckInputs = buildInputs;
+> +    systemd.services.umurmur = {
+> +      description = "uMurmur Mumble Server";
+> +      wants = [ "network.target" ];
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        Type = "exec";
+> +        ExecStart = "${lib.getExe cfg.package} -d -c ${configFile}";
 
-That seems off. What was the error you got before this change?
+```suggestion
+        ExecStart = "${lib.getExe cfg.package} -d -c ${cfg.configFile}";
+```

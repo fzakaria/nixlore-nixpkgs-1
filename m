@@ -1,27 +1,15 @@
-From: "Tombert" <Tombert@users.noreply.github.com>
+From: "jalaziz" <jalaziz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdevelop: init at 5.5.224
-Date: Thu, 06 Mar 2025 02:24:31 +0000
-Message-ID: <386320.rc1982571275@nixpkgs.nixlore.dev>
-In-Reply-To: <386320.rc1980575219@nixpkgs.nixlore.dev>
-References: <386320@nixpkgs.nixlore.dev> <386320.rc1980575219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery: 2.52.1 -> 2.52.4
+Date: Thu, 06 Mar 2025 03:10:14 +0000
+Message-ID: <386264.c2702677780@nixpkgs.nixlore.dev>
+In-Reply-To: <386264@nixpkgs.nixlore.dev>
+References: <386264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386320#discussion_r1982571275
-X-GitHub-Login: Tombert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386264#issuecomment-2702677780
+X-GitHub-Login: jalaziz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdevelop/package.nix b/pkgs/by-name/gd/gdevelop/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +      fetchurl {
-> +        url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}.AppImage";
-> +        sha256 = "sha256-/o7Yyu5BjRfpg4Tl0ZwN6/KD9Kg4LcEmUqlO7NE/dew=";
-> +      }
-> +    else
-> +      throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
-> +
-> +  appimageContents = appimageTools.extractType1 { inherit name src; };
-
-Updated.
+@cideM I went ahead and switched to Go 1.24 for the tests.

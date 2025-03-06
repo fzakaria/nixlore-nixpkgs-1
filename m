@@ -1,34 +1,17 @@
-From: "Lyndon Sanche" <lsanche@lyndeno.ca>
+From: "Nindouja" <Nindouja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astroid: Patch to fix build with boost
-Date: Thu, 06 Mar 2025 20:46:59 +0000
-Message-ID: <387722.patch.c7145d6f68dd@nixpkgs.nixlore.dev>
-In-Reply-To: <387722@nixpkgs.nixlore.dev>
-References: <387722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Adding maintainers for managarr
+Date: Thu, 06 Mar 2025 20:47:42 +0000
+Message-ID: <387723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387722/commits/c7145d6f68dd1c2ab11725590abacd7f2bd4655b
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387723
+X-GitHub-Login: Nindouja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/astroid/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+I'm adding myself and @Dark-Alex-17 to the maintainers of managarr package so we can accept the auto update bot PR
 
-diff --git a/pkgs/applications/networking/mailreaders/astroid/default.nix b/pkgs/applications/networking/mailreaders/astroid/default.nix
-index e0a09434a9d9..4b94587d4234 100644
---- a/pkgs/applications/networking/mailreaders/astroid/default.nix
-+++ b/pkgs/applications/networking/mailreaders/astroid/default.nix
-@@ -45,6 +45,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/astroidmail/astroid/commit/7c2022f06a4146ad62e858bcaacdb4ee817851b9.patch";
-       hash = "sha256-hZHOg1wUR8Kpd6017fWzhMmG+/WQxSOCnsiyIvUcpbU=";
-     })
-+    (fetchpatch {
-+      name = "boost_is_regular.patch";
-+      url = "https://github.com/astroidmail/astroid/commit/abd84171dc6c4e639f3e86649ddc7ff211077244.patch";
-+      hash = "sha256-IY60AnWm18ZwrCFsOvBg76UginpMo7gXBf8GT87FqW4=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387723
+base-commit: 8acdb449c165ab92378a00885db99f18a0e3f181

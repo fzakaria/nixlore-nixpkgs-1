@@ -1,15 +1,18 @@
-From: "tovrstra" <tovrstra@users.noreply.github.com>
+From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inkscape and fira-go: Broken Inkscape PDF export of documents containing text with the FiraGo font
-Date: Thu, 06 Mar 2025 09:16:25 +0000
-Message-ID: <387541.c2703256221@nixpkgs.nixlore.dev>
-In-Reply-To: <387541@nixpkgs.nixlore.dev>
-References: <387541@nixpkgs.nixlore.dev>
+Subject: Re: notmuch: version 0.38.3 fails to build
+Date: Thu, 06 Mar 2025 09:17:55 +0000
+Message-ID: <387345.c2703260173@nixpkgs.nixlore.dev>
+In-Reply-To: <387345@nixpkgs.nixlore.dev>
+References: <387345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387541#issuecomment-2703256221
-X-GitHub-Login: tovrstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387345#issuecomment-2703260173
+X-GitHub-Login: antoniocorbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a workaround for Nixos, namely to install the FiraGO TTF version of the font in `~/.local/share/fonts` instead of the OTF version. (OTF works fine on Fedora though.)
+> This should have been fixed with [#387012](https://github.com/NixOS/nixpkgs/pull/387012)
+
+Hi!
+And when is this fix going to be available? I need to rebuild my system config and this error is not allowing me to do that for several days now :(

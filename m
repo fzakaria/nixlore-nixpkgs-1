@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/iosched: exclude loop devices by default; mention in release notes
-Date: Thu, 06 Mar 2025 10:55:23 +0000
-Message-ID: <385106.rc1983140958@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 11:29:11 +0000
+Message-ID: <385106.rc1983187874@nixpkgs.nixlore.dev>
 In-Reply-To: <385106.rc1981480863@nixpkgs.nixlore.dev>
 References: <385106@nixpkgs.nixlore.dev> <385106.rc1981480863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385106#discussion_r1983140958
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385106#discussion_r1983187874
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +                  ''KERNEL=="${escape cfg.defaultSchedulerExclude}"''
 > +                  ''GOTO="defaults_end"''
 
-Do you want me to merge as is first?
+Not necessary. It’s done already.

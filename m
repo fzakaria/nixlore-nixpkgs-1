@@ -1,15 +1,15 @@
-From: "Armael" <Armael@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_garage_1.0.1_=E2=86=92_1.1.0?=
-Date: Thu, 06 Mar 2025 09:35:28 +0000
-Message-ID: <387325.c2703304308@nixpkgs.nixlore.dev>
-In-Reply-To: <387325@nixpkgs.nixlore.dev>
-References: <387325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.11.0 -> 1.11.1
+Date: Thu, 06 Mar 2025 09:38:23 +0000
+Message-ID: <387443.merged.1741253903@nixpkgs.nixlore.dev>
+In-Reply-To: <387443@nixpkgs.nixlore.dev>
+References: <387443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387325#issuecomment-2703304308
-X-GitHub-Login: Armael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387443
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that was fast!
+Merged into master as 38516cac9da791c6b92f75a5d8a90a79304dc156.

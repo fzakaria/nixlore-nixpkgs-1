@@ -1,17 +1,15 @@
-From: "365tuwe" <365tuwe@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tera-cli: enable for darwin, add nix-update-script
-Date: Thu, 06 Mar 2025 08:50:38 +0000
-Message-ID: <387442.r2663755524@nixpkgs.nixlore.dev>
-In-Reply-To: <387442@nixpkgs.nixlore.dev>
-References: <387442@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_balanceofsatoshis_15.8.15_=E2=86=92_19.4.16?=
+Date: Thu, 06 Mar 2025 08:51:41 +0000
+Message-ID: <387503.c2703196879@nixpkgs.nixlore.dev>
+In-Reply-To: <387503@nixpkgs.nixlore.dev>
+References: <387503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387442#pullrequestreview-2663755524
-X-GitHub-Login: 365tuwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387503#issuecomment-2703196879
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 365tuwe <365tuwe@users.noreply.github.com>
+I'm not really using the package nowadays. Would you be interested in updating it yourself, with my help?

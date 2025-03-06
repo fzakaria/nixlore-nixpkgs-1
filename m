@@ -1,51 +1,79 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice-*: fix builds
-Date: Thu, 06 Mar 2025 21:15:26 +0000
-Message-ID: <387730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice-*: fix builds
+Date: Thu, 06 Mar 2025 21:15:27 +0000
+Message-ID: <387730.patch.adb86fb4dc2c@nixpkgs.nixlore.dev>
+In-Reply-To: <387730@nixpkgs.nixlore.dev>
+References: <387730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387730/commits/adb86fb4dc2c443e1c85ce5dca3ae13892b2cbeb
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch in skip-broken-tests.patch breaks -fresh and -collabora builds. Therefore, it should be in its original form in skip-broken-tests-still.patch, with a modified version for skip-broken-tests-fresh.patch(which just adjusts the line number), and not applied to -collabora, since it doesn't have the failing test.
-
-At the time of submission, I am running builds.
-
-Fixes #383483
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The patch in skip-broken-tests.patch breaks -fresh and -collabora
+builds. Therefore, it should be in its original form in
+skip-broken-tests-still.patch, with a modified version for
+skip-broken-tests-fresh.patch(which just adjusts the line number), and
+not applied to -collabora, since it doesn't have the failing test.
 ---
+ .../office/libreoffice/skip-broken-tests-fresh.patch   | 10 ++++++++++
+ .../office/libreoffice/skip-broken-tests-still.patch   |  9 +++++++++
+ .../office/libreoffice/skip-broken-tests.patch         | 10 ----------
+ 3 files changed, 19 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387730
-base-commit: e719d174bf2702e67b7405bd466066f7ba7fd773
+diff --git a/pkgs/applications/office/libreoffice/skip-broken-tests-fresh.patch b/pkgs/applications/office/libreoffice/skip-broken-tests-fresh.patch
+index 7662ad61f8d6..16f3492ecf22 100644
+--- a/pkgs/applications/office/libreoffice/skip-broken-tests-fresh.patch
++++ b/pkgs/applications/office/libreoffice/skip-broken-tests-fresh.patch
+@@ -124,3 +124,13 @@
+      loadFromURL(u"private:factory/swriter"_ustr);
+  
+      uno::Reference<rdf::XDocumentMetadataAccess> xDocumentMetadataAccess(mxComponent,
++--- a/sw/qa/extras/odfexport/odfexport2.cxx
+++++ b/sw/qa/extras/odfexport/odfexport2.cxx
++@@ -1717,6 +1717,7 @@ CPPUNIT_TEST_FIXTURE(Test, testMidnightRedlineDatetime)
++     // - Error: "2001-01-01" does not satisfy the "dateTime" type
++     // because "2001-01-01T00:00:00" became "2001-01-01" on roundtrip.
++     loadAndReload("midnight_redline.fodt");
+++    return; // fails on aarch64
++ 
++     xmlDocUniquePtr pXmlDoc = parseExport(u"content.xml"_ustr);
++     assertXPathContent(pXmlDoc,
+diff --git a/pkgs/applications/office/libreoffice/skip-broken-tests-still.patch b/pkgs/applications/office/libreoffice/skip-broken-tests-still.patch
+index 24d4cdeeaee8..55e8512d5630 100644
+--- a/pkgs/applications/office/libreoffice/skip-broken-tests-still.patch
++++ b/pkgs/applications/office/libreoffice/skip-broken-tests-still.patch
+@@ -134,4 +134,13 @@
+ +
+      comphelper::LibreOfficeKit::setActive();
+      SwXTextDocument* pXTextDocument = createDoc("shape.fodt");
++--- a/sw/qa/extras/odfexport/odfexport2.cxx
+++++ b/sw/qa/extras/odfexport/odfexport2.cxx
++@@ -1711,6 +1711,7 @@ CPPUNIT_TEST_FIXTURE(Test, testMidnightRedlineDatetime)
++     // - Error: "2001-01-01" does not satisfy the "dateTime" type
++     // because "2001-01-01T00:00:00" became "2001-01-01" on roundtrip.
++     loadAndReload("midnight_redline.fodt");
+++    return; // fails on aarch64
+  
++     xmlDocUniquePtr pXmlDoc = parseExport(u"content.xml"_ustr);
++     assertXPathContent(pXmlDoc,
+diff --git a/pkgs/applications/office/libreoffice/skip-broken-tests.patch b/pkgs/applications/office/libreoffice/skip-broken-tests.patch
+index 1c522dda5794..959510958a7e 100644
+--- a/pkgs/applications/office/libreoffice/skip-broken-tests.patch
++++ b/pkgs/applications/office/libreoffice/skip-broken-tests.patch
+@@ -121,13 +121,3 @@
+      createSwDoc();
+      SwDoc* pDoc = getSwDoc();
+      CPPUNIT_ASSERT(pDoc);
+---- a/sw/qa/extras/odfexport/odfexport2.cxx
+-+++ b/sw/qa/extras/odfexport/odfexport2.cxx
+-@@ -1711,6 +1711,7 @@ CPPUNIT_TEST_FIXTURE(Test, testMidnightRedlineDatetime)
+-     // - Error: "2001-01-01" does not satisfy the "dateTime" type
+-     // because "2001-01-01T00:00:00" became "2001-01-01" on roundtrip.
+-     loadAndReload("midnight_redline.fodt");
+-+    return; // fails on aarch64
+- 
+-     xmlDocUniquePtr pXmlDoc = parseExport(u"content.xml"_ustr);
+-     assertXPathContent(pXmlDoc,

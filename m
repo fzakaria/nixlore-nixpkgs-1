@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pico-sdk: 2.1.0 -> 2.1.1
-Date: Thu, 06 Mar 2025 21:16:06 +0000
-Message-ID: <387731.patch.7d514a6ba006@nixpkgs.nixlore.dev>
-In-Reply-To: <387731@nixpkgs.nixlore.dev>
-References: <387731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xvidcore: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 21:17:51 +0000
+Message-ID: <387697.rc1984063612@nixpkgs.nixlore.dev>
+In-Reply-To: <387697.rc1984059292@nixpkgs.nixlore.dev>
+References: <387697@nixpkgs.nixlore.dev> <387697.rc1984059292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387731/commits/7d514a6ba0068b704c9b8e403530726b911209f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387697#discussion_r1984063612
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pico-sdk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xv/xvidcore/package.nix b/pkgs/by-name/xv/xvidcore/package.nix
+> @@ -31,7 +31,12 @@ stdenv.mkDerivation rec {
+>      [ ]
+>      # Undocumented darwin hack (assembly is probably disabled due to an
+>      # issue with nasm, however yasm is now used)
+> -    ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-macosx_module --disable-assembly";
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      "--enable-macosx_module"
+> +    ]
+> +    ++ lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD) [
 
-diff --git a/pkgs/by-name/pi/pico-sdk/package.nix b/pkgs/by-name/pi/pico-sdk/package.nix
-index 109f11ea04bf..e024b6eb28be 100644
---- a/pkgs/by-name/pi/pico-sdk/package.nix
-+++ b/pkgs/by-name/pi/pico-sdk/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pico-sdk";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-       if withSubmodules then
-         "sha256-nLn6H/P79Jbk3/TIowH2WqmHFCXKEy7lgs7ZqhqJwDM="
-       else
--        "sha256-QKc16Wnx2AvpM0/bklY8CnbsShVR1r5ejtRlvE8f8mM=";
-+        "sha256-epO7yw6/21/ess3vMCkXvXEqAn6/4613zmH/hbaBbUw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Fixed. That's the problem with mass-producing pull requests like this...

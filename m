@@ -1,27 +1,26 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pglive: init at 0.8.2
-Date: Thu, 06 Mar 2025 06:39:33 +0000
-Message-ID: <383022.rc1982774674@nixpkgs.nixlore.dev>
-In-Reply-To: <383022.rc1975935755@nixpkgs.nixlore.dev>
-References: <383022@nixpkgs.nixlore.dev> <383022.rc1975935755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2geometry: 0.11.1 -> 0.12.0
+Date: Thu, 06 Mar 2025 12:33:50 +0000
+Message-ID: <382864.c2703722222@nixpkgs.nixlore.dev>
+In-Reply-To: <382864@nixpkgs.nixlore.dev>
+References: <382864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383022#discussion_r1982774674
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382864#issuecomment-2703722222
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pglive/default.nix b/pkgs/development/python-modules/pglive/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    repo = "pglive";
-> +    tag = "v${version}";
-> +    hash = "sha256-/z4hpWqxW4WkHa9SXfu7UXHoNrVpbqR7+YbsRQUuEA8=";
-> +  };
-> +
-> +  # Add support for numpy >=2.x
-> +  prePatch = ''
-> +    substituteInPlace pyproject.toml \
+## `nixpkgs-review` result
 
-Updated.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382864`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- s2geometry

@@ -1,35 +1,28 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencord: 1.11.5 -> 1.11.6
-Date: Thu, 06 Mar 2025 21:13:43 +0000
-Message-ID: <387708.c2704954700@nixpkgs.nixlore.dev>
-In-Reply-To: <387708@nixpkgs.nixlore.dev>
-References: <387708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xvidcore: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 21:13:59 +0000
+Message-ID: <387697.rc1984059292@nixpkgs.nixlore.dev>
+In-Reply-To: <387697.patch.aad641c836d7@nixpkgs.nixlore.dev>
+References: <387697@nixpkgs.nixlore.dev> <387697.patch.aad641c836d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387708#issuecomment-2704954700
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387697#discussion_r1984059292
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/xv/xvidcore/package.nix b/pkgs/by-name/xv/xvidcore/package.nix
+> @@ -31,7 +31,12 @@ stdenv.mkDerivation rec {
+>      [ ]
+>      # Undocumented darwin hack (assembly is probably disabled due to an
+>      # issue with nasm, however yasm is now used)
+> -    ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-macosx_module --disable-assembly";
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      "--enable-macosx_module"
+> +    ]
+> +    ++ lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD) [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387708`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vencord
-- vencord-web-extension
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vencord
-- vencord-web-extension
+```suggestion
+    ++ lib.optionals (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isFreeBSD) [
+```

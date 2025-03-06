@@ -1,33 +1,30 @@
 From: "trollmii" <trollmii@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/22] IsoBiscuit - Format the Nix file using nixfmt
-Date: Thu, 06 Mar 2025 09:52:42 +0000
-Message-ID: <387549.patch.078de1deeeac@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/22] IsoBiscuit - Register package to top-level/all-packages.nix
+Date: Thu, 06 Mar 2025 09:52:43 +0000
+Message-ID: <387549.patch.7b2bed0f6330@nixpkgs.nixlore.dev>
 In-Reply-To: <387549@nixpkgs.nixlore.dev>
 References: <387549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387549/commits/078de1deeeac0d093a5710feae0842a508c3f0b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387549/commits/7b2bed0f6330f7d358f41911a0801fd4e261900d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/virtualization/isobiscuit/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/virtualization/isobiscuit/default.nix b/pkgs/tools/virtualization/isobiscuit/default.nix
-index 8df2127c64b4..945add7f0da5 100644
---- a/pkgs/tools/virtualization/isobiscuit/default.nix
-+++ b/pkgs/tools/virtualization/isobiscuit/default.nix
-@@ -1,4 +1,9 @@
--{ lib, buildPythonPackage, fetchPypi, python3Packages }:
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  python3Packages,
-+}:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae79b42a313c..191fc5d64612 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1659,6 +1659,7 @@ with pkgs;
+   brakeman = callPackage ../development/tools/analysis/brakeman { };
  
- buildPythonPackage rec {
-   pname = "isobiscuit";
+   brewtarget = libsForQt5.callPackage ../applications/misc/brewtarget { } ;
++  isobiscuit = callPackage ../tools/virtualization/isobiscuit {};
+ 
+   # Derivation's result is not used by nixpkgs. Useful for validation for
+   # regressions of bootstrapTools on hydra and on ofborg. Example:

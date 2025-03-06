@@ -1,15 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 134.0b10 -> 136.0b9
-Date: Thu, 06 Mar 2025 02:32:09 +0000
-Message-ID: <382781.closed.1741228329@nixpkgs.nixlore.dev>
-In-Reply-To: <382781@nixpkgs.nixlore.dev>
-References: <382781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pglive: init at 0.8.2
+Date: Thu, 06 Mar 2025 06:39:33 +0000
+Message-ID: <383022.rc1982774674@nixpkgs.nixlore.dev>
+In-Reply-To: <383022.rc1975935755@nixpkgs.nixlore.dev>
+References: <383022@nixpkgs.nixlore.dev> <383022.rc1975935755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382781
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383022#discussion_r1982774674
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/pglive/default.nix b/pkgs/development/python-modules/pglive/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    repo = "pglive";
+> +    tag = "v${version}";
+> +    hash = "sha256-/z4hpWqxW4WkHa9SXfu7UXHoNrVpbqR7+YbsRQUuEA8=";
+> +  };
+> +
+> +  # Add support for numpy >=2.x
+> +  prePatch = ''
+> +    substituteInPlace pyproject.toml \
+
+Updated.

@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: 6.1.16 -> 6.1.17
-Date: Thu, 06 Mar 2025 20:55:53 +0000
-Message-ID: <387394.c2704920540@nixpkgs.nixlore.dev>
-In-Reply-To: <387394@nixpkgs.nixlore.dev>
-References: <387394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdash: 0.6.1 -> 0.6.2
+Date: Thu, 06 Mar 2025 20:56:00 +0000
+Message-ID: <387222.r2665606480@nixpkgs.nixlore.dev>
+In-Reply-To: <387222@nixpkgs.nixlore.dev>
+References: <387222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387394#issuecomment-2704920540
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387222#pullrequestreview-2665606480
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-387394-to-release-24.11 origin/release-24.11
-cd .worktree/backport-387394-to-release-24.11
-git switch --create backport-387394-to-release-24.11
-git cherry-pick -x db4f467976b4bfc2bed4679e2bbe88b8adbf2c72
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

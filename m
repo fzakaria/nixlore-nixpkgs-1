@@ -1,15 +1,19 @@
-From: "rollschild" <rollschild@users.noreply.github.com>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [SOLVED] sddm hangs on boot with message `Started session c1 of User sddm`
-Date: Thu, 06 Mar 2025 16:38:22 +0000
-Message-ID: <385679.c2704367203@nixpkgs.nixlore.dev>
-In-Reply-To: <385679@nixpkgs.nixlore.dev>
-References: <385679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: 1.50.2 -> 1.52.0
+Date: Thu, 06 Mar 2025 17:32:55 +0000
+Message-ID: <386037.r2665177396@nixpkgs.nixlore.dev>
+In-Reply-To: <386037@nixpkgs.nixlore.dev>
+References: <386037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385679#issuecomment-2704367203
-X-GitHub-Login: rollschild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386037#pullrequestreview-2665177396
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked at which commit introduced that change, but I did another upgrade (`sudo nixos-rebuild switch --upgrade`) last night and the problem went away. I am now able to log in using SDDM without any issues. I suggest any of you affected by this issue upgrade yours as well, especially if you are on `unstable`.
+Approved.
+
+change log doesn't mention anything out of the ordinary. lgtm.
+
+Reviewed-by: Kek5chen <Kek5chen@users.noreply.github.com>

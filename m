@@ -1,24 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.castwide.solargraph: init at 0.24.1
-Date: Thu, 06 Mar 2025 22:12:24 +0000
-Message-ID: <387656.r2665751499@nixpkgs.nixlore.dev>
-In-Reply-To: <387656@nixpkgs.nixlore.dev>
-References: <387656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: 0.176.1 -> 0.176.2
+Date: Thu, 06 Mar 2025 22:12:41 +0000
+Message-ID: <387735.rc1984122576@nixpkgs.nixlore.dev>
+In-Reply-To: <387735.patch.f2367e7d85d9@nixpkgs.nixlore.dev>
+References: <387735@nixpkgs.nixlore.dev> <387735.patch.f2367e7d85d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387656#pullrequestreview-2665751499
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387735#discussion_r1984122576
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -270,8 +275,8 @@ rustPlatform.buildRustPackage rec {
+>        install -Dm755 $release_target/zed $out/libexec/zed-editor
+>        install -Dm755 $release_target/cli $out/bin/zeditor
+>  
+> -      install -Dm644 ${src}/crates/zed/resources/app-icon@2x.png $out/share/icons/hicolor/1024x1024@2x/apps/zed.png
+> -      install -Dm644 ${src}/crates/zed/resources/app-icon.png $out/share/icons/hicolor/512x512/apps/zed.png
+> +      install -Dm644 ${finalAttrs.src}/crates/zed/resources/app-icon@2x.png $out/share/icons/hicolor/1024x1024@2x/apps/zed.png
+> +      install -Dm644 ${finalAttrs.src}/crates/zed/resources/app-icon.png $out/share/icons/hicolor/512x512/apps/zed.png
 
-Hi,
+```suggestion
+      install -Dm644 $src/crates/zed/resources/app-icon@2x.png $out/share/icons/hicolor/1024x1024@2x/apps/zed.png
+      install -Dm644 $src/crates/zed/resources/app-icon.png $out/share/icons/hicolor/512x512/apps/zed.png
+```
 
-I quickly reviewed your PR and here's my feedback:
-- I will suggest creating a new file with your extension, this will help the update bot to automatically provide PRs for updating the extension.
-
-Here's a very recent and similar PR to get some inspiration: https://github.com/NixOS/nixpkgs/pull/385058 and https://github.com/NixOS/nixpkgs/pull/386739
-
-Let me know if you need some help.
+Might as well access it through the shell variable

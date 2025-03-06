@@ -1,15 +1,30 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diamond: 2.1.10 -> 2.1.11
-Date: Thu, 06 Mar 2025 08:27:27 +0000
-Message-ID: <376705.merged.1741249647@nixpkgs.nixlore.dev>
-In-Reply-To: <376705@nixpkgs.nixlore.dev>
-References: <376705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20240701 -> 20250124
+Date: Thu, 06 Mar 2025 08:49:44 +0000
+Message-ID: <376696.c2703192352@nixpkgs.nixlore.dev>
+In-Reply-To: <376696@nixpkgs.nixlore.dev>
+References: <376696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376696#issuecomment-2703192352
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c33c90b28504f08e1634a0c2c7b2b8110c527172.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376696`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- libosinfo
+- libosinfo.dev
+- libosinfo.devdoc
+- osinfo-db
+- virt-manager

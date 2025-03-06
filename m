@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nesting: init at 0.3.0
-Date: Wed, 05 Mar 2025 09:10:45 +0000
-Message-ID: <338281.merged.1741165845@nixpkgs.nixlore.dev>
-In-Reply-To: <338281@nixpkgs.nixlore.dev>
-References: <338281@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Dosage
+Date: Thu, 06 Mar 2025 14:55:25 +0000
+Message-ID: <338535.c2704084697@nixpkgs.nixlore.dev>
+In-Reply-To: <338535@nixpkgs.nixlore.dev>
+References: <338535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338281
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338535#issuecomment-2704084697
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7de44d62a13ba9e45ea5586912d1af16533ec59.
+Closed by https://github.com/NixOS/nixpkgs/pull/370739

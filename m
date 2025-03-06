@@ -1,47 +1,89 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/echoip: improve systemd hardening
-Date: Thu, 06 Mar 2025 01:18:20 +0000
-Message-ID: <387466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/echoip: use runTest
+Date: Thu, 06 Mar 2025 01:18:21 +0000
+Message-ID: <387466.patch.110b3af97a85@nixpkgs.nixlore.dev>
+In-Reply-To: <387466@nixpkgs.nixlore.dev>
+References: <387466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387466/commits/110b3af97a8524161cd90e7a2aa5f2c269e4268c
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces the exposure level reported by `systemd-analyze security echoip.service` from 2.7 to 1.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/echoip.nix    | 47 +++++++++++++++++++--------------------
+ 2 files changed, 24 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387466
-base-commit: 925ac765d0ed51d3cb30ca9cecccc104b64dd3fd
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 809440bfbf97..06411420a5dc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -341,7 +341,7 @@ in {
+   early-mount-options = handleTest ./early-mount-options.nix {};
+   ec2-config = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-config or {};
+   ec2-nixops = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-nixops or {};
+-  echoip = handleTest ./echoip.nix {};
++  echoip = runTest ./echoip.nix;
+   ecryptfs = handleTest ./ecryptfs.nix {};
+   fscrypt = handleTest ./fscrypt.nix {};
+   fastnetmon-advanced = runTest ./fastnetmon-advanced.nix;
+diff --git a/nixos/tests/echoip.nix b/nixos/tests/echoip.nix
+index 036018b26438..0e7747d713c1 100644
+--- a/nixos/tests/echoip.nix
++++ b/nixos/tests/echoip.nix
+@@ -1,29 +1,28 @@
+-import ./make-test-python.nix (
+-  { lib, ... }:
+-  {
+-    name = "echoip";
+-    meta.maintainers = with lib.maintainers; [ defelo ];
++{ lib, ... }:
+ 
+-    nodes.machine = {
+-      services.echoip = {
+-        enable = true;
+-        virtualHost = "echoip.local";
+-      };
++{
++  name = "echoip";
++  meta.maintainers = with lib.maintainers; [ defelo ];
+ 
+-      networking.hosts = {
+-        "127.0.0.1" = [ "echoip.local" ];
+-        "::1" = [ "echoip.local" ];
+-      };
++  nodes.machine = {
++    services.echoip = {
++      enable = true;
++      virtualHost = "echoip.local";
+     };
+ 
+-    testScript = ''
+-      machine.wait_for_unit("echoip.service")
+-      machine.wait_for_open_port(8080)
++    networking.hosts = {
++      "127.0.0.1" = [ "echoip.local" ];
++      "::1" = [ "echoip.local" ];
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("echoip.service")
++    machine.wait_for_open_port(8080)
+ 
+-      resp = machine.succeed("curl -4 http://echoip.local/ip")
+-      assert resp.strip() == "127.0.0.1"
+-      resp = machine.succeed("curl -6 http://echoip.local/ip")
+-      assert resp.strip() == "::1"
+-    '';
+-  }
+-)
++    resp = machine.succeed("curl -4 http://echoip.local/ip")
++    assert resp.strip() == "127.0.0.1"
++    resp = machine.succeed("curl -6 http://echoip.local/ip")
++    assert resp.strip() == "::1"
++  '';
++}

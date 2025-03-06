@@ -1,49 +1,34 @@
-From: "M0ustach3" <M0ustach3@users.noreply.github.com>
+From: "M0ustach3" <37956764+M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] nixos/crowdsec: init
-Date: Thu, 06 Mar 2025 15:40:24 +0000
-Message-ID: <387625@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] maintainers: add m0ustach3
+Date: Thu, 06 Mar 2025 15:40:25 +0000
+Message-ID: <387625.patch.98abe1317af9@nixpkgs.nixlore.dev>
+In-Reply-To: <387625@nixpkgs.nixlore.dev>
+References: <387625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625/commits/98abe1317af9bfeedd37c319fedd869a84c3e20c
 X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Crowdsec NixOS module. This resolves a part of the module request #358457 .
-
-This takes a lot of scaffolding from the amazing work of kampka in his Nix Flake code here : https://codeberg.org/kampka/nix-flake-crowdsec  . Thank you again for this !
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387625
-base-commit: 80b9b2bc72a6e1e8dad9272fb5df946b904f90fc
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7b4ce772050a..b12084071a30 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14091,6 +14091,11 @@
+     github = "m00wl";
+     githubId = 46034439;
+   };
++  m0ustach3 = {
++    name = "M0ustach3";
++    github = "M0ustach3";
++    githubId = 37956764;
++  };
+   m1cr0man = {
+     email = "lucas+nix@m1cr0man.com";
+     github = "m1cr0man";

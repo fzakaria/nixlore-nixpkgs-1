@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeol: 0.10.7 -> 0.10.8
-Date: Thu, 06 Mar 2025 08:21:14 +0000
-Message-ID: <387420.merged.1741249274@nixpkgs.nixlore.dev>
-In-Reply-To: <387420@nixpkgs.nixlore.dev>
-References: <387420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmware-manager: use fetchCargoVendor
+Date: Thu, 06 Mar 2025 08:21:17 +0000
+Message-ID: <387426.r2663685674@nixpkgs.nixlore.dev>
+In-Reply-To: <387426@nixpkgs.nixlore.dev>
+References: <387426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387420
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387426#pullrequestreview-2663685674
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ddea83fd2a29190af490c2860ac7d5e3e4eb4b.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

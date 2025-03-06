@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simulide: fix darwin build and clean up
-Date: Thu, 06 Mar 2025 12:36:14 +0000
-Message-ID: <384999.merged.1741264574@nixpkgs.nixlore.dev>
-In-Reply-To: <384999@nixpkgs.nixlore.dev>
-References: <384999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.6.39 -> 1.6.41
+Date: Thu, 06 Mar 2025 13:09:50 +0000
+Message-ID: <384661.c2703809967@nixpkgs.nixlore.dev>
+In-Reply-To: <384661@nixpkgs.nixlore.dev>
+References: <384661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384999
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384661#issuecomment-2703809967
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61f5b92adb0febec58f4b9add7a9d2442953215c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384661`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- quarto
+- quartoMinimal

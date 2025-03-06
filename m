@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nagymathev" <nagymathev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-tools: 35.0.1 -> 35.0.2
-Date: Thu, 06 Mar 2025 14:46:36 +0000
-Message-ID: <382382.closed.1741272396@nixpkgs.nixlore.dev>
-In-Reply-To: <382382@nixpkgs.nixlore.dev>
-References: <382382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ftb-app: init at 1.27.2
+Date: Thu, 06 Mar 2025 15:00:27 +0000
+Message-ID: <382405.c2704098836@nixpkgs.nixlore.dev>
+In-Reply-To: <382405@nixpkgs.nixlore.dev>
+References: <382405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382382
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382405#issuecomment-2704098836
+X-GitHub-Login: nagymathev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey, @HeitorAugustoLN I completely forgot about this, is there anything else needed to be done?

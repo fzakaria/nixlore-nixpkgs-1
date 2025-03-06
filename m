@@ -1,26 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/healthchecks: add configurePostgres option
-Date: Thu, 06 Mar 2025 01:48:22 +0000
-Message-ID: <386877.rc1982441416@nixpkgs.nixlore.dev>
-In-Reply-To: <386877.rc1980321573@nixpkgs.nixlore.dev>
-References: <386877@nixpkgs.nixlore.dev> <386877.rc1980321573@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 01:59:23 +0000
+Message-ID: <386877.c2702531610@nixpkgs.nixlore.dev>
+In-Reply-To: <386877@nixpkgs.nixlore.dev>
+References: <386877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386877#discussion_r1982441416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386877#issuecomment-2702531610
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-> @@ -191,8 +208,34 @@ in
->    };
->  
->    config = mkIf cfg.enable {
-> +    assertions = [
-> +      {
-> +        assertion = cfg.configurePostgres -> cfg.user == defaultUser;
+> there seems to be only exactly 1 other usage of the same configurePostgresql pattern in all of nixpkgs (weblate).
 
-That's mostly because the database name and user must match (for permissions and support for differences got removed from postgres) and in many modules that it js just hardcoded to make things simpler.
+There are many but they are named very inconsistently. Another popular name is database.createLocally.
 
-I can change the assertion so that user and DB must match. That would allow a bit more flexibility.
+> Also didn't find any instances of configure$OtherPopularDB (mysql, mariadb, sqlite).
+
+MySQL and mariadb are the same config wise and sqlite requires no config, touch and you are done and applications can manage that all on their own.
+
+I think some PHP applications have a mariadb option because that is all their support but NixOS is a postgres shop, so that is the most common.
+
+> This, together with the fact that this PR minus its new option is very simple config without any logic besides the feature flag, makes me believe that this should best live in documentation and/or down stream.
+
+Most systemd units are also just config with not to many options but that makes it so great: flip it on and be done, it just worksy nothing to configure. Putting such options into the doc is not great because then people need to copy paste code which might change over time slightly.
+
+Another common service that often has nothing to configure is redis unless you have pretty specific needs about it like a remote deployment or other specific settings were it is easier to just set up everything on your own.

@@ -1,46 +1,78 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] looking-glass-client: B7-rc1 -> B7
-Date: Thu, 06 Mar 2025 04:21:53 +0000
-Message-ID: <387491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] looking-glass-client: B7-rc1 -> B7
+Date: Thu, 06 Mar 2025 04:21:54 +0000
+Message-ID: <387491.patch.9b8b1ba8c408@nixpkgs.nixlore.dev>
+In-Reply-To: <387491@nixpkgs.nixlore.dev>
+References: <387491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387491/commits/9b8b1ba8c4083fb6cfe51d36e75e14a276a47b45
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://github.com/gnif/LookingGlass/releases/tag/B7
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lo/looking-glass-client/package.nix       | 23 ++-----------------
+ 1 file changed, 2 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387491
-base-commit: 688c8b45acfd58ff4a3b089dae790d9e67d81c29
+diff --git a/pkgs/by-name/lo/looking-glass-client/package.nix b/pkgs/by-name/lo/looking-glass-client/package.nix
+index fee839c35392..5e8ee0d2a684 100644
+--- a/pkgs/by-name/lo/looking-glass-client/package.nix
++++ b/pkgs/by-name/lo/looking-glass-client/package.nix
+@@ -1,9 +1,7 @@
+ {
+   stdenv,
+   lib,
+-  fetchpatch,
+   fetchFromGitHub,
+-  makeDesktopItem,
+   pkg-config,
+   cmake,
+   freefont_ttf,
+@@ -41,35 +39,19 @@
+   pipewireSupport ? true,
+   pulseSupport ? true,
+ }:
+-
+-let
+-  desktopItem = makeDesktopItem {
+-    name = "looking-glass-client";
+-    desktopName = "Looking Glass Client";
+-    type = "Application";
+-    exec = "looking-glass-client";
+-    icon = "lg-logo";
+-  };
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "looking-glass-client";
+-  version = "B7-rc1";
++  version = "B7";
+ 
+   src = fetchFromGitHub {
+     owner = "gnif";
+     repo = "LookingGlass";
+     rev = finalAttrs.version;
+-    hash = "sha256-ne1Q+67+P8RHcTsqdiSSwkFf0g3pSNT91WN/lsSzssU=";
++    hash = "sha256-I84oVLeS63mnR19vTalgvLvA5RzCPTXV+tSsw+ImDwQ=";
+     fetchSubmodules = true;
+   };
+ 
+   patches = [
+-    # Fix failing cmake assertion when disabling X11 without explicitly enabling Wayland.
+-    (fetchpatch {
+-      url = "https://github.com/gnif/LookingGlass/commit/20972cfd9b940fddf9e7f3d2887a271d16398979.patch";
+-      hash = "sha256-CqB8AmOZ4YxnEsQkyu/ZEaun6ywpSh4B7PM+MFJF0qU=";
+-      stripLen = 1;
+-    })
+     ./nanosvg-unvendor.diff
+   ];
+ 
+@@ -132,7 +114,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postInstall = ''
+     mkdir -p $out/share/pixmaps
+-    ln -s ${desktopItem}/share/applications $out/share/
+     cp $src/resources/lg-logo.png $out/share/pixmaps
+   '';
+ 

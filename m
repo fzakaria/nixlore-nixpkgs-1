@@ -1,65 +1,49 @@
-From: "Fiona Behrens" <me@kloenk.dev>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswan: add enableTPM2 option and tpm2-tss library
-Date: Thu, 06 Mar 2025 16:35:45 +0000
-Message-ID: <387637.patch.672199a31195@nixpkgs.nixlore.dev>
-In-Reply-To: <387637@nixpkgs.nixlore.dev>
-References: <387637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diesel-cli: 2.2.7 -> 2.2.8
+Date: Thu, 06 Mar 2025 16:37:29 +0000
+Message-ID: <387638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387637/commits/672199a31195c9c483b36e2c18d50c76c4cd9176
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387638
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a enableTPM2 option to the strongswan package and
-conditionaly add tpm2-tss as input. This enables using tpm2 private
-keys for strongswan as per documentation [0]
+Diff: https://github.com/diesel-rs/diesel/compare/v2.2.7...v2.2.8
 
-[0]: https://docs.strongswan.org/docs/5.9/tpm/tpm2.html
+Changelog: https://github.com/diesel-rs/diesel/releases/tag/v2.2.8
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/st/strongswan/package.nix | 4 ++++
- pkgs/top-level/all-packages.nix        | 1 +
- 2 files changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/st/strongswan/package.nix b/pkgs/by-name/st/strongswan/package.nix
-index dfbac679e284..83405418bdca 100644
---- a/pkgs/by-name/st/strongswan/package.nix
-+++ b/pkgs/by-name/st/strongswan/package.nix
-@@ -5,6 +5,7 @@
- , systemd, pam
- , curl
- , enableTNC            ? false, trousers, sqlite, libxml2
-+, enableTPM2           ? false, tpm2-tss
- , enableNetworkManager ? false, networkmanager
- , darwin
- , nixosTests
-@@ -31,6 +32,7 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ curl gmp python3 ldns unbound openssl pcsclite ]
-     ++ lib.optionals enableTNC [ trousers sqlite libxml2 ]
-+    ++ lib.optional enableTPM2 tpm2-tss
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ systemd.dev pam iptables ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [ SystemConfiguration ])
-     ++ lib.optionals enableNetworkManager [ networkmanager glib ];
-@@ -80,6 +82,8 @@ stdenv.mkDerivation rec {
-          "--with-tss=trousers"
-          "--enable-aikgen"
-          "--enable-sqlite" ]
-+    ++ lib.optionals enableTPM2 [
-+      "--enable-tpm" "--enable-tss-tss2" ]
-     ++ lib.optionals enableNetworkManager [
-          "--enable-nm"
-          "--with-nm-ca-dir=/etc/ssl/certs" ]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9dc3848b4a9f..734ef2ae65b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5037,6 +5037,7 @@ with pkgs;
-   stutter = haskell.lib.compose.justStaticExecutables haskellPackages.stutter;
- 
-   strongswanTNC = strongswan.override { enableTNC = true; };
-+  strongswanTPM = strongswan.override { enableTPM2 = true; };
-   strongswanNM  = strongswan.override { enableNetworkManager = true; };
- 
-   stylish-haskell = haskell.lib.compose.justStaticExecutables haskellPackages.stylish-haskell;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387638
+base-commit: be1d16b597a35265bb17a83ae43dacae841cf5e8

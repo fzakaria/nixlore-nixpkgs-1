@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] freerdp3: 3.12.0 -> 3.14.0
-Date: Thu, 06 Mar 2025 13:45:29 +0000
-Message-ID: <387596.patch.e718af88d93b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] freerdp3: fix passthru tests
+Date: Thu, 06 Mar 2025 13:45:30 +0000
+Message-ID: <387596.patch.e250ce830953@nixpkgs.nixlore.dev>
 In-Reply-To: <387596@nixpkgs.nixlore.dev>
 References: <387596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387596/commits/e718af88d93b8c31c80a8e8c85b7d0e109c4cdbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387596/commits/e250ce83095392ad398387e6fd05bd56e2e5c61b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/remote/freerdp/3.nix b/pkgs/applications/networking/remote/freerdp/3.nix
-index a986c7b38e48..beaa5b5d2149 100644
+index beaa5b5d2149..9072f8549721 100644
 --- a/pkgs/applications/networking/remote/freerdp/3.nix
 +++ b/pkgs/applications/networking/remote/freerdp/3.nix
-@@ -67,13 +67,13 @@
+@@ -61,7 +61,7 @@
+   # tries to compile and run generate_argument_docbook.c
+   withManPages ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.12.0";
-+  version = "3.14.0";
+-  gnome,
++  gnome-remote-desktop,
+   remmina,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     rev = finalAttrs.version;
--    hash = "sha256-Bbpwfnz8xPyNLZ+UtcYw4arpzGEh3znqncExl4DlByA=";
-+    hash = "sha256-Dd7J0QpKNY0cbTldtKkXjBoAJUSCyDf9Pzoah+Ak9Vw=";
+@@ -213,7 +213,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests = {
+     inherit remmina;
+-    inherit (gnome) gnome-remote-desktop;
++    inherit gnome-remote-desktop;
    };
  
-   postPatch =
+   meta = with lib; {

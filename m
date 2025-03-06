@@ -1,25 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "wattmto" <wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iosched: exclude loop devices by default; mention in release notes
-Date: Thu, 06 Mar 2025 11:29:11 +0000
-Message-ID: <385106.rc1983187874@nixpkgs.nixlore.dev>
-In-Reply-To: <385106.rc1981480863@nixpkgs.nixlore.dev>
-References: <385106@nixpkgs.nixlore.dev> <385106.rc1981480863@nixpkgs.nixlore.dev>
+Subject: Re: lintspec: fetch-cargo-vendor-util fails during build
+Date: Thu, 06 Mar 2025 12:43:46 +0000
+Message-ID: <385366.c2703744735@nixpkgs.nixlore.dev>
+In-Reply-To: <385366@nixpkgs.nixlore.dev>
+References: <385366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385106#discussion_r1983187874
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385366#issuecomment-2703744735
+X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/iosched.nix b/nixos/modules/hardware/iosched.nix
-> @@ -121,7 +137,11 @@ in
->            (pkgs.writeTextDir "etc/udev/rules.d/98-block-io-scheduler.rules" (
->              concatLines (
->                map (concatStringsSep ", ") (
-> -                optional (cfg.defaultScheduler != null) [
-> +                optional (cfg.defaultSchedulerExclude != null) [
-> +                  ''KERNEL=="${escape cfg.defaultSchedulerExclude}"''
-> +                  ''GOTO="defaults_end"''
-
-Not necessary. It’s done already.
+I also encountered this problem. I have `ssl-cert-file = /etc/ssl/certs/ca-certificates.crt` in `nix show-config`. This file is link to `/nix/store/lnc21zixng70rldally31dhc1lq1zyhm-ca-certificates.crt`. It seems this value was set by [determinate installer](https://github.com/DeterminateSystems/nix-installer/blob/f4755242c21bc91a17a3a928b139a90efcdae694/src/action/base/setup_default_profile.rs#L132).

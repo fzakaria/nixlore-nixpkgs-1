@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.97.2 -> 1.98.0
-Date: Thu, 06 Mar 2025 04:12:12 +0000
-Message-ID: <387454.merged.1741234332@nixpkgs.nixlore.dev>
-In-Reply-To: <387454@nixpkgs.nixlore.dev>
-References: <387454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-03-01 -> 0-unstable-2025-03-05
+Date: Thu, 06 Mar 2025 04:12:52 +0000
+Message-ID: <387489.merged.1741234372@nixpkgs.nixlore.dev>
+In-Reply-To: <387489@nixpkgs.nixlore.dev>
+References: <387489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387454
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387489
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79b15f8b095105e8f66b788f04036ad5b4cb2024.
+Merged into master as 1767c5354be95839bb2b4a31e33120309321579e.

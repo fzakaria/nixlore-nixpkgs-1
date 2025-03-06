@@ -1,37 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yed: 3.25 -> 3.25.1
-Date: Thu, 06 Mar 2025 03:40:41 +0000
-Message-ID: <387486.patch.debd3957376f@nixpkgs.nixlore.dev>
-In-Reply-To: <387486@nixpkgs.nixlore.dev>
-References: <387486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
+Date: Thu, 06 Mar 2025 03:41:14 +0000
+Message-ID: <387173.rc1982641865@nixpkgs.nixlore.dev>
+In-Reply-To: <387173.rc1982638800@nixpkgs.nixlore.dev>
+References: <387173@nixpkgs.nixlore.dev> <387173.rc1982638800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387486/commits/debd3957376f1aa6296e17f3d6e1e5598e28c2a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#discussion_r1982641865
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ye/yed/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -1108,165 +1103,204 @@ rec {
+> [...]
+> +        set +e
+> +        [ -n "$PS1" -a -z "$NIX_SHELL_PRESERVE_PROMPT" ] && PS1='\n\[\033[1;32m\][nix-shell:\w]\$\[\033[0m\] '
+> +        if [ "$(type -t runHook)" = function ]; then runHook shellHook; fi
+> +        unset NIX_ENFORCE_PURITY
+> +        shopt -u nullglob
+> +        shopt -s execfail
+> +
+> +        if [[ "$#" -gt 0 ]]; then exec "$@"; fi
 
-diff --git a/pkgs/by-name/ye/yed/package.nix b/pkgs/by-name/ye/yed/package.nix
-index 0665320956b2..c2cc887fa3b0 100644
---- a/pkgs/by-name/ye/yed/package.nix
-+++ b/pkgs/by-name/ye/yed/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yEd";
--  version = "3.25";
-+  version = "3.25.1";
- 
-   src = fetchzip {
-     # to update: archive https://www.yworks.com/resources/yed/demo/yEd-${version}.zip
-     url = "https://web.archive.org/web/20250212125159/https://www.yworks.com/resources/yed/demo/yEd-${version}.zip";
--    sha256 = "sha256-6Z24XmFPK+aomO7hImN4AdN08kjOsyn9PvHToyQj8sk=";
-+    sha256 = "sha256-CDciM2IW+nocbFMVmTXMWh2eYcDAMZ+lxsg/Rb7KRgo=";
-   };
- 
-   nativeBuildInputs = [
+GitLab Runner has an open feature request to remove this restriction on the Docker executor.
+
+https://gitlab.com/gitlab-org/gitlab-runner/-/issues/26501
+
+It doesn't look like they're going to fix it. Instead they favor the upcoming steps runner which executes commands directly instead of within a shell.
+
+The current refactor still helps since it ensures the environment is complete before the steps runner executes a command.

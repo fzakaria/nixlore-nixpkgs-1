@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergiraf: 0.5.1 -> 0.6.0
-Date: Thu, 06 Mar 2025 21:03:21 +0000
-Message-ID: <387724.merged.1741295001@nixpkgs.nixlore.dev>
-In-Reply-To: <387724@nixpkgs.nixlore.dev>
-References: <387724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wastebin: 2.7.1 -> 3.0.0
+Date: Thu, 06 Mar 2025 21:05:28 +0000
+Message-ID: <387581.r2665627266@nixpkgs.nixlore.dev>
+In-Reply-To: <387581@nixpkgs.nixlore.dev>
+References: <387581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387724
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387581#pullrequestreview-2665627266
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b831b03a5e2b2a07137edd30555b6688236b663.
+Changes requested.
+
+Please add a release note noting a major version bump and linking to the docs on breaking changes :slightly_smiling_face:

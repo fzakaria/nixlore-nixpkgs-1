@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiolifx-themes: 0.6.8 -> 0.6.9
-Date: Thu, 06 Mar 2025 20:39:28 +0000
-Message-ID: <386968.merged.1741293568@nixpkgs.nixlore.dev>
-In-Reply-To: <386968@nixpkgs.nixlore.dev>
-References: <386968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/path: allow CA paths in hasStorePathPrefix
+Date: Thu, 06 Mar 2025 21:04:34 +0000
+Message-ID: <386774.c2704938591@nixpkgs.nixlore.dev>
+In-Reply-To: <386774@nixpkgs.nixlore.dev>
+References: <386774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386968
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386774#issuecomment-2704938591
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f597c66bce899c82f9b5762b7484f04bc5d09f3.
+This is a prerequisite for #387304 which should be the last step in enabling NixOS to be built with `contentAddressedByDefault`.

@@ -1,42 +1,40 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] hydrus: 609 -> 612
-Date: Thu, 06 Mar 2025 09:41:49 +0000
-Message-ID: <387547.patch.39deb90fa6ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] hydrus: disable tests on darwin
+Date: Thu, 06 Mar 2025 09:41:50 +0000
+Message-ID: <387547.patch.cb9fc3024535@nixpkgs.nixlore.dev>
 In-Reply-To: <387547@nixpkgs.nixlore.dev>
 References: <387547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387547/commits/39deb90fa6ed0cffea95681ec3bf4664bf44c863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387547/commits/cb9fc30245352e9a76b2e8057e06e251ea17cf49
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hydrusnetwork/hydrus/compare/refs/tags/v609...v612
-
-Changelog: https://github.com/hydrusnetwork/hydrus/releases/tag/v612
 ---
- pkgs/by-name/hy/hydrus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hydrus/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
-index 4a63e2eab2b7..344302aa70f2 100644
+index 344302aa70f2..2aa59e74eb9a 100644
 --- a/pkgs/by-name/hy/hydrus/package.nix
 +++ b/pkgs/by-name/hy/hydrus/package.nix
-@@ -15,14 +15,14 @@
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   python3Packages,
+   fetchFromGitHub,
+   qt6,
+@@ -142,6 +143,10 @@ python3Packages.buildPythonApplication rec {
+     runHook postCheck
+   '';
  
- python3Packages.buildPythonApplication rec {
-   pname = "hydrus";
--  version = "609";
-+  version = "612";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     tag = "v${version}";
--    hash = "sha256-yHRYGZ38H3nlOlo3NrSqG+2Z3kUiKMfHpMFvAM+T80U=";
-+    hash = "sha256-zRaabW1QwNNgA3F84CFSDbxyALV74T3t8u8WdL8GwG0=";
-   };
- 
-   nativeBuildInputs = [
++  # Tests crash even with __darwinAllowLocalNetworking enabled
++  # hydrus.core.HydrusExceptions.DataMissing: That service was not found!
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
+   dontWrapQtApps = true;
+   preFixup = ''
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")

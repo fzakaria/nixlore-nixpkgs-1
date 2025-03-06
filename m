@@ -1,39 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: 2.0.1 -> 2.1.1
-Date: Thu, 06 Mar 2025 16:45:23 +0000
-Message-ID: <387217.c2704384199@nixpkgs.nixlore.dev>
-In-Reply-To: <387217@nixpkgs.nixlore.dev>
-References: <387217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cosmic-files: 1.0.0-alpha.1 -> 1.0.0-alpha.6
+Date: Thu, 06 Mar 2025 16:48:21 +0000
+Message-ID: <387450.r2665064783@nixpkgs.nixlore.dev>
+In-Reply-To: <387450@nixpkgs.nixlore.dev>
+References: <387450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217#issuecomment-2704384199
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387450#pullrequestreview-2665064783
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Still builds, I was not able to test on a non-NixOS distro at this time.
 
-Command: `nixpkgs-review pr 387217`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- poetry
-- poetry.dist
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- poetryPlugins.poetry-plugin-export
-- poetryPlugins.poetry-plugin-export.dist
-- poetryPlugins.poetry-plugin-poeblix
-- poetryPlugins.poetry-plugin-poeblix.dist
-- poetryPlugins.poetry-plugin-shell
-- poetryPlugins.poetry-plugin-shell.dist
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-up.dist
-- sherlock
-- sherlock.dist
+Reviewed-by: ahoneybun <ahoneybun@users.noreply.github.com>

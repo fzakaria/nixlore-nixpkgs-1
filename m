@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilioid" <lilioid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auth0-cli: 1.9.1 -> 1.9.2
-Date: Thu, 06 Mar 2025 20:29:31 +0000
-Message-ID: <387717.patch.335ad2c2c47e@nixpkgs.nixlore.dev>
-In-Reply-To: <387717@nixpkgs.nixlore.dev>
-References: <387717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [backport-24.11] cinny-{unwrapped,desktop}: 4.2.3 -> 4.5.0
+Date: Thu, 06 Mar 2025 20:29:53 +0000
+Message-ID: <387718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387717/commits/335ad2c2c47e4e425e892cdfca27042bafaa29b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387718
+X-GitHub-Login: lilioid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/auth0-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of recent cinny updates to release-24.11 which was failing to backport automatically (see [here](https://github.com/NixOS/nixpkgs/pull/381087#issuecomment-2656404119)).
 
-diff --git a/pkgs/by-name/au/auth0-cli/package.nix b/pkgs/by-name/au/auth0-cli/package.nix
-index 6ff8f281e428..90d573f884f8 100644
---- a/pkgs/by-name/au/auth0-cli/package.nix
-+++ b/pkgs/by-name/au/auth0-cli/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "auth0-cli";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "auth0";
-     repo = "auth0-cli";
-     tag = "v${version}";
--    hash = "sha256-ynB4N9XbApvs7XdHeY23eZrrwNZc9hENbE/60ZVuWt8=";
-+    hash = "sha256-P+V/OQ40iFfDVEtiZcp0TqjcSX+K7s4bPtqaslK9+PI=";
-   };
- 
-   vendorHash = "sha256-S/K65q6glfHZslns1A2zplefC1kGzd9OCNMdvH8CZGM=";
+Includes the following changes:
+- https://github.com/NixOS/nixpkgs/pull/381087
+- https://github.com/NixOS/nixpkgs/pull/382804
+- https://github.com/NixOS/nixpkgs/pull/384503
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+(cherry picked from commit 7b58efd)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387718
+base-commit: 5a956fa805a17f18d14bd22d36918c0ba7e171d6

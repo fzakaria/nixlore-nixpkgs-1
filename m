@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] statping-ng: init at 0.92.0
-Date: Thu, 06 Mar 2025 16:49:44 +0000
-Message-ID: <371906.rc1983722254@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 17:32:00 +0000
+Message-ID: <371906.rc1983785484@nixpkgs.nixlore.dev>
 In-Reply-To: <371906.rc1976060487@nixpkgs.nixlore.dev>
 References: <371906@nixpkgs.nixlore.dev> <371906.rc1976060487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906#discussion_r1983722254
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906#discussion_r1983785484
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      remove-references-to -t $offlineCache "$line"
 > +    done < <(find $out -type f -name '*.js.map' -or -name '*.js')
 
-It seems like you removed the code to remove references, which makes me wonder: Why? Why was it there at first, why is it removed now?
-
-Certainly the `removeReferencesTo` import is now unused, right?
+you are right I missed that removeReferencesTo, I was taking a look at the way grafana was packaged, since they were kind of similar applications in the sense of being js + go and I saw that removeReferencesTo but taking a look at it I most certainly dont need

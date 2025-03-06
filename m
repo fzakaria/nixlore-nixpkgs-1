@@ -1,64 +1,49 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renode: add aarch64-darwin support
-Date: Fri, 11 Dec 2026 18:17:58 +0000
-Message-ID: <600942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.habluetooth: 3.24.1 -> 3.25.0
+Date: Thu, 06 Mar 2025 10:23:12 +0000
+Message-ID: <387556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600942
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387556
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211181758.vPeJzhkeNbJz2LBo93aSv-GjwkSX3D93ERIIJPsWXuA@z>
 
-Build the from-source `renode` on aarch64-darwin. Supersedes #494023, which only packaged the prebuilt `.dmg` for `renode-bin`.
+Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v3.24.1...v3.25.0
 
-- `buildDotnetModule` uses `stdenvNoCC`, so tlib needs a C compiler on every platform: `gcc` → `stdenv.cc` (same derivation on Linux).
-- Use the `.dylib` variant of `libllvm-disas` on darwin (still installed as `libllvm-disas.so`, as upstream `build.sh` does).
-- `gtk3` runtime dep and the GIO/`LD_LIBRARY_PATH`/`LOCALE_ARCHIVE` wrapper args are now Linux only.
-- The Nix store on darwin is case-insensitive, so:
-  - drop the source `renode` dev launcher (it runs `output/bin/Release/Renode.dll`, which does not exist in the installed tree, so it was already broken on Linux) since it would replace the `Renode` apphost;
-  - merge the source `lib/` into IronPython's `Lib/` from the publish output (no overlapping names);
-  - rename `bin/Renode` → `bin/renode` in two steps.
-
-Tested on aarch64-darwin: `renode --version`, a headless `sifive_fe310.resc` run boots Zephyr to the shell, and `renode-test tests/platforms/STM32F4_Discovery.robot` passes. On x86_64-linux: `renode --version` and the same FE310 run.
-
-AI disclosure: the package changes, testing and this description were produced with Claude Code (Claude Opus 5.5) and are under review by me before this leaves draft.
+Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v3.25.0/CHANGELOG.md
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
+- Built on platform(s)
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600942
-base-commit: c9d1119fae3eaf004945deddf5a974e381ff4af3
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387556
+base-commit: 0d6cc761bca7ec2c603afd61a9fcacab77c40ae0

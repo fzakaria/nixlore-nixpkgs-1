@@ -1,55 +1,34 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] {easytier,lightningcss,minijinja,proto,qir-runner,tooling-language-server}: fix aarch64-linux build
-Date: Thu, 06 Mar 2025 21:30:45 +0000
-Message-ID: <387733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] easytier: fix aarxh64-linux build
+Date: Thu, 06 Mar 2025 21:30:46 +0000
+Message-ID: <387733.patch.3a464fe4a0ea@nixpkgs.nixlore.dev>
+In-Reply-To: <387733@nixpkgs.nixlore.dev>
+References: <387733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387733/commits/3a464fe4a0ea9e718eca62aa27cca45ee7a9069b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-inspired by https://github.com/NixOS/nixpkgs/pull/380294#issuecomment-2698757323
-
-fixes
-https://hydra.nixos.org/build/290594625
-https://hydra.nixos.org/build/290639323
-https://hydra.nixos.org/build/290652327
-https://hydra.nixos.org/build/290861955
-https://hydra.nixos.org/build/291233295
-https://hydra.nixos.org/build/290719172
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ea/easytier/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387733
-base-commit: 97b2a33bcc8cc724cff488f4e33c693dd5893dc3
+diff --git a/pkgs/by-name/ea/easytier/package.nix b/pkgs/by-name/ea/easytier/package.nix
+index 954b1f4d2aaf..1b84e3dc61cd 100644
+--- a/pkgs/by-name/ea/easytier/package.nix
++++ b/pkgs/by-name/ea/easytier/package.nix
+@@ -24,6 +24,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-U2ZK9GlfTjXsA7Fjd288YDlqSZNl3vHryLG1FE/GH5c=";
+ 
++  # error: linker `aarch64-linux-gnu-gcc` not found
++  postPatch = ''
++    rm .cargo/config.toml
++  '';
++
+   nativeBuildInputs = [
+     protobuf
+     rustPlatform.bindgenHook

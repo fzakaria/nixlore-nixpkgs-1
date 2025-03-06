@@ -1,16 +1,15 @@
-From: "lilioid" <lilioid@users.noreply.github.com>
+From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.5.0 -> 4.5.1
-Date: Thu, 06 Mar 2025 20:39:32 +0000
-Message-ID: <387356.c2704891281@nixpkgs.nixlore.dev>
-In-Reply-To: <387356@nixpkgs.nixlore.dev>
-References: <387356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 6.1.16 -> 6.1.17
+Date: Thu, 06 Mar 2025 20:40:13 +0000
+Message-ID: <387394.c2704892600@nixpkgs.nixlore.dev>
+In-Reply-To: <387394@nixpkgs.nixlore.dev>
+References: <387394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387356#issuecomment-2704891281
-X-GitHub-Login: lilioid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387394#issuecomment-2704892600
+X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just created PR #387718 which resolves the backport conflict from #381087 and includes all already-merged updates. 
-Once that's merged, automatic backports to 24.11 should be possible again.
+Thanks for the merge @drupol - can we add the tag to backport this to 24.11 as well?

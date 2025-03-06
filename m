@@ -1,60 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] home-assistant: bump ecosystem packages
-Date: Thu, 06 Mar 2025 03:41:43 +0000
-Message-ID: <387487@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python313Packages.homeassistant-stubs: 2025.2.5 -> 2025.3.0
+Date: Thu, 06 Mar 2025 03:41:44 +0000
+Message-ID: <387487.patch.e20c0f2d0922@nixpkgs.nixlore.dev>
+In-Reply-To: <387487@nixpkgs.nixlore.dev>
+References: <387487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387487/commits/e20c0f2d0922281837aa257b86f687a290567bbe
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-    https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.4.1
-    https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.5.0
-    https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.5.1
-    https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.6.0
-    https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.7.0
-    https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.8.0
-    https://github.com/pkissling/clock-weather-card/blob/v2.8.10/CHANGELOG.md
-    https://github.com/cdnninja/yoto_ha/releases/tag/v1.23.2
-    https://github.com/al-one/hass-xiaomi-miot/releases/tag/v1.0.13
-    https://github.com/xZetsubou/hass-localtuya/releases/tag/2025.3.1
-    https://github.com/jwillemsen/daikin_onecta/tag/v4.2.3
-    https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.220/CHANGELOG.md
-    https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/KapJI/homeassistant-stubs/releases/tag/2025.3.0
 ---
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387487
-base-commit: 53abe0f4b673c78aa2181c2d5555d8ff84147665
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index b62bbb9419df..cea002e1612f 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
+-  version = "2025.2.5";
++  version = "2025.3.0";
+   pyproject = true;
+ 
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-tqg7NHvtKrXJ8+czcWqoaPMLYfskjuoFmSOkhjmnr3g=";
++    hash = "sha256-4Chn8PRvTERiTQqhp3ScoV6woISvEWHFoohCKzLJCP8=";
+   };
+ 
+   build-system = [

@@ -1,45 +1,69 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] libgbm: 24.3.4 -> 25.0.1, add small patch for The Future
-Date: Thu, 06 Mar 2025 09:07:18 +0000
-Message-ID: <387540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgbm: 24.3.4 -> 25.0.1, add small patch for The Future
+Date: Thu, 06 Mar 2025 09:07:19 +0000
+Message-ID: <387540.patch.7439d1c3ba4d@nixpkgs.nixlore.dev>
+In-Reply-To: <387540@nixpkgs.nixlore.dev>
+References: <387540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387540/commits/7439d1c3ba4d18939029300c42bee2c576107d52
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/gbm-header.patch | 13 +++++++++++++
+ pkgs/development/libraries/mesa/gbm.nix          | 11 +++++++++--
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/mesa/gbm-header.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387540
-base-commit: a62c3e993a74e4e2bfc40aecd170889eaf2c35bd
+diff --git a/pkgs/development/libraries/mesa/gbm-header.patch b/pkgs/development/libraries/mesa/gbm-header.patch
+new file mode 100644
+index 000000000000..e7811db3e4fb
+--- /dev/null
++++ b/pkgs/development/libraries/mesa/gbm-header.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/gbm/meson.build b/src/gbm/meson.build
++index eaed028d049..1a826c8792d 100644
++--- a/src/gbm/meson.build
+++++ b/src/gbm/meson.build
++@@ -43,7 +43,7 @@ if with_tests
++   test('gbm-abi-check', abi_check, suite : ['gbm'])
++ endif
++ 
++-install_headers('main/gbm.h')
+++install_headers('main/gbm.h', 'main/gbm_backend_abi.h')
++ 
++ pkg.generate(
++   name : 'gbm',
+diff --git a/pkgs/development/libraries/mesa/gbm.nix b/pkgs/development/libraries/mesa/gbm.nix
+index 42d8f1b48b64..92b26b2a74da 100644
+--- a/pkgs/development/libraries/mesa/gbm.nix
++++ b/pkgs/development/libraries/mesa/gbm.nix
+@@ -20,16 +20,23 @@ stdenv.mkDerivation rec {
+ 
+   # We don't use the versions from common.nix, because libgbm is a world rebuild,
+   # so the updates need to happen separately on staging.
+-  version = "24.3.4";
++  version = "25.0.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "mesa";
+     repo = "mesa";
+     rev = "mesa-${version}";
+-    hash = "sha256-1RUHbTgcCxdDrWjqB0EG4Ny/nwdjQHHpyPauiW/yogU=";
++    hash = "sha256-9D4d7EEdZysvXDRcmpbyt85Lo64sldNRomp6/HUVORo=";
+   };
+ 
++  # Install gbm_backend_abi.h header - this is to simplify future iteration
++  # on building Mesa and friends with system libgbm.
++  # See also:
++  # - https://github.com/NixOS/nixpkgs/pull/387292
++  # - https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/33890
++  patches = [ ./gbm-header.patch ];
++
+   mesonAutoFeatures = "disabled";
+ 
+   mesonFlags = [

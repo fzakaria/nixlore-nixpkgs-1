@@ -1,50 +1,195 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pipewire: fix build for FreeBSD
-Date: Thu, 06 Mar 2025 20:12:08 +0000
-Message-ID: <387712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pipewire: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 20:12:09 +0000
+Message-ID: <387712.patch.1dc5948cdac2@nixpkgs.nixlore.dev>
+In-Reply-To: <387712@nixpkgs.nixlore.dev>
+References: <387712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387712/commits/1dc5948cdac2e8b1be43c9170fbec8f91c41ea1e
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc https://github.com/NixOS/nixpkgs/pull/328999
-
-Not that I haven't booted a graphical environment with this yet - this is simply a dependency for openal-soft, which is a dependency of something else I wanted.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd (cross)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- alsa-lib being present (detected during configure) results in the
+  inclusion of sources which use linux-specific errno values
+- revive several isLinux configuration predicates
 ---
+ .../libraries/pipewire/default.nix            | 75 +++++++++++++------
+ 1 file changed, 51 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387712
-base-commit: 479aa3cd44154fc07629dc78507cd002a80a9d40
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 7693d9866569..e09ba063e80f 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -5,9 +5,12 @@
+   python3,
+   meson,
+   ninja,
++  freebsd,
+   elogind,
++  libinotify-kqueue,
++  epoll-shim,
+   systemd,
+-  enableSystemd ? true, # enableSystemd=false maintained by maintainers.qyliss.
++  enableSystemd ? stdenv.hostPlatform.isLinux, # enableSystemd=false maintained by maintainers.qyliss.
+   pkg-config,
+   docutils,
+   doxygen,
+@@ -54,7 +57,10 @@
+   libcanberra,
+   xorg,
+   libmysofa,
+-  ffadoSupport ? x11Support && lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform,
++  ffadoSupport ?
++    x11Support
++    && lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform
++    && stdenv.hostPlatform.isLinux,
+   ffado,
+   libselinux,
+   libebur128,
+@@ -65,6 +71,9 @@ let
+     webrtc-audio-processing_1
+     webrtc-audio-processing
+   ];
++
++  bluezSupport = stdenv.hostPlatform.isLinux;
++  modemmanagerSupport = stdenv.hostPlatform.isLinux;
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -109,43 +118,43 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs =
+     [
+-      alsa-lib
+-      bluez
+       dbus
+-      fdk_aac
+       ffmpeg
+       fftwFloat
+       glib
+       gst_all_1.gst-plugins-base
+       gst_all_1.gstreamer
+-      libcamera
+       libebur128
+       libjack2
+-      libfreeaptx
+-      liblc3
+       libmysofa
+       libopus
+       libpulseaudio
+       libusb1
+-      libselinux
+       libsndfile
+       lilv
+-      modemmanager
+       ncurses
+       readline
+-      sbc
+     ]
+     ++ (
+       if enableSystemd then
+         [ systemd ]
+-      else
++      else if stdenv.hostPlatform.isLinux then
+         [
+           elogind
+           udev
+         ]
++      else
++        [ ]
+     )
++    ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
++      libinotify-kqueue
++      epoll-shim
++      freebsd.libstdthreads
++    ]
+     ++ lib.take 1 webrtc-audio-processings
++    ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib
+     ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform ldacbt) ldacbt
++    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform libcamera) libcamera
+     ++ lib.optional zeroconfSupport avahi
+     ++ lib.optional raopSupport openssl
+     ++ lib.optional rocSupport roc-toolkit
+@@ -159,19 +168,30 @@ stdenv.mkDerivation (finalAttrs: {
+       xorg.libX11
+       xorg.libXfixes
+     ]
+-    ++ lib.optional ffadoSupport ffado;
++    ++ lib.optionals bluezSupport [
++      bluez
++      libfreeaptx
++      liblc3
++      sbc
++      fdk_aac
++    ]
++    ++ lib.optional ffadoSupport ffado
++    ++ lib.optional stdenv.hostPlatform.isLinux libselinux
++    ++ lib.optional modemmanagerSupport modemmanager;
+ 
+   # Valgrind binary is required for running one optional test.
+   nativeCheckInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform valgrind) valgrind;
+ 
+   mesonFlags = [
++    (lib.mesonEnable "pipewire-alsa" stdenv.hostPlatform.isLinux)
++    (lib.mesonEnable "alsa" stdenv.hostPlatform.isLinux)
+     (lib.mesonEnable "docs" true)
+     (lib.mesonOption "udevrulesdir" "lib/udev/rules.d")
+     (lib.mesonEnable "installed_tests" true)
+     (lib.mesonOption "installed_test_prefix" (placeholder "installedTests"))
+     (lib.mesonOption "libjack-path" "${placeholder "jack"}/lib")
+     (lib.mesonEnable "echo-cancel-webrtc" (webrtc-audio-processings != [ ]))
+-    (lib.mesonEnable "libcamera" true)
++    (lib.mesonEnable "libcamera" (lib.meta.availableOn stdenv.hostPlatform libcamera))
+     (lib.mesonEnable "libffado" ffadoSupport)
+     (lib.mesonEnable "roc" rocSupport)
+     (lib.mesonEnable "libpulse" true)
+@@ -179,21 +199,28 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "gstreamer" true)
+     (lib.mesonEnable "gstreamer-device-provider" true)
+     (lib.mesonOption "logind-provider" (if enableSystemd then "libsystemd" else "libelogind"))
++    (lib.mesonEnable "logind" stdenv.hostPlatform.isLinux)
++    (lib.mesonEnable "selinux" stdenv.hostPlatform.isLinux)
++    (lib.mesonEnable "avb" stdenv.hostPlatform.isLinux)
++    (lib.mesonEnable "v4l2" stdenv.hostPlatform.isLinux)
++    (lib.mesonEnable "pipewire-v4l2" stdenv.hostPlatform.isLinux)
+     (lib.mesonEnable "systemd" enableSystemd)
+     (lib.mesonEnable "systemd-system-service" enableSystemd)
+-    (lib.mesonEnable "udev" (!enableSystemd))
++    (lib.mesonEnable "udev" (!enableSystemd && stdenv.hostPlatform.isLinux))
+     (lib.mesonEnable "ffmpeg" true)
+     (lib.mesonEnable "pw-cat-ffmpeg" true)
+-    (lib.mesonEnable "bluez5" true)
+-    (lib.mesonEnable "bluez5-backend-hsp-native" true)
+-    (lib.mesonEnable "bluez5-backend-hfp-native" true)
+-    (lib.mesonEnable "bluez5-backend-native-mm" true)
+-    (lib.mesonEnable "bluez5-backend-ofono" true)
+-    (lib.mesonEnable "bluez5-backend-hsphfpd" true)
++    (lib.mesonEnable "bluez5" bluezSupport)
++    (lib.mesonEnable "bluez5-backend-hsp-native" bluezSupport)
++    (lib.mesonEnable "bluez5-backend-hfp-native" bluezSupport)
++    (lib.mesonEnable "bluez5-backend-native-mm" bluezSupport)
++    (lib.mesonEnable "bluez5-backend-ofono" bluezSupport)
++    (lib.mesonEnable "bluez5-backend-hsphfpd" bluezSupport)
+     # source code is not easily obtainable
+     (lib.mesonEnable "bluez5-codec-lc3plus" false)
+-    (lib.mesonEnable "bluez5-codec-lc3" true)
+-    (lib.mesonEnable "bluez5-codec-ldac" (lib.meta.availableOn stdenv.hostPlatform ldacbt))
++    (lib.mesonEnable "bluez5-codec-lc3" bluezSupport)
++    (lib.mesonEnable "bluez5-codec-ldac" (
++      bluezSupport && (lib.meta.availableOn stdenv.hostPlatform ldacbt)
++    ))
+     (lib.mesonEnable "opus" true)
+     (lib.mesonOption "sysconfdir" "/etc")
+     (lib.mesonEnable "raop" raopSupport)
+@@ -231,7 +258,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/${finalAttrs.version}";
+     homepage = "https://pipewire.org/";
+     license = licenses.mit;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.freebsd;
+     maintainers = with maintainers; [
+       kranzes
+       k900

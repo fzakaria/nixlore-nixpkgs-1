@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] home-assistant-custom-components.localtuya: 2025.3.0 -> 2025.3.1
-Date: Thu, 06 Mar 2025 03:41:47 +0000
-Message-ID: <387487.patch.06f80f51080e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] home-assistant-custom-components.xiaomi_miot: 1.0.12 -> 1.0.13
+Date: Thu, 06 Mar 2025 03:41:48 +0000
+Message-ID: <387487.patch.36af8c6fd100@nixpkgs.nixlore.dev>
 In-Reply-To: <387487@nixpkgs.nixlore.dev>
 References: <387487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387487/commits/06f80f51080e9f5636ac63c6c0cad13e462bb83e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387487/commits/36af8c6fd1008abef74c0d15d33251718364742e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xZetsubou/hass-localtuya/releases/tag/2025.3.1
+https://github.com/al-one/hass-xiaomi-miot/releases/tag/v1.0.13
 ---
- .../home-assistant/custom-components/localtuya/package.nix    | 4 ++--
+ .../home-assistant/custom-components/xiaomi_miot/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/localtuya/package.nix b/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
-index f713f138c529..f7b0f8a81fe8 100644
---- a/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/localtuya/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+index 011471fda2d0..2229d6259462 100644
+--- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+@@ -11,13 +11,13 @@
  buildHomeAssistantComponent rec {
-   owner = "xZetsubou";
-   domain = "localtuya";
--  version = "2025.3.0";
-+  version = "2025.3.1";
+   owner = "al-one";
+   domain = "xiaomi_miot";
+-  version = "1.0.12";
++  version = "1.0.13";
  
    src = fetchFromGitHub {
-     owner = "xZetsubou";
-     repo = "hass-localtuya";
-     rev = version;
--    hash = "sha256-ZtUK73aj2NKlcanlFZLeL35X1M9CrMLYLW0P0cILdr8=";
-+    hash = "sha256-DZ0TS6vdMDBCYP661GeRm+pAmm387/+/DayIBkeuPQA=";
+     owner = "al-one";
+     repo = "hass-xiaomi-miot";
+     rev = "v${version}";
+-    hash = "sha256-WU512UnKRHVoflerXK4vs/wJXxaerC1XVhfLN1YPh84=";
++    hash = "sha256-RjEhmdoImfWcvrQ09wX3WaWS8qKuzL2+2Rrz1BfEFFA=";
    };
  
-   meta = with lib; {
+   dependencies = [

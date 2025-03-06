@@ -1,40 +1,90 @@
 From: "Stefan Weigl-Bosker" <stefan@s00.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add sweiglbosker
-Date: Thu, 06 Mar 2025 02:38:36 +0000
-Message-ID: <387479.patch.1d9ece492052@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pinentry-dmenu: init at 0.2.2
+Date: Thu, 06 Mar 2025 02:38:37 +0000
+Message-ID: <387479.patch.b5fd59113df5@nixpkgs.nixlore.dev>
 In-Reply-To: <387479@nixpkgs.nixlore.dev>
 References: <387479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387479/commits/1d9ece4920520f3b10cd550e1d7c359beb902290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387479/commits/b5fd59113df5778b03926f8f3a052f3f849a57b6
 X-GitHub-Login: sweiglbosker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+pinentry-dmenu: refactor to use finalAttrs pattern
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7b4ce772050a..5c87cf89c1b0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22792,6 +22792,17 @@
-     github = "sweenu";
-     githubId = 7051978;
-   };
-+  sweiglbosker = {
-+    email = "stefan@s00.xyz";
-+    github = "sweiglbosker";
-+    githubId = 124390044;
-+    name = "Stefan Weigl-Bosker";
-+    keys = [
-+      {
-+        fingerprint = "B520 0ABF BD21 3FC9 C17C  6DB9 1291 CBBC F3B9 F225";
-+      }
-+    ];
+pinentry-dmenu: refactor
+
+pinentry-dmenu: init at 0.2.2
+---
+ pkgs/by-name/pi/pinentry-dmenu/package.nix | 60 ++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pinentry-dmenu/package.nix
+
+diff --git a/pkgs/by-name/pi/pinentry-dmenu/package.nix b/pkgs/by-name/pi/pinentry-dmenu/package.nix
+new file mode 100644
+index 000000000000..1e7237d52d6f
+--- /dev/null
++++ b/pkgs/by-name/pi/pinentry-dmenu/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fontconfig,
++  gpgme,
++  libX11,
++  libXinerama,
++  libXft,
++  pkg-config,
++  zlib,
++  writeText,
++  libassuan,
++  libconfig,
++  libgpg-error,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pinentry-dmenu";
++  version = "0.2.2";
++
++  src = fetchFromGitHub {
++    owner = "ritze";
++    repo = "pinentry-dmenu";
++    tag = finalAttrs.version;
++    hash = "sha256-FmP9tI/oU7VM8x+Wu6bbeg1CVopZc6oOWnd4qUptVV8=";
 +  };
-   swendel = {
-     name = "Sebastian Wendel";
-     email = "nixpkgs.aiX5ph@srx.digital";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    fontconfig
++    gpgme
++    libassuan
++    libconfig
++    libgpg-error
++    libX11
++    libXinerama
++    libXft
++  ];
++
++  preConfigure = ''
++    makeFlagsArray+=(
++      PREFIX="$out"
++      CC="$CC"
++      # default config.mk hardcodes dependent libraries and include paths
++      INCS="`$PKG_CONFIG --cflags fontconfig x11 xft xinerama`"
++      LIBS="`$PKG_CONFIG --libs   fontconfig x11 xft xinerama`"
++    )
++  '';
++
++  meta = {
++    description = "Pinentry implementation based on dmenu";
++    homepage = "https://github.com/ritze/pinentry-dmenu";
++    changelog = "https://github.com/ritze/pinentry-dmenu/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ sweiglbosker ];
++    mainProgram = "pinentry-dmenu";
++    platforms = lib.platforms.linux;
++  };
++})

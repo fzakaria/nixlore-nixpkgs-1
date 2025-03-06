@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/navidrome: support dns through systemd-resolved
-Date: Fri, 13 Dec 2024 09:46:47 +0000
-Message-ID: <290901.merged.1734083207@nixpkgs.nixlore.dev>
-In-Reply-To: <290901@nixpkgs.nixlore.dev>
-References: <290901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] corretto: fix Darwin build
+Date: Thu, 06 Mar 2025 10:23:31 +0000
+Message-ID: <290808.c2703425734@nixpkgs.nixlore.dev>
+In-Reply-To: <290808@nixpkgs.nixlore.dev>
+References: <290808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290901
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-2703425734
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f44e1219f5a1faf8c34333c5fd691f73f84c0cc.
+As a mac user, what is the progress of this pr?

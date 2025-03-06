@@ -1,47 +1,174 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] librewolf-bin: 135.0-1 -> 136.0-2
-Date: Thu, 06 Mar 2025 17:41:56 +0000
-Message-ID: <387662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] librewolf-bin-unwrapped: init at 136.0-2
+Date: Thu, 06 Mar 2025 17:41:57 +0000
+Message-ID: <387662.patch.b7c288a8cb12@nixpkgs.nixlore.dev>
+In-Reply-To: <387662@nixpkgs.nixlore.dev>
+References: <387662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387662/commits/b7c288a8cb12473af08253a9c1ba31f5eb87fb79
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/librewolf-community/browser/bsys6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../li/librewolf-bin-unwrapped/package.nix    | 117 ++++++++++++++++++
+ .../li/librewolf-bin-unwrapped/update.sh      |  24 ++++
+ 2 files changed, 141 insertions(+)
+ create mode 100644 pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+ create mode 100755 pkgs/by-name/li/librewolf-bin-unwrapped/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387662
-base-commit: bee08b3640c13c9fa3e9e50cbc2416ae2837dbb6
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+new file mode 100644
+index 000000000000..1c5f9ea3a98a
+--- /dev/null
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -0,0 +1,117 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  config,
++  wrapGAppsHook3,
++  autoPatchelfHook,
++  alsa-lib,
++  curl,
++  dbus-glib,
++  gtk3,
++  libXtst,
++  libva,
++  pciutils,
++  pipewire,
++  adwaita-icon-theme,
++  writeText,
++  patchelfUnstable, # have to use patchelfUnstable to support --no-clobber-old-sections
++}:
++
++let
++  binaryName = "librewolf";
++
++  mozillaPlatforms = {
++    i686-linux = "linux-i686";
++    x86_64-linux = "linux-x86_64";
++    aarch64-linux = "linux-arm64";
++  };
++
++  throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
++
++  arch = mozillaPlatforms.${stdenv.hostPlatform.system} or throwSystem;
++
++  policies = config.librewolf.policies or { };
++
++  policiesJson = writeText "librewolf-policies.json" (builtins.toJSON { inherit policies; });
++
++  pname = "librewolf-bin-unwrapped";
++
++  version = "136.0-2";
++in
++
++stdenv.mkDerivation {
++  inherit pname version;
++
++  src = fetchurl {
++    url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
++    hash =
++      {
++        i686-linux = "sha256-VRY6OY3nBTfwrdoRF8zBjSfwrxCM9SnmjUvAXhLbGSY=";
++        x86_64-linux = "sha256-KjOES7AjoObZ0EPjTFAVafm++8MsxtEs1FgViLsR/hc=";
++        aarch64-linux = "sha256-vUW+eEabJ3Gp0ov/9ms/KyLzwHOCKozpR/CdZGaxA0I=";
++      }
++      .${stdenv.hostPlatform.system} or throwSystem;
++  };
++
++  nativeBuildInputs = [
++    wrapGAppsHook3
++    autoPatchelfHook
++    patchelfUnstable
++  ];
++
++  buildInputs = [
++    gtk3
++    adwaita-icon-theme
++    alsa-lib
++    dbus-glib
++    libXtst
++  ];
++
++  runtimeDependencies = [
++    curl
++    libva.out
++    pciutils
++  ];
++
++  appendRunpaths = [ "${pipewire}/lib" ];
++
++  # Firefox uses "relrhack" to manually process relocations from a fixed offset
++  patchelfFlags = [ "--no-clobber-old-sections" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $prefix/lib $out/bin
++    cp -r . $prefix/lib/librewolf-bin-${version}
++    ln -s $prefix/lib/librewolf-bin-${version}/librewolf $out/bin/${binaryName}
++    # See: https://github.com/mozilla/policy-templates/blob/master/README.md
++    mv $out/lib/librewolf-bin-${version}/distribution/policies.json $out/lib/librewolf-bin-${version}/distribution/extra-policies.json
++    ${lib.optionalString (config.librewolf.policies or false) ''
++      ln -s ${policiesJson} $out/lib/librewolf-bin-${version}/distribution/policies.json
++    ''}
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    inherit binaryName;
++    applicationName = "LibreWolf";
++    libName = "librewolf-bin-${version}";
++    ffmpegSupport = true;
++    gssSupport = true;
++    gtk3 = gtk3;
++    updateScript = ./update.sh;
++  };
++
++  meta = {
++    description = "Fork of Firefox, focused on privacy, security and freedom (upstream binary release)";
++    homepage = "https://librewolf.net";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ dwrege ];
++    platforms = builtins.attrNames mozillaPlatforms;
++    mainProgram = "librewolf";
++    hydraPlatforms = [ ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/update.sh b/pkgs/by-name/li/librewolf-bin-unwrapped/update.sh
+new file mode 100755
+index 000000000000..93f8e0fe14b9
+--- /dev/null
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/update.sh
+@@ -0,0 +1,24 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash nix curl coreutils jq common-updater-scripts
++
++set -eou pipefail
++
++latestVersion=$(curl ${PRIVATE-TOKEN:+-u ":$PRIVATE-TOKEN"} -sL https://gitlab.com/api/v4/projects/44042130/releases | jq -r '.[0].tag_name')
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; librewolf-bin-unwrapped.version or (lib.getVersion librewolf-bin-unwrapped)" | tr -d '"')
++
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
++
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
++
++for i in \
++    "i686-linux linux-i686" \
++    "x86_64-linux linux-x86_64" \
++    "aarch64-linux linux-arm64"; do
++    set -- $i
++    hash=$(nix hash convert --to sri --hash-algo sha256 $(curl ${PRIVATE-TOKEN:+-u ":$PRIVATE-TOKEN"} -sL https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/$latestVersion/librewolf-$latestVersion-$2-package.tar.xz.sha256sum))
++    update-source-version librewolf-bin-unwrapped $latestVersion $hash --system=$1 --ignore-same-version
++done

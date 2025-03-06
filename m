@@ -1,27 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "retrry" <retrry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscad-unstable: add darwin specific tweaks
-Date: Thu, 06 Mar 2025 16:13:02 +0000
-Message-ID: <387525.rc1983660666@nixpkgs.nixlore.dev>
-In-Reply-To: <387525.rc1983093484@nixpkgs.nixlore.dev>
-References: <387525@nixpkgs.nixlore.dev> <387525.rc1983093484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: 2.0.1 -> 2.1.1
+Date: Thu, 06 Mar 2025 16:15:10 +0000
+Message-ID: <387217.c2704309116@nixpkgs.nixlore.dev>
+In-Reply-To: <387217@nixpkgs.nixlore.dev>
+References: <387217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387525#discussion_r1983660666
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217#issuecomment-2704309116
+X-GitHub-Login: retrry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-> @@ -124,9 +125,20 @@ clangStdenv.mkDerivation rec {
-> [...]
-> -  doCheck = true;
-> +  # tests rely on sysprof which is not available on darwin
-> +  doCheck = !stdenv.hostPlatform.isDarwin;
-> +
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    mkdir $out/Applications
-> +    mv $out/bin/*.app $out/Applications
-> +    rmdir $out/bin || true
+> ```
+> error: hash mismatch in fixed-output derivation '/nix/store/3x9lwfddrdhcx23qsi6xy5xvmg1fppi2-c2387ff3c878ab608d7616e4984fc01c4226416c.patch?full_index=1.drv':
+>         likely URL: https://github.com/python-poetry/poetry/commit/c2387ff3c878ab608d7616e4984fc01c4226416c.patch?full_index=1
+>          specified: sha256-D2C54wHTPHZWqfjj+Gc6RoLgSSQyvF3LhaLdJvHc/ao=
+>             got:    sha256-cxTDbFykRr+kGk4jYzKwhU8QEZvK5A/P8zxliXpE+Sg=
+> ```
 
-In principle, due to other command-line oriented tools which have no extension — I think on Linux OpenSCAD has always been one executable, is it the same on macOS?
+Changed it. I have no idea how I've managed to build it before 🤔

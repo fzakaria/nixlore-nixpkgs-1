@@ -1,49 +1,70 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport 24.11] garage: 1.0.1 -> 1.1.0
-Date: Thu, 06 Mar 2025 13:53:14 +0000
-Message-ID: <387601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] garage: 1.0.1 -> 1.1.0
+Date: Thu, 06 Mar 2025 13:53:15 +0000
+Message-ID: <387601.patch.b6f4596294d8@nixpkgs.nixlore.dev>
+In-Reply-To: <387601@nixpkgs.nixlore.dev>
+References: <387601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387601/commits/b6f4596294d851f7a333ee66f169fab2d36f7d16
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/387398, with different vendor hash because of `useFetchCargoVendor` on master.
-
 Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v1.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit cbf8fb2f3fe869582739b96e41739f3deb13fb3e)
 ---
+ pkgs/tools/filesystems/garage/default.nix | 11 +++++------
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387601
-base-commit: c02cc79c47077b670c2271ee5da3a9fcbcff93c6
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index 0afd39c0f4fe..6fe5fffdee8f 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -7,7 +7,6 @@
+   pkg-config,
+   protobuf,
+   cacert,
+-  garage,
+   nixosTests,
+ }:
+ let
+@@ -132,10 +131,10 @@ rec {
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+ 
+-  garage_1_0_1 = generic {
+-    version = "1.0.1";
+-    hash = "sha256-f6N2asycN04I6U5XQ5LEAqYu/v5jYZiFCxZ8YQ32XyM=";
+-    cargoHash = "sha256-jpc/vaygC5WNSkVA3P01mCRk9Nx/CUumE893tHWoe34=";
++  garage_1_1_0 = generic {
++    version = "1.1.0";
++    hash = "sha256-ysf/GYR39trXTPRdw8uB6E4YDp4nAR8dbU9k9rQTxz0=";
++    cargoHash = "sha256-5CjxORVIDRQWqr2T6pkLyK/UoVytVtRXxcciNpdxl9w=";
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+ 
+@@ -143,7 +142,7 @@ rec {
+ 
+   garage_0_9 = garage_0_9_4;
+ 
+-  garage_1_x = garage_1_0_1;
++  garage_1_x = garage_1_1_0;
+ 
+   garage = garage_1_x;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dd243568a9db..d839ae40f2de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3528,7 +3528,7 @@ with pkgs;
+     garage
+       garage_0_8 garage_0_9
+       garage_0_8_7 garage_0_9_4
+-      garage_1_0_1 garage_1_x;
++      garage_1_1_0 garage_1_x;
+ 
+   gauge-unwrapped = callPackage ../development/tools/gauge { };
+   gauge = callPackage ../development/tools/gauge/wrapper.nix { };

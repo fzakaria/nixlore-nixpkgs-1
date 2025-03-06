@@ -1,39 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starlark: 0-unstable-2025-02-05 -> 0-unstable-2025-02-25
-Date: Thu, 06 Mar 2025 15:34:27 +0000
-Message-ID: <387623.patch.0c108f8e25bc@nixpkgs.nixlore.dev>
-In-Reply-To: <387623@nixpkgs.nixlore.dev>
-References: <387623@nixpkgs.nixlore.dev>
+Subject: Package request: copasi
+Date: Thu, 06 Mar 2025 15:36:51 +0000
+Message-ID: <387624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387623/commits/0c108f8e25bc93b7012d734f42b22c7bc2269002
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387624
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/starlark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/st/starlark/package.nix b/pkgs/by-name/st/starlark/package.nix
-index 6c3f3bf49298..8af3be625f35 100644
---- a/pkgs/by-name/st/starlark/package.nix
-+++ b/pkgs/by-name/st/starlark/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule {
-   pname = "starlark";
--  version = "0-unstable-2025-02-05";
-+  version = "0-unstable-2025-02-25";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "starlark-go";
--    rev = "492d3672b3f4a001a9ad46d16bfdb1ad2f891912";
--    hash = "sha256-zObkWX6IKXXsa4ZH9EjudeVgz2KK9eJn3uTa387HfKY=";
-+    rev = "0d3f41d403af5d6607cdf241f12b7e0572f2cb58";
-+    hash = "sha256-ZZR89U2+LhzAptNz/S2qMBKNGdf5xUbXLcLCHizhQ2A=";
-   };
- 
-   vendorHash = "sha256-8drlCBy+KROyqXzm/c+HBe/bMVOyvwRoLHxOApJhMfo=";
+COPASI is a software application for simulation and analysis of biochemical networks and their dynamics. 
+
+### Upstream homepage
+
+https://copasi.org/
+
+### Source URL
+
+https://github.com/copasi/COPASI
+
+### License
+
+Artistic-2.0
+
+### Platforms
+
+x86_64-linux, x86_64-darwin
+
+### Additional context
+
+Since I wanted to use this from its tar files (.sh file in release)
+
+I get:
+`This application failed to start because it could not find or load the Qt platform plugin "xcb"
+`
+
+Even if I try to wrap the binary with `qt5.wrapQtAppsHook`
+
+Please guide me if anyone gets this working.
+
+Thanks
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387624

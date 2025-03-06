@@ -1,15 +1,15 @@
-From: "jalaziz" <jalaziz@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery: 2.52.1 -> 2.52.4
-Date: Thu, 06 Mar 2025 03:10:14 +0000
-Message-ID: <386264.c2702677780@nixpkgs.nixlore.dev>
-In-Reply-To: <386264@nixpkgs.nixlore.dev>
-References: <386264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] affine: 0.20.2 -> 0.20.3
+Date: Thu, 06 Mar 2025 04:37:28 +0000
+Message-ID: <386317.c2702783270@nixpkgs.nixlore.dev>
+In-Reply-To: <386317@nixpkgs.nixlore.dev>
+References: <386317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386264#issuecomment-2702677780
-X-GitHub-Login: jalaziz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386317#issuecomment-2702783270
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cideM I went ahead and switched to Go 1.24 for the tests.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "j-brn" <j-brn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangojuice: use vkbasalt
-Date: Thu, 06 Mar 2025 19:05:19 +0000
-Message-ID: <387287.c2704710308@nixpkgs.nixlore.dev>
-In-Reply-To: <387287@nixpkgs.nixlore.dev>
-References: <387287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] looking-glass-client: B7-rc1 -> B7
+Date: Thu, 06 Mar 2025 19:48:33 +0000
+Message-ID: <387491.r2665468636@nixpkgs.nixlore.dev>
+In-Reply-To: <387491@nixpkgs.nixlore.dev>
+References: <387491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387287#issuecomment-2704710308
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387491#pullrequestreview-2665468636
+X-GitHub-Login: j-brn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting this PR in https://github.com/NixOS/nixpkgs/pull/386734.
+Approved.
+
+LGTM 👍
+
+Reviewed-by: j-brn <j-brn@users.noreply.github.com>

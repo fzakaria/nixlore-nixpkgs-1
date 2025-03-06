@@ -1,19 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] treewide (Python packages): Use the buildPythonPackage-provided locale specification whenever appropriate
-Date: Thu, 06 Mar 2025 15:20:58 +0000
-Message-ID: <383766.r2664786196@nixpkgs.nixlore.dev>
-In-Reply-To: <383766@nixpkgs.nixlore.dev>
-References: <383766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: convert links to manpages
+Date: Thu, 06 Mar 2025 17:37:43 +0000
+Message-ID: <383975.r2665193132@nixpkgs.nixlore.dev>
+In-Reply-To: <383975@nixpkgs.nixlore.dev>
+References: <383975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383766#pullrequestreview-2664786196
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383975#pullrequestreview-2665193132
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me.
+Thank you for this work Peder! Accepted while waiting for the Planet Nix talk to start.
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

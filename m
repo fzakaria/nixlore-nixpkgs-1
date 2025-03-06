@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] setools: refactor
-Date: Thu, 06 Mar 2025 08:32:21 +0000
-Message-ID: <383882.rc1982914753@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 08:32:33 +0000
+Message-ID: <383882.rc1982915053@nixpkgs.nixlore.dev>
 In-Reply-To: <383882.patch.6c9e33016810@nixpkgs.nixlore.dev>
 References: <383882@nixpkgs.nixlore.dev> <383882.patch.6c9e33016810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383882#discussion_r1982914753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383882#discussion_r1982915053
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/se/setools/package.nix b/pkgs/by-name/se/setools/package.nix
 > @@ -19,36 +23,54 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
-> +    analysis = with python3.pkgs; [
-> +      networkx
-> +      pygraphviz
-> +    ];
-> +  };
+> +    setuptools
+> +  ];
 > +
->    nativeCheckInputs = [
->      python3.pkgs.tox
+>    buildInputs = [ libsepol ];
+> -  propagatedBuildInputs =
+> +
+> +  dependencies =
+>      with python3.pkgs;
 
 ```suggestion
-    python3Packages.tox
+    with python3Packages;
 ```

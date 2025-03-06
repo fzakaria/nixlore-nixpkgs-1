@@ -1,15 +1,15 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "jj-marr" <jj-marr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Openssh password reset broken
-Date: Tue, 11 Feb 2025 12:00:02 +0000
-Message-ID: <308247.closed.1739275202@nixpkgs.nixlore.dev>
-In-Reply-To: <308247@nixpkgs.nixlore.dev>
-References: <308247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] simutrans: 121.0 -> 124.3.1; adopt, refactor
+Date: Thu, 06 Mar 2025 19:56:59 +0000
+Message-ID: <308395.c2704812179@nixpkgs.nixlore.dev>
+In-Reply-To: <308395@nixpkgs.nixlore.dev>
+References: <308395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308247
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308395#issuecomment-2704812179
+X-GitHub-Login: jj-marr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Anything this is blocked on? Would pick this PR up if it would otherwise be abandoned.

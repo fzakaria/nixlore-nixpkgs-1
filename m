@@ -1,15 +1,24 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backblaze-b2: 4.3.0 -> 4.3.1
-Date: Thu, 06 Mar 2025 20:52:37 +0000
-Message-ID: <387257.merged.1741294357@nixpkgs.nixlore.dev>
-In-Reply-To: <387257@nixpkgs.nixlore.dev>
-References: <387257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: fix cross-compile
+Date: Thu, 06 Mar 2025 20:53:38 +0000
+Message-ID: <387241.rc1984034867@nixpkgs.nixlore.dev>
+In-Reply-To: <387241.patch.eb4d65385ecb@nixpkgs.nixlore.dev>
+References: <387241@nixpkgs.nixlore.dev> <387241.patch.eb4d65385ecb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387241#discussion_r1984034867
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c8688db0eb51dd40df89a3f0172572288932a5c.
+> diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+> @@ -292,6 +292,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      ]
+>      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+>        "-DMAC_CODESIGN_ID=OFF"
+> +    ]
+> +    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+> +      "-DRust_CARGO_TARGET=${stdenv.hostPlatform.rust.rustcTarget}"
+
+We can set this unconditionally.

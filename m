@@ -1,23 +1,25 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xvidcore: fix build for FreeBSD
-Date: Thu, 06 Mar 2025 21:12:36 +0000
-Message-ID: <387697.rc1984057926@nixpkgs.nixlore.dev>
-In-Reply-To: <387697.rc1984056141@nixpkgs.nixlore.dev>
-References: <387697@nixpkgs.nixlore.dev> <387697.rc1984056141@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: firefox-{devedition, beta}-unwrapped
+Date: Thu, 06 Mar 2025 21:12:41 +0000
+Message-ID: <387606.c2704952956@nixpkgs.nixlore.dev>
+In-Reply-To: <387606@nixpkgs.nixlore.dev>
+References: <387606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387697#discussion_r1984057926
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387606#issuecomment-2704952956
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xv/xvidcore/package.nix b/pkgs/by-name/xv/xvidcore/package.nix
-> @@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
->      [ ]
->      # Undocumented darwin hack (assembly is probably disabled due to an
->      # issue with nasm, however yasm is now used)
-> -    ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-macosx_module --disable-assembly";
-> +    ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-macosx_module"
+Broken devedition, as well. https://hydra.nixos.org/build/291797256
 
-I agree entirely!
+```bash
+In file included from Unified_cpp_intl_lwbrk0.cpp:11:
+/build/firefox-135.0/intl/lwbrk/LineBreaker.cpp:461:17: error: static assertion failed due to requirement 'U_LB_COUNT == std::size(sUnicodeLineBreakToClass)': Gecko vs ICU LineBreak class mismatch
+  461 |   static_assert(U_LB_COUNT == std::size(sUnicodeLineBreakToClass),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/build/firefox-135.0/intl/lwbrk/LineBreaker.cpp:461:28: note: expression evaluates to '43 == 48'
+  461 |   static_assert(U_LB_COUNT == std::size(sUnicodeLineBreakToClass),
+      |                 ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```

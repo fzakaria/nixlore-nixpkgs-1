@@ -1,20 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] vscode-extensions.illixion.vscode-vibrancy-continued: init at 1.1.44
-Date: Thu, 06 Mar 2025 05:03:18 +0000
-Message-ID: <387496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add _2hexed
+Date: Thu, 06 Mar 2025 05:03:19 +0000
+Message-ID: <387496.patch.e47ee9ffa1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <387496@nixpkgs.nixlore.dev>
+References: <387496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387496/commits/e47ee9ffa1e36849b74c85d5f052e65cf6c0df6f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #386350.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Co-authored-by: nick <twohexed@gmail.com>
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+(cherry picked from commit aa0652c925726e4783672d391ff849d4c08c2f1d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/387496
-base-commit: dd666ecd3f90cbf115be71aac13b3a6f2383fb48
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f5b9ea670b8e..306c6563e064 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -187,6 +187,12 @@
+     github = "2gn";
+     githubId = 101851090;
+   };
++  _2hexed = {
++    name = "n";
++    email = "2hexed@protonmail.com";
++    github = "2hexed";
++    githubId = 54501296;
++  };
+   _360ied = {
+     name = "Brian Zhu";
+     email = "therealbarryplayer@gmail.com";

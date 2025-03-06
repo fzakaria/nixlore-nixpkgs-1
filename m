@@ -1,52 +1,47 @@
-From: =?utf-8?q?Cezary_Dro=C5=BCak?= <cezary@drozak.net>
+From: "hilaolu" <hilaolu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kas: pass TERMINFO environment variable
-Date: Thu, 06 Mar 2025 13:55:36 +0000
-Message-ID: <387602.patch.c552738113ec@nixpkgs.nixlore.dev>
-In-Reply-To: <387602@nixpkgs.nixlore.dev>
-References: <387602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] minbrowser: init at 1.34.1
+Date: Thu, 06 Mar 2025 13:59:27 +0000
+Message-ID: <387603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387602/commits/c552738113ecaecd0f6021f01bf753fb2f3f8fc8
-X-GitHub-Login: cezdro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387603
+X-GitHub-Login: hilaolu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kas/package.nix             |  2 ++
- pkgs/by-name/ka/kas/pass-terminfo-env.patch | 13 +++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/by-name/ka/kas/pass-terminfo-env.patch
+This PR adds the package [minbrowser](https://github.com/minbrowser/min), closing #229341. Actually it is credit to @kashw2 (#253613) .
 
-diff --git a/pkgs/by-name/ka/kas/package.nix b/pkgs/by-name/ka/kas/package.nix
-index e5d9217e636f..07f99199c362 100644
---- a/pkgs/by-name/ka/kas/package.nix
-+++ b/pkgs/by-name/ka/kas/package.nix
-@@ -17,6 +17,8 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-P2I3lLa8kuCORdlrwcswrWFwOA8lW2WL4Apv/2T7+f8=";
-   };
- 
-+  patches = [ ./pass-terminfo-env.patch ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     setuptools
-     kconfiglib
-diff --git a/pkgs/by-name/ka/kas/pass-terminfo-env.patch b/pkgs/by-name/ka/kas/pass-terminfo-env.patch
-new file mode 100644
-index 000000000000..346cf3a7f964
---- /dev/null
-+++ b/pkgs/by-name/ka/kas/pass-terminfo-env.patch
-@@ -0,0 +1,13 @@
-+diff --git a/kas/libkas.py b/kas/libkas.py
-+index d9db5c6..42ae1ca 100644
-+--- a/kas/libkas.py
-++++ b/kas/libkas.py
-+@@ -322,7 +322,7 @@ def get_build_environ(build_system):
-+         env.update({'BB_ENV_EXTRAWHITE': extra_white})
-+ 
-+     env_vars.extend(['SSH_AUTH_SOCK',
-+-                     'SHELL', 'TERM',
-++                     'SHELL', 'TERM', 'TERMINFO',
-+                      'GIT_PROXY_COMMAND', 'NO_PROXY'])
-+ 
-+     for env_var in env_vars:
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387603
+base-commit: 7175b2d9bf3e15d9f845fe48120a7290fa1dcd31

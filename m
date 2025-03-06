@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "rollschild" <rollschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terramate: 0.11.9 -> 0.12.1
-Date: Thu, 06 Mar 2025 12:56:59 +0000
-Message-ID: <386003.merged.1741265819@nixpkgs.nixlore.dev>
-In-Reply-To: <386003@nixpkgs.nixlore.dev>
-References: <386003@nixpkgs.nixlore.dev>
+Subject: Re: [SOLVED] sddm hangs on boot with message `Started session c1 of User sddm`
+Date: Thu, 06 Mar 2025 16:38:22 +0000
+Message-ID: <385679.c2704367203@nixpkgs.nixlore.dev>
+In-Reply-To: <385679@nixpkgs.nixlore.dev>
+References: <385679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386003
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385679#issuecomment-2704367203
+X-GitHub-Login: rollschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c8e2e8774f61e3429c2a51dd829f9bb6eea13fd.
+I haven't looked at which commit introduced that change, but I did another upgrade (`sudo nixos-rebuild switch --upgrade`) last night and the problem went away. I am now able to log in using SDDM without any issues. I suggest any of you affected by this issue upgrade yours as well, especially if you are on `unstable`.

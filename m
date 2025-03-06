@@ -1,17 +1,19 @@
-From: "minhtrancccp" <minhtrancccp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloudflare-warp: shell completions unavailable
-Date: Thu, 06 Mar 2025 04:35:12 +0000
-Message-ID: <385573.c2702780646@nixpkgs.nixlore.dev>
-In-Reply-To: <385573@nixpkgs.nixlore.dev>
-References: <385573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrayUtilities: init
+Date: Thu, 06 Mar 2025 05:13:07 +0000
+Message-ID: <385960.c2702834430@nixpkgs.nixlore.dev>
+In-Reply-To: <385960@nixpkgs.nixlore.dev>
+References: <385960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385573#issuecomment-2702780646
-X-GitHub-Login: minhtrancccp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#issuecomment-2702834430
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-afaik, [warp daemon should be enabled by default via `services.cloudflare-warp`](https://github.com/NixOS/nixpkgs/blob/bc9c870bc5d16516b402188e1c9aa98e639fe57c/nixos/modules/services/networking/cloudflare-warp.nix#L51). can the completion command be included in the service module instead?
+> There's common functionality throughout Nixpkgs setup hooks which can/should be componentized and made into a rigorous, tested library of functions.
+> 
+> With the push for `__structuredAttrs`, it makes sense to offer high(er)-level array utilities.
 
-ping @treyfortmuller, as [maintainer of the module](https://github.com/NixOS/nixpkgs/blob/bc9c870bc5d16516b402188e1c9aa98e639fe57c/nixos/modules/services/networking/cloudflare-warp.nix#L98)
+Could you give please a somewhat simple and self contained example of existing Nixpkgs code that would gain from the changes scattered in these different PRs?

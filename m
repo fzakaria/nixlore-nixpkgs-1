@@ -1,41 +1,80 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pantheon updates 2025-03-07
-Date: Thu, 06 Mar 2025 15:49:28 +0000
-Message-ID: <387627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.wingpanel-quick-settings: 1.0.1 -> 1.1.0
+Date: Thu, 06 Mar 2025 15:49:29 +0000
+Message-ID: <387627.patch.cddfe271e8ca@nixpkgs.nixlore.dev>
+In-Reply-To: <387627@nixpkgs.nixlore.dev>
+References: <387627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387627/commits/cddfe271e8ca2f53a857339ae24a9f2560637840
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/elementary/quick-settings/compare/1.0.1...1.1.0
-https://github.com/elementary/appcenter/compare/8.0.1...8.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/387627
-base-commit: f6ab6cbb81ae37f16cff07e8f71a7cb3eadf7a5c
+ .../quick-settings/default.nix                 | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/quick-settings/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/quick-settings/default.nix
+index 1d895f11887b..13c589fcfe3a 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/quick-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/quick-settings/default.nix
+@@ -2,12 +2,15 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   nix-update-script,
+   glib,
+   meson,
+   ninja,
+   pkg-config,
+   vala,
++  wayland-scanner,
++  accountsservice,
+   elementary-settings-daemon,
+   granite,
+   gtk3,
+@@ -16,21 +19,29 @@
+   libportal,
+   packagekit,
+   wayland,
+-  wayland-scanner,
+   wingpanel,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wingpanel-quick-settings";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "quick-settings";
+     rev = finalAttrs.version;
+-    hash = "sha256-I5RCMd3lkWOkpoawCXYuGHDa49A+wVlIlM8U2hRfq/o=";
++    hash = "sha256-77NkzdE0Z655qeh718L4Mil6FkMxTNaEqh7DLHoldQ4=";
+   };
+ 
++  patches = [
++    # Adapt to uid_t being an available type since Vala 0.56.17
++    # https://github.com/elementary/quick-settings/pull/91
++    (fetchpatch {
++      url = "https://github.com/elementary/quick-settings/commit/765a77ded353e4eedfe62a2116e252cc107cef5a.patch";
++      hash = "sha256-Q9+eLwjsHktEdVRh7LmmJKK5RcizI+lIiIgICZcILQY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     glib # glib-compile-resources
+     meson
+@@ -41,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    accountsservice
+     elementary-settings-daemon # for prefers-color-scheme
+     glib
+     granite

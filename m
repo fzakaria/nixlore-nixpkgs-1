@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ory-hydra: init at 2.3.0
-Date: Thu, 06 Mar 2025 10:25:22 +0000
-Message-ID: <387533.rc1983096146@nixpkgs.nixlore.dev>
-In-Reply-To: <387533.patch.1230a3682e3c@nixpkgs.nixlore.dev>
-References: <387533@nixpkgs.nixlore.dev> <387533.patch.1230a3682e3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hifile: 0.9.9.18 -> 0.9.9.19
+Date: Thu, 06 Mar 2025 10:25:44 +0000
+Message-ID: <387102.c2703431146@nixpkgs.nixlore.dev>
+In-Reply-To: <387102@nixpkgs.nixlore.dev>
+References: <387102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387533#discussion_r1983096146
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387102#issuecomment-2703431146
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/ory-hydra/package.nix b/pkgs/by-name/or/ory-hydra/package.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  fetchFromGitHub,
-> +  buildGoModule,
-> +  lib,
-> +}:
-
-```suggestion
-}:
-
-```
+@NixOS/nixpkgs-merge-bot merge

@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andrewbaxter" <andrewbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.digitalocean: 2.49.0 -> 2.49.1
-Date: Thu, 06 Mar 2025 18:10:53 +0000
-Message-ID: <387672.patch.8bc72ce4832f@nixpkgs.nixlore.dev>
-In-Reply-To: <387672@nixpkgs.nixlore.dev>
-References: <387672@nixpkgs.nixlore.dev>
+Subject: pkgs.formats.toml has large closure
+Date: Thu, 06 Mar 2025 18:13:34 +0000
+Message-ID: <387673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387672/commits/8bc72ce4832fd9716cea07461cba17e94db9e183
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387673
+X-GitHub-Login: andrewbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Not sure if the title is using the write verbiage, but basically `pkgs.formats.toml` depends on a lot of things via `remarshal`: python3-rich -> python3-markdown-it -> python3-pytest-regressions ->  python3-matplotlib -> ffmpeg -> v4l.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a8502963fa43..e7307cd8a0fb 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -354,11 +354,11 @@
-     "vendorHash": "sha256-quoFrJbB1vjz+MdV+jnr7FPACHuUe5Gx9POLubD2IaM="
-   },
-   "digitalocean": {
--    "hash": "sha256-MOKhwnrGfeg71d2LFcNGSZU6WI5byP8BYdnHqktjQeU=",
-+    "hash": "sha256-smGK6ZRcKMf5Wcxd7Sv6LQkbT6swVNOK0o0JbeNacY0=",
-     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
-     "owner": "digitalocean",
-     "repo": "terraform-provider-digitalocean",
--    "rev": "v2.49.0",
-+    "rev": "v2.49.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+I'm trying to build a rust package using a toml rewrite to wrap a systemd binary via an overlay and it's leading to infinite regression (if my analysis is correct, but that's a big if).
+
+I'm not sure there's a perfect solution here, but maybe there's an alternative that could be used with a smaller dependency tree?  I'm still very much a beginner wrt packaging, but I feel like I remember seeing a python-minimal package or something.
+
+Absolutely no idea if any of these would help, but maybe alternatively:
+
+- Maybe there's another language that could be used for format conversion that has a smaller dependency tree.  I'm familiar with rust which has toml and yaml packages with similar datatypes, although the yaml package is (now) unmaintained.
+- Could this be moved into `lib`? I'm not sure if that would avoid the `pkgs` issues
+- Or `builtins`, I think there might have been previous discussions wrt this since `fromTOML` is in builtins
+
+cc @infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387673

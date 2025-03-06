@@ -1,48 +1,76 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "joeljosephreji" <joeljosephreji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vault-bin: 1.18.4 -> 1.19.0
-Date: Thu, 06 Mar 2025 00:10:33 +0000
-Message-ID: <387444.patch.2ae5c8fc3818@nixpkgs.nixlore.dev>
-In-Reply-To: <387444@nixpkgs.nixlore.dev>
-References: <387444@nixpkgs.nixlore.dev>
+Subject: minizinc-ide: No Desktop File provided
+Date: Thu, 06 Mar 2025 00:15:40 +0000
+Message-ID: <387445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387444/commits/2ae5c8fc38182f4e07110ee92d25038996c6c78e
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387445
+X-GitHub-Login: joeljosephreji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vault-bin/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
-index d8c28727e81f..98520027e710 100644
---- a/pkgs/by-name/va/vault-bin/package.nix
-+++ b/pkgs/by-name/va/vault-bin/package.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.18.4";
-+  version = "1.19.0";
- 
-   src =
-     let
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-rQXtyxaM1OOF54kIeIWHEwaXYbJyHhuruH+kOSZ/6zc=";
--        aarch64-linux = "sha256-Bqg3UE8CXplJiYK9YKwAy88unZWmWus5IgQS4Bh0ODA=";
--        i686-linux = "sha256-qVEueQ00gqAEbOI4ThcU7vZu8TL4oeBDarOtOkSaGvY=";
--        x86_64-darwin = "sha256-tCTnOHmLaa2uTOr9ju0QHN/LexAoBlCUMrEXPLc2LJ4=";
--        aarch64-darwin = "sha256-sbwVOxMNCq1wcAT4PcDlu9HEsrPphLE2L87zZqfAg8M=";
-+        x86_64-linux = "sha256-1QXjiNcsP1VXpdIHfxHhmQ9fKjC9KiL3aPlydOqQKSE=";
-+        aarch64-linux = "sha256-A/djXSdRczmMx7zkl4kdRGhjaLMZntNrNGqdodtk7Mg=";
-+        i686-linux = "sha256-tHxOm4GhXdY1Spsl/KG/f51rEf0JuNFgzYjjLcUqPhI=";
-+        x86_64-darwin = "sha256-Ol+agetME0SeybLSYIJjGRTcsGHvQ7Tk/VqdCyGuZGs=";
-+        aarch64-darwin = "sha256-udk7KkrJmuPeOFCuX62yPs+5b9qMYMriO68JurV5c9Y=";
-       };
-     in
-     fetchzip {
+- Unstable (25.05)
+
+### Describe the bug
+
+There is no `.desktop` file provided by the nixpkgs which could be used to launch MiniZincIDE.
+
+### Steps to reproduce
+
+1. Install the package.
+2. Try using rofi/dmenu to try and open the MiniZincIDE link.
+3. No entry can be seen for MiniZincIDE.
+
+### Expected behaviour
+
+MiniZincIDE entry would be listed.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.13.5, NixOS, 25.05 (Warbler), 25.05.20250303.ba487db`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/jk6xpbfh10gz6q5cqw8b2f7xk0pl7hkv-source`
+
+### Notify maintainers
+
+@dtzWill 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387445

@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcom: 1.8.2 -> 1.0.1
-Date: Sat, 01 Mar 2025 14:08:58 +0000
-Message-ID: <368786.merged.1740838138@nixpkgs.nixlore.dev>
-In-Reply-To: <368786@nixpkgs.nixlore.dev>
-References: <368786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ficsit-cli: init at 0.6.0, maintainers: add weirdrock
+Date: Thu, 06 Mar 2025 12:22:06 +0000
+Message-ID: <368980.r2664280380@nixpkgs.nixlore.dev>
+In-Reply-To: <368980@nixpkgs.nixlore.dev>
+References: <368980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368786
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368980#pullrequestreview-2664280380
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 570bb31d4e557bc2ff8497f80fb774bfaa788104.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

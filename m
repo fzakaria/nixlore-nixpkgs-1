@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "batonac" <batonac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml-server: 1.2025.0 -> 1.2025.2
-Date: Thu, 06 Mar 2025 02:29:57 +0000
-Message-ID: <387477.patch.b2a383816440@nixpkgs.nixlore.dev>
-In-Reply-To: <387477@nixpkgs.nixlore.dev>
-References: <387477@nixpkgs.nixlore.dev>
+Subject: Package request: rclone-ui
+Date: Thu, 06 Mar 2025 02:32:44 +0000
+Message-ID: <387478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387477/commits/b2a38381644005230b2403221075d6b156b42cf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387478
+X-GitHub-Login: batonac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plantuml-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/pl/plantuml-server/package.nix b/pkgs/by-name/pl/plantuml-server/package.nix
-index 6d384664a241..3932c3252733 100644
---- a/pkgs/by-name/pl/plantuml-server/package.nix
-+++ b/pkgs/by-name/pl/plantuml-server/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "plantuml-server";
--  version = "1.2025.0";
-+  version = "1.2025.2";
- 
-   src = fetchurl {
-     url = "https://github.com/plantuml/plantuml-server/releases/download/v${version}/plantuml-v${version}.war";
--    hash = "sha256-AQL5ad7xowQbZdwngWVT2RsHdyKNRKGm2rP0dFUhyTM=";
-+    hash = "sha256-Qwaqt2Tlc5ruo0nnhepBXHOHVPqwcIP2Ec6GL+EyGTU=";
-   };
- 
-   dontUnpack = true;
+A full fledged UI for the rclone cloud sync tool
+
+### Upstream homepage
+
+https://rcloneui.com/
+
+### Source URL
+
+https://github.com/rclone-ui/rclone-ui
+
+### License
+
+ Apache-2.0
+
+### Platforms
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387478

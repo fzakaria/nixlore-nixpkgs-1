@@ -1,16 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: 3.3.13 -> 3.3.14
-Date: Thu, 06 Mar 2025 06:45:44 +0000
-Message-ID: <387331.c2702960862@nixpkgs.nixlore.dev>
-In-Reply-To: <387331@nixpkgs.nixlore.dev>
-References: <387331@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: imv
+Date: Thu, 06 Mar 2025 06:46:51 +0000
+Message-ID: <387495.c2702962796@nixpkgs.nixlore.dev>
+In-Reply-To: <387495@nixpkgs.nixlore.dev>
+References: <387495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387331#issuecomment-2702960862
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387495#issuecomment-2702962796
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This merge broke the build of `calamares-nixos` and is blocking the `nixos-unstable` channel now:
-https://hydra.nixos.org/build/291877205
+```
+ 19   wayland,
+ 20   # "libnsgif" is disabled until https://todo.sr.ht/~exec64/imv/55 is solved
+ 21   withBackends ? [
+ 22     "libjxl"
+```

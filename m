@@ -1,29 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/crowdsec: init
-Date: Thu, 06 Mar 2025 20:25:34 +0000
-Message-ID: <387625.rc1984004292@nixpkgs.nixlore.dev>
-In-Reply-To: <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
-References: <387625@nixpkgs.nixlore.dev> <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemminx: 0.29.0 -> 0.30.0
+Date: Thu, 06 Mar 2025 20:26:12 +0000
+Message-ID: <387657.r2665550023@nixpkgs.nixlore.dev>
+In-Reply-To: <387657@nixpkgs.nixlore.dev>
+References: <387657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1984004292
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387657#pullrequestreview-2665550023
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -0,0 +1,841 @@
-> [...]
-> +  localParsersS02EnrichDir = "${parsersDir}/s02-enrich/";
-> +  localContextsDir = "${confDir}/contexts/";
-> +
-> +in
-> +{
-> +
-> +  options.services.crowdsec = with lib; {
-> +    enable = mkEnableOption "CrowSec Security Engine";
+Approved.
 
-```suggestion
-    enable = mkEnableOption "CrowdSec Security Engine";
-```
+Successfully builds on aarch64-darwin as well.
+
+Reviewed-by: tricktron <tricktron@users.noreply.github.com>

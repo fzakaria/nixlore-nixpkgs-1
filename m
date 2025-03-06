@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosage-tracker: 1.9.1 -> 1.9.3
-Date: Thu, 06 Mar 2025 10:12:25 +0000
-Message-ID: <387499.c2703397997@nixpkgs.nixlore.dev>
-In-Reply-To: <387499@nixpkgs.nixlore.dev>
-References: <387499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 10:18:42 +0000
+Message-ID: <387520.rc1983085232@nixpkgs.nixlore.dev>
+In-Reply-To: <387520.patch.f4299e69b382@nixpkgs.nixlore.dev>
+References: <387520@nixpkgs.nixlore.dev> <387520.patch.f4299e69b382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387499#issuecomment-2703397997
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387520#discussion_r1983085232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+> @@ -135,6 +147,14 @@ stdenv.mkDerivation rec {
+>      ++ lib.optionals stdenv.hostPlatform.isILP32 [
+>        "-DNS_PTR_LE_32=1" # See RNG_RandomUpdate() in drdbg.c
+>      ]
+> +    ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+> +      "-D_XOPEN_SOURCE=700"
+> +      "-D__BSD_VISIBLE"
+> +      # uses compiler intrinsics
+> +      "-mavx2"
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-387499-to-release-24.11 origin/release-24.11
-cd .worktree/backport-387499-to-release-24.11
-git switch --create backport-387499-to-release-24.11
-git cherry-pick -x b503f1730381b3d8278ee9b2ed2063948e5ce77d
-```
+Does that mean it only runs on avx2 CPUs?

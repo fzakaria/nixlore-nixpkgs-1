@@ -1,12 +1,12 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add _2hexed
-Date: Thu, 06 Mar 2025 05:03:19 +0000
-Message-ID: <387496.patch.e47ee9ffa1e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.illixion.vscode-vibrancy-continued: init at 1.1.44
+Date: Thu, 06 Mar 2025 05:03:20 +0000
+Message-ID: <387496.patch.c62279b15957@nixpkgs.nixlore.dev>
 In-Reply-To: <387496@nixpkgs.nixlore.dev>
 References: <387496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387496/commits/e47ee9ffa1e36849b74c85d5f052e65cf6c0df6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387496/commits/c62279b15957e17fc27de65012bec1b07ce1e6b6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: nick <twohexed@gmail.com>
 Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
-(cherry picked from commit aa0652c925726e4783672d391ff849d4c08c2f1d)
+(cherry picked from commit 25050c9c2a7f603396857cdec1118edd2827db0c)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f5b9ea670b8e..306c6563e064 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -187,6 +187,12 @@
-     github = "2gn";
-     githubId = 101851090;
-   };
-+  _2hexed = {
-+    name = "n";
-+    email = "2hexed@protonmail.com";
-+    github = "2hexed";
-+    githubId = 54501296;
-+  };
-   _360ied = {
-     name = "Brian Zhu";
-     email = "therealbarryplayer@gmail.com";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index b7d29e6d3abb..20054e3837dd 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2414,6 +2414,23 @@ let
+         };
+       };
+ 
++      illixion.vscode-vibrancy-continued = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-vibrancy-continued";
++          publisher = "illixion";
++          version = "1.1.44";
++          hash = "sha256-1oEfnS7BBKPJ9cSu05S6GQsN76nk5JW7aBq/2O8raSY=";
++        };
++        meta = {
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=illixion.vscode-vibrancy-continued";
++          changelog = "https://marketplace.visualstudio.com/items/illixion.vscode-vibrancy-continued/changelog";
++          homepage = "https://github.com/illixion/vscode-vibrancy-continued#readme";
++          description = "Vibrancy Effect for Visual Studio Code";
++          maintainers = with lib.maintainers; [ _2hexed ];
++          license = lib.licenses.mit;
++        };
++      };
++
+       influxdata.flux = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           publisher = "influxdata";

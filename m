@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.thermobeacon-ble: 0.8.0 -> 0.8.1
-Date: Thu, 06 Mar 2025 15:53:36 +0000
-Message-ID: <387551.merged.1741276416@nixpkgs.nixlore.dev>
-In-Reply-To: <387551@nixpkgs.nixlore.dev>
-References: <387551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: 2.0.1 -> 2.1.1
+Date: Thu, 06 Mar 2025 16:01:03 +0000
+Message-ID: <387217.c2704269715@nixpkgs.nixlore.dev>
+In-Reply-To: <387217@nixpkgs.nixlore.dev>
+References: <387217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387551
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387217#issuecomment-2704269715
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f4ae84ef1987d142d0e652aad0201e5412d36f9.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/3x9lwfddrdhcx23qsi6xy5xvmg1fppi2-c2387ff3c878ab608d7616e4984fc01c4226416c.patch?full_index=1.drv':
+        likely URL: https://github.com/python-poetry/poetry/commit/c2387ff3c878ab608d7616e4984fc01c4226416c.patch?full_index=1
+         specified: sha256-D2C54wHTPHZWqfjj+Gc6RoLgSSQyvF3LhaLdJvHc/ao=
+            got:    sha256-cxTDbFykRr+kGk4jYzKwhU8QEZvK5A/P8zxliXpE+Sg=
+```

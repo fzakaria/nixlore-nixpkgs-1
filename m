@@ -1,16 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.0.57 -> 1.0.58
-Date: Thu, 06 Mar 2025 14:49:32 +0000
-Message-ID: <387066.c2704068298@nixpkgs.nixlore.dev>
-In-Reply-To: <387066@nixpkgs.nixlore.dev>
-References: <387066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umurmur: add patch that fixes the crash
+Date: Thu, 06 Mar 2025 15:08:42 +0000
+Message-ID: <387384.rc1983532526@nixpkgs.nixlore.dev>
+In-Reply-To: <387384.patch.45356cfc345c@nixpkgs.nixlore.dev>
+References: <387384@nixpkgs.nixlore.dev> <387384.patch.45356cfc345c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387066#issuecomment-2704068298
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387384#discussion_r1983532526
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #387615
+> diff --git a/pkgs/by-name/um/umurmur/package.nix b/pkgs/by-name/um/umurmur/package.nix
+> @@ -26,10 +27,12 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+> -  # https://github.com/umurmur/umurmur/issues/176
+> -  postPatch = ''
+> -    sed -i '/CRYPTO_mem_ctrl(CRYPTO_MEM_CHECK_ON);/d' src/ssli_openssl.c
+> -  '';
+> +  patches = [
+> +    (fetchpatch {
+
+```suggestion
+    # https://github.com/umurmur/umurmur/issues/175
+    (fetchpatch {
+```

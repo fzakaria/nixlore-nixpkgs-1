@@ -1,15 +1,23 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dcarosone" <dcarosone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/ssh: disable `authorizedKeysInHomedir` by default (v2)
-Date: Wed, 05 Mar 2025 22:43:57 +0000
-Message-ID: <350097.c2702246528@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 00:13:20 +0000
+Message-ID: <350097.c2702371653@nixpkgs.nixlore.dev>
 In-Reply-To: <350097@nixpkgs.nixlore.dev>
 References: <350097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350097#issuecomment-2702246528
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350097#issuecomment-2702371653
+X-GitHub-Login: dcarosone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO this PR is a non-starter. It would be dramatically unexpected behavior for NixOS to differ from pretty much every other distro w.r.t. this. I don't agree with @SuperSandro2000's *reasoning* for closing this PR, but I have to say I'm sad to see it reopened nonetheless. As I stated in my [December 8th comment](https://github.com/NixOS/nixpkgs/pull/350097#issuecomment-2526526155), this is unprecedented. I think this change should be abandoned.
+[also mod hat off]
+
+> I'm concerned about the behaviour being more surprising: declaratively adding keys for one user, would break access for others if they still used ~/.ssh/authorized_keys
+
+Yes, this is exactly the issue with smart, or even different/unusual, defaults.
+
+One suggestion, for discovery:
+
+The documentation for [services.openssh.authorizedKeysInHomedir](https://search.nixos.org/options?channel=unstable&show=services.openssh.authorizedKeysInHomedir&query=services.openssh) refers to [users.users.\<name\>.openssh.authorizedKeys.keys](https://search.nixos.org/options?channel=unstable&show=users.users.%3Cname%3E.openssh.authorizedKeys.keys&query=users.users.%3Cname%3E.openssh.authorizedKeys.keys), which is fine, but what may be more useful here is a link in the other direction, so that someone setting keys explicitly in nix can see that there is an option needed to make the declarative user keys exhaustive/exclusive.

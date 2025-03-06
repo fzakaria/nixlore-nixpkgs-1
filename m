@@ -1,53 +1,76 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install-tools: enable flakes when using nixos-generate-config --flake
-Date: Thu, 06 Mar 2025 13:42:39 +0000
-Message-ID: <387594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install-tools: enable flakes when using nixos-generate-config --flake
+Date: Thu, 06 Mar 2025 13:42:40 +0000
+Message-ID: <387594.patch.b32b014fd920@nixpkgs.nixlore.dev>
+In-Reply-To: <387594@nixpkgs.nixlore.dev>
+References: <387594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387594/commits/b32b014fd920b35998e079a89f7871842ff84198
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using n-g-c with --flake option will generate a config that is effectively _unbuildable_ with nixos-rebuild (#181471) unless additional options are passed explicitly.
-This _will_ cause confusion for new users who aren't aware of what those additional options would be, and in any case, using `--flake` is an explicit statement that the system should support flakes.
-Hence, we should enable said features in the config of those who are opting in in this manner.
-
-Relevant:
-* #383033
-* #181471
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/nixos-generate-config.pl |  6 ++++++
+ nixos/modules/installer/tools/tools.nix                |  1 +
+ nixos/tests/nixos-generate-config.nix                  | 10 ++++++++++
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387594
-base-commit: aa0388067deaaeed08469827150078b18fbcceb6
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 1038fadec37d..f089e3146ba3 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -685,8 +685,14 @@ if ($showHardwareConfig) {
+     mkpath($outDir, 0, 0755);
+     write_file($fn, $hwConfig);
+ 
++    my $nixConfig = "";
+     $fn = "$outDir/flake.nix";
+     if ($flake) {
++        $nixConfig = <<EOF;
++  # Enable flakes to allow rebuilding the system.
++  nix.settings.experimental-features = [ "flakes" "nix-command" ];
++
++EOF
+         if ($force || ! -e $fn) {
+             print STDERR "writing $fn...\n";
+             mkpath($outDir, 0, 0755);
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index b45c51e98192..54ae65600e07 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -106,6 +106,7 @@ let
+           ./hardware-configuration.nix
+         ];
+ 
++    $nixConfig
+     $bootLoaderConfig
+       # networking.hostName = "nixos"; # Define your hostname.
+       # Pick only one of the below networking options.
+diff --git a/nixos/tests/nixos-generate-config.nix b/nixos/tests/nixos-generate-config.nix
+index 175849bcac62..ea185af6fe66 100644
+--- a/nixos/tests/nixos-generate-config.nix
++++ b/nixos/tests/nixos-generate-config.nix
+@@ -43,10 +43,20 @@
+         "grep 'services\\.desktopManager\\.gnome\\.enable = true;' /etc/nixos/configuration.nix"
+     )
+ 
++      # Ensure flakes are not enabled by default.
++      machine.fail(
++          "grep -F 'nix.settings.experimental-features = [ \"flakes\" \"nix-command\" ];' /etc/nixos/configuration.nix"
++      )
++
+     machine.succeed("rm -rf /etc/nixos")
+     machine.succeed("nixos-generate-config --flake")
+     machine.succeed("nix-instantiate --parse /etc/nixos/flake.nix /etc/nixos/configuration.nix /etc/nixos/hardware-configuration.nix")
+ 
++      # Ensure flakes are enabled when `--flake` was passed.
++      machine.succeed(
++          "grep -F 'nix.settings.experimental-features = [ \"flakes\" \"nix-command\" ];' /etc/nixos/configuration.nix"
++      )
++
+     machine.succeed("mv /etc/nixos /etc/nixos-with-flake-arg")
+     machine.succeed("printf '[Defaults]\nFlake = 1\n' > /etc/nixos-generate-config.conf")
+     machine.succeed("nixos-generate-config")

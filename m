@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Modular services
-Date: Thu, 06 Mar 2025 00:11:20 +0000
-Message-ID: <372170.rc1982362275@nixpkgs.nixlore.dev>
-In-Reply-To: <372170.rc1930656343@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev> <372170.rc1930656343@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 00:13:29 +0000
+Message-ID: <372170.rc1982364733@nixpkgs.nixlore.dev>
+In-Reply-To: <372170.patch.1f4e47626931@nixpkgs.nixlore.dev>
+References: <372170@nixpkgs.nixlore.dev> <372170.patch.1f4e47626931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r1982362275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r1982364733
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +  system.services.httpd = {
 > +    imports = [ nixpkgs.modules.services.foo ];
 
-That would only make sense if we finally invert the relationship between derivations and attribute sets: Currently derivations have attrs attached, but an *application* (package) actually has service modules and derivations attached. See https://github.com/ngi-nix/ngipkgs/pull/507 for an explicit implementation of that notion (where we call applications "projects", but that will likely change).
+```suggestion
+  system.services.my-service-instance = {
+    imports = [ pkgs.some-application.services.some-service-module ];
+```
 
-Yes, it's not strictly required to make sense, but it would help a lot.
+Without a proper introduction it's really really hard to make sense of the examples, and where values come from; which are arbitrary, which are conventional, which are hard-coded into some part of the framework.

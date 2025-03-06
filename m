@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "xdinterface" <xdinterface@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goflow2: 2.2.1 -> 2.2.2
-Date: Thu, 06 Mar 2025 21:36:04 +0000
-Message-ID: <387518.merged.1741296964@nixpkgs.nixlore.dev>
-In-Reply-To: <387518@nixpkgs.nixlore.dev>
-References: <387518@nixpkgs.nixlore.dev>
+Subject: Re: angular-language-server: collision with typescript
+Date: Thu, 06 Mar 2025 21:47:21 +0000
+Message-ID: <387400.c2705015694@nixpkgs.nixlore.dev>
+In-Reply-To: <387400@nixpkgs.nixlore.dev>
+References: <387400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387518
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387400#issuecomment-2705015694
+X-GitHub-Login: xdinterface
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3c6270310920a1daa4e391aa508a2b5aeb38a3e.
+> > > Typescript isn't the kind of thing that goes in your system packages. Look into https://nix.dev/tutorials/first-steps/declarative-shell per project.
+> > 
+> > 
+> > Nix packages should generally not have the license present at root.
+> 
+> While that is true, again, typescript doesn't go in one's config. That would avoid this becoming a blocking issue in the first place.
+
+I see your point about nix-shells being good practice, but I still think properly packaged Nix modules shouldn't collide regardless of how they're installed.

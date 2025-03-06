@@ -1,58 +1,172 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] hydrus: 609 -> 612, move to by-name, fix on darwin
-Date: Thu, 06 Mar 2025 09:41:45 +0000
-Message-ID: <387547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] hydrus: format
+Date: Thu, 06 Mar 2025 09:41:46 +0000
+Message-ID: <387547.patch.a775105c5fa4@nixpkgs.nixlore.dev>
+In-Reply-To: <387547@nixpkgs.nixlore.dev>
+References: <387547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387547/commits/a775105c5fa4e0a073569789ea295aac3fbb6a8e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **hydrus: format**
-- **hydrus: move to by-name**
-- **hydrus: cleanup**
-- **hydrus: 609 -> 612**
-- **hydrus: disable tests on darwin**
-- **miniupnpc: fix on darwin**
-- **bitcoin: add __darwinAllowNetworking to fix build in sandbox**
-- **bitcoin: modernize**
-
-Changelog: https://github.com/hydrusnetwork/hydrus/releases/tag/v612
-
-cc @dali99 @evanjs
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/hydrus/default.nix | 117 ++++++++++--------
+ 1 file changed, 67 insertions(+), 50 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387547
-base-commit: b18dc74d13e4cb727778eddf9a89f3f55d189fa0
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index b9988cb4b0b5..51bcfadb4151 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -1,16 +1,17 @@
+-{ lib
+-, fetchFromGitHub
+-, wrapQtAppsHook
+-, miniupnpc
+-, ffmpeg
+-, enableSwftools ? false
+-, swftools
+-, python3Packages
+-, pythonOlder
+-, qtbase
+-, qtcharts
+-, makeDesktopItem
+-, copyDesktopItems
++{
++  lib,
++  fetchFromGitHub,
++  wrapQtAppsHook,
++  miniupnpc,
++  ffmpeg,
++  enableSwftools ? false,
++  swftools,
++  python3Packages,
++  pythonOlder,
++  qtbase,
++  qtcharts,
++  makeDesktopItem,
++  copyDesktopItems,
+ }:
+ 
+ python3Packages.buildPythonPackage rec {
+@@ -45,11 +46,13 @@ python3Packages.buildPythonPackage rec {
+       comment = meta.description;
+       terminal = false;
+       type = "Application";
+-      categories = [ "FileTools" "Utility" ];
++      categories = [
++        "FileTools"
++        "Utility"
++      ];
+     })
+   ];
+ 
+-
+   propagatedBuildInputs = with python3Packages; [
+     beautifulsoup4
+     cbor2
+@@ -87,39 +90,45 @@ python3Packages.buildPythonPackage rec {
+     httmock
+   ];
+ 
+-  outputs = [ "out" "doc" ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    # Move the hydrus module and related directories
+-    mkdir -p $out/${python3Packages.python.sitePackages}
+-    mv {hydrus,static,db} $out/${python3Packages.python.sitePackages}
+-    # Fix random files being marked with execute permissions
+-    chmod -x $out/${python3Packages.python.sitePackages}/static/*.{png,svg,ico}
+-    # Build docs
+-    mkdocs build -d help
+-    mkdir -p $doc/share/doc
+-    mv help $doc/share/doc/hydrus
+-
+-    # install the hydrus binaries
+-    mkdir -p $out/bin
+-    install -m0755 hydrus_server.py $out/bin/hydrus-server
+-    install -m0755 hydrus_client.py $out/bin/hydrus-client
+-    install -m0755 hydrus_test.py $out/bin/hydrus-test
+-
+-    # desktop item
+-    mkdir -p "$out/share/icons/hicolor/scalable/apps"
+-    ln -s "$doc/share/doc/hydrus/assets/hydrus-white.svg" "$out/share/icons/hicolor/scalable/apps/hydrus-client.svg"
+-  '' + lib.optionalString enableSwftools ''
+-    mkdir -p $out/${python3Packages.python.sitePackages}/bin
+-    # swfrender seems to have to be called sfwrender_linux
+-    # not sure if it can be loaded through PATH, but this is simpler
+-    # $out/python3Packages.python.sitePackages/bin is correct NOT .../hydrus/bin
+-    ln -s ${swftools}/bin/swfrender $out/${python3Packages.python.sitePackages}/bin/swfrender_linux
+-  '' + ''
+-    runHook postInstall
+-  '';
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  installPhase =
++    ''
++      runHook preInstall
++
++      # Move the hydrus module and related directories
++      mkdir -p $out/${python3Packages.python.sitePackages}
++      mv {hydrus,static,db} $out/${python3Packages.python.sitePackages}
++      # Fix random files being marked with execute permissions
++      chmod -x $out/${python3Packages.python.sitePackages}/static/*.{png,svg,ico}
++      # Build docs
++      mkdocs build -d help
++      mkdir -p $doc/share/doc
++      mv help $doc/share/doc/hydrus
++
++      # install the hydrus binaries
++      mkdir -p $out/bin
++      install -m0755 hydrus_server.py $out/bin/hydrus-server
++      install -m0755 hydrus_client.py $out/bin/hydrus-client
++      install -m0755 hydrus_test.py $out/bin/hydrus-test
++
++      # desktop item
++      mkdir -p "$out/share/icons/hicolor/scalable/apps"
++      ln -s "$doc/share/doc/hydrus/assets/hydrus-white.svg" "$out/share/icons/hicolor/scalable/apps/hydrus-client.svg"
++    ''
++    + lib.optionalString enableSwftools ''
++      mkdir -p $out/${python3Packages.python.sitePackages}/bin
++      # swfrender seems to have to be called sfwrender_linux
++      # not sure if it can be loaded through PATH, but this is simpler
++      # $out/python3Packages.python.sitePackages/bin is correct NOT .../hydrus/bin
++      ln -s ${swftools}/bin/swfrender $out/${python3Packages.python.sitePackages}/bin/swfrender_linux
++    ''
++    + ''
++      runHook postInstall
++    '';
+ 
+   checkPhase = ''
+     runHook preCheck
+@@ -134,13 +143,21 @@ python3Packages.buildPythonPackage rec {
+   dontWrapQtApps = true;
+   preFixup = ''
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-    makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ ffmpeg miniupnpc ]})
++    makeWrapperArgs+=(--prefix PATH : ${
++      lib.makeBinPath [
++        ffmpeg
++        miniupnpc
++      ]
++    })
+   '';
+ 
+   meta = with lib; {
+     description = "Danbooru-like image tagging and searching system for the desktop";
+     license = licenses.wtfpl;
+     homepage = "https://hydrusnetwork.github.io/hydrus/";
+-    maintainers = with maintainers; [ dandellion evanjs ];
++    maintainers = with maintainers; [
++      dandellion
++      evanjs
++    ];
+   };
+ }

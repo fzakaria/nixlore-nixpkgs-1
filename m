@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.langchain-openai: 0.3.5 -> 0.3.7
-Date: Thu, 06 Mar 2025 23:03:10 +0000
-Message-ID: <387753.patch.95a0aaa84ac4@nixpkgs.nixlore.dev>
-In-Reply-To: <387753@nixpkgs.nixlore.dev>
-References: <387753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: 0.176.1 -> 0.176.2
+Date: Thu, 06 Mar 2025 23:04:30 +0000
+Message-ID: <387735.c2705134692@nixpkgs.nixlore.dev>
+In-Reply-To: <387735@nixpkgs.nixlore.dev>
+References: <387735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387753/commits/95a0aaa84ac4a6ee264398b793a8daef31b5379d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387735#issuecomment-2705134692
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-aws/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index 99eed8ee5680..3fcf0d9deaa2 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-aws";
--  version = "0.2.11";
-+  version = "0.2.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387735`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

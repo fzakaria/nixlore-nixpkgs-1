@@ -1,39 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: 10.5.2 -> 10.6.1
-Date: Thu, 06 Mar 2025 21:21:22 +0000
-Message-ID: <387640.c2704968729@nixpkgs.nixlore.dev>
-In-Reply-To: <387640@nixpkgs.nixlore.dev>
-References: <387640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 21:21:36 +0000
+Message-ID: <387712.c2704969174@nixpkgs.nixlore.dev>
+In-Reply-To: <387712@nixpkgs.nixlore.dev>
+References: <387712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387640#issuecomment-2704968729
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387712#issuecomment-2704969174
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`youtube-music` is failing after this bump, I've had similar errors when trying to use pnpm 10 for `n8n` but didn't have time to research it:
-```
-youtube-music> Installing dependencies 
-youtube-music>  ERR_PNPM_LOCKFILE_CONFIG_MISMATCH  Cannot proceed with the frozen installation. The current "patchedDependencies" configuration doesn't match the value found in the lockfile
-youtube-music>                                      
-youtube-music> Update your lockfile using "pnpm install --no-frozen-lockfile" 
-```
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387640`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- youtube-music
-
-  :white_check_mark: 3 packages built:
-
-- aonsoku
-- authelia
-- pnpm (pnpm_10)
+I have great news about which branch this already targets!

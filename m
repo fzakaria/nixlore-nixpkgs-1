@@ -1,46 +1,47 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] cosmic-files: add updateScript
-Date: Thu, 06 Mar 2025 00:27:31 +0000
-Message-ID: <387450.patch.142bf12d1eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] cosmic-files: 1.0.0-alpha.1 -> 1.0.0-alpha.6
+Date: Thu, 06 Mar 2025 00:27:32 +0000
+Message-ID: <387450.patch.6feab6229d3b@nixpkgs.nixlore.dev>
 In-Reply-To: <387450@nixpkgs.nixlore.dev>
 References: <387450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387450/commits/142bf12d1eaffcaa98aded54326d602ab564b30c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387450/commits/6feab6229d3bd6c076c0fb856d8eabf86f081c2b
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-files/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/co/cosmic-files/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-index 35c866575a61..70a4bb35535f 100644
+index 70a4bb35535f..bc818f6625c6 100644
 --- a/pkgs/by-name/co/cosmic-files/package.nix
 +++ b/pkgs/by-name/co/cosmic-files/package.nix
-@@ -6,6 +6,7 @@
-   just,
-   libcosmicAppHook,
-   glib,
-+  nix-update-script,
- }:
+@@ -11,20 +11,20 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -46,6 +47,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-files"
-   ];
+   pname = "cosmic-files";
+-  version = "1.0.0-alpha.1";
++  version = "1.0.0-alpha.6";
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version"
-+      "unstable"
-+      "--version-regex"
-+      "epoch-(.*)"
-+    ];
-+  };
-+
-   meta = {
-     homepage = "https://github.com/pop-os/cosmic-files";
-     description = "File Manager for the COSMIC Desktop Environment";
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-files";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-UwQwZRzOyMvLRRmU2noxGrqblezkR8J2PNMVoyG0M0w=";
++    hash = "sha256-i1CVhfieexeiKPwp0y29QyrKspzEFkp1+zwIaM9D/Qc=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-me/U4LtnvYtf77qxF2Z1ncHRVOLp3inDVlwnCjwlj08=";
++  cargoHash = "sha256-I5WRuEogMwa0dB6wxhWDxivqhCdUugvsPrwUvjjDnt8=";
+ 
+   env = {
+-    VERGEN_GIT_COMMIT_DATE = "2024-08-05";
++    VERGEN_GIT_COMMIT_DATE = "2025-02-21";
+     VERGEN_GIT_SHA = finalAttrs.src.tag;
+   };
+ 

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages.dask: 2025.1.0 -> 2025.2.0
-Date: Thu, 06 Mar 2025 16:57:47 +0000
-Message-ID: <381896.rc1983734679@nixpkgs.nixlore.dev>
-In-Reply-To: <381896.patch.132d8ac65cce@nixpkgs.nixlore.dev>
-References: <381896@nixpkgs.nixlore.dev> <381896.patch.132d8ac65cce@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 17:04:22 +0000
+Message-ID: <381896.rc1983744483@nixpkgs.nixlore.dev>
+In-Reply-To: <381896.rc1983734679@nixpkgs.nixlore.dev>
+References: <381896@nixpkgs.nixlore.dev> <381896.rc1983734679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381896#discussion_r1983734679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381896#discussion_r1983744483
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      # without being caught by the `-W ignore::FutureWarning` flag above.
 > +      "test_1d_slice_reductions"
 
-That is a pretty long list
+yes :/ 
+`doCheck = false`?

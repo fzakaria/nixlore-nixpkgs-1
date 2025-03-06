@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: 3.2.6 -> 3.2.8
-Date: Thu, 06 Mar 2025 17:45:39 +0000
-Message-ID: <387641.r2665211793@nixpkgs.nixlore.dev>
-In-Reply-To: <387641@nixpkgs.nixlore.dev>
-References: <387641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pprof: 0-unstable-2024-09-25 -> 0-unstable-2025-03-02
+Date: Thu, 06 Mar 2025 17:46:36 +0000
+Message-ID: <387655.rc1983808377@nixpkgs.nixlore.dev>
+In-Reply-To: <387655.patch.16dee171ff68@nixpkgs.nixlore.dev>
+References: <387655@nixpkgs.nixlore.dev> <387655.patch.16dee171ff68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387641#pullrequestreview-2665211793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387655#discussion_r1983808377
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pp/pprof/package.nix b/pkgs/by-name/pp/pprof/package.nix
+> @@ -2,19 +2,26 @@
+> [...]
+> +    hash = "sha256-pvjKxBHIL1wq24Hsq3UOtYh+MEH4G1dOSz4lEyiTPRc=";
+>    };
+>  
+> +  buildInputs = [
+> +    libllvm
+> +  ];
+> +
+> +  nativeCheckInputs = buildInputs;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+That seems off. What was the error you got before this change?

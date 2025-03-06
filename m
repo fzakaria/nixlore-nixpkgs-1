@@ -1,121 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gymnasium: 1.1.0 -> 1.1.1
-Date: Thu, 06 Mar 2025 17:32:30 +0000
-Message-ID: <387631.c2704508710@nixpkgs.nixlore.dev>
-In-Reply-To: <387631@nixpkgs.nixlore.dev>
-References: <387631@nixpkgs.nixlore.dev>
+Subject: Re: Package request: copasi
+Date: Thu, 06 Mar 2025 17:33:12 +0000
+Message-ID: <387624.c2704510265@nixpkgs.nixlore.dev>
+In-Reply-To: <387624@nixpkgs.nixlore.dev>
+References: <387624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387631#issuecomment-2704508710
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387624#issuecomment-2704510265
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It makes sense. Thank you for sharing it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+so far copasi exe worked in wine.
 
-Command: `nixpkgs-review pr 387631`
+Apart from packaging, you did not try to run tar extract file itself?
+You got same qt xcb error?
 
----
-### `x86_64-linux`
+On Thu, 6 Mar 2025, 21:33 Matthieu Coudron, ***@***.***>
+wrote:
 
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  :white_check_mark: 16 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  :white_check_mark: 16 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 20 packages built:
-
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.minari
-- python313Packages.minari.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
+> I gave up on packaging it. I still would like to run it but packaging it
+> seemed more involving than what I was used to. The copasi team was
+> definitely helpful and reactive so if anyone is motivated that could be an
+> additional motivation.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/387624#issuecomment-2704274801>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/A34ZJ7IUT4EAHCMCA57XAI32TBWTRAVCNFSM6AAAAABYPAFNFGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDOMBUGI3TIOBQGE>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+> [image: teto]*teto* left a comment (NixOS/nixpkgs#387624)
+> <https://github.com/NixOS/nixpkgs/issues/387624#issuecomment-2704274801>
+>
+> I gave up on packaging it. I still would like to run it but packaging it
+> seemed more involving than what I was used to. The copasi team was
+> definitely helpful and reactive so if anyone is motivated that could be an
+> additional motivation.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/387624#issuecomment-2704274801>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/A34ZJ7IUT4EAHCMCA57XAI32TBWTRAVCNFSM6AAAAABYPAFNFGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDOMBUGI3TIOBQGE>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>

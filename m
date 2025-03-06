@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ngx file permissions seem to be wrong
-Date: Thu, 27 Feb 2025 20:57:39 +0000
-Message-ID: <343961.closed.1740689859@nixpkgs.nixlore.dev>
-In-Reply-To: <343961@nixpkgs.nixlore.dev>
-References: <343961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-sessionx: init at 0-unstable-2024-09-22
+Date: Thu, 06 Mar 2025 12:47:03 +0000
+Message-ID: <343755.merged.1741265223@nixpkgs.nixlore.dev>
+In-Reply-To: <343755@nixpkgs.nixlore.dev>
+References: <343755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343755
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 48023746d2fd507e05b94c8ec70bdc8568df5fa6.

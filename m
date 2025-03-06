@@ -1,50 +1,81 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vencord: 1.11.5 -> 1.11.6
-Date: Thu, 06 Mar 2025 19:59:57 +0000
-Message-ID: <387708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vencord: 1.11.5 -> 1.11.6
+Date: Thu, 06 Mar 2025 19:59:58 +0000
+Message-ID: <387708.patch.2bf303a70a9c@nixpkgs.nixlore.dev>
+In-Reply-To: <387708@nixpkgs.nixlore.dev>
+References: <387708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387708/commits/2bf303a70a9ce39d2ae1e4addac6a4c7176c71f8
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Things done
 
 Diff: https://github.com/Vendicated/Vencord/compare/v1.11.5...v1.11.6
 
 Temporarily add `pnpm_10-4` to fix deps issue until a newer `pnpm` comes
 out
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Scar Vorrix <scarlemmhd@gmail.com>
 ---
+ pkgs/by-name/ve/vencord/package.nix | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387708
-base-commit: 2fa2e9a3aa73f4f9f2884410996c6db949361550
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 628247ff043b..0bfc62b61a4b 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -7,32 +7,45 @@
+   lib,
+   nix-update,
+   nodejs,
+-  pnpm_9,
++  pnpm,
++  fetchurl,
+   stdenv,
+   writeShellScript,
+   buildWebExtension ? false,
+ }:
++let
++  # Credit to: @ScarsTRF (https://github.com/ScarsTRF/nixcord/blob/652dc8067b8004517ea43ebcc8d93a64f95d4327/vencord.nix#L28-L37)
++  # Due to pnpm package 10.5.2 there is a issue when building.
++  # Substituting pnpm with version 10.4.1 fixes this issue.
++  # This should be fixed in a newer version of pnpm.
++  pnpm_10-4 = pnpm.overrideAttrs (oldAttrs: {
++    version = "10.4.1";
++    src = fetchurl {
++      url = "https://registry.npmjs.org/pnpm/-/pnpm-10.4.1.tgz";
++      sha256 = "sha256-S3Aoh5hplZM9QwCDawTW0CpDvHK1Lk9+k6TKYIuVkZc=";
++    };
++  });
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.11.5";
++  version = "1.11.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-hdlFL95DFVeUs08/wg6EA5CfV6KeUGaS9kcLGRMyNgY=";
++    hash = "sha256-8KAt7yFGT/DBlg2VJ7ejsOJ67Sp5cuuaKEWK3+VpL4E=";
+   };
+ 
+-  pnpmDeps = pnpm_9.fetchDeps {
++  pnpmDeps = pnpm_10-4.fetchDeps {
+     inherit (finalAttrs) pname src;
+-
+-    hash = "sha256-0afgeJkK0OQWoqF0b8pHPMsiTKox84YmwBhtNWGyVAg=";
++    hash = "sha256-g9BSVUKpn74D9eIDj/lS1Y6w/+AnhCw++st4s4REn+A=";
+   };
+ 
+   nativeBuildInputs = [
+     git
+     nodejs
+-    pnpm_9.configHook
++    pnpm_10-4.configHook
+   ];
+ 
+   env = {

@@ -1,13 +1,13 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] protobuf3_20: remove
-Date: Wed, 05 Mar 2025 04:26:42 +0000
-Message-ID: <334067.rc1980668678@nixpkgs.nixlore.dev>
-In-Reply-To: <334067.patch.23d2b40cae5f@nixpkgs.nixlore.dev>
-References: <334067@nixpkgs.nixlore.dev> <334067.patch.23d2b40cae5f@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 03:22:58 +0000
+Message-ID: <334067.rc1982629058@nixpkgs.nixlore.dev>
+In-Reply-To: <334067.rc1980668678@nixpkgs.nixlore.dev>
+References: <334067@nixpkgs.nixlore.dev> <334067.rc1980668678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334067#discussion_r1980668678
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334067#discussion_r1982629058
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  # Protobuf 3.x
 > -  protobuf3 = callPackage ../development/python-modules/protobuf/3.nix {
 
-Did you mean to leave the file for the python derivation here? It seems to be unused now.
+Nice catch. Since https://github.com/NixOS/nixpkgs/pull/355381 will revert this, I think we can leave it as is.

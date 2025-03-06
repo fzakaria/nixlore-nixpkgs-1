@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages.dask: 2025.1.0 -> 2025.2.0
-Date: Thu, 06 Mar 2025 17:54:40 +0000
-Message-ID: <381896.rc1983819204@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 22:19:24 +0000
+Message-ID: <381896.rc1984128838@nixpkgs.nixlore.dev>
 In-Reply-To: <381896.rc1983734679@nixpkgs.nixlore.dev>
 References: <381896@nixpkgs.nixlore.dev> <381896.rc1983734679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381896#discussion_r1983819204
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381896#discussion_r1984128838
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # without being caught by the `-W ignore::FutureWarning` flag above.
 > +      "test_1d_slice_reductions"
 
-Are the failures clustered in files? If so we could just ignore those.
+Unfortunately no...

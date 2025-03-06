@@ -1,31 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] misskey: avoid using finalAttrs.pname
-Date: Thu, 06 Mar 2025 20:52:08 +0000
-Message-ID: <387725.patch.38db49a5df45@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] tart: avoid using finalAttrs.pname
+Date: Thu, 06 Mar 2025 20:52:09 +0000
+Message-ID: <387725.patch.bab5d497b63b@nixpkgs.nixlore.dev>
 In-Reply-To: <387725@nixpkgs.nixlore.dev>
 References: <387725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387725/commits/38db49a5df45c9e73d308fd1b64fe929295abcc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387725/commits/bab5d497b63b0a47d728ba526ba490ec2f62ca41
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/misskey/package.nix | 2 +-
+ pkgs/by-name/ta/tart/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mi/misskey/package.nix b/pkgs/by-name/mi/misskey/package.nix
-index 834379305028..df5907190c31 100644
---- a/pkgs/by-name/mi/misskey/package.nix
-+++ b/pkgs/by-name/mi/misskey/package.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchFromGitHub {
-     owner = "misskey-dev";
--    repo = finalAttrs.pname;
-+    repo = "misskey";
-     rev = finalAttrs.version;
-     hash = "sha256-uei5Ojx39kCbS8DCjHZ5PoEAsqJ5vC6SsFqIEIJ16n8=";
-     fetchSubmodules = true;
+diff --git a/pkgs/by-name/ta/tart/package.nix b/pkgs/by-name/ta/tart/package.nix
+index 2d0fc60ad3ab..7f1b68712fbc 100644
+--- a/pkgs/by-name/ta/tart/package.nix
++++ b/pkgs/by-name/ta/tart/package.nix
+@@ -45,7 +45,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       emilytrau
+       aduh95
+     ];
+-    mainProgram = finalAttrs.pname;
++    mainProgram = "tart";
+     platforms = [
+       "aarch64-darwin"
+       "x86_64-darwin"

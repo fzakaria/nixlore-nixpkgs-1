@@ -1,24 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] hydrus: 609 -> 612, move to by-name, fix on darwin
-Date: Thu, 06 Mar 2025 22:38:30 +0000
-Message-ID: <387547.rc1984145608@nixpkgs.nixlore.dev>
-In-Reply-To: <387547.rc1984104178@nixpkgs.nixlore.dev>
-References: <387547@nixpkgs.nixlore.dev> <387547.rc1984104178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 22:40:01 +0000
+Message-ID: <387520.rc1984146947@nixpkgs.nixlore.dev>
+In-Reply-To: <387520.rc1983085232@nixpkgs.nixlore.dev>
+References: <387520@nixpkgs.nixlore.dev> <387520.rc1983085232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387547#discussion_r1984145608
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387520#discussion_r1984146947
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
-> @@ -0,0 +1,172 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  python3Packages,
-> +  fetchFromGitHub,
-> +  libsForQt5,
+> diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+> @@ -135,6 +147,14 @@ stdenv.mkDerivation rec {
+>      ++ lib.optionals stdenv.hostPlatform.isILP32 [
+>        "-DNS_PTR_LE_32=1" # See RNG_RandomUpdate() in drdbg.c
+>      ]
+> +    ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+> +      "-D_XOPEN_SOURCE=700"
+> +      "-D__BSD_VISIBLE"
+> +      # uses compiler intrinsics
+> +      "-mavx2"
 
-Indeed, good catch! Should be fixed now.
+No, there are runtime checks for cpu feature bits.

@@ -1,86 +1,47 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openloco: 24.04 -> 25.02
-Date: Thu, 06 Mar 2025 11:12:16 +0000
-Message-ID: <387567.patch.5aec1f3f7b68@nixpkgs.nixlore.dev>
-In-Reply-To: <387567@nixpkgs.nixlore.dev>
-References: <387567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.simpleeval: refactor
+Date: Thu, 06 Mar 2025 11:12:53 +0000
+Message-ID: <387568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387567/commits/5aec1f3f7b688a417537aa149941748e0e5cb25c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387568
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openloco/default.nix | 32 +++++++++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 5 deletions(-)
+Closes #387560
 
-diff --git a/pkgs/games/openloco/default.nix b/pkgs/games/openloco/default.nix
-index 00c281ca4630..09febb495f3f 100644
---- a/pkgs/games/openloco/default.nix
-+++ b/pkgs/games/openloco/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchurl,
-   SDL2,
-   cmake,
-   libpng,
-@@ -11,22 +12,42 @@
-   yaml-cpp,
-   fmt,
- }:
-+let
-+  sfl-src = fetchFromGitHub {
-+    owner = "slavenf";
-+    repo = "sfl-library";
-+    tag = "1.9.0";
-+    hash = "sha256-Udry/Y753l274PU6RvpPgkIr85wSCnz3mLQ0xzerUAc=";
-+  };
-+
-+  openloco-objects = fetchurl {
-+    url = "https://github.com/OpenLoco/OpenGraphics/releases/download/v0.1.1/objects.zip";
-+    sha256 = "e75ad13a8e8d58458e0c54e5ce62902a073d7bb025ef8fb97cb56108ff7c57c3";
-+  };
- 
-+in
- stdenv.mkDerivation rec {
-   pname = "openloco";
--  version = "24.04";
-+  version = "25.02";
- 
-   src = fetchFromGitHub {
-     owner = "OpenLoco";
-     repo = "OpenLoco";
--    rev = "v${version}";
--    hash = "sha256-LyA1Wl2xto05DUp3kuWEQo7Hbk8PAy990PC7bLeBFto=";
-+    tag = "v${version}";
-+    hash = "sha256-RsiEYBNx+Lf7OyyyCShQmgtwBuxDrZkRCYCbMmZ8ZMM=";
-   };
- 
--  # the upstream build process determines the version tag from git; since we
--  # are not using a git checkout, we patch it manually
-   postPatch = ''
-+    # the upstream build process determines the version tag from git; since we
-+    # are not using a git checkout, we patch it manually
-     sed -i '/#define NAME "OpenLoco"/a#define OPENLOCO_VERSION_TAG "${version}"' src/OpenLoco/src/Version.cpp
-+
-+    # prefetch sfl header sources
-+    grep -q 'GIT_TAG \+${sfl-src.tag}' thirdparty/CMakeLists.txt
-+    sed -i 's#GIT_REPOSITORY \+https://github.com/slavenf/sfl-library#SOURCE_DIR ${sfl-src}#' thirdparty/CMakeLists.txt
-+
-+    # prefetch openloco-objects
-+    sed -i 's#URL \+${openloco-objects.url}#URL ${openloco-objects}#' CMakeLists.txt
-   '';
- 
-   NIX_CFLAGS_COMPILE = "-Wno-error=null-dereference";
-@@ -39,6 +60,7 @@ stdenv.mkDerivation rec {
-     cmake
-     pkg-config
-   ];
-+
-   buildInputs = [
-     SDL2
-     libpng
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387568
+base-commit: 0fa90d642277de2c67e93204cc5870aba8af5878

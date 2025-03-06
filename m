@@ -1,28 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/crowdsec: init
-Date: Thu, 06 Mar 2025 20:49:46 +0000
-Message-ID: <387625.rc1984030829@nixpkgs.nixlore.dev>
-In-Reply-To: <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
-References: <387625@nixpkgs.nixlore.dev> <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantata: 2.5.0 -> 3.3.1
+Date: Thu, 06 Mar 2025 20:51:22 +0000
+Message-ID: <387720.c2704912507@nixpkgs.nixlore.dev>
+In-Reply-To: <387720@nixpkgs.nixlore.dev>
+References: <387720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1984030829
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387720#issuecomment-2704912507
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -0,0 +1,841 @@
-> [...]
-> +        extraGroups = [ "systemd-journal" ];
-> +      };
-> +
-> +      users.groups.${cfg.group} = lib.mapAttrs (name: lib.mkDefault) { };
-> +    };
-> +
-> +  meta = {
-> +    maintainers = with lib.maintainers; [ m0ustach3 ];
+I didn't know about https://github.com/NixOS/nixpkgs/pull/373837 or https://github.com/NixOS/nixpkgs/pull/373837 and I'm not even sure where the latter disappeared to... But my pull requests enables libvlc by default, adds the additional gstreamer plugins required and doesn't touch the original taglib (instead, it only adds a separate taglib-2 package so tree-wide rebuilds shouldn't be necessary if that was the issue) so I'm partial to mine regardless.
 
-I'm happy to be added `jk` or maybe throw all crowdsec maintainers on there? :shrug: It does pose very little value without being used via a module.
-(apologies for not adding one since packaging crowdsec, been busy)
+Sorry if stepping on any toes...
+
+Regards

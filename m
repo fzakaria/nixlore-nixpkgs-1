@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] umurmur: add patch that fixes the crash
-Date: Thu, 06 Mar 2025 15:08:42 +0000
-Message-ID: <387384.rc1983532526@nixpkgs.nixlore.dev>
-In-Reply-To: <387384.patch.45356cfc345c@nixpkgs.nixlore.dev>
-References: <387384@nixpkgs.nixlore.dev> <387384.patch.45356cfc345c@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 15:11:14 +0000
+Message-ID: <387384.rc1983537190@nixpkgs.nixlore.dev>
+In-Reply-To: <387384.rc1983532526@nixpkgs.nixlore.dev>
+References: <387384@nixpkgs.nixlore.dev> <387384.rc1983532526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387384#discussion_r1983532526
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387384#discussion_r1983537190
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    (fetchpatch {
 
-```suggestion
-    # https://github.com/umurmur/umurmur/issues/175
-    (fetchpatch {
-```
+added

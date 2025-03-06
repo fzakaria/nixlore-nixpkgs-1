@@ -1,17 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinotify-kqueue: 20180201 -> 20240724
-Date: Thu, 06 Mar 2025 10:35:24 +0000
-Message-ID: <387512.r2664034711@nixpkgs.nixlore.dev>
-In-Reply-To: <387512@nixpkgs.nixlore.dev>
-References: <387512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libid3tag: fix build for FreeBSD
+Date: Thu, 06 Mar 2025 10:36:39 +0000
+Message-ID: <387510.rc1983112920@nixpkgs.nixlore.dev>
+In-Reply-To: <387510.patch.022c6408d291@nixpkgs.nixlore.dev>
+References: <387510@nixpkgs.nixlore.dev> <387510.patch.022c6408d291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387512#pullrequestreview-2664034711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387510#discussion_r1983112920
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libid3tag/package.nix b/pkgs/by-name/li/libid3tag/package.nix
+> @@ -23,6 +23,12 @@ stdenv.mkDerivation rec {
+>      ./CVE-2017-11550-and-CVE-2017-11551.patch
+>    ];
+>  
+> +  # this can be removed when upstream autoreconfs itself
+> +  # since it's broken for FreeBSD and autoreconfHook doesn't work
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Calling plain autoreconf also doesn't work?

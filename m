@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonplus: 0.4.24 -> 0.4.25
-Date: Thu, 06 Mar 2025 02:49:22 +0000
-Message-ID: <387480.patch.62f7eee1b192@nixpkgs.nixlore.dev>
-In-Reply-To: <387480@nixpkgs.nixlore.dev>
-References: <387480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apio-udev-rules: init at 0.9.5
+Date: Thu, 06 Mar 2025 02:51:53 +0000
+Message-ID: <387452.rc1982607550@nixpkgs.nixlore.dev>
+In-Reply-To: <387452.patch.16b7eee5f05d@nixpkgs.nixlore.dev>
+References: <387452@nixpkgs.nixlore.dev> <387452.patch.16b7eee5f05d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387480/commits/62f7eee1b192faf04c9bda176121e2b09dbc980f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387452#discussion_r1982607550
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protonplus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ap/apio-udev-rules/package.nix b/pkgs/by-name/ap/apio-udev-rules/package.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/by-name/pr/protonplus/package.nix b/pkgs/by-name/pr/protonplus/package.nix
-index 352fb91dfb21..08abda07893b 100644
---- a/pkgs/by-name/pr/protonplus/package.nix
-+++ b/pkgs/by-name/pr/protonplus/package.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "protonplus";
--  version = "0.4.24";
-+  version = "0.4.25";
- 
-   src = fetchFromGitHub {
-     owner = "Vysp3r";
-     repo = "protonplus";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nmwdXcd5V8gbq96Cen5494429JvKXgYBuQgCgMrhuWk=";
-+    hash = "sha256-IDEJ1/53fVq8FA58e3Fk/SPD8+xtXWLQr5IgNiim1jk=";
-   };
- 
-   nativeBuildInputs = [
+Please use the new finalattrs pattern.

@@ -1,27 +1,22 @@
-From: "Guno327" <Guno327@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiled-exchange-2: init at 0.9.4
-Date: Wed, 05 Mar 2025 00:55:42 +0000
-Message-ID: <378980.rc1980493062@nixpkgs.nixlore.dev>
-In-Reply-To: <378980.rc1965902943@nixpkgs.nixlore.dev>
-References: <378980@nixpkgs.nixlore.dev> <378980.rc1965902943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-alertmanager: init module
+Date: Thu, 06 Mar 2025 00:41:02 +0000
+Message-ID: <378966.rc1982385104@nixpkgs.nixlore.dev>
+In-Reply-To: <378966.patch.4d68e0da82ce@nixpkgs.nixlore.dev>
+References: <378966@nixpkgs.nixlore.dev> <378966.patch.4d68e0da82ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378980#discussion_r1980493062
-X-GitHub-Login: Guno327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378966#discussion_r1982385104
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exiled-exchange-2/package.nix b/pkgs/by-name/ex/exiled-exchange-2/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  };
-> +
-> +  desktopItem = makeDesktopItem {
-> +    name = "exiled-exchange-2";
-> +    exec = "exiled-exchange-2";
-> +    icon = "exiled-exchange-2";
-> +    type = "Application";
-> +    comment = "Path of Exile 2 overlay program for price checking items, among many other loved features.";
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -592,6 +592,7 @@ in {
+>    mate-wayland = handleTest ./mate-wayland.nix {};
+>    matter-server = handleTest ./matter-server.nix {};
+>    matomo = runTest ./matomo.nix;
+> +  matrix-alertmanager = handleTest ./matrix/matrix-alertmanager.nix {};
 
-Matched meta description to desktop item description changes stated above.
+That should be using runTest which is a newer method and handleTest is kinda deprecated.

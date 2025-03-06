@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subxt: 0.39.0 -> 0.40.0
-Date: Thu, 06 Mar 2025 21:55:41 +0000
-Message-ID: <387622.merged.1741298141@nixpkgs.nixlore.dev>
-In-Reply-To: <387622@nixpkgs.nixlore.dev>
-References: <387622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skate: 1.0.0 -> 1.0.1
+Date: Thu, 06 Mar 2025 21:56:06 +0000
+Message-ID: <387621.r2665725453@nixpkgs.nixlore.dev>
+In-Reply-To: <387621@nixpkgs.nixlore.dev>
+References: <387621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387621#pullrequestreview-2665725453
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03ea096725f0238e1e0348b429446322f9913437.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

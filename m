@@ -1,23 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xvidcore: fix build for FreeBSD
-Date: Thu, 06 Mar 2025 21:10:56 +0000
-Message-ID: <387697.rc1984056141@nixpkgs.nixlore.dev>
-In-Reply-To: <387697.patch.aad641c836d7@nixpkgs.nixlore.dev>
-References: <387697@nixpkgs.nixlore.dev> <387697.patch.aad641c836d7@nixpkgs.nixlore.dev>
+Date: Thu, 06 Mar 2025 21:11:01 +0000
+Message-ID: <387697.r2665637129@nixpkgs.nixlore.dev>
+In-Reply-To: <387697@nixpkgs.nixlore.dev>
+References: <387697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387697#discussion_r1984056141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387697#pullrequestreview-2665637129
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xv/xvidcore/package.nix b/pkgs/by-name/xv/xvidcore/package.nix
-> @@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
->      [ ]
->      # Undocumented darwin hack (assembly is probably disabled due to an
->      # issue with nasm, however yasm is now used)
-> -    ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-macosx_module --disable-assembly";
-> +    ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-macosx_module"
+Approved.
 
-I personally believe that using the more explicit `lib.optionals` is better, but this is opinionated.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

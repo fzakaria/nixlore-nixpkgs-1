@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.commitizen: 4.2.2 -> 4.4.1
-Date: Thu, 06 Mar 2025 20:59:25 +0000
-Message-ID: <387728.patch.db29c8208801@nixpkgs.nixlore.dev>
-In-Reply-To: <387728@nixpkgs.nixlore.dev>
-References: <387728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/crowdsec: init
+Date: Thu, 06 Mar 2025 20:59:34 +0000
+Message-ID: <387625.rc1984041245@nixpkgs.nixlore.dev>
+In-Reply-To: <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
+References: <387625@nixpkgs.nixlore.dev> <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387728/commits/db29c8208801ef68b5ca1ec849a39b8450df3259
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1984041245
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/commitizen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -0,0 +1,841 @@
+> [...]
+> +          sudo_doas =
+> +            if config.security.doas.enable == true then "${pkgs.doas}/bin/doas" else "${pkgs.sudo}/bin/sudo";
+> +        in
+> +        {
+> +          crowdsec-update-hub = lib.mkIf (cfg.autoUpdateService) {
+> +            description = "Update the crowdsec hub index";
+> +            path = [ cscli ];
+> +            serviceConfig = with lib; {
 
-diff --git a/pkgs/development/python-modules/commitizen/default.nix b/pkgs/development/python-modules/commitizen/default.nix
-index 919d8ff0b29d..242d6cb855d2 100644
---- a/pkgs/development/python-modules/commitizen/default.nix
-+++ b/pkgs/development/python-modules/commitizen/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "commitizen";
--  version = "4.2.2";
-+  version = "4.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "commitizen-tools";
-     repo = "commitizen";
-     tag = "v${version}";
--    hash = "sha256-mdN9HTL3g59jdap1VU9pLFCHQowbHxZFaRLtiBiIIQI=";
-+    hash = "sha256-nKX5mMqcUcQfL0r0uVj2tFTW3qaSCx42roSV6qaf0yU=";
-   };
- 
-   pythonRelaxDeps = [
+Can probably drop the `with lib;` for clarity, either to use `lib.mkDefault` or to do `let inherit (lib) mkDefault; in`

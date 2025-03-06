@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-tauri: 2.2.7 -> 2.3.1
-Date: Thu, 06 Mar 2025 17:27:31 +0000
-Message-ID: <387659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-tauri: 2.2.7 -> 2.3.1
+Date: Thu, 06 Mar 2025 17:27:32 +0000
+Message-ID: <387659.patch.a0bba7bc236d@nixpkgs.nixlore.dev>
+In-Reply-To: <387659@nixpkgs.nixlore.dev>
+References: <387659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387659/commits/a0bba7bc236d0308df79e3ee87a0f6688be1b284
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,55 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/tauri-apps/tauri/compare/tauri-cli-v2.2.7...tauri-cli-v2.3.1
 
 Changelog: https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-tauri/package.nix  | 8 ++++----
+ pkgs/by-name/ca/cargo-tauri/test-app.nix | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387659
-base-commit: 242c2b2f4f8fededb716f9f1ba74ec8f7efac6e7
+diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+index ddd2f5bcb4f7..f6ba6386956c 100644
+--- a/pkgs/by-name/ca/cargo-tauri/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri/package.nix
+@@ -13,17 +13,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tauri";
+-  version = "2.2.7";
++  version = "2.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tauri-apps";
+     repo = "tauri";
+     tag = "tauri-cli-v${version}";
+-    hash = "sha256-BUZMIrPaeoYgmzzkPNEf83KjeiY9dlObivlC3jO5vIc=";
++    hash = "sha256-EQ/df2fPhB4j6HcBjnwwSES8l65QU0VUjkMJfDBh5MA=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-OhKp7fZjsVrB/ipvzFAei7kRqYgybrSm6uZRAnijKek=";
++  cargoHash = "sha256-d+d2QFZfGZ9n3wefxWaQC3ePmokAV5J5743jLYjfI2s=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Build smaller, faster, and more secure desktop applications with a web frontend";
+     homepage = "https://tauri.app/";
+-    changelog = "https://github.com/tauri-apps/tauri/releases/tag/tauri-v${version}";
++    changelog = "https://github.com/tauri-apps/tauri/releases/tag/${src.tag}";
+     license = with lib.licenses; [
+       asl20 # or
+       mit
+diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+index 083817e6959b..515b144643c4 100644
+--- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
++++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       ;
+ 
+-    hash = "sha256-zG4TmZlZ6oPvbDr3a8RlhM6ivtMG+vWox/OJETSUR2A=";
++    hash = "sha256-qomBrnpJeFuDr3Vz173uYrMxTvVgu/qJvMAOYII4smI=";
+   };
+ 
+   nativeBuildInputs = [

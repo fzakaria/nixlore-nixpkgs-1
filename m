@@ -1,47 +1,59 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.11] passepartui: 0.1.5 -> 0.1.7
-Date: Thu, 06 Mar 2025 17:52:18 +0000
-Message-ID: <387667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passepartui: 0.1.5 -> 0.1.7
+Date: Thu, 06 Mar 2025 17:52:19 +0000
+Message-ID: <387667.patch.233bab6d5f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <387667@nixpkgs.nixlore.dev>
+References: <387667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387667/commits/233bab6d5f7de03985f326cef65cf16cd7634fab
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/373864
+Diff: https://github.com/kardwen/passepartui/compare/v0.1.5...v0.1.7
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/kardwen/passepartui/releases/tag/v0.1.7
+(cherry picked from commit a14ef5f53f620cece65d40b2605bfab2bced6796)
 ---
+ pkgs/by-name/pa/passepartui/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387667
-base-commit: 0f9f812094a93db0183476427ad44aa377161585
+diff --git a/pkgs/by-name/pa/passepartui/package.nix b/pkgs/by-name/pa/passepartui/package.nix
+index 0beae15c4a6b..c09f14ed8352 100644
+--- a/pkgs/by-name/pa/passepartui/package.nix
++++ b/pkgs/by-name/pa/passepartui/package.nix
+@@ -1,22 +1,29 @@
+ {
+   lib,
+   fetchFromGitHub,
++  gpgme,
+   nix-update-script,
++  pkg-config,
+   rustPlatform,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "passepartui";
+-  version = "0.1.5";
++  version = "0.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "kardwen";
+     repo = "passepartui";
+     tag = "v${version}";
+-    hash = "sha256-/rYdOurPlpGKCMAXTAhoWRn4NU3usPpJmef3f8V8EQA=";
++    hash = "sha256-LV/2+oSGVBRrWaHP/u1PcCb1T6Nduna/lusakCZW+PM=";
+   };
+ 
+-  cargoHash = "sha256-8TmrsRbFC1TyoiUNVVTEdvDLj0BIJmqM00OoPLpaoFQ=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-JR5zOhYogBa+6xYYyc36n/x7f5JW1mnNi2cK5i9QMSM=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ gpgme ];
+ 
+   passthru = {
+     updateScript = nix-update-script { };

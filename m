@@ -1,18 +1,15 @@
-From: "xdinterface" <xdinterface@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: angular-language-server: collision with typescript
-Date: Thu, 06 Mar 2025 20:38:12 +0000
-Message-ID: <387400.c2704888842@nixpkgs.nixlore.dev>
-In-Reply-To: <387400@nixpkgs.nixlore.dev>
-References: <387400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcxxrt: 4.0.10-unstable-2024-10-30 -> 4.0.10-unstable-2025-02-25
+Date: Thu, 06 Mar 2025 20:39:00 +0000
+Message-ID: <387128.merged.1741293540@nixpkgs.nixlore.dev>
+In-Reply-To: <387128@nixpkgs.nixlore.dev>
+References: <387128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387400#issuecomment-2704888842
-X-GitHub-Login: xdinterface
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387128
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Typescript isn't the kind of thing that goes in your system packages. Look into https://nix.dev/tutorials/first-steps/declarative-shell per project.
-
-Nix packages should generally not have the license present at root. It should go in a directory like `$out/share/$name/` or similar, to avoid collision.
-This has nothing to do with shells.
+Merged into master as d46c9c53132d04f9766b288e3bb781156243a95f.

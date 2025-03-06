@@ -1,43 +1,49 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib.attrsets.filterAttrsRecursive: use lib.attrsets.recurse
-Date: Thu, 06 Mar 2025 23:45:32 +0000
-Message-ID: <387760.patch.59f6582dd679@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lib/tests: test filterAttrsRecursive example
+Date: Thu, 06 Mar 2025 23:45:33 +0000
+Message-ID: <387760.patch.e96ad1181a10@nixpkgs.nixlore.dev>
 In-Reply-To: <387760@nixpkgs.nixlore.dev>
 References: <387760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387760/commits/59f6582dd679a7aaddecdd1bfe7181260f56137f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387760/commits/e96ad1181a10b98d5fd058149729cf64f7a5131c
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/attrsets.nix | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
+ lib/tests/misc.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index e6ee272f1fb6..c700724b01b4 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -679,19 +679,7 @@ rec {
-     :::
-   */
-   filterAttrsRecursive =
--    pred:
--    set:
--    listToAttrs (
--      concatMap (name:
--        let v = set.${name}; in
--        if pred name v then [
--          (nameValuePair name (
--            if isAttrs v then filterAttrsRecursive pred v
--            else v
--          ))
--        ] else []
--      ) (attrNames set)
--    );
-+    pred: set: recurse (f: attrs: mapAttrs f (filterAttrs pred attrs)) (_: _: true) (_: v: v) set;
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 9008c6867ebf..325c7f455e3f 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -49,6 +49,7 @@ let
+     extends
+     filter
+     filterAttrs
++    filterAttrsRecursive
+     fix
+     fold
+     foldAttrs
+@@ -1173,6 +1174,18 @@ runTests {
+     };
+   };
  
-    /**
-     Like [`lib.lists.foldl'`](#function-library-lib.lists.foldl-prime) but for attribute sets.
++  # code from example
++  testFilterAttrsRecursive = {
++    expr = filterAttrsRecursive (n: v: v != null) {
++      foo = {
++        bar = null;
++      };
++    };
++    expected = {
++      foo = { };
++    };
++  };
++
+   # code from example
+   testFoldlAttrs = {
+     expr = {

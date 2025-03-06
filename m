@@ -1,40 +1,27 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.101 -> 4.103
-Date: Thu, 06 Mar 2025 23:18:10 +0000
-Message-ID: <387756.patch.aeb8e8842473@nixpkgs.nixlore.dev>
-In-Reply-To: <387756@nixpkgs.nixlore.dev>
-References: <387756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: init at 7.11.1.0
+Date: Thu, 06 Mar 2025 23:19:38 +0000
+Message-ID: <387750.rc1984178055@nixpkgs.nixlore.dev>
+In-Reply-To: <387750.patch.213e90413c02@nixpkgs.nixlore.dev>
+References: <387750@nixpkgs.nixlore.dev> <387750.patch.213e90413c02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387756/commits/aeb8e88424736354978e1cd604766a4a2249051b
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387750#discussion_r1984178055
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svtplay-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    cp dist/PixelFlasher $out/bin/${pname}
+> +    cp images/icon-64.png $out/share/icons/hicolor/64x64/apps/${pname}.png
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Pixel™ phone flashing GUI utility with features.";
 
-diff --git a/pkgs/by-name/sv/svtplay-dl/package.nix b/pkgs/by-name/sv/svtplay-dl/package.nix
-index c39b98f1627d..722579b17237 100644
---- a/pkgs/by-name/sv/svtplay-dl/package.nix
-+++ b/pkgs/by-name/sv/svtplay-dl/package.nix
-@@ -21,7 +21,7 @@ let
-     requests-mock
-     ;
- 
--  version = "4.101";
-+  version = "4.103";
- 
- in
- 
-@@ -34,7 +34,7 @@ buildPythonApplication {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    hash = "sha256-bHUrpkGBguI8oZB1h1ToFkFsGiMeyV7TyDtgJ8+2TzI=";
-+    hash = "sha256-pSTYrDgHmx4V+Y9iGRj3fCHiyoBP9FUf/XIRJyoUvMY=";
-   };
- 
-   build-system = [ setuptools ];
+done

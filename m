@@ -1,18 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nyukuru" <nyukuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.johnpapa.winteriscoming: init at 1.4.4
-Date: Fri, 07 Mar 2025 06:51:15 +0000
-Message-ID: <387716.c2705668769@nixpkgs.nixlore.dev>
-In-Reply-To: <387716@nixpkgs.nixlore.dev>
-References: <387716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantframe: init at 1.3.4
+Date: Fri, 07 Mar 2025 06:54:59 +0000
+Message-ID: <387810.closed.1741330499@nixpkgs.nixlore.dev>
+In-Reply-To: <387810@nixpkgs.nixlore.dev>
+References: <387810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387716#issuecomment-2705668769
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387810
+X-GitHub-Login: nyukuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I add the extension to its own file.
-> Should new extensions always be in its own file?
-
-I think this is a good idea if we want them to be automatically picked up by the update bot.
+Closed without merging.

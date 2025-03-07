@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport Mesa dril fixes for #342763 and #282155
-Date: Fri, 07 Mar 2025 06:40:08 +0000
-Message-ID: <386450.merged.1741329608@nixpkgs.nixlore.dev>
-In-Reply-To: <386450@nixpkgs.nixlore.dev>
-References: <386450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensbi: 1.5.1 -> 1.6
+Date: Fri, 07 Mar 2025 06:41:47 +0000
+Message-ID: <386196.c2705655769@nixpkgs.nixlore.dev>
+In-Reply-To: <386196@nixpkgs.nixlore.dev>
+References: <386196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386450
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386196#issuecomment-2705655769
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as 710525d49e880de4d48532c74ddb567285ff78ac.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386196`

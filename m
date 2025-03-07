@@ -1,17 +1,23 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add keyboardio keyboard support
-Date: Fri, 07 Mar 2025 12:32:23 +0000
-Message-ID: <344905.c2706336659@nixpkgs.nixlore.dev>
+Date: Fri, 07 Mar 2025 12:42:22 +0000
+Message-ID: <344905.c2706358752@nixpkgs.nixlore.dev>
 In-Reply-To: <344905@nixpkgs.nixlore.dev>
 References: <344905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344905#issuecomment-2706336659
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344905#issuecomment-2706358752
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this in my config: https://code.maralorn.de/maralorn/config/src/branch/main/nixos/roles/clients/chrysalis.nix and my chrysalis starts and works fine.
+> Were you aware of that approach?
 
-Were you aware of that approach? Is your solution here better?
+No, yours seems much cleaner. I would have tried that, had I known.
+
+> Is your solution here better?
+
+Not sure, probably not. If the chrysalis package has all the required udev rules, then there is no point in hand-copying them from complicated-to-explain sources. Also, this set of rules would then likely be maintained.
+
+Do you think it's worth adding your solution as the config option I've declared here? Because if it works for me as well, that's what I'd do.

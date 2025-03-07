@@ -1,13 +1,13 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Fri, 07 Mar 2025 22:25:50 +0000
-Message-ID: <380731.rc1985794648@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.rc1985768885@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.rc1985768885@nixpkgs.nixlore.dev>
+Date: Fri, 07 Mar 2025 22:50:27 +0000
+Message-ID: <380731.rc1985813327@nixpkgs.nixlore.dev>
+In-Reply-To: <380731.rc1985383326@nixpkgs.nixlore.dev>
+References: <380731@nixpkgs.nixlore.dev> <380731.rc1985383326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r1985794648
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r1985813327
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
 > @@ -0,0 +1,107 @@
 > [...]
-> +  meta.maintainers = with lib.maintainers; [ BonusPlay ];
+> +      after = [ "network-online.target" ];
 > +
-> +  options.services.beszel.agent = {
-> +    enable = lib.mkEnableOption "beszel agent";
+> +      environment = cfg.environment;
+> +      path = cfg.extraPath;
 > +
-> +    package = lib.mkPackageOption pkgs "beszel" { };
-> +
-> +    user = lib.mkOption {
+> +      serviceConfig = {
+> +        ExecStart = ''
+> +          ${lib.getExe cfg.package}/bin/beszel-agent
 
-no, but it's useful for setting secret ownership (like environment variables)
+Sure, I do care enough about the project to help out maintaining it :)

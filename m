@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pytedee-async: fix pythonImportsCheck
-Date: Fri, 07 Mar 2025 20:16:07 +0000
-Message-ID: <388014.c2707338184@nixpkgs.nixlore.dev>
-In-Reply-To: <388014@nixpkgs.nixlore.dev>
-References: <388014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-alertmanager: 0.28.0 -> 0.28.1
+Date: Fri, 07 Mar 2025 20:18:13 +0000
+Message-ID: <388013.r2668255680@nixpkgs.nixlore.dev>
+In-Reply-To: <388013@nixpkgs.nixlore.dev>
+References: <388013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388014#issuecomment-2707338184
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388013#pullrequestreview-2668255680
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388014`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pytedee-async
-- python312Packages.pytedee-async.dist
-- python313Packages.pytedee-async
-- python313Packages.pytedee-async.dist
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>

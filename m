@@ -1,45 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.googletrans: 4.0.0 -> 4.0.2
-Date: Fri, 07 Mar 2025 21:45:59 +0000
-Message-ID: <388053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.googletrans: 4.0.0 -> 4.0.2
+Date: Fri, 07 Mar 2025 21:46:00 +0000
+Message-ID: <388053.patch.ac0a4b98f02b@nixpkgs.nixlore.dev>
+In-Reply-To: <388053@nixpkgs.nixlore.dev>
+References: <388053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388053/commits/ac0a4b98f02b1ba188f2e4dcd935fa87b4a5b61c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/googletrans/default.nix    | 28 ++++++++++---------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388053
-base-commit: ce07af6e5978be6720ba09e46e958e858585333e
+diff --git a/pkgs/development/python-modules/googletrans/default.nix b/pkgs/development/python-modules/googletrans/default.nix
+index 9a73dd866014..07639c419e05 100644
+--- a/pkgs/development/python-modules/googletrans/default.nix
++++ b/pkgs/development/python-modules/googletrans/default.nix
+@@ -1,34 +1,36 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  requests,
++  fetchPypi,
++  hatchling,
++  httpx,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "googletrans";
+-  version = "4.0.0";
+-  format = "setuptools";
++  version = "4.0.2";
++  pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "ssut";
+-    repo = "py-googletrans";
+-    tag = "v${version}";
+-    sha256 = "sha256-R6LJLHHitJL8maXBCZyx2W47uJh0ZctVDA9oRIEhG5U=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-2e8Sa12S+r7sC7ndzb7s1Dhl/ADhfx36B3F4N4J6F94=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ hatchling ];
+ 
+-  # majority of tests just try to ping Google's Translate API endpoint
++  dependencies = [ httpx ] ++ httpx.optional-dependencies.http2;
++
++  # Majority of tests just try to ping Google's Translate API endpoint
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "googletrans" ];
+ 
+   meta = with lib; {
+-    description = "Googletrans is python library to interact with Google Translate API";
+-    mainProgram = "translate";
++    description = "Library to interact with Google Translate API";
+     homepage = "https://py-googletrans.readthedocs.io";
++    changelog = "https://github.com/ssut/py-googletrans/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ unode ];
++    mainProgram = "translate";
+   };
+ }

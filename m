@@ -2,14 +2,14 @@ From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.rich-click: 1.8.5 -> 1.8.6
 Date: Fri, 07 Mar 2025 10:52:25 +0000
-Message-ID: <386297.c2706141303@nixpkgs.nixlore.dev>
+Message-ID: <386297.closed.1741344745@nixpkgs.nixlore.dev>
 In-Reply-To: <386297@nixpkgs.nixlore.dev>
 References: <386297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386297#issuecomment-2706141303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386297
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #386892
+Closed without merging.

@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python313Packages.pymongo: 4.10.1 -> 4.11.2
-Date: Fri, 07 Mar 2025 09:58:07 +0000
-Message-ID: <387840.patch.68cb778b93f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python313Packages.setproctitle: 1.3.4 -> 1.3.5
+Date: Fri, 07 Mar 2025 09:58:08 +0000
+Message-ID: <387840.patch.b92422868bc8@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/68cb778b93f7462e27d379efc1cb470337fa5190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/b92422868bc801d0676c880b2585bb54126c7f18
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymongo/default.nix | 4 ++--
+ pkgs/development/python-modules/setproctitle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
-index 1e1f16f531e8..426853bd6544 100644
---- a/pkgs/development/python-modules/pymongo/default.nix
-+++ b/pkgs/development/python-modules/pymongo/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
+index f88055d575da..05452c56951a 100644
+--- a/pkgs/development/python-modules/setproctitle/default.nix
++++ b/pkgs/development/python-modules/setproctitle/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "pymongo";
--  version = "4.10.1";
-+  version = "4.11.2";
+   pname = "setproctitle";
+-  version = "1.3.4";
++  version = "1.3.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.6";
+ 
    src = fetchPypi {
-     inherit version;
-     pname = "pymongo";
--    hash = "sha256-qd4CvlO2u5jv4LntqE/6HsAn/LI6LeYsT5Qdmi8vMzA=";
-+    hash = "sha256-0O4+AnX2e93Ng7ImOBi3xK568eyv6+frf9FjiUV+whA=";
+     inherit pname version;
+-    hash = "sha256-O0DTKj4fBOlCMe1t/uDankO0+ca1RQ1T5t13VMNODFA=";
++    hash = "sha256-Hm6ur4pzTUKKldjBBGQ7Oa99JH1gT0CnvrzzlgqFPF4=";
    };
  
-   build-system = [
+   nativeBuildInputs = [ setuptools ];

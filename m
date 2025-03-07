@@ -1,97 +1,47 @@
-From: "shotor" <shotor@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxc: Failed to create cgroup
-Date: Fri, 07 Mar 2025 03:54:05 +0000
-Message-ID: <387705.c2705468860@nixpkgs.nixlore.dev>
-In-Reply-To: <387705@nixpkgs.nixlore.dev>
-References: <387705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kanidm: mark 1.4 EOL, remove 1.3
+Date: Fri, 07 Mar 2025 03:58:11 +0000
+Message-ID: <387794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387705#issuecomment-2705468860
-X-GitHub-Login: shotor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387794
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, I've used with zfs, btrfs and dir storage.
-> 
-> > Failed to mount "/sys/fs/cgroup"
-> 
-> Why don't you have cgroups? Are you using a custom kernel?
+Closes #383258
 
-Nope, I don't even know how to do that. I'm using the 24.11 stable channel with the default kernel.
+## Things done
 
-And I don't know how cgroups works but I see the files:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```sh
- /usr/bin/ls /sys/fs/cgroup
-cgroup.controllers      cgroup.procs            cpu.pressure           cpu.stat.local       io.cost.model  io.stat        memory.numa_stat  misc.capacity                  sys-kernel-config.mount
-cgroup.max.depth        cgroup.stat             cpuset.cpus.effective  dev-hugepages.mount  io.cost.qos    irq.pressure   memory.pressure   misc.current                   sys-kernel-debug.mount
-cgroup.max.descendants  cgroup.subtree_control  cpuset.mems.effective  dev-mqueue.mount     io.pressure    lxc.pivot      memory.reclaim    net_cls                        system.slice
-cgroup.pressure         cgroup.threads          cpu.stat               init.scope           io.prio.class  machine.slice  memory.stat       sys-fs-fuse-connections.mount  user.slice
-```
+---
 
-Also I'm using podman and qemu/libvirtd fine which also use cgroups as far as I know. Maybe having all 3 (podman, incus, qemu/libvirtd) installed conflicts?
+Add a :+1: [reaction] to [pull requests you find important].
 
-Thanks for looking into this, I can share my config if you want.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Kernel related things I have:
-
-```
- # hardware-configuration.nix - autodetected
-  boot.initrd.availableKernelModules = [
-    "nvme"
-    "xhci_pci"
-    "ahci"
-    "usbhid"
-    "usb_storage"
-    "sd_mod"
-  ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-amd" ];
-  boot.extraModulePackages = [ ];
-
-  # boot.nix - custom
-  hardware.graphics.enable = true;
-  hardware.nvidia = {
-    open = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
-    nvidiaSettings = true;
-    modesetting.enable = true;
-    powerManagement.enable = false;
-    powerManagement.finegrained = false;
-  };
-  hardware.nvidia-container-toolkit.enable = true;
-  swapDevices = [ { device = "/swapfile"; } ];
-  boot.blacklistedKernelModules = [
-    "nouveau"
-  ];
-  boot.kernelModules = [
-    "kvm_amd"
-    "nvidia"
-  ];
-  boot.kernelParams = [
-    "quiet"
-    "splash"
-    "boot.shell_on_fail"
-    "loglevel=3"
-    "rd.systemd.show_status=false"
-    "rd.udev.log_level=3"
-    "udev.log_priority=3"
-    "nvidia-drm.modeset=1"
-    "nvidia-drm.fbdev=1"
-    "video=5120x1440@60"
-  ];
-  boot.consoleLogLevel = 0;
-  boot.initrd.verbose = false;
-  boot.initrd.systemd.enable = true;
-  boot.initrd.kernelModules = [ "nvidia" ]
-  boot.loader.efi.efiSysMountPoint = "/boot";
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.consoleMode = "max";
-  boot.loader.timeout = 0;
-  boot.plymouth.enable = true;
-  boot.plymouth.theme = "owl";
-  boot.plymouth.themePackages = with pkgs; [
-    adi1090x-plymouth-themes
-  ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387794
+base-commit: a0de99a25cc56d53867d21a0d0fbe7f925bb518a

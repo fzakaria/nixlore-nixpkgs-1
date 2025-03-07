@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pomarec" <pomarec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.dask: 2025.1.0 -> 2025.2.0
-Date: Fri, 07 Mar 2025 09:46:56 +0000
-Message-ID: <381896.rc1984762618@nixpkgs.nixlore.dev>
-In-Reply-To: <381896.rc1983734679@nixpkgs.nixlore.dev>
-References: <381896@nixpkgs.nixlore.dev> <381896.rc1983734679@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_flutter_3.27.4_=E2=86=92_3.29.0?=
+Date: Fri, 07 Mar 2025 12:30:27 +0000
+Message-ID: <382014.c2706332938@nixpkgs.nixlore.dev>
+In-Reply-To: <382014@nixpkgs.nixlore.dev>
+References: <382014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381896#discussion_r1984762618
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382014#issuecomment-2706332938
+X-GitHub-Login: pomarec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spectral-cube/default.nix b/pkgs/development/python-modules/spectral-cube/default.nix
-> @@ -59,9 +59,112 @@ buildPythonPackage rec {
-> [...]
-> +  disabledTests =
-> +    [
-> +      # AttributeError: 'DaskSpectralCube' object has no attribute 'dtype'
-> +      "test_key_access_valid"
-> +
-> +      # For some reason, those tests are failing with "FutureWarning: Can't acquire a memory view of a Dask array."
-> +      # without being caught by the `-W ignore::FutureWarning` flag above.
-> +      "test_1d_slice_reductions"
-
-I reported the issue upstream: https://github.com/radio-astro-tools/spectral-cube/issues/943
+https://github.com/NixOS/nixpkgs/pull/384617

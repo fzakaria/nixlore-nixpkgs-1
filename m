@@ -1,102 +1,81 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] pkgs/stdenv/darwin: remove old bootstrap tools workarounds
-Date: Fri, 07 Mar 2025 20:18:08 +0000
-Message-ID: <388016.patch.07c75bb1f4b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] pkgs/stdenv/darwin: drop llvm-manpages from bootstrap
+Date: Fri, 07 Mar 2025 20:18:09 +0000
+Message-ID: <388016.patch.8ddfc53f2ae1@nixpkgs.nixlore.dev>
 In-Reply-To: <388016@nixpkgs.nixlore.dev>
 References: <388016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/07c75bb1f4b1e74c40382c67382d192854eb8513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/8ddfc53f2ae1d102786c72cbca09b9b3eeefac8e
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* The versions of cctools and ld64 in the bootstrap tools now support
-  code-signing, so rely on them to do that instead of using a post-link
-  hook that can sometimes fail to sign binaries;
-* Drop the manual SDK header and library paths now that `clang` and
-  `ld64` in the bootstrap tools correctly handle sysroots on Darwin.
+Building the LLVM man pages requires a bunch of Python dependencies,
+which are annoying to build during the bootstrap.
 ---
- pkgs/stdenv/darwin/default.nix | 54 ----------------------------------
- 1 file changed, 54 deletions(-)
+ pkgs/stdenv/darwin/default.nix | 36 +++++++++++++---------------------
+ 1 file changed, 14 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index b24bd1e4f583..6dd2d5497a22 100644
+index 6dd2d5497a22..2a66a0c572b7 100644
 --- a/pkgs/stdenv/darwin/default.nix
 +++ b/pkgs/stdenv/darwin/default.nix
-@@ -126,17 +126,6 @@ let
-                 ln -s "${compiler-rt.out}/lib"   "$rsrc/lib"
-                 ln -s "${compiler-rt.out}/share" "$rsrc/share"
-                 echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
--              ''
--              + lib.optionalString (isFromBootstrapFiles prevStage.llvmPackages.clang-unwrapped) ''
--                # Work around the `-nostdlibinc` patch in the bootstrap tools.
--                # TODO: Remove after the bootstrap tools have been updated.
--                substituteAll ${builtins.toFile "add-flags-extra.sh" ''
--                  if [ "@darwinMinVersion@" ]; then
--                    NIX_CFLAGS_COMPILE_@suffixSalt@+=" -idirafter $SDKROOT/usr/include"
--                    NIX_CFLAGS_COMPILE_@suffixSalt@+=" -iframework $SDKROOT/System/Library/Frameworks"
--                  fi
--                ''} add-flags-extra.sh
--                cat add-flags-extra.sh >> $out/nix-support/add-flags.sh
-               '';
+@@ -888,35 +888,21 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               # Rebuild darwin.binutils with the new LLVM, so only inherit libSystem from the previous stage.
+               // {
+                 inherit (prevStage.darwin) libSystem;
++
++                # Disable building the documentation due to the dependency on llvm-manpages,
++                # which brings in a bunch of Python dependencies.
++                binutils-unwrapped = superDarwin.binutils-unwrapped.override {
++                  inherit (self) cctools ld64;
++                  enableManpages = false;
++                };
+               }
+             );
  
-             cc = prevStage.llvmPackages.clang-unwrapped;
-@@ -446,28 +435,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-               runtimeShell = self.stdenvNoCC.shell;
+             llvmPackages =
+               let
+-                tools = super.llvmPackages.tools.extend (
+-                  _: superTools: {
+-                    # darwin.binutils-unwrapped needs to build the LLVM man pages, which requires a lot of Python stuff
+-                    # that ultimately ends up depending on git. Fortunately, the git dependency is only for check
+-                    # inputs. The following set of overrides allow the LLVM documentation to be built without
+-                    # pulling curl (and other packages like ffmpeg) into the stdenv bootstrap.
+-                    #
+-                    # However, even without darwin.binutils-unwrapped, this has to be overridden in the LLVM package set
+-                    # because otherwise llvmPackages.llvm-manpages on its own is broken.
+-                    llvm-manpages = superTools.llvm-manpages.override {
+-                      python3Packages = self.python3.pkgs.overrideScope (
+-                        _: superPython: {
+-                          hatch-vcs = superPython.hatch-vcs.overrideAttrs { doInstallCheck = false; };
+-                          markdown-it-py = superPython.markdown-it-py.overrideAttrs { doInstallCheck = false; };
+-                          mdit-py-plugins = superPython.mdit-py-plugins.overrideAttrs { doInstallCheck = false; };
+-                          myst-parser = superPython.myst-parser.overrideAttrs { doInstallCheck = false; };
+-                        }
+-                      );
+-                    };
+-                  }
+-                );
+                 libraries = super.llvmPackages.libraries.extend (_: _: llvmLibrariesPackages prevStage);
+               in
+-              super.llvmPackages // { inherit tools libraries; } // tools // libraries;
++              super.llvmPackages // { inherit libraries; } // libraries;
+           }
+         ];
  
-               bintools = selfDarwin.binutils-unwrapped;
--
--              # Bootstrap tools cctools needs the hook and wrappers to make sure things are signed properly,
--              # and additional linker flags to work around a since‐removed patch.
--              # This can be dropped once the bootstrap tools cctools has been updated to 1010.6.
--              extraBuildCommands = ''
--                printf %s ${lib.escapeShellArg ''
--                  extraBefore+=("-F$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks")
--                  extraBefore+=("-L$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib")
--                ''} >> $out/nix-support/add-local-ldflags-before.sh
--
--                echo 'source ${selfDarwin.postLinkSignHook}' >> $out/nix-support/post-link-hook
--
--                export signingUtils=${selfDarwin.signingUtils}
--
--                wrap \
--                  install_name_tool ${../../build-support/bintools-wrapper/darwin-install_name_tool-wrapper.sh} \
--                  "${selfDarwin.binutils-unwrapped}/bin/install_name_tool"
--
--                wrap \
--                  strip ${../../build-support/bintools-wrapper/darwin-strip-wrapper.sh} \
--                  "${selfDarwin.binutils-unwrapped}/bin/strip"
--              '';
-             };
- 
-             binutils-unwrapped =
-@@ -688,27 +655,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-               inherit (self) coreutils;
-               bintools = selfDarwin.binutils-unwrapped;
-               libc = selfDarwin.libSystem;
--
--              # Bootstrap tools cctools needs the hook and wrappers to make sure things are signed properly.
--              # This can be dropped once the bootstrap tools cctools has been updated to 1010.6.
--              extraBuildCommands = ''
--                printf %s ${lib.escapeShellArg ''
--                  extraBefore+=("-F$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks")
--                  extraBefore+=("-L$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib")
--                ''} >> $out/nix-support/add-local-ldflags-before.sh
--
--                echo 'source ${selfDarwin.postLinkSignHook}' >> $out/nix-support/post-link-hook
--
--                export signingUtils=${selfDarwin.signingUtils}
--
--                wrap \
--                  install_name_tool ${../../build-support/bintools-wrapper/darwin-install_name_tool-wrapper.sh} \
--                  "${selfDarwin.binutils-unwrapped}/bin/install_name_tool"
--
--                wrap \
--                  strip ${../../build-support/bintools-wrapper/darwin-strip-wrapper.sh} \
--                  "${selfDarwin.binutils-unwrapped}/bin/strip"
--              '';
-             };
- 
-             # Avoid building unnecessary Python dependencies due to building LLVM manpages.
+@@ -1243,6 +1229,12 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+                   libraries = super."llvmPackages_${llvmVersion}".libraries.extend (
+                     _: _:
+                     llvmLibrariesPackages prevStage
++                    # Avoid depending on llvm-manpages from the bootstrap, which brings a bunch of Python dependencies
++                    # into the bootstrap. This means that there are no man pages in darwin.binutils, but they are still
++                    # available from llvm-manpages, ld64, and cctools.
++                    // {
++                      inherit (super."llvmPackages_${llvmVersion}") llvm-manpages;
++                    }
+                     // lib.optionalAttrs (super.stdenv.targetPlatform == localSystem) {
+                       inherit (prevStage.llvmPackages) clang;
+                     }

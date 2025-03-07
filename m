@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud31Packages.apps.recognize: add hash for nextcloud 31
-Date: Fri, 07 Mar 2025 16:58:20 +0000
-Message-ID: <387037.merged.1741366700@nixpkgs.nixlore.dev>
-In-Reply-To: <387037@nixpkgs.nixlore.dev>
-References: <387037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binwalk: add PATH wrapper
+Date: Fri, 07 Mar 2025 17:18:13 +0000
+Message-ID: <386768.c2706994746@nixpkgs.nixlore.dev>
+In-Reply-To: <386768@nixpkgs.nixlore.dev>
+References: <386768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387037
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386768#issuecomment-2706994746
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb934aa9959da39850887ca7ef5b791ca35fb2dc.
+Not sure how to do this. I'm not that experienced with nix in general. Do you have ideas?

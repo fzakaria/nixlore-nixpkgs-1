@@ -1,36 +1,27 @@
-From: "Emily Strunz" <estrunz5@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_latest-libre: 19712 -> 19729
-Date: Fri, 07 Mar 2025 12:40:00 +0000
-Message-ID: <387895.patch.6d1621cb3ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <387895@nixpkgs.nixlore.dev>
-References: <387895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
+Date: Fri, 07 Mar 2025 12:40:13 +0000
+Message-ID: <387642.rc1984992000@nixpkgs.nixlore.dev>
+In-Reply-To: <387642.patch.a6a9bb97250c@nixpkgs.nixlore.dev>
+References: <387642@nixpkgs.nixlore.dev> <387642.patch.a6a9bb97250c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387895/commits/6d1621cb3ba9d3f453b60e02c0b28da3966426b7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1984992000
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kernel version 6.6.80 fails to compile without this patch
+> diff --git a/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix b/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix
+> @@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+>  
+>    configureFlags = [
+>      "--with-dovecot=${dovecot}/lib/dovecot"
+> -    "--with-moduledir=$(out)/lib/dovecot"
+> +    "--with-moduledir=$(out)/etc/dovecot/modules"
 
-(cherry picked from commit 132a324ab368dca5ff250fd6690f2200afe364c4)
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```suggestion
+    "--with-moduledir=${placeholder "out"}/etc/dovecot/modules"
+```
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index f7892fb572c5..ec9f2f7a965a 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -5,8 +5,8 @@
-   linux,
-   scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19712";
--    sha256 = "0km2iaicrz17ahklcjcmbjq87bfrcjj0ynsyi7jnwp0l9n95i8jc";
-+    rev = "19729";
-+    sha256 = "0w7bhb0ybvvx28gqrhk81wzhqxkrfbhzwr3hv1mpr3cjgldfppr9";
-   },
-   ...
- }@args:
+And others. `$(out)` is not reliable because it may go through `escapeShellArgs`.

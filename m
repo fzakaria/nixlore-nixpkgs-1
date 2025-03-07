@@ -1,29 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/umurmur: init
-Date: Fri, 07 Mar 2025 06:21:00 +0000
-Message-ID: <387580.rc1984516991@nixpkgs.nixlore.dev>
-In-Reply-To: <387580.patch.095da00b2d97@nixpkgs.nixlore.dev>
-References: <387580@nixpkgs.nixlore.dev> <387580.patch.095da00b2d97@nixpkgs.nixlore.dev>
+Subject: Re: Package request: copasi
+Date: Fri, 07 Mar 2025 06:26:08 +0000
+Message-ID: <387624.c2705635369@nixpkgs.nixlore.dev>
+In-Reply-To: <387624@nixpkgs.nixlore.dev>
+References: <387624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387580#discussion_r1984516991
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387624#issuecomment-2705635369
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/umurmur.nix b/nixos/modules/services/networking/umurmur.nix
-> @@ -0,0 +1,238 @@
-> [...]
-> +              default = "/var/lib/private/umurmur/cert.crt";
-> +              description = "Path to your SSL certificate.";
-> +            };
-> +
-> +            private_key = lib.mkOption {
-> +              type = lib.types.str;
-> +              default = "/var/lib/private/umurmur/key.key";
-> +              description = "Path to your SSL key.";
+Update:
 
-```suggestion
-              description = "Path to your SSL key. Generated automatically if not exists";
-```
+Copasi works in distrobox (archlinux) installed via AUR pkgbuild.

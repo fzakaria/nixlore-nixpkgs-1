@@ -1,31 +1,75 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: init at 1.4.0
-Date: Fri, 07 Mar 2025 11:22:30 +0000
-Message-ID: <387868.rc1984898628@nixpkgs.nixlore.dev>
-In-Reply-To: <387868.patch.e7982b8195d0@nixpkgs.nixlore.dev>
-References: <387868@nixpkgs.nixlore.dev> <387868.patch.e7982b8195d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal.io: 0-unstable-2025-02-20 -> 0-unstable-2025-03-07
+Date: Fri, 07 Mar 2025 11:23:20 +0000
+Message-ID: <387873.c2706204125@nixpkgs.nixlore.dev>
+In-Reply-To: <387873@nixpkgs.nixlore.dev>
+References: <387873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387868#discussion_r1984898628
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387873#issuecomment-2706204125
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_tle.nix b/pkgs/servers/sql/postgresql/ext/pg_tle.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    sha256 = "sha256-crxj5R9jblIv0h8lpqddAoYe2UqgUlnvbOajKTzVces=";
-> +  };
-> +
-> +  buildInputs = [
-> +    postgresql
-> +    openssl
-> +    libkrb5
-> +  ];
+## `nixpkgs-review` result
 
-`postgresql` is already provided as buildInput by `buildPostgresqlExtension`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Forcing libkrb5 might be problematic / not useful in a scenario where you disable GSSAPI for postgresql. Other extensions use a pattern of `buildInputs = postgresql.buildInputs` or something like that.
+Command: `nixpkgs-review pr 387873`
 
-Does that work here, too?
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- astal.tray
+
+  :white_check_mark: 18 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.wireplumber
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- astal.tray
+
+  :white_check_mark: 18 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.river
+- astal.wireplumber

@@ -1,36 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pysmartthings: 2.5.0 -> 2.6.1
-Date: Fri, 07 Mar 2025 10:57:49 +0000
-Message-ID: <387856.c2706152219@nixpkgs.nixlore.dev>
-In-Reply-To: <387856@nixpkgs.nixlore.dev>
-References: <387856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zed-editor: 0.176.2 -> 0.176.3
+Date: Fri, 07 Mar 2025 11:00:07 +0000
+Message-ID: <387808.r2666935526@nixpkgs.nixlore.dev>
+In-Reply-To: <387808@nixpkgs.nixlore.dev>
+References: <387808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387856#issuecomment-2706152219
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387808#pullrequestreview-2666935526
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387856`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 7 packages built:
-
-- home-assistant-component-tests.smartthings
-- home-assistant-custom-components.yassi
-- python312Packages.pysmartthings
-- python312Packages.pysmartthings.dist
-- python313Packages.pysmartthings
-- python313Packages.pysmartthings.dist
-- tracexec
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

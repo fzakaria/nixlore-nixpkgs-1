@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: update nextcloud version in example
-Date: Fri, 07 Mar 2025 19:20:03 +0000
-Message-ID: <387933.rc1985573282@nixpkgs.nixlore.dev>
-In-Reply-To: <387933.rc1985256689@nixpkgs.nixlore.dev>
-References: <387933@nixpkgs.nixlore.dev> <387933.rc1985256689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: 0.4.10.2734 -> 0.4.11.2747
+Date: Fri, 07 Mar 2025 19:22:35 +0000
+Message-ID: <387803.r2668132107@nixpkgs.nixlore.dev>
+In-Reply-To: <387803@nixpkgs.nixlore.dev>
+References: <387803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387933#discussion_r1985573282
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387803#pullrequestreview-2668132107
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -309,7 +309,7 @@ in {
->        '';
->        example = literalExpression ''
->          {
-> -          inherit (pkgs.nextcloud25Packages.apps) mail calendar contact;
-> +          inherit (pkgs.nextcloud31Packages.apps) mail calendar contact;
+Approved.
 
-That doesn't exist
+Reviewed-by: devusb <devusb@users.noreply.github.com>

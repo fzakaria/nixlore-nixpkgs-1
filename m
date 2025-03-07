@@ -1,27 +1,27 @@
-From: "M0ustach3" <M0ustach3@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/crowdsec: init
-Date: Fri, 07 Mar 2025 09:04:47 +0000
-Message-ID: <387625.rc1984699057@nixpkgs.nixlore.dev>
-In-Reply-To: <387625.rc1984033978@nixpkgs.nixlore.dev>
-References: <387625@nixpkgs.nixlore.dev> <387625.rc1984033978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go-graft, gg: merge duplicated package
+Date: Fri, 07 Mar 2025 09:05:33 +0000
+Message-ID: <387824.rc1984700252@nixpkgs.nixlore.dev>
+In-Reply-To: <387824.rc1984685400@nixpkgs.nixlore.dev>
+References: <387824@nixpkgs.nixlore.dev> <387824.rc1984685400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1984699057
-X-GitHub-Login: M0ustach3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387824#discussion_r1984700252
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -0,0 +1,841 @@
+> diff --git a/pkgs/by-name/go/go-graft/package.nix b/pkgs/by-name/go/go-graft/package.nix
+> @@ -8,20 +13,36 @@ buildGoModule rec {
 > [...]
-> +                    #!${pkgs.runtimeShell}
-> +                    set -eu
-> +                    set -o pipefail
-> +
-> +                    cscli hub update
-> +
-> +                    ${lib.optionalString (cfg.hub.collections != [ ]) ''
-> +                      cscli collections install ${builtins.concatStringsSep " " cfg.hub.collections}
+> +    --fish completion/fish/gg.fish \
+> +    --zsh completion/zsh/_gg
+> +  '';
+>  
+>    meta = with lib; {
+>      description = "Command-line tool for one-click proxy in your research and development without installing v2ray or anything else";
+>      homepage = "https://github.com/mzz2017/gg";
+>      license = licenses.agpl3Plus;
 
-You're right, this has been fixed
+Oh, that should be my mistake. Just change it to agpl3Only.

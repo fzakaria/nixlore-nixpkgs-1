@@ -1,50 +1,75 @@
-From: "pwnwriter" <pwnwriter@users.noreply.github.com>
+From: "pwnwriter" <hi@pwnwriter.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] is-fast: init at 0.1.3
-Date: Fri, 07 Mar 2025 19:44:42 +0000
-Message-ID: <388004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] is-fast: init at 0.1.3
+Date: Fri, 07 Mar 2025 19:44:43 +0000
+Message-ID: <388004.patch.07519fb5bda9@nixpkgs.nixlore.dev>
+In-Reply-To: <388004@nixpkgs.nixlore.dev>
+References: <388004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388004/commits/07519fb5bda9bed605e2115924fa0b61e1df3e41
 X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Magic-JD/is-fast
-Check the internet as fast as possible
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/is/is-fast/package.nix | 50 +++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/is/is-fast/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388004
-base-commit: d7ccef050895b0e087defbd071407c3ce04a4441
+diff --git a/pkgs/by-name/is/is-fast/package.nix b/pkgs/by-name/is/is-fast/package.nix
+new file mode 100644
+index 000000000000..0b9f8ad566a8
+--- /dev/null
++++ b/pkgs/by-name/is/is-fast/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++  oniguruma,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "is-fast";
++  version = "0.1.3";
++
++  src = fetchFromGitHub {
++    owner = "Magic-JD";
++    repo = "is-fast";
++    tag = "v${version}";
++    hash = "sha256-exC9xD0scCa1jYomBCewaLv2kzoxSjHhc75EhEERPR8=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-r1neLuUkWVKl7Qc4FNqW1jzX/HHyVJPEqgZV/GYkGRU=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++    oniguruma
++  ];
++
++  env = {
++    OPENSSL_NO_VENDOR = true;
++    RUSTONIG_SYSTEM_LIBONIG = true;
++  };
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Check the internet as fast as possible";
++    homepage = "https://github.com/Magic-JD/is-fast";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pwnwriter ];
++    mainProgram = "is-fast";
++  };
++}

@@ -1,21 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: init at 1.4.0
-Date: Fri, 07 Mar 2025 12:01:13 +0000
-Message-ID: <387868.c2706276557@nixpkgs.nixlore.dev>
-In-Reply-To: <387868@nixpkgs.nixlore.dev>
-References: <387868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.22.0 -> 1.23.0
+Date: Fri, 07 Mar 2025 12:02:07 +0000
+Message-ID: <387849.c2706278360@nixpkgs.nixlore.dev>
+In-Reply-To: <387849@nixpkgs.nixlore.dev>
+References: <387849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387868#issuecomment-2706276557
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387849#issuecomment-2706278360
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not too sure what the best approach would be but I can outline my use-case - I'm working with a private postgres extension that is build outside of the nix ecosystem and is installed via pg_tle. I want to run integration tests through nix which requires spinning up a postgres instance during the build process, which requires the pg_tle extension to be present.
+## `nixpkgs-review` result
 
-Yeah, makes sense. You could always package this extension up for nix in a private overlay, but this wouldn't help for integration testing *with* pg_tle.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> If it's not suitable for nixpkgs I can close.
+Command: `nixpkgs-review pr 387849`
 
-It is, no worries - as I said: non-blocking. All pg extensions are suitable for nixpkgs, imho.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- authentik
+- electron-chromedriver_32
+- prowler
+- prowler.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python313Packages.msgraph-sdk
+- python313Packages.msgraph-sdk.dist

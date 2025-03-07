@@ -1,48 +1,33 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nextcloud31Packages.apps.recognize: drop nextcloud 28
-Date: Fri, 07 Mar 2025 16:57:35 +0000
-Message-ID: <387961.patch.2efa25945892@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nextcloud31Packages.apps.recognize: throw a proper error message when the nextcloud version is not supported
+Date: Fri, 07 Mar 2025 16:57:36 +0000
+Message-ID: <387961.patch.52eb593cf31f@nixpkgs.nixlore.dev>
 In-Reply-To: <387961@nixpkgs.nixlore.dev>
 References: <387961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387961/commits/2efa25945892506a5ce997320cece4d462203a83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387961/commits/52eb593cf31fda197e09e67f8638dcf7d29be796
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it was removed from nixpkgs
 ---
- pkgs/servers/nextcloud/packages/apps/recognize.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/servers/nextcloud/packages/apps/recognize.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-index 98033fd875e4..ee8133ed105a 100644
+index ee8133ed105a..bd893365509d 100644
 --- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
 +++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-@@ -26,13 +26,6 @@ let
-       appHash = "sha256-qR4SrTHFAc4YWiZAsL94XcH4VZqYtkRLa0y+NdiFZus=";
+@@ -27,7 +27,9 @@ let
        modelHash = "sha256-M/j5wVOBLR7xMVJQWDUWAzLajRUBYEzHSNBsRSBUgfM=";
      };
--    "28" = {
--      # Once this version is no longer supported, we can remove the getAppValue replacements below
--      # The getAppValueString stuff will need to remain
--      version = "6.1.0";
--      appHash = "sha256-225r2JnDOoURvLmzpmHp/QL6GDx9124/YTywbxH3/rk=";
--      modelHash = "sha256-4mhQM/ajpwjqTb8jSbEIdtSRrWZEOaMZQXAwcfSRQ/M=";
--    };
    };
-   currentVersionInfo = latestVersionForNc.${ncVersion};
+-  currentVersionInfo = latestVersionForNc.${ncVersion};
++  currentVersionInfo =
++    latestVersionForNc.${ncVersion}
++      or (throw "recognize currently does not support nextcloud version ${ncVersion}");
  in
-@@ -83,9 +76,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace recognize/lib/**/*.php \
-       --replace-quiet "\$this->settingsService->getSetting('node_binary')" "'${lib.getExe nodejs}'" \
-       --replace-quiet "\$this->config->getAppValueString('node_binary', '""')" "'${lib.getExe nodejs}'" \
--      --replace-quiet "\$this->config->getAppValueString('node_binary')" "'${lib.getExe nodejs}'" \
--      --replace-quiet "\$this->config->getAppValue('node_binary', '""')" "'${lib.getExe nodejs}'" \
--      --replace-quiet "\$this->config->getAppValue('node_binary')" "'${lib.getExe nodejs}'"
-+      --replace-quiet "\$this->config->getAppValueString('node_binary')" "'${lib.getExe nodejs}'"
-     test "$(grep "get[a-zA-Z]*('node_binary'" recognize/lib/**/*.php | wc -l)" -eq 0
- 
- 
+ stdenv.mkDerivation rec {
+   pname = "nextcloud-app-recognize";

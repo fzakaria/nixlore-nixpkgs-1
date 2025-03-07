@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] drum-machine: init at 1.0.0
-Date: Fri, 07 Mar 2025 17:00:10 +0000
-Message-ID: <382948.merged.1741366810@nixpkgs.nixlore.dev>
-In-Reply-To: <382948@nixpkgs.nixlore.dev>
-References: <382948@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_22
+Date: Fri, 07 Mar 2025 23:24:17 +0000
+Message-ID: <383044.c2707695973@nixpkgs.nixlore.dev>
+In-Reply-To: <383044@nixpkgs.nixlore.dev>
+References: <383044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382948
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383044#issuecomment-2707695973
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4c1327a7bc3651763dac115f1f6129276330e1c8.
+https://hydra.nixos.org/build/291354302 has succeeded, I take it as this is resolved, let me know if I'm missing something

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otb: 9.0.0 -> 9.1.0
-Date: Fri, 07 Mar 2025 16:14:03 +0000
-Message-ID: <387947.patch.2d19a2732a52@nixpkgs.nixlore.dev>
-In-Reply-To: <387947@nixpkgs.nixlore.dev>
-References: <387947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] jenkins: 2.492.1 -> 2.492.2
+Date: Fri, 07 Mar 2025 16:14:08 +0000
+Message-ID: <387948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387947/commits/2d19a2732a52ff86e4e9c2eada8729091c379a33
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/otb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #387645.
 
-diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
-index 8e5e4dbd76aa..f1e0727c8790 100644
---- a/pkgs/by-name/ot/otb/package.nix
-+++ b/pkgs/by-name/ot/otb/package.nix
-@@ -42,13 +42,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "otb";
--  version = "9.0.0";
-+  version = "9.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "orfeotoolbox";
-     repo = "otb";
-     tag = finalAttrs.version;
--    hash = "sha256-Ut2aimQL6Reg62iceoaM7/nRuEV8PBWtOK7KFHKp0ws=";
-+    hash = "sha256-NRyq6WTGxtPpBHXBXLCQyq60n0cJ/575xPs7QYSziYo=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387948
+base-commit: 8d47957f7334008a155caef936cfff06831e1259

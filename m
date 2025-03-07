@@ -1,13 +1,13 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Fri, 07 Mar 2025 18:26:06 +0000
-Message-ID: <380731.rc1985503854@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.rc1985383326@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.rc1985383326@nixpkgs.nixlore.dev>
+Date: Fri, 07 Mar 2025 22:04:33 +0000
+Message-ID: <380731.rc1985768885@nixpkgs.nixlore.dev>
+In-Reply-To: <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
+References: <380731@nixpkgs.nixlore.dev> <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r1985503854
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r1985768885
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
 > @@ -0,0 +1,107 @@
 > [...]
-> +      after = [ "network-online.target" ];
+> +  meta.maintainers = with lib.maintainers; [ BonusPlay ];
 > +
-> +      environment = cfg.environment;
-> +      path = cfg.extraPath;
+> +  options.services.beszel.agent = {
+> +    enable = lib.mkEnableOption "beszel agent";
 > +
-> +      serviceConfig = {
-> +        ExecStart = ''
-> +          ${lib.getExe cfg.package}/bin/beszel-agent
+> +    package = lib.mkPackageOption pkgs "beszel" { };
+> +
+> +    user = lib.mkOption {
 
-Not to mention I left in `/bin/beszel-agent` at the end. Btw, should I add you as a maintainer to those modules?
+Is there any use case to running beszel under a different user?
+Otherwise I would suggest to remove that option.
+(same thing for the hub)

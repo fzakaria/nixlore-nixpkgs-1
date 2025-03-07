@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sweiglbosker" <sweiglbosker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pinentry-dmenu: init at 0.2.2
-Date: Fri, 07 Mar 2025 18:15:59 +0000
-Message-ID: <387479.c2707100528@nixpkgs.nixlore.dev>
+Date: Fri, 07 Mar 2025 18:40:31 +0000
+Message-ID: <387479.c2707162033@nixpkgs.nixlore.dev>
 In-Reply-To: <387479@nixpkgs.nixlore.dev>
 References: <387479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387479#issuecomment-2707100528
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387479#issuecomment-2707162033
+X-GitHub-Login: sweiglbosker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer commit should be first
+done

@@ -1,19 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "izelnakri" <izelnakri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.marimo: 0.11.13 -> 0.11.17
-Date: Fri, 07 Mar 2025 13:51:28 +0000
-Message-ID: <387880.r2667318424@nixpkgs.nixlore.dev>
-In-Reply-To: <387880@nixpkgs.nixlore.dev>
-References: <387880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
+Date: Fri, 07 Mar 2025 13:56:59 +0000
+Message-ID: <387888.rc1985104128@nixpkgs.nixlore.dev>
+In-Reply-To: <387888.rc1985077098@nixpkgs.nixlore.dev>
+References: <387888@nixpkgs.nixlore.dev> <387888.rc1985077098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387880#pullrequestreview-2667318424
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#discussion_r1985104128
+X-GitHub-Login: izelnakri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    pkgs.libudev-zero
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+I've removed it, however just for my curiousity & understanding, could you elaborate why it increases eval times? I'd appreciate a reference to the good practice(s) as well, it is my first `nixpkgs` contribution! :)

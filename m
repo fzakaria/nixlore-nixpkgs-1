@@ -1,12 +1,12 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] electron_34-bin: 34.3.0 -> 34.3.1
-Date: Fri, 07 Mar 2025 12:19:05 +0000
-Message-ID: <387891.patch.920a1842857e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] electron-chromedriver_34: 34.3.0 -> 34.3.1
+Date: Fri, 07 Mar 2025 12:19:06 +0000
+Message-ID: <387891.patch.9b77c62e6e0e@nixpkgs.nixlore.dev>
 In-Reply-To: <387891@nixpkgs.nixlore.dev>
 References: <387891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387891/commits/920a1842857efdfa6666b227f044957e71269e1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387891/commits/9b77c62e6e0e0c3103493c7e1758ec8ad95353ae
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +15,29 @@ Content-Transfer-Encoding: 8bit
 - Changelog: https://github.com/electron/electron/releases/tag/v34.3.1
 - Diff: https://github.com/electron/electron/compare/refs/tags/v34.3.0...v34.3.1
 ---
- pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ .../tools/electron/chromedriver/info.json          | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 413c2273ff43..ac81150d0bc6 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index 8baa225576a9..fb55f14fcdf6 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
 @@ -23,13 +23,13 @@
      },
      "34": {
          "hashes": {
--            "aarch64-darwin": "a55e2923651791d8517241f7334f336a7b3a736c35643fccbd32b7ba2e37ca1d",
--            "aarch64-linux": "06895af4db0762a2c33f065bd71b92ebec5c9c557ffb2e3402aac74880687310",
--            "armv7l-linux": "e7c7d9dc69f882c095d560cc20743790d15dbfd868fdfc91f81deeeae6fff90a",
+-            "aarch64-darwin": "93a24cd159dcf9ad0015c4837cd20d6b85650b03373eff54c0e170c174d46812",
+-            "aarch64-linux": "c635c23d92ecea82a914717cd398a15bc5f805c9d06c83ed8d3553d5aaf35f58",
+-            "armv7l-linux": "c8833cdbc63f3b6df18b85ae1619e44a23d105a849d5249a2b27a0ed0b445b6b",
 -            "headers": "1fgagzl5568pnk1h4sil6k8i1ghdmfdhjazg5v6prsky0q8xa325",
--            "x86_64-darwin": "67a85561dee115195dc161ea512b93b7f524891eee5f271b8f93d63f8146bfc4",
--            "x86_64-linux": "263ce56f37b6ab7954d1644bebd429c4c1522ddc48b55e8b3cbc4098def62588"
-+            "aarch64-darwin": "bde854ae98f40e512c34e15cd76e21f65ba030e507166dabeaaaaa614407980e",
-+            "aarch64-linux": "d040363fa746cabdd2b63b586bfff7602a4d4e98eff9bab36e62caf733e2f2a2",
-+            "armv7l-linux": "b71087c3485d42c45adc30e568eefa09aa0cd2781bf681fa62d3a544b1be9f02",
+-            "x86_64-darwin": "f9156cb6ec55f364677134896391a6e98878299e6c78545876b3edce3103d88c",
+-            "x86_64-linux": "f7d7220f5c9941cdec532f99e4f1b2caaf43b294a054bfe284caa5b8a50120d0"
++            "aarch64-darwin": "78c620463e1e0fb459339afbcb8f11dcb93cb0b34c3140dd8207a8c3cefc18ba",
++            "aarch64-linux": "8061bf64c59499c0c48c373a1cdb85e42131bde1937e7bde9589739019f1c177",
++            "armv7l-linux": "5a4532e959abd0c2d14db22b3d47c34f5a7d6f354fdf4b91df25d9d877d9be16",
 +            "headers": "0jhxh21hpz4g0mkfsxx9fr9qmc5nwaqrw1afqh76fnhdsz12fxsj",
-+            "x86_64-darwin": "ec00ddc079f54f2bdd991935b34f7d0601816b902edb24caa4abebb3392e4033",
-+            "x86_64-linux": "42629b67a5a119d6e352ad6aabdf16c212a7010ff905e050d34741178f435c73"
++            "x86_64-darwin": "0c7a0f4f9216737847c71e02c6bf32d1cbe23a7b8c4eaed72d377709e5105691",
++            "x86_64-linux": "905f8e56da9586a76084368b61cc1eef45526034ffa2e5400a05355b4b7d631f"
          },
 -        "version": "34.3.0"
 +        "version": "34.3.1"

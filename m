@@ -1,58 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python313Packages.websockets: 14.1 -> 15.0
-Date: Fri, 07 Mar 2025 09:58:06 +0000
-Message-ID: <387840.patch.026da65d6595@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python313Packages.pymongo: 4.10.1 -> 4.11.2
+Date: Fri, 07 Mar 2025 09:58:07 +0000
+Message-ID: <387840.patch.68cb778b93f7@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/026da65d6595fb233cdb746b14042f1c66bde6b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/68cb778b93f7462e27d379efc1cb470337fa5190
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aaugustin/websockets/blob/15.0/docs/project/changelog.rst
 ---
- pkgs/development/python-modules/websockets/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pymongo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
-index 89e705b4fcad..711f3fdec697 100644
---- a/pkgs/development/python-modules/websockets/default.nix
-+++ b/pkgs/development/python-modules/websockets/default.nix
-@@ -7,11 +7,12 @@
-   pythonAtLeast,
-   pythonOlder,
-   setuptools,
-+  werkzeug,
- }:
+diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+index 1e1f16f531e8..426853bd6544 100644
+--- a/pkgs/development/python-modules/pymongo/default.nix
++++ b/pkgs/development/python-modules/pymongo/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "websockets";
--  version = "14.1";
-+  version = "15.0";
+   pname = "pymongo";
+-  version = "4.10.1";
++  version = "4.11.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -20,7 +21,7 @@ buildPythonPackage rec {
-     owner = "aaugustin";
-     repo = "websockets";
-     tag = version;
--    hash = "sha256-lH4BPP8AjR13rnl4m7IP52iSGHjKE4q1AmHv4t+PRXw=";
-+    hash = "sha256-PlR2a0KNycdq/FhUX0qpthrrRckuE61FYV4uqHOMsY0=";
+   disabled = pythonOlder "3.7";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "pymongo";
+-    hash = "sha256-qd4CvlO2u5jv4LntqE/6HsAn/LI6LeYsT5Qdmi8vMzA=";
++    hash = "sha256-0O4+AnX2e93Ng7ImOBi3xK568eyv6+frf9FjiUV+whA=";
    };
  
-   build-system = [ setuptools ];
-@@ -46,7 +47,10 @@ buildPythonPackage rec {
-       "test_reject_invalid_server_certificate"
-     ];
- 
--  nativeCheckInputs = [ unittestCheckHook ];
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+    werkzeug
-+  ];
- 
-   preCheck = ''
-     # https://github.com/python-websockets/websockets/issues/1509
+   build-system = [

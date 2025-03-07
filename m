@@ -1,27 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.langchain-*: 250306 update
-Date: Fri, 07 Mar 2025 02:52:25 +0000
-Message-ID: <387775.rc1984370588@nixpkgs.nixlore.dev>
-In-Reply-To: <387775.rc1984368467@nixpkgs.nixlore.dev>
-References: <387775@nixpkgs.nixlore.dev> <387775.rc1984368467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: init at 7.11.1.0
+Date: Fri, 07 Mar 2025 02:57:54 +0000
+Message-ID: <387750.rc1984374380@nixpkgs.nixlore.dev>
+In-Reply-To: <387750.patch.213e90413c02@nixpkgs.nixlore.dev>
+References: <387750@nixpkgs.nixlore.dev> <387750.patch.213e90413c02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387775#discussion_r1984370588
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387750#discussion_r1984374380
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-> @@ -36,26 +36,35 @@
+> diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
+> @@ -0,0 +1,96 @@
 > [...]
->    };
->  
->    sourceRoot = "${src.name}/libs/community";
->  
->    build-system = [ pdm-backend ];
->  
-> +  patches = [
-> +    ./rm-blockbuster.patch
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Pixel™ phone flashing GUI utility with features";
+> +    homepage = "https://github.com/badabing2005/PixelFlasher";
+> +    changelog = "https://github.com/badabing2005/PixelFlasher/releases/tag/v7.11.0.0";
 
-Done. Pushing now.
+```suggestion
+    changelog = "https://github.com/badabing2005/PixelFlasher/releases/tag/v${version}";
+```

@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
-Date: Fri, 07 Mar 2025 13:37:59 +0000
-Message-ID: <387888.r2667276029@nixpkgs.nixlore.dev>
-In-Reply-To: <387888@nixpkgs.nixlore.dev>
-References: <387888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [backport-24.11] cinny-{unwrapped,desktop}: 4.2.3 -> 4.5.0
+Date: Fri, 07 Mar 2025 13:38:44 +0000
+Message-ID: <387718.r2667287681@nixpkgs.nixlore.dev>
+In-Reply-To: <387718@nixpkgs.nixlore.dev>
+References: <387718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#pullrequestreview-2667276029
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387718#pullrequestreview-2667287681
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Straightforward enough
+
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>

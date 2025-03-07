@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] postgresql: provide PL/Perl, PL/Python and PL/Tcl as packages
-Date: Fri, 07 Mar 2025 13:14:28 +0000
-Message-ID: <385859.c2706429233@nixpkgs.nixlore.dev>
-In-Reply-To: <385859@nixpkgs.nixlore.dev>
-References: <385859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
+Date: Fri, 07 Mar 2025 13:42:39 +0000
+Message-ID: <385706.c2706486674@nixpkgs.nixlore.dev>
+In-Reply-To: <385706@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859#issuecomment-2706429233
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#issuecomment-2706486674
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and added release notes. This should build on this branch as well now, but will confirm.
+In that case it seems a bit strange for LLVM libc to be having CMake do those checks…

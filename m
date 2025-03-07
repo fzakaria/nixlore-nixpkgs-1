@@ -1,42 +1,83 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.2.381 -> 3.2.382
-Date: Fri, 07 Mar 2025 09:57:18 +0000
-Message-ID: <387841.patch.fa453bc0a851@nixpkgs.nixlore.dev>
-In-Reply-To: <387841@nixpkgs.nixlore.dev>
-References: <387841@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python313Packages.roman-numerals-py: init at 3.1.0
+Date: Fri, 07 Mar 2025 09:57:19 +0000
+Message-ID: <387840.patch.7b4a3416a27b@nixpkgs.nixlore.dev>
+In-Reply-To: <387840@nixpkgs.nixlore.dev>
+References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387841/commits/fa453bc0a851356ad39e5231e5df97bd7af965d9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/7b4a3416a27bd0d1aedebc849828c7d8bc768be0
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.381...3.2.382
-
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.382
 ---
- pkgs/by-name/ch/checkov/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../roman-numerals-py/default.nix             | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/roman-numerals-py/default.nix
 
-diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
-index 7e9d264b5de3..072f6f6d1493 100644
---- a/pkgs/by-name/ch/checkov/package.nix
-+++ b/pkgs/by-name/ch/checkov/package.nix
-@@ -25,14 +25,14 @@ with py.pkgs;
+diff --git a/pkgs/development/python-modules/roman-numerals-py/default.nix b/pkgs/development/python-modules/roman-numerals-py/default.nix
+new file mode 100644
+index 000000000000..5a2b5008b350
+--- /dev/null
++++ b/pkgs/development/python-modules/roman-numerals-py/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  pytestCheckHook,
++  sphinx,
++}:
++
++buildPythonPackage rec {
++  pname = "roman-numerals-py";
++  version = "3.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "AA-Turner";
++    repo = "roman-numerals";
++    tag = "v${version}";
++    hash = "sha256-YLF09jYwXq48iMvmqbj/cocYJPp7RsCXzbN0DV9gpis=";
++  };
++
++  postPatch = ''
++    ls -lah
++    cp LICENCE.rst python/
++
++    cd python
++  '';
++
++  build-system = [ flit-core ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "roman_numerals" ];
++
++  meta = {
++    description = "Manipulate roman numerals";
++    homepage = "https://github.com/AA-Turner/roman-numerals/";
++    changelog = "https://github.com/AA-Turner/roman-numerals/blob/${src.tag}/CHANGES.rst";
++    license = lib.licenses.cc0;
++    maintainers = sphinx.meta.maintainers;
++    mainProgram = "roman-numerals-py";
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 91b2ccd1c168..2f5e858556ba 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14588,6 +14588,8 @@ self: super: with self; {
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.381";
-+  version = "3.2.382";
-   pyproject = true;
+   roma = callPackage ../development/python-modules/roma { };
  
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     tag = version;
--    hash = "sha256-sIIA24yz3sAHXdUgzVoNxpwA4o8BObZ9+RN7hFKbgno=";
-+    hash = "sha256-OsLKLRjMJuDe/NH1Ttip4FjBAWo7n9GaM5CoGFvVJhI=";
-   };
++  roman-numerals-py = callPackage ../development/python-modules/roman-numerals-py { };
++
+   roman = callPackage ../development/python-modules/roman { };
  
-   pythonRelaxDeps = [
+   romy = callPackage ../development/python-modules/romy { };

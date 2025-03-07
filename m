@@ -1,47 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python313Packages.srsly: fix build
-Date: Fri, 07 Mar 2025 09:58:35 +0000
-Message-ID: <387840.patch.c8dc22a4df58@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python313Packages.pypdf: 5.1.0 -> 5.3.1
+Date: Fri, 07 Mar 2025 09:58:36 +0000
+Message-ID: <387840.patch.c7190a0f486d@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/c8dc22a4df58a44e70b5b7a893468120445fe75d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/c7190a0f486d9fd4b011873cef934020b48ae3f6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/py-pdf/pypdf/blob/refs/tags/5.3.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/srsly/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/srsly/default.nix b/pkgs/development/python-modules/srsly/default.nix
-index 41d052471810..d7a5b5a18507 100644
---- a/pkgs/development/python-modules/srsly/default.nix
-+++ b/pkgs/development/python-modules/srsly/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchPypi,
-   pythonOlder,
--  cython_0,
-+  cython,
-   catalogue,
-   mock,
-   numpy,
-@@ -26,12 +26,12 @@ buildPythonPackage rec {
-     hash = "sha256-qxtL9s8+Kdoj2uBJPdFRf7eHB1IGUSNRQhuJtPwnx34=";
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index 24456e08cea4..1fe59a9681a5 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -28,7 +28,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pypdf";
+-  version = "5.1.0";
++  version = "5.3.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     tag = version;
+     # fetch sample files used in tests
+     fetchSubmodules = true;
+-    hash = "sha256-ziJTYl7MQUCE8US0yeiq6BPDVbBsxWhti0NyiDnKtfE=";
++    hash = "sha256-4q4Se/8psa6hl+PA1vnh/3HpQsihDL8UCg0ScNLg61o=";
    };
  
--  nativeBuildInputs = [
--    cython_0
-+  build-system = [
-+    cython
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [ catalogue ];
-+  dependencies = [ catalogue ];
- 
-   nativeCheckInputs = [
-     mock
+   outputs = [

@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python313Packages.json5: 0.9.28 -> 0.10.0
-Date: Fri, 07 Mar 2025 09:58:15 +0000
-Message-ID: <387840.patch.0ceb6ef4e1da@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python313Packages.pydantic-settings: 2.7.1 -> 2.8.1
+Date: Fri, 07 Mar 2025 09:58:16 +0000
+Message-ID: <387840.patch.1e6cbcd2ca02@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/0ceb6ef4e1dabc6565468e79ee638fc783a06112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/1e6cbcd2ca02d961557877cb9a5d11de35700084
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dpranke/pyjson5/compare/refs/tags/v0.9.28...v0.10.0
+https://github.com/pydantic/pydantic-settings/compare/refs/tags/v2.7.1...v2.8.1
 ---
- pkgs/development/python-modules/json5/default.nix | 4 ++--
+ pkgs/development/python-modules/pydantic-settings/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/json5/default.nix b/pkgs/development/python-modules/json5/default.nix
-index 86ae590811bd..1f6944bcd88a 100644
---- a/pkgs/development/python-modules/json5/default.nix
-+++ b/pkgs/development/python-modules/json5/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
+index 63d0e997fd7a..69b1b43cdf92 100644
+--- a/pkgs/development/python-modules/pydantic-settings/default.nix
++++ b/pkgs/development/python-modules/pydantic-settings/default.nix
+@@ -14,7 +14,7 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "pydantic-settings";
+-    version = "2.7.1";
++    version = "2.8.1";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "json5";
--  version = "0.9.28";
-+  version = "0.10.0";
-   pyproject = true;
+     disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ let
+       owner = "pydantic";
+       repo = "pydantic-settings";
+       tag = "v${version}";
+-      hash = "sha256-kxXH8GNBSF70pWXdALAAQ0Tg7Zx1VRO0Ej4xSncR0Mo=";
++      hash = "sha256-Bvdq4ATOhLjowkyR39y0Jxi+wuPbpVW30qtbsXa9+HA=";
+     };
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "dpranke";
-     repo = "pyjson5";
-     tag = "v${version}";
--    hash = "sha256-CE9l+SOLTcdtyPZH/iz6y6K22UQS+CxC3HoLYlkIV8M=";
-+    hash = "sha256-J5xZN6o9UwvCdrzEY6o3NxYaxbtiUhmTtCQJia4JmI4=";
-   };
- 
-   build-system = [ setuptools ];
+     build-system = [ hatchling ];

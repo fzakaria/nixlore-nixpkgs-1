@@ -1,85 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.requests-unixsocket: 0.3.0 -> 0.4.1
-Date: Fri, 07 Mar 2025 21:19:44 +0000
-Message-ID: <388041.patch.3a3b5f916d75@nixpkgs.nixlore.dev>
-In-Reply-To: <388041@nixpkgs.nixlore.dev>
-References: <388041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.tokenize-rt: 5.2.0 -> 6.1.0, python313Packages.pyupgrade: 5.2.0 -> 3.19.1
+Date: Fri, 07 Mar 2025 21:20:09 +0000
+Message-ID: <388042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388041/commits/3a3b5f916d75f8689b689ee20d46b95cd982949e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388042
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/msabramo/requests-unixsocket/releases/tag/v0.4.1
----
- .../requests-unixsocket/default.nix           | 36 +++++++------------
- 1 file changed, 13 insertions(+), 23 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/requests-unixsocket/default.nix b/pkgs/development/python-modules/requests-unixsocket/default.nix
-index 12708f749bbe..0ce1066b03a6 100644
---- a/pkgs/development/python-modules/requests-unixsocket/default.nix
-+++ b/pkgs/development/python-modules/requests-unixsocket/default.nix
-@@ -2,41 +2,30 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
--  pbr,
--  requests,
-   pytestCheckHook,
-+  requests,
-+  setuptools-scm,
-+  setuptools,
-   waitress,
- }:
- 
- buildPythonPackage rec {
-   pname = "requests-unixsocket";
--  version = "0.3.0";
--  format = "setuptools";
-+  version = "0.4.1";
-+  pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-KDBCg+qTV9Rf/1itWxHkdwjPv1gGgXqlmyo2Mijulx4=";
-+    pname = "requests_unixsocket";
-+    inherit version;
-+    hash = "sha256-sllhWMNW7O5o0nukaaUiESMKxvsM3otmr7GfDtR6GZU=";
-   };
- 
--  patches = [
--    # https://github.com/msabramo/requests-unixsocket/pull/69
--    (fetchpatch {
--      name = "urllib3-2-compatibility.patch";
--      url = "https://github.com/msabramo/requests-unixsocket/commit/39b9c64847a52ddc8c6d14ff414a6a7a3f6358d9.patch";
--      hash = "sha256-DFtjhk33JLCu7FW6XI7uf2klNmwzvh2QNwxUb4W223Q=";
--    })
--    # https://github.com/msabramo/requests-unixsocket/pull/72
--    (fetchpatch {
--      name = "requests-2.32-compatibility.patch";
--      url = "https://github.com/msabramo/requests-unixsocket/commit/8b02ed531d8def03b4cf767e8a925be09db43dff.patch";
--      hash = "sha256-rCmdCPGB2gf+aY/AikSCPuzGCYf1GFWcUKraqgS26vc=";
--    })
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-   ];
- 
--  nativeBuildInputs = [ pbr ];
--
--  propagatedBuildInputs = [ requests ];
-+  dependencies = [ requests ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -48,6 +37,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Use requests to talk HTTP via a UNIX domain socket";
-     homepage = "https://github.com/msabramo/requests-unixsocket";
-+    changelog = "https://github.com/msabramo/requests-unixsocket/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ catern ];
-   };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388042
+base-commit: a3e8c2b853b72068bacd743d85d6f75bba19b083

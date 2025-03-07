@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python312Packages.fastparquet: 2024.5.0 -> 2024.11.0
-Date: Fri, 07 Mar 2025 09:58:44 +0000
-Message-ID: <387840.patch.7ae1ccd9334f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python312Packages.geoip2: 4.8.1 -> 5.0.1
+Date: Fri, 07 Mar 2025 09:58:45 +0000
+Message-ID: <387840.patch.0603611a45ca@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/7ae1ccd9334fb698f5c24a91cf70a3a98c9a731f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/0603611a45cae67f0564fd990c4939553cc33c74
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dask/fastparquet/blob/2024.11.0/docs/source/releasenotes.rst
+https://github.com/maxmind/GeoIP2-python/blob/v5.0.1/HISTORY.rst
 ---
- pkgs/development/python-modules/fastparquet/default.nix | 4 ++--
+ pkgs/development/python-modules/geoip2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-index c162a229cac2..930498cc5a6e 100644
---- a/pkgs/development/python-modules/fastparquet/default.nix
-+++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/geoip2/default.nix b/pkgs/development/python-modules/geoip2/default.nix
+index a6b7b7081e2b..605b7f67b1dc 100644
+--- a/pkgs/development/python-modules/geoip2/default.nix
++++ b/pkgs/development/python-modules/geoip2/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "fastparquet";
--  version = "2024.5.0";
-+  version = "2024.11.0";
+   pname = "geoip2";
+-  version = "4.8.1";
++  version = "5.0.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = "fastparquet";
-     tag = version;
--    hash = "sha256-YiaVkpPzH8ZmTiEtCom9xLbKzByIt7Ilig/WlmGrYH4=";
-+    hash = "sha256-GJ6dr36hGjpfEKcA96RpEqY8I1vXooLDGwc0A57yFTY=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-muouq0s+YlL0dFZSiunDWxBMRSd2OcE/zhvofJL4Qlc=";
++    hash = "sha256-kK+LbTaH877yUfJwitAXsw1ifRFEwAQOq8TJAXqAfYY=";
    };
  
    build-system = [

@@ -1,33 +1,58 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.github.copilot: 1.277.1411 -> 1.279.1416
-Date: Fri, 07 Mar 2025 07:40:56 +0000
-Message-ID: <387817.patch.ba2b130736b9@nixpkgs.nixlore.dev>
-In-Reply-To: <387817@nixpkgs.nixlore.dev>
-References: <387817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 2.36.0 -> 2.37.0
+Date: Fri, 07 Mar 2025 07:41:06 +0000
+Message-ID: <387813.c2705745168@nixpkgs.nixlore.dev>
+In-Reply-To: <387813@nixpkgs.nixlore.dev>
+References: <387813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387817/commits/ba2b130736b9c4a36f22dfcb90500d2e0eac796b
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387813#issuecomment-2705745168
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index b5710adb547e..37fbdb17ba87 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2105,8 +2105,8 @@ let
-           publisher = "github";
-           name = "copilot";
-           # Verify which version is available with nix run nixpkgs#vsce -- show github.copilot --json
--          version = "1.277.1411"; # compatible with vscode ^1.97
--          hash = "sha256-HLn+2fagcBi1ZVjLCb+v8eg+Je7wApQs2Qpd1uJ3YG8=";
-+          version = "1.279.1416"; # compatible with vscode ^1.97
-+          hash = "sha256-t6d+YkOElpeggwZ86VDftVz2bjDx5Rl/yOn5L5+1R/g=";
-         };
- 
-         meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387813`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- hyprlandPlugins.hycov
+- hyprlandPlugins.hyprfocus
+
+  :white_check_mark: 28 packages built:
+
+- grimblast
+- hdrop
+- hyperspeedcube
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscroller
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- mold
+- mold-wrapped
+- nwg-panel
+- nwg-panel.dist
+- universal-android-debloater
+- waybar
+- xdg-desktop-portal-hyprland

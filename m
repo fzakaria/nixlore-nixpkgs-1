@@ -1,27 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeekstd: init at 0.2.2
-Date: Fri, 07 Mar 2025 22:49:07 +0000
-Message-ID: <387636.rc1985812569@nixpkgs.nixlore.dev>
-In-Reply-To: <387636.rc1984267939@nixpkgs.nixlore.dev>
-References: <387636@nixpkgs.nixlore.dev> <387636.rc1984267939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.buienradar: 1.0.7 -> 1.0.9
+Date: Fri, 07 Mar 2025 23:23:46 +0000
+Message-ID: <387991.rc1985837626@nixpkgs.nixlore.dev>
+In-Reply-To: <387991.rc1985601637@nixpkgs.nixlore.dev>
+References: <387991@nixpkgs.nixlore.dev> <387991.rc1985601637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387636#discussion_r1985812569
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387991#discussion_r1985837626
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zeekstd/package.nix b/pkgs/by-name/ze/zeekstd/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/python-modules/buienradar/default.nix b/pkgs/development/python-modules/buienradar/default.nix
+> @@ -33,7 +36,13 @@ buildPythonPackage rec {
 > [...]
+> -  nativeCheckInputs = [ pytestCheckHook ];
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    requests-mock
+> +    syrupy
+> +  ];
 > +
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-bbl0zHxd2HYkctX029mtxDciC2tnPVTlHxYyetmtuw0=";
-> +  stripAllList = [ "bin" ];
-> +
-> +  meta = with lib; {
-> +    description = "A CLI tool that works with the zstd seekable format";
-> +    homepage = "https://github.com/rorosen/zeekstd";
+> +  pytestFlagsArray = [ "--snapshot-update" ];
 
-Thanks for the review, I added the changes
+I'm open for suggestions how to deal with the 8 failing and 4 unused snapshots in another way.

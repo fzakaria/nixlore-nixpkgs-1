@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/umurmur: init
-Date: Fri, 07 Mar 2025 15:46:11 +0000
-Message-ID: <387580.merged.1741362371@nixpkgs.nixlore.dev>
-In-Reply-To: <387580@nixpkgs.nixlore.dev>
-References: <387580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: gitUpdater -> nix-update-script
+Date: Fri, 07 Mar 2025 15:46:29 +0000
+Message-ID: <387937.r2667655288@nixpkgs.nixlore.dev>
+In-Reply-To: <387937@nixpkgs.nixlore.dev>
+References: <387937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387580
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387937#pullrequestreview-2667655288
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3b9f4789177572842e51aea79cac0d43a76138f.
+Approved.
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>

@@ -1,26 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Net-FreeDB perl module: fix building with newer perl versions
-Date: Tue, 04 Mar 2025 11:43:53 +0000
-Message-ID: <371549.rc1979264718@nixpkgs.nixlore.dev>
-In-Reply-To: <371549.rc1976027753@nixpkgs.nixlore.dev>
-References: <371549@nixpkgs.nixlore.dev> <371549.rc1976027753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torrenttools: fix tests and refactor
+Date: Fri, 07 Mar 2025 11:30:26 +0000
+Message-ID: <371376.closed.1741347026@nixpkgs.nixlore.dev>
+In-Reply-To: <371376@nixpkgs.nixlore.dev>
+References: <371376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371549#discussion_r1979264718
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371376
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -18842,6 +18842,13 @@ with self; {
->      };
->      buildInputs = [ TestDeep TestDifferences TestException TestMost TestWarn ];
->      propagatedBuildInputs = [ CDDBFile Moo ];
-> +    patches = [
-> +      # https://rt.cpan.org/Public/Bug/Display.html?id=152242
-> +      (fetchpatch2 {
-> +        url = "https://sources.debian.org/data/main/libn/libnet-freedb-perl/0.10-5/debian/patches/implicit-function-declaration.patch";
-> +        sha256 = "0lp7brxck5azlcsf3hir599cajygvx57vvqvjgcbadg7jk17y1fk";
-
-Thanks. I just rebased and made the suggested update.
+Closed without merging.

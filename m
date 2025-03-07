@@ -1,32 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pprof: 0-unstable-2024-09-25 -> 0-unstable-2025-03-02
-Date: Fri, 07 Mar 2025 21:21:54 +0000
-Message-ID: <387655.rc1985727316@nixpkgs.nixlore.dev>
-In-Reply-To: <387655.patch.16dee171ff68@nixpkgs.nixlore.dev>
-References: <387655@nixpkgs.nixlore.dev> <387655.patch.16dee171ff68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.16.2 -> 0.16.3
+Date: Fri, 07 Mar 2025 21:23:09 +0000
+Message-ID: <387855.c2707486668@nixpkgs.nixlore.dev>
+In-Reply-To: <387855@nixpkgs.nixlore.dev>
+References: <387855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387655#discussion_r1985727316
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387855#issuecomment-2707486668
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pp/pprof/package.nix b/pkgs/by-name/pp/pprof/package.nix
-> @@ -2,19 +2,26 @@
-> [...]
-> +    hash = "sha256-pvjKxBHIL1wq24Hsq3UOtYh+MEH4G1dOSz4lEyiTPRc=";
->    };
->  
-> +  buildInputs = [
-> +    libllvm
-> +  ];
-> +
-> +  nativeCheckInputs = buildInputs;
+## `nixpkgs-review` result
 
-```suggestion
-  nativeCheckInputs = [
-    libllvm
-  ];
-```
-you want this
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387855`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.home_connect
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist

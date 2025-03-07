@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam: fix locale errors on darwin
-Date: Fri, 07 Mar 2025 03:40:37 +0000
-Message-ID: <386233.c2705456477@nixpkgs.nixlore.dev>
-In-Reply-To: <386233@nixpkgs.nixlore.dev>
-References: <386233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensbi: 1.5.1 -> 1.6
+Date: Fri, 07 Mar 2025 03:50:08 +0000
+Message-ID: <386196.c2705465276@nixpkgs.nixlore.dev>
+In-Reply-To: <386196@nixpkgs.nixlore.dev>
+References: <386196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386233#issuecomment-2705456477
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386196#issuecomment-2705465276
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #387791
+Oof, I think you just added a lot more commits than you should :P

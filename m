@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] libsForQt5.qtstyleplugin-kvantum: 1.1.3 -> 1.1.4
-Date: Fri, 07 Mar 2025 12:00:48 +0000
-Message-ID: <387887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.qtstyleplugin-kvantum: 1.1.3 -> 1.1.4
+Date: Fri, 07 Mar 2025 12:00:49 +0000
+Message-ID: <387887.patch.7d6fe7983358@nixpkgs.nixlore.dev>
+In-Reply-To: <387887@nixpkgs.nixlore.dev>
+References: <387887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387887/commits/7d6fe79833587e886e1d68cb3e149d3fb3ee5324
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #386896.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2b88093cf7e4f2f5acffd644fd690abc99aafbca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/387887
-base-commit: ef2672c546791c15b163121aec7effe347b80356
+ pkgs/development/libraries/qtstyleplugin-kvantum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+index 20b8ea9b43db..5bc3ad62197a 100644
+--- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
++++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qtstyleplugin-kvantum${lib.optionalString isQt5 "5"}";
+-  version = "1.1.3";
++  version = "1.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "tsujan";
+     repo = "Kvantum";
+     rev = "V${finalAttrs.version}";
+-    hash = "sha256-x2XsJ26y9y6IF9aY0fmAcvO4zmwLjvE2Lfvzw+GqchM=";
++    hash = "sha256-49QnPwGQo4gOxO7EUJnn0JoQl6LgrEOW3cks3IT3fnU=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowler: 5.3.0 -> 5.4.0
-Date: Fri, 07 Mar 2025 11:54:42 +0000
-Message-ID: <387865.c2706263868@nixpkgs.nixlore.dev>
-In-Reply-To: <387865@nixpkgs.nixlore.dev>
-References: <387865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiosseclient: 0.1.6 -> 0.1.7
+Date: Fri, 07 Mar 2025 11:55:41 +0000
+Message-ID: <387851.c2706265845@nixpkgs.nixlore.dev>
+In-Reply-To: <387851@nixpkgs.nixlore.dev>
+References: <387851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387865#issuecomment-2706263868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387851#issuecomment-2706265845
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 387865`
+Command: `nixpkgs-review pr 387851`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 10 packages built:
 
-- electron-chromedriver_32
-- prowler
-- prowler.dist
+- home-assistant-component-tests.smartthings
+- home-assistant-custom-components.yassi
+- python312Packages.aiosseclient
+- python312Packages.aiosseclient.dist
+- python312Packages.pysmartthings
+- python312Packages.pysmartthings.dist
+- python313Packages.aiosseclient
+- python313Packages.aiosseclient.dist
+- python313Packages.pysmartthings
+- python313Packages.pysmartthings.dist

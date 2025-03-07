@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python312Packages.resolvelib: 1.0.1 -> 1.1.0
-Date: Fri, 07 Mar 2025 09:58:42 +0000
-Message-ID: <387840.patch.cebc67981bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python313Packages.django-cors-headers: 4.6.0 -> 4.7.0
+Date: Fri, 07 Mar 2025 09:58:43 +0000
+Message-ID: <387840.patch.6d22bd2a8747@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/cebc67981bc18891cbf806d30584d85cc34c8f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/6d22bd2a87476d723a1fd74b156040380c698f2b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sarugaku/resolvelib/blob/1.1.0/CHANGELOG.rst
+https://github.com/adamchainz/django-cors-headers/blob/4.7.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/resolvelib/default.nix | 4 ++--
+ .../python-modules/django-cors-headers/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/resolvelib/default.nix b/pkgs/development/python-modules/resolvelib/default.nix
-index 98e8e8d6487d..3bb181342c65 100644
---- a/pkgs/development/python-modules/resolvelib/default.nix
-+++ b/pkgs/development/python-modules/resolvelib/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/django-cors-headers/default.nix b/pkgs/development/python-modules/django-cors-headers/default.nix
+index c175f21bc01b..44c17f782993 100644
+--- a/pkgs/development/python-modules/django-cors-headers/default.nix
++++ b/pkgs/development/python-modules/django-cors-headers/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "resolvelib";
--  version = "1.0.1";
-+  version = "1.1.0";
+   pname = "django-cors-headers";
+-  version = "4.6.0";
++  version = "4.7.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "sarugaku";
-     repo = "resolvelib";
-     rev = version;
--    hash = "sha256-oxyPn3aFPOyx/2aP7Eg2ThtPbyzrFT1JzWqy6GqNbzM=";
-+    hash = "sha256-UBdgFN+fvbjz+rp8+rog8FW2jwO/jCfUPV7UehJKiV8=";
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "adamchainz";
+     repo = "django-cors-headers";
+     tag = version;
+-    hash = "sha256-Dvsuj+U1YFC9jT5qkh2h1aL71JkRsAyXW4rxhLzEbOw=";
++    hash = "sha256-xKdHUGsl9H724IQn/AFtdumB/TH8m2pUUXs263gYsEg=";
    };
  
    build-system = [ setuptools ];

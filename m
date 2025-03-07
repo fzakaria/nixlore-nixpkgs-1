@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] redisTestHook,memcachedTestHook: init; prevent hanging Darwin build after test failures
-Date: Wed, 26 Feb 2025 21:53:18 +0000
-Message-ID: <357879.c2686286739@nixpkgs.nixlore.dev>
-In-Reply-To: <357879@nixpkgs.nixlore.dev>
-References: <357879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.colorlog: 6.8.2 -> 6.9.0
+Date: Fri, 07 Mar 2025 10:10:52 +0000
+Message-ID: <357870.c2706049498@nixpkgs.nixlore.dev>
+In-Reply-To: <357870@nixpkgs.nixlore.dev>
+References: <357870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879#issuecomment-2686286739
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357870#issuecomment-2706049498
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And please check if you have removed unused `redis-server` arguments from these packages. Found one in `rq` for example.
+Was superseded by `python-updates`.

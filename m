@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python313Packages.black: 24.10.0 -> 25.1.0
-Date: Fri, 07 Mar 2025 09:57:59 +0000
-Message-ID: <387840.patch.625da566b49e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python313Packages.fastapi: 0.115.6 -> 0.115.11
+Date: Fri, 07 Mar 2025 09:58:00 +0000
+Message-ID: <387840.patch.56428249db21@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/625da566b49e0a9b0c5b073a8bda14e1e8b28c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/56428249db2161c50eebde871a1cd884a7dd81e1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/psf/black/blob/25.1.0/CHANGES.md
+https://github.com/fastapi/fastapi/releases/tag/0.115.11
 ---
- pkgs/development/python-modules/black/default.nix | 4 ++--
+ pkgs/development/python-modules/fastapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index 369fe4f14e73..27f18cca5279 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -25,14 +25,14 @@
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 6fe29c6e3037..ab0e2d87992b 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -41,7 +41,7 @@
  
  buildPythonPackage rec {
-   pname = "black";
--  version = "24.10.0";
-+  version = "25.1.0";
-   format = "pyproject";
+   pname = "fastapi";
+-  version = "0.115.6";
++  version = "0.115.11";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-hG6mTJev47xne3YXh5k75JkYEOzHpKk3gW3Wvd7cSHU=";
-+    hash = "sha256-M0ltXNEiKtczkTUrSujaFSU8Xeibk6gLPiyNmhnsJmY=";
+   disabled = pythonOlder "3.7";
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+     owner = "tiangolo";
+     repo = "fastapi";
+     tag = version;
+-    hash = "sha256-yNYjFD77q5x5DtcYdywmScuuVdyWhBoxbLYJhu1Fmno=";
++    hash = "sha256-fE6Bp8iaoamVe2RrFNSVUiiNzt84P1WGum1dfWAX9hk=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ pdm-backend ];

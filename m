@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [release-24.11] zed-editor: 0.161.2 -> 0.173.10
-Date: Fri, 07 Mar 2025 15:33:07 +0000
-Message-ID: <382840.closed.1741361587@nixpkgs.nixlore.dev>
-In-Reply-To: <382840@nixpkgs.nixlore.dev>
-References: <382840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] drum-machine: init at 1.0.0
+Date: Fri, 07 Mar 2025 17:00:10 +0000
+Message-ID: <382948.merged.1741366810@nixpkgs.nixlore.dev>
+In-Reply-To: <382948@nixpkgs.nixlore.dev>
+References: <382948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382840
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382948
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-24.11 as 4c1327a7bc3651763dac115f1f6129276330e1c8.

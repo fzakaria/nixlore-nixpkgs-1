@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsi686Linux.pre-commit`
-Date: Thu, 06 Mar 2025 19:15:33 +0000
-Message-ID: <372126.closed.1741288533@nixpkgs.nixlore.dev>
-In-Reply-To: <372126@nixpkgs.nixlore.dev>
-References: <372126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: 1.15.1 -> 1.15.2
+Date: Fri, 07 Mar 2025 00:51:11 +0000
+Message-ID: <372545.r2665942077@nixpkgs.nixlore.dev>
+In-Reply-To: <372545@nixpkgs.nixlore.dev>
+References: <372545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372126
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372545#pullrequestreview-2665942077
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Tested.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>

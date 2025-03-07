@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nyukuru" <nyukuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] interactive-html-bom: init at 9.2.0
-Date: Fri, 07 Mar 2025 21:06:42 +0000
-Message-ID: <387628.merged.1741381602@nixpkgs.nixlore.dev>
-In-Reply-To: <387628@nixpkgs.nixlore.dev>
-References: <387628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quantframe: init at 1.3.4
+Date: Fri, 07 Mar 2025 21:06:44 +0000
+Message-ID: <387814.c2707459630@nixpkgs.nixlore.dev>
+In-Reply-To: <387814@nixpkgs.nixlore.dev>
+References: <387814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387628
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387814#issuecomment-2707459630
+X-GitHub-Login: nyukuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7da77d50fff9b0e575d04991d9448e74dce0f364.
+Should I rebase and push to this pr? @nayeko 
+
+I was slightly confused on how I should move forward with this pr while having my first pr that adds myself as a maintainer open
+#387511

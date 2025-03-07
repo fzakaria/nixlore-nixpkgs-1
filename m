@@ -1,17 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astal.io: 0-unstable-2025-02-20 -> 0-unstable-2025-03-07
-Date: Fri, 07 Mar 2025 11:23:37 +0000
-Message-ID: <387873.r2666984541@nixpkgs.nixlore.dev>
-In-Reply-To: <387873@nixpkgs.nixlore.dev>
-References: <387873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: init at 1.4.0
+Date: Fri, 07 Mar 2025 11:23:43 +0000
+Message-ID: <387868.r2666966135@nixpkgs.nixlore.dev>
+In-Reply-To: <387868@nixpkgs.nixlore.dev>
+References: <387868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387873#pullrequestreview-2666984541
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387868#pullrequestreview-2666966135
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+High-level question, but not blocking:
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+This extension allows installing more extensions non-declaratively...
+
+... is this really what we want in the context of nixpkgs? Somehow our goal is the exact opposite, right?

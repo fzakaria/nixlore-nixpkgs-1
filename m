@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gancio: 1.23.1 -> 1.24.0
-Date: Fri, 07 Mar 2025 12:32:49 +0000
-Message-ID: <387893.patch.32e002510614@nixpkgs.nixlore.dev>
-In-Reply-To: <387893@nixpkgs.nixlore.dev>
-References: <387893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/crowdsec: init
+Date: Fri, 07 Mar 2025 12:32:52 +0000
+Message-ID: <387625.rc1984982069@nixpkgs.nixlore.dev>
+In-Reply-To: <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
+References: <387625@nixpkgs.nixlore.dev> <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387893/commits/32e002510614f5a6875423b9dbe908f144cd39d8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1984982069
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ac1b915d44a5d055a56e590eba1728ba952c96f3)
----
- pkgs/by-name/ga/gancio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -0,0 +1,841 @@
+> [...]
+> +          (lib.attrsets.getOutput "patterns" pkg)
+> +        ];
+> +      };
+> +
+> +      pkg = cfg.package;
+> +
+> +      cscli = pkgs.writeScriptBin "cscli" ''
+> +        #!${pkgs.runtimeShell}
 
-diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
-index cbed41a20d1a..d855111a6805 100644
---- a/pkgs/by-name/ga/gancio/package.nix
-+++ b/pkgs/by-name/ga/gancio/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gancio";
--  version = "1.23.1";
-+  version = "1.24.0";
- 
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = "les";
-     repo = "gancio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mX+6MhuvfrQFiqheM2iWrXZAzQcAzGfjSSVGX60pfXs=";
-+    hash = "sha256-PczJFh4tODwtocDSY0UHok8tgBmVvSVHDRjLG6Cor5s=";
-   };
- 
-   offlineCache = fetchYarnDeps {
+Besides the pointless double runtimeshell (~~`writeScrptBin` already adds~~ `writeShellScriptBin` would add that), the user of this script ends up wrong, causing permission issues if you don't use it carefully. In my module I took the approach that the `nextcloud` module takes:
+
+```bash
+export PATH="$PATH:${cfg.package}/bin/"
+
+sudo=exec
+if [ "$USER" != "crowdsec" ]; then
+    sudo='exec /run/wrappers/bin/sudo -u crowdsec'
+fi
+
+$sudo ${cfg.package}/bin/cscli "$@"
+```
+
+That said, I'm not happy with that either, due to the reliance on sudo, and especially using the wrapper like this, but given other services do the same I think it's a lesser evil.

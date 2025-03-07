@@ -1,26 +1,27 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalping-cli: 1.4.4 -> 1.5.0
-Date: Fri, 07 Mar 2025 03:00:16 +0000
-Message-ID: <387653.c2705408364@nixpkgs.nixlore.dev>
-In-Reply-To: <387653@nixpkgs.nixlore.dev>
-References: <387653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: init at 7.11.1.0
+Date: Fri, 07 Mar 2025 03:00:20 +0000
+Message-ID: <387750.rc1984375708@nixpkgs.nixlore.dev>
+In-Reply-To: <387750.rc1984374380@nixpkgs.nixlore.dev>
+References: <387750@nixpkgs.nixlore.dev> <387750.rc1984374380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387653#issuecomment-2705408364
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387750#discussion_r1984375708
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Pixel™ phone flashing GUI utility with features";
+> +    homepage = "https://github.com/badabing2005/PixelFlasher";
+> +    changelog = "https://github.com/badabing2005/PixelFlasher/releases/tag/v7.11.0.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387653`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- globalping-cli
+sorry. fixed.

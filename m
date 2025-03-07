@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "BenChand" <BenChand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ospd-openvas: 22.8.0 -> 22.8.1
-Date: Fri, 07 Mar 2025 12:03:36 +0000
-Message-ID: <387864.c2706281204@nixpkgs.nixlore.dev>
-In-Reply-To: <387864@nixpkgs.nixlore.dev>
-References: <387864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: init at 1.4.0
+Date: Fri, 07 Mar 2025 12:04:14 +0000
+Message-ID: <387868.rc1984947821@nixpkgs.nixlore.dev>
+In-Reply-To: <387868.rc1984898628@nixpkgs.nixlore.dev>
+References: <387868@nixpkgs.nixlore.dev> <387868.rc1984898628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387864#issuecomment-2706281204
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387868#discussion_r1984947821
+X-GitHub-Login: BenChand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_tle.nix b/pkgs/servers/sql/postgresql/ext/pg_tle.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    sha256 = "sha256-crxj5R9jblIv0h8lpqddAoYe2UqgUlnvbOajKTzVces=";
+> +  };
+> +
+> +  buildInputs = [
+> +    postgresql
+> +    openssl
+> +    libkrb5
+> +  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387864`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ospd-openvas
-- ospd-openvas.dist
+Yeah `buildInputs = postgresql.buildInputs;` works - thanks :)

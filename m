@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karmor: 1.3.1 -> 1.3.3
+Subject: [PATCH 1/1] python313Packages.aiosseclient: 0.1.6 -> 0.1.7
 Date: Fri, 07 Mar 2025 10:26:15 +0000
-Message-ID: <387850.patch.73f66200cc7a@nixpkgs.nixlore.dev>
-In-Reply-To: <387850@nixpkgs.nixlore.dev>
-References: <387850@nixpkgs.nixlore.dev>
+Message-ID: <387851.patch.1fe8d8fd87ac@nixpkgs.nixlore.dev>
+In-Reply-To: <387851@nixpkgs.nixlore.dev>
+References: <387851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387850/commits/73f66200cc7a1d3db13063eb74cf8fad7447dabb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387851/commits/1fe8d8fd87acdc77fd97d1238239695b74bffe94
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/ebraminio/aiosseclient/compare/refs/tags/0.1.6...0.1.7
+
+Changelog: https://github.com/ebraminio/aiosseclient/releases/tag/0.1.7
 ---
- pkgs/by-name/ka/karmor/package.nix | 4 ++--
+ pkgs/development/python-modules/aiosseclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ka/karmor/package.nix b/pkgs/by-name/ka/karmor/package.nix
-index 36299d2ab34c..432568dc32f2 100644
---- a/pkgs/by-name/ka/karmor/package.nix
-+++ b/pkgs/by-name/ka/karmor/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/aiosseclient/default.nix b/pkgs/development/python-modules/aiosseclient/default.nix
+index a4813e465254..743899d52e6e 100644
+--- a/pkgs/development/python-modules/aiosseclient/default.nix
++++ b/pkgs/development/python-modules/aiosseclient/default.nix
+@@ -8,14 +8,14 @@
  
- buildGoModule rec {
-   pname = "karmor";
--  version = "1.3.1";
-+  version = "1.3.3";
+ buildPythonPackage rec {
+   pname = "aiosseclient";
+-  version = "0.1.6";
++  version = "0.1.7";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "kubearmor";
-     repo = "kubearmor-client";
-     rev = "v${version}";
--    hash = "sha256-XZ/FGZK6whh32sO7TuBooPRB1u2I0p5aDePcZ5AaY/8=";
-+    hash = "sha256-sn2Zpr/Z63MAf0d9FnT3GJW48DI/aynC1naAHsMYGR4=";
+     owner = "ebraminio";
+     repo = "aiosseclient";
+     tag = version;
+-    hash = "sha256-jXDZPVkCTVwcz1TCiPRGJZkq2KeqOglAZNY//LmLuNg=";
++    hash = "sha256-Z14Wl/M1FFq9HcLgzhsC/wfqamdwBcqHcOketFg5f+U=";
    };
  
-   vendorHash = "sha256-HH3U1reZXG9w7uwnXbY33hsKlPCxbVb2yvw4KmBfOa0=";
+   build-system = [ setuptools ];

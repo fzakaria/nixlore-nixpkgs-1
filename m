@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] formats.kdl: init
-Date: Mon, 24 Feb 2025 17:07:51 +0000
-Message-ID: <295211.c2679123678@nixpkgs.nixlore.dev>
-In-Reply-To: <295211@nixpkgs.nixlore.dev>
-References: <295211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gg: init at 0.2.18
+Date: Fri, 07 Mar 2025 03:40:35 +0000
+Message-ID: <295222.c2705456453@nixpkgs.nixlore.dev>
+In-Reply-To: <295222@nixpkgs.nixlore.dev>
+References: <295222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295211#issuecomment-2679123678
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295222#issuecomment-2705456453
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2267
+Sorry, but gg is already included in nixpkgs: https://github.com/NixOS/nixpkgs/blob/nixos-24.11/pkgs/by-name/go/go-graft/package.nix

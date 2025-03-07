@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] mullvad-browser: 14.0.5 -> 14.0.7
-Date: Fri, 07 Mar 2025 21:05:07 +0000
-Message-ID: <388030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mullvad-browser: 14.0.5 -> 14.0.7
+Date: Fri, 07 Mar 2025 21:05:08 +0000
+Message-ID: <388030.patch.9cc1001c7847@nixpkgs.nixlore.dev>
+In-Reply-To: <388030@nixpkgs.nixlore.dev>
+References: <388030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388030/commits/9cc1001c78474f5802bfa5f0ba3f99cf27e8c8b5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #387739.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://github.com/mullvad/mullvad-browser/releases/tag/14.0.7
+(cherry picked from commit 88929adecc16b0755fe1c9acb8ef9701aa61ca46)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388030
-base-commit: 2fbe493988a300ca33937afa5167d1900786b271
+ pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
+index 75fbb6d6a1fd..ff36b6c0eb8c 100644
+--- a/pkgs/by-name/mu/mullvad-browser/package.nix
++++ b/pkgs/by-name/mu/mullvad-browser/package.nix
+@@ -97,7 +97,7 @@ let
+     ++ lib.optionals mediaSupport [ ffmpeg ]
+   );
+ 
+-  version = "14.0.5";
++  version = "14.0.7";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -109,7 +109,7 @@ let
+         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-y98IzCnojbBDDj6PcbxtTPwfHA4wZpw6g1qtmSgkpFA=";
++      hash = "sha256-PgNZR0Bh5l3y6Vwd8BPuz9Dm0MSp6T2io4Yjmy/cPH0=";
+     };
+   };
+ 

@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "BenChand" <BenChand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zed-editor: 0.176.2 -> 0.176.3
-Date: Fri, 07 Mar 2025 11:58:34 +0000
-Message-ID: <387808.merged.1741348714@nixpkgs.nixlore.dev>
-In-Reply-To: <387808@nixpkgs.nixlore.dev>
-References: <387808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: init at 1.4.0
+Date: Fri, 07 Mar 2025 11:59:51 +0000
+Message-ID: <387868.rc1984942941@nixpkgs.nixlore.dev>
+In-Reply-To: <387868.rc1984888570@nixpkgs.nixlore.dev>
+References: <387868@nixpkgs.nixlore.dev> <387868.rc1984888570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387808
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387868#discussion_r1984942941
+X-GitHub-Login: BenChand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c54d175b9234ea6ef8138e60a7a8e05d2cd3806f.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1188,6 +1188,7 @@ mapAliases {
+>    pg_hll = postgresqlPackages.pg_hll;
+>    pg_repack = postgresqlPackages.pg_repack;
+>    pg_similarity = postgresqlPackages.pg_similarity;
+> +  pg_tle = postgresqlPackages.pg_tle;
+
+Yeah I just added it to match the other ones, I can remove

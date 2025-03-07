@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python312Packages.langchain-*: 250306 update
-Date: Fri, 07 Mar 2025 02:48:52 +0000
-Message-ID: <387775.rc1984368467@nixpkgs.nixlore.dev>
-In-Reply-To: <387775.patch.a1d97e7b3cf7@nixpkgs.nixlore.dev>
-References: <387775@nixpkgs.nixlore.dev> <387775.patch.a1d97e7b3cf7@nixpkgs.nixlore.dev>
+Date: Fri, 07 Mar 2025 02:52:25 +0000
+Message-ID: <387775.rc1984370588@nixpkgs.nixlore.dev>
+In-Reply-To: <387775.rc1984368467@nixpkgs.nixlore.dev>
+References: <387775@nixpkgs.nixlore.dev> <387775.rc1984368467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387775#discussion_r1984368467
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387775#discussion_r1984370588
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./rm-blockbuster.patch
 
-How about adding a comment in here ?
+Done. Pushing now.

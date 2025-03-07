@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice-collabora: Doesn't build on x86_64-linux and aarch64-linux
-Date: Thu, 06 Mar 2025 21:16:24 +0000
-Message-ID: <383483.c2704959537@nixpkgs.nixlore.dev>
-In-Reply-To: <383483@nixpkgs.nixlore.dev>
-References: <383483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixVersions.nix_2_26: Update and improve packaging
+Date: Fri, 07 Mar 2025 03:33:56 +0000
+Message-ID: <383508.c2705450577@nixpkgs.nixlore.dev>
+In-Reply-To: <383508@nixpkgs.nixlore.dev>
+References: <383508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383483#issuecomment-2704959537
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383508#issuecomment-2705450577
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened #387730 to fix this.
+Are you planning to bump `nixVersions.latest` to `2.26` in this PR?

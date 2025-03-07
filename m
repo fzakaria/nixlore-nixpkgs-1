@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curv: switch to openexr_3
-Date: Fri, 07 Mar 2025 17:43:22 +0000
-Message-ID: <376251.c2707043189@nixpkgs.nixlore.dev>
-In-Reply-To: <376251@nixpkgs.nixlore.dev>
-References: <376251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] hylafaxplus: 7.0.9 -> 7.0.10, misc improvements (also module)
+Date: Fri, 07 Mar 2025 17:56:42 +0000
+Message-ID: <376418.c2707066772@nixpkgs.nixlore.dev>
+In-Reply-To: <376418@nixpkgs.nixlore.dev>
+References: <376418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376251#issuecomment-2707043189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376418#issuecomment-2707066772
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #387971
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5264

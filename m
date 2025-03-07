@@ -1,43 +1,40 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] csfml: use sfml_2
-Date: Fri, 07 Mar 2025 00:25:20 +0000
-Message-ID: <387764.patch.0028c678f52c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] mars: use sfml_2
+Date: Fri, 07 Mar 2025 00:25:21 +0000
+Message-ID: <387764.patch.1dd1512d31a8@nixpkgs.nixlore.dev>
 In-Reply-To: <387764@nixpkgs.nixlore.dev>
 References: <387764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764/commits/0028c678f52c90d8eaa33cb4ca0f0576ad81c747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764/commits/1dd1512d31a8c9315eb95d08f745c34e30a7ac2a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cs/csfml/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mars/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cs/csfml/package.nix b/pkgs/by-name/cs/csfml/package.nix
-index 646f83062726..0011871c2bb7 100644
---- a/pkgs/by-name/cs/csfml/package.nix
-+++ b/pkgs/by-name/cs/csfml/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
+diff --git a/pkgs/by-name/ma/mars/package.nix b/pkgs/by-name/ma/mars/package.nix
+index 9be9c785c5bd..b69fadb84de1 100644
+--- a/pkgs/by-name/ma/mars/package.nix
++++ b/pkgs/by-name/ma/mars/package.nix
+@@ -6,7 +6,7 @@
+   fribidi,
+   libGL,
+   libGLU,
 -  sfml,
 +  sfml_2,
+   taglib,
  }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -27,9 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ sfml ];
-+  buildInputs = [ sfml_2 ];
-   cmakeFlags = [
--    (lib.cmakeFeature "CMAKE_MODULE_PATH" "${sfml}/share/SFML/cmake/Modules/")
-+    (lib.cmakeFeature "CMAKE_MODULE_PATH" "${sfml_2}/share/SFML/cmake/Modules/")
+ stdenv.mkDerivation {
+@@ -26,7 +26,7 @@ stdenv.mkDerivation {
+     fribidi
+     libGL
+     libGLU
+-    sfml
++    sfml_2
+     taglib
    ];
  
-   meta = {

@@ -1,17 +1,20 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zed-editor: 0.176.2 -> 0.176.3
-Date: Fri, 07 Mar 2025 10:19:41 +0000
-Message-ID: <387808.c2706068375@nixpkgs.nixlore.dev>
-In-Reply-To: <387808@nixpkgs.nixlore.dev>
-References: <387808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] netdata: 1.47.4 -> 1.47.5
+Date: Fri, 07 Mar 2025 10:21:40 +0000
+Message-ID: <387848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387808#issuecomment-2706068375
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As for the second commit, I wanted to avoid recursively importing `zed-editor` altogether, but then we need to move the fhs letbinding to inside rustPackage.
+Bot-based backport to `release-24.11`, triggered by a label in #363038.
 
-Suggestion: add zed-editor as parameter to the fhs function and then use `passthru.fhs = fhs { zed-editor = finalAttrs.finalPackage; };`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387848
+base-commit: 63ef64582b5610ce729c87fa25be1dac0299f31e

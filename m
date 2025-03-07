@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hilaolu" <hilaolu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seagoat: 0.50.1 -> 0.54.3
-Date: Fri, 07 Mar 2025 15:37:23 +0000
-Message-ID: <387910.r2667633525@nixpkgs.nixlore.dev>
-In-Reply-To: <387910@nixpkgs.nixlore.dev>
-References: <387910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minbrowser: init at 1.34.1
+Date: Fri, 07 Mar 2025 15:37:59 +0000
+Message-ID: <387603.rc1985278598@nixpkgs.nixlore.dev>
+In-Reply-To: <387603.rc1985114487@nixpkgs.nixlore.dev>
+References: <387603@nixpkgs.nixlore.dev> <387603.rc1985114487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387910#pullrequestreview-2667633525
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387603#discussion_r1985278598
+X-GitHub-Login: hilaolu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mi/minbrowser/package.nix b/pkgs/by-name/mi/minbrowser/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    alsa-lib # libasound.so
+> +    glib # libglib-2.0.so libgobject-2.0.so libgio.so
+> +    stdenv.cc.cc.lib # libgcc_s.so
+> +  ];
+> +
+> +  unpackPhase = "dpkg-deb -x $src $out";
+> +
+> +  meta = with lib; {
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Thanks for your review. Resolved.

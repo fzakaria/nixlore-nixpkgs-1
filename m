@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
-Date: Fri, 07 Mar 2025 21:39:59 +0000
-Message-ID: <387642.rc1985746349@nixpkgs.nixlore.dev>
-In-Reply-To: <387642.rc1984992000@nixpkgs.nixlore.dev>
-References: <387642@nixpkgs.nixlore.dev> <387642.rc1984992000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiowebdav2: 0.4.0 -> 0.4.1
+Date: Fri, 07 Mar 2025 21:40:09 +0000
+Message-ID: <387859.c2707511186@nixpkgs.nixlore.dev>
+In-Reply-To: <387859@nixpkgs.nixlore.dev>
+References: <387859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1985746349
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387859#issuecomment-2707511186
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix b/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix
-> @@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
->  
->    configureFlags = [
->      "--with-dovecot=${dovecot}/lib/dovecot"
-> -    "--with-moduledir=$(out)/lib/dovecot"
-> +    "--with-moduledir=$(out)/etc/dovecot/modules"
-
-Fixed!
+@NickCao Why did you merge?

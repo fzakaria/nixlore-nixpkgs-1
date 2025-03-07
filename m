@@ -1,40 +1,46 @@
-From: "Stephen Huan" <stephen.huan@cgdct.moe>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.pytaglib: update taglib
-Date: Fri, 07 Mar 2025 20:18:00 +0000
-Message-ID: <388016.patch.08a243cb4ddc@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] gtk4: add patch fixing glitches on asahi vulkan driver (#383350)
+Date: Fri, 07 Mar 2025 20:18:01 +0000
+Message-ID: <388016.patch.a6c31358a096@nixpkgs.nixlore.dev>
 In-Reply-To: <388016@nixpkgs.nixlore.dev>
 References: <388016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/08a243cb4ddc9b85e7159ccda9a17eca679aaa7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/a6c31358a096fabb230d5111a9131d2f55f4feb6
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytaglib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gtk/4.x.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytaglib/default.nix b/pkgs/development/python-modules/pytaglib/default.nix
-index 9a490952ec02..a05c94958e6b 100644
---- a/pkgs/development/python-modules/pytaglib/default.nix
-+++ b/pkgs/development/python-modules/pytaglib/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  taglib_1,
-+  taglib,
-   cython,
-   pytestCheckHook,
-   pythonOlder,
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 3c5cb9e863c1..52805b086661 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -3,6 +3,7 @@
+ , buildPackages
+ , replaceVars
+ , fetchurl
++, fetchpatch
+ , pkg-config
+ , docutils
+ , gettext
+@@ -82,6 +83,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-7zG9vW8ILEQBY0ogyFCwBQyb8lLvHgeXZO6VoqDEyVo=";
+   };
  
-   buildInputs = [
-     cython
--    taglib_1
-+    taglib
++  patches = [
++    # Fix rendering glitches on vulkan drivers which do not support mipmaps for VK_IMAGE_TILING_LINEAR (Asahi Honeykrisp)
++    # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/8058
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/c9a3cdd396c5646382612ed25e93bb5f9664d043.patch";
++      hash = "sha256-K774FFu6eyyjnxBTy7oTDygkh8+7qp5/KssHkyEwRR8=";
++    })
++  ];
++
+   depsBuildBuild = [
+     pkg-config
    ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];

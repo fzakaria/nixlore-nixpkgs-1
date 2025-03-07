@@ -1,17 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mill: 0.12.5 -> 0.12.8
-Date: Fri, 07 Mar 2025 22:37:36 +0000
-Message-ID: <386321.r2668536709@nixpkgs.nixlore.dev>
+Date: Fri, 07 Mar 2025 22:38:22 +0000
+Message-ID: <386321.merged.1741387102@nixpkgs.nixlore.dev>
 In-Reply-To: <386321@nixpkgs.nixlore.dev>
 References: <386321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386321#pullrequestreview-2668536709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386321
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Merged into master as a673c4ce04f0b1c341f241f2d442a8097038cbad.

@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray: 5.29.1 -> 5.29.2
-Date: Fri, 07 Mar 2025 06:02:13 +0000
-Message-ID: <387805.patch.05ba6d453cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <387805@nixpkgs.nixlore.dev>
-References: <387805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-pgrx: fix cross compilation
+Date: Fri, 07 Mar 2025 06:02:48 +0000
+Message-ID: <387806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387805/commits/05ba6d453cc1959758262109ccea9b86ca2fb1c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387806
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I submitted the patches that enable this upstream, but since various plugins pin various versions of pgrx, I have a rebase of that PR on the version that my desired plugin (pgvecto-rs on FreeBSD) was using.
 
-diff --git a/pkgs/by-name/v2/v2ray/package.nix b/pkgs/by-name/v2/v2ray/package.nix
-index 67f2996801b3..3f82d16b5548 100644
---- a/pkgs/by-name/v2/v2ray/package.nix
-+++ b/pkgs/by-name/v2/v2ray/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "v2ray-core";
--  version = "5.29.1";
-+  version = "5.29.2";
- 
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "v2ray-core";
-     rev = "v${version}";
--    hash = "sha256-gDIbv0KeYsd6BZ/De/ATT74TKLImaoMjAAfL1EAn7vc=";
-+    hash = "sha256-OWq26mpCCR6auBOdbUwcutwDlYHFzJXQRbhXqLbPodM=";
-   };
- 
-   # `nix-update` doesn't support `vendorHash` yet.
+Probably don't merge this until https://github.com/NixOS/nixpkgs/pull/387727 is merged or at least a conclusion on pg_config_native is reached.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (x86_64-freebsd target)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387806
+base-commit: 479aa3cd44154fc07629dc78507cd002a80a9d40

@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tytools: 0.9.9 -> 0.9.8
-Date: Fri, 07 Mar 2025 14:48:53 +0000
-Message-ID: <387881.c2706638591@nixpkgs.nixlore.dev>
-In-Reply-To: <387881@nixpkgs.nixlore.dev>
-References: <387881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.35.0 -> 0.36.17
+Date: Fri, 07 Mar 2025 14:49:09 +0000
+Message-ID: <387644.c2706639231@nixpkgs.nixlore.dev>
+In-Reply-To: <387644@nixpkgs.nixlore.dev>
+References: <387644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387881#issuecomment-2706638591
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387644#issuecomment-2706639231
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's interesting that this darwin issue does seem to be introduced in this version bump.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387644`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- infisical

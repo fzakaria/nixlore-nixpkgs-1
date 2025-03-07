@@ -1,43 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "oomfiee" <oomfiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.sense-energy: 0.13.6 -> 0.13.7
-Date: Fri, 07 Mar 2025 22:05:04 +0000
-Message-ID: <388059.patch.a593c7fe616c@nixpkgs.nixlore.dev>
-In-Reply-To: <388059@nixpkgs.nixlore.dev>
-References: <388059@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Stacer_1.1.0_=E2=86=92_1.3.2?=
+Date: Fri, 07 Mar 2025 22:08:02 +0000
+Message-ID: <388060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388059/commits/a593c7fe616cd42d3dcb3f462afc5a6d27bf846e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388060
+X-GitHub-Login: oomfiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scottbonline/sense/compare/refs/tags/0.13.6...0.13.7
+### Nixpkgs version
 
-Changelog: https://github.com/scottbonline/sense/releases/tag/0.13.7
+- Unstable (25.05)
+
+### Package name
+
+Stacer
+
+### Upstream version
+
+1.3.2
+
+### Nixpkgs version
+
+1.1.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@dit7ya 
 ---
- pkgs/development/python-modules/sense-energy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This Request asks for the maintainers to update the program to [the newer fork version.](https://github.com/QuentiumYT/Stacer)
 
-diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
-index 0b2abe9f5218..9638b9f227dd 100644
---- a/pkgs/development/python-modules/sense-energy/default.nix
-+++ b/pkgs/development/python-modules/sense-energy/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "sense-energy";
--  version = "0.13.6";
-+  version = "0.13.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "scottbonline";
-     repo = "sense";
-     tag = version;
--    hash = "sha256-DV0f0HYUo9qNxKmBb3ARuWnqb3Wv2zdN/UeaXlkc82w=";
-+    hash = "sha256-RCJKx0FvB3hKQC1pwv1LWqwbM23SoY/2qUxBnrXd14k=";
-   };
- 
-   postPatch = ''
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388060

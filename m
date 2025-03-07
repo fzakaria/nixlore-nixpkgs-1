@@ -1,26 +1,17 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-alertmanager: 0.28.0 -> 0.28.1
-Date: Fri, 07 Mar 2025 20:19:20 +0000
-Message-ID: <388013.c2707344036@nixpkgs.nixlore.dev>
-In-Reply-To: <388013@nixpkgs.nixlore.dev>
-References: <388013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openloco: 24.04 -> 25.02
+Date: Fri, 07 Mar 2025 20:21:22 +0000
+Message-ID: <387567.r2668260709@nixpkgs.nixlore.dev>
+In-Reply-To: <387567@nixpkgs.nixlore.dev>
+References: <387567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388013#issuecomment-2707344036
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387567#pullrequestreview-2668260709
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388013 --package prometheus-alertmanager`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-alertmanager
+Reviewed-by: icewind1991 <icewind1991@users.noreply.github.com>

@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.gios: 5.0.0 -> 6.0.0
-Date: Fri, 07 Mar 2025 19:12:47 +0000
-Message-ID: <387990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.buienradar: 1.0.7 -> 1.0.9
+Date: Fri, 07 Mar 2025 19:12:58 +0000
+Message-ID: <387991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387991
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/gios/compare/refs/tags/5.0.0...6.0.0
+Diff: https://github.com/mjj4791/python-buienradar/compare/refs/tags/1.0.7...1.0.9
 
-Changelog: https://github.com/bieniu/gios/releases/tag/6.0.0
+Changelog: https://github.com/mjj4791/python-buienradar/blob/1.0.9/CHANGLOG.rst
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/387990
-base-commit: 20c8822787870e0b1d23cea2502cad613177ae3f
+GitHub: https://github.com/NixOS/nixpkgs/pull/387991
+base-commit: 6415f787086e9fe163bd07397089453fea1feeb3

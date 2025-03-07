@@ -1,64 +1,42 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: 0.23.16 -> 0.23.17
-Date: Fri, 07 Mar 2025 19:54:29 +0000
-Message-ID: <388008.patch.3e14bab7b48d@nixpkgs.nixlore.dev>
-In-Reply-To: <388008@nixpkgs.nixlore.dev>
-References: <388008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.sqlobject: 3.12.0 -> 3.13.0
+Date: Fri, 07 Mar 2025 19:54:40 +0000
+Message-ID: <387994.c2707289868@nixpkgs.nixlore.dev>
+In-Reply-To: <387994@nixpkgs.nixlore.dev>
+References: <387994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388008/commits/3e14bab7b48da4375863981e6d4d9377165e7235
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387994#issuecomment-2707289868
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mpd has fixed a bug with upstream yajl in https://github.com/MusicPlayerDaemon/MPD/commit/0aeda01ba6d22a8d9fc583faa67ffc6473869a43
+## `nixpkgs-review` result
 
-We use a fork of yajl which isn't affected by this issue because of https://github.com/containers/yajl/commit/349e55e657024e5ded864601a370f8051d19628c
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Command: `nixpkgs-review pr 387994`
+
 ---
- pkgs/servers/mpd/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 84c8d7ce74bb..808b04d6687e 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   meson,
-   ninja,
-   pkg-config,
-@@ -201,15 +202,26 @@ let
-     in
-     stdenv.mkDerivation rec {
-       pname = "mpd";
--      version = "0.23.16";
-+      version = "0.23.17";
- 
-       src = fetchFromGitHub {
-         owner = "MusicPlayerDaemon";
-         repo = "MPD";
-         rev = "v${version}";
--        sha256 = "sha256-0To+V+4xLjymGpRSpsyE/Une5uUpCEiAg+d041guPA0=";
-+        sha256 = "sha256-1+eVLvwMp6mR38y39wV73rhPA998ip7clyyKcJ008z0=";
-       };
- 
-+      patches = [
-+        # Revert of https://github.com/MusicPlayerDaemon/MPD/commit/0aeda01ba6d22a8d9fc583faa67ffc6473869a43
-+        # We use a yajl fork that fixed this issue in the pkg-config manifest
-+        (fetchpatch2 {
-+          name = "revert-yajl-include-fix.patch";
-+          url = "https://github.com/MusicPlayerDaemon/MPD/commit/0aeda01ba6d22a8d9fc583faa67ffc6473869a43.diff";
-+          hash = "sha256-p/sYvWpr0GTw8gjt+W9FQysadOK/QOUp81ykTI50UYg=";
-+          revert = true;
-+        })
-+      ];
-+
-       buildInputs =
-         [
-           glib
+  :white_check_mark: 17 packages built:
+
+- nagiosPlugins.check_esxi_hardware
+- python312Packages.formencode
+- python312Packages.formencode.dist
+- python312Packages.pywbem
+- python312Packages.pywbem.dist
+- python312Packages.sqlobject
+- python312Packages.sqlobject.dist
+- python312Packages.yamlloader
+- python312Packages.yamlloader.dist
+- python313Packages.formencode
+- python313Packages.formencode.dist
+- python313Packages.pywbem
+- python313Packages.pywbem.dist
+- python313Packages.sqlobject
+- python313Packages.sqlobject.dist
+- python313Packages.yamlloader
+- python313Packages.yamlloader.dist

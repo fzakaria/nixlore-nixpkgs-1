@@ -1,50 +1,55 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "Eric Helgeson" <erichelgeson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] platformio: 6.1.16 -> 6.1.17
-Date: Fri, 07 Mar 2025 01:02:27 +0000
-Message-ID: <387774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio: 6.1.16 -> 6.1.17
+Date: Fri, 07 Mar 2025 01:02:28 +0000
+Message-ID: <387774.patch.53ead050f6ac@nixpkgs.nixlore.dev>
+In-Reply-To: <387774@nixpkgs.nixlore.dev>
+References: <387774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387774/commits/53ead050f6ac1973311183fb5bd0d16ee7400aeb
 X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/387394
-Version bump https://docs.platformio.org/en/stable/core/history.html#id1
-
-cc @drupol
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/embedded/platformio/core.nix               | 6 +++---
+ .../embedded/platformio/use-local-spdx-license-list.patch   | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387774
-base-commit: 8aaa9a422e36f425e12bc89e621289f2e6318211
+diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
+index 08ef891f453c..729fd5ea0e87 100644
+--- a/pkgs/development/embedded/platformio/core.nix
++++ b/pkgs/development/embedded/platformio/core.nix
+@@ -12,15 +12,15 @@
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "platformio";
+-  version = "6.1.15";
++  version = "6.1.17";
+   pyproject = true;
+ 
+   # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
+   src = fetchFromGitHub {
+     owner = "platformio";
+     repo = "platformio-core";
+-    rev = "v${version}";
+-    hash = "sha256-w5JUAqQRNxq8ZrX8ffny2K7xWBkGr2H3+apYqCPXw9c=";
++    tag = "v${version}";
++    hash = "sha256-OQEbEAVLS4DdbdBf4S9KS1RVHCC91vFtX6lz2u6Xouc=";
+   };
+ 
+   outputs = [
+diff --git a/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch b/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
+index f2b9f5015adc..6eeb8bee7485 100644
+--- a/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
++++ b/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
+@@ -6,7 +6,7 @@ index c1d22ab5..6c2cfaed 100644
+      @staticmethod
+      @memoized(expire="1h")
+      def load_spdx_licenses():
+--        version = "3.23"
++-        version = "3.26.0"
+ -        spdx_data_url = (
+ -            "https://raw.githubusercontent.com/spdx/license-list-data/"
+ -            f"v{version}/json/licenses.json"

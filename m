@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decklink: fix build for kernel 6.13
-Date: Fri, 07 Mar 2025 10:44:20 +0000
-Message-ID: <387352.merged.1741344260@nixpkgs.nixlore.dev>
-In-Reply-To: <387352@nixpkgs.nixlore.dev>
-References: <387352@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5F{12,13,14,15,16,17,18,19,20,git}?= =?utf-8?q?.llvm:_move_patches_out_=E2=80=A6?=
+Date: Fri, 07 Mar 2025 10:49:09 +0000
+Message-ID: <387192.r2666912314@nixpkgs.nixlore.dev>
+In-Reply-To: <387192@nixpkgs.nixlore.dev>
+References: <387192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387352
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387192#pullrequestreview-2666912314
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6efd2431422636bec6c7e929954083a6fedfba75.
+Approved.
+
+Reviewed-by: pwaller <pwaller@users.noreply.github.com>

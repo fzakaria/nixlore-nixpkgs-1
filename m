@@ -1,85 +1,106 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] darwin.postLinkSignHook: drop and add to darwin-aliases.nix
-Date: Fri, 07 Mar 2025 20:18:13 +0000
-Message-ID: <388016.patch.87ed486d4289@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] ld64: remove old bootstrap tools workaround
+Date: Fri, 07 Mar 2025 20:18:14 +0000
+Message-ID: <388016.patch.069f2754d5fa@nixpkgs.nixlore.dev>
 In-Reply-To: <388016@nixpkgs.nixlore.dev>
 References: <388016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/87ed486d4289df9b79f2f56b7f81a5229eb9d3d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/069f2754d5fa3577a3909ef4d2e41b3923703ea0
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ld64 in the updated bootstrap tools is capable of code-signing, so
-this hook is no longer needed.
+Now that the `clang` in the bootstrap tools supports C23 `#embed`, the
+patch can be applied unconditionally.
 ---
- .../signing-utils/post-link-sign-hook.nix       | 17 -----------------
- pkgs/stdenv/darwin/default.nix                  |  2 --
- pkgs/top-level/darwin-aliases.nix               |  3 +++
- pkgs/top-level/darwin-packages.nix              |  2 --
- 4 files changed, 3 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/signing-utils/post-link-sign-hook.nix
+ pkgs/by-name/ld/ld64/package.nix | 61 ++++++++++++--------------------
+ 1 file changed, 22 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/signing-utils/post-link-sign-hook.nix b/pkgs/os-specific/darwin/signing-utils/post-link-sign-hook.nix
-deleted file mode 100644
-index 785766984208..000000000000
---- a/pkgs/os-specific/darwin/signing-utils/post-link-sign-hook.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{
--  writeTextFile,
--  cctools,
--  sigtool,
--}:
+diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+index 3e590bb5e67e..172eaf4eff8f 100644
+--- a/pkgs/by-name/ld/ld64/package.nix
++++ b/pkgs/by-name/ld/ld64/package.nix
+@@ -15,10 +15,6 @@
+ }:
+ 
+ let
+-  # ld64 uses `#embed` to embed `compile_stubs`, which is only implemented in Clang 19.
+-  # This can be done unconditionally once the bootstrap tools have been updated.
+-  hasEmbed = lib.versionAtLeast (lib.getVersion stdenv.cc) "19";
 -
--writeTextFile {
--  name = "post-link-sign-hook";
--  executable = true;
--
--  text = ''
--    if [ "$linkerOutput" != "/dev/null" ]; then
--      CODESIGN_ALLOCATE=${cctools}/bin/${cctools.targetPrefix}codesign_allocate \
--        ${sigtool}/bin/codesign -f -s - "$linkerOutput"
--    fi
+   # Copy the files from their original sources instead of using patches to reduce the size of the patch set in nixpkgs.
+   otherSrcs = {
+     # The last version of ld64 to have dyldinfo
+@@ -55,31 +51,28 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-CVIyL2J9ISZnI4+r+wp4QtOb3+3Tmz2z2Z7/qeRqHS0=";
+   };
+ 
+-  patches =
+-    [
+-      # These patches are vendored from https://github.com/reckenrode/ld64/tree/ld64-951.9-nixpkgs.
+-      # See their comments for more on what they do.
+-      ./patches/0001-Always-use-write-instead-of-mmap.patch
+-      ./patches/0003-Inline-missing-definitions-instead-of-using-private-.patch
+-      ./patches/0004-Removed-unused-Blob-clone-method.patch
+-      ./patches/0005-Use-std-atomics-and-std-mutex-for-portability.patch
+-      ./patches/0006-Add-Meson-build-system.patch
+-      ./patches/0007-Add-CrashReporterClient-header.patch
+-      ./patches/0008-Provide-mach-compatibility-headers-based-on-LLVM-s-h.patch
+-      ./patches/0009-Support-LTO-in-nixpkgs.patch
+-      ./patches/0010-Add-vendored-libtapi-to-the-ld64-build.patch
+-      ./patches/0011-Modify-vendored-libtapi-to-build-with-upstream-LLVM.patch
+-      ./patches/0012-Move-libcodedirectory-to-its-own-subproject.patch
+-      ./patches/0013-Set-the-version-string-in-the-build.patch
+-      ./patches/0014-Replace-corecrypto-and-CommonCrypto-with-OpenSSL.patch
+-      ./patches/0015-Add-libcd_is_blob_a_linker_signature-implementation.patch
+-      ./patches/0016-Add-dyldinfo-to-the-ld64-build.patch
+-      ./patches/0017-Fix-dyldinfo-build.patch
+-      ./patches/0018-Use-STL-containers-instead-of-LLVM-containers.patch
+-    ]
+-    ++ lib.optionals (hasEmbed) [
+-      ./patches/0002-Add-compile_stubs.h-using-Clang-s-embed-extension-fo.patch
+-    ];
++  patches = [
++    # These patches are vendored from https://github.com/reckenrode/ld64/tree/ld64-951.9-nixpkgs.
++    # See their comments for more on what they do.
++    ./patches/0001-Always-use-write-instead-of-mmap.patch
++    ./patches/0002-Add-compile_stubs.h-using-Clang-s-embed-extension-fo.patch
++    ./patches/0003-Inline-missing-definitions-instead-of-using-private-.patch
++    ./patches/0004-Removed-unused-Blob-clone-method.patch
++    ./patches/0005-Use-std-atomics-and-std-mutex-for-portability.patch
++    ./patches/0006-Add-Meson-build-system.patch
++    ./patches/0007-Add-CrashReporterClient-header.patch
++    ./patches/0008-Provide-mach-compatibility-headers-based-on-LLVM-s-h.patch
++    ./patches/0009-Support-LTO-in-nixpkgs.patch
++    ./patches/0010-Add-vendored-libtapi-to-the-ld64-build.patch
++    ./patches/0011-Modify-vendored-libtapi-to-build-with-upstream-LLVM.patch
++    ./patches/0012-Move-libcodedirectory-to-its-own-subproject.patch
++    ./patches/0013-Set-the-version-string-in-the-build.patch
++    ./patches/0014-Replace-corecrypto-and-CommonCrypto-with-OpenSSL.patch
++    ./patches/0015-Add-libcd_is_blob_a_linker_signature-implementation.patch
++    ./patches/0016-Add-dyldinfo-to-the-ld64-build.patch
++    ./patches/0017-Fix-dyldinfo-build.patch
++    ./patches/0018-Use-STL-containers-instead-of-LLVM-containers.patch
++  ];
+ 
+   prePatch = ''
+     # Copy dyldinfo source files
+@@ -106,16 +99,6 @@ stdenv.mkDerivation (finalAttrs: {
+     done
+   '';
+ 
+-  # Clang 16 doesn’t support C23, but the patchset expects a compiler that supports it. Only `#embed` is used, so stub
+-  # out its usage and request an older C standard version. This can be dropped once the bootstrap tools are updated.
+-  postPatch = lib.optionalString (!hasEmbed) ''
+-    for meson_build in meson.build subprojects/libcodedirectory/meson.build subprojects/libtapi/meson.build; do
+-      substituteInPlace $meson_build --replace-fail c23 c2x
+-    done
+-    echo '#pragma once' > src/ld/compile_stubs.h
+-    echo 'static const char compile_stubs[] = "";' >> src/ld/compile_stubs.h
 -  '';
--}
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index cfb99f593706..941da31b0cb5 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -647,8 +647,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-           selfDarwin: superDarwin: {
-             signingUtils = prevStage.darwin.signingUtils.override { inherit (selfDarwin) sigtool; };
- 
--            postLinkSignHook = prevStage.darwin.postLinkSignHook.override { inherit (selfDarwin) sigtool; };
 -
-             # Rewrap binutils with the real libSystem
-             binutils = superDarwin.binutils.override {
-               inherit (self) coreutils;
-diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-index 5a6ac1b1eed6..2859188ccaab 100644
---- a/pkgs/top-level/darwin-aliases.nix
-+++ b/pkgs/top-level/darwin-aliases.nix
-@@ -85,4 +85,7 @@ mapAliases ({
-   ### O ###
+   xcodeHash = "sha256-qip/1eiGn8PdLThonhPq3oq2veN4E1zOiamDPBfTeNE=";
+   xcodeProject = "ld64.xcodeproj";
  
-   opencflite = pkgs.opencflite; # added 2024-05-02
-+
-+  ### P ###
-+  postLinkSignHook = throw "'darwin.postLinkSignHook' has been removed because it is obsolete"; # added 2025-02-23
- })
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 91f6d001d877..1a1a457dcc38 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -192,8 +192,6 @@ makeScopeWithSplicing' {
- 
-       signingUtils = callPackage ../os-specific/darwin/signing-utils { };
- 
--      postLinkSignHook = callPackage ../os-specific/darwin/signing-utils/post-link-sign-hook.nix { };
--
-       autoSignDarwinBinariesHook = pkgs.makeSetupHook {
-         name = "auto-sign-darwin-binaries-hook";
-         propagatedBuildInputs = [ self.signingUtils ];

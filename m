@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python313Packages.selenium: 4.28.0 -> 4.29.0
-Date: Fri, 07 Mar 2025 09:58:19 +0000
-Message-ID: <387840.patch.94908a2fa304@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python313Packages.aiohttp-fast-zlib: 0.2.1 -> 0.2.3
+Date: Fri, 07 Mar 2025 09:58:20 +0000
+Message-ID: <387840.patch.e9d7f455b8a2@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/94908a2fa3048a8afc8d69e8fa5ceaa5dfa61a60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/e9d7f455b8a2582bc9a7662c00d83255622ecc71
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SeleniumHQ/selenium/compare/refs/tags/selenium-4.28.0...4.29.0
+https://github.com/bdraco/aiohttp-fast-zlib/blob/refs/tags/v0.2.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/selenium/default.nix | 4 ++--
+ pkgs/development/python-modules/aiohttp-fast-zlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
-index 356d8f5598da..cc4cb5485140 100644
---- a/pkgs/development/python-modules/selenium/default.nix
-+++ b/pkgs/development/python-modules/selenium/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
+index 77ca01bfda4c..691166682984 100644
+--- a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
++++ b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "selenium";
--  version = "4.28.0";
-+  version = "4.29.0";
+   pname = "aiohttp-fast-zlib";
+-  version = "0.2.1";
++  version = "0.2.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "SeleniumHQ";
-     repo = "selenium";
-     tag = "selenium-${version}" + lib.optionalString (lib.versions.patch version != "0") "-python";
--    hash = "sha256-b5xwuZ4lcwLbGhJuEmHYrFXoaTW/M0ABdK3dvbpj8oM=";
-+    hash = "sha256-IyMXgYl/TPTpe/Y0pFyJVKj4Mp0xbkg1LSCNHzFL3bE=";
+   src = fetchFromGitHub {
+     owner = "bdraco";
+     repo = "aiohttp-fast-zlib";
+     tag = "v${version}";
+-    hash = "sha256-OVxt1SQXOFbgnmA3FP56xixmgh5gOe/HDgzPVlr0JPg=";
++    hash = "sha256-PQ44XFdaolxGQTwzssv1inOUAGAyYghS3SVLq4w5SoA=";
    };
  
-   patches = [ ./dont-build-the-selenium-manager.patch ];
+   postPatch = ''

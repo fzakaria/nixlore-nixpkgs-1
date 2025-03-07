@@ -1,139 +1,61 @@
-From: "daspk04" <dpratyush.k@gmail.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.coiled: init at 1.79.2
-Date: Fri, 07 Mar 2025 12:59:05 +0000
-Message-ID: <387901.patch.44184e54bdce@nixpkgs.nixlore.dev>
-In-Reply-To: <387901@nixpkgs.nixlore.dev>
-References: <387901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.netgen: rename to python312Packages.netgen-mesher
+Date: Fri, 07 Mar 2025 13:01:31 +0000
+Message-ID: <387902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387901/commits/44184e54bdce673bb9bc0e004b69bcc6e1ec0070
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387902
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 213b94958dc1f790f58d7f884b3249ffb155115d)
----
- .../python-modules/coiled/default.nix         | 99 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 101 insertions(+)
- create mode 100644 pkgs/development/python-modules/coiled/default.nix
+1.netgen as a python module is named after [netgen-mesher](https://pypi.org/project/netgen-mesher/)
+2.netgen main program use a built in tcl script to load libnggui. Though it is supposed for tcl script to find the correct libnggui.so library by specify env NETGENDIR. it fails to find the  libnggui.so library.
 
-diff --git a/pkgs/development/python-modules/coiled/default.nix b/pkgs/development/python-modules/coiled/default.nix
-new file mode 100644
-index 000000000000..2787a9a755e5
---- /dev/null
-+++ b/pkgs/development/python-modules/coiled/default.nix
-@@ -0,0 +1,99 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  hatchling,
-+  hatch-vcs,
-+
-+  # dependencies
-+  aiohttp,
-+  backoff,
-+  bokeh,
-+  boto3,
-+  click,
-+  dask,
-+  distributed,
-+  fabric,
-+  filelock,
-+  gilknocker,
-+  httpx,
-+  importlib-metadata,
-+  invoke,
-+  ipywidgets,
-+  jmespath,
-+  jsondiff,
-+  paramiko,
-+  pip,
-+  pip-requirements-parser,
-+  prometheus-client,
-+  rich,
-+  toml,
-+  typing-extensions,
-+  wheel,
-+
-+  # tests
-+  versionCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "coiled";
-+  version = "1.79.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-PRBmM0YN2MPHRMzDmV9nYhP+Jr0tOxkXgHDnW8pN9ug=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    aiohttp
-+    backoff
-+    bokeh
-+    boto3
-+    click
-+    dask
-+    distributed
-+    fabric
-+    filelock
-+    gilknocker
-+    httpx
-+    importlib-metadata
-+    invoke
-+    ipywidgets
-+    jmespath
-+    jsondiff
-+    paramiko
-+    pip
-+    pip-requirements-parser
-+    prometheus-client
-+    rich
-+    toml
-+    typing-extensions
-+    wheel
-+  ];
-+
-+  pythonImportsCheck = [
-+    "coiled"
-+  ];
-+
-+  nativeCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  versionCheckProgramArg = [ "--version" ];
-+
-+  meta = {
-+    description = "Python client for coiled.io dask clusters";
-+    homepage = "https://www.coiled.io/";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ daspk04 ];
-+    mainProgram = "coiled";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96e7427c0324..96af9ef7c1d6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2474,6 +2474,8 @@ self: super: with self; {
- 
-   cogapp = callPackage ../development/python-modules/cogapp { };
- 
-+  coiled = callPackage ../development/python-modules/coiled { };
-+
-   coinmetrics-api-client = callPackage ../development/python-modules/coinmetrics-api-client { };
- 
-   colanderalchemy = callPackage ../development/python-modules/colanderalchemy { };
+The tcl scripts ng.tcl looks like
+```tcl
+catch {lappend auto_path $env(NETGENDIR) }
+catch {lappend auto_path $env(NETGENDIR)/../lib }
+
+if {[catch {Ng_GetCommandLineParameter batchmode} result ]} {
+	load libnggui[info sharedlibextension] gui
+}
+```
+To fixup libnggui.so not found error, I have to hardcoing libnggui to $out/lib/libnggui.
+
+Any suggestion for better fixup
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387902
+base-commit: 1e34cc0ca2ce00bd8c1d7345c26862030ecbc32b

@@ -1,34 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.asgineer: 0.8.3 -> 0.9.3
-Date: Fri, 07 Mar 2025 23:02:54 +0000
-Message-ID: <388072.c2707673186@nixpkgs.nixlore.dev>
-In-Reply-To: <388072@nixpkgs.nixlore.dev>
-References: <388072@nixpkgs.nixlore.dev>
+Subject: Package request: brimcap
+Date: Fri, 07 Mar 2025 23:04:57 +0000
+Message-ID: <388073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388072#issuecomment-2707673186
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388073
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Describe the package
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Convert pcap files into richly-typed ZNG summary logs (Zeek, Suricata, and more)
 
-Command: `nixpkgs-review pr 388072`
+### Upstream homepage
+
+https://www.brimdata.io/
+
+### Source URL
+
+https://github.com/brimdata/brimcap
+
+### License
+
+BSD 3-Clause License
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- python312Packages.asgineer
-- python312Packages.asgineer.dist
-- python312Packages.timetagger
-- python312Packages.timetagger.dist
-- python313Packages.asgineer
-- python313Packages.asgineer.dist
-- python313Packages.timetagger
-- python313Packages.timetagger.dist
-- timetagger
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388073

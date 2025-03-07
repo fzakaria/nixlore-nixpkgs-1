@@ -1,165 +1,49 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.atopile: init at 0.2.69
-Date: Fri, 07 Mar 2025 16:59:55 +0000
-Message-ID: <387962.patch.b0ddacd1e893@nixpkgs.nixlore.dev>
-In-Reply-To: <387962@nixpkgs.nixlore.dev>
-References: <387962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnscontrol: 4.16.0 -> 4.17.0
+Date: Fri, 07 Mar 2025 17:02:42 +0000
+Message-ID: <387963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387962/commits/b0ddacd1e89340d714da4fb6bcd39afd0f021d31
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/atopile/default.nix        | 126 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 128 insertions(+)
- create mode 100644 pkgs/development/python-modules/atopile/default.nix
+Diff: https://github.com/StackExchange/dnscontrol/compare/refs/tags/v4.16.0...v4.17.0
 
-diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-new file mode 100644
-index 000000000000..8f43b9091078
---- /dev/null
-+++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -0,0 +1,126 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  # build-system
-+  hatchling,
-+  scikit-build-core,
-+  hatch-vcs,
-+  nanobind,
-+  # deps
-+  antlr4-python3-runtime,
-+  attrs,
-+  case-converter,
-+  cattrs,
-+  click,
-+  deepdiff,
-+  easyeda2ato,
-+  eseries,
-+  fake-useragent,
-+  fastapi,
-+  gitpython,
-+  igraph,
-+  jinja2,
-+  natsort,
-+  networkx,
-+  pandas,
-+  pint,
-+  pygls,
-+  quart-cors,
-+  quart-schema,
-+  quart,
-+  rich,
-+  ruamel-yaml,
-+  schema,
-+  scipy,
-+  semver,
-+  toolz,
-+  urllib3,
-+  uvicorn,
-+  watchfiles,
-+  pyyaml,
-+  # tests
-+  pytestCheckHook,
-+  pytest-xdist,
-+  pytest-timeout,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "atopile";
-+  version = "0.2.69";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "atopile";
-+    repo = "atopile";
-+    tag = "v${version}";
-+    hash = "sha256-mQYnaWch0lVzz1hV6WboYxBGe3ruw+mK2AwMx13DQJM=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    scikit-build-core
-+    hatch-vcs
-+    nanobind
-+  ];
-+
-+  dependencies = [
-+    antlr4-python3-runtime
-+    attrs
-+    case-converter
-+    cattrs
-+    click
-+    deepdiff
-+    easyeda2ato
-+    eseries
-+    fake-useragent
-+    fastapi
-+    gitpython
-+    igraph
-+    jinja2
-+    natsort
-+    networkx
-+    pandas
-+    pint
-+    pygls
-+    quart-cors
-+    quart-schema
-+    quart
-+    rich
-+    ruamel-yaml
-+    schema
-+    scipy
-+    semver
-+    toolz
-+    urllib3
-+    uvicorn
-+    watchfiles
-+    pyyaml # required for ato
-+  ];
-+
-+  pythonRelaxDeps = [ "antlr4-python3-runtime" ];
-+
-+  pythonImportsCheck = [ "atopile" ];
-+
-+  preCheck = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "--html=artifacts/test-report.html" "" \
-+      --replace-fail "--self-contained-html" ""
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-xdist
-+    pytest-timeout
-+  ];
-+
-+  meta = {
-+    description = "Design circuit boards with code";
-+    homepage = "https://aiopg.readthedocs.io/";
-+    downloadPage = "https://github.com/atopile/atopile";
-+    changelog = "https://github.com/atopile/atopile/releases/tag/${src.rev}";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+    mainProgram = "ato";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9cc830e269e8..190f650386c6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -996,6 +996,8 @@ self: super: with self; {
- 
-   atomicwrites-homeassistant = callPackage ../development/python-modules/atomicwrites-homeassistant { };
- 
-+  atopile = callPackage ../development/python-modules/atopile { };
-+
-   atomman = callPackage ../development/python-modules/atomman { };
- 
-   atproto = callPackage ../development/python-modules/atproto { };
+Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/refs/tags/v4.17.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387963
+base-commit: 70a818cc73c948df9ca5e5483e4175016c200a1d

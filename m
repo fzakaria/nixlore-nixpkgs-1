@@ -1,26 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.4.3 -> 1.4.6
-Date: Fri, 07 Mar 2025 18:55:39 +0000
-Message-ID: <387801.c2707187295@nixpkgs.nixlore.dev>
-In-Reply-To: <387801@nixpkgs.nixlore.dev>
-References: <387801@nixpkgs.nixlore.dev>
+Subject: Re: emacs: Update breaks packages
+Date: Fri, 07 Mar 2025 18:56:17 +0000
+Message-ID: <387970.c2707188364@nixpkgs.nixlore.dev>
+In-Reply-To: <387970@nixpkgs.nixlore.dev>
+References: <387970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387801#issuecomment-2707187295
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387970#issuecomment-2707188364
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387801`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- windsurf
+This is already fixed by #387574 which hasn't hit the unstable channel yet.

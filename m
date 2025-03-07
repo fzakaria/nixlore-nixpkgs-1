@@ -1,53 +1,151 @@
-From: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Christ?= <dev@ntr.li>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/testing: Fix graphical tty output
-Date: Fri, 07 Mar 2025 09:27:19 +0000
-Message-ID: <387836.patch.459ddaec261a@nixpkgs.nixlore.dev>
-In-Reply-To: <387836@nixpkgs.nixlore.dev>
-References: <387836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] sfml: 2.5.1 -> 3.0.0
+Date: Fri, 07 Mar 2025 09:28:26 +0000
+Message-ID: <387764.c2705955228@nixpkgs.nixlore.dev>
+In-Reply-To: <387764@nixpkgs.nixlore.dev>
+References: <387764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387836/commits/459ddaec261ae40149601e5bb487bd52936b4e50
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764#issuecomment-2705955228
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this commit, the graphical output of an application
-running during the boot process was only redirected to the serial
-console. Therefore, testing those applications inside the driver (eg.
-using `enableOCR = true` was not possible by default.
+## `nixpkgs-review` result
 
-Limiting the consoles to only the `qemuSerialDevice` has originally been
-introduced with fb9f5e4a0322da74201145a3ecbc816525972ab3 to fix journal
-output after the activation of both consoles have been introduced with
-d4468bedb52bf03ff125d721634f83604bddd589.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-However limiting the consoles to only `qemuSerialDevice`this is no longer
-necessary since 6aba98aefdc3c6aa22913a042f7519447a684372 makes sure the
-journal is always forwarded to the serial console used by the testing
-driver.
+Command: `nixpkgs-review pr 387764`
 
-This is a follow-up on https://github.com/NixOS/nixpkgs/pull/339730
 ---
- nixos/modules/testing/test-instrumentation.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-index 1436e680c7e0..073eeb7e6cbf 100644
---- a/nixos/modules/testing/test-instrumentation.nix
-+++ b/nixos/modules/testing/test-instrumentation.nix
-@@ -153,13 +153,10 @@ in
-     # be set.
-     virtualisation = lib.optionalAttrs (options ? virtualisation.qemu) {
-       qemu = {
--        # Only use a serial console, no TTY.
-         # NOTE: optionalAttrs
-         #       test-instrumentation.nix appears to be used without qemu-vm.nix, so
--        #       we avoid defining consoles if not possible.
-+        #       we avoid defining attributes if not possible.
-         # TODO: refactor such that test-instrumentation can import qemu-vm
--        #       or declare virtualisation.qemu.console option in a module that's always imported
--        consoles = [ qemu-common.qemuSerialDevice ];
-         package  = lib.mkDefault pkgs.qemu_test;
-       };
-     };
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- shadered
+- slade
+- sladeUnstable
+
+  :x: 18 packages failed to build:
+
+- antsimulator
+- attract-mode
+- csfml
+- cutecapture
+- extremetuxracer
+- guvcview
+- liblapin
+- liblapin.dev
+- marble-marcher-ce
+- mars
+- opendungeons
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python313Packages.nocturne
+- python313Packages.nocturne.dist
+- qstopmotion
+- simplenes
+- vbam
+
+  :white_check_mark: 10 packages built:
+
+- dolphin-emu
+- dolphin-emu-primehack
+- empty-epsilon
+- libretro.dolphin
+- lutris
+- lutris-free
+- openrw
+- retroarch-free
+- retroarch-full
+- sfml
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- qstopmotion
+- shadered
+- slade
+- sladeUnstable
+
+  :x: 19 packages failed to build:
+
+- antsimulator
+- attract-mode
+- csfml
+- cutecapture
+- extremetuxracer
+- guvcview
+- liblapin
+- liblapin.dev
+- marble-marcher-ce
+- mars
+- opendungeons
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python313Packages.nocturne
+- python313Packages.nocturne.dist
+- retroarch-free
+- retroarch-full
+- simplenes
+- vbam
+
+  :white_check_mark: 6 packages built:
+
+- dolphin-emu
+- dolphin-emu-primehack
+- empty-epsilon
+- libretro.dolphin
+- openrw
+- sfml
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dolphin-emu-primehack
+- shadered
+
+  :x: 9 packages failed to build:
+
+- antsimulator
+- attract-mode
+- cutecapture
+- dolphin-emu
+- openrw
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python313Packages.nocturne
+- python313Packages.nocturne.dist
+
+  :white_check_mark: 1 package built:
+
+- sfml
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dolphin-emu-primehack
+- shadered
+
+  :x: 9 packages failed to build:
+
+- antsimulator
+- attract-mode
+- cutecapture
+- dolphin-emu
+- openrw
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python313Packages.nocturne
+- python313Packages.nocturne.dist
+
+  :white_check_mark: 1 package built:
+
+- sfml

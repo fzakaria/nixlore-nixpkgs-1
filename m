@@ -1,45 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oauth2-proxy: fix tests on go 1.24, go back to go 1.24
-Date: Fri, 07 Mar 2025 19:29:54 +0000
-Message-ID: <387996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oauth2-proxy: fix tests on go 1.24, go back to go 1.24
+Date: Fri, 07 Mar 2025 19:29:55 +0000
+Message-ID: <387996.patch.9f156e0ec61a@nixpkgs.nixlore.dev>
+In-Reply-To: <387996@nixpkgs.nixlore.dev>
+References: <387996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387996/commits/9f156e0ec61a209ca8d18b7d23ec53b913107653
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff | 13 +++++++++++++
+ pkgs/by-name/oa/oauth2-proxy/package.nix            |  9 ++++++---
+ 2 files changed, 19 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387996
-base-commit: 2bd4c5f8fbad8eb053714e6e73ea9fc0f9ddb601
+diff --git a/pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff b/pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff
+new file mode 100644
+index 000000000000..47162b625f41
+--- /dev/null
++++ b/pkgs/by-name/oa/oauth2-proxy/fix-tests-go-1.24.diff
+@@ -0,0 +1,13 @@
++diff --git a/pkg/apis/options/load_test.go b/pkg/apis/options/load_test.go
++index 32d52fb8..ef343fd1 100644
++--- a/pkg/apis/options/load_test.go
+++++ b/pkg/apis/options/load_test.go
++@@ -470,7 +470,7 @@ func(in loadYAMLTableInput) {
++ 				configFile:     []byte(`stringSliceOption: "a"`),
++ 				input:          &TestOptions{},
++ 				expectedOutput: &TestOptions{},
++-				expectedErr:    errors.New("error unmarshalling config: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal string into Go struct field TestOptions.StringSliceOption of type []string"),
+++				expectedErr:    errors.New("error unmarshalling config: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal string into Go struct field TestOptions.TestOptionSubStruct.StringSliceOption of type []string"),
++ 			}),
++ 			Entry("with a config file containing environment variable references", loadYAMLTableInput{
++ 				configFile: []byte("stringOption: ${TESTUSER}"),
+diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
+index ac5162cea6b1..b463c5d0695b 100644
+--- a/pkgs/by-name/oa/oauth2-proxy/package.nix
++++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
+@@ -1,11 +1,10 @@
+ {
+   lib,
+-  buildGo123Module,
++  buildGoModule,
+   fetchFromGitHub,
+ }:
+ 
+-# tests fail in a weird way on 1.24
+-buildGo123Module rec {
++buildGoModule rec {
+   pname = "oauth2-proxy";
+   version = "7.8.1";
+ 
+@@ -16,6 +15,10 @@ buildGo123Module rec {
+     rev = "v${version}";
+   };
+ 
++  patches = [
++    ./fix-tests-go-1.24.diff
++  ];
++
+   vendorHash = "sha256-t/SJjh9bcsIevr3S0ysDlvtaIGzkks+qvfXF5/SEidE=";
+ 
+   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile

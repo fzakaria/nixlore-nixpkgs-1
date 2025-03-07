@@ -1,17 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.shfmt: init
+Subject: Re: [PATCH 0/2] python3Packages.karney: init at 1.0.10
 Date: Fri, 07 Mar 2025 23:45:07 +0000
-Message-ID: <385939.r2668629006@nixpkgs.nixlore.dev>
-In-Reply-To: <385939@nixpkgs.nixlore.dev>
-References: <385939@nixpkgs.nixlore.dev>
+Message-ID: <385993.rc1985851875@nixpkgs.nixlore.dev>
+In-Reply-To: <385993.patch.3ff60d72fd35@nixpkgs.nixlore.dev>
+References: <385993@nixpkgs.nixlore.dev> <385993.patch.3ff60d72fd35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385939#pullrequestreview-2668629006
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385993#discussion_r1985851875
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/karney/default.nix b/pkgs/development/python-modules/karney/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "karney";
+> +  version = "1.0.10";
+> +  pyproject = true;
+> +
+> +  doCheck = true;
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+should probably move this below src but not blocking

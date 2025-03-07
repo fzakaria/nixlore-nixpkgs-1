@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libzim
-Date: Fri, 07 Mar 2025 13:47:34 +0000
-Message-ID: <384684.closed.1741355254@nixpkgs.nixlore.dev>
-In-Reply-To: <384684@nixpkgs.nixlore.dev>
-References: <384684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/movim: H2O support, H2O + Ejabberd + `runTest`
+Date: Fri, 07 Mar 2025 15:33:07 +0000
+Message-ID: <385040.rc1985271687@nixpkgs.nixlore.dev>
+In-Reply-To: <385040.patch.8a8b892cc1e1@nixpkgs.nixlore.dev>
+References: <385040@nixpkgs.nixlore.dev> <385040.patch.8a8b892cc1e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384684
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385040#discussion_r1985271687
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/tests/web-apps/movim/ejabberd-h2o.nix b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
+> @@ -0,0 +1,318 @@
+> [...]
+> +        JID = "${username}@${ejabberd.domain}";
+> +        username = "romeo";
+> +        password = "juliet";
+> +      };
+> +    };
+> +    # In the future this may be the default setup
+> +    # See: https://github.com/NixOS/nixpkgs/pull/312316
+> +    ejabberd_config_file =
+
+Start of Ejabberd config … (it is long)

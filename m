@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Include all NixOS systemd tests in the package's test output
-Date: Thu, 06 Mar 2025 16:22:23 +0000
-Message-ID: <375480.c2704327614@nixpkgs.nixlore.dev>
-In-Reply-To: <375480@nixpkgs.nixlore.dev>
-References: <375480@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_netdata_1.47.5_=E2=86=92_2.1.0?=
+Date: Fri, 07 Mar 2025 10:16:05 +0000
+Message-ID: <375353.c2706060462@nixpkgs.nixlore.dev>
+In-Reply-To: <375353@nixpkgs.nixlore.dev>
+References: <375353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375480#issuecomment-2704327614
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375353#issuecomment-2706060462
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-have fun at planet nix! I'm unfortunately not there. Some of my colleagues from Mercury are though
+@rhoriguchi did you look into what is needed to package v2? Does it look feasible?

@@ -1,15 +1,15 @@
-From: "zestsystem" <zestsystem@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eas-cli: most commands are not found
-Date: Thu, 06 Mar 2025 22:20:28 +0000
-Message-ID: <382259.closed.1741299628@nixpkgs.nixlore.dev>
-In-Reply-To: <382259@nixpkgs.nixlore.dev>
-References: <382259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.7.4 -> 0.7.5
+Date: Fri, 07 Mar 2025 00:53:31 +0000
+Message-ID: <382251.c2705269658@nixpkgs.nixlore.dev>
+In-Reply-To: <382251@nixpkgs.nixlore.dev>
+References: <382251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382259
-X-GitHub-Login: zestsystem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382251#issuecomment-2705269658
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks. Done.

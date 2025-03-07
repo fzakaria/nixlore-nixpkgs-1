@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python313Packages.sphinx-autodoc-typehints: 3.0.1 -> 3.1.0
-Date: Fri, 07 Mar 2025 09:57:21 +0000
-Message-ID: <387840.patch.1141a3f9d738@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python313Packages.certifi: 2024.12.14 -> 2025.01.31
+Date: Fri, 07 Mar 2025 09:57:22 +0000
+Message-ID: <387840.patch.6838f2038bfe@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/1141a3f9d7389854edf1c7731d54309a0d9eedce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/6838f2038bfe8fac665376eec91a9087077c31b1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/sphinx-autodoc-typehints/releases/tag/3.1.0
+https://github.com/certifi/python-certifi/compare/2024.12.14...2025.01.31
 ---
- .../python-modules/sphinx-autodoc-typehints/default.nix       | 4 ++--
+ pkgs/development/python-modules/certifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-index 827a9dc29813..a3cb24baa9c5 100644
---- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index 6fb12a08ee81..a125dc86da39 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -10,7 +10,7 @@
  
- let
-   pname = "sphinx-autodoc-typehints";
--  version = "3.0.1";
-+  version = "3.1.0";
- in
+ buildPythonPackage rec {
+   pname = "certifi";
+-  version = "2024.12.14";
++  version = "2025.01.31";
+   pyproject = true;
  
- buildPythonPackage {
-@@ -23,7 +23,7 @@ buildPythonPackage {
-   src = fetchPypi {
-     pname = "sphinx_autodoc_typehints";
-     inherit version;
--    hash = "sha256-ubQN0V3uVPb4EMkk+GP5zxxU+fMmXElRQOoBvn9E+lU=";
-+    hash = "sha256-prewtt8KOAeDzlspFQwtMDUnRvAno+KU03GDmV0/I+0=";
+   disabled = pythonOlder "3.6";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "python-certifi";
+     rev = version;
+-    hash = "sha256-VXkgMqS+uDuKv/6VIfLwfTcYhupQtyB8g2q0NkkukYI=";
++    hash = "sha256-LHoFI9+vrrrRzyhWNchQYp4AAiFcQwZHdeNzMjTJ8jk=";
    };
  
-   pythonRelaxDeps = [ "sphinx" ];
+   patches = [

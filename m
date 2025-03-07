@@ -1,17 +1,20 @@
-From: "brussee" <brussee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitlab: do not set default http(s) port number explicitly [backport to release-24.11]
-Date: Fri, 07 Mar 2025 16:15:51 +0000
-Message-ID: <387946.c2706864394@nixpkgs.nixlore.dev>
-In-Reply-To: <387946@nixpkgs.nixlore.dev>
-References: <387946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] apache-directory-studio: fix startup
+Date: Fri, 07 Mar 2025 16:23:24 +0000
+Message-ID: <387949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387946#issuecomment-2706864394
-X-GitHub-Login: brussee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387949
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please let me know if this is ready to merge or needs further improvements.
+Bot-based backport to `release-24.11`, triggered by a label in #384524.
 
-Thanks in advance @globin @krav @talyz @yayayayaka
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387949
+base-commit: 8d47957f7334008a155caef936cfff06831e1259

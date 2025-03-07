@@ -1,17 +1,20 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt1: remove
-Date: Fri, 07 Mar 2025 11:59:54 +0000
-Message-ID: <387745.r2667054190@nixpkgs.nixlore.dev>
-In-Reply-To: <387745@nixpkgs.nixlore.dev>
-References: <387745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] libsForQt5.qtstyleplugin-kvantum: 1.1.3 -> 1.1.4
+Date: Fri, 07 Mar 2025 12:00:48 +0000
+Message-ID: <387887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387745#pullrequestreview-2667054190
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387887
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-eval fails in nixfmt-tree:
-```
-error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "treefmt2" at /nix/store/qgdcazqs1w3bijqwij0xw714li1gjsiq-source/pkgs/by-name/ni/nixfmt-tree/package.nix:7, did you mean "treefmt"?'
+Bot-based backport to `release-24.11`, triggered by a label in #386896.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387887
+base-commit: ef2672c546791c15b163121aec7effe347b80356

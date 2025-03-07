@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] testers.testEqualArrayOrMap: init
-Date: Fri, 07 Mar 2025 22:52:20 +0000
-Message-ID: <383214.rc1985814651@nixpkgs.nixlore.dev>
+Date: Fri, 07 Mar 2025 22:53:08 +0000
+Message-ID: <383214.rc1985815209@nixpkgs.nixlore.dev>
 In-Reply-To: <383214.patch.40019a5e1477@nixpkgs.nixlore.dev>
 References: <383214@nixpkgs.nixlore.dev> <383214.patch.40019a5e1477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383214#discussion_r1985814651
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383214#discussion_r1985815209
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # shellcheck disable=SC2034
 > +  local -nr arrayRef="$1" && [[ ${!arrayRef@a} =~ a ]]
 
-`!` is dereferencing the nameref
-`@a` gives the type
-`=~ a` tests for arrayness, while ignoring other flags like readonly or global or whatnot.
+Relevant docs to the shell parameter expansion: https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html

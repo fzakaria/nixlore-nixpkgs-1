@@ -1,138 +1,52 @@
 From: =?utf-8?q?=E2=80=AErekc=C3=A4H_nitraM=E2=80=AE?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] quake3: move all the files into a set to make visible that they belong together
-Date: Fri, 07 Mar 2025 20:30:59 +0000
-Message-ID: <388021.patch.c89d34d7728b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] quake3-hires: switch from deprecated sha256 attribute
+Date: Fri, 07 Mar 2025 20:31:00 +0000
+Message-ID: <388021.patch.dd50a04913a9@nixpkgs.nixlore.dev>
 In-Reply-To: <388021@nixpkgs.nixlore.dev>
 References: <388021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388021/commits/c89d34d7728b0d89778f390cc09c15b3b9b51c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388021/commits/dd50a04913a949055d4a6bc59e7b2007629fc127
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also neatly avoids the warning by nipkgs-vet
 ---
- pkgs/games/quake3/default.nix   | 46 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix | 54 +++++++--------------------------
- 2 files changed, 57 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/games/quake3/default.nix
+ pkgs/games/quake3/content/hires.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/quake3/default.nix b/pkgs/games/quake3/default.nix
-new file mode 100644
-index 000000000000..62f1dc055678
---- /dev/null
-+++ b/pkgs/games/quake3/default.nix
-@@ -0,0 +1,46 @@
-+callPackage: rec {
-+  # main entry point to create a runnable quake3
-+  quake3wrapper = callPackage ./wrapper { };
-+
-+  # data files
-+  quake3arenadata = callPackage ./content/arena.nix { };
-+  quake3demodata = callPackage ./content/demo.nix { };
-+  quake3pointrelease = callPackage ./content/pointrelease.nix { };
-+  quake3hires = callPackage ./content/hires.nix { };
-+
-+  # runnable quakes with different configurations / mods
-+
-+  quake3arena = quake3wrapper {
-+    pname = "quake3";
-+    paks = [
-+      quake3arenadata
-+      quake3pointrelease
-+    ];
-+  };
-+
-+  quake3arena-hires = quake3wrapper {
-+    pname = "quake3";
-+    paks = [
-+      quake3arenadata
-+      quake3pointrelease
-+      quake3hires
-+    ];
-+  };
-+
-+  quake3demo = quake3wrapper {
-+    pname = "quake3-demo";
-+    paks = [
-+      quake3demodata
-+      quake3pointrelease
-+    ];
-+  };
-+
-+  quake3demo-hires = quake3wrapper {
-+    pname = "quake3-demo";
-+    paks = [
-+      quake3demodata
-+      quake3pointrelease
-+      quake3hires
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2cf229441208..8d43eab9139b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15173,49 +15173,17 @@ with pkgs;
-     protobuf = protobuf_21;
+diff --git a/pkgs/games/quake3/content/hires.nix b/pkgs/games/quake3/content/hires.nix
+index 2685fe5985c8..551e22d1b7d1 100644
+--- a/pkgs/games/quake3/content/hires.nix
++++ b/pkgs/games/quake3/content/hires.nix
+@@ -25,13 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
+   extra-pack-resolution = fetchurl {
+     # url = "https://github.com/diegoulloao/ioquake3-mac-install/raw/master/extras/extra-pack-resolution.pk3";
+     url = "https://web.archive.org/web/20250310093216/https://fmt3.dl.dbolical.com/dl/2018/11/06/q3a-hqq-v37.zip?st=0XzNnNvOYWrJAi_6AB3mKw==&e=1741602736";
+-    sha256 = "sha256-0nAXkrf4ahlct75TgO18PjuT9IkH8fpDhtTflJfPpPM=";
++    hash = "sha256-0nAXkrf4ahlct75TgO18PjuT9IkH8fpDhtTflJfPpPM=";
    };
  
--  quake3wrapper = callPackage ../games/quake3/wrapper { };
--
--  quake3arena = quake3wrapper {
--    pname = "quake3";
--    paks = [
--      quake3arenadata
--      quake3pointrelease
--    ];
--  };
--
--  quake3arena-hires = quake3wrapper {
--    pname = "quake3";
--    paks = [
--      quake3arenadata
--      quake3pointrelease
--      quake3hires
--    ];
--  };
--
--  quake3demo = quake3wrapper {
--    pname = "quake3-demo";
--    paks = [
--      quake3demodata
--      quake3pointrelease
--    ];
--  };
--
--  quake3demo-hires = quake3wrapper {
--    pname = "quake3-demo";
--    paks = [
--      quake3demodata
--      quake3pointrelease
--      quake3hires
--    ];
--  };
--
--  quake3arenadata = callPackage ../games/quake3/content/arena.nix { };
--
--  quake3demodata = callPackage ../games/quake3/content/demo.nix { };
--
--  quake3pointrelease = callPackage ../games/quake3/content/pointrelease.nix { };
--
--  quake3hires = callPackage ../games/quake3/content/hires.nix { };
-+  inherit (import ../games/quake3 pkgs.callPackage)
-+    quake3wrapper
-+    quake3arenadata
-+    quake3demodata
-+    quake3pointrelease
-+    quake3arena
-+    quake3arena-hires
-+    quake3demo
-+    quake3demo-hires
-+    quake3hires
-+    ;
+   # backport of sound files from quake 3 live
+   quake3-live-sounds = fetchurl {
+     url = "https://github.com/diegoulloao/ioquake3-mac-install/blob/3a767ff0131742ec517fd5f13ddca16dee91927d/extras/quake3-live-sounds.pk3";
+-    sha256 = "sha256-0vODIpA3/5BPNno5PKhc/ISI2rFYXYyumKdzUFyXn3M=";
++    hash = "sha256-kdHP6lNMuq5+OfWQuxgeVPijYEm8JcZveAzZDoYCrc4=";
+   };
+   # https://www.moddb.com/mods/cz45modbundle/addons/cz45-q3a-weapon-model-remake-v10
+   # https://www.moddb.com/downloads/mirror/255463/130/9de70b5dc7ebb1baa44acf91458b04f9/
+@@ -40,11 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+   hd-weapons = fetchurl {
+     name = "czq3hdweaprem_v10.zip";
+     url = "https://web.archive.org/web/20250310101737/https://fmt1.dl.dbolical.com/dl/2023/08/13/czq3hdweaprem_v10.zip?st=XBoRCpVmvTYtc60xxi36VQ==&e=1741605457";
+-    sha256 = "sha256-pL7MsEFsKJV+a+z45Ns16SPdQB3i2D6T3x7tBqWtm1s=";
++    hash = "sha256-pL7MsEFsKJV+a+z45Ns16SPdQB3i2D6T3x7tBqWtm1s=";
+   };
+   zpack-weapons = fetchurl {
+     url = "https://github.com/diegoulloao/ioquake3-mac-install/blob/3a767ff0131742ec517fd5f13ddca16dee91927d/extras/zpack-weapons.pk3";
+-    sha256 = "sha256-RSK0wZvNqrC3lTT6jhSmEgGL6TiaFz+f+YoI7lr7ckA=";
++    hash = "sha256-RG9pgJc8BHB9sfkmMQI3bEzAf+xO0HPD2bxJ9CxRtek";
+   };
  
-   quakespasm = callPackage ../games/quakespasm { };
-   vkquake = callPackage ../games/quakespasm/vulkan.nix { };
+   buildCommand = ''

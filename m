@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gancio: 1.23.1 -> 1.24.0
-Date: Fri, 07 Mar 2025 10:16:38 +0000
-Message-ID: <387847.patch.ac1b915d44a5@nixpkgs.nixlore.dev>
-In-Reply-To: <387847@nixpkgs.nixlore.dev>
-References: <387847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zed-editor: 0.176.2 -> 0.176.3
+Date: Fri, 07 Mar 2025 10:19:41 +0000
+Message-ID: <387808.c2706068375@nixpkgs.nixlore.dev>
+In-Reply-To: <387808@nixpkgs.nixlore.dev>
+References: <387808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387847/commits/ac1b915d44a5d055a56e590eba1728ba952c96f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387808#issuecomment-2706068375
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gancio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> As for the second commit, I wanted to avoid recursively importing `zed-editor` altogether, but then we need to move the fhs letbinding to inside rustPackage.
 
-diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
-index cbed41a20d1a..d855111a6805 100644
---- a/pkgs/by-name/ga/gancio/package.nix
-+++ b/pkgs/by-name/ga/gancio/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gancio";
--  version = "1.23.1";
-+  version = "1.24.0";
- 
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = "les";
-     repo = "gancio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mX+6MhuvfrQFiqheM2iWrXZAzQcAzGfjSSVGX60pfXs=";
-+    hash = "sha256-PczJFh4tODwtocDSY0UHok8tgBmVvSVHDRjLG6Cor5s=";
-   };
- 
-   offlineCache = fetchYarnDeps {
+Suggestion: add zed-editor as parameter to the fhs function and then use `passthru.fhs = fhs { zed-editor = finalAttrs.finalPackage; };`

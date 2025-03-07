@@ -1,27 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wizardlink" <wizardlink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mujoco: 3.2.7 -> 3.3.0
-Date: Fri, 07 Mar 2025 00:25:49 +0000
-Message-ID: <387752.rc1984229842@nixpkgs.nixlore.dev>
-In-Reply-To: <387752.rc1984221778@nixpkgs.nixlore.dev>
-References: <387752@nixpkgs.nixlore.dev> <387752.rc1984221778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miraclecast: 1.0-20231112 -> 1.0-unstable-2024-07-13
+Date: Fri, 07 Mar 2025 00:26:41 +0000
+Message-ID: <387762.c2705238978@nixpkgs.nixlore.dev>
+In-Reply-To: <387762@nixpkgs.nixlore.dev>
+References: <387762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387752#discussion_r1984229842
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387762#issuecomment-2705238978
+X-GitHub-Login: wizardlink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mujoco/package.nix b/pkgs/by-name/mu/mujoco/package.nix
-> @@ -76,42 +76,42 @@ let
-> [...]
-> -    tmd = stdenv.mkDerivation rec {
-> +    tmd = stdenv.mkDerivation (finalAttrs: {
->        name = "TriangleMeshDistance";
->  
->        src = fetchFromGitHub {
->          owner = "InteractiveComputerGraphics";
-> -        repo = name;
-> +        repo = finalAttrs.name;
+## `nixpkgs-review` result
 
-Indeed! Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387762`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miraclecast

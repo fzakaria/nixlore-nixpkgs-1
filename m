@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.22.0 -> 1.23.0
-Date: Fri, 07 Mar 2025 20:00:10 +0000
-Message-ID: <387849.reopened.1741377610@nixpkgs.nixlore.dev>
-In-Reply-To: <387849@nixpkgs.nixlore.dev>
-References: <387849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
+Date: Fri, 07 Mar 2025 20:00:15 +0000
+Message-ID: <387842.closed.1741377615@nixpkgs.nixlore.dev>
+In-Reply-To: <387842@nixpkgs.nixlore.dev>
+References: <387842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387842
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

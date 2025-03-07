@@ -1,41 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.whirlpool-sixth-sense: 0.19 -> 0.19.1
-Date: Fri, 07 Mar 2025 10:49:05 +0000
-Message-ID: <387871.patch.6b6b8701ea56@nixpkgs.nixlore.dev>
-In-Reply-To: <387871@nixpkgs.nixlore.dev>
-References: <387871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libid3tag: 0.15.1b -> 0.16.3
+Date: Fri, 07 Mar 2025 10:49:48 +0000
+Message-ID: <387670.c2706135729@nixpkgs.nixlore.dev>
+In-Reply-To: <387670@nixpkgs.nixlore.dev>
+References: <387670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387871/commits/6b6b8701ea562f88a717f779e1f02c783f180673
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387670#issuecomment-2706135729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/abmantis/whirlpool-sixth-sense/compare/refs/tags/0.19...0.19.1
----
- .../python-modules/whirlpool-sixth-sense/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-index fcc306e23aff..6c820841ba4f 100644
---- a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-+++ b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "whirlpool-sixth-sense";
--  version = "0.19";
-+  version = "0.19.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "abmantis";
-     repo = "whirlpool-sixth-sense";
-     tag = version;
--    hash = "sha256-yxvlW+bKmZdCwcm4CkJVCzBEcQ8NXaGDfS8S6mCvmEw=";
-+    hash = "sha256-ThGcjk1uO5hAa+Ts68m4c24g8WgF/Lf8RATHBlsGPxg=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387670 --package tageditor --package mympd --package mpd --package audiowaveform --package imlib2 --package audacity --package sonic-visualiser --package tony --package sonic-lineup --package mixxx --package minidlna --package mtpfs --package easytag --package grip --package tenacity --package mp3fs --package moc --package libmp3splt`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- mp3fs
+- sonic-visualiser
+
+  :white_check_mark: 21 packages built:
+
+- audacity
+- audiowaveform
+- easytag
+- grip
+- imlib2
+- imlib2.bin (imlib2.bin.bin, imlib2.bin.dev)
+- imlib2.dev (imlib2.dev.bin, imlib2.dev.dev)
+- libmp3splt
+- libmp3splt.dev (libmp3splt.dev.dev)
+- minidlna
+- mixxx
+- moc
+- mpd
+- mpd.doc (mpd.doc.doc, mpd.doc.man)
+- mpd.man (mpd.man.doc, mpd.man.man)
+- mtpfs
+- mympd
+- sonic-lineup
+- tageditor
+- tenacity
+- tony

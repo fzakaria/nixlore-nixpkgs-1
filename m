@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdlfmt: 0.0.13 -> 0.0.14
-Date: Fri, 07 Mar 2025 10:40:42 +0000
-Message-ID: <387866.patch.b6f0166c0cf1@nixpkgs.nixlore.dev>
-In-Reply-To: <387866@nixpkgs.nixlore.dev>
-References: <387866@nixpkgs.nixlore.dev>
+Subject: Re: wivrn: OpenXr software refuses to launch/render
+Date: Fri, 07 Mar 2025 10:41:27 +0000
+Message-ID: <387590.c2706118129@nixpkgs.nixlore.dev>
+In-Reply-To: <387590@nixpkgs.nixlore.dev>
+References: <387590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387866/commits/b6f0166c0cf122ee6193b05fab0ec3f967ac43e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387590#issuecomment-2706118129
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kd/kdlfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> The 0.23.2 update added support for the opencomposite search path, meaning that WiVRn now configures its own openvrpaths.path and overrides any user defined one. I dont remember if opencomposite in nixpkgs currently works, but it might not. Were you using a custom or different version of opencomposite?
 
-diff --git a/pkgs/by-name/kd/kdlfmt/package.nix b/pkgs/by-name/kd/kdlfmt/package.nix
-index 21e73fd67aac..b3e1e45344a2 100644
---- a/pkgs/by-name/kd/kdlfmt/package.nix
-+++ b/pkgs/by-name/kd/kdlfmt/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kdlfmt";
--  version = "0.0.13";
-+  version = "0.0.14";
- 
-   src = fetchFromGitHub {
-     owner = "hougesen";
-     repo = "kdlfmt";
-     rev = "v${version}";
--    hash = "sha256-bBb+uWU8RuLRmosBaOdx9yZkWhARTn3ObxwART8wTE0=";
-+    hash = "sha256-90sGzc+UBy3Va/FYXHTVcwIkbx01avp4Z/aHiOxMj6w=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-g3GjAwnY9khwnTVoUEWJuY95YCNyRedGXISQtpguI8g=";
-+  cargoHash = "sha256-ocH8o2prf+1POZknbl5+svo0JU7sX0k8NvOkkidhOqA=";
- 
-   meta = {
-     description = "Formatter for kdl documents";
+Oh I see. So the old documentation of adding the file to home-manager is wrong now. Do I still have to declare the openxr path?
+
+![Image](https://github.com/user-attachments/assets/22080331-9204-40f7-90c1-176ce9e2764b)

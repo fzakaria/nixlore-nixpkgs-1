@@ -1,15 +1,15 @@
-From: "nguyen-quang-phu" <nguyen-quang-phu@users.noreply.github.com>
+From: "jrang188" <jrang188@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kulala-ls
-Date: Thu, 06 Mar 2025 22:00:32 +0000
-Message-ID: <384673.closed.1741298432@nixpkgs.nixlore.dev>
-In-Reply-To: <384673@nixpkgs.nixlore.dev>
-References: <384673@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tenv_4.1.0=E2=86=92_4.2.4?=
+Date: Fri, 07 Mar 2025 05:53:54 +0000
+Message-ID: <384587.c2705593657@nixpkgs.nixlore.dev>
+In-Reply-To: <384587@nixpkgs.nixlore.dev>
+References: <384587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384673
-X-GitHub-Login: nguyen-quang-phu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384587#issuecomment-2705593657
+X-GitHub-Login: jrang188
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This has been resolved at https://github.com/NixOS/nixpkgs/pull/386480

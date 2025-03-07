@@ -1,41 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pontos: 25.1.0 -> 25.3.1
-Date: Fri, 07 Mar 2025 11:53:46 +0000
-Message-ID: <387857.c2706262110@nixpkgs.nixlore.dev>
-In-Reply-To: <387857@nixpkgs.nixlore.dev>
-References: <387857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] electron_32-bin, electron-chromedriver_32: 32.3.2 -> 32.3.3
+Date: Fri, 07 Mar 2025 11:54:19 +0000
+Message-ID: <387885.merged.1741348459@nixpkgs.nixlore.dev>
+In-Reply-To: <387885@nixpkgs.nixlore.dev>
+References: <387885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387857#issuecomment-2706262110
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387885
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387857`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gvm-tools (python312Packages.gvm-tools)
-- gvm-tools.dist (python312Packages.gvm-tools.dist)
-- python312Packages.pontos
-- python312Packages.pontos.dist
-- python312Packages.python-gvm
-- python312Packages.python-gvm.dist
-- python313Packages.gvm-tools
-- python313Packages.gvm-tools.dist
-- python313Packages.pontos
-- python313Packages.pontos.dist
-- python313Packages.python-gvm
-- python313Packages.python-gvm.dist
-- troubadix
-- troubadix.dist
+Merged into release-24.11 as ef2672c546791c15b163121aec7effe347b80356.

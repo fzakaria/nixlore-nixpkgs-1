@@ -1,37 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresqlPackages.pg_byteamagic: init at 0.2.4
-Date: Fri, 07 Mar 2025 14:50:18 +0000
-Message-ID: <387925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teams: create apm
+Date: Fri, 07 Mar 2025 14:50:19 +0000
+Message-ID: <387925.patch.59d4cea6c1ab@nixpkgs.nixlore.dev>
+In-Reply-To: <387925@nixpkgs.nixlore.dev>
+References: <387925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387925/commits/59d4cea6c1ab2fe2556c8737d53ac8df9858c98a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PostgreSQL extension to determinate the filetypes of bytea BLOBs.
-
-URL: https://github.com/nmandery/pg_byteamagic
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested, as applicable:
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Other members will be added with future PRs, when they add themselves to
+the maintainer-list.
 ---
+ maintainers/team-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387925
-base-commit: f91fa97e67f119897cc20095f0332a1c8614710e
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index dddc736d2bee..44aa03a4b1a1 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -58,6 +58,15 @@ with lib.maintainers;
+     enableFeatureFreezePing = true;
+   };
+ 
++  apm = {
++    scope = "Team for packages maintained by employees of Akademie für Pflegeberufe und Management GmbH.";
++    shortName = "apm employees";
++    # Edits to this list should only be done by an already existing member.
++    members = [
++      wolfgangwalther
++    ];
++  };
++
+   bazel = {
+     members = [
+       mboes

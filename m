@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python312Packages.aiohttp: disable tests that require python-on-whales
-Date: Fri, 07 Mar 2025 20:30:33 +0000
-Message-ID: <387840.c2707385934@nixpkgs.nixlore.dev>
-In-Reply-To: <387840@nixpkgs.nixlore.dev>
-References: <387840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-routing: 0.2.3 -> 0.3.0
+Date: Fri, 07 Mar 2025 20:33:52 +0000
+Message-ID: <388019.merged.1741379632@nixpkgs.nixlore.dev>
+In-Reply-To: <388019@nixpkgs.nixlore.dev>
+References: <388019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840#issuecomment-2707385934
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388019
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this marked as a draft?
+Merged into master as f28e6aa5f322ab91cc8d987708c9b8ea6a1244bc.

@@ -1,17 +1,110 @@
-From: "brussee" <brussee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: do not set default http(s) port number of gitlab registry explicitly
-Date: Fri, 07 Mar 2025 16:00:46 +0000
-Message-ID: <387941.c2706829582@nixpkgs.nixlore.dev>
-In-Reply-To: <387941@nixpkgs.nixlore.dev>
-References: <387941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.6.4 -> 0.6.5
+Date: Fri, 07 Mar 2025 16:00:54 +0000
+Message-ID: <387927.c2706829899@nixpkgs.nixlore.dev>
+In-Reply-To: <387927@nixpkgs.nixlore.dev>
+References: <387927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387941#issuecomment-2706829582
-X-GitHub-Login: brussee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387927#issuecomment-2706829899
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please let me know if this is ready to merge or needs further improvements.
+## `nixpkgs-review` result
 
-Thanks in advance @globin @krav @talyz @yayayayaka
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387927 --skip-package-regex home-assistant.*`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 13 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 12 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 7 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 7 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv

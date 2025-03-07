@@ -1,15 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: 0.4.10.2734 -> 0.4.11.2747
+Subject: Re: [PATCH 0/1] cpptrace: 0.8.1 -> 0.8.2
 Date: Fri, 07 Mar 2025 19:23:21 +0000
-Message-ID: <387803.c2707234638@nixpkgs.nixlore.dev>
-In-Reply-To: <387803@nixpkgs.nixlore.dev>
-References: <387803@nixpkgs.nixlore.dev>
+Message-ID: <387890.c2707234635@nixpkgs.nixlore.dev>
+In-Reply-To: <387890@nixpkgs.nixlore.dev>
+References: <387890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387803#issuecomment-2707234638
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387890#issuecomment-2707234635
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-weird. wonder why it didn’t work the first time.
+@NixOS/nixpkgs-merge-bot merge

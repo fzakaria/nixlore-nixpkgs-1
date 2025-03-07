@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.dask: 2025.1.0 -> 2025.2.0
-Date: Fri, 07 Mar 2025 20:20:03 +0000
-Message-ID: <381896.merged.1741378803@nixpkgs.nixlore.dev>
-In-Reply-To: <381896@nixpkgs.nixlore.dev>
-References: <381896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.hass-nabucasa: 0.90.0 -> 0.91.0
+Date: Fri, 07 Mar 2025 22:28:06 +0000
+Message-ID: <381780.closed.1741386486@nixpkgs.nixlore.dev>
+In-Reply-To: <381780@nixpkgs.nixlore.dev>
+References: <381780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381896
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381780
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a72c5dd553918fd65def12181272edcc6310d81f.
+Closed without merging.

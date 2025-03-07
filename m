@@ -1,47 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uv: 0.6.4 -> 0.6.5
-Date: Fri, 07 Mar 2025 15:39:29 +0000
-Message-ID: <387938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uv: 0.6.4 -> 0.6.5
+Date: Fri, 07 Mar 2025 15:39:30 +0000
+Message-ID: <387938.patch.d16cc9723796@nixpkgs.nixlore.dev>
+In-Reply-To: <387938@nixpkgs.nixlore.dev>
+References: <387938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387938/commits/d16cc9723796cdcbf9c1b9b78b62569fa904bac6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/astral-sh/uv/compare/refs/tags/0.6.4...0.6.5
 
 Changelog: https://github.com/astral-sh/uv/blob/0.6.5/CHANGELOG.md
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/uv/uv/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387938
-base-commit: 7175b2d9bf3e15d9f845fe48120a7290fa1dcd31
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index e3f3df3f874a..cf742218e5bf 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -18,19 +18,19 @@
+   nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uv";
+-  version = "0.6.4";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+-    tag = version;
+-    hash = "sha256-4Fnc36jcgV5rZnipepgucfoUZ0V1VGC6axMPHOJX80A=";
++    tag = finalAttrs.version;
++    hash = "sha256-y4TUu7mQAfS6qO8lKOniCD5ShiKzhAuwD+8qK3qcMmw=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-8lo3R4U61zM+dHehFowySW8/fDCxBb03/e3njqG8l9g=";
++  cargoHash = "sha256-KCuGQ3OWpzXX5b1X9DuiTTqYNZSlCpi46J4bX7nQGVc=";
+ 
+   buildInputs = [
+     rust-jemalloc-sys
+@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage rec {
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+-  versionCheckProgramArg = [ "--version" ];
++  versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
+   passthru = {
+@@ -78,7 +78,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Extremely fast Python package installer and resolver, written in Rust";
+     homepage = "https://github.com/astral-sh/uv";
+-    changelog = "https://github.com/astral-sh/uv/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/astral-sh/uv/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = with lib.licenses; [
+       asl20
+       mit
+@@ -86,4 +86,4 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+     mainProgram = "uv";
+   };
+-}
++})

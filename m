@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Emily Strunz" <estrunz5@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] linux_latest-libre: 19712 -> 19729, fixes failing build on nixos-24.11
-Date: Fri, 07 Mar 2025 12:39:59 +0000
-Message-ID: <387895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_latest-libre: 19712 -> 19729
+Date: Fri, 07 Mar 2025 12:40:00 +0000
+Message-ID: <387895.patch.6d1621cb3ba9@nixpkgs.nixlore.dev>
+In-Reply-To: <387895@nixpkgs.nixlore.dev>
+References: <387895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387895/commits/6d1621cb3ba9d3f453b60e02c0b28da3966426b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #386154.
+kernel version 6.6.80 fails to compile without this patch
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 132a324ab368dca5ff250fd6690f2200afe364c4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/387895
-base-commit: ef2672c546791c15b163121aec7effe347b80356
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index f7892fb572c5..ec9f2f7a965a 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -5,8 +5,8 @@
+   linux,
+   scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19712";
+-    sha256 = "0km2iaicrz17ahklcjcmbjq87bfrcjj0ynsyi7jnwp0l9n95i8jc";
++    rev = "19729";
++    sha256 = "0w7bhb0ybvvx28gqrhk81wzhqxkrfbhzwr3hv1mpr3cjgldfppr9";
+   },
+   ...
+ }@args:

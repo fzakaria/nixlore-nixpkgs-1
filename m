@@ -1,29 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.borb: remove space
-Date: Fri, 07 Mar 2025 21:03:08 +0000
-Message-ID: <388025.c2707452553@nixpkgs.nixlore.dev>
-In-Reply-To: <388025@nixpkgs.nixlore.dev>
-References: <388025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] tor-browser: 14.0.6 -> 14.0.7
+Date: Fri, 07 Mar 2025 21:03:09 +0000
+Message-ID: <388028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388025#issuecomment-2707452553
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #387172.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388025`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.borb
-- python312Packages.borb.dist
-- python313Packages.borb
-- python313Packages.borb.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/388028
+base-commit: 2fbe493988a300ca33937afa5167d1900786b271

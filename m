@@ -1,41 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python313Packages.semver: 3.0.3 -> 3.0.4
-Date: Fri, 07 Mar 2025 09:58:12 +0000
-Message-ID: <387840.patch.9aafe8be085c@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python313Packages.pyopenssl: 24.3.0 -> 25.0.0
+Date: Fri, 07 Mar 2025 09:58:13 +0000
+Message-ID: <387840.patch.45e74e52d708@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/9aafe8be085cc5213fac0f0d76c49aa032952ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/45e74e52d70819f060675ca965b31617ce374f9f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-semver/python-semver/releases/tag/3.0.0
+https://github.com/pyca/pyopenssl/blob/25.0.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/semver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyopenssl/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/semver/default.nix b/pkgs/development/python-modules/semver/default.nix
-index 29f439d74b05..0886e5fedb2c 100644
---- a/pkgs/development/python-modules/semver/default.nix
-+++ b/pkgs/development/python-modules/semver/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
+index 44a525bcb695..6ae9fcb8e966 100644
+--- a/pkgs/development/python-modules/pyopenssl/default.nix
++++ b/pkgs/development/python-modules/pyopenssl/default.nix
+@@ -6,6 +6,7 @@
+   openssl,
+   setuptools,
+   cryptography,
++  typing-extensions,
+   pytestCheckHook,
+   pretend,
+   sphinxHook,
+@@ -15,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "semver";
--  version = "3.0.3";
-+  version = "3.0.4";
+   pname = "pyopenssl";
+-  version = "24.3.0";
++  version = "25.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "python-semver";
-     repo = "python-semver";
+   src = fetchFromGitHub {
+     owner = "pyca";
+     repo = "pyopenssl";
      tag = version;
--    hash = "sha256-/E2wJcAmEnmK9QSl7a4aLMHCIh0glq9VIlYls6GhfXM=";
-+    hash = "sha256-ry6r2cY/DRTiPxT+ZiumgFbQyHNzL8i1QcQbLWjnDVE=";
+-    hash = "sha256-otK7Y7Kb/l3QOErhAcuDHB/CKG9l1vH2BTnOieAWNc0=";
++    hash = "sha256-CQHLEtNb2jX7WNAYlmv5EIgepetMl81Xl3AJuRqOHow=";
    };
  
-   postPatch = ''
+   outputs = [
+@@ -41,7 +42,10 @@ buildPythonPackage rec {
+ 
+   pythonRelaxDeps = [ "cryptography" ];
+ 
+-  dependencies = [ cryptography ];
++  dependencies = [
++    cryptography
++    typing-extensions
++  ];
+ 
+   nativeCheckInputs = [
+     pretend

@@ -1,83 +1,77 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python313Packages.fastjsonschema: 2.19.1 -> 2.21.1
-Date: Fri, 07 Mar 2025 09:57:48 +0000
-Message-ID: <387840.patch.75d522f91177@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python313Packages.myst-parser: 4.0.0 -> 4.0.1
+Date: Fri, 07 Mar 2025 09:57:49 +0000
+Message-ID: <387840.patch.0ce85af576db@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/75d522f91177d185f7d53852e96e57ecdaa0fbf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/0ce85af576dbf0422ed0b11988380572bc154288
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/horejsek/python-fastjsonschema/compare/v2.19.1...v2.21.1
+https://raw.githubusercontent.com/executablebooks/MyST-Parser/v4.0.1/CHANGELOG.md
 ---
- .../python-modules/fastjsonschema/default.nix | 24 +++++++++----------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+ .../python-modules/myst-parser/default.nix    | 24 +++++++------------
+ 1 file changed, 9 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastjsonschema/default.nix b/pkgs/development/python-modules/fastjsonschema/default.nix
-index 4b518e5f8ef1..ad250ee1715c 100644
---- a/pkgs/development/python-modules/fastjsonschema/default.nix
-+++ b/pkgs/development/python-modules/fastjsonschema/default.nix
-@@ -3,15 +3,15 @@
-   stdenv,
+diff --git a/pkgs/development/python-modules/myst-parser/default.nix b/pkgs/development/python-modules/myst-parser/default.nix
+index 681a73f05723..8e1ab236ac48 100644
+--- a/pkgs/development/python-modules/myst-parser/default.nix
++++ b/pkgs/development/python-modules/myst-parser/default.nix
+@@ -2,7 +2,6 @@
+   lib,
    buildPythonPackage,
    fetchFromGitHub,
 -  fetchpatch2,
-   pytestCheckHook,
+   flit-core,
    pythonOlder,
-+  setuptools,
+   defusedxml,
+@@ -21,8 +20,8 @@
  }:
- 
  buildPythonPackage rec {
-   pname = "fastjsonschema";
--  version = "2.19.1";
--  format = "setuptools";
-+  version = "2.21.1";
+   pname = "myst-parser";
+-  version = "4.0.0";
+-  format = "pyproject";
++  version = "4.0.1";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.10";
  
-@@ -20,21 +20,13 @@ buildPythonPackage rec {
-     repo = "python-fastjsonschema";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-UxcxVB4ldnGAYJKWEccivon1CwZD588mNiVJOJPNeN8=";
-+    hash = "sha256-H/jmvm5U4RB9KuD5EgCedbc499Fl8L2S9Y5SXy51JP0=";
+@@ -30,17 +29,9 @@ buildPythonPackage rec {
+     owner = "executablebooks";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-QbFENC/Msc4pkEOPdDztjyl+2TXtAbMTHPJNAsUB978=";
++    hash = "sha256-/Prauz4zuJY39EK2BmgBbH1uwjF4K38e5X5hPYwRBl0=";
    };
  
 -  patches = [
 -    (fetchpatch2 {
--      name = "fastjsonschema-pytest8-compat.patch";
--      url = "https://github.com/horejsek/python-fastjsonschema/commit/efc04daf4124a598182dfcfd497615cd1e633d18.patch";
--      hash = "sha256-G1/PIpdN+KFfRP9pUFf/ANXLq3mzrocEHyBNWQMVOZM=";
+-      # Sphinx 8.1 compat
+-      url = "https://github.com/executablebooks/MyST-Parser/commit/9fe724ebf1d02fd979632d82387f802c91e0d6f6.patch";
+-      hash = "sha256-KkAV9tP+dFax9KuxqkhqNlGWx6wSO6M2dWpah+GYG0E=";
 -    })
 -  ];
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  dontUseSetuptoolsCheck = true;
 -
-   disabledTests =
-     [
-       "benchmark"
-@@ -46,10 +38,16 @@ buildPythonPackage rec {
-       "test_compile_to_code_custom_format" # cannot import temporary module created during test
-     ];
+   build-system = [ flit-core ];
  
-+  pytestFlagsArray = [
-+    # fastjsonschema.exceptions.JsonSchemaDefinitionException: Unknown format uuid/duration
-+    "--deselect=tests/json_schema/test_draft2019.py::test"
-+  ];
-+
-   pythonImportsCheck = [ "fastjsonschema" ];
+   dependencies = [
+@@ -63,9 +54,12 @@ buildPythonPackage rec {
+   ] ++ markdown-it-py.optional-dependencies.linkify;
  
-   meta = with lib; {
-     description = "JSON schema validator for Python";
-+    downloadPage = "https://github.com/horejsek/python-fastjsonschema";
-     homepage = "https://horejsek.github.io/python-fastjsonschema/";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ drewrisinger ];
+   disabledTests = [
+-    # sphinx 7.4 compat
+-    "test_amsmath"
+-    # pygments 2.19 compat
++    # sphinx 8.2 compat
++    # https://github.com/executablebooks/MyST-Parser/issues/1030
++    "test_sphinx_directives"
++    "test_references_singlehtml"
++    "test_extended_syntaxes"
++    "test_fieldlist_extension"
+     "test_includes"
+   ];
+ 

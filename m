@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "janydoe" <janydoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospike: 8.0.0.2 -> 8.0.0.4
-Date: Fri, 07 Mar 2025 15:45:33 +0000
-Message-ID: <384445.merged.1741362333@nixpkgs.nixlore.dev>
-In-Reply-To: <384445@nixpkgs.nixlore.dev>
-References: <384445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apache-directory-studio: fix startup
+Date: Fri, 07 Mar 2025 15:45:35 +0000
+Message-ID: <384524.r2667653094@nixpkgs.nixlore.dev>
+In-Reply-To: <384524@nixpkgs.nixlore.dev>
+References: <384524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384445
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384524#pullrequestreview-2667653094
+X-GitHub-Login: janydoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74680bc6fbda9ae557b32be12d0dc7d7dcc24d60.
+Approved.
+
+Reviewed-by: janydoe <janydoe@users.noreply.github.com>

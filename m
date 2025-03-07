@@ -1,135 +1,88 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.langchain-*: 250306 update
-Date: Fri, 07 Mar 2025 02:26:43 +0000
-Message-ID: <387775.c2705373500@nixpkgs.nixlore.dev>
-In-Reply-To: <387775@nixpkgs.nixlore.dev>
-References: <387775@nixpkgs.nixlore.dev>
+Subject: Build failure: SDL2 (2.32.0)
+Date: Fri, 07 Mar 2025 02:33:06 +0000
+Message-ID: <387783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387775#issuecomment-2705373500
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387783
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 387775`
+### Steps to reproduce
+
+Use staging-next, build SDL2 (or ffmpeg 7.x for example). 
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/291897308
+
+### Relevant log output
+
+```console
+>   CC     build/SDL_x11events.lo
+       > /build/source/src/audio/pipewire/SDL_pipewire.c: In function 'node_event_info':
+       > /build/source/src/audio/pipewire/SDL_pipewire.c:593:37: error: passing argument 1 of 'pw_node_enum_params' from incompatible pointer type []
+       >   593 |             pw_node_enum_params(node->proxy, 0, info->params[i].id, 0, 0, NULL);
+       >       |                                 ~~~~^~~~~~~
+       >       |                                     |
+       >       |                                     struct pw_proxy *
+       > In file included from /nix/store/b6w73l9vz23b6y5gyw1dw6av6a2s4xwv-pipewire-1.4.0-dev/include/pipewire-0.3/pipewire/pipewire.h:30,
+       >                  from /build/source/src/audio/pipewire/SDL_pipewire.h:28,
+       >                  from /build/source/src/audio/pipewire/SDL_pipewire.c:29:
+       > /nix/store/b6w73l9vz23b6y5gyw1dw6av6a2s4xwv-pipewire-1.4.0-dev/include/pipewire-0.3/pipewire/node.h:208:58: note: expected 'struct pw_node *' but argument is of type 'struct pw_proxy *'
+       >   208 | PW_API_NODE_IMPL int pw_node_enum_params(struct pw_node *object,
+       >       |                                          ~~~~~~~~~~~~~~~~^~~~~~
+       > make: *** [Makefile:686: build/SDL_pipewire.lo] Error 1
+       > make: *** Waiting for unfinished jobs....
+       For full logs, run 'nix log /nix/store/df3vzmr09ywv0wqvh7rxhn81z32jfppk-SDL2-2.32.0.drv'.
+error: 1 dependencies of derivation '/nix/store/iz3dsaizyqxdm34ficn1qk78gqsbkm16-ffmpeg-7.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/4gc3fdgj59djjxk18crlg9qhqyjzz7mb-ffmpeg-full-7.1.drv' failed to build
+error
+```
+
+### Additional context
+
+Unfortunately I need staging-next for rust 1.85 and wayland protocols 1.41 for the asahi fork of mesa. This issue seems to be fixed [upstream in the SDL2 branch](https://github.com/libsdl-org/SDL/commit/6be87ceb33a9aad3bf5204bb13b3a5e8b498fd26), but it is not present in a release. Alternatively, maybe it would be time to try moving to sdl2-compat since it is receiving more attention? I'm curious to know what the status of that is right now.
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.12.12-asahi, NixOS, 25.05 (Warbler), 25.05.20250306.520bf50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/870ybjyqgplgjg8jpkmny0a8i1h0ff5l-source`
+
+### Notify maintainers
+
 
 ---
-### `aarch64-darwin`
 
-  :fast_forward: 6 packages marked as broken and skipped:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- khoj
-- khoj.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
 
-  :x: 2 packages failed to build:
+### I assert that this issue is relevant for Nixpkgs
 
-- dbx
-- dbx.dist
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-  :white_check_mark: 96 packages built:
+### Is this issue important to you?
 
-- mlflow-server
-- mlflow-server.dist
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python312Packages.databricks-sdk
-- python312Packages.databricks-sdk.dist
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
-- python312Packages.langchain
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-groq
-- python312Packages.langchain-groq.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-tests
-- python312Packages.langchain-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-duckdb
-- python312Packages.langgraph-checkpoint-duckdb.dist
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
-- python312Packages.shiny
-- python312Packages.shiny.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
-- python313Packages.langchain
-- python313Packages.langchain-aws
-- python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-core
-- python313Packages.langchain-core.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-ollama
-- python313Packages.langchain-ollama.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-tests
-- python313Packages.langchain-tests.dist
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-text-splitters.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-duckdb
-- python313Packages.langgraph-checkpoint-duckdb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint.dist
-- python313Packages.langgraph.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/387783

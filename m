@@ -1,54 +1,187 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] sfml: 2.5.1 -> 3.0.0
-Date: Fri, 07 Mar 2025 00:25:04 +0000
-Message-ID: <387764@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] sfml_2: init at 2.6.2 (ex sfml)
+Date: Fri, 07 Mar 2025 00:25:05 +0000
+Message-ID: <387764.patch.03f0d12c6890@nixpkgs.nixlore.dev>
+In-Reply-To: <387764@nixpkgs.nixlore.dev>
+References: <387764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764/commits/03f0d12c6890d25cceaeaaa45420f883fe7126ec
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **sfml: move to by-name**
-- **sfml: 2.5.1 -> 3.0.0, cleanup**
-
-Changelog: https://github.com/SFML/SFML/blob/3.0.0/changelog.md
-
-Fixes #383063, #384566
-
-cc @astsmtl
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sf/sfml/package.nix   | 77 ------------------------------
+ pkgs/by-name/sf/sfml_2/package.nix | 77 ++++++++++++++++++++++++++++++
+ 2 files changed, 77 insertions(+), 77 deletions(-)
+ delete mode 100644 pkgs/by-name/sf/sfml/package.nix
+ create mode 100644 pkgs/by-name/sf/sfml_2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387764
-base-commit: 940ba6e2af60e718bf8eaf2e487e53e2f570a335
+diff --git a/pkgs/by-name/sf/sfml/package.nix b/pkgs/by-name/sf/sfml/package.nix
+deleted file mode 100644
+index 577952e20064..000000000000
+--- a/pkgs/by-name/sf/sfml/package.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-
+-  # nativeBuildInputs
+-  cmake,
+-
+-  # buildInputs
+-  flac,
+-  freetype,
+-  glew,
+-  libjpeg,
+-  libvorbis,
+-  openal,
+-  udev,
+-  libX11,
+-  libXcursor,
+-  libXrandr,
+-  libXrender,
+-  xcbutilimage,
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "sfml";
+-  version = "2.6.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "SFML";
+-    repo = "SFML";
+-    tag = finalAttrs.version;
+-    hash = "sha256-m8FVXM56qjuRKRmkcEcRI8v6IpaJxskoUQ+sNsR1EhM=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs =
+-    [
+-      flac
+-      freetype
+-      glew
+-      libjpeg
+-      libvorbis
+-      openal
+-    ]
+-    ++ lib.optional stdenv.hostPlatform.isLinux udev
+-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-      libX11
+-      libXcursor
+-      libXrandr
+-      libXrender
+-      xcbutilimage
+-    ];
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "SFML_INSTALL_PKGCONFIG_FILES" true)
+-    (lib.cmakeFeature "SFML_MISC_INSTALL_PREFIX" "share/SFML")
+-    (lib.cmakeBool "SFML_BUILD_FRAMEWORKS" false)
+-    (lib.cmakeBool "SFML_USE_SYSTEM_DEPS" true)
+-  ];
+-
+-  meta = {
+-    description = "Simple and fast multimedia library";
+-    homepage = "https://www.sfml-dev.org/";
+-    changelog = "https://github.com/SFML/SFML/blob/${finalAttrs.version}/changelog.md";
+-    longDescription = ''
+-      SFML is a simple, fast, cross-platform and object-oriented multimedia API.
+-      It provides access to windowing, graphics, audio and network.
+-      It is written in C++, and has bindings for various languages such as C, .Net, Ruby, Python.
+-    '';
+-    license = lib.licenses.zlib;
+-    maintainers = [ lib.maintainers.astsmtl ];
+-    platforms = lib.platforms.unix;
+-    badPlatforms = [
+-      # error: implicit instantiation of undefined template 'std::char_traits<unsigned int>'
+-      lib.systems.inspect.patterns.isDarwin
+-    ];
+-  };
+-})
+diff --git a/pkgs/by-name/sf/sfml_2/package.nix b/pkgs/by-name/sf/sfml_2/package.nix
+new file mode 100644
+index 000000000000..577952e20064
+--- /dev/null
++++ b/pkgs/by-name/sf/sfml_2/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  # nativeBuildInputs
++  cmake,
++
++  # buildInputs
++  flac,
++  freetype,
++  glew,
++  libjpeg,
++  libvorbis,
++  openal,
++  udev,
++  libX11,
++  libXcursor,
++  libXrandr,
++  libXrender,
++  xcbutilimage,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sfml";
++  version = "2.6.2";
++
++  src = fetchFromGitHub {
++    owner = "SFML";
++    repo = "SFML";
++    tag = finalAttrs.version;
++    hash = "sha256-m8FVXM56qjuRKRmkcEcRI8v6IpaJxskoUQ+sNsR1EhM=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs =
++    [
++      flac
++      freetype
++      glew
++      libjpeg
++      libvorbis
++      openal
++    ]
++    ++ lib.optional stdenv.hostPlatform.isLinux udev
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++      libX11
++      libXcursor
++      libXrandr
++      libXrender
++      xcbutilimage
++    ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "SFML_INSTALL_PKGCONFIG_FILES" true)
++    (lib.cmakeFeature "SFML_MISC_INSTALL_PREFIX" "share/SFML")
++    (lib.cmakeBool "SFML_BUILD_FRAMEWORKS" false)
++    (lib.cmakeBool "SFML_USE_SYSTEM_DEPS" true)
++  ];
++
++  meta = {
++    description = "Simple and fast multimedia library";
++    homepage = "https://www.sfml-dev.org/";
++    changelog = "https://github.com/SFML/SFML/blob/${finalAttrs.version}/changelog.md";
++    longDescription = ''
++      SFML is a simple, fast, cross-platform and object-oriented multimedia API.
++      It provides access to windowing, graphics, audio and network.
++      It is written in C++, and has bindings for various languages such as C, .Net, Ruby, Python.
++    '';
++    license = lib.licenses.zlib;
++    maintainers = [ lib.maintainers.astsmtl ];
++    platforms = lib.platforms.unix;
++    badPlatforms = [
++      # error: implicit instantiation of undefined template 'std::char_traits<unsigned int>'
++      lib.systems.inspect.patterns.isDarwin
++    ];
++  };
++})

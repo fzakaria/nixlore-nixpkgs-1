@@ -1,19 +1,23 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-alertmanager: set NODE_ENV to production, fix shellcheck when it is enabled
-Date: Fri, 07 Mar 2025 21:39:54 +0000
-Message-ID: <388000.r2668442189@nixpkgs.nixlore.dev>
-In-Reply-To: <388000@nixpkgs.nixlore.dev>
-References: <388000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
+Date: Fri, 07 Mar 2025 21:39:59 +0000
+Message-ID: <387642.rc1985746349@nixpkgs.nixlore.dev>
+In-Reply-To: <387642.rc1984992000@nixpkgs.nixlore.dev>
+References: <387642@nixpkgs.nixlore.dev> <387642.rc1984992000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388000#pullrequestreview-2668442189
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1985746349
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix b/pkgs/by-name/do/dovecot-fts-flatcurve/package.nix
+> @@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+>  
+>    configureFlags = [
+>      "--with-dovecot=${dovecot}/lib/dovecot"
+> -    "--with-moduledir=$(out)/lib/dovecot"
+> +    "--with-moduledir=$(out)/etc/dovecot/modules"
 
-LGTM! Out of curiosity, how did you notice this?
-
-Reviewed-by: jfly <jfly@users.noreply.github.com>
+Fixed!

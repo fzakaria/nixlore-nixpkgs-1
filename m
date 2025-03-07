@@ -1,39 +1,32 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.fclabels: mark as broken for GHC >= 9.8
-Date: Fri, 07 Mar 2025 13:39:35 +0000
-Message-ID: <387911.patch.04c02c77e003@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tamarin-prover: build using GHC 9.6 until fclabels supports >= 9.8
+Date: Fri, 07 Mar 2025 13:39:36 +0000
+Message-ID: <387911.patch.3a790aa56559@nixpkgs.nixlore.dev>
 In-Reply-To: <387911@nixpkgs.nixlore.dev>
 References: <387911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387911/commits/04c02c77e003178bc08e348a95133a2456b07c1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387911/commits/3a790aa5655933539abe56d95e09c138e161a8c0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 64eff372d304..b99e5e069d91 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -531,10 +531,14 @@ self: super: {
-   # Tests require older versions of tasty.
-   hzk = dontCheck super.hzk;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7d0afb811c7c..3bcc57cd7811 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6142,6 +6142,9 @@ with pkgs;
  
--  # Test suite doesn't compile with 9.6, 9.8
-+  # Test suite doesn't compile with 9.6
-   # https://github.com/sebastiaanvisser/fclabels/issues/45
-+  # Doesn't compile with 9.8 at all
-   # https://github.com/sebastiaanvisser/fclabels/issues/46
--  fclabels = dontCheck super.fclabels;
-+  fclabels =
-+    if lib.versionOlder self.ghc.version "9.8"
-+    then dontCheck super.fclabels
-+    else dontDistribute (markBroken super.fclabels);
+   tamarin-prover =
+     (callPackage ../applications/science/logic/tamarin-prover {
++      # 2025-03-07: dependency fclabels doesn't compile with GHC >= 9.8
++      # https://github.com/sebastiaanvisser/fclabels/issues/46
++      haskellPackages = haskell.packages.ghc96;
+       graphviz = graphviz-nox;
+     });
  
-   # Tests require a Kafka broker running locally
-   haskakafka = dontCheck super.haskakafka;

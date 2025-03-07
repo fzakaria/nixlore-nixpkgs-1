@@ -1,18 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/systems: elaborate Go toolchain environment
-Date: Fri, 07 Mar 2025 04:42:38 +0000
-Message-ID: <386611.c2705516153@nixpkgs.nixlore.dev>
-In-Reply-To: <386611@nixpkgs.nixlore.dev>
-References: <386611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnetcdf: init at 1.14.0
+Date: Fri, 07 Mar 2025 04:46:29 +0000
+Message-ID: <386926.rc1984441620@nixpkgs.nixlore.dev>
+In-Reply-To: <386926.patch.6b8dd0cf7bc3@nixpkgs.nixlore.dev>
+References: <386926@nixpkgs.nixlore.dev> <386926.patch.6b8dd0cf7bc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386611#issuecomment-2705516153
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386926#discussion_r1984441620
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> go: clean up GOOS/GOARCH/etc
-> This is a minor clean up that changes the existing implementation to use {build,host,target}Platform’s go attribute without mass rebuilds.
+> diff --git a/pkgs/by-name/pn/pnetcdf/package.nix b/pkgs/by-name/pn/pnetcdf/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  postPatch = ''
+> +    patchShebangs src/binding/f77/buildiface
+> +  '';
+> +
+> +  configureFlags = [
+> +    "--enable-static=${if enableStatic then "yes" else "no"}"
+> +    "--enable-shared=${if enableStatic then "no" else "yes"}"
+> +  ];
 
-I'd prefer a more complete cleanup even if it is a mass rebuild. If you'd prefer to keep this PR small we could do just the lib/systems changes in this PR on master and the go cleanup in another PR on staging.
+This should have already been handled by stdenv?

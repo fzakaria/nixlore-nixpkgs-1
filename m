@@ -1,41 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python313Packages.mypy: 1.14.1 -> 1.15.0
+Subject: [PATCH 1/1] checkov: 3.2.381 -> 3.2.382
 Date: Fri, 07 Mar 2025 09:57:18 +0000
-Message-ID: <387840.patch.d3d8ab698280@nixpkgs.nixlore.dev>
-In-Reply-To: <387840@nixpkgs.nixlore.dev>
-References: <387840@nixpkgs.nixlore.dev>
+Message-ID: <387841.patch.fa453bc0a851@nixpkgs.nixlore.dev>
+In-Reply-To: <387841@nixpkgs.nixlore.dev>
+References: <387841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/d3d8ab6982804e45760d1dda45d513b06de40ab4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387841/commits/fa453bc0a851356ad39e5231e5df97bd7af965d9
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python/mypy/blob/refs/tags/v1.15.0/CHANGELOG.md
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.381...3.2.382
+
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.382
 ---
- pkgs/development/python-modules/mypy/default.nix | 4 ++--
+ pkgs/by-name/ch/checkov/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 780a3ce968dd..1ffadd2005f6 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
+index 7e9d264b5de3..072f6f6d1493 100644
+--- a/pkgs/by-name/ch/checkov/package.nix
++++ b/pkgs/by-name/ch/checkov/package.nix
+@@ -25,14 +25,14 @@ with py.pkgs;
  
- buildPythonPackage rec {
-   pname = "mypy";
--  version = "1.14.1";
-+  version = "1.15.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.2.381";
++  version = "3.2.382";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = "python";
-     repo = "mypy";
-     tag = "v${version}";
--    hash = "sha256-Ha7icLFc4BL7a3NECcwX4dtWmkXctANCqu/IbrEnmjw=";
-+    hash = "sha256-y67kt5i8mT9TcSbUGwnNuTAeqjy9apvWIbA2QD96LS4=";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = "checkov";
+     tag = version;
+-    hash = "sha256-sIIA24yz3sAHXdUgzVoNxpwA4o8BObZ9+RN7hFKbgno=";
++    hash = "sha256-OsLKLRjMJuDe/NH1Ttip4FjBAWo7n9GaM5CoGFvVJhI=";
    };
  
-   passthru.updateScript = gitUpdater {
+   pythonRelaxDeps = [

@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.myst-docutils: disable failing tests
-Date: Fri, 07 Mar 2025 21:11:39 +0000
-Message-ID: <388029.c2707467766@nixpkgs.nixlore.dev>
-In-Reply-To: <388029@nixpkgs.nixlore.dev>
-References: <388029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tor-browser: 14.0.6 -> 14.0.7
+Date: Fri, 07 Mar 2025 21:12:04 +0000
+Message-ID: <388028.c2707468439@nixpkgs.nixlore.dev>
+In-Reply-To: <388028@nixpkgs.nixlore.dev>
+References: <388028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388029#issuecomment-2707467766
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388028#issuecomment-2707468439
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 388029`
+Command: `nixpkgs-review pr 388028`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- vscode-extensions.ms-python.python
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.bytewax
-- python312Packages.bytewax.dist
-- python312Packages.myst-docutils
-- python312Packages.myst-docutils.dist
-- python313Packages.bytewax
-- python313Packages.bytewax.dist
-- python313Packages.myst-docutils
-- python313Packages.myst-docutils.dist
+- tor-browser

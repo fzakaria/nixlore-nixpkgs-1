@@ -1,46 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python313Packages.rpds-py: 0.22.3 -> 0.23.1
-Date: Fri, 07 Mar 2025 09:57:42 +0000
-Message-ID: <387840.patch.bdbdb2d3e223@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python313Packages.bcrypt: 4.2.1 -> 4.3.0
+Date: Fri, 07 Mar 2025 09:57:43 +0000
+Message-ID: <387840.patch.ce6fb5beca5e@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/bdbdb2d3e223ee2c605cb42b7b45fc2c33c59514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/ce6fb5beca5e8e4b4436914fb145615b779532f0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/crate-py/rpds/releases/tag/v0.23.1
 ---
- pkgs/development/python-modules/rpds-py/default.nix | 6 +++---
+ pkgs/development/python-modules/bcrypt/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
-index 8db7f97929bb..297f76820a11 100644
---- a/pkgs/development/python-modules/rpds-py/default.nix
-+++ b/pkgs/development/python-modules/rpds-py/default.nix
-@@ -12,19 +12,19 @@
+diff --git a/pkgs/development/python-modules/bcrypt/default.nix b/pkgs/development/python-modules/bcrypt/default.nix
+index a8ed1cac5987..2c46f8599ff6 100644
+--- a/pkgs/development/python-modules/bcrypt/default.nix
++++ b/pkgs/development/python-modules/bcrypt/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage rec {
-   pname = "rpds-py";
--  version = "0.22.3";
-+  version = "0.23.1";
-   pyproject = true;
+   pname = "bcrypt";
+-  version = "4.2.1";
++  version = "4.3.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
-     pname = "rpds_py";
-     inherit version;
--    hash = "sha256-4y/uirRdPC222hmlMjvDNiI3yLZTxwGUQUuJL9BqCA0=";
-+    hash = "sha256-fzJA3PoU0ZjbokuLnLOxCMBraNRbe6vZ7vwQOP335wc=";
+     inherit pname version;
+-    hash = "sha256-Z2U4bjq4f1abJ2mIdCA5uqsIeyzbAegJ1050UDwvqv4=";
++    hash = "sha256-Oj/SIEF4ttKtzwnLT2Qm/+9UdiV3p8m1TBWQCMsojBg=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
+   cargoRoot = "src/_bcrypt";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
      inherit src;
+     sourceRoot = "${pname}-${version}/${cargoRoot}";
      name = "${pname}-${version}";
--    hash = "sha256-2skrDC80g0EKvTEeBI4t4LD7ZXb6jp2Gw+owKFrkZzc=";
-+    hash = "sha256-Iq8uthR4k+NN8hCwWLBW1kLNZ0Pvwz1xMDT6zHcIPb8=";
+-    hash = "sha256-tCeXgypF5Tqnzv7KfoliUZeO6B83YK5cYORhwlvBVnY=";
++    hash = "sha256-HgHvfMBspPsSYhllnKBg5XZB6zxFIqJj+4//xKG8HwA=";
    };
  
    nativeBuildInputs = [

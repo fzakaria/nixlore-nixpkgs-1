@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.qtstyleplugin-kvantum: 1.1.3 -> 1.1.4
-Date: Fri, 07 Mar 2025 12:00:49 +0000
-Message-ID: <387887.patch.7d6fe7983358@nixpkgs.nixlore.dev>
-In-Reply-To: <387887@nixpkgs.nixlore.dev>
-References: <387887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: init at 1.4.0
+Date: Fri, 07 Mar 2025 12:01:13 +0000
+Message-ID: <387868.c2706276557@nixpkgs.nixlore.dev>
+In-Reply-To: <387868@nixpkgs.nixlore.dev>
+References: <387868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387887/commits/7d6fe79833587e886e1d68cb3e149d3fb3ee5324
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387868#issuecomment-2706276557
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b88093cf7e4f2f5acffd644fd690abc99aafbca)
----
- pkgs/development/libraries/qtstyleplugin-kvantum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm not too sure what the best approach would be but I can outline my use-case - I'm working with a private postgres extension that is build outside of the nix ecosystem and is installed via pg_tle. I want to run integration tests through nix which requires spinning up a postgres instance during the build process, which requires the pg_tle extension to be present.
 
-diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-index 20b8ea9b43db..5bc3ad62197a 100644
---- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-+++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-@@ -23,13 +23,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qtstyleplugin-kvantum${lib.optionalString isQt5 "5"}";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "tsujan";
-     repo = "Kvantum";
-     rev = "V${finalAttrs.version}";
--    hash = "sha256-x2XsJ26y9y6IF9aY0fmAcvO4zmwLjvE2Lfvzw+GqchM=";
-+    hash = "sha256-49QnPwGQo4gOxO7EUJnn0JoQl6LgrEOW3cks3IT3fnU=";
-   };
- 
-   nativeBuildInputs = [
+Yeah, makes sense. You could always package this extension up for nix in a private overlay, but this wouldn't help for integration testing *with* pg_tle.
+
+> If it's not suitable for nixpkgs I can close.
+
+It is, no worries - as I said: non-blocking. All pg extensions are suitable for nixpkgs, imho.

@@ -1,29 +1,17 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
-Date: Fri, 07 Mar 2025 02:08:56 +0000
-Message-ID: <387173.rc1984340799@nixpkgs.nixlore.dev>
-In-Reply-To: <387173.rc1982638800@nixpkgs.nixlore.dev>
-References: <387173@nixpkgs.nixlore.dev> <387173.rc1982638800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 1.32.0 -> 1.32.1
+Date: Fri, 07 Mar 2025 02:29:31 +0000
+Message-ID: <387446.r2666096382@nixpkgs.nixlore.dev>
+In-Reply-To: <387446@nixpkgs.nixlore.dev>
+References: <387446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#discussion_r1984340799
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387446#pullrequestreview-2666096382
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -1108,165 +1103,204 @@ rec {
-> [...]
-> +        set +e
-> +        [ -n "$PS1" -a -z "$NIX_SHELL_PRESERVE_PROMPT" ] && PS1='\n\[\033[1;32m\][nix-shell:\w]\$\[\033[0m\] '
-> +        if [ "$(type -t runHook)" = function ]; then runHook shellHook; fi
-> +        unset NIX_ENFORCE_PURITY
-> +        shopt -u nullglob
-> +        shopt -s execfail
-> +
-> +        if [[ "$#" -gt 0 ]]; then exec "$@"; fi
+Approved.
 
-Nevermind, it's just GitLab Runner's shell detection looking for `bash` and `sh` at FHS locations.
-
-https://github.com/NixOS/nixpkgs/pull/387173#discussion_r1984213390
+Reviewed-by: poperigby <poperigby@users.noreply.github.com>

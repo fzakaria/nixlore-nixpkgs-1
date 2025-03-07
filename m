@@ -1,17 +1,19 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiled-exchange-2: init at 0.9.4
-Date: Fri, 07 Mar 2025 06:52:10 +0000
-Message-ID: <378980.r2666406868@nixpkgs.nixlore.dev>
-In-Reply-To: <378980@nixpkgs.nixlore.dev>
-References: <378980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-alertmanager: init module
+Date: Fri, 07 Mar 2025 18:13:17 +0000
+Message-ID: <378966.r2667988633@nixpkgs.nixlore.dev>
+In-Reply-To: <378966@nixpkgs.nixlore.dev>
+References: <378966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378980#pullrequestreview-2666406868
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378966#pullrequestreview-2667988633
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+Nice work!
+
+Reviewed-by: jfly <jfly@users.noreply.github.com>

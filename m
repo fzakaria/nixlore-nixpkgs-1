@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yek: 0.16.0 -> 0.21.0
-Date: Thu, 06 Mar 2025 21:21:42 +0000
-Message-ID: <380294.merged.1741296102@nixpkgs.nixlore.dev>
-In-Reply-To: <380294@nixpkgs.nixlore.dev>
-References: <380294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiosqlite: 0.20.0 -> 0.21.0
+Date: Fri, 07 Mar 2025 10:03:41 +0000
+Message-ID: <380339.c2706033615@nixpkgs.nixlore.dev>
+In-Reply-To: <380339@nixpkgs.nixlore.dev>
+References: <380339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380294
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380339#issuecomment-2706033615
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad19016672e931f8a7f54a5f6e199e452460da8a.
+Part of #386892

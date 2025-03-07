@@ -1,49 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] medusa: unstable-2018-12-16 -> 2.3
-Date: Fri, 07 Mar 2025 20:21:35 +0000
-Message-ID: <388017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] medusa: unstable-2018-12-16 -> 2.3
+Date: Fri, 07 Mar 2025 20:21:36 +0000
+Message-ID: <388017.patch.e02b2d8c0ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <388017@nixpkgs.nixlore.dev>
+References: <388017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388017/commits/e02b2d8c0ca63e9471b2e0eb941a5cc4acea9840
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jmk-foofus/medusa/releases/tag/2.3
-
-https://hydra.nixos.org/build/290728846
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/medusa/package.nix | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388017
-base-commit: a72c5dd553918fd65def12181272edcc6310d81f
+diff --git a/pkgs/by-name/me/medusa/package.nix b/pkgs/by-name/me/medusa/package.nix
+index 7b329f3c712e..19e5759d7bca 100644
+--- a/pkgs/by-name/me/medusa/package.nix
++++ b/pkgs/by-name/me/medusa/package.nix
+@@ -2,34 +2,23 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+-  pkg-config,
+   freerdp,
+-  openssl,
+   libssh2,
++  openssl,
++  pkg-config,
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "medusa-unstable";
+-  version = "2018-12-16";
++  pname = "medusa";
++  version = "2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jmk-foofus";
+     repo = "medusa";
+-    rev = "292193b3995444aede53ff873899640b08129fc7";
+-    sha256 = "0njlz4fqa0165wdmd5y8lfnafayf3c4la0r8pf3hixkdwsss1509";
++    tag = version;
++    hash = "sha256-devirQMmS8mtxT5H5XafRRvCyfcvwoWxtTp0V1SJeSM=";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix for -fno-common tollchains like gcc-10:
+-    #  https://github.com/jmk-foofus/medusa/pull/36
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://github.com/jmk-foofus/medusa/commit/a667656ad085b3eb95309932666c250d97a92767.patch";
+-      sha256 = "01marqqhjd3qwar3ymp50y1h2im5ilgpaxk7wrc2kcxgmzvbdfxc";
+-    })
+-  ];
+-
+   outputs = [
+     "out"
+     "man"
+@@ -38,6 +27,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--enable-module-ssh=yes" ];
+ 
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     freerdp
+     openssl
+@@ -45,10 +35,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/jmk-foofus/medusa";
+     description = "Speedy, parallel, and modular, login brute-forcer";
+-    mainProgram = "medusa";
++    homepage = "https://github.com/jmk-foofus/medusa";
++    changelog = "https://github.com/jmk-foofus/medusa/releases/tag/${src.tag}";
+     license = licenses.gpl2Plus;
+     maintainers = [ ];
++    mainProgram = "medusa";
+   };
+ }

@@ -1,39 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python313Packages.setproctitle: 1.3.4 -> 1.3.5
-Date: Fri, 07 Mar 2025 09:58:08 +0000
-Message-ID: <387840.patch.b92422868bc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python313Packages.mistune: 3.1.0 -> 3.1.2
+Date: Fri, 07 Mar 2025 09:58:09 +0000
+Message-ID: <387840.patch.0599e50c0ecf@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/b92422868bc801d0676c880b2585bb54126c7f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/0599e50c0ecf785d927a0a9714d4cdd1f3185050
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/lepture/mistune/blob/v3.1.2/docs/changes.rst
 ---
- pkgs/development/python-modules/setproctitle/default.nix | 4 ++--
+ pkgs/development/python-modules/mistune/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
-index f88055d575da..05452c56951a 100644
---- a/pkgs/development/python-modules/setproctitle/default.nix
-+++ b/pkgs/development/python-modules/setproctitle/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
+index 45f128abb7e8..adbe92f6f151 100644
+--- a/pkgs/development/python-modules/mistune/default.nix
++++ b/pkgs/development/python-modules/mistune/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "setproctitle";
--  version = "1.3.4";
-+  version = "1.3.5";
+   pname = "mistune";
+-  version = "3.1.0";
++  version = "3.1.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-O0DTKj4fBOlCMe1t/uDankO0+ca1RQ1T5t13VMNODFA=";
-+    hash = "sha256-Hm6ur4pzTUKKldjBBGQ7Oa99JH1gT0CnvrzzlgqFPF4=";
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "lepture";
+     repo = "mistune";
+     tag = "v${version}";
+-    hash = "sha256-gXCFBe58Ij6CiwTddsI4tkPsGBR2z9D8dnxlvTXGSMw=";
++    hash = "sha256-XvDp+X/+s6TsUC889qjTGzrde6s/BYoXUw2AblaATnI=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   dependencies = lib.optionals (pythonOlder "3.11") [

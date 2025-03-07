@@ -1,38 +1,57 @@
-From: =?utf-8?q?=E2=80=AErekc=C3=A4H_nitraM=E2=80=AE?= <spamfaenger@gmx.de>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] quake3-hires: better attribution
-Date: Fri, 07 Mar 2025 20:31:02 +0000
-Message-ID: <388021.patch.a9466cb9d6b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] quake3: Update resolution guidance
+Date: Fri, 07 Mar 2025 20:31:03 +0000
+Message-ID: <388021.patch.054514a5633d@nixpkgs.nixlore.dev>
 In-Reply-To: <388021@nixpkgs.nixlore.dev>
 References: <388021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388021/commits/a9466cb9d6b76bedf9a6e2f5720ae3eeb4405b9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388021/commits/054514a5633daa8a032bb26d1dc6bfe5d657c7a6
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had communication from the upstream project that clarified where some
-of the paks he provides came from. Mostly they are custom repacks of
-him, which means it's correct to get them from his repo.
+The smaller resolutions do not seem to work anymore (on macos at least).
+Here the smaller resolution still leave black bars behind.
 ---
- pkgs/games/quake3/content/hires.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/games/quake3/content/arena.nix | 4 ++--
+ pkgs/games/quake3/content/demo.nix  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/quake3/content/hires.nix b/pkgs/games/quake3/content/hires.nix
-index e207d23d919e..ec07228f03d1 100644
---- a/pkgs/games/quake3/content/hires.nix
-+++ b/pkgs/games/quake3/content/hires.nix
-@@ -37,8 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-pL7MsEFsKJV+a+z45Ns16SPdQB3i2D6T3x7tBqWtm1s=";
-   };
+diff --git a/pkgs/games/quake3/content/arena.nix b/pkgs/games/quake3/content/arena.nix
+index 1f1ea545fb9d..3d5b85717282 100644
+--- a/pkgs/games/quake3/content/arena.nix
++++ b/pkgs/games/quake3/content/arena.nix
+@@ -51,11 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
  
--  # I would like to find the original sources of the quake3-live-sounds.pk3 and zpack-weapons.pk3 files
--  # Any hints are welcome
-+  # According to the @diegoulloao (see https://github.com/diegoulloao/ioquake3-mac-install/issues/23#issuecomment-2817031996)
-+  # quake3-live-sounds.pk3 is likely a custom repack from https://www.moddb.com/addons/quake-live-announcers-pack
-+  # zpack-weapons.pk3 is an amalgamation of multiple mods, where he can't recall which ones he used exactly.
-+  # It still makes him the authorative source for these file.
-   ioquake3_mac = fetchFromGitHub {
-     owner = "diegoulloao";
-     repo = "ioquake3-mac-install";
+       To switch to such a resolution, you will have to enter something like this in the quake console (invoke with ~ by default)
+ 
+-      r_mode -1; r_customwidth 1920; r_customheight 1080; r_fullscreen 1; vid_restart
++      r_mode -1; r_customwidth 2560; r_customheight 1440; r_fullscreen 1; vid_restart
+ 
+       Or call the quake commandline with these parameters
+ 
+-      $  +set r_mode -1 +set r_customwidth 1920 +set r_customheight 1080 +set r_fullscreen 1 +vid_restart
++      $ quake3 +set r_mode -1 +set r_customwidth 2560 +set r_customheight 1440 +set r_fullscreen 1
+     '';
+     homepage = "https://www.idsoftware.com/";
+     license = lib.licenses.unfreeRedistributable;
+diff --git a/pkgs/games/quake3/content/demo.nix b/pkgs/games/quake3/content/demo.nix
+index 678f582bb3b9..9be05d8b90bb 100644
+--- a/pkgs/games/quake3/content/demo.nix
++++ b/pkgs/games/quake3/content/demo.nix
+@@ -32,11 +32,11 @@ stdenv.mkDerivation {
+ 
+       To switch to such a resolution, you will have to enter something like this in the quake console (invoke with ~ by default)
+ 
+-      r_mode -1; r_customwidth 1920; r_customheight 1080; r_fullscreen 1; vid_restart
++      r_mode -1; r_customwidth 2560; r_customheight 1440; r_fullscreen 1; vid_restart
+ 
+       Or call the quake commandline with these parameters
+ 
+-      $ quake3 +set r_mode -1 +set r_customwidth 1920 +set r_customheight 1080 +set r_fullscreen 1 +vid_restart
++      $ quake3 +set r_mode -1 +set r_customwidth 2560 +set r_customheight 1440 +set r_fullscreen 1
+     '';
+     homepage = "https://www.idsoftware.com/";
+     license = licenses.unfreeRedistributable;

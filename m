@@ -1,61 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python313Packages.pytest-unordered: 0.5.2 -> 0.6.1
-Date: Fri, 07 Mar 2025 09:58:22 +0000
-Message-ID: <387840.patch.16a21bbb5e49@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python313Packages.pyproject-api: 1.8.0 -> 1.9.0
+Date: Fri, 07 Mar 2025 09:58:23 +0000
+Message-ID: <387840.patch.c612aa5c5458@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/16a21bbb5e49287df6abc69ca5951fc941447636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/c612aa5c5458f6aa569b84d1e1f4fae287b9de23
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/utapyngo/pytest-unordered/blob/v0.6.1/CHANGELOG.md
+https://github.com/tox-dev/pyproject-api/releases/tag/1.9.0
 ---
- .../python-modules/pytest-unordered/default.nix  | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pyproject-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-unordered/default.nix b/pkgs/development/python-modules/pytest-unordered/default.nix
-index 4057319ff1e8..dc5aacf40ce2 100644
---- a/pkgs/development/python-modules/pytest-unordered/default.nix
-+++ b/pkgs/development/python-modules/pytest-unordered/default.nix
-@@ -2,27 +2,31 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-+  mock,
-   pytest,
--  pytest7CheckHook,
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/pyproject-api/default.nix b/pkgs/development/python-modules/pyproject-api/default.nix
+index 023a61e6137a..043db0acb7c8 100644
+--- a/pkgs/development/python-modules/pyproject-api/default.nix
++++ b/pkgs/development/python-modules/pyproject-api/default.nix
+@@ -27,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "pytest-unordered";
--  version = "0.5.2";
--  format = "setuptools";
-+  version = "0.6.1";
-+  pyproject = true;
+   pname = "pyproject-api";
+-  version = "1.8.0";
++  version = "1.9.0";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "utapyngo";
-     repo = "pytest-unordered";
-     tag = "v${version}";
--    hash = "sha256-51UJjnGBO7qBvQlY8F0B29n8+EO2aa3DF3WOwcjZzSo=";
-+    hash = "sha256-nANsX28+G8jcSe8X0dB6Tu3HYHd9ebGkh1AUx8Xq8HM=";
+   disabled = pythonOlder "3.8";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     owner = "tox-dev";
+     repo = "pyproject-api";
+     tag = version;
+-    hash = "sha256-zFV44xqbwe1QsIVurvsjqY+zxC+X2hCljZ5u70kNTSU=";
++    hash = "sha256-4oX/h3EiLZIfHhU6zBD9ZQYnHGrid93LkJzaC6swBdI=";
    };
  
-+  build-system = [ setuptools ];
-+
-   buildInputs = [ pytest ];
- 
-   nativeCheckInputs = [
--    # https://github.com/utapyngo/pytest-unordered/issues/15
--    pytest7CheckHook
-+    mock
-+    pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [ "pytest_unordered" ];
+   outputs = [

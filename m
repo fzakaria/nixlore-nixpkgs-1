@@ -1,15 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Merge master into staging-next
-Date: Fri, 07 Mar 2025 20:18:37 +0000
-Message-ID: <388016.patch.c4ee62996656@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] Merge staging-next into staging
+Date: Fri, 07 Mar 2025 20:18:38 +0000
+Message-ID: <388016.patch.75de398285e9@nixpkgs.nixlore.dev>
 In-Reply-To: <388016@nixpkgs.nixlore.dev>
 References: <388016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/c4ee62996656430ae5ad6cb74ed5aa2d7d13d2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/75de398285e9cbe9b9b4b23cdb47cd9b9b15340c
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c4ee62996656430ae5ad6cb74ed5aa2d7d13d2c5 is a merge and has no patch of its own.]
+[nixlore: commit 75de398285e9cbe9b9b4b23cdb47cd9b9b15340c is a merge and has no patch of its own.]

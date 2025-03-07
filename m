@@ -1,15 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyoverkiz: 1.16.1 -> 1.16.2
-Date: Fri, 07 Mar 2025 22:55:38 +0000
-Message-ID: <388069.merged.1741388138@nixpkgs.nixlore.dev>
-In-Reply-To: <388069@nixpkgs.nixlore.dev>
-References: <388069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.asgineer: 0.8.3 -> 0.9.3
+Date: Fri, 07 Mar 2025 23:02:54 +0000
+Message-ID: <388072.c2707673186@nixpkgs.nixlore.dev>
+In-Reply-To: <388072@nixpkgs.nixlore.dev>
+References: <388072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388072#issuecomment-2707673186
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6381f838f3d9d6d87ba6999c47302f1d0ce9f264.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388072`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python312Packages.asgineer
+- python312Packages.asgineer.dist
+- python312Packages.timetagger
+- python312Packages.timetagger.dist
+- python313Packages.asgineer
+- python313Packages.asgineer.dist
+- python313Packages.timetagger
+- python313Packages.timetagger.dist
+- timetagger

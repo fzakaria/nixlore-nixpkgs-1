@@ -1,60 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.cryptolyzer: refactor
-Date: Fri, 07 Mar 2025 20:44:15 +0000
-Message-ID: <388022.patch.10abfb9691b7@nixpkgs.nixlore.dev>
-In-Reply-To: <388022@nixpkgs.nixlore.dev>
-References: <388022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.user-enable-option: fix build
+Date: Fri, 07 Mar 2025 20:44:53 +0000
+Message-ID: <388023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388022/commits/10abfb9691b790ab51e79a71993154b80e297695
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388023
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cryptolyzer/default.nix       | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Previously it failed in the linting phase as these f-strings were not needed. The test also passes, as it would have done if it skipped the listing phase.
 
-diff --git a/pkgs/development/python-modules/cryptolyzer/default.nix b/pkgs/development/python-modules/cryptolyzer/default.nix
-index c132fb88db6a..5290c347ce89 100644
---- a/pkgs/development/python-modules/cryptolyzer/default.nix
-+++ b/pkgs/development/python-modules/cryptolyzer/default.nix
-@@ -14,6 +14,7 @@
-   pythonOlder,
-   requests,
-   setuptools,
-+  setuptools-scm,
-   urllib3,
- }:
- 
-@@ -22,22 +23,21 @@ buildPythonPackage rec {
-   version = "1.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-rRiRaXONLMNirKsK+QZWMSvaGeSLrHN9BpM8dhxoaxY=";
-   };
- 
--  postPatch = ''
--    substituteInPlace requirements.txt  \
--      --replace-warn "attrs>=20.3.0,<22.0.1" "attrs>=20.3.0" \
--      --replace-warn "bs4" "beautifulsoup4"
--  '';
-+  pythonRemoveDeps = [ "bs4" ];
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     attrs
-     beautifulsoup4
-     certvalidator
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388023
+base-commit: 297f2c4266ed940780c8be68a82d85fb917c7d70

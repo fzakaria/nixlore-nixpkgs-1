@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lefthook: 1.10.11 -> 1.11.2
-Date: Fri, 07 Mar 2025 10:12:19 +0000
-Message-ID: <387844.patch.289685eb1cf4@nixpkgs.nixlore.dev>
-In-Reply-To: <387844@nixpkgs.nixlore.dev>
-References: <387844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zed-editor: 0.176.2 -> 0.176.3
+Date: Fri, 07 Mar 2025 10:16:25 +0000
+Message-ID: <387808.c2706061123@nixpkgs.nixlore.dev>
+In-Reply-To: <387808@nixpkgs.nixlore.dev>
+References: <387808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387844/commits/289685eb1cf41ed034a3497d3f5c43d97f47b150
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387808#issuecomment-2706061123
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lefthook/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/lefthook/package.nix b/pkgs/by-name/le/lefthook/package.nix
-index ec8913620999..1ace6e33264f 100644
---- a/pkgs/by-name/le/lefthook/package.nix
-+++ b/pkgs/by-name/le/lefthook/package.nix
-@@ -7,7 +7,7 @@
- 
- let
-   pname = "lefthook";
--  version = "1.10.11";
-+  version = "1.11.2";
- in
- buildGoModule {
-   inherit pname version;
-@@ -16,7 +16,7 @@ buildGoModule {
-     owner = "evilmartians";
-     repo = "lefthook";
-     rev = "v${version}";
--    hash = "sha256-Ys9tvewWANpCgZsUtFlF8+Z+gKpH21iU3c9y61GY+NM=";
-+    hash = "sha256-kh1U3w39C+6UewKRyKQc4EBgQmBNP7Ou8V54CeG5hlQ=";
-   };
- 
-   vendorHash = "sha256-uvPpkSqfe1NvO78kIMo5cYdr87YTGozudeESmI0q+1E=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387808`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server

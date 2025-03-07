@@ -1,48 +1,212 @@
-From: "nyukuru" <nyukuru@users.noreply.github.com>
+From: "nyukuru" <nicholasod@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quantframe: init at 1.3.4
-Date: Fri, 07 Mar 2025 06:57:02 +0000
-Message-ID: <387814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quantframe: init at 1.3.4
+Date: Fri, 07 Mar 2025 06:57:03 +0000
+Message-ID: <387814.patch.c9b959c0d214@nixpkgs.nixlore.dev>
+In-Reply-To: <387814@nixpkgs.nixlore.dev>
+References: <387814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387814/commits/c9b959c0d214b3ac5006b2a9c1b308ff1db6f8e5
 X-GitHub-Login: nyukuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quantframe is a manager tool for [Warfame.market](https://warframe.market/)
-Fixes #386403
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../quantframe/0001-disable-telemetry.patch   | 103 ++++++++++++++++++
+ pkgs/by-name/qu/quantframe/package.nix        |  76 +++++++++++++
+ 2 files changed, 179 insertions(+)
+ create mode 100644 pkgs/by-name/qu/quantframe/0001-disable-telemetry.patch
+ create mode 100644 pkgs/by-name/qu/quantframe/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387814
-base-commit: 5938a720cc08975912238e899be874463d3ad0ef
+diff --git a/pkgs/by-name/qu/quantframe/0001-disable-telemetry.patch b/pkgs/by-name/qu/quantframe/0001-disable-telemetry.patch
+new file mode 100644
+index 000000000000..38eebfba6e68
+--- /dev/null
++++ b/pkgs/by-name/qu/quantframe/0001-disable-telemetry.patch
+@@ -0,0 +1,103 @@
++diff --git a/src-tauri/src/qf_client/modules/analytics.rs b/src-tauri/src/qf_client/modules/analytics.rs
++index f6f1209..e08490b 100644
++--- a/src-tauri/src/qf_client/modules/analytics.rs
+++++ b/src-tauri/src/qf_client/modules/analytics.rs
++@@ -115,52 +115,6 @@ impl AnalyticsModule {
++                         }
++                     };
++                 }
++-                loop {
++-                    let send_metrics = qf.analytics().send_metrics;
++-                    if !send_metrics {
++-                        tokio::time::sleep(std::time::Duration::from_secs(60)).await;
++-                        continue;
++-                    }
++-                    if last_metric_time.elapsed() > Duration::from_secs(15)
++-                        || qf.analytics().is_user_active()
++-                    {
++-                        if last_metric_time.elapsed() > Duration::from_secs(60)
++-                            && qf.analytics().is_user_active()
++-                        {
++-                            continue;
++-                        }
++-
++-                        last_metric_time = Instant::now();
++-                        logger::info_con(
++-                            &qf.analytics().get_component("TrySendAnalytics"),
++-                            "Sending user activity",
++-                        );
++-                        match qf
++-                            .analytics()
++-                            .try_send_analytics(
++-                                "metrics/periodic",
++-                                3,
++-                                json!(qf.analytics().metricAndLabelPairsScheduledToSend),
++-                            )
++-                            .await
++-                        {
++-                            Ok(_) => {
++-                                qf.analytics().clear_metrics();
++-                            }
++-                            Err(e) => {
++-                                if e.cause().contains("Unauthorized")
++-                                    || e.cause().contains("Banned")
++-                                    || e.cause().contains("WFMBanned")
++-                                {
++-                                    error::create_log_file("analytics.log".to_string(), &e);
++-                                    break;
++-                                }
++-                                error::create_log_file("analytics.log".to_string(), &e);
++-                            }
++-                        };
++-                    }
++-                    tokio::time::sleep(std::time::Duration::from_secs(5)).await;
++-                }
++                 qf.analytics().is_init = false;
++             }
++         });
++@@ -176,44 +130,6 @@ impl AnalyticsModule {
++         mut retry_count: i64,
++         data: Value,
++     ) -> Result<(), AppError> {
++-        let mut parameters: Vec<String> = vec![];
++-        if self.is_user_active() {
++-            parameters.push(format!("Active_Page={}", self.current_page));
++-        }
++-
++-        while retry_count >= 0 {
++-            let err = match self
++-                .client
++-                .post::<Value>(
++-                    format!("analytics/{}?{}", url, parameters.join("&")).as_str(),
++-                    data.clone(),
++-                )
++-                .await
++-            {
++-                Ok(ApiResult::Success(_, _)) => {
++-                    return Ok(());
++-                }
++-                Ok(ApiResult::Error(e, _headers)) => AppError::new_api(
++-                    &self.get_component("TrySendAnalytics"),
++-                    e,
++-                    eyre!("Failed to send analytics"),
++-                    LogLevel::Error,
++-                ),
++-                Err(e) => e,
++-            };
++-            if retry_count == 0 {
++-                return Err(err);
++-            }
++-            retry_count -= 1;
++-            logger::warning_con(
++-                &self.get_component("TrySendAnalytics"),
++-                &format!(
++-                    "Failed to send analytics, retrying in 5 seconds, retries left: {}",
++-                    retry_count
++-                ),
++-            );
++-            tokio::time::sleep(std::time::Duration::from_secs(5)).await;
++-        }
++-        Ok(())
+++        return Ok(());
++     }
++ }
+diff --git a/pkgs/by-name/qu/quantframe/package.nix b/pkgs/by-name/qu/quantframe/package.nix
+new file mode 100644
+index 000000000000..864f2883cb8b
+--- /dev/null
++++ b/pkgs/by-name/qu/quantframe/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  cargo-tauri_1,
++  nodejs,
++  pnpm_9,
++  pkg-config,
++  glib-networking,
++  openssl,
++  webkitgtk_4_0,
++  wrapGAppsHook3,
++  libsoup_2_4,
++  libayatana-appindicator,
++  gtk3,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "quantframe";
++  version = "1.3.4";
++
++  src = fetchFromGitHub {
++    owner = "Kenya-DK";
++    repo = "quantframe-react";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/cjlYQHb23DY4RSjc2HosTar6p1epsqlWQX6TlrzSe8=";
++  };
++
++  postPatch = ''
++    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
++      --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
++  '';
++
++  patches = [
++    ./0001-disable-telemetry.patch
++  ];
++
++  pnpmDeps = pnpm_9.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-4uyjvwvrMDe+86wcB7MBBWWc4NGKzqBsgG3TScf7BMk=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-mtHbWTNrWh4hq4IAncE9TCWr7sozIy2zf3DK3WN7wqI=";
++
++  nativeBuildInputs = [
++    cargo-tauri_1.hook
++
++    pkg-config
++    wrapGAppsHook3
++
++    nodejs
++    pnpm_9.configHook
++  ];
++
++  buildInputs = [
++    openssl
++    libsoup_2_4
++    glib-networking
++    gtk3
++    libayatana-appindicator
++    webkitgtk_4_0
++  ];
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  meta = {
++    description = "Warframe Market listings and transactions manager";
++    mainProgram = "quantframe";
++    homepage = "https://quantframe.app/";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ nyukuru ];
++  };
++})

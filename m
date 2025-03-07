@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bmake: 20250125 -> 20250308
-Date: Fri, 07 Mar 2025 12:57:23 +0000
-Message-ID: <387900.patch.2f84b49fed09@nixpkgs.nixlore.dev>
-In-Reply-To: <387900@nixpkgs.nixlore.dev>
-References: <387900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] python312Packages.coiled: init at 1.79.2
+Date: Fri, 07 Mar 2025 12:59:03 +0000
+Message-ID: <387901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387900/commits/2f84b49fed09a68ae322ebc94164be92d9a32825
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387901
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bm/bmake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #383626.
 
-diff --git a/pkgs/by-name/bm/bmake/package.nix b/pkgs/by-name/bm/bmake/package.nix
-index 916c7ff5f2f1..b6cde2a9e01c 100644
---- a/pkgs/by-name/bm/bmake/package.nix
-+++ b/pkgs/by-name/bm/bmake/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bmake";
--  version = "20250125";
-+  version = "20250308";
- 
-   src = fetchurl {
-     url = "https://www.crufty.net/ftp/pub/sjg/bmake-${finalAttrs.version}.tar.gz";
--    hash = "sha256-TH230E27+tAOV63HUM3RgwlcxJS76vna8zhBXLWlmbI=";
-+    hash = "sha256-I4jZ+xhldmM6pyX/FjVSpdunpqN1qMuakBSrV+59maI=";
-   };
- 
-   patches = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387901
+base-commit: ef2672c546791c15b163121aec7effe347b80356

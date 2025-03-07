@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlights: 2025.03 -> 2025.04
-Date: Fri, 07 Mar 2025 15:58:41 +0000
-Message-ID: <387944.patch.50674da309e1@nixpkgs.nixlore.dev>
-In-Reply-To: <387944@nixpkgs.nixlore.dev>
-References: <387944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pprof: 0-unstable-2024-09-25 -> 0-unstable-2025-03-02
+Date: Fri, 07 Mar 2025 15:59:03 +0000
+Message-ID: <387655.rc1985313801@nixpkgs.nixlore.dev>
+In-Reply-To: <387655.rc1983808377@nixpkgs.nixlore.dev>
+References: <387655@nixpkgs.nixlore.dev> <387655.rc1983808377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387944/commits/50674da309e16b1d1c3bf67fff5273ff37e0bda2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387655#discussion_r1985313801
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xl/xlights/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pp/pprof/package.nix b/pkgs/by-name/pp/pprof/package.nix
+> @@ -2,19 +2,26 @@
+> [...]
+> +    hash = "sha256-pvjKxBHIL1wq24Hsq3UOtYh+MEH4G1dOSz4lEyiTPRc=";
+>    };
+>  
+> +  buildInputs = [
+> +    libllvm
+> +  ];
+> +
+> +  nativeCheckInputs = buildInputs;
 
-diff --git a/pkgs/by-name/xl/xlights/package.nix b/pkgs/by-name/xl/xlights/package.nix
-index 4a7bd0852b2e..7ce354eb2e93 100644
---- a/pkgs/by-name/xl/xlights/package.nix
-+++ b/pkgs/by-name/xl/xlights/package.nix
-@@ -6,11 +6,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "xlights";
--  version = "2025.03";
-+  version = "2025.04";
- 
-   src = fetchurl {
-     url = "https://github.com/smeighan/xLights/releases/download/${version}/xLights-${version}-x86_64.AppImage";
--    hash = "sha256-ASDiIpVLs02Q0vfGCih+a2kKmDbK8BLM8vcdDDaKfSU=";
-+    hash = "sha256-YpFOQs+fDHTTWOkkw8dqKoFOVO998/nq2PUOjjA303A=";
-   };
- 
-   meta = {
+To specific, this was the error without having `nativeCheckInputs` the `libllvm` available.
+
+```
+Running phase: checkPhase
+ok      github.com/google/pprof/fuzz    0.002s
+--- FAIL: TestObjFile (0.01s)
+    --- FAIL: TestObjFile/fixed_load_address (0.00s)
+        binutils_test.go:379: SourceLine for main: got [{main /tmp/hello.c 3 0 0}]; want [{main /tmp/hello.c 3 0 3}]
+    --- FAIL: TestObjFile/simulated_ASLR_address (0.00s)
+        binutils_test.go:379: SourceLine for main: got [{main /tmp/hello.c 3 0 0}]; want [{main /tmp/hello.c 3 0 3}]
+FAIL
+FAIL    github.com/google/pprof/internal/binutils       0.030s
+FAIL
+```
+
+While with the `nativeCheckInputs` it succeeded.
+ It is a go project, maybe the `buildGoModule` needs that ?
+
+(Looking around, it seems that only one other project, a rust-based  ([teleport](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/teleport/generic.nix#L68)) which does that (but it also has `doCheck = false` so something else might be going on there)).

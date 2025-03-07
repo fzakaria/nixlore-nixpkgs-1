@@ -1,23 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] hydrus: 609 -> 612, move to by-name, fix on darwin
-Date: Fri, 07 Mar 2025 13:45:05 +0000
-Message-ID: <387547.rc1985087014@nixpkgs.nixlore.dev>
-In-Reply-To: <387547.rc1985078907@nixpkgs.nixlore.dev>
-References: <387547@nixpkgs.nixlore.dev> <387547.rc1985078907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bibiman: init at 0.11.0
+Date: Fri, 07 Mar 2025 14:03:14 +0000
+Message-ID: <387542.rc1985112864@nixpkgs.nixlore.dev>
+In-Reply-To: <387542.patch.1e5335565da2@nixpkgs.nixlore.dev>
+References: <387542@nixpkgs.nixlore.dev> <387542.patch.1e5335565da2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387547#discussion_r1985087014
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387542#discussion_r1985112864
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
-> @@ -50,7 +52,7 @@ python3Packages.buildPythonApplication rec {
->      })
->    ];
->  
-> -  propagatedBuildInputs = with python3Packages; [
-> +  dependencies = with python3Packages; [
+> diff --git a/pkgs/by-name/bi/bibiman/package.nix b/pkgs/by-name/bi/bibiman/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "bibiman";
+> +  version = "0.11.0";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-b684N4QFpj/bpDF3XdpUACPXQBXUFOiy3To7y1GY1ug=";
+> +  };
 
-Already in the `cleanup` commit, right?
+fetchFromGitHub is preferred

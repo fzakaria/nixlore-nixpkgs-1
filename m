@@ -1,36 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curv: switch to openexr_3
-Date: Fri, 07 Mar 2025 17:43:23 +0000
-Message-ID: <387971.patch.5de41aa9de73@nixpkgs.nixlore.dev>
-In-Reply-To: <387971@nixpkgs.nixlore.dev>
-References: <387971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud31Packages.apps.recognize: various cleanups and improvements
+Date: Fri, 07 Mar 2025 17:44:53 +0000
+Message-ID: <387961.r2667936453@nixpkgs.nixlore.dev>
+In-Reply-To: <387961@nixpkgs.nixlore.dev>
+References: <387961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387971/commits/5de41aa9de735712454069998997ae266dbe10d3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387961#pullrequestreview-2667936453
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenEXR 2 is unmaintained, see #367406
+Changes requested.
 
-(cherry picked from commit e8c9148f5c6749744d78eb0b64dceff92cafa533)
----
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+If we drop 28, the replacement can be simplified, the replaces of `getAppValue` can be removed. I already did this in https://github.com/NixOS/nixpkgs/pull/379109/commits/12e168a1e43c7dd879f9219e4c83d8fdd49aa775 from #379109 . 
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d065368d542..dbb65e670a0e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -314,6 +314,10 @@ with pkgs;
- 
-   coolercontrol = recurseIntoAttrs (callPackage ../applications/system/coolercontrol { });
- 
-+  curv = callPackage ../by-name/cu/curv/package.nix {
-+    openexr = openexr_3;
-+  };
-+
-   databricks-sql-cli = python3Packages.callPackage ../applications/misc/databricks-sql-cli { };
- 
-   deck = callPackage ../by-name/de/deck/package.nix {
+Could you cherry-pick (or just redo) the deletions from that commit?

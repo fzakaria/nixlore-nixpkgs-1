@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensbi: 1.5.1 -> 1.6
-Date: Fri, 07 Mar 2025 08:53:18 +0000
-Message-ID: <386196.merged.1741337598@nixpkgs.nixlore.dev>
-In-Reply-To: <386196@nixpkgs.nixlore.dev>
-References: <386196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rich-click: 1.8.5 -> 1.8.6
+Date: Fri, 07 Mar 2025 10:52:25 +0000
+Message-ID: <386297.c2706141303@nixpkgs.nixlore.dev>
+In-Reply-To: <386297@nixpkgs.nixlore.dev>
+References: <386297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386196
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386297#issuecomment-2706141303
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cee01a7a06c7b3ac6bf0055dd08e10aed275e6ba.
+Part of #386892

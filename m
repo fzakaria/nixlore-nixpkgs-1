@@ -1,45 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nextcloud31Packages.apps.recognize: various cleanups and improvements
-Date: Fri, 07 Mar 2025 16:57:33 +0000
-Message-ID: <387961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nextcloud31Packages.apps.recognize: cleanup, fix typos
+Date: Fri, 07 Mar 2025 16:57:34 +0000
+Message-ID: <387961.patch.b91fc4fbe57d@nixpkgs.nixlore.dev>
+In-Reply-To: <387961@nixpkgs.nixlore.dev>
+References: <387961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387961/commits/b91fc4fbe57d75c0ec0ff8bb321444c8413189a2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nextcloud/packages/apps/recognize.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/387961
-base-commit: 48ecb73067aee4ffcd3c079b242cbbf112a358cc
+diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
+index 2e0a45ca4dd2..98033fd875e4 100644
+--- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
++++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
+@@ -9,7 +9,7 @@
+   util-linux,
+   ffmpeg,
+ 
+-  # Current derivation only suports linux-x86_64 (contributions welcome, without libTensorflow builtin webassembly can be used)
++  # Current derivation only supports linux-x86_64 (contributions welcome, without libTensorflow builtin webassembly can be used)
+   useLibTensorflow ? stdenv.isx86_64 && stdenv.isLinux,
+ 
+   ncVersion,
+@@ -37,9 +37,8 @@ let
+   currentVersionInfo = latestVersionForNc.${ncVersion};
+ in
+ stdenv.mkDerivation rec {
+-
+   pname = "nextcloud-app-recognize";
+-  version = currentVersionInfo.version;
++  inherit (currentVersionInfo) version;
+ 
+   srcs =
+     [
+@@ -77,9 +76,9 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     # Make it clear we are not reading the node in settings
+-    sed -i "/'node_binary'/s:'""':'Nix Controled':" recognize/lib/Service/SettingsService.php
++    sed -i "/'node_binary'/s:'""':'Nix Controlled':" recognize/lib/Service/SettingsService.php
+ 
+-    # Replace all occurences of node (and check that we actually remved them all)
++    # Replace all occurrences of node (and check that we actually removed them all)
+     test "$(grep "get[a-zA-Z]*('node_binary'" recognize/lib/**/*.php | wc -l)" -gt 0
+     substituteInPlace recognize/lib/**/*.php \
+       --replace-quiet "\$this->settingsService->getSetting('node_binary')" "'${lib.getExe nodejs}'" \

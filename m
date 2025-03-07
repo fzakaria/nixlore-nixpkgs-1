@@ -1,15 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] above: 2.7 -> 2.8
-Date: Fri, 07 Mar 2025 09:54:14 +0000
-Message-ID: <387802.merged.1741341254@nixpkgs.nixlore.dev>
-In-Reply-To: <387802@nixpkgs.nixlore.dev>
-References: <387802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pymc: 5.21.0 -> 5.21.1
+Date: Fri, 07 Mar 2025 09:54:17 +0000
+Message-ID: <387831.c2706013179@nixpkgs.nixlore.dev>
+In-Reply-To: <387831@nixpkgs.nixlore.dev>
+References: <387831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387831#issuecomment-2706013179
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 092bfe6a8a118806b99c84d0ab0b3ef04e1fd2aa.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387831`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist

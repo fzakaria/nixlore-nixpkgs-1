@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tle: init at 1.4.0
-Date: Fri, 07 Mar 2025 11:16:17 +0000
-Message-ID: <387868.rc1984891206@nixpkgs.nixlore.dev>
-In-Reply-To: <387868.patch.e7982b8195d0@nixpkgs.nixlore.dev>
-References: <387868@nixpkgs.nixlore.dev> <387868.patch.e7982b8195d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zed-editor: 0.176.2 -> 0.176.3
+Date: Fri, 07 Mar 2025 11:16:22 +0000
+Message-ID: <387808.c2706190785@nixpkgs.nixlore.dev>
+In-Reply-To: <387808@nixpkgs.nixlore.dev>
+References: <387808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387868#discussion_r1984891206
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387808#issuecomment-2706190785
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_tle.nix b/pkgs/servers/sql/postgresql/ext/pg_tle.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    postgresql
-> +    openssl
-> +    libkrb5
-> +  ];
-> +
-> +  meta = with lib; {
+> Have you tested it on darwin @niklaskorz?
 
-Please don't use `with lib;`, see #371862.
+Build is still running, will report back in 20 to 30 minutes

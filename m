@@ -1,84 +1,99 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.eseries: init at 1.2.1-unstable-2023-12-17
-Date: Fri, 07 Mar 2025 16:59:53 +0000
-Message-ID: <387962.patch.93ceb27fb830@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.quart-schema: init at 0.21.0
+Date: Fri, 07 Mar 2025 16:59:54 +0000
+Message-ID: <387962.patch.573098527b58@nixpkgs.nixlore.dev>
 In-Reply-To: <387962@nixpkgs.nixlore.dev>
 References: <387962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387962/commits/93ceb27fb830c778fab50bbd3988c0f97061652a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387962/commits/573098527b5825536394acaaf090b93e48c95134
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eseries/default.nix        | 45 +++++++++++++++++++
+ .../python-modules/quart-schema/default.nix   | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/eseries/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quart-schema/default.nix
 
-diff --git a/pkgs/development/python-modules/eseries/default.nix b/pkgs/development/python-modules/eseries/default.nix
+diff --git a/pkgs/development/python-modules/quart-schema/default.nix b/pkgs/development/python-modules/quart-schema/default.nix
 new file mode 100644
-index 000000000000..2db32b229bb8
+index 000000000000..99885cb26b21
 --- /dev/null
-+++ b/pkgs/development/python-modules/eseries/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/quart-schema/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  docopt-subcommands,
-+  future,
++  pdm-backend,
++  pyhumps,
++  quart,
++  msgspec,
++  attrs,
 +  pytestCheckHook,
++  pytest-asyncio,
++  pydantic,
 +  hypothesis,
 +}:
 +
-+buildPythonPackage {
-+  pname = "eseries";
-+  version = "1.2.1-unstable-2023-12-17";
++buildPythonPackage rec {
++  pname = "quart-schema";
++  version = "0.21.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "rob-smallshire";
-+    repo = "eseries";
-+    rev = "3becd72de8b1b533b4a637169022231271a934fb"; # no tags
-+    hash = "sha256-iQBh4L+t24pOBh86wEqu5e6/RUmTQdCX+rOV/H2ywaY=";
++    owner = "pgjones";
++    repo = "quart-schema";
++    tag = version;
++    hash = "sha256-FpjnhSTkjskCxT874ABrD3Zew4g4R977xaYvJhVTDxw=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ pdm-backend ];
 +
 +  dependencies = [
-+    docopt-subcommands
-+    future
++    pyhumps
++    quart
++    msgspec
++    attrs
 +  ];
 +
-+  pythonImportsCheck = [ "eseries" ];
++  pythonImportsCheck = [
++    "quart"
++    "quart_schema"
++  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    pytest-asyncio
++    pydantic
 +    hypothesis
 +  ];
 +
++  preCheck = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "--no-cov-on-fail" ""
++  '';
++
 +  meta = {
-+    description = "Find value in the E-series used for electronic components values";
-+    homepage = "https://github.com/rob-smallshire/eseries";
++    description = "Create subcommand-based CLI programs with docopt";
++    homepage = "https://github.com/abingham/docopt-subcommands";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
-+    mainProgram = "eseries";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9146579d4e41..68d64a0e3516 100644
+index 68d64a0e3516..9cc830e269e8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4293,6 +4293,8 @@ self: super: with self; {
+@@ -14031,6 +14031,8 @@ self: super: with self; {
  
-   es-client = callPackage ../development/python-modules/es-client { };
+   quart-cors = callPackage ../development/python-modules/quart-cors { };
  
-+  eseries = callPackage ../development/python-modules/eseries { };
++  quart-schema = callPackage ../development/python-modules/quart-schema { };
 +
-   esig = callPackage ../development/python-modules/esig { };
+   quaternion = callPackage ../development/python-modules/quaternion { };
  
-   espeak-phonemizer = callPackage ../development/python-modules/espeak-phonemizer { };
+   qudida = callPackage ../development/python-modules/qudida { };

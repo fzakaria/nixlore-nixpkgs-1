@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracula-theme: 4.0.0-unstable-2025-02-14 -> 4.0.0-unstable-2025-03-04
-Date: Fri, 07 Mar 2025 20:37:22 +0000
-Message-ID: <387786.merged.1741379842@nixpkgs.nixlore.dev>
-In-Reply-To: <387786@nixpkgs.nixlore.dev>
-References: <387786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kargo: 1.3.0 -> 1.3.1
+Date: Fri, 07 Mar 2025 20:38:02 +0000
+Message-ID: <387777.r2668308441@nixpkgs.nixlore.dev>
+In-Reply-To: <387777@nixpkgs.nixlore.dev>
+References: <387777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387777#pullrequestreview-2668308441
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 352a06cbe2619fe0411caf8f5050988ece36b2dc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

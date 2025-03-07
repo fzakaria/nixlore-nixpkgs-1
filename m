@@ -1,79 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.raylib-python-cffi: add passthru tests
-Date: Fri, 07 Mar 2025 19:24:16 +0000
-Message-ID: <387993.patch.cb8f76c0e4d5@nixpkgs.nixlore.dev>
-In-Reply-To: <387993@nixpkgs.nixlore.dev>
-References: <387993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python313Packages.sqlobject: 3.12.0 -> 3.13.0
+Date: Fri, 07 Mar 2025 19:24:26 +0000
+Message-ID: <387994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387993/commits/cb8f76c0e4d55bd62cb9cfe37ca00cf786167f25
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387994
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../raylib-python-cffi/default.nix            |  6 ++++
- .../raylib-python-cffi/passthru-tests.nix     | 29 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix
+Changelog: https://github.com/sqlobject/sqlobject/blob/3.13.0/docs/News.rst
 
-diff --git a/pkgs/development/python-modules/raylib-python-cffi/default.nix b/pkgs/development/python-modules/raylib-python-cffi/default.nix
-index b7858d641ce6..72c501168091 100644
---- a/pkgs/development/python-modules/raylib-python-cffi/default.nix
-+++ b/pkgs/development/python-modules/raylib-python-cffi/default.nix
-@@ -13,6 +13,8 @@
-   raygui,
-   darwin,
-   lib,
-+  writers,
-+  raylib-python-cffi,
- }:
- 
- let
-@@ -74,6 +76,10 @@ buildPythonPackage rec {
-       CoreVideo
-     ];
- 
-+  passthru.tests = import ./passthru-tests.nix {
-+    inherit src raylib-python-cffi writers;
-+  };
-+
-   meta = {
-     description = "Python CFFI bindings for Raylib";
-     homepage = "https://electronstudio.github.io/raylib-python-cffi";
-diff --git a/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix b/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix
-new file mode 100644
-index 000000000000..1dfa0a68d033
---- /dev/null
-+++ b/pkgs/development/python-modules/raylib-python-cffi/passthru-tests.nix
-@@ -0,0 +1,29 @@
-+{
-+  src,
-+  raylib-python-cffi,
-+  writers,
-+}:
-+let
-+  writeTest =
-+    name: path:
-+    writers.writePython3Bin name {
-+      libraries = [ raylib-python-cffi ];
-+      doCheck = false;
-+    } (builtins.readFile (src + path));
-+
-+in
-+{
-+  basic_shapes = writeTest "basic_shapes" "/examples/shapes/shapes_basic_shapes.py";
-+
-+  cffi_binding =
-+    (writeTest "cffi_binding" "/tests/test_static_with_only_api_from_dynamic.py").overrideAttrs
-+      (prev: {
-+        buildCommand =
-+          prev.buildCommand
-+          + ''
-+            substituteInPlace $out/bin/cffi_binding \
-+              --replace-fail "examples/models/resources/heightmap.png" \
-+                "${src}/examples/models/resources/heightmap.png"
-+          '';
-+      });
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387994
+base-commit: f9ead9c43e472590592913d8abf521c4d305dc6b

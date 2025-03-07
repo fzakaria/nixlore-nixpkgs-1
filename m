@@ -1,15 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 4.3.1 -> 5.0.0
-Date: Thu, 06 Mar 2025 21:22:38 +0000
-Message-ID: <379791.merged.1741296158@nixpkgs.nixlore.dev>
-In-Reply-To: <379791@nixpkgs.nixlore.dev>
-References: <379791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rescript-language-server: init at 1.62.0
+Date: Fri, 07 Mar 2025 17:10:10 +0000
+Message-ID: <379703.rc1985415679@nixpkgs.nixlore.dev>
+In-Reply-To: <379703.patch.246146fb401a@nixpkgs.nixlore.dev>
+References: <379703@nixpkgs.nixlore.dev> <379703.patch.246146fb401a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379791
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379703#discussion_r1985415679
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85194ecec64424f25ca3682902dd1aa9e119fabc.
+> diff --git a/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix b/pkgs/applications/editors/vscode/extensions/chenglou92.rescript-vscode/rescript-editor-analysis.nix
+> @@ -1,38 +1,29 @@
+> [...]
+>  }:
+>  
+> -stdenv.mkDerivation {
+> -  pname = "rescript-editor-analysis";
+> +ocamlPackages.buildDunePackage rec {
+>    inherit version;
+>  
+> +  pname = "analysis";
+
+```suggestion
+  pname = "analysis";
+  inherit version;
+```
+nit

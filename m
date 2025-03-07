@@ -1,99 +1,165 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.quart-schema: init at 0.21.0
-Date: Fri, 07 Mar 2025 16:59:54 +0000
-Message-ID: <387962.patch.573098527b58@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.atopile: init at 0.2.69
+Date: Fri, 07 Mar 2025 16:59:55 +0000
+Message-ID: <387962.patch.b0ddacd1e893@nixpkgs.nixlore.dev>
 In-Reply-To: <387962@nixpkgs.nixlore.dev>
 References: <387962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387962/commits/573098527b5825536394acaaf090b93e48c95134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387962/commits/b0ddacd1e89340d714da4fb6bcd39afd0f021d31
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/quart-schema/default.nix   | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/quart-schema/default.nix
+ .../python-modules/atopile/default.nix        | 126 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 128 insertions(+)
+ create mode 100644 pkgs/development/python-modules/atopile/default.nix
 
-diff --git a/pkgs/development/python-modules/quart-schema/default.nix b/pkgs/development/python-modules/quart-schema/default.nix
+diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
 new file mode 100644
-index 000000000000..99885cb26b21
+index 000000000000..8f43b9091078
 --- /dev/null
-+++ b/pkgs/development/python-modules/quart-schema/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/atopile/default.nix
+@@ -0,0 +1,126 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pdm-backend,
-+  pyhumps,
-+  quart,
-+  msgspec,
++  # build-system
++  hatchling,
++  scikit-build-core,
++  hatch-vcs,
++  nanobind,
++  # deps
++  antlr4-python3-runtime,
 +  attrs,
++  case-converter,
++  cattrs,
++  click,
++  deepdiff,
++  easyeda2ato,
++  eseries,
++  fake-useragent,
++  fastapi,
++  gitpython,
++  igraph,
++  jinja2,
++  natsort,
++  networkx,
++  pandas,
++  pint,
++  pygls,
++  quart-cors,
++  quart-schema,
++  quart,
++  rich,
++  ruamel-yaml,
++  schema,
++  scipy,
++  semver,
++  toolz,
++  urllib3,
++  uvicorn,
++  watchfiles,
++  pyyaml,
++  # tests
 +  pytestCheckHook,
-+  pytest-asyncio,
-+  pydantic,
-+  hypothesis,
++  pytest-xdist,
++  pytest-timeout,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "quart-schema";
-+  version = "0.21.0";
++  pname = "atopile";
++  version = "0.2.69";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pgjones";
-+    repo = "quart-schema";
-+    tag = version;
-+    hash = "sha256-FpjnhSTkjskCxT874ABrD3Zew4g4R977xaYvJhVTDxw=";
++    owner = "atopile";
++    repo = "atopile";
++    tag = "v${version}";
++    hash = "sha256-mQYnaWch0lVzz1hV6WboYxBGe3ruw+mK2AwMx13DQJM=";
 +  };
 +
-+  build-system = [ pdm-backend ];
++  build-system = [
++    hatchling
++    scikit-build-core
++    hatch-vcs
++    nanobind
++  ];
 +
 +  dependencies = [
-+    pyhumps
-+    quart
-+    msgspec
++    antlr4-python3-runtime
 +    attrs
++    case-converter
++    cattrs
++    click
++    deepdiff
++    easyeda2ato
++    eseries
++    fake-useragent
++    fastapi
++    gitpython
++    igraph
++    jinja2
++    natsort
++    networkx
++    pandas
++    pint
++    pygls
++    quart-cors
++    quart-schema
++    quart
++    rich
++    ruamel-yaml
++    schema
++    scipy
++    semver
++    toolz
++    urllib3
++    uvicorn
++    watchfiles
++    pyyaml # required for ato
 +  ];
 +
-+  pythonImportsCheck = [
-+    "quart"
-+    "quart_schema"
-+  ];
++  pythonRelaxDeps = [ "antlr4-python3-runtime" ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pydantic
-+    hypothesis
-+  ];
++  pythonImportsCheck = [ "atopile" ];
 +
 +  preCheck = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail "--no-cov-on-fail" ""
++      --replace-fail "--html=artifacts/test-report.html" "" \
++      --replace-fail "--self-contained-html" ""
 +  '';
 +
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-xdist
++    pytest-timeout
++  ];
++
 +  meta = {
-+    description = "Create subcommand-based CLI programs with docopt";
-+    homepage = "https://github.com/abingham/docopt-subcommands";
-+    license = lib.licenses.mit;
++    description = "Design circuit boards with code";
++    homepage = "https://aiopg.readthedocs.io/";
++    downloadPage = "https://github.com/atopile/atopile";
++    changelog = "https://github.com/atopile/atopile/releases/tag/${src.rev}";
++    license = with lib.licenses; [ mit ];
 +    maintainers = with lib.maintainers; [ sigmanificient ];
++    mainProgram = "ato";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68d64a0e3516..9cc830e269e8 100644
+index 9cc830e269e8..190f650386c6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14031,6 +14031,8 @@ self: super: with self; {
+@@ -996,6 +996,8 @@ self: super: with self; {
  
-   quart-cors = callPackage ../development/python-modules/quart-cors { };
+   atomicwrites-homeassistant = callPackage ../development/python-modules/atomicwrites-homeassistant { };
  
-+  quart-schema = callPackage ../development/python-modules/quart-schema { };
++  atopile = callPackage ../development/python-modules/atopile { };
 +
-   quaternion = callPackage ../development/python-modules/quaternion { };
+   atomman = callPackage ../development/python-modules/atomman { };
  
-   qudida = callPackage ../development/python-modules/qudida { };
+   atproto = callPackage ../development/python-modules/atproto { };

@@ -1,33 +1,34 @@
 From: =?utf-8?q?=E2=80=AErekc=C3=A4H_nitraM=E2=80=AE?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] quake3-hires: annotate version to note that this is an unstable version
-Date: Fri, 07 Mar 2025 20:30:51 +0000
-Message-ID: <388021.patch.ff0ec8e6a15e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] quake3: stop using star matches, as there is nothing to match
+Date: Fri, 07 Mar 2025 20:30:52 +0000
+Message-ID: <388021.patch.fbf8c9ff59e7@nixpkgs.nixlore.dev>
 In-Reply-To: <388021@nixpkgs.nixlore.dev>
 References: <388021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388021/commits/ff0ec8e6a15e3b323ce7ab6ab60b26f97e7741b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388021/commits/fbf8c9ff59e70d5c12ca99a94d33861b838228d6
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically, we use the tip of the tree as upstream has not done propper
-releases in a long time.
 ---
- pkgs/games/quake3/content/hires.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/quake3/wrapper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/quake3/content/hires.nix b/pkgs/games/quake3/content/hires.nix
-index 0714a1063cf9..2685fe5985c8 100644
---- a/pkgs/games/quake3/content/hires.nix
-+++ b/pkgs/games/quake3/content/hires.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/games/quake3/wrapper/default.nix b/pkgs/games/quake3/wrapper/default.nix
+index 811ea48e67a6..8fb2fbc4dda9 100644
+--- a/pkgs/games/quake3/wrapper/default.nix
++++ b/pkgs/games/quake3/wrapper/default.nix
+@@ -45,9 +45,9 @@ stdenv.mkDerivation {
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mkdir -p $out/Applications $out/bin
+-      makeWrapper ${env}/bin/ioquake3* $out/bin/ioquake3 \
++      makeWrapper ${env}/bin/ioquake3 $out/bin/ioquake3 \
+         --add-flags "+set fs_basepath ${env}"
+-      makeWrapper ${env}/bin/ioq3ded* $out/bin/ioq3ded \
++      makeWrapper ${env}/bin/ioq3ded $out/bin/ioq3ded \
+         --add-flags "+set fs_basepath ${env}"
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quake3hires";
--  version = "2020-01-20"; # Unknown version, used the date of web.archive.org capture.
-+  version = "unstable-2020-01-20"; # Unknown version, used the date of web.archive.org capture.
- 
-   nativeBuildInputs = [
-     libarchive
+       # Renaming application packages on darwin is not quite as simple as they internally

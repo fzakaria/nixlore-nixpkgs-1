@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python313Packages.lxml: 5.3.0 -> 5.3.1
-Date: Fri, 07 Mar 2025 09:57:33 +0000
-Message-ID: <387840.patch.32f291ae17a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python313Packages.wrapt: 1.17.1 -> 1.17.2
+Date: Fri, 07 Mar 2025 09:57:34 +0000
+Message-ID: <387840.patch.18a79f9ee047@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/32f291ae17a8fd857d2d9f8caab13c74e725f39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/18a79f9ee047234c8fed9cc464a5509a3d9a476d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lxml/lxml/blob/lxml-5.3.1/CHANGES.txt
+https://github.com/GrahamDumpleton/wrapt/compare/refs/tags/1.17.1...1.17.2
 ---
- pkgs/development/python-modules/lxml/default.nix | 4 ++--
+ pkgs/development/python-modules/wrapt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
-index 87a225095f66..f3f520f6ffb8 100644
---- a/pkgs/development/python-modules/lxml/default.nix
-+++ b/pkgs/development/python-modules/lxml/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
+index e355d96aa9bd..46cdbd4f9071 100644
+--- a/pkgs/development/python-modules/wrapt/default.nix
++++ b/pkgs/development/python-modules/wrapt/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "lxml";
--  version = "5.3.0";
-+  version = "5.3.1";
+   pname = "wrapt";
+-  version = "1.17.1";
++  version = "1.17.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "lxml";
-     repo = "lxml";
-     tag = "lxml-${version}";
--    hash = "sha256-xhKtqsh5FfgXt1fKUhN/Aib/004P7epArv3/XxDSBtw=";
-+    hash = "sha256-TGv2ZZQ7GU+fAWRApESUL1bbxQobbmLai8wr09xYOUw=";
+     owner = "GrahamDumpleton";
+     repo = "wrapt";
+     tag = version;
+-    hash = "sha256-k1OuGzUFF2gRsx3xrJ5/YwpXB6ksK0TsaZq6x3+ckf0=";
++    hash = "sha256-QduT5bncXi4LeI034h5Pqtwybru0QcQIYI7cMchLy7c=";
    };
  
-   # setuptoolsBuildPhase needs dependencies to be passed through nativeBuildInputs
+   build-system = [ setuptools ];

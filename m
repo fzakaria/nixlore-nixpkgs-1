@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.mypy-boto3-cloudtrail: 1.37.0 -> 1.37.8
-Date: Fri, 07 Mar 2025 10:01:26 +0000
-Message-ID: <387842.patch.a1d814a411a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.mypy-boto3-ivs-realtime: 1.37.0 -> 1.37.8
+Date: Fri, 07 Mar 2025 10:01:27 +0000
+Message-ID: <387842.patch.a6c97f0ead2c@nixpkgs.nixlore.dev>
 In-Reply-To: <387842@nixpkgs.nixlore.dev>
 References: <387842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387842/commits/a1d814a411a207d4b9f967e19e57207afebc52b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387842/commits/a6c97f0ead2c7813b9c90139e9b1c40801fea3da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 72fc305f16d0..c8d50c661f88 100644
+index c8d50c661f88..155bf8dc163a 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -250,8 +250,8 @@ rec {
-       "sha256-6tc2bij0RUtPFNgefY9R60Zh6mSEvWTYTWoaeNweNpg=";
+@@ -702,8 +702,8 @@ rec {
+       "sha256-62NDO0fNYeXWPqgst4EtVywX55vN5x7+1Qv2Q0IxxKg=";
  
-   mypy-boto3-cloudtrail =
--    buildMypyBoto3Package "cloudtrail" "1.37.0"
--      "sha256-qBBsxvlXnJHiRrGUQFWMoEeIvLJsC8TVnV7UtBbSRWQ=";
-+    buildMypyBoto3Package "cloudtrail" "1.37.8"
-+      "sha256-suak3UAocfflKU1C3wylZ2rDtPqC9+UGlY99uSTCj5A=";
+   mypy-boto3-ivs-realtime =
+-    buildMypyBoto3Package "ivs-realtime" "1.37.0"
+-      "sha256-puoVTYPdhSKc1oKZ+sDYvz85UN//IO40OY98lvTWkdA=";
++    buildMypyBoto3Package "ivs-realtime" "1.37.8"
++      "sha256-PDc9eX2Q4d9mOLhT3jHBkoFvMXbg/PwsOxgPBbdxBPk=";
  
-   mypy-boto3-cloudtrail-data =
-     buildMypyBoto3Package "cloudtrail-data" "1.37.0"
+   mypy-boto3-ivschat =
+     buildMypyBoto3Package "ivschat" "1.37.0"

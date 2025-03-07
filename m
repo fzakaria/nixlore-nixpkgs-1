@@ -1,72 +1,99 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "smaeul" <smaeul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.googletrans: 4.0.0 -> 4.0.2
-Date: Fri, 07 Mar 2025 21:46:00 +0000
-Message-ID: <388053.patch.ac0a4b98f02b@nixpkgs.nixlore.dev>
-In-Reply-To: <388053@nixpkgs.nixlore.dev>
-References: <388053@nixpkgs.nixlore.dev>
+Subject: nixos/dnsmasq: Service preStart ignores services.dnsmasq.resolveLocalQueries
+Date: Fri, 07 Mar 2025 21:46:09 +0000
+Message-ID: <388054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388053/commits/ac0a4b98f02b1ba188f2e4dcd935fa87b4a5b61c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388054
+X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/googletrans/default.nix    | 28 ++++++++++---------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/googletrans/default.nix b/pkgs/development/python-modules/googletrans/default.nix
-index 9a73dd866014..07639c419e05 100644
---- a/pkgs/development/python-modules/googletrans/default.nix
-+++ b/pkgs/development/python-modules/googletrans/default.nix
-@@ -1,34 +1,36 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
--  requests,
-+  fetchPypi,
-+  hatchling,
-+  httpx,
- }:
- 
- buildPythonPackage rec {
-   pname = "googletrans";
--  version = "4.0.0";
--  format = "setuptools";
-+  version = "4.0.2";
-+  pyproject = true;
- 
--  src = fetchFromGitHub {
--    owner = "ssut";
--    repo = "py-googletrans";
--    tag = "v${version}";
--    sha256 = "sha256-R6LJLHHitJL8maXBCZyx2W47uJh0ZctVDA9oRIEhG5U=";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-2e8Sa12S+r7sC7ndzb7s1Dhl/ADhfx36B3F4N4J6F94=";
-   };
- 
--  propagatedBuildInputs = [ requests ];
-+  build-system = [ hatchling ];
- 
--  # majority of tests just try to ping Google's Translate API endpoint
-+  dependencies = [ httpx ] ++ httpx.optional-dependencies.http2;
-+
-+  # Majority of tests just try to ping Google's Translate API endpoint
-   doCheck = false;
- 
-   pythonImportsCheck = [ "googletrans" ];
- 
-   meta = with lib; {
--    description = "Googletrans is python library to interact with Google Translate API";
--    mainProgram = "translate";
-+    description = "Library to interact with Google Translate API";
-     homepage = "https://py-googletrans.readthedocs.io";
-+    changelog = "https://github.com/ssut/py-googletrans/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ unode ];
-+    mainProgram = "translate";
-   };
- }
+- Stable (24.11)
+
+### Describe the bug
+
+The dnsmasq service preStart script includes the following line
+```
+touch /etc/dnsmasq-{conf,resolv}.conf
+```
+These files are only used if `services.dnsmasq.resolveLocalQueries = true`, however they are touched unconditionally. This command fails if /etc is read-only.
+
+### Steps to reproduce
+
+1. Build a system with the following config
+
+```
+  services.dnsmasq = {
+    enable = true;
+    resolveLocalQueries = false;
+  };      
+
+  system.etc.overlay = {
+    enable = true;
+    mutable = false;
+  };
+```
+
+2. Observe that dnsmasq fails to start (see log output below)
+
+### Expected behaviour
+
+The command should be skipped if `services.dnsmasq.resolveLocalQueries = false`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+systemd[1]: Starting dnsmasq.service...
+dnsmasq-pre-start[761]: touch: cannot touch '/etc/dnsmasq-conf.conf': Read-only file system
+dnsmasq-pre-start[761]: touch: cannot touch '/etc/dnsmasq-resolv.conf': Read-only file system
+systemd[1]: dnsmasq.service: Control process exited, code=exited, status=1/FAILURE
+systemd[1]: dnsmasq.service: Failed with result 'exit-code'.
+systemd[1]: Failed to start dnsmasq.service.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.6.79, NixOS, 24.11 (Vicuna), 24.11.20250223.04ef94c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/qxm3knblqapg1463b1pwjn7isla5v164-source`
+
+
+### Notify maintainers
+
+@fpletz @globin 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388054

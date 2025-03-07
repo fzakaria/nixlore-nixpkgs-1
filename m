@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python313Packages.pydantic-settings: 2.7.1 -> 2.8.1
-Date: Fri, 07 Mar 2025 09:58:16 +0000
-Message-ID: <387840.patch.1e6cbcd2ca02@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python313Packages.ulid-transform: 1.2.0 -> 1.2.1
+Date: Fri, 07 Mar 2025 09:58:17 +0000
+Message-ID: <387840.patch.c79ed4f19b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/1e6cbcd2ca02d961557877cb9a5d11de35700084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/c79ed4f19b7ee8c698de070bcbbe403f7aca3936
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-settings/compare/refs/tags/v2.7.1...v2.8.1
+https://github.com/bdraco/ulid-transform/blob/v1.2.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/pydantic-settings/default.nix | 4 ++--
+ pkgs/development/python-modules/ulid-transform/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
-index 63d0e997fd7a..69b1b43cdf92 100644
---- a/pkgs/development/python-modules/pydantic-settings/default.nix
-+++ b/pkgs/development/python-modules/pydantic-settings/default.nix
+diff --git a/pkgs/development/python-modules/ulid-transform/default.nix b/pkgs/development/python-modules/ulid-transform/default.nix
+index a776a9e1b27b..1f412bdefd1f 100644
+--- a/pkgs/development/python-modules/ulid-transform/default.nix
++++ b/pkgs/development/python-modules/ulid-transform/default.nix
 @@ -14,7 +14,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "pydantic-settings";
--    version = "2.7.1";
-+    version = "2.8.1";
-     pyproject = true;
  
-     disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ let
-       owner = "pydantic";
-       repo = "pydantic-settings";
-       tag = "v${version}";
--      hash = "sha256-kxXH8GNBSF70pWXdALAAQ0Tg7Zx1VRO0Ej4xSncR0Mo=";
-+      hash = "sha256-Bvdq4ATOhLjowkyR39y0Jxi+wuPbpVW30qtbsXa9+HA=";
-     };
+ buildPythonPackage rec {
+   pname = "ulid-transform";
+-  version = "1.2.0";
++  version = "1.2.1";
+   pyproject = true;
  
-     build-system = [ hatchling ];
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "bdraco";
+     repo = "ulid-transform";
+     tag = "v${version}";
+-    hash = "sha256-+P5sd3FSk9SYmeHkatB88EE+/1vktyiJJeaecbBkBhI=";
++    hash = "sha256-Rg9es24nsHy+y7uV0da120n1FDGJ9buSRi94L23H59c=";
+   };
+ 
+   build-system = [

@@ -1,40 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python313Packages.filelock: 3.16.1 -> 3.17.0
-Date: Fri, 07 Mar 2025 09:57:35 +0000
-Message-ID: <387840.patch.a5fba9ab41c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python313Packages.beautifulsoup4: 4.12.3 -> 4.13.3
+Date: Fri, 07 Mar 2025 09:57:36 +0000
+Message-ID: <387840.patch.c1075e3e4b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/a5fba9ab41c1f7ecade2db6fc7fc838bfcdc6080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/c1075e3e4b8f332815873ebaadedc22664babd9d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/py-filelock/releases/tag/3.17.0
+https://git.launchpad.net/beautifulsoup/tree/CHANGELOG?h=4.13.3
 ---
- pkgs/development/python-modules/filelock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/beautifulsoup4/default.nix | 24 +++++++------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
-index 3aa7faeae458..d5d16efaeb01 100644
---- a/pkgs/development/python-modules/filelock/default.nix
-+++ b/pkgs/development/python-modules/filelock/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
+index a0fbb4ade834..c04050c54d81 100644
+--- a/pkgs/development/python-modules/beautifulsoup4/default.nix
++++ b/pkgs/development/python-modules/beautifulsoup4/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  fetchpatch,
+   chardet,
+   hatchling,
+   html5lib,
+@@ -11,6 +10,7 @@
+   pythonOlder,
+   soupsieve,
+   sphinxHook,
++  typing-extensions,
+ 
+   # for passthru.tests
+   html-sanitizer,
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "filelock";
--  version = "3.16.1";
-+  version = "3.17.0";
+   pname = "beautifulsoup4";
+-  version = "4.12.3";
++  version = "4.13.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   outputs = [
+@@ -35,25 +35,17 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-wkn7/NXbR+Xi1tYhmOVlR17mXkgx4lYcjjE/p+uWFDU=";
-+    hash = "sha256-7k53QB71duuzjNfxO5soiTGUrMIKjmjhhzC6nA5UZg4=";
+-    hash = "sha256-dOPRko7cBw0hdIGFxG4/szSQ8i9So63e6a7g9Pd4EFE=";
++    hash = "sha256-G9MkBdrMkgtCuDugFkR0ftd0VqZXYOKF+8R2M87dr4s=";
    };
  
-   build-system = [
+-  patches = [
+-    (fetchpatch {
+-      name = "tests.patch";
+-      url = "https://git.launchpad.net/beautifulsoup/patch/?id=9786a62726de5a8caba10021c4d4a58c8a3e9e3f";
+-      hash = "sha256-FOMoJjT0RgqKjbTLN/qCuc0HjhKeenMcgwb9Fp8atAY=";
+-    })
+-  ];
++  build-system = [ hatchling ];
+ 
+-  nativeBuildInputs = [
+-    hatchling
+-    sphinxHook
+-  ];
++  nativeBuildInputs = [ sphinxHook ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     chardet
+     soupsieve
++    typing-extensions
+   ];
+ 
+   optional-dependencies = {
+@@ -63,7 +55,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   pythonImportsCheck = [ "bs4" ];
+ 

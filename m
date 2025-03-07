@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "brussee" <brussee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.6.4 -> 0.6.5
-Date: Fri, 07 Mar 2025 16:00:26 +0000
-Message-ID: <387927.r2667697612@nixpkgs.nixlore.dev>
-In-Reply-To: <387927@nixpkgs.nixlore.dev>
-References: <387927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: do not set default http(s) port number of gitlab registry explicitly
+Date: Fri, 07 Mar 2025 16:00:46 +0000
+Message-ID: <387941.c2706829582@nixpkgs.nixlore.dev>
+In-Reply-To: <387941@nixpkgs.nixlore.dev>
+References: <387941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387927#pullrequestreview-2667697612
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387941#issuecomment-2706829582
+X-GitHub-Login: brussee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please let me know if this is ready to merge or needs further improvements.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Thanks in advance @globin @krav @talyz @yayayayaka

@@ -1,37 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python313Packages.tzdata: 2024.2 -> 2025.1
-Date: Fri, 07 Mar 2025 09:57:46 +0000
-Message-ID: <387840.patch.47e6c6db998a@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python313Packages.referencing: 0.36.1 -> 0.36.2
+Date: Fri, 07 Mar 2025 09:57:47 +0000
+Message-ID: <387840.patch.5354a1985f74@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/47e6c6db998a2b48d6a0c149eba9faf17886b673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/5354a1985f7463f9dbd0e6c246c81ce2089c48dc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/python-jsonschema/referencing/releases/tag/v0.36.2
 ---
- pkgs/development/python-modules/tzdata/default.nix | 4 ++--
+ pkgs/development/python-modules/referencing/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
-index 7ef57e00a0e8..640592a71fc2 100644
---- a/pkgs/development/python-modules/tzdata/default.nix
-+++ b/pkgs/development/python-modules/tzdata/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/referencing/default.nix b/pkgs/development/python-modules/referencing/default.nix
+index 55a29aed8458..2283c7758de9 100644
+--- a/pkgs/development/python-modules/referencing/default.nix
++++ b/pkgs/development/python-modules/referencing/default.nix
+@@ -16,7 +16,7 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "referencing";
+-    version = "0.36.1";
++    version = "0.36.2";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "tzdata";
--  version = "2024.2";
-+  version = "2025.1";
-   format = "pyproject";
+     disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ let
+       repo = "referencing";
+       tag = "v${version}";
+       fetchSubmodules = true;
+-      hash = "sha256-kMYn41tlBMPb2hMMwHg+o6sNrwp3CHRQwmBzQHsgG1I=";
++      hash = "sha256-VwViFiquacwJlELNDp01DRbtYQHOY4qXS2CjD7YmS6g=";
+     };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fYXMQW6TguaQlbe99K/Z44gEGKJBP+7HBp1TPWtOMcw=";
-+    hash = "sha256-JIlJCeiM2yi9FjbGiHgB32TLSFvVk/L9g+8pB1qB1pQ=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+     build-system = [

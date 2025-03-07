@@ -1,21 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.eventlet: fix build on darwin
-Date: Fri, 07 Mar 2025 09:24:48 +0000
-Message-ID: <387665.c2705947449@nixpkgs.nixlore.dev>
-In-Reply-To: <387665@nixpkgs.nixlore.dev>
-References: <387665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coiled: 1.79.2 -> 1.82.0
+Date: Fri, 07 Mar 2025 09:26:05 +0000
+Message-ID: <387649.c2705950301@nixpkgs.nixlore.dev>
+In-Reply-To: <387649@nixpkgs.nixlore.dev>
+References: <387649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387665#issuecomment-2705947449
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387649#issuecomment-2705950301
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried on an aarch64-darwin:
-```
-FAILED tests/socket_test.py::test_recv_into_type - ConnectionRefusedError: [Errno 61] ECONNREFUSED
-==== 1 failed, 301 passed, 87 skipped, 30 deselected, 8 warnings in 22.75s =====
-```
+Ah forgot, thanks bot !! 🤦 
 
-Succeeded on the second attempt.  Maybe I broke it by running another build of eventlet in parallel with an unsandboxed nix installation 🤔
+> @daspk04 merge not permitted (#305350): pkgs/development/python-modules/coiled/default.nix is not in pkgs/by-name/

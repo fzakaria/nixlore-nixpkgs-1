@@ -1,34 +1,49 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mosquitto: add sikmir to maintainers
-Date: Fri, 07 Mar 2025 01:00:09 +0000
-Message-ID: <387772.patch.6bb87d36689f@nixpkgs.nixlore.dev>
-In-Reply-To: <387772@nixpkgs.nixlore.dev>
-References: <387772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/containers: fix shell error when privateUsers=no
+Date: Fri, 07 Mar 2025 01:01:52 +0000
+Message-ID: <387773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387772/commits/6bb87d36689ff0640a086f18ff023c7ed859ffd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387773
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mosquitto/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+We can only use `-gt` if the lhs is actually a number, else gives the error: `[: no: integer expression expected`. Rather than assuming (incorrectly) that anything other than `pick` or `identity` must be a number, just check if it is actually a number.
 
-diff --git a/pkgs/by-name/mo/mosquitto/package.nix b/pkgs/by-name/mo/mosquitto/package.nix
-index 71d82023f021..4a1c2f6a3f17 100644
---- a/pkgs/by-name/mo/mosquitto/package.nix
-+++ b/pkgs/by-name/mo/mosquitto/package.nix
-@@ -89,7 +89,10 @@ stdenv.mkDerivation rec {
-     homepage = "https://mosquitto.org/";
-     changelog = "https://github.com/eclipse/mosquitto/blob/v${version}/ChangeLog.txt";
-     license = lib.licenses.epl10;
--    maintainers = [ lib.maintainers.peterhoeg ];
-+    maintainers = with lib.maintainers; [
-+      peterhoeg
-+      sikmir
-+    ];
-     platforms = lib.platforms.unix;
-     mainProgram = "mosquitto";
-   };
+## Things done
+
+Tested only (as of yet) by applying to my own config that exhibited this problem.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/387773
+base-commit: 07fa717fa18f59aee61213c40ccc38e33f78b7d7

@@ -1,41 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python313Packages.ulid-transform: 1.2.0 -> 1.2.1
-Date: Fri, 07 Mar 2025 09:58:17 +0000
-Message-ID: <387840.patch.c79ed4f19b7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] selenium-manager: 4.28.0 -> 4.29.0
+Date: Fri, 07 Mar 2025 09:58:18 +0000
+Message-ID: <387840.patch.cff28071034b@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/c79ed4f19b7ee8c698de070bcbbe403f7aca3936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/cff28071034b4d2cabb426464f61a29e9c3f671f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bdraco/ulid-transform/blob/v1.2.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/ulid-transform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../se/selenium-manager/disable-telemetry.patch      |  6 +++---
+ pkgs/by-name/se/selenium-manager/package.nix         | 12 +++++-------
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ulid-transform/default.nix b/pkgs/development/python-modules/ulid-transform/default.nix
-index a776a9e1b27b..1f412bdefd1f 100644
---- a/pkgs/development/python-modules/ulid-transform/default.nix
-+++ b/pkgs/development/python-modules/ulid-transform/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/se/selenium-manager/disable-telemetry.patch b/pkgs/by-name/se/selenium-manager/disable-telemetry.patch
+index 0591c5b2d438..28db72d7595b 100644
+--- a/pkgs/by-name/se/selenium-manager/disable-telemetry.patch
++++ b/pkgs/by-name/se/selenium-manager/disable-telemetry.patch
+@@ -1,7 +1,7 @@
+-diff --git a/rust/src/config.rs b/rust/src/config.rs
++diff --git a/src/config.rs b/src/config.rs
+ index f7cd4f32ec..ec454127be 100644
+---- a/rust/src/config.rs
+-+++ b/rust/src/config.rs
++--- a/src/config.rs
+++++ b/src/config.rs
+ @@ -120,7 +120,7 @@ impl ManagerConfig {
+              avoid_browser_download: BooleanKey("avoid-browser-download", false).get_value(),
+              language_binding: StringKey(vec!["language-binding"], "").get_value(),
+diff --git a/pkgs/by-name/se/selenium-manager/package.nix b/pkgs/by-name/se/selenium-manager/package.nix
+index 9b33ee7b7672..44f92db58aed 100644
+--- a/pkgs/by-name/se/selenium-manager/package.nix
++++ b/pkgs/by-name/se/selenium-manager/package.nix
+@@ -7,25 +7,23 @@
  
- buildPythonPackage rec {
-   pname = "ulid-transform";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "selenium-manager";
+-  version = "4.28.0";
++  version = "4.29.0";
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "ulid-transform";
-     tag = "v${version}";
--    hash = "sha256-+P5sd3FSk9SYmeHkatB88EE+/1vktyiJJeaecbBkBhI=";
-+    hash = "sha256-Rg9es24nsHy+y7uV0da120n1FDGJ9buSRi94L23H59c=";
+   src = fetchFromGitHub {
+     owner = "SeleniumHQ";
+     repo = "selenium";
+     tag = "selenium-${version}";
+-    hash = "sha256-b5xwuZ4lcwLbGhJuEmHYrFXoaTW/M0ABdK3dvbpj8oM=";
++    hash = "sha256-IyMXgYl/TPTpe/Y0pFyJVKj4Mp0xbkg1LSCNHzFL3bE=";
    };
  
-   build-system = [
++  sourceRoot = "${src.name}/rust";
++
+   patches = [
+     ./disable-telemetry.patch
+   ];
+ 
+-  postPatch = ''
+-    cd rust
+-  '';
+-
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-hXtF3qFzzM2TqpEP9JWdi7uU5TgFHF9lZO5bmZcEuDk=";
++  cargoHash = "sha256-MgnmEJif4Z4CcmBFkC5BJR67DMGm1ttObtl4LhAFw4g=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.apple_sdk.frameworks.SystemConfiguration

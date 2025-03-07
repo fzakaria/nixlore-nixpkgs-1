@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: 14.0.6 -> 14.0.7
-Date: Fri, 07 Mar 2025 21:09:30 +0000
-Message-ID: <387172.c2707464016@nixpkgs.nixlore.dev>
-In-Reply-To: <387172@nixpkgs.nixlore.dev>
-References: <387172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dunst: init module
+Date: Fri, 07 Mar 2025 21:12:05 +0000
+Message-ID: <387511.rc1985716904@nixpkgs.nixlore.dev>
+In-Reply-To: <387511.patch.6d5c8ef7f5a1@nixpkgs.nixlore.dev>
+References: <387511@nixpkgs.nixlore.dev> <387511.patch.6d5c8ef7f5a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387172#issuecomment-2707464016
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387511#discussion_r1985716904
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+> diff --git a/nixos/modules/services/desktops/dunst.nix b/nixos/modules/services/desktops/dunst.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  toml = pkgs.formats.toml { };
+> +  cfg = config.services.dunst;
+> +
+> +in
+> +{
+> +  options.services.dunst = {
+> +    enable = lib.mkEnableOption "Dunst notification daemon.";
+
+```suggestion
+    enable = lib.mkEnableOption "Dunst notification daemon";
+```

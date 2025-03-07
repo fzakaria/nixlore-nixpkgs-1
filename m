@@ -1,17 +1,21 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumeric: 1.12.57 -> 1.12.59
-Date: Fri, 07 Mar 2025 09:28:47 +0000
-Message-ID: <387757.r2666709031@nixpkgs.nixlore.dev>
-In-Reply-To: <387757@nixpkgs.nixlore.dev>
-References: <387757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.eventlet: fix build on darwin
+Date: Fri, 07 Mar 2025 09:30:26 +0000
+Message-ID: <387665.c2705959420@nixpkgs.nixlore.dev>
+In-Reply-To: <387665@nixpkgs.nixlore.dev>
+References: <387665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387757#pullrequestreview-2666709031
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387665#issuecomment-2705959420
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Third and fourth run:
+```
+FAILED tests/event_test.py::test_wait_timeout_ok - assert None
+==== 1 failed, 301 passed, 87 skipped, 30 deselected, 8 warnings in 23.70s =====
+```
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Man, if it will be flaky like this, I'd prefer `doCheck = !isPyPy && !stdenv.isDarwin;` again.

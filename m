@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: fix darwin build
-Date: Fri, 07 Mar 2025 21:09:17 +0000
-Message-ID: <387998.r2668388679@nixpkgs.nixlore.dev>
-In-Reply-To: <387998@nixpkgs.nixlore.dev>
-References: <387998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtools: 2.109.1 -> 2.110.0
+Date: Fri, 07 Mar 2025 21:10:01 +0000
+Message-ID: <387899.merged.1741381801@nixpkgs.nixlore.dev>
+In-Reply-To: <387899@nixpkgs.nixlore.dev>
+References: <387899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387998#pullrequestreview-2668388679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387899
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as d0c341d077fc28b62f70646e44de7225a1506123.

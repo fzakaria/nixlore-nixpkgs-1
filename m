@@ -1,15 +1,28 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: Stackage LTS 22 -> 23; ghc: 9.6.6 -> 9.8.4
-Date: Fri, 07 Mar 2025 12:49:15 +0000
-Message-ID: <371032.c2706379619@nixpkgs.nixlore.dev>
-In-Reply-To: <371032@nixpkgs.nixlore.dev>
-References: <371032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fping: 5.2 -> 5.3
+Date: Fri, 07 Mar 2025 16:41:51 +0000
+Message-ID: <370585.c2706919443@nixpkgs.nixlore.dev>
+In-Reply-To: <370585@nixpkgs.nixlore.dev>
+References: <370585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2706379619
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370585#issuecomment-2706919443
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mpscholten This branch still has significant regressions you can find out about the usual ways (including packages maintained by you, by the way). For this reason we do not deem this sufficient quality to be merged into master at the moment – it'll be merged when it's done. Upgrading the compiler and stackage versions is always a lot of work, so this it'll naturally take more time than normal iterations. This has been exacerbated in the present case by a lack of maintainer bandwidth.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 370585`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- fping
+- smokeping
+- zs-wait4host

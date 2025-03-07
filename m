@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opensbi: 1.5.1 -> 1.6
-Date: Fri, 07 Mar 2025 03:50:08 +0000
-Message-ID: <386196.c2705465276@nixpkgs.nixlore.dev>
+Date: Fri, 07 Mar 2025 04:00:36 +0000
+Message-ID: <386196.c2705475024@nixpkgs.nixlore.dev>
 In-Reply-To: <386196@nixpkgs.nixlore.dev>
 References: <386196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386196#issuecomment-2705465276
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386196#issuecomment-2705475024
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof, I think you just added a lot more commits than you should :P
+> Oof, I think you just added a lot more commits than you should :P
+
+Fixed.

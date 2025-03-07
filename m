@@ -1,51 +1,40 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_apple-sdk:_don=E2=80=99t_remove_LDAP_framework_?= =?utf-8?q?headers?=
-Date: Fri, 07 Mar 2025 20:18:26 +0000
-Message-ID: <388016.patch.0cfeec58f68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] meson: remove OpenLDAP dependency
+Date: Fri, 07 Mar 2025 20:18:27 +0000
+Message-ID: <388016.patch.9fde026a6010@nixpkgs.nixlore.dev>
 In-Reply-To: <388016@nixpkgs.nixlore.dev>
 References: <388016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/0cfeec58f68ba623f679702de150dc1da686e3e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388016/commits/9fde026a60100abfabb6522b457682e9541d44ac
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apple ships a 13‐year‐old fork of OpenLDAP. The very few things
-that use it, like Meson tests, have been adding dependencies on
-our up‐to‐date OpenLDAP package to get headers. That’s not
-reliable to mix with the `.tbd` Apple ships, and pulls OpenLDAP into
-the bootstrap unnecessarily.
-
-We continue to strip the `.dylib`s to avoid accidental dependencies
-on the old version. Packages can still link to Apple’s version with
-`-framework LDAP`. As very little seems to want the system version,
-hopefully this won’t have any major compatibility impact.
+No longer necessary now that the SDK retains the Apple OpenLDAP
+fork headers.
 ---
- .../ap/apple-sdk/metadata/disallowed-packages.json   | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/by-name/me/meson/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apple-sdk/metadata/disallowed-packages.json b/pkgs/by-name/ap/apple-sdk/metadata/disallowed-packages.json
-index 2b31160e0073..f407c114fe8e 100644
---- a/pkgs/by-name/ap/apple-sdk/metadata/disallowed-packages.json
-+++ b/pkgs/by-name/ap/apple-sdk/metadata/disallowed-packages.json
-@@ -390,18 +390,6 @@
-   },
-   {
-     "package": "openldap",
--    "headers": [
--      "lber.h",
--      "lber_types.h",
--      "ldap.h",
--      "ldap_cdefs.h",
--      "ldap_features.h",
--      "ldap_schema.h",
--      "ldap_utf8.h",
--      "ldif.h",
--      "openldap.h",
--      "slapi-plugin.h"
--    ],
-     "libraries": [
-       "liblber.*",
-       "liblber_r.*",
+diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+index 581f844c8b6c..dcf1fa020c2f 100644
+--- a/pkgs/by-name/me/meson/package.nix
++++ b/pkgs/by-name/me/meson/package.nix
+@@ -8,7 +8,6 @@
+   libblocksruntime,
+   llvmPackages,
+   libxcrypt,
+-  openldap,
+   ninja,
+   pkg-config,
+   python3,
+@@ -104,7 +103,6 @@ python3.pkgs.buildPythonApplication rec {
+       LDAP
+       OpenAL
+       OpenGL
+-      openldap
+     ]
+     ++ lib.optionals (stdenv.cc.isClang && !stdenv.hostPlatform.isDarwin) [
+       # https://github.com/mesonbuild/meson/blob/bd3f1b2e0e70ef16dfa4f441686003212440a09b/test%20cases/common/184%20openmp/meson.build

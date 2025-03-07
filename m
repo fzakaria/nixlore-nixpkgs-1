@@ -1,62 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python313Packages.mako: 1.3.8 -> 1.3.9
-Date: Fri, 07 Mar 2025 09:57:40 +0000
-Message-ID: <387840.patch.545ee771afbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python313Packages.alembic: 1.14.0 -> 1.14.1
+Date: Fri, 07 Mar 2025 09:57:41 +0000
+Message-ID: <387840.patch.dfd8a6ee2574@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/545ee771afbcac94ad0cf8903ba2dd6f07618f0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/dfd8a6ee2574054b6de26aba2edb10bc84c14f6b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.makotemplates.org/en/latest/changelog.html
 ---
- pkgs/development/python-modules/mako/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/alembic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mako/default.nix b/pkgs/development/python-modules/mako/default.nix
-index 4c2f7ae8c5f3..f2d95cfff5d3 100644
---- a/pkgs/development/python-modules/mako/default.nix
-+++ b/pkgs/development/python-modules/mako/default.nix
-@@ -1,10 +1,8 @@
- {
--  stdenv,
-   lib,
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
--  fetchpatch,
-   isPyPy,
- 
-   # build-system
-@@ -25,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
+index 4cc93413c77f..41c124768b13 100644
+--- a/pkgs/development/python-modules/alembic/default.nix
++++ b/pkgs/development/python-modules/alembic/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage rec {
-   pname = "mako";
--  version = "1.3.8";
-+  version = "1.3.9";
+   pname = "alembic";
+-  version = "1.14.0";
++  version = "1.14.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -34,17 +32,9 @@ buildPythonPackage rec {
-     owner = "sqlalchemy";
-     repo = "mako";
-     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-7KttExqHxv//q8ol7eOFIrgRHbQySQTvL7Rd9VooX0Y=";
-+    hash = "sha256-BC1PSmMG9KzD+w8tDUW9WXJS25HNsELgwDpkTHYO9j0=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-sAiStTs2QtC42+26I02/GSS2m+g6mnadWmJLAQlOMEs=";
++    hash = "sha256-SW6IgkWlOt8UmPyrMXE6Rpxlg2+N524BOZqhw+kN0hM=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "float-precision.patch";
--      url = "https://github.com/sqlalchemy/mako/commit/188d5431a5c93b937da03e70c4c2c8c42cd9a502.patch";
--      hash = "sha256-/ROS6WkSqYXJsX6o1AejUg/faS3lUAimrRJzS74Bwws=";
--    })
--  ];
--
    build-system = [ setuptools ];
- 
-   dependencies = [ markupsafe ];

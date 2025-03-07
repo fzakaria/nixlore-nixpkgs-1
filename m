@@ -1,33 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbit: fix build, relax dependencies
-Date: Fri, 07 Mar 2025 11:26:45 +0000
-Message-ID: <387879.patch.8f6fc1e620c7@nixpkgs.nixlore.dev>
-In-Reply-To: <387879@nixpkgs.nixlore.dev>
-References: <387879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typst: 0.13.0 -> 0.13.1
+Date: Fri, 07 Mar 2025 11:27:07 +0000
+Message-ID: <387877.r2666991191@nixpkgs.nixlore.dev>
+In-Reply-To: <387877@nixpkgs.nixlore.dev>
+References: <387877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387879/commits/8f6fc1e620c7432d64a318630c2b59fbfbbfa35b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387877#pullrequestreview-2666991191
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rabbit/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ra/rabbit/package.nix b/pkgs/by-name/ra/rabbit/package.nix
-index 4db22b625251..e13cc97328a0 100644
---- a/pkgs/by-name/ra/rabbit/package.nix
-+++ b/pkgs/by-name/ra/rabbit/package.nix
-@@ -18,6 +18,10 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [
-     "numpy"
-+    "scikit-learn"
-+    "scipy"
-+    "tqdm"
-+    "urllib3"
-   ];
- 
-   build-system = with python3.pkgs; [
+Reviewed-by: drupol <drupol@users.noreply.github.com>

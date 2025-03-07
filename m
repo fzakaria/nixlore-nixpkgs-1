@@ -1,84 +1,65 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] antsimulator: cleanup, use sfml_2
-Date: Fri, 07 Mar 2025 00:25:08 +0000
-Message-ID: <387764.patch.81fd93bffea3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] cutecapture: cleanup, use sfml_2
+Date: Fri, 07 Mar 2025 00:25:09 +0000
+Message-ID: <387764.patch.37ffb82b2788@nixpkgs.nixlore.dev>
 In-Reply-To: <387764@nixpkgs.nixlore.dev>
 References: <387764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764/commits/81fd93bffea328651c11bf38cfbd426756932611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764/commits/37ffb82b278873a76b3c488ebd410b3336fabd13
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/antsimulator/package.nix | 28 ++++++++++++++----------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ pkgs/by-name/cu/cutecapture/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/an/antsimulator/package.nix b/pkgs/by-name/an/antsimulator/package.nix
-index 70015266a18b..70cff6f016ec 100644
---- a/pkgs/by-name/an/antsimulator/package.nix
-+++ b/pkgs/by-name/an/antsimulator/package.nix
-@@ -3,45 +3,49 @@
-   stdenv,
+diff --git a/pkgs/by-name/cu/cutecapture/package.nix b/pkgs/by-name/cu/cutecapture/package.nix
+index 77859e6b4755..1c49e8c834d1 100644
+--- a/pkgs/by-name/cu/cutecapture/package.nix
++++ b/pkgs/by-name/cu/cutecapture/package.nix
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
-   cmake,
+   autoreconfHook,
+   libusb1,
 -  sfml,
 +  sfml_2,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "antsimulator";
-   version = "3.1";
- 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "johnBuffer";
-     repo = "AntSimulator";
--    rev = "v${version}";
--    sha256 = "sha256-1KWoGbdjF8VI4th/ZjAzASgsLEuS3xiwObulzxQAppA=";
+     owner = "Gotos";
+     repo = "cutecapture";
+-    rev = "v${finalAttrs.version}";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1KWoGbdjF8VI4th/ZjAzASgsLEuS3xiwObulzxQAppA=";
+     hash = "sha256-V8BlZykh9zOTcEypu96Ft9/6CtjsybtD8lBsg9sF5sQ=";
    };
  
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ sfml ];
-+  buildInputs = [ sfml_2 ];
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libusb1
+-    sfml
++    sfml_2
+   ];
  
    postPatch = ''
-     substituteInPlace src/main.cpp \
--      --replace "res/" "$out/opt/antsimulator/"
-+      --replace-fail "res/" "$out/opt/antsimulator/"
- 
-     substituteInPlace include/simulation/config.hpp \
--      --replace "res/" "$out/opt/antsimulator/"
-+      --replace-fail "res/" "$out/opt/antsimulator/"
- 
-     substituteInPlace include/render/colony_renderer.hpp \
--      --replace "res/" "$out/opt/antsimulator/"
-+      --replace-fail "res/" "$out/opt/antsimulator/"
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     install -Dm644 -t $out/opt/antsimulator res/*
-     install -Dm755 ./AntSimulator $out/bin/antsimulator
-+
-+    runHook postInstall
+@@ -40,11 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm444 -t $out/share/icons/hicolor/128x128/apps Cute{3,}DSCapture.png
    '';
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/johnBuffer/AntSimulator";
-     description = "Simple Ants simulator";
-     mainProgram = "antsimulator";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
+     description = "(3)DS capture software for Linux and Mac";
+     homepage = "https://github.com/Gotos/CuteCapture";
+-    license = licenses.asl20;
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ raphaelr ];
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = with lib.maintainers; [ raphaelr ];
    };
--}
-+})
+ })

@@ -1,39 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python313Packages.alembic: 1.14.0 -> 1.14.1
-Date: Fri, 07 Mar 2025 09:57:41 +0000
-Message-ID: <387840.patch.dfd8a6ee2574@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python313Packages.rpds-py: 0.22.3 -> 0.23.1
+Date: Fri, 07 Mar 2025 09:57:42 +0000
+Message-ID: <387840.patch.bdbdb2d3e223@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/dfd8a6ee2574054b6de26aba2edb10bc84c14f6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/bdbdb2d3e223ee2c605cb42b7b45fc2c33c59514
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/crate-py/rpds/releases/tag/v0.23.1
 ---
- pkgs/development/python-modules/alembic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rpds-py/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
-index 4cc93413c77f..41c124768b13 100644
---- a/pkgs/development/python-modules/alembic/default.nix
-+++ b/pkgs/development/python-modules/alembic/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
+index 8db7f97929bb..297f76820a11 100644
+--- a/pkgs/development/python-modules/rpds-py/default.nix
++++ b/pkgs/development/python-modules/rpds-py/default.nix
+@@ -12,19 +12,19 @@
  
  buildPythonPackage rec {
-   pname = "alembic";
--  version = "1.14.0";
-+  version = "1.14.1";
+   pname = "rpds-py";
+-  version = "0.22.3";
++  version = "0.23.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sAiStTs2QtC42+26I02/GSS2m+g6mnadWmJLAQlOMEs=";
-+    hash = "sha256-SW6IgkWlOt8UmPyrMXE6Rpxlg2+N524BOZqhw+kN0hM=";
+     pname = "rpds_py";
+     inherit version;
+-    hash = "sha256-4y/uirRdPC222hmlMjvDNiI3yLZTxwGUQUuJL9BqCA0=";
++    hash = "sha256-fzJA3PoU0ZjbokuLnLOxCMBraNRbe6vZ7vwQOP335wc=";
    };
  
-   build-system = [ setuptools ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-2skrDC80g0EKvTEeBI4t4LD7ZXb6jp2Gw+owKFrkZzc=";
++    hash = "sha256-Iq8uthR4k+NN8hCwWLBW1kLNZ0Pvwz1xMDT6zHcIPb8=";
+   };
+ 
+   nativeBuildInputs = [

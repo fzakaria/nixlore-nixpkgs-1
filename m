@@ -1,15 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] otb: 9.0.0 -> 9.1.0
-Date: Fri, 07 Mar 2025 16:53:09 +0000
-Message-ID: <387947.merged.1741366389@nixpkgs.nixlore.dev>
-In-Reply-To: <387947@nixpkgs.nixlore.dev>
-References: <387947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zls: 0.13.0 -> 0.14.0
+Date: Fri, 07 Mar 2025 16:55:46 +0000
+Message-ID: <387924.c2706948732@nixpkgs.nixlore.dev>
+In-Reply-To: <387924@nixpkgs.nixlore.dev>
+References: <387924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387947
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387924#issuecomment-2706948732
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f6d46c75c1380f80253afcbcf15bc337a950763e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 387924`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/13724658456
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- zls
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- zls
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- zls
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- zls

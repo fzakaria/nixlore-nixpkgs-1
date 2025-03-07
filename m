@@ -1,77 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python313Packages.myst-parser: 4.0.0 -> 4.0.1
-Date: Fri, 07 Mar 2025 09:57:49 +0000
-Message-ID: <387840.patch.0ce85af576db@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python313Packages.typeguard: 4.4.1 -> 4.4.2
+Date: Fri, 07 Mar 2025 09:57:50 +0000
+Message-ID: <387840.patch.6518c19f0f8f@nixpkgs.nixlore.dev>
 In-Reply-To: <387840@nixpkgs.nixlore.dev>
 References: <387840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/0ce85af576dbf0422ed0b11988380572bc154288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387840/commits/6518c19f0f8fa94e9e4da6c480fe04b8bf7f346c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://raw.githubusercontent.com/executablebooks/MyST-Parser/v4.0.1/CHANGELOG.md
+https://github.com/agronholm/typeguard/releases/tag/4.4.2
 ---
- .../python-modules/myst-parser/default.nix    | 24 +++++++------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/typeguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/myst-parser/default.nix b/pkgs/development/python-modules/myst-parser/default.nix
-index 681a73f05723..8e1ab236ac48 100644
---- a/pkgs/development/python-modules/myst-parser/default.nix
-+++ b/pkgs/development/python-modules/myst-parser/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch2,
-   flit-core,
-   pythonOlder,
-   defusedxml,
-@@ -21,8 +20,8 @@
- }:
+diff --git a/pkgs/development/python-modules/typeguard/default.nix b/pkgs/development/python-modules/typeguard/default.nix
+index 69493dca3e5b..15d06f3946cc 100644
+--- a/pkgs/development/python-modules/typeguard/default.nix
++++ b/pkgs/development/python-modules/typeguard/default.nix
+@@ -17,14 +17,14 @@
+ 
  buildPythonPackage rec {
-   pname = "myst-parser";
--  version = "4.0.0";
--  format = "pyproject";
-+  version = "4.0.1";
-+  pyproject = true;
+   pname = "typeguard";
+-  version = "4.4.1";
++  version = "4.4.2";
+   pyproject = true;
  
-   disabled = pythonOlder "3.10";
+   disabled = pythonOlder "3.8";
  
-@@ -30,17 +29,9 @@ buildPythonPackage rec {
-     owner = "executablebooks";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-QbFENC/Msc4pkEOPdDztjyl+2TXtAbMTHPJNAsUB978=";
-+    hash = "sha256-/Prauz4zuJY39EK2BmgBbH1uwjF4K38e5X5hPYwRBl0=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-DSKonQC0U7R8SYdfQrZgG5YXV1QaLh4O9Re24kITwhs=";
++    hash = "sha256-pvEGWBPjLvNlvDs/UDr4qW+d1OADOgLCjEpJg96MbEk=";
    };
  
--  patches = [
--    (fetchpatch2 {
--      # Sphinx 8.1 compat
--      url = "https://github.com/executablebooks/MyST-Parser/commit/9fe724ebf1d02fd979632d82387f802c91e0d6f6.patch";
--      hash = "sha256-KkAV9tP+dFax9KuxqkhqNlGWx6wSO6M2dWpah+GYG0E=";
--    })
--  ];
--
-   build-system = [ flit-core ];
- 
-   dependencies = [
-@@ -63,9 +54,12 @@ buildPythonPackage rec {
-   ] ++ markdown-it-py.optional-dependencies.linkify;
- 
-   disabledTests = [
--    # sphinx 7.4 compat
--    "test_amsmath"
--    # pygments 2.19 compat
-+    # sphinx 8.2 compat
-+    # https://github.com/executablebooks/MyST-Parser/issues/1030
-+    "test_sphinx_directives"
-+    "test_references_singlehtml"
-+    "test_extended_syntaxes"
-+    "test_fieldlist_extension"
-     "test_includes"
-   ];
- 
+   outputs = [

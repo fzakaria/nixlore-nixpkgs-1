@@ -1,17 +1,17 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coiled: 1.79.2 -> 1.82.0
-Date: Fri, 07 Mar 2025 09:26:05 +0000
-Message-ID: <387649.c2705950301@nixpkgs.nixlore.dev>
-In-Reply-To: <387649@nixpkgs.nixlore.dev>
-References: <387649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.28 -> 0.16.30
+Date: Fri, 07 Mar 2025 09:27:02 +0000
+Message-ID: <387784.r2666704720@nixpkgs.nixlore.dev>
+In-Reply-To: <387784@nixpkgs.nixlore.dev>
+References: <387784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387649#issuecomment-2705950301
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387784#pullrequestreview-2666704720
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah forgot, thanks bot !! 🤦 
+Approved.
 
-> @daspk04 merge not permitted (#305350): pkgs/development/python-modules/coiled/default.nix is not in pkgs/by-name/
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

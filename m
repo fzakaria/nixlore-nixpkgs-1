@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytestCheckHook: fix disabledTestPaths glob matching assertion
-Date: Fri, 07 Mar 2025 07:25:49 +0000
-Message-ID: <386491.merged.1741332349@nixpkgs.nixlore.dev>
-In-Reply-To: <386491@nixpkgs.nixlore.dev>
-References: <386491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: 2024.3 -> 2024.3.6
+Date: Fri, 07 Mar 2025 08:13:57 +0000
+Message-ID: <386114.r2666543710@nixpkgs.nixlore.dev>
+In-Reply-To: <386114@nixpkgs.nixlore.dev>
+References: <386114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386491
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386114#pullrequestreview-2666543710
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6a7fbeea8a8b1ab0fd51da2c34f9eb09ebe4d8f2.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

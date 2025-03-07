@@ -1,63 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.executing: 2.1.0 -> 2.2.0
-Date: Fri, 07 Mar 2025 16:56:53 +0000
-Message-ID: <387960.patch.0c8ffc0ed83e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.inline-snapshot: 0.19.3 -> 0.20.5
+Date: Fri, 07 Mar 2025 16:56:54 +0000
+Message-ID: <387960.patch.690bce541452@nixpkgs.nixlore.dev>
 In-Reply-To: <387960@nixpkgs.nixlore.dev>
 References: <387960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387960/commits/0c8ffc0ed83e1d66ab3d9cd0a5f505e24528df17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387960/commits/690bce541452a35c1b997906822986036644bac8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/alexmojaki/executing/compare/v2.1.0...v2.2.0
+Changelog: https://github.com/15r10nk/inline-snapshot/blob/0.20.5/CHANGELOG.md
 ---
- .../python-modules/executing/default.nix        | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/inline-snapshot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/executing/default.nix b/pkgs/development/python-modules/executing/default.nix
-index fcd5c8a8b6f3..58c766811fe1 100644
---- a/pkgs/development/python-modules/executing/default.nix
-+++ b/pkgs/development/python-modules/executing/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   pythonAtLeast,
-   pythonOlder,
- 
-@@ -19,8 +18,8 @@
+diff --git a/pkgs/development/python-modules/inline-snapshot/default.nix b/pkgs/development/python-modules/inline-snapshot/default.nix
+index 84cf1fe0faf9..03f450d6dd10 100644
+--- a/pkgs/development/python-modules/inline-snapshot/default.nix
++++ b/pkgs/development/python-modules/inline-snapshot/default.nix
+@@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "executing";
--  version = "2.1.0";
--  format = "pyproject";
-+  version = "2.2.0";
-+  pyproject = true;
+   pname = "inline-snapshot";
+-  version = "0.19.3";
++  version = "0.20.5";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -28,18 +27,10 @@ buildPythonPackage rec {
-     owner = "alexmojaki";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-epgKMPOvPdkpRp0n5A22gZ5DeXLyI60bqzLTx5JFlLk=";
-+    hash = "sha256-2BT4VTZBAJx8Gk4qTTyhSoBMjJvKzmL4PO8IfTpN+2g=";
+   disabled = pythonOlder "3.10";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     owner = "15r10nk";
+     repo = "inline-snapshot";
+     tag = version;
+-    hash = "sha256-bgzDjlcZOxS3OCv8xj7qKllaZcfJaxySXOu7OwY2EIQ=";
++    hash = "sha256-hIOavNdD2SaYuvG1rdlIkVRALjaJDfXkanrlF9TcPo0=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "python-3.12.6.patch";
--      url = "https://github.com/alexmojaki/executing/commit/3f11fdcd7a017fbdca8a3a9de23dab18d3ba2100.patch";
--      hash = "sha256-ZnTO9lT+bj4nekPx4D0DxjhJOCkZn6lDm5xdLrziB+4=";
--    })
--  ];
--
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
+   build-system = [ hatchling ];

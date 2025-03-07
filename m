@@ -1,54 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.orbax-checkpoint: 0.11.6 -> 0.11.8
-Date: Fri, 07 Mar 2025 00:17:55 +0000
-Message-ID: <387763.patch.ba8de40b2133@nixpkgs.nixlore.dev>
-In-Reply-To: <387763@nixpkgs.nixlore.dev>
-References: <387763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-{server,agent,cli} 3.1.0 -> 3.3.0
+Date: Fri, 07 Mar 2025 00:18:17 +0000
+Message-ID: <387703.c2705227278@nixpkgs.nixlore.dev>
+In-Reply-To: <387703@nixpkgs.nixlore.dev>
+References: <387703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387763/commits/ba8de40b213387e98eea3aee9187b4cb9f2d6ca1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387703#issuecomment-2705227278
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/google/orbax/compare/refs/tags/v0.11.6...v0.11.8
-
-Changelog:
-https://github.com/google/orbax/blob/v0.11.8/checkpoint/CHANGELOG.md
----
- .../python-modules/orbax-checkpoint/default.nix           | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index c6b55e5c1b86..a89d762a8ee8 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -34,20 +34,24 @@
- 
- buildPythonPackage rec {
-   pname = "orbax-checkpoint";
--  version = "0.11.6";
-+  version = "0.11.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${version}";
--    hash = "sha256-2bnm9D+ywhploTmtZ+frwf8VuTjczBVN+wqcfe3x77I=";
-+    hash = "sha256-h7SXuOhytM9ev0Q53z0UoT9/ShPVlqgFofn7j8gnehM=";
-   };
- 
-   sourceRoot = "${src.name}/checkpoint";
- 
-   build-system = [ flit-core ];
- 
-+  pythonRelaxDeps = [
-+    "jax"
-+  ];
-+
-   dependencies = [
-     absl-py
-     etils
+@ofborg build woodpecker-server woodpecker-server.passthru.tests

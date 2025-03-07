@@ -1,15 +1,31 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebot: 5.1.6 -> 5.1.7
-Date: Fri, 07 Mar 2025 21:24:07 +0000
-Message-ID: <387709.merged.1741382647@nixpkgs.nixlore.dev>
-In-Reply-To: <387709@nixpkgs.nixlore.dev>
-References: <387709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lzextras: 0.2.1 -> 0.2.5
+Date: Fri, 07 Mar 2025 21:24:09 +0000
+Message-ID: <387832.c2707488022@nixpkgs.nixlore.dev>
+In-Reply-To: <387832@nixpkgs.nixlore.dev>
+References: <387832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387709
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387832#issuecomment-2707488022
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c8c4152101cb35200bb7d51149ef36069b26399.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387832`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras

@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gitingest: 0.1.3 -> 0.1.4
-Date: Fri, 07 Mar 2025 02:47:25 +0000
-Message-ID: <387781.merged.1741315645@nixpkgs.nixlore.dev>
-In-Reply-To: <387781@nixpkgs.nixlore.dev>
-References: <387781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: init at 7.11.1.0
+Date: Fri, 07 Mar 2025 02:47:30 +0000
+Message-ID: <387750.rc1984367571@nixpkgs.nixlore.dev>
+In-Reply-To: <387750.rc1984259732@nixpkgs.nixlore.dev>
+References: <387750@nixpkgs.nixlore.dev> <387750.rc1984259732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387781
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387750#discussion_r1984367571
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2542d110ddc3a70c01467b831b10fe1b8544a165.
+> diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Pixel™ phone flashing GUI utility with features";
+> +    homepage = "https://github.com/badabing2005/PixelFlasher";
+> +    changelog = "https://github.com/badabing2005/PixelFlasher/releases";
+
+done

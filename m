@@ -1,33 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] compress-drv: passthru passthru and meta
-Date: Sat, 08 Mar 2025 20:01:36 +0000
-Message-ID: <388282.patch.2d9123a3f675@nixpkgs.nixlore.dev>
-In-Reply-To: <388282@nixpkgs.nixlore.dev>
-References: <388282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bender: init at 0.28.1
+Date: Sat, 08 Mar 2025 20:02:07 +0000
+Message-ID: <388149.rc1986144871@nixpkgs.nixlore.dev>
+In-Reply-To: <388149.rc1986037345@nixpkgs.nixlore.dev>
+References: <388149@nixpkgs.nixlore.dev> <388149.rc1986037345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388282/commits/2d9123a3f67538409ac91162ec08f2c2851baa42
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388149#discussion_r1986144871
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for for example services.nextcloud.package as otherwise
-config.services.nextcloud.package.packages would break.
----
- pkgs/build-support/compress-drv/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/be/bender/package.nix b/pkgs/by-name/be/bender/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-fV4pWSRNlXCdnpeDgg3QW8s1Ixd1LEY8qP/Pb4t5xdc=";
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ gitMinimal ];
+> +  installCheckPhase = ''
+> +    patchShebangs --build tests
+> +    BENDER="$out/bin/bender" tests/run_all.sh
 
-diff --git a/pkgs/build-support/compress-drv/default.nix b/pkgs/build-support/compress-drv/default.nix
-index beb7412ee648..47987f171892 100644
---- a/pkgs/build-support/compress-drv/default.nix
-+++ b/pkgs/build-support/compress-drv/default.nix
-@@ -80,6 +80,8 @@ runCommand "${drv.name}-compressed"
-   (
-     (lib.optionalAttrs (drv ? pname) { inherit (drv) pname; })
-     // (lib.optionalAttrs (drv ? version) { inherit (drv) version; })
-+    // (lib.optionalAttrs (drv ? passthru) { inherit (drv) passthru; })
-+    // (lib.optionalAttrs (drv ? meta) { inherit (drv) meta; })
-   )
-   ''
-     mkdir $out
+they serve different purpose 
+
+https://nixos.org/manual/nixpkgs/unstable/#ssec-check-phase
+`checkPhase` is the usual place to run tests
+
+https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-doInstallCheck
+
+is used to test that package was installed correctly
+
+from manual, there is a note that `postInstallCheck` will not run during crosscompilation
+
+as for `having to figure out the right path`, those tests already use `BENDER="cargo run--"` so it will just work during `checkPhase`
+
+also, when overriding phases you need to run pre and post phase hooks
+
+https://nixos.org/manual/nixpkgs/unstable/#sec-stdenv-phases
+
+```
+When overriding a phase, for example installPhase, it is important to start with runHook preInstall and end it with runHook postInstall, otherwise preInstall and postInstall will not be run. Even if you don’t use them directly, it is good practice to do so anyways for downstream users who would want to add a postInstall by overriding your derivation.
+```

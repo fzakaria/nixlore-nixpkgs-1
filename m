@@ -1,41 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i2pd-tools: init at 2.56.0
-Date: Sat, 08 Mar 2025 20:57:24 +0000
-Message-ID: <387286.rc1986153883@nixpkgs.nixlore.dev>
-In-Reply-To: <387286.patch.86ced763827c@nixpkgs.nixlore.dev>
-References: <387286@nixpkgs.nixlore.dev> <387286.patch.86ced763827c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] countryguess: init at 0-unstable-2025-03-04
+Date: Sat, 08 Mar 2025 20:58:52 +0000
+Message-ID: <387174.rc1986154158@nixpkgs.nixlore.dev>
+In-Reply-To: <387174.rc1986153011@nixpkgs.nixlore.dev>
+References: <387174@nixpkgs.nixlore.dev> <387174.rc1986153011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387286#discussion_r1986153883
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387174#discussion_r1986154158
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/i2/i2pd-tools/package.nix b/pkgs/by-name/i2/i2pd-tools/package.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/co/countryguess/package.nix b/pkgs/by-name/co/countryguess/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +      mv vain $out/bin
-> +      mv keyinfo $out/bin
-> +      mv regaddr $out/bin
-> +      mv regaddr_3ld $out/bin
-> +      mv regaddralias $out/bin
-> +      mv x25519 $out/bin
-> +      mv famtool $out/bin
-> +      mv autoconf $out/bin'';
+> +
+> +  dependencies = with python3Packages; [
+> +    art
+> +    colorama
+> +  ];
+> +
+> +  # upstream python file lacks shebang
+> +  prePatch = ''
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/bin
-    for bin in \
-        routerinfo keygen vain keyinfo regaddr \
-        regaddr_3ld regaddralias x25519 famtool autoconf;
-    do
-      install -Dm755 $bin -t $out/bin
-    done
-
-    runHook postInstall
-  '';
-```
+I was having difficulties getting sed to work on both MacOS and Linux as GNUsed is slightly different than BSDsed (which darwin uses).

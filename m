@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nodriver: 0.39 -> 0.40
-Date: Sat, 08 Mar 2025 22:08:57 +0000
-Message-ID: <388307.patch.2096295a6924@nixpkgs.nixlore.dev>
-In-Reply-To: <388307@nixpkgs.nixlore.dev>
-References: <388307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf2svg: 0.2.3 -> 0.2.4
+Date: Sat, 08 Mar 2025 22:09:02 +0000
+Message-ID: <388111.r2669272057@nixpkgs.nixlore.dev>
+In-Reply-To: <388111@nixpkgs.nixlore.dev>
+References: <388111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388307/commits/2096295a69243051e7d82f97250a023960a31961
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388111#pullrequestreview-2669272057
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nodriver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/nodriver/default.nix b/pkgs/development/python-modules/nodriver/default.nix
-index fe5bb3d13bfb..1854faaa870d 100644
---- a/pkgs/development/python-modules/nodriver/default.nix
-+++ b/pkgs/development/python-modules/nodriver/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "nodriver";
--  version = "0.39";
-+  version = "0.40";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-r4T3YhWHfHQWb5XI52FSaOMfYRj0xykdIB8pAD8iSO8=";
-+    hash = "sha256-lgUe2oIptqzNbKi4wECPaSHdAUu2RcEZFs7jddhcens=";
-   };
- 
-   disabled = pythonOlder "3.9";
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

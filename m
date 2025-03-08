@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neatvnc: 0.9.3 -> 0.9.4
-Date: Sat, 08 Mar 2025 21:53:20 +0000
-Message-ID: <388292.merged.1741470800@nixpkgs.nixlore.dev>
-In-Reply-To: <388292@nixpkgs.nixlore.dev>
-References: <388292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] neatvnc: 0.9.3 -> 0.9.4
+Date: Sat, 08 Mar 2025 21:53:50 +0000
+Message-ID: <388305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388292
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388305
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe4cddfa94ea29c361bc842cea4dcb921e386c7e.
+Bot-based backport to `release-24.11`, triggered by a label in #388292.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388305
+base-commit: 52e3095f6d812b91b22fb7ad0bfc1ab416453634

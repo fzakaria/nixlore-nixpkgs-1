@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] librewolf-unwrapped: restore patch application
-Date: Sat, 08 Mar 2025 23:09:36 +0000
-Message-ID: <388317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] librewolf-unwrapped: restore patch application
+Date: Sat, 08 Mar 2025 23:09:37 +0000
+Message-ID: <388317.patch.cb398b888c3d@nixpkgs.nixlore.dev>
+In-Reply-To: <388317@nixpkgs.nixlore.dev>
+References: <388317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388317/commits/cb398b888c3d4d72ae0d640813465a5797a22752
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #388153.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit de42e24c4fc0a7090f8575e609458d6998459516)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388317
-base-commit: 6c5fd35e46947de9eef2d57fbbd96a9b59a4880e
+ .../networking/browsers/librewolf/librewolf.nix             | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+index 9ca55de722c8..2e344761c57d 100644
+--- a/pkgs/applications/networking/browsers/librewolf/librewolf.nix
++++ b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+@@ -15,10 +15,8 @@ rec {
+ 
+   extraPostPatch = ''
+     while read patch_name; do
+-      if ! sed -n '/nvidia-wayland-backported-fixes-.*-Bug-1898476/p'; then
+-        echo "applying LibreWolf patch: $patch_name"
+-        patch -p1 < ${source}/$patch_name
+-      fi
++      echo "applying LibreWolf patch: $patch_name"
++      patch -p1 < ${source}/$patch_name
+     done <${source}/assets/patches.txt
+ 
+     cp -r ${source}/themes/browser .

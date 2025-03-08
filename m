@@ -1,34 +1,22 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gradle: 8.12.1 -> 8.13
-Date: Sat, 08 Mar 2025 12:17:08 +0000
-Message-ID: <388163.c2708238054@nixpkgs.nixlore.dev>
-In-Reply-To: <388163@nixpkgs.nixlore.dev>
-References: <388163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: 3.9.0 -> 4.0.0
+Date: Sat, 08 Mar 2025 12:20:53 +0000
+Message-ID: <388187.r2669127331@nixpkgs.nixlore.dev>
+In-Reply-To: <388187@nixpkgs.nixlore.dev>
+References: <388187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388163#issuecomment-2708238054
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388187#pullrequestreview-2669127331
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review, x64 Linux
+Approved.
 
-```
-1 package marked as broken and skipped:
-jextract
+Thanks for taking the initiative to update the package!
 
-1 package failed to build:
-pidginPackages.purple-signald
+The update diff LGTM.
+Basic functionality seemed to work, hopefully everything works fine.
 
-71 packages built:
--snip-
-```
-
-```
-       > signald_procmgmt.c: In function 'signald_kill_process':
-       > signald_procmgmt.c:30:5: error: implicit declaration of function 'kill' []
-       >    30 |     kill(pid, SIGTERM);
-       >       |     ^~~~
-       > make: *** [Makefile:45: signald_procmgmt.o] Error 1
-```
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

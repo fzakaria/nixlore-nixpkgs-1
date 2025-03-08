@@ -1,17 +1,17 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {bite,browsers,bws,python312Packages.bytewax}: use fetchCargoVendor
-Date: Sat, 08 Mar 2025 18:32:44 +0000
-Message-ID: <388174.r2669243042@nixpkgs.nixlore.dev>
-In-Reply-To: <388174@nixpkgs.nixlore.dev>
-References: <388174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neonmodem: init at 1.0.6
+Date: Sat, 08 Mar 2025 18:32:52 +0000
+Message-ID: <388207.r2669243067@nixpkgs.nixlore.dev>
+In-Reply-To: <388207@nixpkgs.nixlore.dev>
+References: <388207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388174#pullrequestreview-2669243042
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388207#pullrequestreview-2669243067
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

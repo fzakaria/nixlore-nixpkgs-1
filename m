@@ -1,83 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python313Packages.hier-config: init at 3.2.2
-Date: Sat, 08 Mar 2025 13:50:27 +0000
-Message-ID: <388215.patch.cad01ebfeb21@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python313Packages.scrypt: init at 0.8.27
+Date: Sat, 08 Mar 2025 13:50:28 +0000
+Message-ID: <388215.patch.e5de02b50ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <388215@nixpkgs.nixlore.dev>
 References: <388215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388215/commits/cad01ebfeb2165d6f75a7fb697c2d43092de78da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388215/commits/e5de02b50ce8c6d56e79e2cb05469af90c660b35
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to handle hierarchical configurations
+Python bindings for the scrypt key derivation function
 
-https://github.com/netdevops/hier_config
+https://github.com/holgern/py-scrypt
 ---
- .../python-modules/hier-config/default.nix    | 41 +++++++++++++++++++
+ .../python-modules/scrypt/default.nix         | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/hier-config/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scrypt/default.nix
 
-diff --git a/pkgs/development/python-modules/hier-config/default.nix b/pkgs/development/python-modules/hier-config/default.nix
+diff --git a/pkgs/development/python-modules/scrypt/default.nix b/pkgs/development/python-modules/scrypt/default.nix
 new file mode 100644
-index 000000000000..15f980e1a36e
+index 000000000000..df3ad53ff9cb
 --- /dev/null
-+++ b/pkgs/development/python-modules/hier-config/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/scrypt/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
-+  pydantic,
++  openssl,
 +  pytestCheckHook,
-+  pyyaml,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hier-config";
-+  version = "3.2.2";
++  pname = "scrypt";
++  version = "0.8.27";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "netdevops";
-+    repo = "hier_config";
++    owner = "holgern";
++    repo = "py-scrypt";
 +    tag = "v${version}";
-+    hash = "sha256-3xSxzdIxoQgJtA3CX141jP2Zl2j8Dwfplv4JYpHpCdQ=";
++    hash = "sha256-r5tXRq4VFieqw3Plx6W5imDIeGIldW1BREdm6/Kav3M=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [ pydantic ];
++  buildInputs = [ openssl ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyyaml
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "hier_config" ];
++  pythonImportsCheck = [ "scrypt" ];
 +
 +  meta = {
-+    description = "Module to handle hierarchical configurations";
-+    homepage = "https://github.com/netdevops/hier_config";
-+    changelog = "https://github.com/netdevops/hier_config/releases/tag/v${src.tag}";
-+    license = lib.licenses.mit;
++    description = "Python bindings for the scrypt key derivation function";
++    homepage = "https://github.com/holgern/py-scrypt";
++    changelog = "https://github.com/holgern/py-scrypt/releases/tag/${src.tag}";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83ea6631bbee..5db503d5a99d 100644
+index 5db503d5a99d..624906b40275 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6034,6 +6034,8 @@ self: super: with self; {
+@@ -14902,6 +14902,8 @@ self: super: with self; {
  
-   hid-parser = callPackage ../development/python-modules/hid-parser { };
+   scripttest = callPackage ../development/python-modules/scripttest { };
  
-+  hier-config = callPackage ../development/python-modules/hier-config { };
++  scrypt = callPackage ../development/python-modules/scrypt { };
 +
-   hieroglyph = callPackage ../development/python-modules/hieroglyph { };
+   scikit-survival = callPackage ../development/python-modules/scikit-survival { };
  
-   hijri-converter = callPackage ../development/python-modules/hijri-converter { };
+   scs = callPackage ../development/python-modules/scs {

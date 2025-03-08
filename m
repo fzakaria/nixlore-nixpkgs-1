@@ -1,53 +1,49 @@
-From: "wuyoli" <wuyoli@tilde.team>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] interactive-html-bom: add test
-Date: Sat, 08 Mar 2025 23:39:21 +0000
-Message-ID: <388321.patch.72f7d5131d91@nixpkgs.nixlore.dev>
-In-Reply-To: <388321@nixpkgs.nixlore.dev>
-References: <388321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.accuweather: 4.1.0 -> 4.2.0
+Date: Sat, 08 Mar 2025 23:43:26 +0000
+Message-ID: <388322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388321/commits/72f7d5131d914ca760ba5a6c3d69fd8a5e35e7f2
-X-GitHub-Login: wuyoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388322
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/interactive-html-bom/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Diff: https://github.com/bieniu/accuweather/compare/refs/tags/4.1.0...4.2.0
 
-diff --git a/pkgs/by-name/in/interactive-html-bom/package.nix b/pkgs/by-name/in/interactive-html-bom/package.nix
-index 002eca8316b1..a4eaac2c705d 100644
---- a/pkgs/by-name/in/interactive-html-bom/package.nix
-+++ b/pkgs/by-name/in/interactive-html-bom/package.nix
-@@ -1,7 +1,9 @@
- {
-   fetchFromGitHub,
-   lib,
-+  kicad,
-   python3Packages,
-+  xvfb-run,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -24,8 +26,18 @@ python3Packages.buildPythonApplication rec {
-     python3Packages.kicad
-   ];
- 
--  # has no tests
--  doCheck = false;
-+  nativeCheckInputs = [
-+    xvfb-run
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    cp ${kicad.base}/share/kicad/demos/stickhub/StickHub.kicad_pcb .
-+    HOME=$(mktemp -d) xvfb-run $out/bin/generate_interactive_bom --no-browser StickHub.kicad_pcb
-+
-+    runHook postCheck
-+  '';
- 
-   meta = {
-     description = "Interactive HTML BOM generation for KiCad, EasyEDA, Eagle, Fusion360 and Allegro PCB designer";
+Changelog: https://github.com/bieniu/accuweather/releases/tag/4.2.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388322
+base-commit: aa172ed022015fb787ca3855bde0ff5f41c1ccbc

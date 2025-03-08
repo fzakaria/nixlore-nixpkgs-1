@@ -1,19 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use fingerprint for reader `10a5:9800`
-Date: Fri, 07 Mar 2025 11:53:36 +0000
-Message-ID: <324624.c2706261791@nixpkgs.nixlore.dev>
-In-Reply-To: <324624@nixpkgs.nixlore.dev>
-References: <324624@nixpkgs.nixlore.dev>
+Subject: Re: gdc does not include gdmd
+Date: Sat, 08 Mar 2025 11:55:06 +0000
+Message-ID: <324961.closed.1741434906@nixpkgs.nixlore.dev>
+In-Reply-To: <324961@nixpkgs.nixlore.dev>
+References: <324961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324624#issuecomment-2706261791
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324961
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> with 27c6:5125 ?
-
-https://gitlab.freedesktop.org/libfprint/libfprint/-/issues/497
-
-Is it displayed as a fpc sensor after all?
+Closed.

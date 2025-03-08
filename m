@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ohme: 1.2.9 -> 1.4.0
-Date: Sat, 08 Mar 2025 08:01:51 +0000
-Message-ID: <387183.closed.1741420911@nixpkgs.nixlore.dev>
-In-Reply-To: <387183@nixpkgs.nixlore.dev>
-References: <387183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6ct: use new upstream and use CMake
+Date: Sat, 08 Mar 2025 08:03:49 +0000
+Message-ID: <387423.merged.1741421029@nixpkgs.nixlore.dev>
+In-Reply-To: <387423@nixpkgs.nixlore.dev>
+References: <387423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387183
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387423
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3f9dc9855dc85dfbdec3354f9c8b832842783a39.

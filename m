@@ -1,20 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] qt6ct: use new upstream and use CMake
-Date: Sat, 08 Mar 2025 08:04:18 +0000
-Message-ID: <388148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt6ct: switch to new upstream
+Date: Sat, 08 Mar 2025 08:04:19 +0000
+Message-ID: <388148.patch.82b195418450@nixpkgs.nixlore.dev>
+In-Reply-To: <388148@nixpkgs.nixlore.dev>
+References: <388148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388148/commits/82b195418450ffe8af980447700961240c4355b8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #387423.
+As pointed out in https://github.com/NixOS/nixpkgs/pull/384376#issuecomment-2701697975 the new upstream is hosted on opencode.net
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 671e390c61253554c31fc95bfb43226d50f33987)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388148
-base-commit: 6c3fe6a272faccd169fd3655e64ec11fba26b6fb
+ pkgs/tools/misc/qt6ct/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/qt6ct/default.nix b/pkgs/tools/misc/qt6ct/default.nix
+index a6495283da19..0d025a2d8e27 100644
+--- a/pkgs/tools/misc/qt6ct/default.nix
++++ b/pkgs/tools/misc/qt6ct/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitHub,
++  fetchFromGitLab,
+   qtbase,
+   qtsvg,
+   qtwayland,
+@@ -14,11 +14,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "qt6ct";
+   version = "0.10";
+ 
+-  src = fetchFromGitHub {
+-    owner = "ilya-fedin";
++  src = fetchFromGitLab {
++    domain = "www.opencode.net";
++    owner = "trialuser";
+     repo = "qt6ct";
+     tag = finalAttrs.version;
+-    hash = "sha256-ePY+BEpEcAq11+pUMjQ4XG358x3bXFQWwI1UAi+KmLo=";
++    hash = "sha256-o2k/b4AGiblS1CkNInqNrlpM1Y7pydIJzEVgVd3ao50=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -41,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Qt6 Configuration Tool";
+-    homepage = "https://github.com/ilya-fedin/qt6ct";
++    homepage = "https://www.opencode.net/trialuser/qt6ct";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [

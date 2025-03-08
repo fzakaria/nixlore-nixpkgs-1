@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kagehisa" <kagehisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] usbip-ssh: init at 0-unstable-2024-10-09
-Date: Sat, 08 Mar 2025 21:42:53 +0000
-Message-ID: <374864.rc1986160647@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 21:52:56 +0000
+Message-ID: <374864.rc1986161922@nixpkgs.nixlore.dev>
 In-Reply-To: <374864.rc1974427451@nixpkgs.nixlore.dev>
 References: <374864@nixpkgs.nixlore.dev> <374864.rc1974427451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374864#discussion_r1986160647
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374864#discussion_r1986161922
+X-GitHub-Login: kagehisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    perl
 > +    openssh
 
-For that you don't need buildInputs. That works without setting it.
+Ok, thanks for your patience! I removed everything except perl from `buildInputs`. Tested it and it works fine.

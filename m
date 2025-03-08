@@ -1,17 +1,15 @@
-From: "marvin-tr-81" <marvin-tr-81@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-staging: 0.81.1 -> 0.82.0
-Date: Wed, 05 Mar 2025 18:13:10 +0000
-Message-ID: <352069.c2701712632@nixpkgs.nixlore.dev>
-In-Reply-To: <352069@nixpkgs.nixlore.dev>
-References: <352069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules: Add security.pki.caBundle option and make all services use it for CA bundles
+Date: Sat, 08 Mar 2025 08:41:08 +0000
+Message-ID: <352244.merged.1741423268@nixpkgs.nixlore.dev>
+In-Reply-To: <352244@nixpkgs.nixlore.dev>
+References: <352244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352069#issuecomment-2701712632
-X-GitHub-Login: marvin-tr-81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352244
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've been really busy with university the last while, and will continue to be till at least the summer. So feel free to pick up where I left off.
-
-Wish I could. Good luck with your studies.
+Merged into master as 1a4575f9dbe76482f2a85f496c2aa3a7cd50b759.

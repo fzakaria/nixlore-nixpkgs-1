@@ -1,55 +1,219 @@
-From: "souxd" <souxd@users.noreply.github.com>
+From: "souxd" <souxd@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] odamex: 0.9.5 -> 11.0.0
-Date: Sat, 08 Mar 2025 00:36:32 +0000
-Message-ID: <388093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] odamex: 0.9.5 -> 11.0.0 new file: pkgs/by-name/od/odamex/package.nix deleted: pkgs/games/doom-ports/odamex/default.nix modified: pkgs/top-level/all-packages.nix
+Date: Sat, 08 Mar 2025 00:36:33 +0000
+Message-ID: <388093.patch.83df794487b2@nixpkgs.nixlore.dev>
+In-Reply-To: <388093@nixpkgs.nixlore.dev>
+References: <388093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388093/commits/83df794487b2bbd6c5c967b70ef8c99a07286d8e
 X-GitHub-Login: souxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-	new file:   pkgs/by-name/od/odamex/package.nix
-	deleted:    pkgs/games/doom-ports/odamex/default.nix
-	modified:   pkgs/top-level/all-packages.nix
-
-draft, waiting for https://github.com/NixOS/nixpkgs/pull/388088 and https://github.com/NixOS/nixpkgs/pull/387838 to be merged
-
-should also fix https://github.com/NixOS/nixpkgs/issues/330272
-
-changelog: https://github.com/odamex/odamex/releases/tag/11.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/od/odamex/package.nix       | 118 +++++++++++++++++++++++
+ pkgs/games/doom-ports/odamex/default.nix |  54 -----------
+ pkgs/top-level/all-packages.nix          |   2 -
+ 3 files changed, 118 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/od/odamex/package.nix
+ delete mode 100644 pkgs/games/doom-ports/odamex/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388093
-base-commit: cb26667f94d3d1163ba0e0e1b9cf9881290a7731
+diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
+new file mode 100644
+index 000000000000..e62012345abd
+--- /dev/null
++++ b/pkgs/by-name/od/odamex/package.nix
+@@ -0,0 +1,118 @@
++  {
++    callPackage,
++    lib,
++    stdenv,
++    fetchFromGitHub,
++    cmake,
++    pcre2,
++
++    jsoncpp,
++    portmidi,
++    zlib,
++    curl,
++    libpng,
++    pkg-config,
++    makeWrapper,
++    SDL2,
++    wxGTK32,
++    miniupnpc,
++    enableUPnP ? true,
++    enablePortmini ? true,
++    makeDesktopItem,
++    copyDesktopItems,
++
++  }:
++
++  let
++  deutex = callPackage ./deutex.nix {};
++  SDL2_mixer_fix = callPackage ./SDL2_mixer.nix {};
++  in
++  stdenv.mkDerivation rec {
++    pname = "odamex";
++    version = "11.0.0";
++
++    src = fetchFromGitHub {
++      owner = "odamex";
++      repo = "odamex";
++      rev = version;
++      hash = "sha256-vJyrz5qZKQRQW4F7gZ9Fs5tYnxfBfw33kCHZNnqKZT8=";
++      fetchSubmodules = true;
++    };
++
++    nativeBuildInputs = [
++      pkg-config
++      makeWrapper
++      cmake
++      copyDesktopItems
++    ];
++
++    cmakeFlags = [
++      "-DCMAKE_BUILD_TYPE=Release"
++    ];
++
++    buildInputs = [
++      deutex
++      SDL2
++      SDL2_mixer_fix
++      wxGTK32
++      zlib
++      curl
++      pcre2
++      jsoncpp
++
++      libpng
++    ] ++ lib.optionals enableUPnP [ miniupnpc ] ++ lib.optionals enablePortmini [ portmidi ];
++
++    desktopItems = [
++      (makeDesktopItem {
++        name = "odalaunch";
++        desktopName = "Odalaunch";
++        exec = "odalaunch";
++        icon = "odalaunch";
++        type = "Application";
++        comment = "Server Browser for Odamex";
++        categories = [
++          "Game"
++          "ActionGame"
++        ];
++      })
++
++      (makeDesktopItem {
++        name = "odamex";
++        desktopName = "Odamex";
++        exec = "odamex -waddir /usr/share/doom"; # TODO replace in after phase
++        icon = "odamex";
++        type = "Application";
++        comment = "A Doom multiplayer game engine";
++        categories = [
++          "Game"
++          "ActionGame"
++        ];
++      })
++
++      (makeDesktopItem {
++        desktopName = "Odamex server";
++        name = "odasrv";
++        exec = "odasrv";
++        icon = "odasrv";
++        type = "Application";
++        terminal = true;
++        comment = "Run an Odamex game server";
++        categories = [
++          "Network"
++
++        ];
++      })
++
++    ];
++
++    meta = {
++      description = "Odamex - Online Multiplayer Doom port with a strong focus on the original gameplay while providing a breadth of enhancements";
++      homepage = "https://github.com/odamex/odamex";
++      changelog = "https://github.com/odamex/odamex/blob/${version}/CHANGELOG";
++      license = lib.licenses.gpl2Only;
++      maintainers = with lib.maintainers; [ ];
++      mainProgram = "odamex";
++      platforms = lib.platforms.all;
++    };
++  }
+diff --git a/pkgs/games/doom-ports/odamex/default.nix b/pkgs/games/doom-ports/odamex/default.nix
+deleted file mode 100644
+index fb3b9a2fda4f..000000000000
+--- a/pkgs/games/doom-ports/odamex/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, cmake
+-, pkg-config
+-, makeWrapper
+-, SDL
+-, SDL_mixer
+-, SDL_net
+-, wxGTK32
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "odamex";
+-  version = "0.9.5";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${pname}-src-${version}.tar.bz2";
+-    sha256 = "sha256-WBqO5fWzemw1kYlY192v0nnZkbIEVuWmjWYMy+1ODPQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [
+-    SDL
+-    SDL_mixer
+-    SDL_net
+-    wxGTK32
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-  '' + (if stdenv.isDarwin then ''
+-    mkdir -p $out/{Applications,bin}
+-    mv odalaunch/odalaunch.app $out/Applications
+-    makeWrapper $out/{Applications/odalaunch.app/Contents/MacOS,bin}/odalaunch
+-  '' else ''
+-    make install
+-  '') + ''
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    homepage = "http://odamex.net/";
+-    description = "Client/server port for playing old-school Doom online";
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.unix;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5b57eaa779bd..a7f45d7a9d93 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35473,8 +35473,6 @@ with pkgs;
+ 
+   gzdoom = callPackage ../games/doom-ports/gzdoom { };
+ 
+-  odamex = callPackage ../games/doom-ports/odamex { };
+-
+   prboom-plus = callPackage ../games/doom-ports/prboom-plus { };
+ 
+   rbdoom-3-bfg = callPackage ../games/doom-ports/rbdoom-3-bfg { };

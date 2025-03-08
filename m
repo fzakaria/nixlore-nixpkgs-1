@@ -1,49 +1,248 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "ruro" <ruro.ruro@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.tensorrt: remove old extension.nix
-Date: Sat, 08 Mar 2025 15:16:09 +0000
-Message-ID: <388234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.tensorrt: remove old extension.nix
+Date: Sat, 08 Mar 2025 15:16:10 +0000
+Message-ID: <388234.patch.9833fa8dbd31@nixpkgs.nixlore.dev>
+In-Reply-To: <388234@nixpkgs.nixlore.dev>
+References: <388234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388234/commits/9833fa8dbd3174fe99378c4c877f6976515aae61
 X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed on matrix with @ConnorBaker. All the files in `pkgs/development/libraries/science/math/tensorrt` were supposed to be migrated to `pkgs/development/cuda-modules/tensorrt` back in 8e800cedaf24f5ad9717463b809b0beef7677000 / #256324, but it looks like `tensorrt/extension.nix` was accidentally missed.
-
-I don't think it is currently used anywhere in nixpkgs, so it **should** be safe to remove.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/math/tensorrt/extension.nix       | 223 ------------------
+ 1 file changed, 223 deletions(-)
+ delete mode 100644 pkgs/development/libraries/science/math/tensorrt/extension.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388234
-base-commit: e9b255a8c4b9df882fdbcddb45ec59866a4a8e7c
+diff --git a/pkgs/development/libraries/science/math/tensorrt/extension.nix b/pkgs/development/libraries/science/math/tensorrt/extension.nix
+deleted file mode 100644
+index 19bf7e086d2a..000000000000
+--- a/pkgs/development/libraries/science/math/tensorrt/extension.nix
++++ /dev/null
+@@ -1,223 +0,0 @@
+-final: prev:
+-let
+-
+-  inherit (final) callPackage;
+-  inherit (prev)
+-    cudatoolkit
+-    cudaVersion
+-    lib
+-    pkgs
+-    ;
+-
+-  ### TensorRT
+-
+-  buildTensorRTPackage = args: callPackage ./generic.nix { } args;
+-
+-  toUnderscore = str: lib.replaceStrings [ "." ] [ "_" ] str;
+-
+-  majorMinorPatch = str: lib.concatStringsSep "." (lib.take 3 (lib.splitVersion str));
+-
+-  tensorRTPackages =
+-    let
+-      # Check whether a file is supported for our cuda version
+-      isSupported = fileData: lib.elem cudaVersion fileData.supportedCudaVersions;
+-      # Return the first file that is supported. In practice there should only ever be one anyway.
+-      supportedFile = files: lib.findFirst isSupported null files;
+-
+-      # Compute versioned attribute name to be used in this package set
+-      computeName = version: "tensorrt_${toUnderscore version}";
+-
+-      # Supported versions with versions as keys and file as value
+-      supportedVersions =
+-        lib.recursiveUpdate
+-          {
+-            tensorrt = {
+-              enable = false;
+-              fileVersionCuda = null;
+-              fileVersionCudnn = null;
+-              fullVersion = "0.0.0";
+-              sha256 = null;
+-              tarball = null;
+-              supportedCudaVersions = [ ];
+-            };
+-          }
+-          (
+-            lib.mapAttrs' (version: attrs: lib.nameValuePair (computeName version) attrs) (
+-              lib.filterAttrs (version: file: file != null) (
+-                lib.mapAttrs (version: files: supportedFile files) tensorRTVersions
+-              )
+-            )
+-          );
+-
+-      # Add all supported builds as attributes
+-      allBuilds = lib.mapAttrs (
+-        name: file: buildTensorRTPackage (lib.removeAttrs file [ "fileVersionCuda" ])
+-      ) supportedVersions;
+-
+-      # Set the default attributes, e.g. tensorrt = tensorrt_8_4;
+-      defaultName = computeName tensorRTDefaultVersion;
+-      defaultBuild = lib.optionalAttrs (allBuilds ? ${defaultName}) {
+-        tensorrt = allBuilds.${computeName tensorRTDefaultVersion};
+-      };
+-    in
+-    {
+-      inherit buildTensorRTPackage;
+-    }
+-    // allBuilds
+-    // defaultBuild;
+-
+-  tarballURL =
+-    {
+-      fullVersion,
+-      fileVersionCuda,
+-      fileVersionCudnn ? null,
+-    }:
+-    "TensorRT-${fullVersion}.Linux.x86_64-gnu.cuda-${fileVersionCuda}"
+-    + lib.optionalString (fileVersionCudnn != null) ".cudnn${fileVersionCudnn}"
+-    + ".tar.gz";
+-
+-  tensorRTVersions = {
+-    "8.6.1" = [
+-      rec {
+-        fileVersionCuda = "12.0";
+-        fullVersion = "8.6.1.6";
+-        sha256 = "sha256-D4FXpfxTKZQ7M4uJNZE3M1CvqQyoEjnNrddYDNHrolQ=";
+-        tarball = tarballURL { inherit fileVersionCuda fullVersion; };
+-        supportedCudaVersions = [
+-          "12.0"
+-          "12.1"
+-        ];
+-      }
+-    ];
+-    "8.5.3" = [
+-      rec {
+-        fileVersionCuda = "11.8";
+-        fileVersionCudnn = "8.6";
+-        fullVersion = "8.5.3.1";
+-        sha256 = "sha256-BNeuOYvPTUAfGxI0DVsNrX6Z/FAB28+SE0ptuGu7YDY=";
+-        tarball = tarballURL { inherit fileVersionCuda fileVersionCudnn fullVersion; };
+-        supportedCudaVersions = [
+-          "11.0"
+-          "11.1"
+-          "11.2"
+-          "11.3"
+-          "11.4"
+-          "11.5"
+-          "11.6"
+-          "11.7"
+-          "11.8"
+-        ];
+-      }
+-      rec {
+-        fileVersionCuda = "10.2";
+-        fileVersionCudnn = "8.6";
+-        fullVersion = "8.5.3.1";
+-        sha256 = "sha256-WCt6yfOmFbrjqdYCj6AE2+s2uFpISwk6urP+2I0BnGQ=";
+-        tarball = tarballURL { inherit fileVersionCuda fileVersionCudnn fullVersion; };
+-        supportedCudaVersions = [ "10.2" ];
+-      }
+-    ];
+-    "8.5.2" = [
+-      rec {
+-        fileVersionCuda = "11.8";
+-        fileVersionCudnn = "8.6";
+-        fullVersion = "8.5.2.2";
+-        sha256 = "sha256-Ov5irNS/JETpEz01FIFNMs9YVmjGHL7lSXmDpgCdgao=";
+-        tarball = tarballURL { inherit fileVersionCuda fileVersionCudnn fullVersion; };
+-        supportedCudaVersions = [
+-          "11.0"
+-          "11.1"
+-          "11.2"
+-          "11.3"
+-          "11.4"
+-          "11.5"
+-          "11.6"
+-          "11.7"
+-          "11.8"
+-        ];
+-      }
+-      rec {
+-        fileVersionCuda = "10.2";
+-        fileVersionCudnn = "8.6";
+-        fullVersion = "8.5.2.2";
+-        sha256 = "sha256-UruwQShYcHLY5d81lKNG7XaoUsZr245c+PUpUN6pC5E=";
+-        tarball = tarballURL { inherit fileVersionCuda fileVersionCudnn fullVersion; };
+-        supportedCudaVersions = [ "10.2" ];
+-      }
+-    ];
+-    "8.5.1" = [
+-      rec {
+-        fileVersionCuda = "11.8";
+-        fileVersionCudnn = "8.6";
+-        fullVersion = "8.5.1.7";
+-        sha256 = "sha256-Ocx/B3BX0TY3lOj/UcTPIaXb7M8RFrACC6Da4PMGMHY=";
+-        tarball = tarballURL { inherit fileVersionCuda fileVersionCudnn fullVersion; };
+-        supportedCudaVersions = [
+-          "11.0"
+-          "11.1"
+-          "11.2"
+-          "11.3"
+-          "11.4"
+-          "11.5"
+-          "11.6"
+-          "11.7"
+-          "11.8"
+-        ];
+-      }
+-      rec {
+-        fileVersionCuda = "10.2";
+-        fileVersionCudnn = "8.6";
+-        fullVersion = "8.5.1.7";
+-        sha256 = "sha256-CcFGJhw7nFdPnSYYSxcto2MHK3F84nLQlJYjdIw8dPM=";
+-        tarball = tarballURL { inherit fileVersionCuda fileVersionCudnn fullVersion; };
+-        supportedCudaVersions = [ "10.2" ];
+-      }
+-    ];
+-    "8.4.0" = [
+-      rec {
+-        fileVersionCuda = "11.6";
+-        fileVersionCudnn = "8.3";
+-        fullVersion = "8.4.0.6";
+-        sha256 = "sha256-DNgHHXF/G4cK2nnOWImrPXAkOcNW6Wy+8j0LRpAH/LQ=";
+-        tarball = tarballURL { inherit fileVersionCuda fileVersionCudnn fullVersion; };
+-        supportedCudaVersions = [
+-          "11.0"
+-          "11.1"
+-          "11.2"
+-          "11.3"
+-          "11.4"
+-          "11.5"
+-          "11.6"
+-        ];
+-      }
+-      rec {
+-        fileVersionCuda = "10.2";
+-        fileVersionCudnn = "8.3";
+-        fullVersion = "8.4.0.6";
+-        sha256 = "sha256-aCzH0ZI6BrJ0v+e5Bnm7b8mNltA7NNuIa8qRKzAQv+I=";
+-        tarball = tarballURL { inherit fileVersionCuda fileVersionCudnn fullVersion; };
+-        supportedCudaVersions = [ "10.2" ];
+-      }
+-    ];
+-  };
+-
+-  # Default attributes
+-  tensorRTDefaultVersion =
+-    {
+-      "10.2" = "8.4.0";
+-      "11.0" = "8.4.0";
+-      "11.1" = "8.4.0";
+-      "11.2" = "8.4.0";
+-      "11.3" = "8.4.0";
+-      "11.4" = "8.4.0";
+-      "11.5" = "8.4.0";
+-      "11.6" = "8.4.0";
+-      "11.7" = "8.5.3";
+-      "11.8" = "8.5.3";
+-      "12.0" = "8.6.1";
+-      "12.1" = "8.6.1";
+-    }
+-    .${cudaVersion} or "8.4.0";
+-
+-in
+-tensorRTPackages

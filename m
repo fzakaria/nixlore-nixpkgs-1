@@ -1,41 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] konstraint: 0.40.0 -> 0.41.0
-Date: Sat, 08 Mar 2025 17:59:39 +0000
-Message-ID: <388256.patch.709055fb7016@nixpkgs.nixlore.dev>
-In-Reply-To: <388256@nixpkgs.nixlore.dev>
-References: <388256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] git-wait: init at 0.4.0-unstable-2024-12-01
+Date: Sat, 08 Mar 2025 17:59:43 +0000
+Message-ID: <388257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388256/commits/709055fb7016c3d2c524e4d33810f5a0b9befffe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388257
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/konstraint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #379574.
 
-diff --git a/pkgs/by-name/ko/konstraint/package.nix b/pkgs/by-name/ko/konstraint/package.nix
-index 7dbd94af18c7..dc23321f593f 100644
---- a/pkgs/by-name/ko/konstraint/package.nix
-+++ b/pkgs/by-name/ko/konstraint/package.nix
-@@ -7,15 +7,15 @@
- 
- buildGoModule rec {
-   pname = "konstraint";
--  version = "0.40.0";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "plexsystems";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xSDJ9UaAYjsyEy+VGOQNrJSYh+Fulp+vDnXxPjRSotk=";
-+    sha256 = "sha256-45zCzjzbKYLsLxmo7yGbbyeYP1WyULD9d+nnNLP9Zzo=";
-   };
--  vendorHash = "sha256-pb34eqOmGBdYMRw8mIP4upnKEhevxoCkPVnH9E7W2Q8=";
-+  vendorHash = "sha256-ZPK3+x0GOMs2RXxIs90BvEg25lb/j11J9zECaMHg4zY=";
- 
-   # Exclude go within .github folder
-   excludedPackages = ".github";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388257
+base-commit: 52e3095f6d812b91b22fb7ad0bfc1ab416453634

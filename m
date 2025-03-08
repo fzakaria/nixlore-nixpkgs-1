@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: 10.5.2 -> 10.6.1
-Date: Sat, 08 Mar 2025 08:03:33 +0000
-Message-ID: <387640.c2708127390@nixpkgs.nixlore.dev>
-In-Reply-To: <387640@nixpkgs.nixlore.dev>
-References: <387640@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: SDL2 (2.32.0)
+Date: Sat, 08 Mar 2025 08:05:51 +0000
+Message-ID: <387783.c2708129597@nixpkgs.nixlore.dev>
+In-Reply-To: <387783@nixpkgs.nixlore.dev>
+References: <387783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387640#issuecomment-2708127390
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387783#issuecomment-2708129597
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-387640-to-release-24.11 origin/release-24.11
-cd .worktree/backport-387640-to-release-24.11
-git switch --create backport-387640-to-release-24.11
-git cherry-pick -x 198e7a50f062b1c5d13ce56c2d275f53cc8f8026
-```
+This seems to be fixed with https://github.com/NixOS/nixpkgs/commit/8efa6b714a4c3faa1fec31420c14ee479dda7f8e.

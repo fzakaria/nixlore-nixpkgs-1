@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmbootstrap: 3.2.0 -> 3.3.1
-Date: Sat, 08 Mar 2025 13:05:16 +0000
-Message-ID: <387591.c2708271910@nixpkgs.nixlore.dev>
-In-Reply-To: <387591@nixpkgs.nixlore.dev>
-References: <387591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.atopile: init at 0.2.69
+Date: Sat, 08 Mar 2025 13:15:21 +0000
+Message-ID: <387962.r2669166982@nixpkgs.nixlore.dev>
+In-Reply-To: <387962@nixpkgs.nixlore.dev>
+References: <387962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387591#issuecomment-2708271910
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387962#pullrequestreview-2669166982
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

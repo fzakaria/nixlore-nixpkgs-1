@@ -1,30 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202611302204 -> 202612112204
-Date: Sat, 12 Dec 2026 07:32:57 +0000
-Message-ID: <601140.c7647342712@nixpkgs.nixlore.dev>
-In-Reply-To: <601140@nixpkgs.nixlore.dev>
-References: <601140@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gnutls: reduce leancrypto's closure impact
+Date: Sat, 08 Mar 2025 00:32:12 +0000
+Message-ID: <388091.patch.85b7dcd898b6@nixpkgs.nixlore.dev>
+In-Reply-To: <388091@nixpkgs.nixlore.dev>
+References: <388091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601140#issuecomment-7647342712
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091/commits/85b7dcd898b611b371f2509f22f7e90084775423
+X-GitHub-Login: sgvictorino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250308003212.rQG9LEPrY8AlDX3d2uBSepa3Ea8R8IN7hCThZLRyS18@z>
 
-@nix-julia wants to merge this PR.
+Now the impact on the full runtime closure
+is ~0.7 MiB instead of dozens of MiB.
+---
+ pkgs/by-name/gn/gnutls/package.nix     | 5 +++++
+ pkgs/by-name/le/leancrypto/package.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nix-julia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: nix-julia is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+index 3dc147aeb404..fb503859d72e 100644
+--- a/pkgs/by-name/gn/gnutls/package.nix
++++ b/pkgs/by-name/gn/gnutls/package.nix
+@@ -181,6 +181,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   propagatedBuildInputs = [ nettle ];
+ 
++  # We use static linking, as it leads to smaller runtime closure in a simple way.
++  # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
++  # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
++  disallowedReferences = lib.optional withLeancrypto leancrypto;
++
+   strictDeps = true;
+ 
+   inherit doCheck;
+diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
+index 035184be4a93..0e15db46acf2 100644
+--- a/pkgs/by-name/le/leancrypto/package.nix
++++ b/pkgs/by-name/le/leancrypto/package.nix
+@@ -57,6 +57,11 @@ stdenv.mkDerivation rec {
+ 
+   __structuredAttrs = true;
+ 
++  # Force static linking to optimize closure; see gnutls.
++  postInstall = ''
++    rm "$out"/lib/*.so*
++  '';
++
+   meta = {
+     homepage = "https://leancrypto.org/";
+     description = "Lean cryptographic library usable for bare-metal environments";

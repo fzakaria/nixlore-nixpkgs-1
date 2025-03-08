@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: patch curl version checks
-Date: Sat, 08 Mar 2025 10:28:23 +0000
-Message-ID: <374850.c2708192275@nixpkgs.nixlore.dev>
-In-Reply-To: <374850@nixpkgs.nixlore.dev>
-References: <374850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbip-ssh: init at 0-unstable-2024-10-09
+Date: Sat, 08 Mar 2025 21:42:53 +0000
+Message-ID: <374864.rc1986160647@nixpkgs.nixlore.dev>
+In-Reply-To: <374864.rc1974427451@nixpkgs.nixlore.dev>
+References: <374864@nixpkgs.nixlore.dev> <374864.rc1974427451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374850#issuecomment-2708192275
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374864#discussion_r1986160647
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/us/usbip-ssh/package.nix b/pkgs/by-name/us/usbip-ssh/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    repo = "usbip-ssh";
+> +    rev = "1b38f2d7854048bf6129ffe992f3c9caa630e377";
+> +    hash = "sha256-3kGGMlIMTXnBVLgsZijc0yLbyaZZSDf7lr46mg0viWw=";
+> +  };
+> +
+> +  buildInputs = [
+> +    perl
+> +    openssh
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-374850-to-release-24.11 origin/release-24.11
-cd .worktree/backport-374850-to-release-24.11
-git switch --create backport-374850-to-release-24.11
-git cherry-pick -x 705289bf705f5edb1d1065e1a98227cb401c1983
-```
+For that you don't need buildInputs. That works without setting it.

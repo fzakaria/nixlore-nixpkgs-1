@@ -1,148 +1,45 @@
-From: "osbm" <osmanfbayram@gmail.com>
+From: "SirBerg" <SirBerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ultralytics: init at 8.3.85
-Date: Sat, 08 Mar 2025 14:41:13 +0000
-Message-ID: <388227.patch.dce3fd5c4f9f@nixpkgs.nixlore.dev>
-In-Reply-To: <388227@nixpkgs.nixlore.dev>
-References: <388227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] volanta: 1.10.10 -> 1.10.11
+Date: Sat, 08 Mar 2025 14:44:32 +0000
+Message-ID: <388228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388227/commits/dce3fd5c4f9f6b885ceaa029735845da79f40f1e
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388228
+X-GitHub-Login: SirBerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ultralytics/default.nix    | 109 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 111 insertions(+)
- create mode 100644 pkgs/development/python-modules/ultralytics/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
-new file mode 100644
-index 000000000000..ba94ae528ac3
---- /dev/null
-+++ b/pkgs/development/python-modules/ultralytics/default.nix
-@@ -0,0 +1,109 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  scipy,
-+  matplotlib,
-+  opencv-python,
-+  pillow,
-+  pyyaml,
-+  requests,
-+  torch,
-+  torchvision,
-+  tqdm,
-+  psutil,
-+  py-cpuinfo,
-+  pandas,
-+  seaborn,
-+  ultralytics-thop,
-+
-+  # tests
-+  pytestCheckHook,
-+  onnx,
-+  onnxruntime,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ultralytics";
-+  version = "8.3.85";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ultralytics";
-+    repo = "ultralytics";
-+    tag = "v${version}";
-+    hash = "sha256-4EiTiy4SNinNwIUvqbckaA/5YRcv6io8ssTAhwDVgsM=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "numpy>=1.23.0,<=2.1.1" "numpy"
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    scipy
-+    matplotlib
-+    opencv-python
-+    pillow
-+    pyyaml
-+    requests
-+    scipy
-+    torch
-+    torchvision
-+    tqdm
-+    psutil
-+    py-cpuinfo
-+    pandas
-+    seaborn
-+    ultralytics-thop
-+  ];
-+
-+  pythonImportsCheck = [ "ultralytics" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    onnx
-+    onnxruntime
-+  ];
-+
-+  # rest of the tests require internet access
-+  pytestFlagsArray = [ "tests/test_python.py" ];
-+
-+  disabledTests = [
-+    # also remove the individual tests that require internet
-+    "test_model_methods"
-+    "test_predict_txt"
-+    "test_predict_img"
-+    "test_predict_visualize"
-+    "test_predict_grey_and_4ch"
-+    "test_val"
-+    "test_train_scratch"
-+    "test_train_pretrained"
-+    "test_all_model_yamls"
-+    "test_workflow"
-+    "test_predict_callback_and_setup"
-+    "test_results"
-+    "test_labels_and_crops"
-+    "test_data_annotator"
-+    "test_model_embeddings"
-+    "test_yolov10"
-+    "test_utils_torchutils"
-+    "test_yolo_world"
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/ultralytics/ultralytics";
-+    changelog = "https://github.com/ultralytics/ultralytics/releases/tag/v${version}";
-+    description = "Train YOLO models for computer vision tasks";
-+    mainProgram = "yolo";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ osbm ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 48be133d6db3..04bccb8ceec4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17934,6 +17934,8 @@ self: super: with self; {
- 
-   ultraheat-api = callPackage ../development/python-modules/ultraheat-api { };
- 
-+  ultralytics = callPackage ../development/python-modules/ultralytics { };
-+
-   ultralytics-thop = callPackage ../development/python-modules/ultralytics-thop { };
- 
-   umalqurra = callPackage ../development/python-modules/umalqurra { };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388228
+base-commit: e9b255a8c4b9df882fdbcddb45ec59866a4a8e7c

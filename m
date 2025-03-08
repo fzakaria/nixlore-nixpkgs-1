@@ -1,27 +1,39 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Sat, 08 Mar 2025 21:43:46 +0000
-Message-ID: <380731.rc1986160736@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.rc1985768885@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.rc1985768885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: 0.6.10 -> 0.6.11
+Date: Sat, 08 Mar 2025 23:27:10 +0000
+Message-ID: <381052.c2708534338@nixpkgs.nixlore.dev>
+In-Reply-To: <381052@nixpkgs.nixlore.dev>
+References: <381052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r1986160736
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381052#issuecomment-2708534338
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +  meta.maintainers = with lib.maintainers; [ BonusPlay ];
-> +
-> +  options.services.beszel.agent = {
-> +    enable = lib.mkEnableOption "beszel agent";
-> +
-> +    package = lib.mkPackageOption pkgs "beszel" { };
-> +
-> +    user = lib.mkOption {
+## `nixpkgs-review` result
 
-I think you're right in this case. It helps when something is config file (loaded during runtime) and not env file. Applied suggestion :+1:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381052`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- trunk-recorder
+
+  :white_check_mark: 10 packages built:
+
+- castxml
+- gnuradio
+- gnuradioPackages.lora_sdr
+- gnuradioPackages.lora_sdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- python312Packages.pygccxml
+- python312Packages.pygccxml.dist
+- python313Packages.pygccxml
+- python313Packages.pygccxml.dist

@@ -1,20 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] syn2mas: 0.13.0 -> 0.14.0
-Date: Sat, 08 Mar 2025 18:25:25 +0000
-Message-ID: <388264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syn2mas: 0.13.0 -> 0.14.0
+Date: Sat, 08 Mar 2025 18:25:26 +0000
+Message-ID: <388264.patch.65956b234273@nixpkgs.nixlore.dev>
+In-Reply-To: <388264@nixpkgs.nixlore.dev>
+References: <388264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388264/commits/65956b234273ef1763b8d25d6c213e78c8d22e31
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #383396.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 69ff4131e14d21bb6b894a969e9bc8da4d5902a3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388264
-base-commit: 52e3095f6d812b91b22fb7ad0bfc1ab416453634
+ pkgs/by-name/sy/syn2mas/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sy/syn2mas/package.nix b/pkgs/by-name/sy/syn2mas/package.nix
+index 5a34dacab26e..e38573bc1dd1 100644
+--- a/pkgs/by-name/sy/syn2mas/package.nix
++++ b/pkgs/by-name/sy/syn2mas/package.nix
+@@ -6,18 +6,18 @@
+ 
+ buildNpmPackage rec {
+   pname = "syn2mas";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "matrix-authentication-service";
+     rev = "v${version}";
+-    hash = "sha256-rFex6stw++xNrcCYnYn3N0HrUQd91DAw9QU0R2MUzyQ=";
++    hash = "sha256-k+om7LfHcVr5ugJAXicFIcz2CNGGEzVb+O8uXdVukpE=";
+   };
+ 
+   sourceRoot = "${src.name}/tools/syn2mas";
+ 
+-  npmDepsHash = "sha256-liwFM3HkZtZTJmaqF/7WvYxf2EKgjNF5xCHP/OxFK/k=";
++  npmDepsHash = "sha256-n/YkWm4JoXAY6smULQNQDTHGtYkPBXsxfo3BU05zIbA=";
+ 
+   dontBuild = true;
+ 

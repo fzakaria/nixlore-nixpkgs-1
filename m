@@ -1,15 +1,15 @@
-From: "pdelbarba" <pdelbarba@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD v1.0.0 fails to start - segmentation fault
-Date: Fri, 07 Mar 2025 16:23:13 +0000
-Message-ID: <366299.c2706879746@nixpkgs.nixlore.dev>
-In-Reply-To: <366299@nixpkgs.nixlore.dev>
-References: <366299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishy: init at 0.2.1
+Date: Sat, 08 Mar 2025 11:56:01 +0000
+Message-ID: <366546.merged.1741434961@nixpkgs.nixlore.dev>
+In-Reply-To: <366546@nixpkgs.nixlore.dev>
+References: <366546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366299#issuecomment-2706879746
-X-GitHub-Login: pdelbarba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366546
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same situation as @ZAZPRO but with a 1080.  Running under strace also magically causes it to run.
+Merged into master as c41a9c8722d6f6ab25083e4b3412c0d56d8aef4a.

@@ -1,15 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] part-db: init at 1.14.5
-Date: Sat, 08 Mar 2025 15:18:51 +0000
-Message-ID: <387586.closed.1741447131@nixpkgs.nixlore.dev>
-In-Reply-To: <387586@nixpkgs.nixlore.dev>
-References: <387586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud31Packages.apps.recognize: various cleanups and improvements
+Date: Sat, 08 Mar 2025 15:20:19 +0000
+Message-ID: <387961.r2669208987@nixpkgs.nixlore.dev>
+In-Reply-To: <387961@nixpkgs.nixlore.dev>
+References: <387961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387586
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387961#pullrequestreview-2669208987
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

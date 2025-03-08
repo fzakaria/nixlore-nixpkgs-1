@@ -1,27 +1,24 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neonmodem: init at 1.0.6
-Date: Sat, 08 Mar 2025 17:16:53 +0000
-Message-ID: <388207.rc1986119483@nixpkgs.nixlore.dev>
-In-Reply-To: <388207.rc1986083938@nixpkgs.nixlore.dev>
-References: <388207@nixpkgs.nixlore.dev> <388207.rc1986083938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-unwrapped: restore patch application
+Date: Sat, 08 Mar 2025 17:24:46 +0000
+Message-ID: <388153.r2669233432@nixpkgs.nixlore.dev>
+In-Reply-To: <388153@nixpkgs.nixlore.dev>
+References: <388153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388207#discussion_r1986119483
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388153#pullrequestreview-2669233432
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neonmodem/package.nix b/pkgs/by-name/ne/neonmodem/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    export XDG_CACHE_HOME="$(mktemp -d)"
-> +
-> +    installShellCompletion --cmd neonmodem \
-> +      --bash <($out/bin/neonmodem completion bash) \
-> +      --fish <($out/bin/neonmodem completion fish) \
-> +      --zsh <($out/bin/neonmodem completion zsh)
-> +  '';
-> +
+Approved.
 
-No option that prints the version, sadly
+Verified with a fresh profile:
+
+- extra features in `about:preferences` work and have proper l10n strings
+- custom librewolf version with revision is displayed in about dialog
+- librewolf prefs are configured (i.e. locked prefs are present)
+- ublock origin extension and librewolf-supplied assets/config are installed
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

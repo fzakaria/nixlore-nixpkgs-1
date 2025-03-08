@@ -1,15 +1,23 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] macos-instantview: init
-Date: Sat, 08 Mar 2025 23:17:02 +0000
-Message-ID: <388312.c2708530815@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 23:20:46 +0000
+Message-ID: <388312.c2708532211@nixpkgs.nixlore.dev>
 In-Reply-To: <388312@nixpkgs.nixlore.dev>
 References: <388312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388312#issuecomment-2708530815
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388312#issuecomment-2708532211
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec Hey, I can't figure out how to squash. I did the head~2 thing, pick and squash, but pushing upstream doesn't seem to update the pr. Are you able to guide me once again? .. Thank you..
+Happy to help! 
+
+If you are on the "simplify install" commit, use `git rebase -i head~3` and mark the "simplify install" commit as "fixup"  instead of "pick". 
+
+Then check your work with "git log" and, if it looks good, "git push --force-with-lease"
+
+Let me know if you need anything else.
+
+P.S. "squash" and "fixup" do the same thing except "fixup" uses the older commit message while "squash" puts the two commit messages together.

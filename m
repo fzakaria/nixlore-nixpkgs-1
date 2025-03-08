@@ -1,20 +1,32 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.humanize: 4.11.0 -> 4.12.1
-Date: Sat, 08 Mar 2025 12:04:22 +0000
-Message-ID: <385003.rc1986065509@nixpkgs.nixlore.dev>
-In-Reply-To: <385003.rc1985916510@nixpkgs.nixlore.dev>
-References: <385003@nixpkgs.nixlore.dev> <385003.rc1985916510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch: 1.6.7 -> 1.6.8
+Date: Sat, 08 Mar 2025 12:45:28 +0000
+Message-ID: <384935.c2708246558@nixpkgs.nixlore.dev>
+In-Reply-To: <384935@nixpkgs.nixlore.dev>
+References: <384935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385003#discussion_r1986065509
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384935#issuecomment-2708246558
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
-> @@ -22,7 +22,7 @@ buildPythonPackage rec {
->      owner = "python-humanize";
->      repo = pname;
-
-Done.
+test currently fails with
+```
+vm-test-run-opensnitch> (finished: cleanup, in 0.21 seconds)
+vm-test-run-opensnitch> Traceback (most recent call last):
+vm-test-run-opensnitch>   File "/nix/store/s9pdxgcnxdqaps6gnx9wk1jh2iaaiwn8-nixos-test-driver-1.1/bin/.nixos-test-driver-wrapped", line 9, in <module>
+vm-test-run-opensnitch>     sys.exit(main())
+vm-test-run-opensnitch>              ^^^^^^
+vm-test-run-opensnitch>   File "/nix/store/s9pdxgcnxdqaps6gnx9wk1jh2iaaiwn8-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/__init__.py", line 146, in main
+vm-test-run-opensnitch>     driver.run_tests()
+vm-test-run-opensnitch>   File "/nix/store/s9pdxgcnxdqaps6gnx9wk1jh2iaaiwn8-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/driver.py", line 174, in run_tests
+vm-test-run-opensnitch>     self.test_script()
+vm-test-run-opensnitch>   File "/nix/store/s9pdxgcnxdqaps6gnx9wk1jh2iaaiwn8-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/driver.py", line 166, in test_script
+vm-test-run-opensnitch>     exec(self.tests, symbols, None)
+vm-test-run-opensnitch>   File "<string>", line 5, in <module>
+vm-test-run-opensnitch>   File "/nix/store/s9pdxgcnxdqaps6gnx9wk1jh2iaaiwn8-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/machine.py", line 673, in fail
+vm-test-run-opensnitch>     raise Exception(f"command `{command}` unexpectedly succeeded")
+vm-test-run-opensnitch> Exception: command `curl http://server` unexpectedly succeded
+```

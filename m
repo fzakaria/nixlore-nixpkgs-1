@@ -1,51 +1,99 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixpkgs-flake: pass full flake to registry if possible
-Date: Sat, 08 Mar 2025 00:31:31 +0000
-Message-ID: <388090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixpkgs-flake: pass full flake to registry if possible
+Date: Sat, 08 Mar 2025 00:31:32 +0000
+Message-ID: <388090.patch.60f489f4b8f9@nixpkgs.nixlore.dev>
+In-Reply-To: <388090@nixpkgs.nixlore.dev>
+References: <388090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388090/commits/60f489f4b8f9f9ffe8b6aedd3d24de646e785387
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of at least Nix 2.24, it seems Flake path inputs passed without a NAR hash may be re-copied to the store. Using the `nix.registry.<name>.flake` option over `nix.registry.<name>.to` allows us to pass the hash of our own Flake and avoid this problem by default
-
-See https://discourse.nixos.org/t/nix-copying-a-store-path-into-the-store/60409 for more context
-
-This should be a backwards compatible change -- though I'd recommend enforcing this behavior down the line (assuming Nix continues to require this workaround) as it's quite a footgun
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As of at least Nix 2.24, it seems Flake path inputs passed without a NAR
+hash may be re-copied to the store. Using the
+`nix.registry.<name>.flake` option over `nix.registry.<name>.to` allows
+us to pass the hash of our own Flake and avoid this problem by default
 ---
+ flake.nix                            |  6 +++---
+ nixos/modules/misc/nixpkgs-flake.nix | 32 +++++++++++++++++++++-------
+ 2 files changed, 27 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388090
-base-commit: ee43c31e4b69dd7115c7049da361bb1762a75baf
+diff --git a/flake.nix b/flake.nix
+index 83ae9decf803..324d1b07c537 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -72,9 +72,9 @@
+                 #
+                 # See: failed attempt to make pkgs.path not copy when using flakes:
+                 # https://github.com/NixOS/nixpkgs/pull/153594#issuecomment-1023287913
+-                ({ config, pkgs, lib, ... }: {
+-                  config.nixpkgs.flake.source = self.outPath;
+-                })
++                {
++                  config.nixpkgs.flake.source = self;
++                }
+               ];
+             } // builtins.removeAttrs args [ "modules" ]
+           );
+diff --git a/nixos/modules/misc/nixpkgs-flake.nix b/nixos/modules/misc/nixpkgs-flake.nix
+index 912f7a11fa36..cef2c276e80a 100644
+--- a/nixos/modules/misc/nixpkgs-flake.nix
++++ b/nixos/modules/misc/nixpkgs-flake.nix
+@@ -1,8 +1,6 @@
+ {
+   config,
+-  options,
+   lib,
+-  pkgs,
+   ...
+ }:
+ let
+@@ -16,10 +14,23 @@ in
+       # to gracefully come through the interface in discussion with @roberth.
+       #
+       # See: https://github.com/NixOS/nixpkgs/pull/278522#discussion_r1460292639
+-      type = lib.types.nullOr (lib.types.either lib.types.str lib.types.path);
++      #
++      # In even newer Nix versions, (path) Flake inputs may be needlessly copied when
++      # not referenced with a NAR hash. We use this if available, and gracefully fallback
++      # to the previous behavior otherwise
++      #
++      # TODO: Enforce this in 25.11?
++      # See: https://discourse.nixos.org/t/nix-copying-a-store-path-into-the-store/60409
++      type = lib.types.nullOr (
++        lib.types.oneOf [
++          lib.types.str
++          lib.types.path
++          (lib.types.lazyAttrsOf lib.types.raw)
++        ]
++      );
+ 
+       default = null;
+-      defaultText = "if (using nixpkgsFlake.lib.nixosSystem) then self.outPath else null";
++      defaultText = "if (using nixpkgsFlake.lib.nixosSystem) then self else null";
+ 
+       example = ''builtins.fetchTarball { name = "source"; sha256 = "${lib.fakeHash}"; url = "https://github.com/nixos/nixpkgs/archive/somecommit.tar.gz"; }'';
+ 
+@@ -92,10 +103,15 @@ in
+         ];
+       }
+       (lib.mkIf cfg.setFlakeRegistry {
+-        nix.registry.nixpkgs.to = lib.mkDefault {
+-          type = "path";
+-          path = cfg.source;
+-        };
++        nix.registry.nixpkgs = lib.mkDefault (
++          if (lib.hasAttr "narHash" cfg.source) then
++            { flake = cfg.source; }
++          else
++            {
++              type = "path";
++              path = cfg.source;
++            }
++        );
+       })
+       (lib.mkIf cfg.setNixPath {
+         # N.B. This does not include nixos-config in NIX_PATH unlike modules/config/nix-channel.nix

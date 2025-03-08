@@ -1,100 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.unicorn-angr: init at 2.0.1.post1
-Date: Sat, 08 Mar 2025 08:57:44 +0000
-Message-ID: <388155.patch.fb788b3954be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.angr: migrate to unicorn-angr
+Date: Sat, 08 Mar 2025 08:57:45 +0000
+Message-ID: <388155.patch.700623e350b7@nixpkgs.nixlore.dev>
 In-Reply-To: <388155@nixpkgs.nixlore.dev>
 References: <388155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388155/commits/fb788b3954be24870b312620af84efc5cedd023d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388155/commits/700623e350b72b8a712a474d42dbf0bb70defce5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/unicorn-angr/default.nix   | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/unicorn-angr/default.nix
+ .../development/python-modules/angr/default.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unicorn-angr/default.nix b/pkgs/development/python-modules/unicorn-angr/default.nix
-new file mode 100644
-index 000000000000..350360d8d3dc
---- /dev/null
-+++ b/pkgs/development/python-modules/unicorn-angr/default.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  distutils,
-+  setuptools,
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 78827310fb12..79cc13bf26f0 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -30,7 +30,7 @@
+   sortedcontainers,
+   sqlalchemy,
+   sympy,
+-  unicorn,
 +  unicorn-angr,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "unicorn-angr";
-+  version = lib.getVersion unicorn-angr;
-+  pyproject = true;
-+
-+  src = unicorn-angr.src;
-+
-+  sourceRoot = "${src.name}/bindings/python";
-+
-+  prePatch = ''
-+    ln -s ${unicorn-angr}/lib/libunicorn.* prebuilt/
-+  '';
-+
-+  # Needed on non-x86 linux
-+  setupPyBuildFlags =
-+    lib.optionals stdenv.hostPlatform.isLinux [
-+      "--plat-name"
-+      "linux"
-+    ]
-+    # aarch64 only available from MacOS SDK 11 onwards, so fix the version tag.
-+    # otherwise, bdist_wheel may detect "macosx_10_6_arm64" which doesn't make sense.
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+      "--plat-name"
-+      "macosx_11_0"
-+    ];
-+
-+  build-system = [
-+    distutils
-+    setuptools
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    mv unicorn unicorn.hidden
-+    patchShebangs sample_*.py shellcode.py
-+    sh -e sample_all.sh
-+
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "unicorn" ];
-+
-+  meta = with lib; {
-+    description = "Python bindings for Unicorn CPU emulator engine";
-+    homepage = "https://www.unicorn-engine.org/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d07af8fb5894..18224dea9193 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17970,6 +17970,10 @@ self: super: with self; {
-     inherit (pkgs) unicorn;
+   unique-log-filter,
+ }:
+ 
+@@ -48,16 +48,7 @@ buildPythonPackage rec {
+     hash = "sha256-rrJTYe3o/Ra8+EKAA7t0M02tWVN4Ul5ueUar7lpUvMg=";
    };
  
-+  unicorn-angr = callPackage ../development/python-modules/unicorn-angr {
-+    inherit (pkgs) unicorn-angr;
-+  };
-+
-   unicurses = callPackage ../development/python-modules/unicurses { };
+-  postPatch = ''
+-    # unicorn is also part of build-system
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "unicorn==2.0.1.post1" "unicorn"
+-  '';
+-
+-  pythonRelaxDeps = [
+-    "capstone"
+-    "unicorn"
+-  ];
++  pythonRelaxDeps = [ "capstone" ];
  
-   unicrypto = callPackage ../development/python-modules/unicrypto { };
+   build-system = [ setuptools ];
+ 
+@@ -87,7 +78,7 @@ buildPythonPackage rec {
+     sortedcontainers
+     sqlalchemy
+     sympy
+-    unicorn
++    unicorn-angr
+     unique-log-filter
+   ];
+ 
+@@ -117,7 +108,5 @@ buildPythonPackage rec {
+     homepage = "https://angr.io/";
+     license = with licenses; [ bsd2 ];
+     maintainers = with maintainers; [ fab ];
+-    # angr is pining unicorn
+-    broken = versionAtLeast unicorn.version "2.0.1.post1";
+   };
+ }

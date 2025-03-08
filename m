@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpm: 10.5.2 -> 10.6.1
-Date: Sat, 08 Mar 2025 08:03:18 +0000
-Message-ID: <387640.c2708127296@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 08:03:33 +0000
+Message-ID: <387640.c2708127390@nixpkgs.nixlore.dev>
 In-Reply-To: <387640@nixpkgs.nixlore.dev>
 References: <387640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387640#issuecomment-2708127296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387640#issuecomment-2708127390
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

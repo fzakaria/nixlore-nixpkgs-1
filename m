@@ -1,49 +1,171 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: replace references to SDL*.dev with lib.getDev and lib.getInclude
-Date: Sat, 08 Mar 2025 17:28:32 +0000
-Message-ID: <388253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: replace references to SDL.dev with lib.getDev SDL
+Date: Sat, 08 Mar 2025 17:28:33 +0000
+Message-ID: <388253.patch.16d30c563d4f@nixpkgs.nixlore.dev>
+In-Reply-To: <388253@nixpkgs.nixlore.dev>
+References: <388253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388253/commits/16d30c563d4f26ba2e4c22e3ecf56b60b05ba0c2
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creating an overlay replacing `SDL` with `SDL_compat` currently fails, because `SDL_compat` has no `dev` output, yet some dependents assume `SDL.dev` to exist.
-Calling `lib.getDev` bypasses this issue by returning `.dev` if it exists, and otherwise falling back to `out`.
-This change causes no rebuilds, meaning it also does not break anything.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/fish-fillets-ng/package.nix      | 2 +-
+ pkgs/by-name/fr/freedroidrpg/package.nix         | 2 +-
+ pkgs/by-name/gl/gltron/package.nix               | 2 +-
+ pkgs/by-name/hh/hheretic/package.nix             | 2 +-
+ pkgs/by-name/hh/hhexen/package.nix               | 2 +-
+ pkgs/by-name/sd/SDL_gfx/package.nix              | 2 +-
+ pkgs/by-name/sd/SDL_mixer/package.nix            | 2 +-
+ pkgs/by-name/sd/SDL_sound/package.nix            | 2 +-
+ pkgs/by-name/sd/SDL_ttf/package.nix              | 2 +-
+ pkgs/by-name/sp/sparrow3d/package.nix            | 2 +-
+ pkgs/development/python-modules/wxpython/4.2.nix | 2 +-
+ 11 files changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388253
-base-commit: 4a6505819667d4573c9891e140d519929daad49c
+diff --git a/pkgs/by-name/fi/fish-fillets-ng/package.nix b/pkgs/by-name/fi/fish-fillets-ng/package.nix
+index 73011c6bafd3..7c40b658cbfd 100644
+--- a/pkgs/by-name/fi/fish-fillets-ng/package.nix
++++ b/pkgs/by-name/fi/fish-fillets-ng/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # pass in correct sdl-config for cross builds
+-  env.SDL_CONFIG = lib.getExe' SDL.dev "sdl-config";
++  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+ 
+   makeFlags = [
+     "AR=${stdenv.cc.targetPrefix}ar"
+diff --git a/pkgs/by-name/fr/freedroidrpg/package.nix b/pkgs/by-name/fr/freedroidrpg/package.nix
+index 021abb8c7e9b..d6cdcf46ee3f 100644
+--- a/pkgs/by-name/fr/freedroidrpg/package.nix
++++ b/pkgs/by-name/fr/freedroidrpg/package.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation {
+     zlib
+   ] ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
+ 
+-  env.SDL_CONFIG = lib.getExe' SDL.dev "sdl-config";
++  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/by-name/gl/gltron/package.nix b/pkgs/by-name/gl/gltron/package.nix
+index 1ceebc33f76a..4fe74f8b68b1 100644
+--- a/pkgs/by-name/gl/gltron/package.nix
++++ b/pkgs/by-name/gl/gltron/package.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
+ 
+-  env.SDL_CONFIG = lib.getExe' SDL.dev "sdl-config";
++  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+ 
+   buildInputs = [
+     SDL
+diff --git a/pkgs/by-name/hh/hheretic/package.nix b/pkgs/by-name/hh/hheretic/package.nix
+index c2d7a7909ff1..64a3fa9d82ac 100644
+--- a/pkgs/by-name/hh/hheretic/package.nix
++++ b/pkgs/by-name/hh/hheretic/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+-    SDL.dev
++    (lib.getDev SDL)
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/by-name/hh/hhexen/package.nix b/pkgs/by-name/hh/hhexen/package.nix
+index 4d3601cf43f5..4d994f472128 100644
+--- a/pkgs/by-name/hh/hhexen/package.nix
++++ b/pkgs/by-name/hh/hhexen/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+-    SDL.dev
++    (lib.getDev SDL)
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/by-name/sd/SDL_gfx/package.nix b/pkgs/by-name/sd/SDL_gfx/package.nix
+index 65711ff5e396..9b0b74963626 100644
+--- a/pkgs/by-name/sd/SDL_gfx/package.nix
++++ b/pkgs/by-name/sd/SDL_gfx/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # SDL_gfx.pc refers to sdl.pc and some SDL_gfx headers import SDL.h
+   propagatedBuildInputs = [ SDL ];
+ 
+-  env.SDL_CONFIG = lib.getExe' SDL.dev "sdl-config";
++  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+ 
+   configureFlags = [
+     (lib.enableFeature false "mmx")
+diff --git a/pkgs/by-name/sd/SDL_mixer/package.nix b/pkgs/by-name/sd/SDL_mixer/package.nix
+index bedfda42842a..9a871a71f4ec 100644
+--- a/pkgs/by-name/sd/SDL_mixer/package.nix
++++ b/pkgs/by-name/sd/SDL_mixer/package.nix
+@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   # pass in correct *-config for cross builds
+-  env.SDL_CONFIG = lib.getExe' SDL.dev "sdl-config";
++  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+   env.SMPEG_CONFIG = lib.getExe' smpeg.dev "smpeg-config";
+ 
+   configureFlags = [
+diff --git a/pkgs/by-name/sd/SDL_sound/package.nix b/pkgs/by-name/sd/SDL_sound/package.nix
+index 189a2ac4f67f..1ed4ecd400aa 100644
+--- a/pkgs/by-name/sd/SDL_sound/package.nix
++++ b/pkgs/by-name/sd/SDL_sound/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.enableFeature enableSdltest "sdltest")
+   ];
+ 
+-  env.SDL_CONFIG = lib.getExe' SDL.dev "sdl-config";
++  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+ 
+   strictDeps = true;
+ 
+diff --git a/pkgs/by-name/sd/SDL_ttf/package.nix b/pkgs/by-name/sd/SDL_ttf/package.nix
+index 64fc256db640..64c2137d25e2 100644
+--- a/pkgs/by-name/sd/SDL_ttf/package.nix
++++ b/pkgs/by-name/sd/SDL_ttf/package.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   # pass in correct *-config for cross builds
+-  env.SDL_CONFIG = lib.getExe' SDL.dev "sdl-config";
++  env.SDL_CONFIG = lib.getExe' (lib.getDev SDL) "sdl-config";
+   env.FREETYPE_CONFIG = lib.getExe' freetype.dev "freetype-config";
+ 
+   configureFlags = [
+diff --git a/pkgs/by-name/sp/sparrow3d/package.nix b/pkgs/by-name/sp/sparrow3d/package.nix
+index 6a430bff6fe6..393781481639 100644
+--- a/pkgs/by-name/sp/sparrow3d/package.nix
++++ b/pkgs/by-name/sp/sparrow3d/package.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   propagatedBuildInputs = [
+-    SDL.dev
++    (lib.getDev SDL)
+     SDL_image
+     SDL_ttf
+     SDL_mixer
+diff --git a/pkgs/development/python-modules/wxpython/4.2.nix b/pkgs/development/python-modules/wxpython/4.2.nix
+index 6a5d3debaf40..b8c537ce0d71 100644
+--- a/pkgs/development/python-modules/wxpython/4.2.nix
++++ b/pkgs/development/python-modules/wxpython/4.2.nix
+@@ -108,7 +108,7 @@ buildPythonPackage rec {
+ 
+     export DOXYGEN=${doxygen}/bin/doxygen
+     export PATH="${wxGTK}/bin:$PATH"
+-    export SDL_CONFIG="${SDL.dev}/bin/sdl-config"
++    export SDL_CONFIG="${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+     export WAF=$PWD/bin/waf
+ 
+     ${python.pythonOnBuildForHost.interpreter} build.py -v --use_syswx dox etg sip --nodoc build_py

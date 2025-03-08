@@ -1,19 +1,26 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gradle: 8.12.1 -> 8.13
-Date: Sat, 08 Mar 2025 20:04:03 +0000
-Message-ID: <388163.r2669255985@nixpkgs.nixlore.dev>
-In-Reply-To: <388163@nixpkgs.nixlore.dev>
-References: <388163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gql: 0.36.0 -> 0.37.0
+Date: Sat, 08 Mar 2025 20:07:49 +0000
+Message-ID: <388258.c2708470814@nixpkgs.nixlore.dev>
+In-Reply-To: <388258@nixpkgs.nixlore.dev>
+References: <388258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388163#pullrequestreview-2669255985
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388258#issuecomment-2708470814
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-`purple-signald` has been [broken for a while now for unrelated reasons](https://hydra.nixos.org/build/282157253/nixlog/6), so lgtm. (If you wanted to, I suppose you could mark `purple-signald` as broken along with everything else in this PR, but that's non-blocking.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Command: `nixpkgs-review pr 388258`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gql

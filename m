@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python313Packages.django_5: 5.1.6 -> 5.1.7
-Date: Sat, 08 Mar 2025 11:49:43 +0000
-Message-ID: <388180.c2708228620@nixpkgs.nixlore.dev>
-In-Reply-To: <388180@nixpkgs.nixlore.dev>
-References: <388180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dunst: 1.12.1 -> 1.12.2
+Date: Sat, 08 Mar 2025 11:50:17 +0000
+Message-ID: <388114.r2669122813@nixpkgs.nixlore.dev>
+In-Reply-To: <388114@nixpkgs.nixlore.dev>
+References: <388114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388180#issuecomment-2708228620
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388114#pullrequestreview-2669122813
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really relevant, since we don't support python313 on 24.11 anyway.
+Approved.
+
+Changes look good, tested binaries which work well
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

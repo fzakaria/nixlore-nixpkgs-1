@@ -1,17 +1,19 @@
-From: "YikeZhou" <YikeZhou@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: circt: incompatible with cmake `find_package`
-Date: Sat, 08 Mar 2025 11:15:23 +0000
-Message-ID: <388175.c2708215198@nixpkgs.nixlore.dev>
-In-Reply-To: <388175@nixpkgs.nixlore.dev>
-References: <388175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-unwrapped: restore patch application
+Date: Sat, 08 Mar 2025 11:20:59 +0000
+Message-ID: <388153.c2708216903@nixpkgs.nixlore.dev>
+In-Reply-To: <388153@nixpkgs.nixlore.dev>
+References: <388153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388175#issuecomment-2708215198
-X-GitHub-Login: YikeZhou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388153#issuecomment-2708216903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not sure if the maintainers have provided any instructions on addressing this incompatibility issue or if this package is not designed to be used in this way.
+![image](https://github.com/user-attachments/assets/ab6eda87-a798-4d75-acfa-3f9236c01007)
 
-Please let me know if there’s any guidance or context I should be aware of. I’d be happy to contribute if possible.
+No default search provider anymore with this change.
+
+The knob for toggling the cookies is there, but the label is missing :thinking:

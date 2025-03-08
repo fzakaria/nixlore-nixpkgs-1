@@ -1,35 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i2pd-tools: init at 2.56.0
-Date: Sat, 08 Mar 2025 20:52:26 +0000
-Message-ID: <387286.rc1986152725@nixpkgs.nixlore.dev>
-In-Reply-To: <387286.patch.86ced763827c@nixpkgs.nixlore.dev>
-References: <387286@nixpkgs.nixlore.dev> <387286.patch.86ced763827c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] countryguess: init at 0-unstable-2025-03-04
+Date: Sat, 08 Mar 2025 20:53:52 +0000
+Message-ID: <387174.rc1986153011@nixpkgs.nixlore.dev>
+In-Reply-To: <387174.patch.b5377afcbb36@nixpkgs.nixlore.dev>
+References: <387174@nixpkgs.nixlore.dev> <387174.patch.b5377afcbb36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387286#discussion_r1986152725
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387174#discussion_r1986153011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/i2/i2pd-tools/package.nix b/pkgs/by-name/i2/i2pd-tools/package.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/co/countryguess/package.nix b/pkgs/by-name/co/countryguess/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
 > +
-> +  #tries to access the network during the tests, which fails
+> +  dependencies = with python3Packages; [
+> +    art
+> +    colorama
+> +  ];
 > +
-> +  src = pkgs.fetchgit {
-> +      url = "https://github.com/PurpleI2P/i2pd-tools.git";
-> +    hash = "sha256-mmCs8AHHKhx1/rDp/Vc1p2W3pufoTa4FcJyJwD919zw=";
-> +    fetchSubmodules = true;
-> +  };
+> +  # upstream python file lacks shebang
+> +  prePatch = ''
 
 ```suggestion
-  src = fetchFromGitHub {
-      owner = "PurpleI2P";
-      repo = "i2pd-tools";
-      hash = "sha256-mmCs8AHHKhx1/rDp/Vc1p2W3pufoTa4FcJyJwD919zw=";
-      fetchSubmodules = true;
-  };
+  postPatch = ''
 ```
-you will need to specify a revision (or a tag) within fetchFromGitHub's attrset, and import `fetchFromGitHub` in the derivation
+
+sed can easily prepnd a line

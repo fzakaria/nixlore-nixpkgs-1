@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncterm: 1.1 -> 1.6
-Date: Sat, 08 Mar 2025 00:57:35 +0000
-Message-ID: <386390.merged.1741395455@nixpkgs.nixlore.dev>
-In-Reply-To: <386390@nixpkgs.nixlore.dev>
-References: <386390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xonsh: add bash completions support
+Date: Sat, 08 Mar 2025 03:24:17 +0000
+Message-ID: <386311.c2707976889@nixpkgs.nixlore.dev>
+In-Reply-To: <386311@nixpkgs.nixlore.dev>
+References: <386311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386390
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386311#issuecomment-2707976889
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67e50e5de1a3cf4046718d1298f3a3e9b87544f1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5265

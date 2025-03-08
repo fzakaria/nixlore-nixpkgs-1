@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ben9986" <Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit-kde-agent: throw the correct package name for qt6
-Date: Sat, 08 Mar 2025 19:32:58 +0000
-Message-ID: <387951.merged.1741462378@nixpkgs.nixlore.dev>
-In-Reply-To: <387951@nixpkgs.nixlore.dev>
-References: <387951@nixpkgs.nixlore.dev>
+Subject: Re: PACKAGENAME: nix-functional-tests-3.0.0.drv failed
+Date: Sat, 08 Mar 2025 19:53:56 +0000
+Message-ID: <387609.c2708466682@nixpkgs.nixlore.dev>
+In-Reply-To: <387609@nixpkgs.nixlore.dev>
+References: <387609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387951
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387609#issuecomment-2708466682
+X-GitHub-Login: Ben9986
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d9e4457f8e83120c9fdf6f1707ed0bc603e5ac9.
+These errors are related to Nix the language, not Nixpkgs. It also looks like you're using Determinate Nix, so the build failure you're encountering is actually in downstream Determinate Nix. So this doesn't look like a Nixpkgs issue to me. 
+
+I'd report this to Determinate Nix first.

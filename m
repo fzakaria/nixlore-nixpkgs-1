@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] justbuild: 1.4.3 -> 1.5.0
-Date: Sat, 08 Mar 2025 12:16:14 +0000
-Message-ID: <388191.patch.a65889ad2a95@nixpkgs.nixlore.dev>
-In-Reply-To: <388191@nixpkgs.nixlore.dev>
-References: <388191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: 2.15.0 -> 3.1.3
+Date: Sat, 08 Mar 2025 12:16:48 +0000
+Message-ID: <388190.c2708237938@nixpkgs.nixlore.dev>
+In-Reply-To: <388190@nixpkgs.nixlore.dev>
+References: <388190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388191/commits/a65889ad2a95190bdf8943652d4063984cfd2477
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388190#issuecomment-2708237938
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/justbuild/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+build currently fails with
 
-diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
-index 4c912509619c..e62ef9140ef4 100644
---- a/pkgs/by-name/ju/justbuild/package.nix
-+++ b/pkgs/by-name/ju/justbuild/package.nix
-@@ -33,13 +33,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "justbuild";
--  version = "1.4.3";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "just-buildsystem";
-     repo = "justbuild";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Hx+MU1W/vwN+hlAAbIieBAmHUw65AGZ10ItBdIG+IEM=";
-+    hash = "sha256-HewKW2yezsc7mYZ6r3c0w/M3ybPzXqLPUL8N+plqE8o=";
-   };
- 
-   bazelapi = fetchurl {
+```
+monophony> source root is source/source
+monophony> setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/source/pyproject.toml"
+monophony> Running phase: patchPhase
+monophony> Running phase: updateAutotoolsGnuConfigScriptsPhase
+monophony> Running phase: configurePhase
+monophony> no configure script, doing nothing
+monophony> Running phase: pythonRuntimeDepsCheckHook
+monophony> Executing pythonRuntimeDepsCheck
+monophony> Finished executing pythonRuntimeDepsCheck
+monophony> Running phase: glibPreInstallPhase
+monophony> Running phase: glibPreInstallPhase
+monophony> Running phase: glibPreInstallPhase
+monophony> Running phase: glibPreInstallPhase
+monophony> Running phase: installPhase
+monophony> Executing pypaInstallPhase
+monophony> /nix/store/px6xx8kqrz2aji4c144f5njnb3xnh8ax-pypa-install-hook/nix-support/setup-hook: line 8: pushd: dist: No such file or directory
+```
+
+@quadradical

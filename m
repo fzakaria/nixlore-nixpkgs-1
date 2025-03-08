@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.types-setuptools: 75.1.0.20240917 -> 75.8.0.20250110
-Date: Fri, 07 Mar 2025 10:05:25 +0000
-Message-ID: <372882.closed.1741341925@nixpkgs.nixlore.dev>
-In-Reply-To: <372882@nixpkgs.nixlore.dev>
-References: <372882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zgv: fix GCC 14 build
+Date: Sat, 08 Mar 2025 12:05:21 +0000
+Message-ID: <372721.r2669124981@nixpkgs.nixlore.dev>
+In-Reply-To: <372721@nixpkgs.nixlore.dev>
+References: <372721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372882
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372721#pullrequestreview-2669124981
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqtt-exporter: 1.6.1 -> 1.7.0
-Date: Sat, 08 Mar 2025 22:11:45 +0000
-Message-ID: <388176.merged.1741471905@nixpkgs.nixlore.dev>
-In-Reply-To: <388176@nixpkgs.nixlore.dev>
-References: <388176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-tweaks-gtk: 0-unstable-2025-01-26 -> 0-unstable-2025-03-07
+Date: Sat, 08 Mar 2025 22:14:16 +0000
+Message-ID: <388210.r2669273136@nixpkgs.nixlore.dev>
+In-Reply-To: <388210@nixpkgs.nixlore.dev>
+References: <388210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388210#pullrequestreview-2669273136
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 263aff0bf5465b54c21ee73d8c78101855937d69.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PACKAGENAME: nix-functional-tests-3.0.0.drv failed
-Date: Sat, 08 Mar 2025 22:08:59 +0000
-Message-ID: <387609.c2708505417@nixpkgs.nixlore.dev>
-In-Reply-To: <387609@nixpkgs.nixlore.dev>
-References: <387609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt1: remove
+Date: Sat, 08 Mar 2025 22:34:13 +0000
+Message-ID: <387745.merged.1741473253@nixpkgs.nixlore.dev>
+In-Reply-To: <387745@nixpkgs.nixlore.dev>
+References: <387745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387609#issuecomment-2708505417
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387745
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's what I assumed as well, but wanted to confirm. This should be closed if so.
+Merged into master as dcb250aecc47ed727521bd9d62e23861e8b64bdf.

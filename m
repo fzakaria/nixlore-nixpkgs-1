@@ -1,15 +1,20 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {earbuds,espanso,evebox,elmPackages.elm-test-rs}: use fetchCargoVendor
-Date: Sat, 08 Mar 2025 18:24:27 +0000
-Message-ID: <388183.c2708431222@nixpkgs.nixlore.dev>
-In-Reply-To: <388183@nixpkgs.nixlore.dev>
-References: <388183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] syn2mas: 0.13.0 -> 0.14.0
+Date: Sat, 08 Mar 2025 18:25:25 +0000
+Message-ID: <388264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388183#issuecomment-2708431222
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388264
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For espanso on aarch64-darwin, I'm running into https://github.com/NixOS/nixpkgs/issues/385366 unless I relax my sandbox. With a relaxed sandbox it builds.
+Bot-based backport to `release-24.11`, triggered by a label in #383396.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388264
+base-commit: 52e3095f6d812b91b22fb7ad0bfc1ab416453634

@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] sfml: 2.5.1 -> 3.0.0
-Date: Sat, 08 Mar 2025 18:30:26 +0000
-Message-ID: <387764.rc1986130677@nixpkgs.nixlore.dev>
-In-Reply-To: <387764.rc1986126204@nixpkgs.nixlore.dev>
-References: <387764@nixpkgs.nixlore.dev> <387764.rc1986126204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waveterm: 0.11.0 -> 0.11.1
+Date: Sat, 08 Mar 2025 18:53:03 +0000
+Message-ID: <387958.merged.1741459983@nixpkgs.nixlore.dev>
+In-Reply-To: <387958@nixpkgs.nixlore.dev>
+References: <387958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764#discussion_r1986130677
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387958
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nocturne/default.nix b/pkgs/development/python-modules/nocturne/default.nix
-> @@ -1,27 +1,28 @@
-> [...]
-> +  pyvirtualdisplay,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "nocturne";
-> -  version = "unstable-2022-10-15";
-> -  format = "setuptools";
-> +  version = "0-unstable-2024-06-19";
-
-got it, thanks
+Merged into master as 3d694ed9d38e995fdbcdff856366e2b36c25e284.

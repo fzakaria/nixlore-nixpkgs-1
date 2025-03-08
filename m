@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] refine: 0.4.4 -> 0.5.2
-Date: Sat, 08 Mar 2025 01:40:37 +0000
-Message-ID: <388108.patch.249900608c04@nixpkgs.nixlore.dev>
-In-Reply-To: <388108@nixpkgs.nixlore.dev>
-References: <388108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.71.0 -> 1.72.0
+Date: Sat, 08 Mar 2025 01:44:41 +0000
+Message-ID: <388082.rc1985923815@nixpkgs.nixlore.dev>
+In-Reply-To: <388082.patch.965baedbc3f1@nixpkgs.nixlore.dev>
+References: <388082@nixpkgs.nixlore.dev> <388082.patch.965baedbc3f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388108/commits/249900608c04a8221ddde8f458de2c57f35a46f3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388082#discussion_r1985923815
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 85e6335e0988a254e23ee398cdc8105d0ade09ec)
----
- pkgs/by-name/re/refine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+> @@ -23,15 +23,15 @@
+> [...]
+>  
+>    src = fetchFromGitea {
+>      domain = "codeberg.org";
+>      owner = "valos";
+>      repo = "Komikku";
+>      rev = "v${version}";
+> -    hash = "sha256-Y5mqSXV0a16pZVOgOjIeOrpMh8a53qLRmraLfIhKTVI=";
+> +    hash = "sha256-ZYnJoTqs8xMEmsVWfLz4s0y5lCXe5kdaEko8QgrDmDg=";
 
-diff --git a/pkgs/by-name/re/refine/package.nix b/pkgs/by-name/re/refine/package.nix
-index 412cf39f5b84..a9df5ae380e1 100644
---- a/pkgs/by-name/re/refine/package.nix
-+++ b/pkgs/by-name/re/refine/package.nix
-@@ -34,7 +34,7 @@ in
- 
- python3Packages.buildPythonApplication rec {
-   pname = "refine";
--  version = "0.4.4";
-+  version = "0.5.2";
-   pyproject = false; # uses meson
- 
-   src = fetchFromGitLab {
-@@ -42,7 +42,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "TheEvilSkeleton";
-     repo = "Refine";
-     tag = version;
--    hash = "sha256-39fbUJpNON0aALT/pb18/m9hStue4TxkrAsHymEpy5I=";
-+    hash = "sha256-G1G9uuch7kdqWvSfCSOgb9o67da7spNKnnka47k4/rY=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    hash = "sha256-Kdt4nEWdxfZB7rmPbCegbj4abfv1nMSvAAC6mmUcv44=";
+```
+I'm getting different hashes. Maybe a force push?

@@ -1,19 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "gesker" <gesker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {earbuds,espanso,evebox,elmPackages.elm-test-rs}: use fetchCargoVendor
+Subject: Re: Build failure: kitty
 Date: Sat, 08 Mar 2025 18:37:55 +0000
-Message-ID: <388183.c2708437432@nixpkgs.nixlore.dev>
-In-Reply-To: <388183@nixpkgs.nixlore.dev>
-References: <388183@nixpkgs.nixlore.dev>
+Message-ID: <388238.c2708437430@nixpkgs.nixlore.dev>
+In-Reply-To: <388238@nixpkgs.nixlore.dev>
+References: <388238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388183#issuecomment-2708437432
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388238#issuecomment-2708437430
+X-GitHub-Login: gesker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's a known issue (NIX_SSL_CERT_FILE is unreadable even though it is supposed to be). Sandbox relaxing is the current easiest workaround, as you have discovered.
+Hey @i11010520 
 
-Btw can you try running `nix-build -A ffmpeg.src --check`? (It has a fetchgit-based source).
-In theory that also shouldn't work because of the aforementioned unreadable file.
-I just want to double check that it happens for others too.
+I also ran into a build issue for kitty but on nix-darwin. 
+
+I found a way to move past the kitty build error as described on #388020 comment https://github.com/NixOS/nixpkgs/issues/388020#issuecomment-2708432623
+
+I am unsure if this is the expected behavior of a package build.

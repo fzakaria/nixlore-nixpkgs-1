@@ -1,15 +1,15 @@
-From: "joshuakb2" <joshuakb2@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.nvim-java: failed to install with error `Alias lua-async-await is still in vim-plugins`
-Date: Fri, 07 Mar 2025 23:51:15 +0000
-Message-ID: <374866.c2707741040@nixpkgs.nixlore.dev>
-In-Reply-To: <374866@nixpkgs.nixlore.dev>
-References: <374866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
+Date: Sat, 08 Mar 2025 04:11:53 +0000
+Message-ID: <374771.c2707995069@nixpkgs.nixlore.dev>
+In-Reply-To: <374771@nixpkgs.nixlore.dev>
+References: <374771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374866#issuecomment-2707741040
-X-GitHub-Login: joshuakb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2707995069
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be fixed in nixos-unstable now.
+Use `substituteInPlace` for the patch and updated to [0.7.1](https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.7.1)

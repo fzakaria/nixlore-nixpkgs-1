@@ -1,68 +1,27 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vencord: use latest pnpm_10
-Date: Sat, 08 Mar 2025 17:14:15 +0000
-Message-ID: <388252.patch.0a0418c15344@nixpkgs.nixlore.dev>
-In-Reply-To: <388252@nixpkgs.nixlore.dev>
-References: <388252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neonmodem: init at 1.0.6
+Date: Sat, 08 Mar 2025 17:16:25 +0000
+Message-ID: <388207.rc1986119414@nixpkgs.nixlore.dev>
+In-Reply-To: <388207.rc1986083130@nixpkgs.nixlore.dev>
+References: <388207@nixpkgs.nixlore.dev> <388207.rc1986083130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388252/commits/0a0418c1534434e8ac262d487ab0fad9f2df3847
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388207#discussion_r1986119414
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vencord/package.nix | 21 ++++-----------------
- 1 file changed, 4 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/by-name/ne/neonmodem/package.nix b/pkgs/by-name/ne/neonmodem/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  vendorHash = "sha256-pESNARoUgfg5/cTlTvKF3i7dTMIu0gRG/oV4Ov6h2cY=";
+> +
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +  ];
+> +
+> +  postInstall = ''
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 8f6b58bfbf4b..6c1dc3119ee9 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -7,25 +7,12 @@
-   lib,
-   nix-update,
-   nodejs,
--  pnpm,
--  fetchurl,
-+  pnpm_10,
-   stdenv,
-   writeShellScript,
-   buildWebExtension ? false,
- }:
--let
--  # Credit to: @ScarsTRF (https://github.com/ScarsTRF/nixcord/blob/652dc8067b8004517ea43ebcc8d93a64f95d4327/vencord.nix#L28-L37)
--  # Due to pnpm package 10.5.2 there is a issue when building.
--  # Substituting pnpm with version 10.4.1 fixes this issue.
--  # This should be fixed in a newer version of pnpm.
--  pnpm_10-4 = pnpm.overrideAttrs (oldAttrs: {
--    version = "10.4.1";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/pnpm/-/pnpm-10.4.1.tgz";
--      sha256 = "sha256-S3Aoh5hplZM9QwCDawTW0CpDvHK1Lk9+k6TKYIuVkZc=";
--    };
--  });
--in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
-   version = "1.11.6";
-@@ -37,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8KAt7yFGT/DBlg2VJ7ejsOJ67Sp5cuuaKEWK3+VpL4E=";
-   };
- 
--  pnpmDeps = pnpm_10-4.fetchDeps {
-+  pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname src;
-     hash = "sha256-g9BSVUKpn74D9eIDj/lS1Y6w/+AnhCw++st4s4REn+A=";
-   };
-@@ -45,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     git
-     nodejs
--    pnpm_10-4.configHook
-+    pnpm_10.configHook
-   ];
- 
-   env = {
+Whoops, hadn't even thought about that. Thanks

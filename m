@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 133.0.3065.69 -> 134.0.3124.51
-Date: Sat, 08 Mar 2025 02:15:38 +0000
-Message-ID: <387768.c2707902034@nixpkgs.nixlore.dev>
-In-Reply-To: <387768@nixpkgs.nixlore.dev>
-References: <387768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zim-tools: 3.4.0 -> 3.5.0, fix build with icu76; zimlib: remove
+Date: Sat, 08 Mar 2025 02:48:32 +0000
+Message-ID: <387922.rc1985946115@nixpkgs.nixlore.dev>
+In-Reply-To: <387922.patch.3e422330a39a@nixpkgs.nixlore.dev>
+References: <387922@nixpkgs.nixlore.dev> <387922.patch.3e422330a39a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387768#issuecomment-2707902034
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387922#discussion_r1985946115
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #388113
+> diff --git a/pkgs/by-name/zi/zim-tools/package.nix b/pkgs/by-name/zi/zim-tools/package.nix
+> @@ -2,40 +2,51 @@
+>    lib,
+>    stdenv,
+>    fetchFromGitHub,
+> +  fetchpatch,
+
+It looks like you ended up not using this?

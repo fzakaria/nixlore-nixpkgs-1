@@ -1,12 +1,12 @@
 From: "Brandt Keller" <brandt.keller@defenseunicorns.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] fix(zarf): githubId type not string
-Date: Sat, 08 Mar 2025 19:06:13 +0000
-Message-ID: <388272.patch.0da0c2fd1d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] fix(zarf): add mainProgram back into the package
+Date: Sat, 08 Mar 2025 19:06:14 +0000
+Message-ID: <388272.patch.4bd1cad8840d@nixpkgs.nixlore.dev>
 In-Reply-To: <388272@nixpkgs.nixlore.dev>
 References: <388272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388272/commits/0da0c2fd1d3b17d78a0d1926df0edd4a99ca282f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388272/commits/4bd1cad8840de8d412890ef31b4d824dc06eb6c2
 X-GitHub-Login: brandtkeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Brandt Keller <brandt.keller@defenseunicorns.com>
 ---
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/za/zarf/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d4743225dd40..fb0bbec040e7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3428,7 +3428,7 @@
-   brandtkeller = {
-     email = "brandtkeller@gmail.com";
-     github = "brandtkeller";
--    githubId = "43887158";
-+    githubId = 43887158;
-     name = "Brandt Keller";
-   };
-   braydenjw = {
+diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
+index 23873fce95d4..323d0bb8d284 100644
+--- a/pkgs/by-name/za/zarf/package.nix
++++ b/pkgs/by-name/za/zarf/package.nix
+@@ -57,6 +57,7 @@ stdenv.mkDerivation {
+ 
+   meta = with lib; {
+     description = "DevSecOps for Air Gap & Limited-Connection Systems. https://zarf.dev";
++    mainProgram = "zarf";
+     homepage = "https://github.com/zarf-dev/zarf";
+     license = licenses.asl20;
+     maintainers = with maintainers; [

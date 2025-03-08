@@ -1,71 +1,49 @@
-From: "leiserfg" <leiserfg@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] kitty: refactor add patch to solve darwin test errors
-Date: Sat, 08 Mar 2025 11:33:41 +0000
-Message-ID: <388182.patch.02e08e63e049@nixpkgs.nixlore.dev>
-In-Reply-To: <388182@nixpkgs.nixlore.dev>
-References: <388182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] {earbuds,espanso,evebox,elmPackages.elm-test-rs}: use fetchCargoVendor
+Date: Sat, 08 Mar 2025 11:43:51 +0000
+Message-ID: <388183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388182/commits/02e08e63e04956f316c92452170f3b7ac8128dfc
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388183
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitty/fix_setup.patch | 13 -------------
- pkgs/by-name/ki/kitty/package.nix     | 14 ++++++++++++--
- 2 files changed, 12 insertions(+), 15 deletions(-)
- delete mode 100644 pkgs/by-name/ki/kitty/fix_setup.patch
+This PR migrates a few packages to use fetchCargoVendor.
 
-diff --git a/pkgs/by-name/ki/kitty/fix_setup.patch b/pkgs/by-name/ki/kitty/fix_setup.patch
-deleted file mode 100644
-index 7197f3ddc653..000000000000
---- a/pkgs/by-name/ki/kitty/fix_setup.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/setup.py b/setup.py
--index 9e9c3f177..8183a3b69 100755
----- a/setup.py
--+++ b/setup.py
--@@ -1778,7 +1778,7 @@ def repl(name: str, raw: str, defval: Union[str, float, FrozenSet[str]], val: Un
--             return raw
--         tname = type(defval).__name__
--         if tname == 'frozenset':
---            tname = 'typing.FrozenSet[str]'
--+            tname = 'frozenset[str]'
--         prefix = f'{name}: {tname} ='
--         nraw = raw.replace(f'{prefix} {defval!r}', f'{prefix} {val!r}', 1)
--         if nraw == raw:
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index a95a45affb55..95a3144df619 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -50,6 +50,7 @@
-   makeBinaryWrapper,
-   autoSignDarwinBinariesHook,
-   cairo,
-+  fetchpatch,
- }:
- 
- with python3Packages;
-@@ -159,8 +160,17 @@ buildPythonApplication rec {
-     # OSError: master_fd is in error condition
-     ./disable-test_ssh_bootstrap_with_different_launchers.patch
- 
--    # Temporary fix for setup.py until it's merged upstream
--    ./fix_setup.patch
-+    # Remove after 0.40.1
-+    (fetchpatch {
-+      url = "https://github.com/kovidgoyal/kitty/commit/6171ca6.patch";
-+      hash = "sha256-OBB0YcgEYgw3Jcg+Dgus6rwQ4gGL6GMr6pd7m9CGq9k=";
-+    })
-+
-+    (fetchpatch {
-+      url = "https://github.com/kovidgoyal/kitty/commit/8cbdd003e2.patch";
-+      hash = "sha256-pKIJIqIdPfB4kQ6FtpYDumpgjJkMxoLT8fKzfgWYJnw=";
-+    })
-+
-   ];
- 
-   hardeningDisable = [
+There have been previous attempts at migrating larger chunks of packages, but I believe smaller chunks are more reviewable.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388183
+base-commit: 3ea41d4051a81f0869d3a8d560fc4384bdd70573

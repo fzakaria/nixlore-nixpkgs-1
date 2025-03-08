@@ -1,15 +1,15 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "joeljosephreji" <joeljosephreji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: discord: --start-minimized flag still spawning a window
-Date: Sat, 08 Mar 2025 02:09:32 +0000
-Message-ID: <386653.c2707898608@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 03:34:14 +0000
+Message-ID: <386653.c2707980476@nixpkgs.nixlore.dev>
 In-Reply-To: <386653@nixpkgs.nixlore.dev>
 References: <386653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386653#issuecomment-2707898608
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386653#issuecomment-2707980476
+X-GitHub-Login: joeljosephreji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also running unstable and it works fine for me. I'm using OpenAsar, so YMMV if you're using an unmodded client.
+Yes, I'm using the official client because I don't want to risk a ban on my Discord account. I hope I opened in the issue in the right format because I used the `discord` package in the title to refer to the official client.

@@ -1,60 +1,17 @@
-From: "trollmii" <trollmii@outlook.de>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] IsoBiscuit - Register package to top-level/all-packages.nix
-Date: Sat, 08 Mar 2025 18:09:24 +0000
-Message-ID: <388259.patch.d11605eda1df@nixpkgs.nixlore.dev>
-In-Reply-To: <388259@nixpkgs.nixlore.dev>
-References: <388259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gradle: 8.12.1 -> 8.13
+Date: Sat, 08 Mar 2025 18:09:25 +0000
+Message-ID: <388163.r2669239769@nixpkgs.nixlore.dev>
+In-Reply-To: <388163@nixpkgs.nixlore.dev>
+References: <388163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388259/commits/d11605eda1df7ea937a030933fdf46697d562a85
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388163#pullrequestreview-2669239769
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                  | 5 +++++
- pkgs/by-name/is/isobiscuit/package.nix           | 2 +-
- pkgs/tools/virtualization/isobiscuit/default.nix | 2 +-
- 3 files changed, 7 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a1da2bf562d3..c1d3eb467691 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24093,6 +24093,11 @@
-     githubId = 504580;
-     name = "Thibaut Robert";
-   };
-+  trollmii = {
-+    email = "trollmii@outlook.de";
-+    github = "TrollMii";
-+    githubId = 140972023;
-+  };
-   tropf = {
-     name = "tropf";
-     matrix = "@tropf:matrix.org";
-diff --git a/pkgs/by-name/is/isobiscuit/package.nix b/pkgs/by-name/is/isobiscuit/package.nix
-index 16b6f724035d..0b14635873fe 100644
---- a/pkgs/by-name/is/isobiscuit/package.nix
-+++ b/pkgs/by-name/is/isobiscuit/package.nix
-@@ -27,6 +27,6 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "IsoBiscuit is a tool for virtualization, where processes are running in biscuits.";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ "TrollMii" ];
-+    maintainers = with maintainers; [ trollmii ];
-   };
- }
-diff --git a/pkgs/tools/virtualization/isobiscuit/default.nix b/pkgs/tools/virtualization/isobiscuit/default.nix
-index c797bf63002e..5ee3dd4d114a 100644
---- a/pkgs/tools/virtualization/isobiscuit/default.nix
-+++ b/pkgs/tools/virtualization/isobiscuit/default.nix
-@@ -27,6 +27,6 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "IsoBiscuit is a tool for virtualization, where processes are running in biscuits.";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ TrollMii ];
-+    maintainers = with maintainers; [ trollmii ];
-   };
- }
+Reviewed-by: britter <britter@users.noreply.github.com>

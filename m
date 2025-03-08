@@ -1,41 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheGiraffe3" <TheGiraffe3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jp-zip-codes: 0-unstable-2025-02-01 -> 0-unstable-2025-03-01
-Date: Sat, 08 Mar 2025 12:59:18 +0000
-Message-ID: <388198.patch.d57ea7fe181f@nixpkgs.nixlore.dev>
-In-Reply-To: <388198@nixpkgs.nixlore.dev>
-References: <388198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING: fix a small typo
+Date: Sat, 08 Mar 2025 13:00:21 +0000
+Message-ID: <388199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388198/commits/d57ea7fe181f09f76fa5e0ce988257888297369c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388199
+X-GitHub-Login: TheGiraffe3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jp/jp-zip-codes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There's not really a reason why this is necessary, save that there's no reason not to fix a typo.
 
-diff --git a/pkgs/by-name/jp/jp-zip-codes/package.nix b/pkgs/by-name/jp/jp-zip-codes/package.nix
-index ec43031235eb..c36c53af3f71 100644
---- a/pkgs/by-name/jp/jp-zip-codes/package.nix
-+++ b/pkgs/by-name/jp/jp-zip-codes/package.nix
-@@ -7,15 +7,15 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "jp-zip-code";
--  version = "0-unstable-2025-02-01";
-+  version = "0-unstable-2025-03-01";
- 
-   # This package uses a mirror as the source because the
-   # original provider uses the same URL for updated content.
-   src = fetchFromGitHub {
-     owner = "musjj";
-     repo = "jp-zip-codes";
--    rev = "2fdcd4f4c00a90de1dacfe16644bbaadbfd377aa";
--    hash = "sha256-i81TzPrhHE3wZdq/HJGnTsvmo/clWCYO74hJf9hMxs4=";
-+    rev = "82ea5a76dfaf43da8b838f20827ea535e37bd44c";
-+    hash = "sha256-DhQlbYgy+p1FZ2a/PxbauQ4UGR83Q64A2a3bn/yWD6Y=";
-   };
- 
-   installPhase = ''
+## Things Done
+
+(Not Applicable)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388199
+base-commit: f2fbaf34b00569225850d0ffa8fc8726a7770123

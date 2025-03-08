@@ -1,21 +1,31 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-24.11] ceph: 19.2.0 -> 19.2.1
-Date: Sat, 08 Mar 2025 00:11:31 +0000
-Message-ID: <388087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] ceph: Add benaryorg as co-maintainer
+Date: Sat, 08 Mar 2025 00:11:32 +0000
+Message-ID: <388087.patch.5b488749b854@nixpkgs.nixlore.dev>
+In-Reply-To: <388087@nixpkgs.nixlore.dev>
+References: <388087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388087/commits/5b488749b854e5bb6ed12fbc47dbe16504a16508
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #381075 including several cherry-picks and one commit with partial picks to keep the code in sync with master, which, looking at the current date is probably not going to be useful to anyone as a new NixOS version is more likely to hit before another Ceph version.
-Either way, this is the exact version that I have already tested in the original PR on 24.11, minus the *trustme* version, since that one is the current one in 24.11.
-
-~~This is currently a draft, just so that nobody else starts working on the same backport while my tower is still compiling Ceph (and the linux kernel that's not built by upstream hydra, but which is required to run the tests on this commit).
-I'll undraft it as soon as those tests are done.~~
-
+(cherry picked from commit da349fc2bae199a89f069caa5cb2555cdaf542ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388087
-base-commit: 570a687f2c3df96b7077fbc5e4e2675c811f12d0
+ pkgs/tools/filesystems/ceph/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 5fde26dee5bc..2a88d1085106 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -173,6 +173,7 @@ let
+       johanot
+       krav
+       nh2
++      benaryorg
+     ];
+     platforms = [
+       "x86_64-linux"

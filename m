@@ -1,43 +1,81 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkBinaryCache: add missing .nar extension
-Date: Sat, 08 Mar 2025 10:52:12 +0000
-Message-ID: <388173.patch.18e84362b638@nixpkgs.nixlore.dev>
-In-Reply-To: <388173@nixpkgs.nixlore.dev>
-References: <388173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django_5: 5.1.6 -> 5.1.7
+Date: Sat, 08 Mar 2025 11:00:53 +0000
+Message-ID: <388169.c2708206724@nixpkgs.nixlore.dev>
+In-Reply-To: <388169@nixpkgs.nixlore.dev>
+References: <388169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388173/commits/18e84362b63808822ff4069465857449fd7a1efd
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388169#issuecomment-2708206724
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flagged in https://github.com/NixOS/nixpkgs/pull/376365#discussion_r1976613767.
+## `nixpkgs-review` result
 
-This now properly restores the .nar extension.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388169`
+
 ---
- pkgs/build-support/binary-cache/make-binary-cache.py | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/binary-cache/make-binary-cache.py b/pkgs/build-support/binary-cache/make-binary-cache.py
-index 8b774cf65adb..9104d64a46d0 100644
---- a/pkgs/build-support/binary-cache/make-binary-cache.py
-+++ b/pkgs/build-support/binary-cache/make-binary-cache.py
-@@ -16,7 +16,7 @@ def processItem(
- ):
-     narInfoHash = dropPrefix(item["path"], nixPrefix).split("-")[0]
- 
--    narFile = outDir / "nar" / f"{narInfoHash}{compressionExtension}"
-+    narFile = outDir / "nar" / f"{narInfoHash}.nar{compressionExtension}"
-     with open(narFile, "wb") as f:
-         subprocess.run(
-             f"nix-store --dump {item['path']} {compressionCommand}",
-@@ -36,7 +36,7 @@ def processItem(
-     )
-     fileSize = os.path.getsize(narFile)
- 
--    finalNarFileName = Path("nar") / f"{fileHash}{compressionExtension}"
-+    finalNarFileName = Path("nar") / f"{fileHash}.nar{compressionExtension}"
-     os.rename(narFile, outDir / finalNarFileName)
- 
-     with open(outDir / f"{narInfoHash}.narinfo", "wt") as f:
+  :x: 1 package failed to build:
+
+- glitchtip
+
+  :white_check_mark: 52 packages built:
+
+- healthchecks
+- netbox (netbox_4_2)
+- netbox_4_1
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python312Packages.django-apscheduler
+- python312Packages.django-apscheduler.dist
+- python312Packages.django_5
+- python312Packages.django_5.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-routing
+- python312Packages.netbox-routing.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python313Packages.django-apscheduler
+- python313Packages.django-apscheduler.dist
+- python313Packages.django_5
+- python313Packages.django_5.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- weblate
+- weblate.dist
+- weblate.static

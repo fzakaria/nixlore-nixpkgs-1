@@ -1,29 +1,29 @@
 From: "osbm" <osmanfbayram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ultralytics-thop: init at 2.0.14
-Date: Sat, 08 Mar 2025 14:41:12 +0000
-Message-ID: <388227.patch.5c7790955a2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ultralytics: init at 8.3.85
+Date: Sat, 08 Mar 2025 14:41:13 +0000
+Message-ID: <388227.patch.dce3fd5c4f9f@nixpkgs.nixlore.dev>
 In-Reply-To: <388227@nixpkgs.nixlore.dev>
 References: <388227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388227/commits/5c7790955a2c0d7d126bc948e6343669aaaad795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388227/commits/dce3fd5c4f9f6b885ceaa029735845da79f40f1e
 X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ultralytics-thop/default.nix              | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/ultralytics-thop/default.nix
+ .../python-modules/ultralytics/default.nix    | 109 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 111 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ultralytics/default.nix
 
-diff --git a/pkgs/development/python-modules/ultralytics-thop/default.nix b/pkgs/development/python-modules/ultralytics-thop/default.nix
+diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
 new file mode 100644
-index 000000000000..224c4953ed69
+index 000000000000..ba94ae528ac3
 --- /dev/null
-+++ b/pkgs/development/python-modules/ultralytics-thop/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/ultralytics/default.nix
+@@ -0,0 +1,109 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,54 +33,116 @@ index 000000000000..224c4953ed69
 +  setuptools,
 +
 +  # dependencies
-+  numpy,
++  scipy,
++  matplotlib,
++  opencv-python,
++  pillow,
++  pyyaml,
++  requests,
 +  torch,
++  torchvision,
++  tqdm,
++  psutil,
++  py-cpuinfo,
++  pandas,
++  seaborn,
++  ultralytics-thop,
 +
 +  # tests
 +  pytestCheckHook,
++  onnx,
++  onnxruntime,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ultralytics-thop";
-+  version = "2.0.14";
++  pname = "ultralytics";
++  version = "8.3.85";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "ultralytics";
-+    repo = "thop";
++    repo = "ultralytics";
 +    tag = "v${version}";
-+    hash = "sha256-Xn01zh0/oaMPqH0FPDKElE0q7di3sDrXYcXCg6I/89E=";
++    hash = "sha256-4EiTiy4SNinNwIUvqbckaA/5YRcv6io8ssTAhwDVgsM=";
 +  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "numpy>=1.23.0,<=2.1.1" "numpy"
++  '';
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    numpy
++    scipy
++    matplotlib
++    opencv-python
++    pillow
++    pyyaml
++    requests
++    scipy
 +    torch
++    torchvision
++    tqdm
++    psutil
++    py-cpuinfo
++    pandas
++    seaborn
++    ultralytics-thop
 +  ];
 +
-+  pythonImportsCheck = [ "thop" ];
++  pythonImportsCheck = [ "ultralytics" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    onnx
++    onnxruntime
++  ];
++
++  # rest of the tests require internet access
++  pytestFlagsArray = [ "tests/test_python.py" ];
++
++  disabledTests = [
++    # also remove the individual tests that require internet
++    "test_model_methods"
++    "test_predict_txt"
++    "test_predict_img"
++    "test_predict_visualize"
++    "test_predict_grey_and_4ch"
++    "test_val"
++    "test_train_scratch"
++    "test_train_pretrained"
++    "test_all_model_yamls"
++    "test_workflow"
++    "test_predict_callback_and_setup"
++    "test_results"
++    "test_labels_and_crops"
++    "test_data_annotator"
++    "test_model_embeddings"
++    "test_yolov10"
++    "test_utils_torchutils"
++    "test_yolo_world"
++  ];
 +
 +  meta = {
-+    homepage = "https://github.com/ultralytics/thop";
-+    changelog = "https://github.com/ultralytics/thop/releases/tag/v${version}";
-+    description = "Profile PyTorch models by computing the number of Multiply-Accumulate Operations (MACs) and parameters";
++    homepage = "https://github.com/ultralytics/ultralytics";
++    changelog = "https://github.com/ultralytics/ultralytics/releases/tag/v${version}";
++    description = "Train YOLO models for computer vision tasks";
++    mainProgram = "yolo";
 +    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ osbm ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3da85187ea93..48be133d6db3 100644
+index 48be133d6db3..04bccb8ceec4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -17934,6 +17934,8 @@ self: super: with self; {
  
    ultraheat-api = callPackage ../development/python-modules/ultraheat-api { };
  
-+  ultralytics-thop = callPackage ../development/python-modules/ultralytics-thop { };
++  ultralytics = callPackage ../development/python-modules/ultralytics { };
 +
-   umalqurra = callPackage ../development/python-modules/umalqurra { };
+   ultralytics-thop = callPackage ../development/python-modules/ultralytics-thop { };
  
-   umap-learn = callPackage ../development/python-modules/umap-learn { };
+   umalqurra = callPackage ../development/python-modules/umalqurra { };

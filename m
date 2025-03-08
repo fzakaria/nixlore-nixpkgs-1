@@ -1,40 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fitsneezy" <Fitsneezy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.types-s3transfer: 0.11.2 -> 0.11.4
-Date: Sat, 08 Mar 2025 20:43:04 +0000
-Message-ID: <388294.patch.da8417807251@nixpkgs.nixlore.dev>
-In-Reply-To: <388294@nixpkgs.nixlore.dev>
-References: <388294@nixpkgs.nixlore.dev>
+Subject: nixos/MODULENAME: SSH Exposed to site:github.com "BEGIN OPENSSH PRIVATE KEY"
+Date: Sat, 08 Mar 2025 20:44:01 +0000
+Message-ID: <388295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388294/commits/da8417807251f729cce9dce32328d21ba9c6fb82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388295
+X-GitHub-Login: Fitsneezy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-s3transfer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/types-s3transfer/default.nix b/pkgs/development/python-modules/types-s3transfer/default.nix
-index 66871ab7aaf5..25cc4facf658 100644
---- a/pkgs/development/python-modules/types-s3transfer/default.nix
-+++ b/pkgs/development/python-modules/types-s3transfer/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "types-s3transfer";
--  version = "0.11.2";
-+  version = "0.11.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "types_s3transfer";
-     inherit version;
--    hash = "sha256-PMuLkLFENK8vsNbAhQBZbZPzqD+4BKK7hD2b9PfCymA=";
-+    hash = "sha256-Bf3lk8hCcPGf0FPwseCPWgV9fF8Da5iE5o+4zTBBrDA=";
-   };
- 
-   build-system = [ setuptools ];
+Please select a version.
+
+### Describe the bug
+
+I used site:github.com "BEGIN OPENSSH PRIVATE KEY" and found a .nix file called ssh-keys.nix under the teats dir.
+
+### Steps to reproduce
+
+1• Open google.com
+2• search site:github.com "BEGIN OPENSSH PRIVATE KEY"
+3• look for this repository
+4• mind blown
+
+### Expected behaviour
+
+SSH keys should be protected
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+—-
+
+### Notify maintainers
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388295

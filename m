@@ -1,47 +1,86 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mcpelauncher-client: 1.1.2-qt6 -> 1.2.0-qt6
-Date: Sat, 08 Mar 2025 15:54:44 +0000
-Message-ID: <388240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mcpelauncher-client: 1.1.2-qt6 -> 1.2.0-qt6
+Date: Sat, 08 Mar 2025 15:54:45 +0000
+Message-ID: <388240.patch.2c2037174877@nixpkgs.nixlore.dev>
+In-Reply-To: <388240@nixpkgs.nixlore.dev>
+References: <388240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388240/commits/2c2037174877e4896ad407921ba39957c0b4b635
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff:
+https://github.com/minecraft-linux/mcpelauncher-manifest/compare/v1.1.2-qt6...v1.2.0-qt6
+Changelog:
 https://github.com/minecraft-linux/mcpelauncher-manifest/releases/tag/v1.2.0-qt6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mc/mcpelauncher-client/package.nix        | 28 ++++---------------
+ 1 file changed, 6 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388240
-base-commit: 390cd3b868b25e9456ae9bf8e9c82a06e0500f28
+diff --git a/pkgs/by-name/mc/mcpelauncher-client/package.nix b/pkgs/by-name/mc/mcpelauncher-client/package.nix
+index dba7dc1539e9..0c2efbb4a994 100644
+--- a/pkgs/by-name/mc/mcpelauncher-client/package.nix
++++ b/pkgs/by-name/mc/mcpelauncher-client/package.nix
+@@ -3,7 +3,6 @@
+   clangStdenv,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   openssl,
+@@ -23,10 +22,10 @@
+   xdg-utils,
+ }:
+ 
+-# gcc doesn't support __has_feature
++# Bionic libc part doesn't compile with GCC
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "mcpelauncher-client";
+-  version = "1.1.2-qt6";
++  version = "1.2.0-qt6";
+ 
+   # NOTE: check mcpelauncher-ui-qt when updating
+   src = fetchFromGitHub {
+@@ -34,34 +33,19 @@ clangStdenv.mkDerivation (finalAttrs: {
+     repo = "mcpelauncher-manifest";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-PmCq6Zgtp17UV0kIbNouFwj/DMiTqwE31+tTb2LUp5o=";
++    hash = "sha256-SyIiBUZCGcV4NFD7IcQv8YdRkDGhkBeqE0qVsKp+44Y=";
+   };
+ 
+-  patches = [
+-    ./dont_download_glfw_client.patch
+-    # These are upcoming changes that have been merged upstream. Once these get in a release, remove these patches.
+-    (fetchpatch {
+-      url = "https://github.com/minecraft-linux/game-window/commit/feea8c0e0720eea7093ed95745c17f36d6c40671.diff";
+-      hash = "sha256-u4uveoKwwklEooT+i+M9kZ0PshjL1IfWhlltmulsQJo=";
+-      stripLen = 1;
+-      extraPrefix = "game-window/";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/minecraft-linux/mcpelauncher-client/commit/db9c31e46d7367867c85a0d0aba42c8144cdf795.diff";
+-      hash = "sha256-za/9oZYwKCYyZ1BXQ/zeEjRy81B1NpTlPHEfWAOtzHk=";
+-      stripLen = 1;
+-      extraPrefix = "mcpelauncher-client/";
+-    })
+-  ];
++  patches = [ ./dont_download_glfw_client.patch ];
+ 
+   # Path hard-coded paths.
+   postPatch = lib.optionalString stdenv.isLinux ''
+     substituteInPlace mcpelauncher-client/src/jni/main_activity.cpp \
+       --replace-fail /usr/bin/xdg-open ${xdg-utils}/bin/xdg-open \
+-      --replace-fail /usr/bin/zenity ${zenity}/bin/zenity
++      --replace-fail /usr/bin/zenity ${lib.getExe zenity}
+ 
+     substituteInPlace file-picker/src/file_picker_zenity.cpp \
+-      --replace-fail /usr/bin/zenity ${zenity}/bin/zenity
++      --replace-fail 'EXECUTABLE_NAME = "zenity"' 'EXECUTABLE_NAME = "${lib.getExe zenity}"'
+   '';
+ 
+   # FORTIFY_SOURCE breaks libc_shim and the project will fail to compile

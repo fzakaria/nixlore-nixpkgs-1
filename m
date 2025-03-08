@@ -1,27 +1,47 @@
-From: "sgvictorino" <sgvictorino@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] leancrypto: init at 1.9.1, gnutls: build with leancrypto for PQC
-Date: Sat, 08 Mar 2025 18:03:42 +0000
-Message-ID: <388091.rc1986126390@nixpkgs.nixlore.dev>
-In-Reply-To: <388091.rc1986072097@nixpkgs.nixlore.dev>
-References: <388091@nixpkgs.nixlore.dev> <388091.rc1986072097@nixpkgs.nixlore.dev>
+Subject: Re: circt: incompatible with cmake `find_package`
+Date: Sat, 08 Mar 2025 18:04:43 +0000
+Message-ID: <388175.c2708422486@nixpkgs.nixlore.dev>
+In-Reply-To: <388175@nixpkgs.nixlore.dev>
+References: <388175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091#discussion_r1986126390
-X-GitHub-Login: sgvictorino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388175#issuecomment-2708422486
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +
-> +  meta = {
-> +    homepage = "https://leancrypto.org/";
-> +    description = "Lean cryptographic library usable for bare-metal environments";
-> +    license =
-> +      with lib.licenses;
-> +      [
-> +        gpl2Plus
+@YikeZhou I tried patching the cmake files on my personal repository. Can you try this on your environment? I have attached a diff I applied on the provided sample.
 
-There's [some GPL-2.0-or-later code](https://github.com/smuellerDD/leancrypto/blob/8920e81b57504bf7504238bcb148f4abc12ae39b/LICENSE#L321-L344), which [is compatible with Apache under the GPLv3](https://www.gnu.org/licenses/license-list.html#apache2).
+diff
+```diff
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 2e6271f..e7a0140 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -3,4 +3,7 @@ project(hello VERSION 0.1.0 LANGUAGES C CXX)
+
+ find_package(CIRCT REQUIRED CONFIG)
+
+-add_executable(hello main.cpp)
+\ No newline at end of file
++add_executable(hello main.cpp)
++
++include(GNUInstallDirs)
++install(TARGETS hello DESTINATION ${CMAKE_INSTALL_BINDIR})
+diff --git a/default.nix b/default.nix
+index d34d536..2a0b7b4 100644
+--- a/default.nix
++++ b/default.nix
+@@ -1,5 +1,8 @@
+ {
+-  pkgs ? import (fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.11") { },
++  pkgs ?
++    import
++      (fetchTarball "https://github.com/pineapplehunter/nixpkgs/tarball/80a8ba12feb3b2e6f971e690891c52ec41a93e84")
++      { },
+ }:
+ {
+   hello = pkgs.callPackage ./hello.nix { };
+```

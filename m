@@ -1,27 +1,28 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs-flake: pass full flake to registry if possible
-Date: Sat, 08 Mar 2025 12:52:20 +0000
-Message-ID: <388090.rc1986072140@nixpkgs.nixlore.dev>
-In-Reply-To: <388090.rc1986050790@nixpkgs.nixlore.dev>
-References: <388090@nixpkgs.nixlore.dev> <388090.rc1986050790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2024.3.4 -> 2024.3.6
+Date: Sat, 08 Mar 2025 12:52:24 +0000
+Message-ID: <388194.c2708248787@nixpkgs.nixlore.dev>
+In-Reply-To: <388194@nixpkgs.nixlore.dev>
+References: <388194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388090#discussion_r1986072140
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388194#issuecomment-2708248787
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs-flake.nix b/nixos/modules/misc/nixpkgs-flake.nix
-> @@ -92,10 +103,15 @@ in
-> [...]
-> +        nix.registry.nixpkgs = lib.mkDefault (
-> +          if (lib.hasAttr "narHash" cfg.source) then
-> +            { flake = cfg.source; }
-> +          else
-> +            {
-> +              type = "path";
-> +              path = cfg.source;
-> +            }
+## `nixpkgs-review` result
 
-As said above, [that's what the `flake` option does](https://github.com/NixOS/nixpkgs/blob/22d1592a3d52119452cb1f1b632907d4d317fc91/nixos/modules/config/nix-flakes.nix#L83-L91)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388194`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.rust-rover

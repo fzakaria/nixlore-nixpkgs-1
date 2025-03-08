@@ -1,17 +1,17 @@
-From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
+From: "reivilibre" <reivilibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.equinix: 3.2.0 -> 3.4.0
-Date: Sat, 08 Mar 2025 16:29:18 +0000
-Message-ID: <388239.r2669222975@nixpkgs.nixlore.dev>
-In-Reply-To: <388239@nixpkgs.nixlore.dev>
-References: <388239@nixpkgs.nixlore.dev>
+Subject: Re: nixos/coturn: boot-time race causes late-initialised network interfaces to not be usable
+Date: Sat, 08 Mar 2025 16:30:54 +0000
+Message-ID: <388235.c2708381885@nixpkgs.nixlore.dev>
+In-Reply-To: <388235@nixpkgs.nixlore.dev>
+References: <388235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388239#pullrequestreview-2669222975
-X-GitHub-Login: stefan-bordei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388235#issuecomment-2708381885
+X-GitHub-Login: reivilibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like using `systemd-networkd` solves the problem, indeed.
 
-Reviewed-by: stefan-bordei <stefan-bordei@users.noreply.github.com>
+A little suboptimal given it's not the default network stack. Not sure what is best to do about it, though.

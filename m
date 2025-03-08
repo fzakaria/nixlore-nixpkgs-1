@@ -1,119 +1,46 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] butterfly: use dart.printing
-Date: Sat, 08 Mar 2025 10:46:17 +0000
-Message-ID: <388172.patch.b1c5625bc3ac@nixpkgs.nixlore.dev>
-In-Reply-To: <388172@nixpkgs.nixlore.dev>
-References: <388172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkBinaryCache: add missing .nar extension
+Date: Sat, 08 Mar 2025 10:52:11 +0000
+Message-ID: <388173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388172/commits/b1c5625bc3ac29933a034458bfacd733e859262e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388173
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/butterfly/package.nix    | 30 ----------------
- pkgs/by-name/bu/butterfly/printing.patch | 45 ------------------------
- 2 files changed, 75 deletions(-)
- delete mode 100644 pkgs/by-name/bu/butterfly/printing.patch
 
-diff --git a/pkgs/by-name/bu/butterfly/package.nix b/pkgs/by-name/bu/butterfly/package.nix
-index dbbb1560fa82..1255f4b6152e 100644
---- a/pkgs/by-name/bu/butterfly/package.nix
-+++ b/pkgs/by-name/bu/butterfly/package.nix
-@@ -7,9 +7,6 @@
-   yq,
-   _experimental-update-script-combinators,
-   gitUpdater,
--  pdfium-binaries,
--  stdenv,
--  replaceVars,
- }:
- 
- flutter327.buildFlutterApplication rec {
-@@ -27,33 +24,6 @@ flutter327.buildFlutterApplication rec {
- 
-   sourceRoot = "${src.name}/app";
- 
--  customSourceBuilders = {
--    # unofficial printing
--    printing =
--      { version, src, ... }:
--      stdenv.mkDerivation rec {
--        pname = "printing";
--        inherit version src;
--        inherit (src) passthru;
--
--        patches = [
--          (replaceVars ./printing.patch {
--            inherit pdfium-binaries;
--          })
--        ];
--
--        dontBuild = true;
--
--        installPhase = ''
--          runHook preInstall
--
--          cp -r . $out
--
--          runHook postInstall
--        '';
--      };
--  };
--
-   gitHashes = {
-     dart_leap = "sha256-eEyUqdVToybQoDwdmz47H0f3/5zRdJzmPv1d/5mTOgA=";
-     lw_file_system = "sha256-0LLSADBWq19liQLtJIJEuTEqmeyIWP61zRRjjpdV6SM=";
-diff --git a/pkgs/by-name/bu/butterfly/printing.patch b/pkgs/by-name/bu/butterfly/printing.patch
-deleted file mode 100644
-index 096ecf4ce1c7..000000000000
---- a/pkgs/by-name/bu/butterfly/printing.patch
-+++ /dev/null
-@@ -1,45 +0,0 @@
----- old/printing/linux/CMakeLists.txt	2024-07-16 18:45:19.000000000 +0800
--+++ new/printing/linux/CMakeLists.txt	2024-10-01 01:49:05.544910894 +0800
--@@ -16,6 +16,7 @@
-- set(PROJECT_NAME "printing")
-- project(${PROJECT_NAME} LANGUAGES CXX)
--
--+set(PDFIUM_DIR @pdfium-binaries@)
-- set(PDFIUM_VERSION "5200" CACHE STRING "Version of pdfium used")
-- string(REPLACE "linux-" "" TARGET_ARCH ${FLUTTER_TARGET_PLATFORM})
-- set(PDFIUM_ARCH ${TARGET_ARCH} CACHE STRING "Architecture of pdfium used")
--@@ -32,18 +33,11 @@
--     )
-- endif()
--
---# Download pdfium
---include(../windows/DownloadProject.cmake)
---download_project(PROJ
---                 pdfium
---                 URL
---                 ${PDFIUM_URL})
---
-- # This value is used when generating builds using this plugin, so it must not be
-- # changed
-- set(PLUGIN_NAME "printing_plugin")
--
---include(${pdfium_SOURCE_DIR}/PDFiumConfig.cmake)
--+include(${PDFIUM_DIR}/PDFiumConfig.cmake)
--
-- # System-level dependencies.
-- find_package(PkgConfig REQUIRED)
--@@ -67,7 +61,7 @@
-- target_link_libraries(${PLUGIN_NAME}
--                       PRIVATE PkgConfig::GTK PkgConfig::GTKUnixPrint)
-- target_link_libraries(${PLUGIN_NAME} PRIVATE pdfium)
---get_filename_component(PDFium_lib_path "${PDFium_LIBRARY}" DIRECTORY)
--+set(PDFium_lib_path "${PDFIUM_DIR}/lib")
-- set_target_properties(${PLUGIN_NAME}
--                       PROPERTIES SKIP_BUILD_RPATH
--                                  FALSE
--@@ -77,4 +71,4 @@
--                                  "$ORIGIN:${PDFium_lib_path}")
--
-- # List of absolute paths to libraries that should be bundled with the plugin
---set(printing_bundled_libraries "${PDFium_LIBRARY}" PARENT_SCOPE)
--+set(printing_bundled_libraries "${PDFIUM_DIR}/lib/libpdfium.so" PARENT_SCOPE)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388173
+base-commit: bdb539f1ed9a4b8eff71cde66ffdd23fd0184d1a

@@ -1,45 +1,52 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stardust: unbreak and refactor
-Date: Sat, 08 Mar 2025 16:52:41 +0000
-Message-ID: <388247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stardust: unbreak
+Date: Sat, 08 Mar 2025 16:52:42 +0000
+Message-ID: <388247.patch.084f70e997d8@nixpkgs.nixlore.dev>
+In-Reply-To: <388247@nixpkgs.nixlore.dev>
+References: <388247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388247/commits/084f70e997d8c1357134d99b0b02655709ba2bb2
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stardust/package.nix       |  2 ++
+ pkgs/by-name/st/stardust/pointer-fix.patch | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/by-name/st/stardust/pointer-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388247
-base-commit: 4a6505819667d4573c9891e140d519929daad49c
+diff --git a/pkgs/by-name/st/stardust/package.nix b/pkgs/by-name/st/stardust/package.nix
+index 53d67ab628d0..081e5686aa98 100644
+--- a/pkgs/by-name/st/stardust/package.nix
++++ b/pkgs/by-name/st/stardust/package.nix
+@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
+     libGL
+   ];
+ 
++  patches = [ ./pointer-fix.patch ];
++
+   installFlags = [ "bindir=\${out}/bin" ];
+ 
+   hardeningDisable = [ "format" ];
+diff --git a/pkgs/by-name/st/stardust/pointer-fix.patch b/pkgs/by-name/st/stardust/pointer-fix.patch
+new file mode 100644
+index 000000000000..0dece3c2039e
+--- /dev/null
++++ b/pkgs/by-name/st/stardust/pointer-fix.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/obj.c b/src/obj.c
++index 66d528b..ab08a4f 100644
++--- a/src/obj.c
+++++ b/src/obj.c
++@@ -183,7 +183,7 @@ static short intnpar(char *line, int mode, struct face *face) {
++  */
++ #define ALLOC_MORE 100
++ GLuint obj_load(Obj *object, const char *obj_file) {
++-  gzFile *gzp = NULL;
+++  gzFile gzp = NULL;
++   char line[1024], command[1024];
++ 
++   char filename_mtl[256] = "\0";

@@ -1,177 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Sat, 08 Mar 2025 15:31:23 +0000
-Message-ID: <382551.c2708355226@nixpkgs.nixlore.dev>
-In-Reply-To: <382551@nixpkgs.nixlore.dev>
-References: <382551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] restate: 1.1.6 -> 1.2.1
+Date: Sat, 08 Mar 2025 18:04:17 +0000
+Message-ID: <382395.c2708422280@nixpkgs.nixlore.dev>
+In-Reply-To: <382395@nixpkgs.nixlore.dev>
+References: <382395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#issuecomment-2708355226
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382395#issuecomment-2708422280
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Syncing this branch with master and skipping these tests seem to have worked. Will try without skipping tomorrow.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+  checkFlags = [
+    "--skip replicated_loglet"
+    "--skip fast_forward_over_trim_gap"
+  ];
+```
 
-Command: `nixpkgs-review pr 382551`
+> Are the tests also behaving poorly with the version we currently have in nixpkgs?
+If not, it could be worth it to bisect the issue.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 73 packages built:
-
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isd
-- isd.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 73 packages built:
-
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isd
-- isd.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+They were doing fine. The only issue is that even with bisect it will take a long time to find the problematic commit because of how slow builds are.

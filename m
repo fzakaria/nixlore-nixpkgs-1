@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sumologic: 3.0.4 -> 3.0.5
-Date: Sat, 08 Mar 2025 22:27:20 +0000
-Message-ID: <388254.merged.1741472840@nixpkgs.nixlore.dev>
-In-Reply-To: <388254@nixpkgs.nixlore.dev>
-References: <388254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wily: fix build for gcc14
+Date: Sat, 08 Mar 2025 22:27:42 +0000
+Message-ID: <388223.c2708512269@nixpkgs.nixlore.dev>
+In-Reply-To: <388223@nixpkgs.nixlore.dev>
+References: <388223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388254
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388223#issuecomment-2708512269
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef9bda324b1c66c7db7be900ae0ab62bb070b680.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388223`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wily

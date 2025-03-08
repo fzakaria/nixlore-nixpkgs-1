@@ -1,26 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-{source,bin}: various cleanups
-Date: Sat, 08 Mar 2025 16:33:24 +0000
-Message-ID: <388242.c2708383112@nixpkgs.nixlore.dev>
-In-Reply-To: <388242@nixpkgs.nixlore.dev>
-References: <388242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocatcli: init at 1.0.6
+Date: Sat, 08 Mar 2025 16:35:20 +0000
+Message-ID: <388101.c2708384036@nixpkgs.nixlore.dev>
+In-Reply-To: <388101@nixpkgs.nixlore.dev>
+References: <388101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388242#issuecomment-2708383112
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388101#issuecomment-2708384036
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388242`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- electron_34
+Great. Thank you both!

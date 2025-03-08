@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdevil: move to openexr_3
-Date: Fri, 07 Mar 2025 17:43:00 +0000
-Message-ID: <375386.merged.1741369380@nixpkgs.nixlore.dev>
-In-Reply-To: <375386@nixpkgs.nixlore.dev>
-References: <375386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.2.6 -> 3.2.7
+Date: Sat, 08 Mar 2025 17:41:06 +0000
+Message-ID: <375215.r2669235642@nixpkgs.nixlore.dev>
+In-Reply-To: <375215@nixpkgs.nixlore.dev>
+References: <375215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375386
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375215#pullrequestreview-2669235642
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21dd77ac623dba9a590eb90adb422a195dfccee9.
+Approved.
+
+Builds and works. Approved.
+
+Reviewed-by: polygon <polygon@users.noreply.github.com>

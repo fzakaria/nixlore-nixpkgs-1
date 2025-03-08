@@ -1,15 +1,17 @@
-From: "joygnu" <joygnu@users.noreply.github.com>
+From: "o-dasher" <o-dasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtiofsd: Unable to find a satisfying virtiofsd when starting VM
-Date: Fri, 07 Mar 2025 13:02:29 +0000
-Message-ID: <347942.closed.1741352549@nixpkgs.nixlore.dev>
-In-Reply-To: <347942@nixpkgs.nixlore.dev>
-References: <347942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydralauncher: init at 3.2.3
+Date: Sat, 08 Mar 2025 10:21:48 +0000
+Message-ID: <347781.c2708190345@nixpkgs.nixlore.dev>
+In-Reply-To: <347781@nixpkgs.nixlore.dev>
+References: <347781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347942
-X-GitHub-Login: joygnu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347781#issuecomment-2708190345
+X-GitHub-Login: o-dasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> maybe its running in the background, check your status bar
+
+Was the case in my end, lgtm at the moment!

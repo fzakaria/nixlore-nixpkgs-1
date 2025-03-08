@@ -1,47 +1,59 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hw-prim: unify overrides
-Date: Sat, 08 Mar 2025 00:11:07 +0000
-Message-ID: <388086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hw-prim: unify overrides
+Date: Sat, 08 Mar 2025 00:11:08 +0000
+Message-ID: <388086.patch.387665e425e5@nixpkgs.nixlore.dev>
+In-Reply-To: <388086@nixpkgs.nixlore.dev>
+References: <388086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388086/commits/387665e425e59a6421599cc88667ac676e228e53
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 hedgehog seems to be the main issue now which is common to all GHC versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix    | 3 +++
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 1 -
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 1 -
+ 3 files changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388086
-base-commit: 07e23f41cfd4e858e1ecd24c33a9b84b76935822
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 64eff372d304..ef18158aa557 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -377,6 +377,9 @@ self: super: {
+   # As well as deepseq < 1.5 (so it forbids GHC 9.8)
+   hw-fingertree = doJailbreak super.hw-fingertree;
+ 
++  # hedgehog < 1.5
++  hw-prim = doJailbreak super.hw-prim;
++
+   # Test suite is slow and sometimes comes up with counter examples.
+   # Upstream is aware (https://github.com/isovector/nspace/issues/1),
+   # if it's a bug, at least doesn't seem to be nixpkgs-specific.
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 0d677b226f6b..c5b90c833574 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -106,7 +106,6 @@ self: super:
+   # Jailbreaks for servant <0.20
+   servant-lucid = doJailbreak super.servant-lucid;
+ 
+-  hw-prim = dontCheck (doJailbreak super.hw-prim);
+   stm-containers = dontCheck super.stm-containers;
+   regex-tdfa = dontCheck super.regex-tdfa;
+   hiedb = dontCheck super.hiedb;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index e89e3bd87f14..b392e3fe5706 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -66,7 +66,6 @@ self: super: {
+     name = "release-0.54.2-ghc-9.8.4-patch";
+     sha256 = "sha256-Mo65FfP1nh7QTY+oLia22hj4eV2v9hpXlYsrFKljA3E=";
+   }) super.hevm;
+-  hw-prim = doJailbreak super.hw-prim; # doctest < 0.22, ghc-prim < 0.11, hedgehog < 1.4
+   HaskellNet-SSL = doJailbreak super.HaskellNet-SSL; # bytestring >=0.9 && <0.12
+   saltine = doJailbreak super.saltine; # bytestring  && <0.12, deepseq <1.5, text > 1.2 && <1.3 || >=2.0 && <2.1
+   inflections = doJailbreak super.inflections; # text >=0.2 && <2.1

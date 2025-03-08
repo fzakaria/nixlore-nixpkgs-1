@@ -1,49 +1,76 @@
-From: "brandtkeller" <brandtkeller@users.noreply.github.com>
+From: "Brandt Keller" <brandt.keller@defenseunicorns.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] zarf: 0.41.0 -> 0.50.0
-Date: Sat, 08 Mar 2025 19:06:06 +0000
-Message-ID: <388272@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] feat(zarf): update zarf to binary retrieval
+Date: Sat, 08 Mar 2025 19:06:07 +0000
+Message-ID: <388272.patch.063063ea176d@nixpkgs.nixlore.dev>
+In-Reply-To: <388272@nixpkgs.nixlore.dev>
+References: <388272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388272/commits/063063ea176d044e8347ae536552cac4aed3c9e3
 X-GitHub-Login: brandtkeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This modifies the behavior to pull the published binaries for zarf across platforms instead of building from source - Let me know if this is not something that would be intentionally valuable - reduces the surface of potential changes over time and aligns more closely to zarf maintenance.
-
-Adds myself as a maintainer (Note - I am also a maintainer for Zarf and intend to keep this regularly updated). If this is not preferred just let me know.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Brandt Keller <brandt.keller@defenseunicorns.com>
 ---
+ pkgs/by-name/za/zarf/package.nix | 49 ++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388272
-base-commit: 570a9565401cab7a1f5ad58d70155748e72ddb6a
+diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
+index 328b64a53e99..a9499ffbad71 100644
+--- a/pkgs/by-name/za/zarf/package.nix
++++ b/pkgs/by-name/za/zarf/package.nix
+@@ -58,3 +58,52 @@ buildGoModule rec {
+     maintainers = with maintainers; [ ragingpastry ];
+   };
+ }
++
++
++{ lib, stdenv, fetchurl }:
++
++let
++  version = "0.49.1";
++
++  # Define the architecture-specific URLs
++  urls = {
++    "x86_64-linux" = "https://github.com/zarf-dev/zarf/releases/download/v${version}/zarf_v${version}_Linux_amd64";
++    "aarch64-linux" = "https://github.com/zarf-dev/zarf/releases/download/v${version}/zarf_v${version}_Linux_arm64";
++    "x86_64-darwin" = "https://github.com/zarf-dev/zarf/releases/download/v${version}/zarf_v${version}_Darwin_amd64";
++    "aarch64-darwin" = "https://github.com/zarf-dev/zarf/releases/download/v${version}/zarf_v${version}_Darwin_arm64";
++  };
++
++  # Define architecture-specific hashes (update these with correct hashes)
++  hashes = {
++    "x86_64-linux" = "sha256-UPDATE_THIS_HASH_AMD64";
++    "aarch64-linux" = "sha256-UPDATE_THIS_HASH_ARM64";
++    "x86_64-darwin" = "sha256-UPDATE_THIS_HASH_MAC_AMD64";
++    "aarch64-darwin" = "sha256-UPDATE_THIS_HASH_MAC_ARM64";
++  };
++
++  # Select the correct binary URL and hash for the current system
++  platform = stdenv.hostPlatform.system;
++  src = fetchurl {
++    url = urls.${platform} or (throw "Unsupported platform: ${platform}");
++    sha256 = hashes.${platform} or (throw "Missing hash for platform: ${platform}");
++  };
++
++in stdenv.mkDerivation {
++  pname = "zarf";
++  inherit version src;
++
++  nativeBuildInputs = [];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    install -m755 $src $out/bin/zarf
++  '';
++
++  meta = with lib; {
++    description = "DevSecOps for Air Gap & Limited-Connection Systems. https://zarf.dev";
++    homepage = "https://github.com/zarf-dev/zarf";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ragingpastry ];
++    platforms = builtins.attrNames urls; # Automatically set supported platforms
++  };
++}

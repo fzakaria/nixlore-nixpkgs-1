@@ -1,19 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable update scripts for several packages
-Date: Fri, 07 Mar 2025 16:54:34 +0000
-Message-ID: <383830.c2706945768@nixpkgs.nixlore.dev>
-In-Reply-To: <383830@nixpkgs.nixlore.dev>
-References: <383830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regreet: set right data dir (NixOS#377585)
+Date: Sat, 08 Mar 2025 12:46:41 +0000
+Message-ID: <383764.rc1986071434@nixpkgs.nixlore.dev>
+In-Reply-To: <383764.patch.b3fed22ea8c2@nixpkgs.nixlore.dev>
+References: <383764@nixpkgs.nixlore.dev> <383764.patch.b3fed22ea8c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383830#issuecomment-2706945768
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383764#discussion_r1986071434
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can I ask what the motivation is to add nix-update to these packages? nix-update will also work without this attribute - it's mainly useful to hardcode custom flags for nix-update.
-> 
-> Oh, I didn't know that. Though, I think it would be good to add in order to tell the reader of these files what has been tested and the preferred method. Should I leave them or do you want me to drop these patches?
+> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+> @@ -167,10 +167,15 @@ in
+>            group = config.users.users.${config.services.greetd.settings.default_session.user}.group;
+>            mode = "0755";
+>          };
+> +        dataDir =
+> +          if lib.versionAtLeast (cfg.package.version) "0.2.0" then
 
-I would say this adds a bit of clutter if we would add this for all packages, since I assume a high percentage of nixpkgs packages actually should work with that. I think it's fine if you do that for the packages that you are the maintainer of, if you want to use `nix-shell maintainers/scripts/update.nix` to update all of your own packages. Adding it for random packages might actually make things slower because the ryantm bot will usually directly update packages and only use the updateScript if specified.
+I don't think anyone would use newer version of NixOS modules combined with older version of packages. So this may not be necessary.

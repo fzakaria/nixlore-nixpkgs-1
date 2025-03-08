@@ -1,25 +1,27 @@
-From: "gesker" <gesker@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: version 0.39.1 fails to build on aarch64-darwin (Darwin with Home-Manager)
-Date: Sat, 08 Mar 2025 18:27:45 +0000
-Message-ID: <388020.c2708432623@nixpkgs.nixlore.dev>
-In-Reply-To: <388020@nixpkgs.nixlore.dev>
-References: <388020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] sfml: 2.5.1 -> 3.0.0
+Date: Sat, 08 Mar 2025 18:30:26 +0000
+Message-ID: <387764.rc1986130677@nixpkgs.nixlore.dev>
+In-Reply-To: <387764.rc1986126204@nixpkgs.nixlore.dev>
+References: <387764@nixpkgs.nixlore.dev> <387764.rc1986126204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388020#issuecomment-2708432623
-X-GitHub-Login: gesker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764#discussion_r1986130677
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_This might be user error but not 100% sure..._
+> diff --git a/pkgs/development/python-modules/nocturne/default.nix b/pkgs/development/python-modules/nocturne/default.nix
+> @@ -1,27 +1,28 @@
+> [...]
+> +  pyvirtualdisplay,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "nocturne";
+> -  version = "unstable-2022-10-15";
+> -  format = "setuptools";
+> +  version = "0-unstable-2024-06-19";
 
-In my configuration I have a number of environment variables set that call commands/binaries on the system like cat, proc, etc.
-
-E.g. MAKEFLAGS is set as an environment variable set in my configuration by calling `nproc`
-
-```
-MAKEFLAGS = "$MAKEFLAGS -j$(($(nproc)-1))";
-```
-
-When I back-out/remove all the environment variables that call a program/binary on the system - I have quite a few - kitty builds and installs with no problem.
+got it, thanks

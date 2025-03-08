@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: Fix compiling on Darwin
-Date: Sat, 08 Mar 2025 11:58:14 +0000
-Message-ID: <384655.c2708231160@nixpkgs.nixlore.dev>
-In-Reply-To: <384655@nixpkgs.nixlore.dev>
-References: <384655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.humanize: 4.11.0 -> 4.12.1
+Date: Sat, 08 Mar 2025 12:04:22 +0000
+Message-ID: <385003.rc1986065509@nixpkgs.nixlore.dev>
+In-Reply-To: <385003.rc1985916510@nixpkgs.nixlore.dev>
+References: <385003@nixpkgs.nixlore.dev> <385003.rc1985916510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384655#issuecomment-2708231160
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385003#discussion_r1986065509
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build saga
+> diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
+> @@ -22,7 +22,7 @@ buildPythonPackage rec {
+>      owner = "python-humanize";
+>      repo = pname;
+
+Done.

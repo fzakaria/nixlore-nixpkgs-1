@@ -1,168 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "tjkeller-xyz" <tjkeller-xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wily: fix build for gcc14
-Date: Sat, 08 Mar 2025 14:32:54 +0000
-Message-ID: <388223.patch.7611065d9b34@nixpkgs.nixlore.dev>
-In-Reply-To: <388223@nixpkgs.nixlore.dev>
-References: <388223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Re-add xf86videointel driver
+Date: Sat, 08 Mar 2025 14:33:56 +0000
+Message-ID: <388224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388223/commits/7611065d9b348d35f35e2a78e94d4912b3f85e76
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388224
+X-GitHub-Login: tjkeller-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wily/fix-gcc14-build.patch | 123 +++++++++++++++++++++
- pkgs/by-name/wi/wily/package.nix           |   8 +-
- 2 files changed, 124 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/by-name/wi/wily/fix-gcc14-build.patch
+Now that Mesa 25.01 has been merged, it is time to re-add the xf86videointel driver which is working again in this newest release of Mesa
 
-diff --git a/pkgs/by-name/wi/wily/fix-gcc14-build.patch b/pkgs/by-name/wi/wily/fix-gcc14-build.patch
-new file mode 100644
-index 000000000000..2832574c612f
---- /dev/null
-+++ b/pkgs/by-name/wi/wily/fix-gcc14-build.patch
-@@ -0,0 +1,123 @@
-+diff --git a/include/libc.h b/include/libc.h
-+index d056f70..1a2679d 100644
-+--- a/include/libc.h
-++++ b/include/libc.h
-+@@ -60,3 +60,8 @@ extern	int	notify (void(*)(void *, char *));
-+ extern	int	errstr(char *);
-+ extern	char*	getuser(void);
-+ extern	void	exits(char*);
-++
-++#include <string.h>
-++#include <stdlib.h>
-++#include <stdio.h>
-++#include <unistd.h>
-+diff --git a/libXg/arith.c b/libXg/arith.c
-+index 5cf6f65..5fe0703 100644
-+--- a/libXg/arith.c
-++++ b/libXg/arith.c
-+@@ -107,17 +107,20 @@ rshift(Rectangle r, int a)
-+ 	return r;
-+ }
-+ 
-++int
-+ eqpt(Point p, Point q)
-+ {
-+ 	return p.x==q.x && p.y==q.y;
-+ }
-+ 
-++int
-+ eqrect(Rectangle r, Rectangle s)
-+ {
-+ 	return r.min.x==s.min.x && r.max.x==s.max.x &&
-+ 	       r.min.y==s.min.y && r.max.y==s.max.y;
-+ }
-+ 
-++int
-+ rectXrect(Rectangle r, Rectangle s)
-+ {
-+ 	return r.min.x<s.max.x && s.min.x<r.max.x &&
-+@@ -134,6 +137,7 @@ rectinrect(Rectangle r, Rectangle s)
-+ 	return r.max.x<=s.max.x && r.max.y<=s.max.y;
-+ }
-+ 
-++int
-+ ptinrect(Point p, Rectangle r)
-+ {
-+ 	return p.x>=r.min.x && p.x<r.max.x &&
-+diff --git a/libXg/clipline.c b/libXg/clipline.c
-+index b8bbaad..dd3870a 100644
-+--- a/libXg/clipline.c
-++++ b/libXg/clipline.c
-+@@ -133,6 +133,7 @@ gsetline(Point *pp0, Point *pp1, Linedesc *l)
-+  */
-+ 
-+ static
-++int
-+ code(Point *p, Rectangle *r)
-+ {
-+ 	return( (p->x<r->min.x? 1 : p->x>=r->max.x? 2 : 0) |
-+diff --git a/libXg/gcs.c b/libXg/gcs.c
-+index 4d7d3d6..959cfbe 100644
-+--- a/libXg/gcs.c
-++++ b/libXg/gcs.c
-+@@ -160,7 +160,7 @@ GC
-+ _getgc(Bitmap *b, unsigned long gcvm, XGCValues *pgcv)
-+ {
-+ 	static GC gc0, gcn;
-+-	static clipset = 0;
-++	static int clipset = 0;
-+ 	GC g;
-+ 	XRectangle xr;
-+ 
-+diff --git a/libXg/gwin.c b/libXg/gwin.c
-+index 24abb61..172cb46 100644
-+--- a/libXg/gwin.c
-++++ b/libXg/gwin.c
-+@@ -25,6 +25,9 @@ static void Keyaction(Widget, XEvent *, String *, Cardinal*);
-+ static void Mouseaction(Widget, XEvent *, String *, Cardinal*);
-+ static String SelectSwap(Widget, String);
-+ 
-++long unicode(unsigned char *k);
-++long latin1(unsigned char *k);
-++
-+ /* Data */
-+ 
-+ #define Offset(field) XtOffsetOf(GwinRec, gwin.field)
-+diff --git a/libXg/rectclip.c b/libXg/rectclip.c
-+index 9e03614..ae01bf6 100644
-+--- a/libXg/rectclip.c
-++++ b/libXg/rectclip.c
-+@@ -2,6 +2,7 @@
-+ #include <libc.h>
-+ #include <libg.h>
-+ 
-++int
-+ rectclip(Rectangle *rp, Rectangle b)		/* first by reference, second by value */
-+ {
-+ 	Rectangle *bp = &b;
-+diff --git a/libXg/xtbinit.c b/libXg/xtbinit.c
-+index a711319..2870805 100644
-+--- a/libXg/xtbinit.c
-++++ b/libXg/xtbinit.c
-+@@ -127,6 +127,12 @@ ioerr(Display *d)
-+ 	return 0;
-+ }
-+ 
-++static
-++int ioerr_wrapped(Display *d, XErrorEvent *_)
-++{
-++    return ioerr(d);
-++}
-++
-+ void
-+ xtbinit(Errfunc f, char *class, int *pargc, char **argv, char **fallbacks)
-+ {
-+@@ -174,7 +180,7 @@ xtbinit(Errfunc f, char *class, int *pargc, char **argv, char **fallbacks)
-+ 	XtSetArg(args[n], XtNcomposeMod, &compose);	n++;
-+ 	XtGetValues(widg, args, n);
-+ 	XSetIOErrorHandler(ioerr);
-+-	XSetErrorHandler(ioerr);
-++	XSetErrorHandler(ioerr_wrapped);
-+ 
-+ 	if (compose < 0 || compose > 5) {
-+ 		n = 0;
-diff --git a/pkgs/by-name/wi/wily/package.nix b/pkgs/by-name/wi/wily/package.nix
-index eb2ed523fee3..5cf6d3e9cb8b 100644
---- a/pkgs/by-name/wi/wily/package.nix
-+++ b/pkgs/by-name/wi/wily/package.nix
-@@ -20,13 +20,7 @@ stdenv.mkDerivation rec {
-     libXt
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = toString (
--    lib.optionals stdenv.cc.isClang [
--      "-Wno-error=implicit-int"
--      "-Wno-error=implicit-function-declaration"
--      "-Wno-error=incompatible-function-pointer-types"
--    ]
--  );
-+  patches = [ ./fix-gcc14-build.patch ];
- 
-   preInstall = ''
-     mkdir -p $out/bin
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388224
+base-commit: e9b255a8c4b9df882fdbcddb45ec59866a4a8e7c

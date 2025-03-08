@@ -1,105 +1,47 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tremotesf: 2.6.0 -> 2.7.5
-Date: Sat, 08 Mar 2025 23:23:32 +0000
-Message-ID: <388318.patch.7156ad3526fe@nixpkgs.nixlore.dev>
-In-Reply-To: <388318@nixpkgs.nixlore.dev>
-References: <388318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yetris: init at 2.1.0
+Date: Sat, 08 Mar 2025 23:29:30 +0000
+Message-ID: <388319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388318/commits/7156ad3526fe036072ab11d5fba672c7941911e1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388319
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/p2p/tremotesf/default.nix      | 39 ++++++++-----------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 18 insertions(+), 23 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/networking/p2p/tremotesf/default.nix b/pkgs/applications/networking/p2p/tremotesf/default.nix
-index 2f2eab6ada89..b901c75e7880 100644
---- a/pkgs/applications/networking/p2p/tremotesf/default.nix
-+++ b/pkgs/applications/networking/p2p/tremotesf/default.nix
-@@ -4,51 +4,46 @@
-   cmake,
-   pkg-config,
-   fetchFromGitHub,
--  qtbase,
--  qttools,
--  kwidgetsaddons,
--  kwindowsystem,
-   fmt,
-   libpsl,
-   cxxopts,
--  wrapQtAppsHook,
-+  kdePackages,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tremotesf";
--  version = "2.6.0";
-+  version = "2.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "equeim";
-     repo = "tremotesf2";
--    rev = finalAttrs.version;
--    hash = "sha256-9iV4UsKZWaIxhqtRZXTFHgjOKVFJE2bCJOD2O/qL+DY=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-LJ73ZynofPOMS5rSohJSY94vSQvGfNiNFRyGu6LPfU0=";
-     # We need this for src/libtremotesf
-     fetchSubmodules = true;
-   };
- 
--  buildInputs = [
--    qtbase
--    qttools
--    fmt
--    libpsl
--    kwidgetsaddons
--    kwindowsystem
--    cxxopts
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    kdePackages.wrapQtAppsHook
-   ];
- 
--  propagatedBuildInputs = [ wrapQtAppsHook ];
-+  buildInputs = [
-+    kdePackages.qtbase
-+    kdePackages.qttools
-+    fmt
-+    libpsl
-+    kdePackages.kwidgetsaddons
-+    kdePackages.kwindowsystem
-+    cxxopts
-+  ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Remote GUI for transmission-daemon";
-     mainProgram = "tremotesf";
--    license = licenses.gpl3Plus;
-+    license = lib.licenses.gpl3Plus;
-     homepage = "https://github.com/equeim/tremotesf2";
--    maintainers = with maintainers; [ sochotnicky ];
-+    maintainers = with lib.maintainers; [ sochotnicky ];
-   };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96916342197c..3f9a90055810 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18178,7 +18178,7 @@ with pkgs;
- 
-   duden = python3Packages.toPythonApplication python3Packages.duden;
- 
--  tremotesf = libsForQt5.callPackage ../applications/networking/p2p/tremotesf { };
-+  tremotesf = callPackage ../applications/networking/p2p/tremotesf { };
- 
-   yazi-unwrapped = callPackage ../by-name/ya/yazi-unwrapped/package.nix { inherit (darwin.apple_sdk.frameworks) Foundation; };
- 
+Related: https://github.com/NixOS/nixpkgs/issues/380688
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388319
+base-commit: ba935f0cc8da4cc93f209e0ef59511e8cf721cfb

@@ -1,15 +1,27 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma6 lock-screen: virtual keyboard not working
-Date: Sun, 02 Mar 2025 18:02:01 +0000
-Message-ID: <303526.c2692839038@nixpkgs.nixlore.dev>
-In-Reply-To: <303526@nixpkgs.nixlore.dev>
-References: <303526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adventure-games-studio: init at 3.6.1.23
+Date: Sat, 08 Mar 2025 03:24:44 +0000
+Message-ID: <303177.rc1985962406@nixpkgs.nixlore.dev>
+In-Reply-To: <303177.patch.fe63779ae2b0@nixpkgs.nixlore.dev>
+References: <303177@nixpkgs.nixlore.dev> <303177.patch.fe63779ae2b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303526#issuecomment-2692839038
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303177#discussion_r1985962406
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thank you for clarifying! I thought https://github.com/NixOS/nixpkgs/issues/303526#issuecomment-2632406493 was also about the lock screen.
+> diff --git a/pkgs/by-name/ad/adventure-games-studio/package.nix b/pkgs/by-name/ad/adventure-games-studio/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    runHook preInstall
+> +    mkdir -p $out/{bin,share}
+> +    cp usr/bin/ags $out/bin/ags3
+> +    cp -r usr/share $out/share
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+
+remove with lib; as it increases eval times

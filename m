@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-pwa: update build-system
-Date: Sat, 08 Mar 2025 13:50:37 +0000
-Message-ID: <388186.c2708295357@nixpkgs.nixlore.dev>
-In-Reply-To: <388186@nixpkgs.nixlore.dev>
-References: <388186@nixpkgs.nixlore.dev>
+Subject: Re: circt: incompatible with cmake `find_package`
+Date: Sat, 08 Mar 2025 13:52:59 +0000
+Message-ID: <388175.c2708296533@nixpkgs.nixlore.dev>
+In-Reply-To: <388175@nixpkgs.nixlore.dev>
+References: <388175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388186#issuecomment-2708295357
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388175#issuecomment-2708296533
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388186`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.django-pwa
-- python312Packages.django-pwa.dist
-- python313Packages.django-pwa
-- python313Packages.django-pwa.dist
+I am not working upstream, so I will only look into the nixpkgs package.

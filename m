@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veroroute: init at 2.39
-Date: Fri, 07 Mar 2025 13:23:18 +0000
-Message-ID: <369345.c2706447123@nixpkgs.nixlore.dev>
-In-Reply-To: <369345@nixpkgs.nixlore.dev>
-References: <369345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Sat, 08 Mar 2025 07:21:52 +0000
+Message-ID: <369283.c2708090535@nixpkgs.nixlore.dev>
+In-Reply-To: <369283@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369345#issuecomment-2706447123
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2708090535
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've incorporated the changes, should be ready to merge now if CI is happy.
+Can we add support for this https://github.com/NixOS/nixpkgs/pull/234651 ?

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6ct: use new upstream and use CMake
-Date: Sat, 08 Mar 2025 08:04:19 +0000
-Message-ID: <387423.c2708127818@nixpkgs.nixlore.dev>
-In-Reply-To: <387423@nixpkgs.nixlore.dev>
-References: <387423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-synapse-compress-state: rename from rust-synapse-state-compress
+Date: Sat, 08 Mar 2025 08:28:43 +0000
+Message-ID: <387126.r2669049491@nixpkgs.nixlore.dev>
+In-Reply-To: <387126@nixpkgs.nixlore.dev>
+References: <387126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387423#issuecomment-2708127818
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387126#pullrequestreview-2669049491
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #388148
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

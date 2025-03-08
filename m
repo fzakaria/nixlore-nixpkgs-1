@@ -1,49 +1,86 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "osbm" <osmanfbayram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ultralytics: init at 8.3.85
-Date: Sat, 08 Mar 2025 14:41:11 +0000
-Message-ID: <388227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ultralytics-thop: init at 2.0.14
+Date: Sat, 08 Mar 2025 14:41:12 +0000
+Message-ID: <388227.patch.5c7790955a2c@nixpkgs.nixlore.dev>
+In-Reply-To: <388227@nixpkgs.nixlore.dev>
+References: <388227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388227/commits/5c7790955a2c0d7d126bc948e6343669aaaad795
 X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.ultralytics: init at 8.3.85, python3Packages.ultralytics-thop: init at 2.0.14
-
-Fixes #308154
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ultralytics-thop/default.nix              | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ultralytics-thop/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388227
-base-commit: 4a6505819667d4573c9891e140d519929daad49c
+diff --git a/pkgs/development/python-modules/ultralytics-thop/default.nix b/pkgs/development/python-modules/ultralytics-thop/default.nix
+new file mode 100644
+index 000000000000..224c4953ed69
+--- /dev/null
++++ b/pkgs/development/python-modules/ultralytics-thop/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  numpy,
++  torch,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "ultralytics-thop";
++  version = "2.0.14";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ultralytics";
++    repo = "thop";
++    tag = "v${version}";
++    hash = "sha256-Xn01zh0/oaMPqH0FPDKElE0q7di3sDrXYcXCg6I/89E=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    numpy
++    torch
++  ];
++
++  pythonImportsCheck = [ "thop" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    homepage = "https://github.com/ultralytics/thop";
++    changelog = "https://github.com/ultralytics/thop/releases/tag/v${version}";
++    description = "Profile PyTorch models by computing the number of Multiply-Accumulate Operations (MACs) and parameters";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ osbm ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3da85187ea93..48be133d6db3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17934,6 +17934,8 @@ self: super: with self; {
+ 
+   ultraheat-api = callPackage ../development/python-modules/ultraheat-api { };
+ 
++  ultralytics-thop = callPackage ../development/python-modules/ultralytics-thop { };
++
+   umalqurra = callPackage ../development/python-modules/umalqurra { };
+ 
+   umap-learn = callPackage ../development/python-modules/umap-learn { };

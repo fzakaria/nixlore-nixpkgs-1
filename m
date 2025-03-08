@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.evohome-async: 1.0.2 -> 1.0.3
-Date: Sat, 08 Mar 2025 00:58:34 +0000
-Message-ID: <388097.c2707820016@nixpkgs.nixlore.dev>
-In-Reply-To: <388097@nixpkgs.nixlore.dev>
-References: <388097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs-flake: pass full flake to registry if possible
+Date: Sat, 08 Mar 2025 00:59:12 +0000
+Message-ID: <388090.c2707820391@nixpkgs.nixlore.dev>
+In-Reply-To: <388090@nixpkgs.nixlore.dev>
+References: <388090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388097#issuecomment-2707820016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388090#issuecomment-2707820391
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388097`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.evohome
-- python312Packages.evohome-async
-- python312Packages.evohome-async.dist
-- python313Packages.evohome-async
-- python313Packages.evohome-async.dist
+https://discourse.nixos.org/t/nix-copying-a-store-path-into-the-store/60409/12

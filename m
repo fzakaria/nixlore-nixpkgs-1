@@ -1,19 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt1: remove
-Date: Sat, 08 Mar 2025 17:23:56 +0000
-Message-ID: <387745.r2669233311@nixpkgs.nixlore.dev>
-In-Reply-To: <387745@nixpkgs.nixlore.dev>
-References: <387745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/crowdsec: init
+Date: Sat, 08 Mar 2025 17:50:03 +0000
+Message-ID: <387625.rc1986124486@nixpkgs.nixlore.dev>
+In-Reply-To: <387625.patch.98abe1317af9@nixpkgs.nixlore.dev>
+References: <387625@nixpkgs.nixlore.dev> <387625.patch.98abe1317af9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387745#pullrequestreview-2669233311
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1986124486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14091,6 +14091,11 @@
+>      github = "m00wl";
+>      githubId = 46034439;
+>    };
+> +  m0ustach3 = {
 
-LGTM!
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Would be nice to have another mean of contact

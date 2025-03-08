@@ -1,26 +1,19 @@
-From: "tris203" <tris203@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rzls:_9.0.0-preview.25073.1_=E2=86=92_9.0.0-pre?= =?utf-8?q?view.25156.2?=
-Date: Sat, 08 Mar 2025 18:36:52 +0000
-Message-ID: <388261.c2708436921@nixpkgs.nixlore.dev>
-In-Reply-To: <388261@nixpkgs.nixlore.dev>
-References: <388261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {earbuds,espanso,evebox,elmPackages.elm-test-rs}: use fetchCargoVendor
+Date: Sat, 08 Mar 2025 18:37:55 +0000
+Message-ID: <388183.c2708437432@nixpkgs.nixlore.dev>
+In-Reply-To: <388183@nixpkgs.nixlore.dev>
+References: <388183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388261#issuecomment-2708436921
-X-GitHub-Login: tris203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388183#issuecomment-2708437432
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Yes, it's a known issue (NIX_SSL_CERT_FILE is unreadable even though it is supposed to be). Sandbox relaxing is the current easiest workaround, as you have discovered.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388261`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rzls
+Btw can you try running `nix-build -A ffmpeg.src --check`? (It has a fetchgit-based source).
+In theory that also shouldn't work because of the aforementioned unreadable file.
+I just want to double check that it happens for others too.

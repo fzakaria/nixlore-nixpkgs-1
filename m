@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwx: 2.1.3 -> 2.1.4
-Date: Sat, 08 Mar 2025 09:38:48 +0000
-Message-ID: <388076.merged.1741426728@nixpkgs.nixlore.dev>
-In-Reply-To: <388076@nixpkgs.nixlore.dev>
-References: <388076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: 1.37.1 -> 1.37.4
+Date: Sat, 08 Mar 2025 09:44:23 +0000
+Message-ID: <388116.c2708168818@nixpkgs.nixlore.dev>
+In-Reply-To: <388116@nixpkgs.nixlore.dev>
+References: <388116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388076
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388116#issuecomment-2708168818
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e530de84bb14e1f257f959d224fadb8681713af.
+@NixOS/nixpkgs-merge-bot merge

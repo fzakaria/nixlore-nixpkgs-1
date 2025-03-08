@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyradio: 0.9.3.11.4 -> 0.9.3.11.5
-Date: Sat, 08 Mar 2025 14:47:18 +0000
-Message-ID: <388230.patch.fae044796b14@nixpkgs.nixlore.dev>
-In-Reply-To: <388230@nixpkgs.nixlore.dev>
-References: <388230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] endless-sky: 0.10.10 -> 0.10.12
+Date: Sat, 08 Mar 2025 14:50:30 +0000
+Message-ID: <388189.rc1986096200@nixpkgs.nixlore.dev>
+In-Reply-To: <388189.patch.f7a0b1a49105@nixpkgs.nixlore.dev>
+References: <388189@nixpkgs.nixlore.dev> <388189.patch.f7a0b1a49105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388230/commits/fae044796b14f6e2ac42be06ceb8a332f2072872
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388189#discussion_r1986096200
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyradio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/en/endless-sky/package.nix b/pkgs/by-name/en/endless-sky/package.nix
+> @@ -14,13 +14,13 @@
+> [...]
+>    pname = "endless-sky";
+> -  version = "0.10.10";
+> +  version = "0.10.12";
+>  
+>    src = fetchFromGitHub {
+>      owner = "endless-sky";
+>      repo = "endless-sky";
+>      rev = "v${version}";
 
-diff --git a/pkgs/by-name/py/pyradio/package.nix b/pkgs/by-name/py/pyradio/package.nix
-index c60203cd1e0b..db6e07b961d9 100644
---- a/pkgs/by-name/py/pyradio/package.nix
-+++ b/pkgs/by-name/py/pyradio/package.nix
-@@ -7,13 +7,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pyradio";
--  version = "0.9.3.11.4";
-+  version = "0.9.3.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "coderholic";
-     repo = "pyradio";
-     tag = version;
--    hash = "sha256-r/XJIHxi/0+G+Xm0ftuffl01SGwnkSXk0OpAy8yoXzc=";
-+    hash = "sha256-+guMfdYmXnWARyl5TQVUk2jCkIs11I5d0PMlCzs4ZFo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,7 +47,7 @@ python3Packages.buildPythonApplication rec {
-     homepage = "http://www.coderholic.com/pyradio/";
-     description = "Curses based internet radio player";
-     mainProgram = "pyradio";
--    changelog = "https://github.com/coderholic/pyradio/releases/tag/${version}";
-+    changelog = "https://github.com/coderholic/pyradio/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [
-       contrun
+```suggestion
+    tag = "v${version}";
+```

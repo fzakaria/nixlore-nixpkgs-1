@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.angr: 9.2.141 -> 9.2.144
-Date: Sat, 08 Mar 2025 08:18:52 +0000
-Message-ID: <385864.c2708134564@nixpkgs.nixlore.dev>
-In-Reply-To: <385864@nixpkgs.nixlore.dev>
-References: <385864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.karney: init at 1.0.10
+Date: Sat, 08 Mar 2025 13:38:39 +0000
+Message-ID: <385993.r2669170364@nixpkgs.nixlore.dev>
+In-Reply-To: <385993@nixpkgs.nixlore.dev>
+References: <385993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385864#issuecomment-2708134564
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385993#pullrequestreview-2669170364
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the past we used to have an override for `unicorn`. I guess that having something like `unicorn-angr` would be the more convenient way.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

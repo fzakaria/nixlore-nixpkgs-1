@@ -1,19 +1,20 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exist-db: init at 6.3.0
-Date: Sat, 08 Mar 2025 11:19:13 +0000
-Message-ID: <386980.c2708216394@nixpkgs.nixlore.dev>
-In-Reply-To: <386980@nixpkgs.nixlore.dev>
-References: <386980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] actual-server: 25.1.0 -> 25.3.1; adapt to git repo restructuring
+Date: Sat, 08 Mar 2025 11:40:11 +0000
+Message-ID: <386680.c2708225567@nixpkgs.nixlore.dev>
+In-Reply-To: <386680@nixpkgs.nixlore.dev>
+References: <386680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386980#issuecomment-2708216394
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386680#issuecomment-2708225567
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After build, starting `result/bin/launcher` without arguments brings up an admin interface that lets me decide the data directory as well as admin account and some more settings - afterwards this fails however, because it tries to save those settings back to the nix store (which is of course not writable).
+I'm in agreement with @Scandiravian about not copying everything. I don't think we should copy the whole repository and eat up a bunch of disk space just on the off chance that it might break something down the line.
 
-Is there a way to start this with a self written config file that direct all writes to a directory of my choosing?
+On the other hand, the `NODE_PATH` seems to be an actual fix as the one currently in use by #386354 doesn't exist.
+(Turns out this is not something the update broke, but already broken upstream. Interestingly, it still worked, as far as I know? Either Node finds the module directory some other way, or it isn't even needed.)
 
-If the configure screen is required, maybe adding a shell-tool that generates this config, and shows the command line I can use to then use it to start the server could be good?
+Anyway, I don't care which PR wins the race, I would just prefer the `NODE_PATH` from this one with the copy logic from the other on.(Or someone looks into why the wrong 'NODE_PATH` still worked and if we even need to set it)

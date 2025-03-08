@@ -1,83 +1,60 @@
-From: "emaryn" <197520219+emaryn@users.noreply.github.com>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librewolf-bin: use librewolf-bin-unwrapped
-Date: Sat, 08 Mar 2025 14:20:32 +0000
-Message-ID: <388220.patch.904f1ea20324@nixpkgs.nixlore.dev>
-In-Reply-To: <388220@nixpkgs.nixlore.dev>
-References: <388220@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rzls_9.0.0-preview.25073.1_=E2=86=92_9.0.0-prev?= =?utf-8?q?iew.25156.2?=
+Date: Sat, 08 Mar 2025 14:23:37 +0000
+Message-ID: <388221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388220/commits/904f1ea203247e69d6564a84e411bcfdd4998f84
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388221
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c3e84849ccdcd537ed1f5a59fac745163f1ccf5)
----
- pkgs/by-name/li/librewolf-bin/package.nix | 35 -----------------------
- pkgs/top-level/all-packages.nix           | 10 +++++++
- 2 files changed, 10 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/by-name/li/librewolf-bin/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/librewolf-bin/package.nix b/pkgs/by-name/li/librewolf-bin/package.nix
-deleted file mode 100644
-index 7d3a23cd489b..000000000000
---- a/pkgs/by-name/li/librewolf-bin/package.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{
--  lib,
--  appimageTools,
--  fetchurl,
--}:
--
--let
--  pname = "librewolf-bin";
--  upstreamVersion = "135.0-1";
--  version = lib.replaceStrings [ "-" ] [ "." ] upstreamVersion;
--  src = fetchurl {
--    url = "https://gitlab.com/api/v4/projects/24386000/packages/generic/librewolf/${upstreamVersion}/LibreWolf.x86_64.AppImage";
--    hash = "sha256-Qg4hc3bpJh3NFMUlq65K1fVtp6Slgtk2OjvcELp4aH8=";
--  };
--  appimageContents = appimageTools.extract { inherit pname version src; };
--in
--appimageTools.wrapType2 {
--  inherit pname version src;
--
--  extraInstallCommands = ''
--    mv $out/bin/{${pname},librewolf}
--    install -Dm444 ${appimageContents}/io.gitlab.LibreWolf.desktop -t $out/share/applications
--    install -Dm444 ${appimageContents}/librewolf.png -t $out/share/pixmaps
--  '';
--
--  meta = {
--    description = "Fork of Firefox, focused on privacy, security and freedom (upstream AppImage release)";
--    homepage = "https://librewolf.net";
--    license = lib.licenses.mpl20;
--    maintainers = with lib.maintainers; [ dwrege ];
--    platforms = [ "x86_64-linux" ];
--    mainProgram = "librewolf";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d065368d542..9a968319968f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14119,6 +14119,16 @@ with pkgs;
-     libName = "librewolf";
-   };
- 
-+  librewolf-bin = wrapFirefox librewolf-bin-unwrapped {
-+    pname = "librewolf-bin";
-+    extraPrefsFiles = [
-+      "${librewolf-bin-unwrapped}/lib/librewolf-bin-${librewolf-bin-unwrapped.version}/librewolf.cfg"
-+    ];
-+    extraPoliciesFiles = [
-+      "${librewolf-bin-unwrapped}/lib/librewolf-bin-${librewolf-bin-unwrapped.version}/distribution/extra-policies.json"
-+    ];
-+  };
-+
-   firefox_decrypt = python3Packages.callPackage ../tools/security/firefox_decrypt { };
- 
-   floorp-unwrapped = import ../applications/networking/browsers/floorp {
+Please select a version.
+
+### Package name
+
+rzls
+
+### Upstream version
+
+9.0.0-preview.25156.2
+
+### Nixpkgs version
+
+rzls 9.0.0-preview.25073.1
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@bretek I noticed that the update script is failing due to a packing issue with powershell
+
+> https://nixpkgs-update-logs.nix-community.org/rzls/2025-02-21.log
+
+Its odd, as it seems to pick Powershell 7.3.3 up from a few lines above
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388221

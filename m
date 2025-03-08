@@ -1,61 +1,24 @@
-From: "Solomon Victorino" <git@solomonvictorino.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnutls: build with leancrypto for PQC
-Date: Sat, 08 Mar 2025 00:32:11 +0000
-Message-ID: <388091.patch.abec506bd89b@nixpkgs.nixlore.dev>
-In-Reply-To: <388091@nixpkgs.nixlore.dev>
-References: <388091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] leancrypto: init at 1.9.1, gnutls: build with leancrypto for PQC
+Date: Sat, 08 Mar 2025 12:46:04 +0000
+Message-ID: <388091.rc1986071345@nixpkgs.nixlore.dev>
+In-Reply-To: <388091.patch.d8e037bf9160@nixpkgs.nixlore.dev>
+References: <388091@nixpkgs.nixlore.dev> <388091.patch.d8e037bf9160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091/commits/abec506bd89b16803511e38dcd713849cf7c0923
-X-GitHub-Login: sgvictorino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091#discussion_r1986071345
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250308124604.6QcbXAVkJZLgd6g44T-BWXZMUsz-D2e7q9sWogIv-ig@z>
 
----
- pkgs/by-name/gn/gnutls/package.nix     | 4 ++++
- pkgs/by-name/le/leancrypto/package.nix | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -22149,6 +22149,11 @@
+>      githubId = 7116239;
+>      keys = [ { fingerprint = "E067 520F 5EF2 C175 3F60  50C0 BA46 725F 6A26 7442"; } ];
+>    };
+> +  solomonv = {
+> +    name = "Solomon Victorino";
 
-diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index 20b468db82db..3dc147aeb404 100644
---- a/pkgs/by-name/gn/gnutls/package.nix
-+++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -24,6 +24,8 @@
-   libunistring,
-   withP11-kit ? !stdenv.hostPlatform.isStatic,
-   p11-kit,
-+  withLeancrypto ? true,
-+  leancrypto,
-   # certificate compression - only zlib now, more possible: zstd, brotli
- 
-   # for passthru.tests
-@@ -126,6 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "--disable-dependency-tracking"
-       "--enable-fast-install"
-       (lib.withFeature withP11-kit "p11-kit")
-+      (lib.withFeature withLeancrypto "leancrypto")
-       (lib.enableFeature cxxBindings "cxx")
-       (lib.enableFeature withDane "libdane")
-     ]
-@@ -162,6 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withP11-kit p11-kit
-   ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
-+  ++ lib.optional withLeancrypto leancrypto
-   ++ lib.optionals withDane [ unbound ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
-index 570829a6feda..035184be4a93 100644
---- a/pkgs/by-name/le/leancrypto/package.nix
-+++ b/pkgs/by-name/le/leancrypto/package.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-         publicDomain
-         cc0
-       ]
--      ++ lib.optional withCertGenerators [
-+      ++ lib.optionals withCertGenerators [
-         gpl2Only
-         unfree
-       ];
+Would be nice to have another man of contact

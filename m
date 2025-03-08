@@ -1,17 +1,49 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.3.9 -> 3.3.10
-Date: Sat, 08 Mar 2025 06:02:55 +0000
-Message-ID: <388005.r2668993786@nixpkgs.nixlore.dev>
-In-Reply-To: <388005@nixpkgs.nixlore.dev>
-References: <388005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zls: 0.13.0 -> 0.14.0
+Date: Sat, 08 Mar 2025 06:09:14 +0000
+Message-ID: <387924.c2708054802@nixpkgs.nixlore.dev>
+In-Reply-To: <387924@nixpkgs.nixlore.dev>
+References: <387924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388005#pullrequestreview-2668993786
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387924#issuecomment-2708054802
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 387924`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/13734422941
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- zls
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- zls
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- zls
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- zls

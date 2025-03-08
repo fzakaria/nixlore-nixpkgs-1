@@ -1,19 +1,20 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] markdown-oxide: use fetchCargoVendor; use finalAttrs; etc
-Date: Sat, 08 Mar 2025 08:46:02 +0000
-Message-ID: <388100.r2669052037@nixpkgs.nixlore.dev>
-In-Reply-To: <388100@nixpkgs.nixlore.dev>
-References: <388100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ppsspp-qt: Fix Qt wrapping
+Date: Sat, 08 Mar 2025 08:52:19 +0000
+Message-ID: <388154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388100#pullrequestreview-2669052037
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388154
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #386712.
 
-Diff LGTM (somehow my nixpkgs-review doesn't seem to be able to fetch the eval results)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388154
+base-commit: f440e5c22432c00970790a8dd9b261d5075a3ac8

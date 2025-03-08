@@ -1,27 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-scatter: init at 2.1.2
-Date: Fri, 07 Mar 2025 23:39:08 +0000
-Message-ID: <387413.rc1985845429@nixpkgs.nixlore.dev>
-In-Reply-To: <387413.rc1982437287@nixpkgs.nixlore.dev>
-References: <387413@nixpkgs.nixlore.dev> <387413.rc1982437287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
+Date: Sat, 08 Mar 2025 00:12:00 +0000
+Message-ID: <387173.rc1985864960@nixpkgs.nixlore.dev>
+In-Reply-To: <387173.rc1985713591@nixpkgs.nixlore.dev>
+References: <387173@nixpkgs.nixlore.dev> <387173.rc1985713591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387413#discussion_r1985845429
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#discussion_r1985864960
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch-scatter/default.nix b/pkgs/development/python-modules/torch-scatter/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -1108,165 +1109,213 @@ rec {
 > [...]
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [ torch ];
-> +
-> +  pythonImportsCheck = [ "torch_scatter" ];
-> +
-> +  meta = with lib; {
+> -          else [ shell rcfile ];
+> -        config.WorkingDir = sandboxBuildDir;
+> -        config.Env = lib.mapAttrsToList (name: value: "${name}=${value}") envVars;
+> +      config = {
+> +        # Run this image as the given uid/gid.
+> +        User = "${toString uid}:${toString gid}";
+> +        Env = lib.mapAttrsToList (name: value: "${name}=${value}") env;
+> +        Entrypoint = [ nixShell ];
 
-Yes. Don't remember where to find it. Basically, when you use `with`, you put all of its children into the eval space. `lib` has a lot of child functions and values. This uses more ram and more cpu as Nix has to parse more and check against what is loaded into context
+Added a new `writeImageStream` function to support this use case.

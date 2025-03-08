@@ -1,18 +1,33 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: circt: incompatible with cmake `find_package`
-Date: Sat, 08 Mar 2025 13:39:08 +0000
-Message-ID: <388175.c2708290291@nixpkgs.nixlore.dev>
-In-Reply-To: <388175@nixpkgs.nixlore.dev>
-References: <388175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neonmodem: init at 1.0.6
+Date: Sat, 08 Mar 2025 13:39:09 +0000
+Message-ID: <388207.rc1986083198@nixpkgs.nixlore.dev>
+In-Reply-To: <388207.patch.e7b4e6e14dbe@nixpkgs.nixlore.dev>
+References: <388207@nixpkgs.nixlore.dev> <388207.patch.e7b4e6e14dbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388175#issuecomment-2708290291
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388207#discussion_r1986083198
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I contributed to this package, I was unaware of any projects that depended on circt, and I needed only the output in the bin directory. So I did not test any output of the cmake files.
-I think it needs some patching like this:
-https://github.com/NixOS/nixpkgs/blob/aeafbfae2c765cbe88a67039776a98f97c771856/pkgs/by-name/ci/circt/circt-llvm.nix#L53-L70
-I am happy to look into this when I have some time.
+> diff --git a/pkgs/by-name/ne/neonmodem/package.nix b/pkgs/by-name/ne/neonmodem/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      --zsh <($out/bin/neonmodem completion zsh)
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "BBS-style TUI client for Discourse, Lemmy, Lobsters, and Hacker News";
+> +    homepage = "https://neonmodem.com";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ acuteaangle ];
+
+```suggestion
+  meta = {
+    description = "BBS-style TUI client for Discourse, Lemmy, Lobsters, and Hacker News";
+    homepage = "https://neonmodem.com";
+    license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ acuteaangle ];
+```

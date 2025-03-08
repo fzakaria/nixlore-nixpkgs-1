@@ -1,15 +1,41 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs_22
-Date: Fri, 07 Mar 2025 23:24:17 +0000
-Message-ID: <383044.closed.1741389857@nixpkgs.nixlore.dev>
-In-Reply-To: <383044@nixpkgs.nixlore.dev>
-References: <383044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pglive: init at 0.8.2
+Date: Sat, 08 Mar 2025 05:56:22 +0000
+Message-ID: <383022.c2708050278@nixpkgs.nixlore.dev>
+In-Reply-To: <383022@nixpkgs.nixlore.dev>
+References: <383022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383044
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383022#issuecomment-2708050278
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383022`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.pglive
+- python312Packages.pglive.dist
+- python313Packages.pglive
+- python313Packages.pglive.dist
+```
+error: builder for '/nix/store/cfx0wqlmqja308rd67xbkbi32fiv015f-source.drv' failed with exit code 1;
+       last 23 log lines:
+       >
+       > trying https://github.com/domarm-comat/pglive/archive/refs/tags/v0.8.2.tar.gz
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+```
+tag got removed ?

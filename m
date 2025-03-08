@@ -1,58 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Kairixir" <Kairixir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.django-pwa: update build-system
-Date: Sat, 08 Mar 2025 12:01:14 +0000
-Message-ID: <388186.patch.9a7887ca6545@nixpkgs.nixlore.dev>
-In-Reply-To: <388186@nixpkgs.nixlore.dev>
-References: <388186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotube: 3.9.0 -> 4.0.0
+Date: Sat, 08 Mar 2025 12:01:57 +0000
+Message-ID: <388187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388186/commits/9a7887ca6545e2713f64af32c4a4bb8b929b7954
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388187
+X-GitHub-Login: Kairixir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-pwa/default.nix            | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Changelog: https://github.com/KRTirtho/spotube/releases
 
-diff --git a/pkgs/development/python-modules/django-pwa/default.nix b/pkgs/development/python-modules/django-pwa/default.nix
-index 990beca0ce5a..9bf8ddb51e40 100644
---- a/pkgs/development/python-modules/django-pwa/default.nix
-+++ b/pkgs/development/python-modules/django-pwa/default.nix
-@@ -3,9 +3,10 @@
-   buildPythonPackage,
-   django,
-   fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-   python,
-   pythonOlder,
--  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -22,9 +23,12 @@ buildPythonPackage rec {
-     hash = "sha256-EAjDK3rkjoPw8jyVVZdhMNHmTqr0/ERiMwGMxmVbsls=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
- 
--  propagatedBuildInputs = [ django ];
-+  dependencies = [ django ];
- 
-   pythonImportsCheck = [ "pwa" ];
- 
-@@ -35,7 +39,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "Django app to include a manifest.json and Service Worker instance to enable progressive web app behavoir";
-+    description = "Django app to include a manifest.json and Service Worker instance to enable progressive web app behavior";
-     homepage = "https://github.com/silviolleite/django-pwa";
-     changelog = "https://github.com/silviolleite/django-pwa/releases/tag/${src.tag}";
-     license = licenses.mit;
+Since the application is prebuilt, I don't this should cause issues. However, I am new to this, so I would appreciate feedback :)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388187
+base-commit: c41a9c8722d6f6ab25083e4b3412c0d56d8aef4a

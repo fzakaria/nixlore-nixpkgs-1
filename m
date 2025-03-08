@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs-flake: pass full flake to registry if possible
-Date: Sat, 08 Mar 2025 00:59:12 +0000
-Message-ID: <388090.c2707820391@nixpkgs.nixlore.dev>
-In-Reply-To: <388090@nixpkgs.nixlore.dev>
-References: <388090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.py-synologydsm-api: 2.7.0 -> 2.7.1
+Date: Sat, 08 Mar 2025 00:59:18 +0000
+Message-ID: <388096.c2707820448@nixpkgs.nixlore.dev>
+In-Reply-To: <388096@nixpkgs.nixlore.dev>
+References: <388096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388090#issuecomment-2707820391
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388096#issuecomment-2707820448
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-copying-a-store-path-into-the-store/60409/12
+Part of #388098

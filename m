@@ -1,15 +1,24 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wivrn: OpenXr software refuses to launch/render
-Date: Sat, 08 Mar 2025 06:47:48 +0000
-Message-ID: <387590.c2708075271@nixpkgs.nixlore.dev>
-In-Reply-To: <387590@nixpkgs.nixlore.dev>
-References: <387590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zim-tools: 3.4.0 -> 3.5.0, fix build with icu76; zimlib: remove
+Date: Sat, 08 Mar 2025 06:53:46 +0000
+Message-ID: <387922.rc1986011207@nixpkgs.nixlore.dev>
+In-Reply-To: <387922.patch.3e422330a39a@nixpkgs.nixlore.dev>
+References: <387922@nixpkgs.nixlore.dev> <387922.patch.3e422330a39a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387590#issuecomment-2708075271
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387922#discussion_r1986011207
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not actually. I just tried to do that and I can't seem to get it to work. I guess I don't quite understand how to use nixpkgs-xr properly
+> diff --git a/pkgs/by-name/zi/zim-tools/package.nix b/pkgs/by-name/zi/zim-tools/package.nix
+> @@ -9,33 +9,43 @@
+>    file,
+>    gumbo,
+>    mustache-hpp,
+> -  zimlib,
+> +  libzim,
+> +  icu76,
+
+I assume you're pinning this so future updates of the default version don't break this package?

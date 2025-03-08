@@ -1,38 +1,57 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: circt: incompatible with cmake `find_package`
-Date: Sat, 08 Mar 2025 13:20:27 +0000
-Message-ID: <388175.c2708281104@nixpkgs.nixlore.dev>
-In-Reply-To: <388175@nixpkgs.nixlore.dev>
-References: <388175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neonmodem: init at 1.0.6
+Date: Sat, 08 Mar 2025 13:22:09 +0000
+Message-ID: <388207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388175#issuecomment-2708281104
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388207
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I must say that I don't really understand CMake, but
+Adds Neon Modem Overdrive: a BBS-style TUI client for Discourse, Lemmy, Lobsters, and Hacker News.
 
-`/nix/store/<hash>-dev/lib/cmake/circt/CIRCTTargets.cmake`:
-```cmake
-# Compute the installation prefix relative to this file.
-get_filename_component(_IMPORT_PREFIX "${CMAKE_CURRENT_LIST_FILE}" PATH)
-get_filename_component(_IMPORT_PREFIX "${_IMPORT_PREFIX}" PATH)
-get_filename_component(_IMPORT_PREFIX "${_IMPORT_PREFIX}" PATH)
-get_filename_component(_IMPORT_PREFIX "${_IMPORT_PREFIX}" PATH)
-if(_IMPORT_PREFIX STREQUAL "/")
-  set(_IMPORT_PREFIX "")
-endif()
-```
-Yeah that _kinda_ works
+This is based on the [previous PR](https://github.com/NixOS/nixpkgs/pull/290467) by @IogaMaster.
+I am unsure if they still want to be a maintainer for this package, so I removed them for now.
 
-`/nix/store/<hash>-circt-1.104.0-dev/lib/cmake/circt/CIRCTConfig.cmake`:
-```cmake
-set(CIRCT_CMAKE_DIR "${CIRCT_INSTALL_PREFIX}/lib/cmake/circt")
-set(CIRCT_BINARY_DIR "${CIRCT_INSTALL_PREFIX}")
-set(CIRCT_INCLUDE_DIRS "${CIRCT_INSTALL_PREFIX}/include")
-set(CIRCT_LIBRARY_DIRS "${CIRCT_INSTALL_PREFIX}/lib")
-set(CIRCT_TOOLS_DIR "${CIRCT_INSTALL_PREFIX}/bin")
-```
-This is also something that isn't necessarily true in NixOS.
+Homepage: https://neonmodem.com/
+Source: https://github.com/mrusme/neonmodem.git
+License: GPL-3.0-only
+
+Resolves: gh-290386 (Package request)
+Closes: gh-290467 (Previous PR)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388207
+base-commit: 674d386715fa41c191040837dd8c79b9ee69b903

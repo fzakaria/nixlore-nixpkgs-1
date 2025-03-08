@@ -1,195 +1,49 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-03-08
-Date: Sat, 08 Mar 2025 21:24:13 +0000
-Message-ID: <388291.c2708492703@nixpkgs.nixlore.dev>
-In-Reply-To: <388291@nixpkgs.nixlore.dev>
-References: <388291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Fix incorrect options in Linux kernel overriding example
+Date: Sat, 08 Mar 2025 21:25:35 +0000
+Message-ID: <388205.r2669266761@nixpkgs.nixlore.dev>
+In-Reply-To: <388205@nixpkgs.nixlore.dev>
+References: <388205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388291#issuecomment-2708492703
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388205#pullrequestreview-2669266761
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hello,
 
-Command: `nixpkgs-review pr 388291`
+Thank you for your first contribution to the `nixpkgs` repository! Upon reviewing your pull request, I observed the following:
 
----
-### `x86_64-linux`
+```bash
+❯ rg 'kernelPreferBuiltin' .
+./doc/packages/linux.section.md
+27:  kernelPreferBuiltin = true;
+```
 
-  :white_check_mark: 38 packages built:
+It appears that `kernelPreferBuiltin` is referenced only once in the documentation, suggesting it might be a candidate for removal or correction.
 
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.angular
-- vimPlugins.nvim-treesitter-parsers.cmake
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.djot
-- vimPlugins.nvim-treesitter-parsers.dtd
-- vimPlugins.nvim-treesitter-parsers.elixir
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.fsharp
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.jinja
-- vimPlugins.nvim-treesitter-parsers.jinja_inline
-- vimPlugins.nvim-treesitter-parsers.meson
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocaml
-- vimPlugins.nvim-treesitter-parsers.ocaml_interface
-- vimPlugins.nvim-treesitter-parsers.powershell
-- vimPlugins.nvim-treesitter-parsers.requirements
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.slim
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.unison
-- vimPlugins.nvim-treesitter-parsers.vhdl
-- vimPlugins.nvim-treesitter-parsers.xml
-- vimPlugins.nvim-treesitter-parsers.ziggy
-- vimPlugins.nvim-treesitter-parsers.ziggy_schema
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
+However, regarding `extraStructuredConfig`, here's what I found:
 
----
-### `aarch64-linux`
+```bash
+❯ rg 'extraStructuredConfig' .
+./doc/packages/linux.section.md
+28:  extraStructuredConfig = with lib.kernel; {
 
-  :white_check_mark: 38 packages built:
+./nixos/modules/system/boot/kernel.nix
+81:            extraStructuredConfig.FOO = lib.kernel.yes;
+106:          extraStructuredConfig = {     # attrset of extra configuration parameters without the CONFIG_ prefix
+117:                                        # (deprecated, use extraStructuredConfig instead)
 
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.angular
-- vimPlugins.nvim-treesitter-parsers.cmake
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.djot
-- vimPlugins.nvim-treesitter-parsers.dtd
-- vimPlugins.nvim-treesitter-parsers.elixir
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.fsharp
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.jinja
-- vimPlugins.nvim-treesitter-parsers.jinja_inline
-- vimPlugins.nvim-treesitter-parsers.meson
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocaml
-- vimPlugins.nvim-treesitter-parsers.ocaml_interface
-- vimPlugins.nvim-treesitter-parsers.powershell
-- vimPlugins.nvim-treesitter-parsers.requirements
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.slim
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.unison
-- vimPlugins.nvim-treesitter-parsers.vhdl
-- vimPlugins.nvim-treesitter-parsers.xml
-- vimPlugins.nvim-treesitter-parsers.ziggy
-- vimPlugins.nvim-treesitter-parsers.ziggy_schema
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
+./pkgs/os-specific/linux/kernel/generic.nix
+127:        map ({extraStructuredConfig ? {}, ...}: {settings=extraStructuredConfig;}) kernelPatches;
+```
 
----
-### `x86_64-darwin`
+The attribute `extraStructuredConfig` is used in multiple locations within the codebase. Notably, in `nixos/modules/system/boot/kernel.nix`, there's a comment indicating that a previous attribute is deprecated in favour of `extraStructuredConfig`. This suggests that `extraStructuredConfig` is the current standard for adding structured kernel configurations.
 
-  :white_check_mark: 38 packages built:
+Therefore, it would be advisable to retain `extraStructuredConfig` as it is used and recommended in the codebase.
 
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.angular
-- vimPlugins.nvim-treesitter-parsers.cmake
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.djot
-- vimPlugins.nvim-treesitter-parsers.dtd
-- vimPlugins.nvim-treesitter-parsers.elixir
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.fsharp
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.jinja
-- vimPlugins.nvim-treesitter-parsers.jinja_inline
-- vimPlugins.nvim-treesitter-parsers.meson
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocaml
-- vimPlugins.nvim-treesitter-parsers.ocaml_interface
-- vimPlugins.nvim-treesitter-parsers.powershell
-- vimPlugins.nvim-treesitter-parsers.requirements
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.slim
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.unison
-- vimPlugins.nvim-treesitter-parsers.vhdl
-- vimPlugins.nvim-treesitter-parsers.xml
-- vimPlugins.nvim-treesitter-parsers.ziggy
-- vimPlugins.nvim-treesitter-parsers.ziggy_schema
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 38 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.angular
-- vimPlugins.nvim-treesitter-parsers.cmake
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.djot
-- vimPlugins.nvim-treesitter-parsers.dtd
-- vimPlugins.nvim-treesitter-parsers.elixir
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.fsharp
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.jinja
-- vimPlugins.nvim-treesitter-parsers.jinja_inline
-- vimPlugins.nvim-treesitter-parsers.meson
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocaml
-- vimPlugins.nvim-treesitter-parsers.ocaml_interface
-- vimPlugins.nvim-treesitter-parsers.powershell
-- vimPlugins.nvim-treesitter-parsers.requirements
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.slim
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.unison
-- vimPlugins.nvim-treesitter-parsers.vhdl
-- vimPlugins.nvim-treesitter-parsers.xml
-- vimPlugins.nvim-treesitter-parsers.ziggy
-- vimPlugins.nvim-treesitter-parsers.ziggy_schema
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
+Thank you again for your contribution!

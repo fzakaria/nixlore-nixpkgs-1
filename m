@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqldef: 0.17.32 -> 1.0.0
-Date: Sat, 08 Mar 2025 02:13:12 +0000
-Message-ID: <388112.patch.81512209aede@nixpkgs.nixlore.dev>
-In-Reply-To: <388112@nixpkgs.nixlore.dev>
-References: <388112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] microsoft-edge: 133.0.3065.69 -> 134.0.3124.51
+Date: Sat, 08 Mar 2025 02:15:37 +0000
+Message-ID: <388113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388112/commits/81512209aedeee8b8cff1420d305ce0008634871
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388113
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqldef/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #387768.
 
-diff --git a/pkgs/by-name/sq/sqldef/package.nix b/pkgs/by-name/sq/sqldef/package.nix
-index 616fce99a028..65b79029f8c1 100644
---- a/pkgs/by-name/sq/sqldef/package.nix
-+++ b/pkgs/by-name/sq/sqldef/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "sqldef";
--  version = "0.17.32";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "sqldef";
-     repo = "sqldef";
-     rev = "v${version}";
--    hash = "sha256-xGFepNalT2UIIFYh9BQnFzvC1SxlcLDxMX+zGEutD+I=";
-+    hash = "sha256-eg2iy0vQyg7ZyTejgmJEKD1s6b2ikk7gMFIEudn2PZs=";
-   };
- 
-   proxyVendor = true;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388113
+base-commit: efa54e7d3a1f4b475f29aade61a234672343a2ca

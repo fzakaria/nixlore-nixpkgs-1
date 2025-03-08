@@ -1,19 +1,18 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: 2.22.3 -> 2.24.1
-Date: Sat, 08 Mar 2025 15:06:20 +0000
-Message-ID: <387919.r2669206483@nixpkgs.nixlore.dev>
-In-Reply-To: <387919@nixpkgs.nixlore.dev>
-References: <387919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/crowdsec: init
+Date: Sat, 08 Mar 2025 15:14:50 +0000
+Message-ID: <387625.c2708348293@nixpkgs.nixlore.dev>
+In-Reply-To: <387625@nixpkgs.nixlore.dev>
+References: <387625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387919#pullrequestreview-2669206483
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#issuecomment-2708348293
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It's OK by me if you want to base an upstream module on my work, but please stop @ tagging me on these discussions.
+I'm not interested in collaborating on this. 
 
-Builds and runs. Approved.
-
-Reviewed-by: polygon <polygon@users.noreply.github.com>
+Thanks :)

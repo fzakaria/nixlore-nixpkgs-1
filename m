@@ -1,34 +1,47 @@
-From: "Rubikoid" <rubikoid@rubikoid.ru>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Fix incorrect options in Linux kernel overriding example
-Date: Sat, 08 Mar 2025 13:15:22 +0000
-Message-ID: <388205.patch.d88148e06b4c@nixpkgs.nixlore.dev>
-In-Reply-To: <388205@nixpkgs.nixlore.dev>
-References: <388205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codipack: init at 2.3.1
+Date: Sat, 08 Mar 2025 13:16:44 +0000
+Message-ID: <388206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388205/commits/d88148e06b4c97829b72cffe58c7f9fbd035a3e3
-X-GitHub-Login: Rubikoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388206
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Rubikoid <rubikoid@rubikoid.ru>
----
- doc/packages/linux.section.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added CoDiPack, a straightforward cmake-based C++ library used for scientific computing.
 
-diff --git a/doc/packages/linux.section.md b/doc/packages/linux.section.md
-index 4c3b2a3b132a..12d162dd767e 100644
---- a/doc/packages/linux.section.md
-+++ b/doc/packages/linux.section.md
-@@ -24,8 +24,8 @@ Assuming you are using the kernel from `pkgs.linux_latest`:
- pkgs.linux_latest.override {
-   ignoreConfigErrors = true;
-   autoModules = false;
--  kernelPreferBuiltin = true;
--  extraStructuredConfig = with lib.kernel; {
-+  preferBuiltin = true;
-+  structuredExtraConfig = with lib.kernel; {
-     DEBUG_KERNEL = yes;
-     FRAME_POINTER = yes;
-     KGDB = yes;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388206
+base-commit: e9b255a8c4b9df882fdbcddb45ec59866a4a8e7c

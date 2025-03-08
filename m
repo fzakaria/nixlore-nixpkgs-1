@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.deprecat: remove, python313Packages.ciscoconfparse: remove, python313Packages.ciscoconfparse2: init at 0.8.6
-Date: Sat, 08 Mar 2025 14:29:19 +0000
-Message-ID: <388215.c2708309525@nixpkgs.nixlore.dev>
-In-Reply-To: <388215@nixpkgs.nixlore.dev>
-References: <388215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.monty: 2025.1.9 -> 2025.3.3
+Date: Sat, 08 Mar 2025 14:30:56 +0000
+Message-ID: <388078.c2708310041@nixpkgs.nixlore.dev>
+In-Reply-To: <388078@nixpkgs.nixlore.dev>
+References: <388078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388215#issuecomment-2708309525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388078#issuecomment-2708310041
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 388215`
+Command: `nixpkgs-review pr 388078`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 8 packages built:
 
-- python312Packages.ciscoconfparse2
-- python312Packages.ciscoconfparse2.dist
-- python312Packages.hier-config
-- python312Packages.hier-config.dist
-- python312Packages.scrypt
-- python312Packages.scrypt.dist
-- python313Packages.ciscoconfparse2
-- python313Packages.ciscoconfparse2.dist
-- python313Packages.hier-config
-- python313Packages.hier-config.dist
-- python313Packages.scrypt
-- python313Packages.scrypt.dist
+- python312Packages.monty
+- python312Packages.monty.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.monty
+- python313Packages.monty.dist

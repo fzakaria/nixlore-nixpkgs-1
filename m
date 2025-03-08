@@ -1,15 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.netbox-bgp: 0.14.0 -> 0.15.0
-Date: Sat, 08 Mar 2025 07:10:12 +0000
-Message-ID: <374081.c2708086408@nixpkgs.nixlore.dev>
-In-Reply-To: <374081@nixpkgs.nixlore.dev>
-References: <374081@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_benchexec:_3.21_=E2=86=92_3.27?=
+Date: Sat, 08 Mar 2025 10:49:24 +0000
+Message-ID: <374278.merged.1741430964@nixpkgs.nixlore.dev>
+In-Reply-To: <374278@nixpkgs.nixlore.dev>
+References: <374278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374081#issuecomment-2708086408
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374278
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a few days netbox 4.2 will be available, so I can finally test this.
+Merged into master as bdb539f1ed9a4b8eff71cde66ffdd23fd0184d1a.

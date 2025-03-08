@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud31Packages.apps.recognize: add hash for nextcloud 31
-Date: Sat, 08 Mar 2025 12:01:20 +0000
-Message-ID: <387037.c2708232130@nixpkgs.nixlore.dev>
-In-Reply-To: <387037@nixpkgs.nixlore.dev>
-References: <387037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: fix unity 6 editor vulkan backend
+Date: Sat, 08 Mar 2025 12:43:03 +0000
+Message-ID: <386815.merged.1741437783@nixpkgs.nixlore.dev>
+In-Reply-To: <386815@nixpkgs.nixlore.dev>
+References: <386815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387037#issuecomment-2708232130
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386815
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now have one and converted my imperative installation to declarative. Feel free to ping me with things.
+Merged into master as a9d40d52f782b9854d9d96c6e43f35a45c711c47.

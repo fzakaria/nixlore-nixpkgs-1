@@ -1,79 +1,129 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python313Packages.scrypt: init at 0.8.27
-Date: Sat, 08 Mar 2025 13:50:28 +0000
-Message-ID: <388215.patch.e5de02b50ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python313Packages.ciscoconfparse2: init at 0.8.6
+Date: Sat, 08 Mar 2025 13:50:29 +0000
+Message-ID: <388215.patch.4a9d9027e093@nixpkgs.nixlore.dev>
 In-Reply-To: <388215@nixpkgs.nixlore.dev>
 References: <388215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388215/commits/e5de02b50ce8c6d56e79e2cb05469af90c660b35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388215/commits/4a9d9027e093cfade8e1a8e90b2a174e7c41eaae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python bindings for the scrypt key derivation function
+Module to parse, audit, query, build and modify device configurations
 
-https://github.com/holgern/py-scrypt
+https://github.com/mpenning/ciscoconfparse2
 ---
- .../python-modules/scrypt/default.nix         | 37 +++++++++++++++++++
+ .../ciscoconfparse2/default.nix               | 87 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/scrypt/default.nix
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ciscoconfparse2/default.nix
 
-diff --git a/pkgs/development/python-modules/scrypt/default.nix b/pkgs/development/python-modules/scrypt/default.nix
+diff --git a/pkgs/development/python-modules/ciscoconfparse2/default.nix b/pkgs/development/python-modules/ciscoconfparse2/default.nix
 new file mode 100644
-index 000000000000..df3ad53ff9cb
+index 000000000000..799f9f0cc700
 --- /dev/null
-+++ b/pkgs/development/python-modules/scrypt/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/ciscoconfparse2/default.nix
+@@ -0,0 +1,87 @@
 +{
 +  lib,
++  attrs,
 +  buildPythonPackage,
++  dnspython,
 +  fetchFromGitHub,
-+  openssl,
++  hatchling,
++  hier-config,
++  loguru,
++  macaddress,
++  passlib,
++  pyparsing,
++  pytest-cov-stub,
 +  pytestCheckHook,
-+  setuptools,
++  pyyaml,
++  rich,
++  scrypt,
++  tomlkit,
++  typeguard,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "scrypt";
-+  version = "0.8.27";
++  pname = "ciscoconfparse2";
++  version = "0.8.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "holgern";
-+    repo = "py-scrypt";
-+    tag = "v${version}";
-+    hash = "sha256-r5tXRq4VFieqw3Plx6W5imDIeGIldW1BREdm6/Kav3M=";
++    owner = "mpenning";
++    repo = "ciscoconfparse2";
++    tag = version;
++    hash = "sha256-ICv8H64aVC8Q/rl4lnSmBQ7CsaV3KtlIf/g3WZTJL9s=";
 +  };
 +
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = [
++    "attrs"
++    "hier-config"
++    "passlib"
++    "typeguard"
++  ];
 +
-+  buildInputs = [ openssl ];
++  build-system = [ hatchling ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [
++    attrs
++    dnspython
++    hier-config
++    loguru
++    macaddress
++    passlib
++    pyparsing
++    pyyaml
++    rich
++    scrypt
++    tomlkit
++    typeguard
++  ];
 +
-+  pythonImportsCheck = [ "scrypt" ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "ciscoconfparse2" ];
++
++  disabledTests = [
++    # Fixtures are missing
++    "testParse_parse_syntax"
++    "testParse_syntax"
++    "testVal_IOSHSRPGroups"
++    "testVal_IOSSDWAN"
++    "testVal_junos_factory"
++    "testVal_JunosCfgLine"
++    "testValues_ccp_script_entry_cliapplication"
++    "testValues_Diff"
++    "testValues_IOSCfgLine"
++    "testValues_pickle"
++    "testValues_save_as_01"
++  ];
 +
 +  meta = {
-+    description = "Python bindings for the scrypt key derivation function";
-+    homepage = "https://github.com/holgern/py-scrypt";
-+    changelog = "https://github.com/holgern/py-scrypt/releases/tag/${src.tag}";
-+    license = lib.licenses.bsd2;
++    description = "Module to parse, audit, query, build and modify device configurations";
++    homepage = "https://github.com/mpenning/ciscoconfparse2";
++    changelog = "https://github.com/mpenning/ciscoconfparse2/blob/${src.tag}/CHANGES.md";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5db503d5a99d..624906b40275 100644
+index 624906b40275..34ef209128cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14902,6 +14902,8 @@ self: super: with self; {
+@@ -2364,6 +2364,8 @@ self: super: with self; {
  
-   scripttest = callPackage ../development/python-modules/scripttest { };
+   ciscoconfparse = callPackage ../development/python-modules/ciscoconfparse { };
  
-+  scrypt = callPackage ../development/python-modules/scrypt { };
++  ciscoconfparse2 = callPackage ../development/python-modules/ciscoconfparse2 { };
 +
-   scikit-survival = callPackage ../development/python-modules/scikit-survival { };
+   ciscomobilityexpress = callPackage ../development/python-modules/ciscomobilityexpress { };
  
-   scs = callPackage ../development/python-modules/scs {
+   ciso8601 = callPackage ../development/python-modules/ciso8601 { };

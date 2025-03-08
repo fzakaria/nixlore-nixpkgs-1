@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2fmzq: 0.4.28 -> 0.4.29
-Date: Sat, 08 Mar 2025 22:00:46 +0000
-Message-ID: <388102.merged.1741471246@nixpkgs.nixlore.dev>
-In-Reply-To: <388102@nixpkgs.nixlore.dev>
-References: <388102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certificate-ripper: 2.4.0 -> 2.4.1
+Date: Sat, 08 Mar 2025 22:02:05 +0000
+Message-ID: <388081.r2669271157@nixpkgs.nixlore.dev>
+In-Reply-To: <388081@nixpkgs.nixlore.dev>
+References: <388081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388081#pullrequestreview-2669271157
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b5bcabd279e68fec8db6bea7dab118fb0d73c10.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

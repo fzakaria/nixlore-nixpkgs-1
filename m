@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/crowdsec: init
-Date: Sat, 08 Mar 2025 17:57:07 +0000
-Message-ID: <387625.rc1986125559@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 17:57:18 +0000
+Message-ID: <387625.rc1986125577@nixpkgs.nixlore.dev>
 In-Reply-To: <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
 References: <387625@nixpkgs.nixlore.dev> <387625.patch.f3e14e4cc453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1986125559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#discussion_r1986125577
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            RestrictRealtime = lib.mkDefault true;
 > +            RestrictSUIDSGID = lib.mkDefault true;
 
-We don't need to use lib.mkDefault here.
+same here

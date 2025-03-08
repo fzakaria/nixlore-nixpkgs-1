@@ -1,72 +1,105 @@
-From: "TheColorman" <TheColorman@users.noreply.github.com>
+From: "TheColorman" <github@colorman.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] problemtools: init at v1.20231016
-Date: Sat, 08 Mar 2025 16:38:21 +0000
-Message-ID: <388243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] problemtools: init at v1.20231016
+Date: Sat, 08 Mar 2025 16:38:22 +0000
+Message-ID: <388243.patch.bd5ed20be8b8@nixpkgs.nixlore.dev>
+In-Reply-To: <388243@nixpkgs.nixlore.dev>
+References: <388243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388243/commits/bd5ed20be8b8798605e0faf704cbc4f3d4b1c9fd
 X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problemtools is a collection of tools provided by Kattis to help authors of
-programming problems create problems based on the Kattis problem package format.
-
-Upstream: https://github.com/Kattis/problemtools\
-Kattis: https://www.kattis.com/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See
-  [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
-    (look inside
-    [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or
-    [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in
-    [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or
-    [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are
-    [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package)
-    to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using
-      `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all
-      changes have to be committed, also see
-      [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in
-      `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)
-  (or backporting
-  [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
-  and
-  [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)
-  Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or
-        breaking
-  - [ ] (Module updates) Added a release notes entry if the change is
-        significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS
-        module
-- [x] Fits
-      [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/problemtools/package.nix      | 48 +++++++++++++++++++
+ pkgs/by-name/pr/problemtools/remove-git.patch | 24 ++++++++++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/pr/problemtools/package.nix
+ create mode 100644 pkgs/by-name/pr/problemtools/remove-git.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388243
-base-commit: 4a6505819667d4573c9891e140d519929daad49c
+diff --git a/pkgs/by-name/pr/problemtools/package.nix b/pkgs/by-name/pr/problemtools/package.nix
+new file mode 100644
+index 000000000000..db8891fb2cfc
+--- /dev/null
++++ b/pkgs/by-name/pr/problemtools/package.nix
+@@ -0,0 +1,48 @@
++{
++  fetchFromGitHub,
++  python3Packages,
++  automake,
++  autoconf,
++  boost,
++  gmp,
++  lib,
++}: let
++  version = "1.20231016";
++in
++  python3Packages.buildPythonApplication {
++    inherit version;
++    pname = "problemtools";
++    pyproject = true;
++
++    src = fetchFromGitHub {
++      owner = "kattis";
++      repo = "problemtools";
++      rev = version;
++      hash = "sha256-3Tk+GMIAbnUMg/PvEYvU8ADbQunmGrD8mWDxmMjS5cY=";
++      fetchSubmodules = true;
++    };
++
++    patches = [./remove-git.patch];
++
++    nativeBuildInputs = [
++      python3Packages.setuptools
++      automake
++      autoconf
++    ];
++
++    propagatedBuildInputs = [
++      gmp
++      boost
++      python3Packages.pyyaml
++      python3Packages.plasTeX
++    ];
++
++    meta = {
++      description = "Tools to manage problem packages using the Kattis problem package format";
++      license = lib.licenses.mit;
++      mainProgram = "verifyproblem";
++      maintainers = with lib.maintainers; [TheColorman];
++      homepage = "https://github.com/Kattis/problemtools";
++      platforms = lib.platforms.linux;
++    };
++  }
+diff --git a/pkgs/by-name/pr/problemtools/remove-git.patch b/pkgs/by-name/pr/problemtools/remove-git.patch
+new file mode 100644
+index 000000000000..32414f029ccc
+--- /dev/null
++++ b/pkgs/by-name/pr/problemtools/remove-git.patch
+@@ -0,0 +1,24 @@
++diff --git a/Makefile b/Makefile
++index 296634e..07b8904 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -7,4 +7,4 @@ builddeb: checktestdata
++ checktestdata: support/checktestdata/bootstrap
++ 
++ support/checktestdata/bootstrap:
++-	git submodule update --init
+++	# git submodule update --init
++diff --git a/support/Makefile b/support/Makefile
++index d90a363..874540e 100644
++--- a/support/Makefile
+++++ b/support/Makefile
++@@ -16,7 +16,7 @@ $(CONF): checktestdata/bootstrap
++ 	cd checktestdata && ./bootstrap
++ 
++ checktestdata/bootstrap:
++-	git submodule update --init
+++	# git submodule update --init
++ 
++ clean:
++ 	$(foreach prog,$(PROGRAMS),$(MAKE) -C $(prog) clean;)
++

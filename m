@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sgvictorino" <sgvictorino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gql: 0.36.0 -> 0.37.0
-Date: Sat, 08 Mar 2025 18:02:09 +0000
-Message-ID: <388258.patch.97c50585a37b@nixpkgs.nixlore.dev>
-In-Reply-To: <388258@nixpkgs.nixlore.dev>
-References: <388258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] leancrypto: init at 1.9.1, gnutls: build with leancrypto for PQC
+Date: Sat, 08 Mar 2025 18:03:42 +0000
+Message-ID: <388091.rc1986126390@nixpkgs.nixlore.dev>
+In-Reply-To: <388091.rc1986072097@nixpkgs.nixlore.dev>
+References: <388091@nixpkgs.nixlore.dev> <388091.rc1986072097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388258/commits/97c50585a37bc034eea13a0457b159fdd9850581
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091#discussion_r1986126390
+X-GitHub-Login: sgvictorino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gq/gql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +
+> +  meta = {
+> +    homepage = "https://leancrypto.org/";
+> +    description = "Lean cryptographic library usable for bare-metal environments";
+> +    license =
+> +      with lib.licenses;
+> +      [
+> +        gpl2Plus
 
-diff --git a/pkgs/by-name/gq/gql/package.nix b/pkgs/by-name/gq/gql/package.nix
-index bb34afbf1af4..1891f035c073 100644
---- a/pkgs/by-name/gq/gql/package.nix
-+++ b/pkgs/by-name/gq/gql/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gql";
--  version = "0.36.0";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "AmrDeveloper";
-     repo = "GQL";
-     rev = version;
--    hash = "sha256-KVyd59NHDkUdbSNkru7uEWI46RMbWUO6lRf7xMYEaWs=";
-+    hash = "sha256-5n95+BcdjdjZyT3fvRv8acPV3jK9IppsKklI0zuA5mw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-eDJJ0Gcd3VJjqp3XbHwgQRSE/Ut5zSEumvvdgb31r+8=";
-+  cargoHash = "sha256-2JaPT/83672qnF2y3YKFhnQ/hNQ/GXnHfRcQIn0rnc8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+There's [some GPL-2.0-or-later code](https://github.com/smuellerDD/leancrypto/blob/8920e81b57504bf7504238bcb148f4abc12ae39b/LICENSE#L321-L344), which [is compatible with Apache under the GPLv3](https://www.gnu.org/licenses/license-list.html#apache2).

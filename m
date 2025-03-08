@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpm: 10.5.2 -> 10.6.1
-Date: Sat, 08 Mar 2025 08:02:46 +0000
-Message-ID: <387640.merged.1741420966@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 08:03:18 +0000
+Message-ID: <387640.c2708127296@nixpkgs.nixlore.dev>
 In-Reply-To: <387640@nixpkgs.nixlore.dev>
 References: <387640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387640
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387640#issuecomment-2708127296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d71c8568f2d2f3473c4066c5887a27c52aea9b5c.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-387640-to-release-24.11 origin/release-24.11
+cd .worktree/backport-387640-to-release-24.11
+git switch --create backport-387640-to-release-24.11
+git cherry-pick -x 198e7a50f062b1c5d13ce56c2d275f53cc8f8026
+```

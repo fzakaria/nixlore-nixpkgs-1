@@ -1,33 +1,25 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qtile: package option ignored
-Date: Sat, 08 Mar 2025 21:35:47 +0000
-Message-ID: <380376.r2669267968@nixpkgs.nixlore.dev>
-In-Reply-To: <380376@nixpkgs.nixlore.dev>
-References: <380376@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 23:16:13 +0000
+Message-ID: <380376.rc1986173335@nixpkgs.nixlore.dev>
+In-Reply-To: <380376.patch.bb4c60319213@nixpkgs.nixlore.dev>
+References: <380376@nixpkgs.nixlore.dev> <380376.patch.bb4c60319213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380376#pullrequestreview-2669267968
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380376#discussion_r1986173335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/x11/window-managers/qtile.nix b/nixos/modules/services/x11/window-managers/qtile.nix
+> @@ -14,7 +14,7 @@ in
+>    options.services.xserver.windowManager.qtile = {
+>      enable = mkEnableOption "qtile";
+>  
+> -    package = mkPackageOption pkgs "qtile-unwrapped" { };
+> +    package = mkPackageOption pkgs "qtile" { };
 
-This PR currently breaks the build when no explicit `package` value is defined:
-
+```suggestion
+    package = mkPackageOption pkgs [ "python3Packages" "qtile" ] { };
 ```
-       … while evaluating definitions from `/nix/store/sf2j6ca3gs7q112d5bw5vb89i51x62k6-nixpkgs-patched/nixos/modules/services/x11/window-managers/qtile.nix':
-
-       … while evaluating the option `services.xserver.windowManager.qtile.finalPackage':
-
-       … while evaluating definitions from `/nix/store/sf2j6ca3gs7q112d5bw5vb89i51x62k6-nixpkgs-patched/nixos/modules/services/x11/window-managers/qtile.nix':
-
-       … while evaluating the option `services.xserver.windowManager.qtile.package':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: qtile cannot be found in pkgs
-```
-
-I'm pretty certain this is caused by the change of the default `package` from `qtile-unwrapped` to `qtile`, which doesn't exist (it's in `python3.pkgs` after all).

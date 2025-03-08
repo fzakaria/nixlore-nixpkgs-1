@@ -1,47 +1,89 @@
 From: "tjkeller-xyz" <tjkeller-xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Re-add xf86videointel driver
-Date: Sat, 08 Mar 2025 14:33:56 +0000
-Message-ID: <388224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xorg.xf86videointel: re-add driver
+Date: Sat, 08 Mar 2025 14:33:57 +0000
+Message-ID: <388224.patch.b40c21b17c01@nixpkgs.nixlore.dev>
+In-Reply-To: <388224@nixpkgs.nixlore.dev>
+References: <388224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388224/commits/b40c21b17c01e8b40214ec517e5dde41e3ba3a36
 X-GitHub-Login: tjkeller-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that Mesa 25.01 has been merged, it is time to re-add the xf86videointel driver which is working again in this newest release of Mesa
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/overrides.nix           | 24 +++++++++++++---
+ .../x11/xorg/use_crocus_and_iris.patch        | 28 +++++++++++++++++++
+ 2 files changed, 48 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/servers/x11/xorg/use_crocus_and_iris.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388224
-base-commit: e9b255a8c4b9df882fdbcddb45ec59866a4a8e7c
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 2dc81662f425..31437cd944a8 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -1009,10 +1009,26 @@ self: super:
+     meta = attrs.meta // { mainProgram = "xinit"; };
+   });
+ 
+-  xf86videointel = throw ''
+-    xf86videointel has been removed as the package is unmaintained and the driver is no longer functional.
+-    Please remove "intel" from `services.xserver.videoDrivers` and switch to the "modesetting" driver.
+-  ''; # Added 2024-12-16;
++  xf86videointel = super.xf86videointel.overrideAttrs (attrs: {
++    # the update script only works with released tarballs :-/
++    name = "xf86-video-intel-2024-05-06";
++    src = fetchFromGitLab {
++      domain = "gitlab.freedesktop.org";
++      group = "xorg";
++      owner = "driver";
++      repo = "xf86-video-intel";
++      rev = "ce811e78882d9f31636351dfe65351f4ded52c74";
++      sha256 = "sha256-PKCxFHMwxgbew0gkxNBKiezWuqlFG6bWLkmtUNyoF8Q=";
++    };
++    buildInputs = attrs.buildInputs ++ [ xorg.libXScrnSaver xorg.libXv xorg.pixman ];
++    nativeBuildInputs = attrs.nativeBuildInputs ++ [ autoreconfHook xorg.utilmacros xorg.xorgserver ];
++    configureFlags = [ "--with-default-dri=3" "--enable-tools" ];
++    patches = [ ./use_crocus_and_iris.patch ];
++
++    meta = attrs.meta // {
++      platforms = ["i686-linux" "x86_64-linux"];
++    };
++  });
+ 
+   xf86videoopenchrome = super.xf86videoopenchrome.overrideAttrs (attrs: {
+     buildInputs = attrs.buildInputs ++ [ xorg.libXv ];
+diff --git a/pkgs/servers/x11/xorg/use_crocus_and_iris.patch b/pkgs/servers/x11/xorg/use_crocus_and_iris.patch
+new file mode 100644
+index 000000000000..52c693380983
+--- /dev/null
++++ b/pkgs/servers/x11/xorg/use_crocus_and_iris.patch
+@@ -0,0 +1,28 @@
++--- a/src/uxa/intel_dri.c
+++++ b/src/uxa/intel_dri.c
++@@ -1540,8 +1540,10 @@
++ 			return has_i830_dri() ? "i830" : "i915";
++ 		else if (INTEL_INFO(intel)->gen < 040)
++ 			return "i915";
+++		else if (INTEL_INFO(intel)->gen < 0100)
+++			return "crocus";
++ 		else
++-			return "i965";
+++			return "iris";
++ 	}
++
++ 	return s;
++--- a/src/sna/sna_dri2.c
+++++ b/src/sna/sna_dri2.c
++@@ -3707,8 +3707,10 @@
++ 			return has_i830_dri() ? "i830" : "i915";
++ 		else if (sna->kgem.gen < 040)
++ 			return "i915";
+++		else if (sna->kgem.gen < 0100)
+++			return "crocus";
++ 		else
++-			return "i965";
+++			return "iris";
++ 	}
++
++ 	return s;

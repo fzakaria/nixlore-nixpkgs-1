@@ -1,18 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/crowdsec: init
-Date: Sat, 08 Mar 2025 15:14:50 +0000
-Message-ID: <387625.c2708348293@nixpkgs.nixlore.dev>
-In-Reply-To: <387625@nixpkgs.nixlore.dev>
-References: <387625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] part-db: init at 1.14.5
+Date: Sat, 08 Mar 2025 15:18:51 +0000
+Message-ID: <387586.closed.1741447131@nixpkgs.nixlore.dev>
+In-Reply-To: <387586@nixpkgs.nixlore.dev>
+References: <387586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387625#issuecomment-2708348293
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387586
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's OK by me if you want to base an upstream module on my work, but please stop @ tagging me on these discussions.
-I'm not interested in collaborating on this. 
-
-Thanks :)
+Closed without merging.

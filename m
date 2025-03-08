@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] certificate-ripper: 2.4.0 -> 2.4.1
-Date: Sat, 08 Mar 2025 22:02:05 +0000
-Message-ID: <388081.r2669271157@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 22:02:12 +0000
+Message-ID: <388081.merged.1741471332@nixpkgs.nixlore.dev>
 In-Reply-To: <388081@nixpkgs.nixlore.dev>
 References: <388081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388081#pullrequestreview-2669271157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388081
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as bf7afb66b031cee920950e44b3eaed2a46da2325.

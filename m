@@ -1,16 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neatvnc: 0.9.3 -> 0.9.4
+Subject: [PATCH 1/1] neatvnc: 0.9.3 -> 0.9.4
 Date: Sat, 08 Mar 2025 21:53:51 +0000
-Message-ID: <388292.c2708500982@nixpkgs.nixlore.dev>
-In-Reply-To: <388292@nixpkgs.nixlore.dev>
-References: <388292@nixpkgs.nixlore.dev>
+Message-ID: <388305.patch.6cda4529f0c5@nixpkgs.nixlore.dev>
+In-Reply-To: <388305@nixpkgs.nixlore.dev>
+References: <388305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388292#issuecomment-2708500982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388305/commits/6cda4529f0c5c2674728b1c5cae899fbc7ef97ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #388305
+(cherry picked from commit 35689274647e7353b29e046f975df6df4cc2a800)
+---
+ pkgs/by-name/ne/neatvnc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
+index fdf53608f02b..782e079a491c 100644
+--- a/pkgs/by-name/ne/neatvnc/package.nix
++++ b/pkgs/by-name/ne/neatvnc/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "neatvnc";
+-  version = "0.9.3";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "any1";
+     repo = "neatvnc";
+     rev = "v${version}";
+-    hash = "sha256-1ouvhMCjKsrnjD5/E13BFKXw7i0cDGOhsbcyuHNyWYI=";
++    hash = "sha256-D9dwD5i9mScc5vn0mUxe7+0cxMI65F7LyivXn9J0aic=";
+   };
+ 
+   strictDeps = true;

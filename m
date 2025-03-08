@@ -1,19 +1,19 @@
-From: "Scandiravian" <Scandiravian@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] actual-server: 25.1.0 -> 25.3.1; adapt to git repo restructuring
-Date: Sat, 08 Mar 2025 18:14:35 +0000
-Message-ID: <386680.c2708426595@nixpkgs.nixlore.dev>
+Date: Sat, 08 Mar 2025 19:09:16 +0000
+Message-ID: <386680.c2708450986@nixpkgs.nixlore.dev>
 In-Reply-To: <386680@nixpkgs.nixlore.dev>
 References: <386680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386680#issuecomment-2708426595
-X-GitHub-Login: Scandiravian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386680#issuecomment-2708450986
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wrong about the `NODE_PATH` . When I made the changes I just tested it and saw that it worked, so didn't realise the path was actually incorrect. Thanks for bringing it to my attention!
+It's maintainer's opinion that matters. So if @PatrickDaG prefers the copy-only-server-package approach, then I'm happy to close this PR in favor of https://github.com/NixOS/nixpkgs/pull/386354.
 
-I've updated my PR with the fix and added @peat-psuwit as a co-author on the commit, since they were the one who caught it.
+I indeed have checked for the cross-references in the resultant `node_modules/`; the only reference in this version is the reference to `sync-server` package itself (which means it's crucial that `packages/sync-server` directory structure is kept, which https://github.com/NixOS/nixpkgs/pull/386354 does).
 
-I'm indifferent to which PR ends up being merged, as long as the package is updated :blush:
+In the future updates, we'll have to watch out the resulting `node_modules/` for additional cross-references.

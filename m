@@ -1,61 +1,47 @@
-From: "souxd" <51197853+souxd@users.noreply.github.com>
+From: "wizardlink" <wizardlink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixed buildinputs
-Date: Sat, 08 Mar 2025 00:36:34 +0000
-Message-ID: <388093.patch.4671c58e54e2@nixpkgs.nixlore.dev>
-In-Reply-To: <388093@nixpkgs.nixlore.dev>
-References: <388093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: update path for makeBinaryWrapper definition
+Date: Sat, 08 Mar 2025 00:40:12 +0000
+Message-ID: <388094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388093/commits/4671c58e54e28131f5a82d2696fbdc732a325620
-X-GitHub-Login: souxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388094
+X-GitHub-Login: wizardlink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odamex/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Changes the documented path for the `makeBinaryWrapper` utility to its new and current location.
 
-diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
-index e62012345abd..456e566d1ef2 100644
---- a/pkgs/by-name/od/odamex/package.nix
-+++ b/pkgs/by-name/od/odamex/package.nix
-@@ -1,5 +1,4 @@
-   {
--    callPackage,
-     lib,
-     stdenv,
-     fetchFromGitHub,
-@@ -10,10 +9,12 @@
-     portmidi,
-     zlib,
-     curl,
-+    deutex,
-     libpng,
-     pkg-config,
-     makeWrapper,
-     SDL2,
-+    SDL2_mixer,
-     wxGTK32,
-     miniupnpc,
-     enableUPnP ? true,
-@@ -23,10 +24,6 @@
- 
-   }:
- 
--  let
--  deutex = callPackage ./deutex.nix {};
--  SDL2_mixer_fix = callPackage ./SDL2_mixer.nix {};
--  in
-   stdenv.mkDerivation rec {
-     pname = "odamex";
-     version = "11.0.0";
-@@ -53,7 +50,7 @@
-     buildInputs = [
-       deutex
-       SDL2
--      SDL2_mixer_fix
-+      SDL2_mixer
-       wxGTK32
-       zlib
-       curl
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388094
+base-commit: cb26667f94d3d1163ba0e0e1b9cf9881290a7731

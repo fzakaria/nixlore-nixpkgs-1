@@ -1,43 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python313Packages.aiohomeconnect: 0.16.2 -> 0.16.3
-Date: Sat, 08 Mar 2025 00:45:36 +0000
-Message-ID: <388098.patch.908c6f3c39e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python313Packages.py-synologydsm-api: 2.7.0 -> 2.7.1
+Date: Sat, 08 Mar 2025 00:45:37 +0000
+Message-ID: <388098.patch.74c4f53149c2@nixpkgs.nixlore.dev>
 In-Reply-To: <388098@nixpkgs.nixlore.dev>
 References: <388098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388098/commits/908c6f3c39e0cb985b806eed514fc15a877892ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388098/commits/74c4f53149c21f545f122f58317c156c02e4b121
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/refs/tags/v0.16.2...v0.16.3
-
-Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/refs/tags/v0.16.3/CHANGELOG.md
+https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.7.1
 ---
- pkgs/development/python-modules/aiohomeconnect/default.nix | 4 ++--
+ .../development/python-modules/py-synologydsm-api/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomeconnect/default.nix b/pkgs/development/python-modules/aiohomeconnect/default.nix
-index fbcbf4109c10..154885ab2951 100644
---- a/pkgs/development/python-modules/aiohomeconnect/default.nix
-+++ b/pkgs/development/python-modules/aiohomeconnect/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
+index b3b33cfc4bd6..db4d5cbca45f 100644
+--- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
++++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "aiohomeconnect";
--  version = "0.16.2";
-+  version = "0.16.3";
+   pname = "py-synologydsm-api";
+-  version = "2.7.0";
++  version = "2.7.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiohomeconnect";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "mib1185";
+     repo = "py-synologydsm-api";
      tag = "v${version}";
--    hash = "sha256-AlmlZoqQxd4RE667rBYFzyAhFN9GJ0Rmk1lniDZKRnM=";
-+    hash = "sha256-BwLbShldDhd5jqes4WvzP/+c7vjrY83KWLbYs0ON3K4=";
+-    hash = "sha256-Zou0l/t9dWls2GKxcU3SDPxb0RaI2emyg07xLyengDo=";
++    hash = "sha256-Wra0H43eS6kVamavR1lUeonqSIz/BAJBlhoWshDDhZ0=";
    };
  
    build-system = [ setuptools ];

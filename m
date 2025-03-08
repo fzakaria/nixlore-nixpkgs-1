@@ -1,45 +1,47 @@
-From: "Liamolucko" <Liamolucko@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bender: init at 0.28.1
-Date: Sat, 08 Mar 2025 21:39:25 +0000
-Message-ID: <388149.rc1986160032@nixpkgs.nixlore.dev>
-In-Reply-To: <388149.rc1986037345@nixpkgs.nixlore.dev>
-References: <388149@nixpkgs.nixlore.dev> <388149.rc1986037345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscodium: 1.97.2.25045 -> 1.98.0.25067
+Date: Sat, 08 Mar 2025 21:41:17 +0000
+Message-ID: <388303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388149#discussion_r1986160032
-X-GitHub-Login: Liamolucko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388303
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bender/package.nix b/pkgs/by-name/be/bender/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-fV4pWSRNlXCdnpeDgg3QW8s1Ixd1LEY8qP/Pb4t5xdc=";
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ gitMinimal ];
-> +  installCheckPhase = ''
-> +    patchShebangs --build tests
-> +    BENDER="$out/bin/bender" tests/run_all.sh
+https://github.com/VSCodium/vscodium/releases/tag/1.98.0.25067
 
-> from manual, there is a note that `postInstallCheck` will not run during crosscompilation
+## Things done
 
-That's the case for `checkPhase` as well.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> as for `having to figure out the right path`, those tests already use `BENDER="cargo run--"` so it will just work during `checkPhase`
+---
 
-That will end up having to rebuild everything, since it's asking for a debug build when what we have is a release build.
+Add a :+1: [reaction] to [pull requests you find important].
 
-The path in `target/` should be shorter than adding `--offline --profile=... --target=...` anyway, it's just `target/${stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/bender`.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-> also, when overriding phases you need to run pre and post phase hooks
-> 
-> https://nixos.org/manual/nixpkgs/unstable/#sec-stdenv-phases
-> 
-> ```
-> When overriding a phase, for example installPhase, it is important to start with runHook preInstall and end it with runHook postInstall, otherwise preInstall and postInstall will not be run. Even if you don’t use them directly, it is good practice to do so anyways for downstream users who would want to add a postInstall by overriding your derivation.
-> ```
-
-Oops, I forgot about those.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388303
+base-commit: 90c9004407c2ce77c11b98def6076fcadffa9818

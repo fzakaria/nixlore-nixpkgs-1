@@ -1,35 +1,111 @@
 From: "Solomon Victorino" <git@solomonvictorino.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add solomonv
-Date: Sat, 08 Mar 2025 00:32:09 +0000
-Message-ID: <388091.patch.d8e037bf9160@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] leancrypto: init at 1.9.1
+Date: Sat, 08 Mar 2025 00:32:10 +0000
+Message-ID: <388091.patch.e350e5ba16ab@nixpkgs.nixlore.dev>
 In-Reply-To: <388091@nixpkgs.nixlore.dev>
 References: <388091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091/commits/d8e037bf91604b36327548ecdfb36488258f07c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091/commits/e350e5ba16ab2c1a55e247a08049c239af362a06
 X-GitHub-Login: sgvictorino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/le/leancrypto/package.nix | 86 ++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/le/leancrypto/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e2ab158a4f3a..d5d0ed4da8fc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28385,6 +28385,12 @@
-     githubId = 73885403;
-     keys = [ { fingerprint = "F779 4E05 D8BB A608 73D0  1312 4FD6 B0D5 1C9A B6BD"; } ];
-   };
-+  solomonv = {
-+    name = "Solomon Victorino";
-+    github = "sgvictorino";
-+    githubId = 9170316;
-+    matrix = "@solomon:pub.solar";
+diff --git a/pkgs/by-name/le/leancrypto/package.nix b/pkgs/by-name/le/leancrypto/package.nix
+new file mode 100644
+index 000000000000..570829a6feda
+--- /dev/null
++++ b/pkgs/by-name/le/leancrypto/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  meson,
++  ninja,
++  doxygen,
++  # cert generators depend on GPL-2.0-only code, which conflicts with Apache
++  withCertGenerators ? false,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "leancrypto";
++  version = "1.9.1";
++
++  src = fetchFromGitHub {
++    owner = "smuellerDD";
++    repo = "leancrypto";
++    rev = "v${version}";
++    hash = "sha256-7+GWgGJsclKUegFKByVIlQ+71AwRljUwQrsqA5r2iZQ=";
 +  };
-   solson = {
-     email = "scott@solson.me";
-     matrix = "@solson:matrix.org";
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  postPatch = ''
++    patchShebangs addon/*.sh apps/tests/*.sh
++
++    # remove GPLv2 code that shouldn't be used for userspace builds
++    # https://github.com/smuellerDD/leancrypto/blob/8920e81b57504bf7504238bcb148f4abc12ae39b/LICENSE
++    rm internal/api/errno_private.h internal/api/errno_private-base.h
++  ''
++  # make sure we don't link this GPL-2.0-only file
++  + lib.optionalString (!withCertGenerators) ''
++    rm asn1/src/asn1_encoder_helper.c
++  '';
++
++  mesonFlags = [
++    (lib.mesonEnable "x509_generator" withCertGenerators)
++    (lib.mesonEnable "x509_csr_generator" withCertGenerators)
++    (lib.mesonEnable "pkcs7_generator" withCertGenerators)
++    (lib.mesonEnable "pkcs8_generator" withCertGenerators)
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    doxygen
++  ];
++
++  doCheck = true;
++
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://leancrypto.org/";
++    description = "Lean cryptographic library usable for bare-metal environments";
++    license =
++      with lib.licenses;
++      [
++        gpl3Plus
++        gpl2Plus
++        bsd3
++        asl20
++        bsd2
++        mit
++        isc
++        unlicense
++        publicDomain
++        cc0
++      ]
++      ++ lib.optional withCertGenerators [
++        gpl2Only
++        unfree
++      ];
++    maintainers = with lib.maintainers; [
++      solomonv
++    ];
++    platforms = lib.platforms.all;
++  };
++}

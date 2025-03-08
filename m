@@ -1,10 +1,12 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "Yury Shvedov" <mestofel13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yandex-music: 5.39.0 -> 5.46.0
-Date: Sat, 08 Mar 2025 11:27:14 +0000
-Message-ID: <388179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yandex-music: 5.39.0 -> 5.46.0
+Date: Sat, 08 Mar 2025 11:27:15 +0000
+Message-ID: <388179.patch.4b752c19c832@nixpkgs.nixlore.dev>
+In-Reply-To: <388179@nixpkgs.nixlore.dev>
+References: <388179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388179/commits/4b752c19c83231f24f22695c2169d8bb41f94451
 X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,36 +19,102 @@ Additionally add more configuration options:
  * vibeAnimationMaxFps;
  * customTitleBar.
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change-Id: I4ee91206e2856e1e9ee0a2030cb8f876c9c776f3
 ---
+ pkgs/by-name/ya/yandex-music/package.nix  | 44 ++++++++++++++++++++---
+ pkgs/by-name/ya/yandex-music/ym_info.json |  8 ++---
+ 2 files changed, 43 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388179
-base-commit: 78e2cd1a1590f8c70b329cbc7d13bb2ab5b5a16c
+diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
+index fa83fc56171a..e70102a9d05d 100644
+--- a/pkgs/by-name/ya/yandex-music/package.nix
++++ b/pkgs/by-name/ya/yandex-music/package.nix
+@@ -10,17 +10,32 @@
+   electron,
+   fetchFromGitHub,
+   electronArguments ? "",
++
++  # Whether to enable tray menu by default
+   trayEnabled ? true,
++  # Style of tray: 1 - default style, 2 - mono black, 3 - mono white
++  trayStyle ? 1,
++  # Whether to leave application in tray disregarding of its play state
++  trayAlways ? false,
++  # Whether to enable developers tools
++  devTools ? false,
++  # Vibe animation FPS can be  from 0 (black screen) to any reasonable number.
++  # Recommended 25 - 144. Default 25.
++  vibeAnimationMaxFps ? 25,
++  # Yandex Music's custom Windows-styled titlebar. Also makes the window frameless.
++  customTitleBar ? false,
+ }:
++assert lib.assertMsg (trayStyle >= 1 && trayStyle <= 3) "Tray style must be withing 1 and 3";
++assert lib.assertMsg (vibeAnimationMaxFps >= 0) "Vibe animation max FPS must be greater then 0";
+ stdenvNoCC.mkDerivation rec {
+   pname = "yandex-music";
+-  version = "5.39.0";
++  version = "5.46.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cucumber-sp";
+     repo = "yandex-music-linux";
+     rev = "v${version}";
+-    hash = "sha256-oEbbQRqvnK521N3Kerv18h1frVLbioFeHfb/FCkHC6Y=";
++    hash = "sha256-JyDpJCNHmPV1l9+//3sgJGkD+pewuoAb33hgTUi5Ukc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,6 +63,27 @@ stdenvNoCC.mkDerivation rec {
+     runHook postBuild
+   '';
+ 
++  config =
++    let
++      inherit (lib) optionalString;
++    in
++    ''
++      ELECTRON_ARGS="${electronArguments}"
++      VIBE_ANIMATION_MAX_FPS=${toString vibeAnimationMaxFps}
++    ''
++    + optionalString trayEnabled ''
++      TRAY_ENABLED=${toString trayStyle}
++    ''
++    + optionalString trayAlways ''
++      ALWAYS_LEAVE_TO_TRAY=1
++    ''
++    + optionalString devTools ''
++      DEV_TOOLS=1
++    ''
++    + optionalString customTitleBar ''
++      CUSTOM_TITLE_BAR=1
++    '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -55,9 +91,7 @@ stdenvNoCC.mkDerivation rec {
+     mv app/yandex-music.asar "$out/share/nodejs"
+ 
+     CONFIG_FILE="$out/share/yandex-music.conf"
+-    echo "TRAY_ENABLED=${if trayEnabled then "1" else "0"}" >> "$CONFIG_FILE"
+-    echo "ELECTRON_ARGS=\"${electronArguments}\"" >> "$CONFIG_FILE"
+-
++    echo "$config" >> "$CONFIG_FILE"
+ 
+     install -Dm755 "$src/templates/yandex-music.sh" "$out/bin/yandex-music"
+     substituteInPlace "$out/bin/yandex-music"                                  \
+diff --git a/pkgs/by-name/ya/yandex-music/ym_info.json b/pkgs/by-name/ya/yandex-music/ym_info.json
+index b5eeac27441b..d12a00180eb6 100644
+--- a/pkgs/by-name/ya/yandex-music/ym_info.json
++++ b/pkgs/by-name/ya/yandex-music/ym_info.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "5.39.0",
+-  "exe_name": "Yandex_Music_x64_5.39.0.exe",
+-  "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.39.0.exe",
+-  "exe_hash": "sha256-jOaxKDOkabsNQTXH5+UGwfdL+Srjm5gjQgHe/YuGiaQ="
++  "version": "5.46.0",
++  "exe_name": "Yandex_Music_x64_5.46.0.exe",
++  "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.46.0.exe",
++  "exe_hash": "sha256-gvdJ/ucPeSG/oSD6ullFzWdRYzu0ovxo0qK8ZjLHi+g="
+ }

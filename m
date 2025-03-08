@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2025-02-01 -> 0-unstable-2025-03-01
-Date: Sat, 08 Mar 2025 14:04:59 +0000
-Message-ID: <388193.c2708300973@nixpkgs.nixlore.dev>
-In-Reply-To: <388193@nixpkgs.nixlore.dev>
-References: <388193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-unwrapped: restore patch application
+Date: Sat, 08 Mar 2025 14:05:06 +0000
+Message-ID: <388153.c2708301034@nixpkgs.nixlore.dev>
+In-Reply-To: <388153@nixpkgs.nixlore.dev>
+References: <388153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388193#issuecomment-2708300973
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388153#issuecomment-2708301034
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Synchronized our patch process roughly with what upstream is doing in https://codeberg.org/librewolf/source/src/branch/main/scripts/librewolf-patches.py. In particular, the localization pack is now correctly patched and some smaller fixes were carried over.
+
+Currently building. Needs final testing. Do not merge yet.

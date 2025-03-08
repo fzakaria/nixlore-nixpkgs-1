@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lukeflo" <lukeflo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnomeExtensions.gsconnect: not visible by other devices
-Date: Sat, 08 Mar 2025 19:19:50 +0000
-Message-ID: <387069.closed.1741461590@nixpkgs.nixlore.dev>
-In-Reply-To: <387069@nixpkgs.nixlore.dev>
-References: <387069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bibiman: init at 0.11.0
+Date: Sat, 08 Mar 2025 19:21:21 +0000
+Message-ID: <387542.rc1986138598@nixpkgs.nixlore.dev>
+In-Reply-To: <387542.rc1985113801@nixpkgs.nixlore.dev>
+References: <387542@nixpkgs.nixlore.dev> <387542.rc1985113801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387069
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387542#discussion_r1986138598
+X-GitHub-Login: lukeflo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/bi/bibiman/package.nix b/pkgs/by-name/bi/bibiman/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "A TUI for fast and simple interacting with your BibLaTeX database";
+> +    homepage = "https://codeberg.org/lukeflo/bibiman";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ clementpoiret ];
+> +    mainProgram = "bibiman";
+> +    platforms = platforms.x86_64;
+
+Yeah, but I'm not the owner of this PR. Was just a hint

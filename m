@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.wrapcco: init at 0.1.3
-Date: Sun, 09 Mar 2025 07:39:27 +0000
-Message-ID: <385673.rc1986241098@nixpkgs.nixlore.dev>
-In-Reply-To: <385673.patch.d8320b4ace82@nixpkgs.nixlore.dev>
-References: <385673@nixpkgs.nixlore.dev> <385673.patch.d8320b4ace82@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 07:40:50 +0000
+Message-ID: <385673.rc1986241419@nixpkgs.nixlore.dev>
+In-Reply-To: <385673.rc1986241098@nixpkgs.nixlore.dev>
+References: <385673@nixpkgs.nixlore.dev> <385673.rc1986241098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385673#discussion_r1986241098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385673#discussion_r1986241419
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Please add a comment why tests are disabled, this is a common practice we do.
+Also, add a pythonImportsCheck to check if the module can be imported correctly

@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: LPR and CUPS driver for the Brother HL-2240D printer
-Date: Mon, 10 Feb 2025 18:16:59 +0000
-Message-ID: <290431.closed.1739211419@nixpkgs.nixlore.dev>
-In-Reply-To: <290431@nixpkgs.nixlore.dev>
-References: <290431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neonmodem: init at 1.0.4
+Date: Sun, 09 Mar 2025 16:56:06 +0000
+Message-ID: <290467.closed.1741539366@nixpkgs.nixlore.dev>
+In-Reply-To: <290467@nixpkgs.nixlore.dev>
+References: <290467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290431
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290467
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

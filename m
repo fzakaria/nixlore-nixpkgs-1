@@ -1,51 +1,107 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "benaryorg" <binary@benary.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zitadel: 2.58.3 -> 2.71.1
-Date: Sun, 09 Mar 2025 03:15:52 +0000
-Message-ID: <388353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zitadel: 2.58.3 -> 2.71.1
+Date: Sun, 09 Mar 2025 03:15:53 +0000
+Message-ID: <388353.patch.8fafc49d2897@nixpkgs.nixlore.dev>
+In-Reply-To: <388353@nixpkgs.nixlore.dev>
+References: <388353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388353/commits/8fafc49d2897b0be779c6821c8e48fe5f0d863ab
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a boring update. I've tested this on 24.11 and didn't notice any breakage.
-I don't think there's anything interesting in the updates really, but with the plethora of minor version bumps it may have brought some features?
-
-I also added some version tags to the intermediate build steps.
-If it wasn't for the mess of five different build steps intertwined I would've converted to the *finalAttrs* pattern to make it easier to override, but given that it's half go and half npm with five different hashes I gave up.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: benaryorg <binary@benary.org>
 ---
+ pkgs/by-name/zi/zitadel/console.nix |  5 +++--
+ pkgs/by-name/zi/zitadel/package.nix | 13 ++++++++-----
+ 2 files changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388353
-base-commit: 67df6667f0c928f2f85b835216a134fd8ba38fd9
+diff --git a/pkgs/by-name/zi/zitadel/console.nix b/pkgs/by-name/zi/zitadel/console.nix
+index 1346de248b85..1b64430717d8 100644
+--- a/pkgs/by-name/zi/zitadel/console.nix
++++ b/pkgs/by-name/zi/zitadel/console.nix
+@@ -20,6 +20,7 @@
+ let
+   protobufGenerated = generateProtobufCode {
+     pname = "zitadel-console";
++    inherit version;
+     nativeBuildInputs = [
+       grpc-gateway
+       protoc-gen-grpc-web
+@@ -28,7 +29,7 @@ let
+     workDir = "console";
+     bufArgs = "../proto --include-imports --include-wkt";
+     outputPath = "src/app/proto";
+-    hash = "sha256-n6BJ1gSSm66yOGdHcSea/nQbjiHZX2YX2zbFT4o75/4=";
++    hash = "sha256-3WvfbhLpp03yP7Nb8bmZXYSlGJuEnBkBuyEzNVkIYZg=";
+   };
+ in
+ stdenv.mkDerivation {
+@@ -41,7 +42,7 @@ stdenv.mkDerivation {
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${zitadelRepo}/console/yarn.lock";
+-    hash = "sha256-MWATjfhIbo3cqpzOdXP52f/0Td60n99OTU1Qk6oWmXU=";
++    hash = "sha256-+7CFBEKfRsqXbJR+BkLdB+pZ/dEEk4POGwZOVQ1LAUo=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
+index 5267a9ecc16e..5bcee237faea 100644
+--- a/pkgs/by-name/zi/zitadel/package.nix
++++ b/pkgs/by-name/zi/zitadel/package.nix
+@@ -16,14 +16,14 @@
+ }:
+ 
+ let
+-  version = "2.58.3";
++  version = "2.71.1";
+   zitadelRepo = fetchFromGitHub {
+     owner = "zitadel";
+     repo = "zitadel";
+     rev = "v${version}";
+-    hash = "sha256-RXcJwGO8OQ38lbuy2uLTSkh6yUbyqY42FpwgMXC3g6c=";
++    hash = "sha256-izYsf2Cc0jG8Wf82K6HsTVP+kAhmoEJVU7OJXhSzXLo=";
+   };
+-  goModulesHash = "sha256-gp17dP67HX7Tx3Gq+kEu9xCYkfs/rGpqLFiKT7cKlrc=";
++  goModulesHash = "sha256-mE0vhW1nW16SzqIu0C3q8qCXabJO7fZgkp7GeLWCwog=";
+ 
+   buildZitadelProtocGen =
+     name:
+@@ -55,6 +55,7 @@ let
+   generateProtobufCode =
+     {
+       pname,
++      version,
+       nativeBuildInputs ? [ ],
+       bufArgs ? "",
+       workDir ? ".",
+@@ -62,7 +63,8 @@ let
+       hash,
+     }:
+     stdenv.mkDerivation {
+-      name = "${pname}-buf-generated";
++      pname = "${pname}-buf-generated";
++      inherit version;
+ 
+       src = zitadelRepo;
+       patches = [ ./console-use-local-protobuf-plugins.patch ];
+@@ -88,6 +90,7 @@ let
+ 
+   protobufGenerated = generateProtobufCode {
+     pname = "zitadel";
++    inherit version;
+     nativeBuildInputs = [
+       grpc-gateway
+       protoc-gen-authoption
+@@ -97,7 +100,7 @@ let
+       protoc-gen-zitadel
+     ];
+     outputPath = ".artifacts";
+-    hash = "sha256-KRf11PNn7LtVFjG3NYUtPEJtLNbnxfzR4B69US07B3k=";
++    hash = "sha256-11ByEuamYpCUeuqNr8ZVNCo4r3aSfuPXXhIu6mUqlzU=";
+   };
+ in
+ buildGoModule rec {

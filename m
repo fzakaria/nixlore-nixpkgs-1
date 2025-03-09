@@ -1,55 +1,37 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mpvScripts: refactor using the new `runtime-dependency` option
-Date: Sun, 09 Mar 2025 17:15:56 +0000
-Message-ID: <388475.patch.c8f9ba679773@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mpvScripts.mpv-osc-tethys: de-recursify
+Date: Sun, 09 Mar 2025 17:15:57 +0000
+Message-ID: <388475.patch.06eed8f55c36@nixpkgs.nixlore.dev>
 In-Reply-To: <388475@nixpkgs.nixlore.dev>
 References: <388475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388475/commits/c8f9ba67977363a5f6a63e0789546fb2bcedc76f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388475/commits/06eed8f55c366e3a277cff61f28b0ebbac443c95
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/scripts/mpv-notify-send.nix | 7 +------
- pkgs/applications/video/mpv/scripts/thumbfast.nix       | 7 +------
- 2 files changed, 2 insertions(+), 12 deletions(-)
+ pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpv-notify-send.nix b/pkgs/applications/video/mpv/scripts/mpv-notify-send.nix
-index fa148c3cde2a..d020e81260d7 100644
---- a/pkgs/applications/video/mpv/scripts/mpv-notify-send.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpv-notify-send.nix
-@@ -17,12 +17,7 @@ buildLua rec {
-     hash = "sha256-H8WIKfQnle27eiwnz2sxC8D1EwQplY4N7Qg5+c1e/uU=";
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix b/pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix
+index 6f0d6bddb4a4..2b9595ed35c9 100644
+--- a/pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix
++++ b/pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix
+@@ -3,7 +3,7 @@
+   buildLua,
+   fetchFromGitHub,
+ }:
+-buildLua (finalAttrs: {
++buildLua {
+   pname = "mpv-osc-tethys";
+   version = "0-unstable-2024-08-19";
+ 
+@@ -23,4 +23,4 @@ buildLua (finalAttrs: {
+     license = lib.licenses.unfree; # no license specified
+     maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
    };
- 
--  passthru.extraWrapperArgs = [
--    "--prefix"
--    "PATH"
--    ":"
--    (lib.makeBinPath [ libnotify ])
--  ];
-+  runtime-dependencies = [ libnotify ];
- 
-   passthru.updateScript = unstableGitUpdater { };
- 
-diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-index 5dd0fc8c673c..c5056b994081 100644
---- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
-+++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-@@ -18,12 +18,7 @@ buildLua {
-   };
-   passthru.updateScript = unstableGitUpdater { };
- 
--  passthru.extraWrapperArgs = [
--    "--prefix"
--    "PATH"
--    ":"
--    (lib.makeBinPath [ mpv-unwrapped ])
--  ];
-+  runtime-dependencies = [ mpv-unwrapped ];
- 
-   meta = {
-     description = "High-performance on-the-fly thumbnailer for mpv";
+-})
++}

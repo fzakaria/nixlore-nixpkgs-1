@@ -1,15 +1,36 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pylance: 0.23.2 -> 0.24.0
+Subject: [PATCH 2/3] haskellPackages.haskell-ci: jailbreak
 Date: Sun, 09 Mar 2025 19:22:44 +0000
-Message-ID: <388444.r2669502828@nixpkgs.nixlore.dev>
-In-Reply-To: <388444@nixpkgs.nixlore.dev>
-References: <388444@nixpkgs.nixlore.dev>
+Message-ID: <388510.patch.84990cbb5011@nixpkgs.nixlore.dev>
+In-Reply-To: <388510@nixpkgs.nixlore.dev>
+References: <388510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388444#pullrequestreview-2669502828
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510/commits/84990cbb50111dd0797af9cbc1cf0a29ad98fa4a
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this a new meta?
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index a1092d87d6eb..554b898ddf9d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1934,10 +1934,11 @@ self: super: {
+ 
+   # 2023-04-09: haskell-ci needs Cabal-syntax 3.10
+   # 2024-03-21: pins specific version of ShellCheck
+-  haskell-ci = super.haskell-ci.overrideScope (self: super: {
++  # 2025-03-10: jailbreak, https://github.com/haskell-CI/haskell-ci/issues/771
++  haskell-ci = doJailbreak (super.haskell-ci.overrideScope (self: super: {
+     Cabal-syntax = self.Cabal-syntax_3_10_3_0;
+     ShellCheck = self.ShellCheck_0_9_0;
+-  });
++  }));
+ 
+   # ShellCheck < 0.10.0 needs to be adjusted for changes in fgl >= 5.8
+   # https://github.com/koalaman/shellcheck/issues/2677

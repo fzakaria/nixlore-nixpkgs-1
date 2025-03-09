@@ -1,15 +1,23 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termius: 9.15.2 -> 9.16.0
-Date: Sun, 09 Mar 2025 10:24:57 +0000
-Message-ID: <388237.merged.1741515897@nixpkgs.nixlore.dev>
-In-Reply-To: <388237@nixpkgs.nixlore.dev>
-References: <388237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.45.2 -> 0.45.3
+Date: Sun, 09 Mar 2025 10:28:38 +0000
+Message-ID: <388401.rc1986285189@nixpkgs.nixlore.dev>
+In-Reply-To: <388401.patch.37808a6c32c6@nixpkgs.nixlore.dev>
+References: <388401@nixpkgs.nixlore.dev> <388401.patch.37808a6c32c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388237
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388401#discussion_r1986285189
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de10ee4f8aa1cb8ff199271c0a4553395cba162e.
+> diff --git a/pkgs/by-name/an/anytype/anytype-heart/default.nix b/pkgs/by-name/an/anytype/anytype-heart/default.nix
+> @@ -12,12 +12,12 @@
+>  let
+>    tantivy-go = callPackage ../tantivy-go { };
+>    pname = "anytype-heart";
+> -  version = "0.39.10";
+> +  version = "0.40.0-spacestore";
+
+This was released last week, two weeks after `0.45.3`. I think we should use `0.39.11` to be safe, since this is a patch version update.

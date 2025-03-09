@@ -1,47 +1,95 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vexctl: 0.1.0 -> 0.3.0
-Date: Sun, 09 Mar 2025 21:19:49 +0000
-Message-ID: <388536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vexctl: 0.1.0 -> 0.3.0
+Date: Sun, 09 Mar 2025 21:19:50 +0000
+Message-ID: <388536.patch.0f8f5d94e4fc@nixpkgs.nixlore.dev>
+In-Reply-To: <388536@nixpkgs.nixlore.dev>
+References: <388536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388536/commits/0f8f5d94e4fcb5d7d23c12715ee1cb2bfe3927b3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvex/vexctl/releases/tag/v0.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/vexctl/package.nix | 38 +++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388536
-base-commit: 067fc731fe1414803e89cb2e6ebe70e868790c12
+diff --git a/pkgs/by-name/ve/vexctl/package.nix b/pkgs/by-name/ve/vexctl/package.nix
+index a20cbca28007..60593041106b 100644
+--- a/pkgs/by-name/ve/vexctl/package.nix
++++ b/pkgs/by-name/ve/vexctl/package.nix
+@@ -3,17 +3,18 @@
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule rec {
+   pname = "vexctl";
+-  version = "0.1.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "chainguard-dev";
+-    repo = "vex";
+-    rev = "v${version}";
+-    hash = "sha256-f5UVX6x4DwjlcgMAv0GuKBH9UUzFhQ8pW8l+9pc7RQ4=";
++    owner = "openvex";
++    repo = "vexctl";
++    tag = "v${version}";
++    hash = "sha256-rJK9OTaEF0PU12m7voMUHPHI2/Je7wh6w2Zr1Ug8+1w=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -25,7 +26,8 @@ buildGoModule rec {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorHash = "sha256-GZIssLLPg2dF7xsvsYn2MKYunMCpGbNA+6qCYBW++vk=";
++
++  vendorHash = "sha256-YVMg9tjwJmrqxB2GmVuLkzsGXGlpp5gmZZTmv+PGWPc=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -42,10 +44,6 @@ buildGoModule rec {
+     ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
+   '';
+ 
+-  postBuild = ''
+-    mv $GOPATH/bin/vex{,ctl}
+-  '';
+-
+   postInstall = ''
+     installShellCompletion --cmd vexctl \
+       --bash <($out/bin/vexctl completion bash) \
+@@ -54,18 +52,16 @@ buildGoModule rec {
+   '';
+ 
+   doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    $out/bin/vexctl --help
+-    $out/bin/vexctl version 2>&1 | grep "v${version}"
+-    runHook postInstallCheck
+-  '';
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/chainguard-dev/vex/";
+-    description = "Tool to attest VEX impact statements";
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  versionCheckProgramArg = "version";
++
++  meta = {
++    homepage = "https://github.com/openvex/vexctl";
++    description = "Tool to create, transform and attest VEX metadata";
+     mainProgram = "vexctl";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ jk ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ jk ];
+   };
+ }

@@ -1,43 +1,64 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "ElleNajt" <ElleNajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanif: fix build
-Date: Sun, 09 Mar 2025 03:01:37 +0000
-Message-ID: <388351.patch.0940ab12aea6@nixpkgs.nixlore.dev>
-In-Reply-To: <388351@nixpkgs.nixlore.dev>
-References: <388351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Dataframe_image init
+Date: Sun, 09 Mar 2025 03:01:49 +0000
+Message-ID: <388352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388351/commits/0940ab12aea663e63957a10bbc3dd3ade7b30bae
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388352
+X-GitHub-Login: ElleNajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kanif/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+This adds the package [dataframe_image](https://github.com/dexplo/dataframe_image), which provides functions for converting pandas dataframes to images.
 
-diff --git a/pkgs/by-name/ka/kanif/package.nix b/pkgs/by-name/ka/kanif/package.nix
-index 5a2658c6247b..7ac73915f335 100644
---- a/pkgs/by-name/ka/kanif/package.nix
-+++ b/pkgs/by-name/ka/kanif/package.nix
-@@ -15,11 +15,18 @@ stdenv.mkDerivation rec {
-     sha256 = "3f0c549428dfe88457c1db293cfac2a22b203f872904c3abf372651ac12e5879";
-   };
- 
-+  nativeBuildInputs = [
-+    perl
-+    taktuk
-+  ];
-+
-   preBuild = ''
--    substituteInPlace ./kanif --replace "/usr/bin/perl" "${perl}/bin/perl"
--    substituteInPlace ./kanif --replace '$taktuk_command = "taktuk";' '$taktuk_command = "${taktuk}/bin/taktuk";'
-+    substituteInPlace ./kanif --replace-fail "/usr/bin/perl" "${perl}/bin/perl"
-+    substituteInPlace ./kanif --replace-fail '$taktuk_command = "taktuk";' '$taktuk_command = "${taktuk}/bin/taktuk";'
-   '';
- 
-+  strictDeps = true;
-+
-   meta = {
-     description = "Cluster management and administration swiss army knife";
-     longDescription = ''
+The selenium tests are failing, and I've marked them to be skipped with addition comments in the default.nix.
+
+However, the build works for code like the following snippet to save a styled pandas dataframe as a png, which is the main use case for me:
+```python
+import pandas as pd
+import dataframe_image as dfi
+df = pd.DataFrame({"A": [1, 2, 3], "B": [4, 5, 6]})
+styled_df = df.style.background_gradient()
+dfi.export(styled_df, "styled_df.png", table_conversion="chrome", dpi=400)
+```
+Broken on darwin with the error:
+```
+error: Package ‘chromium-134.0.6998.35’ in 
+/Users/elle/code/nixpkgs/pkgs/applications/networking/browsers/chromium/browser.nix:86 
+is not available on the requested hostPlatform:
+hostPlatform.config = "aarch64-apple-darwin"
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388352
+base-commit: 0099071f3b92cb70579db8d02d6b3488f3c6a1e9

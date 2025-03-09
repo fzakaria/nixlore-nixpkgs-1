@@ -1,15 +1,17 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox_4_2: 4.2.3 -> 4.2.5
-Date: Sun, 09 Mar 2025 20:29:55 +0000
-Message-ID: <388515.c2709053462@nixpkgs.nixlore.dev>
-In-Reply-To: <388515@nixpkgs.nixlore.dev>
-References: <388515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendungeons: unstable-2023-03-18 -> 0-unstable-2024-07-27
+Date: Sun, 09 Mar 2025 20:30:19 +0000
+Message-ID: <388503.r2669516301@nixpkgs.nixlore.dev>
+In-Reply-To: <388503@nixpkgs.nixlore.dev>
+References: <388503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388515#issuecomment-2709053462
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388503#pullrequestreview-2669516301
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the tests take forever on my local machines however they pass in GitHub CI. I'll mark this point as done for now, but it would be appreciated if a reviewer could also run the NixOS tests for `netbox_4_2` to ensure it's reproducible.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

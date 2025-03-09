@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bender: init at 0.28.1
-Date: Sun, 09 Mar 2025 21:17:20 +0000
-Message-ID: <388149.merged.1741555040@nixpkgs.nixlore.dev>
-In-Reply-To: <388149@nixpkgs.nixlore.dev>
-References: <388149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-secret-service: unstable-2022-07-18 -> 0-unstable-2023-12-16
+Date: Sun, 09 Mar 2025 21:18:25 +0000
+Message-ID: <388531.c2709071398@nixpkgs.nixlore.dev>
+In-Reply-To: <388531@nixpkgs.nixlore.dev>
+References: <388531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388149
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388531#issuecomment-2709071398
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 067fc731fe1414803e89cb2e6ebe70e868790c12.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388531`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pass-secret-service
+- pass-secret-service.dist

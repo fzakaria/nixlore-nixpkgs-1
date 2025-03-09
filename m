@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfig: 3.2.9 -> 3.2.9a
-Date: Sun, 09 Mar 2025 14:08:42 +0000
-Message-ID: <388439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfig: 3.2.9 -> 3.2.9a
+Date: Sun, 09 Mar 2025 14:08:43 +0000
+Message-ID: <388439.patch.92c0bc88a91f@nixpkgs.nixlore.dev>
+In-Reply-To: <388439@nixpkgs.nixlore.dev>
+References: <388439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388439/commits/92c0bc88a91f552573f5611bbd6f25572658da66
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,50 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Changes:
 https://sourceforge.net/p/mcj/xfig/ci/3.2.9a/tree/CHANGES
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388439`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/xf/xfig/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- xfig
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388439
-base-commit: 611bfa1dd45636d94bf4447f1678ceeebda5ba9a
+diff --git a/pkgs/by-name/xf/xfig/package.nix b/pkgs/by-name/xf/xfig/package.nix
+index 990bb00b1f61..f53ccd161b1f 100644
+--- a/pkgs/by-name/xf/xfig/package.nix
++++ b/pkgs/by-name/xf/xfig/package.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xfig";
+-  version = "3.2.9";
++  version = "3.2.9a";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/mcj/xfig-${version}.tar.xz";
+-    hash = "sha256-E+2dBNG7wt7AnafvSc7sJ4OC0pD2zZJkdMLy0Bb+wvc=";
++    hash = "sha256-vFcqGIHl4gmHrFkBWLBBq3gDhFqWkQNtO6XpgvZtnKM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -39,8 +39,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace src/main.c --replace '"fig2dev"' '"${fig2dev}/bin/fig2dev"'
+-    substituteInPlace xfig.desktop --replace "/usr/bin/" "$out/bin/"
++    substituteInPlace src/main.c --replace-fail '"fig2dev"' '"${fig2dev}/bin/fig2dev"'
+   '';
+ 
+   postInstall = ''
+@@ -53,7 +52,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/share/icons/hicolor/{16x16,22x22,48x48,64x64}/apps
+ 
+     for dimension in 16x16 22x22 48x48; do
+-      convert doc/html/images/xfig-logo.png -geometry $dimension\
++      magick convert doc/html/images/xfig-logo.png -geometry $dimension\
+         $out/share/icons/hicolor/16x16/apps/xfig.png
+     done
+     install doc/html/images/xfig-logo.png \

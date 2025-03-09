@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] podman-desktop: add podman to PATH
-Date: Sun, 09 Mar 2025 17:37:37 +0000
-Message-ID: <388478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] podman-desktop: add podman to PATH
+Date: Sun, 09 Mar 2025 17:37:38 +0000
+Message-ID: <388478.patch.2411f10a567f@nixpkgs.nixlore.dev>
+In-Reply-To: <388478@nixpkgs.nixlore.dev>
+References: <388478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388478/commits/2411f10a567f5c1a17b5b552804afab43c126010
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,36 +15,110 @@ Content-Transfer-Encoding: 8bit
 Otherwise, the basic app functionality - managing containers - requires
 a manual configuration of the path to the podman binary.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
+ pkgs/by-name/po/podman-desktop/package.nix | 63 +++++++++++++---------
+ 1 file changed, 38 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388478
-base-commit: af7f652b8d3a061f5a4c138eb867e17e43a51d11
+diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
+index c372014a9642..bed98f8c6049 100644
+--- a/pkgs/by-name/po/podman-desktop/package.nix
++++ b/pkgs/by-name/po/podman-desktop/package.nix
+@@ -15,10 +15,12 @@
+   nix,
+   jq,
+   gnugrep,
++  podman,
+ }:
+ 
+ let
+   electron = electron_37;
++  appName = "Podman Desktop";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "podman-desktop";
+@@ -72,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+   nativeBuildInputs = [
++    makeWrapper
+     nodejs
+     pnpm_10.configHook
+   ]
+@@ -103,29 +106,39 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/Applications
+-    mv dist/mac*/Podman\ Desktop.app $out/Applications
+-  ''
+-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    mkdir -p "$out/share/lib/podman-desktop"
+-    cp -r dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/podman-desktop"
+-
+-    install -Dm644 buildResources/icon.svg "$out/share/icons/hicolor/scalable/apps/podman-desktop.svg"
+-
+-    makeWrapper '${electron}/bin/electron' "$out/bin/podman-desktop" \
+-      --add-flags "$out/share/lib/podman-desktop/resources/app.asar" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+-      --inherit-argv0
+-  ''
+-  + ''
+-
+-    runHook postInstall
+-  '';
++  installPhase =
++    let
++      commonWrapperArgs = "--prefix PATH : ${lib.makeBinPath [ podman ]}";
++    in
++    (
++      ''
++        runHook preInstall
++
++      ''
++      + lib.optionalString stdenv.hostPlatform.isDarwin ''
++        mkdir -p "$out/Applications"
++        mv dist/mac*/"${appName}.app" "$out/Applications"
++
++        wrapProgram "$out/Applications/${appName}.app/Contents/MacOS/${appName}" \
++          ${commonWrapperArgs}
++      ''
++      + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++        mkdir -p "$out/share/lib/podman-desktop"
++        cp -r dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/podman-desktop"
++
++        install -Dm644 buildResources/icon.svg "$out/share/icons/hicolor/scalable/apps/podman-desktop.svg"
++
++        makeWrapper '${electron}/bin/electron' "$out/bin/podman-desktop" \
++          --add-flags "$out/share/lib/podman-desktop/resources/app.asar" \
++          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++          ${commonWrapperArgs} \
++          --inherit-argv0
++      ''
++      + ''
++
++        runHook postInstall
++      ''
++    );
+ 
+   # see: https://github.com/containers/podman-desktop/blob/main/.flatpak.desktop
+   desktopItems = [
+@@ -133,11 +146,11 @@ stdenv.mkDerivation (finalAttrs: {
+       name = "podman-desktop";
+       exec = "podman-desktop %U";
+       icon = "podman-desktop";
+-      desktopName = "Podman Desktop";
++      desktopName = appName;
+       genericName = "Desktop client for podman";
+       comment = finalAttrs.meta.description;
+       categories = [ "Utility" ];
+-      startupWMClass = "Podman Desktop";
++      startupWMClass = appName;
+     })
+   ];
+ 

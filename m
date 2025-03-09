@@ -1,47 +1,83 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcluster: 0.19.7 -> 0.23.0
-Date: Sun, 09 Mar 2025 18:42:28 +0000
-Message-ID: <388502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcluster: 0.19.7 -> 0.23.0
+Date: Sun, 09 Mar 2025 18:42:29 +0000
+Message-ID: <388502.patch.fb33190840ba@nixpkgs.nixlore.dev>
+In-Reply-To: <388502@nixpkgs.nixlore.dev>
+References: <388502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388502/commits/fb33190840bac4b7fd6c187e5730392c279fb6c7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/loft-sh/vcluster/releases/tag/v0.23.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vc/vcluster/package.nix | 25 ++++++++-----------------
+ 1 file changed, 8 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388502
-base-commit: 36532ffc1f7bbe58d1ac22cc68d32156ae612960
+diff --git a/pkgs/by-name/vc/vcluster/package.nix b/pkgs/by-name/vc/vcluster/package.nix
+index 9af18805a12c..1dca1b26f76b 100644
+--- a/pkgs/by-name/vc/vcluster/package.nix
++++ b/pkgs/by-name/vc/vcluster/package.nix
+@@ -1,9 +1,8 @@
+ {
++  lib,
+   buildGoModule,
+   fetchFromGitHub,
+   go,
+-  installShellFiles,
+-  lib,
+   nix-update-script,
+   testers,
+   vcluster,
+@@ -11,13 +10,13 @@
+ 
+ buildGoModule rec {
+   pname = "vcluster";
+-  version = "0.19.7";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "loft-sh";
+     repo = "vcluster";
+-    rev = "v${version}";
+-    hash = "sha256-sO/kpbzoAy4ohmLZ3Q7+HzoC0NoK2y0qkJ6Ib8TlEns=";
++    tag = "v${version}";
++    hash = "sha256-zW3iqVuyuoHxOzCr5dMMO5ULqD/w5huCxmOunO5rmFw=";
+   };
+ 
+   vendorHash = null;
+@@ -31,28 +30,20 @@ buildGoModule rec {
+     "-X main.goVersion=${lib.getVersion go}"
+   ];
+ 
+-  nativeBuildInputs = [ installShellFiles ];
+-
+   # Test is disabled because e2e tests expect k8s.
+   doCheck = false;
+ 
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p $out/bin
+-    install -Dm755 "$GOPATH/bin/vclusterctl" -T $out/bin/vcluster
+-    runHook postInstall
+-  '';
+ 
+-  postInstall = ''
+-    installShellCompletion --cmd vcluster \
+-      --bash <($out/bin/vcluster completion bash) \
+-      --fish <($out/bin/vcluster completion fish) \
+-      --zsh <($out/bin/vcluster completion zsh)
++    install -Dm755 $GOPATH/bin/vclusterctl $out/bin/vcluster
++
++    runHook postInstall
+   '';
+ 
+   passthru.tests.version = testers.testVersion {
+     package = vcluster;
+-    command = "vcluster --version";
++    command = "HOME=$(mktemp -d) vcluster --version";
+   };
+ 
+   passthru.updateScript = nix-update-script { };

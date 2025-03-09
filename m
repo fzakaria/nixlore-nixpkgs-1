@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap: 2.73 -> 2.74
-Date: Sun, 09 Mar 2025 23:53:23 +0000
-Message-ID: <386998.merged.1741564403@nixpkgs.nixlore.dev>
-In-Reply-To: <386998@nixpkgs.nixlore.dev>
-References: <386998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_godot=5F4_4.3-stable_=E2=86=92_4.4-stable?=
+Date: Sun, 09 Mar 2025 23:57:38 +0000
+Message-ID: <387021.closed.1741564658@nixpkgs.nixlore.dev>
+In-Reply-To: <387021@nixpkgs.nixlore.dev>
+References: <387021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386998
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387021
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 65119dea868e75a87d5967c766fb101646374441.
+Closed.

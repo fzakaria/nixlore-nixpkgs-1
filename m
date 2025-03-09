@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gi-docgen:_2024.1_=E2=86=92_2025.3?=
-Date: Sun, 09 Mar 2025 20:27:21 +0000
-Message-ID: <386270.merged.1741552041@nixpkgs.nixlore.dev>
-In-Reply-To: <386270@nixpkgs.nixlore.dev>
-References: <386270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] GNOME updates 2025-03-01
+Date: Sun, 09 Mar 2025 20:27:35 +0000
+Message-ID: <386284.merged.1741552055@nixpkgs.nixlore.dev>
+In-Reply-To: <386284@nixpkgs.nixlore.dev>
+References: <386284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386284
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3c64ac2c3496c4ddcacc004bdd67c47e4c7dbacf.
+Merged into master as af4af3f3fb799af6c4f71230f9f3ec1e52cf29cf.

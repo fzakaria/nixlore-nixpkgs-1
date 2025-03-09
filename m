@@ -1,80 +1,47 @@
-From: "Kate" <kit-ty-kate@outlook.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opam-repository: remove broken/unnecessary patch
-Date: Sun, 09 Mar 2025 17:00:44 +0000
-Message-ID: <388471.patch.f78d7e3a4d6c@nixpkgs.nixlore.dev>
-In-Reply-To: <388471@nixpkgs.nixlore.dev>
-References: <388471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/local-ai: init; nixos/tests/local-ai: init
+Date: Sun, 09 Mar 2025 17:07:02 +0000
+Message-ID: <388472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388471/commits/f78d7e3a4d6c6e9f7ab609f7463fd3d9c7a1af0f
-X-GitHub-Login: kit-ty-kate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388472
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/opam-repository/default.nix |  6 ---
- .../opam-repository/download-tool.patch       | 37 -------------------
- 2 files changed, 43 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/opam-repository/download-tool.patch
+Fixes https://github.com/NixOS/nixpkgs/issues/381677
 
-diff --git a/pkgs/development/ocaml-modules/opam-repository/default.nix b/pkgs/development/ocaml-modules/opam-repository/default.nix
-index 61b9bc4133c1..5cde7b3ce055 100644
---- a/pkgs/development/ocaml-modules/opam-repository/default.nix
-+++ b/pkgs/development/ocaml-modules/opam-repository/default.nix
-@@ -10,12 +10,6 @@ buildDunePackage {
- 
-   inherit (opam-format) src version;
- 
--  patches = [ ./download-tool.patch ];
--  postPatch = ''
--    substituteInPlace src/repository/opamRepositoryConfig.ml \
--      --replace-fail "SUBSTITUTE_NIXOS_CURL_PATH" "\"${curl}/bin/curl\""
--  '';
--
-   propagatedBuildInputs = [ opam-format ];
- 
-   configureFlags = [ "--disable-checks" ];
-diff --git a/pkgs/development/ocaml-modules/opam-repository/download-tool.patch b/pkgs/development/ocaml-modules/opam-repository/download-tool.patch
-deleted file mode 100644
-index 9cc5f43f34f1..000000000000
---- a/pkgs/development/ocaml-modules/opam-repository/download-tool.patch
-+++ /dev/null
-@@ -1,37 +0,0 @@
--diff --git a/src/repository/opamRepositoryConfig.ml b/src/repository/opamRepositoryConfig.ml
--index c2954c1d..528fc621 100644
----- a/src/repository/opamRepositoryConfig.ml
--+++ b/src/repository/opamRepositoryConfig.ml
--@@ -27,31 +27,7 @@ type 'a options_fun =
--   'a
-- 
-- let default = {
---  download_tool = lazy (
---    let os = OpamStd.Sys.os () in
---    try
---      let curl = "curl", `Curl in
---      let tools =
---        match os with
---        | Darwin  -> ["wget", `Default; curl]
---        | FreeBSD -> ["fetch", `Default ; curl]
---        | OpenBSD -> ["ftp", `Default; curl]
---        | _ -> [curl; "wget", `Default]
---      in
---      let cmd, kind =
---        List.find (fun (c,_) -> OpamSystem.resolve_command c <> None) tools
---      in
---      [ CIdent cmd, None ], kind
---    with Not_found ->
---      OpamConsole.error_and_exit `Configuration_error
---        "Could not find a suitable download command. Please make sure you \
---         have %s installed, or specify a custom command through variable \
---         OPAMFETCH."
---        (match os with
---         | FreeBSD -> "fetch"
---         | OpenBSD -> "ftp"
---         | _ -> "either \"curl\" or \"wget\"")
---  );
--+  download_tool = lazy ([ CIdent SUBSTITUTE_NIXOS_CURL_PATH, None ], `Curl);
--   validation_hook = None;
--   retries = 3;
--   force_checksums = None;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388472
+base-commit: 20aa24255a55431fe37570e7d1fb042eb7974dca

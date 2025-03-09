@@ -1,19 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] openbao: add module and tests
-Date: Sun, 09 Mar 2025 13:15:04 +0000
-Message-ID: <386878.r2669417573@nixpkgs.nixlore.dev>
-In-Reply-To: <386878@nixpkgs.nixlore.dev>
-References: <386878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2024.11.08-17.49.29 -> 2025.02.07-16.11.24
+Date: Sun, 09 Mar 2025 13:43:47 +0000
+Message-ID: <386569.merged.1741527827@nixpkgs.nixlore.dev>
+In-Reply-To: <386569@nixpkgs.nixlore.dev>
+References: <386569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878#pullrequestreview-2669417573
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386569
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for the inital work on this module!
-
-Sorry for my late response, life got a bit busy.
+Merged into master as 8c893abb13e39ee21ab7ee9d79895b9a2adf9b95.

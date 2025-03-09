@@ -1,27 +1,27 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.9.1 -> 0.10.1
-Date: Sun, 09 Mar 2025 13:47:15 +0000
-Message-ID: <388231.rc1986328164@nixpkgs.nixlore.dev>
-In-Reply-To: <388231.rc1986326336@nixpkgs.nixlore.dev>
-References: <388231@nixpkgs.nixlore.dev> <388231.rc1986326336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jotta-cli: 0.15.107955 -> 0.16.129390
+Date: Sun, 09 Mar 2025 13:48:47 +0000
+Message-ID: <388203.rc1986328476@nixpkgs.nixlore.dev>
+In-Reply-To: <388203.patch.eb64988985b9@nixpkgs.nixlore.dev>
+References: <388203@nixpkgs.nixlore.dev> <388203.patch.eb64988985b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388231#discussion_r1986328164
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388203#discussion_r1986328476
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-> @@ -4,18 +4,18 @@
+> diff --git a/pkgs/by-name/jo/jotta-cli/package.nix b/pkgs/by-name/jo/jotta-cli/package.nix
+> @@ -5,38 +5,35 @@
 > [...]
->    nix-update-script,
->    buildNpmPackage,
-> -  fetchpatch,
-> +  go_1_24,
->  }:
+> +    runHook preInstall
 >  
-> -buildGoModule rec {
-> +buildGoModule.override { go = go_1_24; } rec {
+> -  postFixup = ''
+> -    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $out/bin/jotta-cli
+> -    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $out/bin/jottad
+> +    install -Dm0755 usr/bin/jotta-cli usr/bin/jottad -t $out/bin/
+> +    mkdir -p $out/share/bash-completion/completions
+>      $out/bin/jotta-cli completion bash > $out/share/bash-completion/completions/jotta-cli.bash
 
-You are right! I checked if the `buildGo124Module` was available, but I am running the stable release and forgot to check the unstable branch.
+This should be conditional #308283

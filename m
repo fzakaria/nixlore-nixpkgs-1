@@ -1,48 +1,78 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams-for-linux: 1.12.8 -> 1.13.0
-Date: Sun, 09 Mar 2025 15:20:40 +0000
-Message-ID: <388451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams-for-linux: 1.12.8 -> 1.13.0
+Date: Sun, 09 Mar 2025 15:20:41 +0000
+Message-ID: <388451.patch.39af0e4bc18f@nixpkgs.nixlore.dev>
+In-Reply-To: <388451@nixpkgs.nixlore.dev>
+References: <388451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388451/commits/39af0e4bc18f91e383df3873a1d064cd8a605645
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.13.0
-
-Bumped electron in version.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/teams-for-linux/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388451
-base-commit: af0cce4ac3b892ea74ac36f0f5c83f7533a6b1a8
+diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
+index 162114c6d600..ac33529a0d4a 100644
+--- a/pkgs/by-name/te/teams-for-linux/package.nix
++++ b/pkgs/by-name/te/teams-for-linux/package.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   alsa-utils,
+   copyDesktopItems,
+-  electron_33,
++  electron_34,
+   makeDesktopItem,
+   makeWrapper,
+   nix-update-script,
+@@ -15,16 +15,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "teams-for-linux";
+-  version = "1.12.8";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "IsmaelMartinez";
+     repo = "teams-for-linux";
+     tag = "v${version}";
+-    hash = "sha256-OXrkv5xEjwiC/fzLY+KFD48VAnJ5fXgGfOTPV+LuF5g=";
++    hash = "sha256-m2zJoJBjbeTU+WlZeH8R84mYKsxpUxN93SKOIVCjoj4=";
+   };
+ 
+-  npmDepsHash = "sha256-AjljadHGDOI358mO5iCV8yXOvRn6XlwN4IPiussJWRU=";
++  npmDepsHash = "sha256-TNX6QikNs/TI/Wt+eHIMwwORjjFIVAa1J/vHiOkHQXU=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -42,7 +42,7 @@ buildNpmPackage rec {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    cp -r ${electron_33.dist} electron-dist
++    cp -r ${electron_34.dist} electron-dist
+     chmod -R u+w electron-dist
+ 
+     npm exec electron-builder -- \
+@@ -50,7 +50,7 @@ buildNpmPackage rec {
+         -c.npmRebuild=true \
+         -c.asarUnpack="**/*.node" \
+         -c.electronDist=electron-dist \
+-        -c.electronVersion=${electron_33.version}
++        -c.electronVersion=${electron_34.version}
+ 
+     runHook postBuild
+   '';
+@@ -72,7 +72,7 @@ buildNpmPackage rec {
+       popd
+ 
+       # Linux needs 'aplay' for notification sounds
+-      makeWrapper '${lib.getExe electron_33}' "$out/bin/teams-for-linux" \
++      makeWrapper '${lib.getExe electron_34}' "$out/bin/teams-for-linux" \
+         --prefix PATH : ${
+           lib.makeBinPath [
+             alsa-utils

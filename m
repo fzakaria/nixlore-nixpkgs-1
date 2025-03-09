@@ -1,19 +1,100 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: fix darwin build
-Date: Sun, 09 Mar 2025 22:59:52 +0000
-Message-ID: <388547.r2669550330@nixpkgs.nixlore.dev>
-In-Reply-To: <388547@nixpkgs.nixlore.dev>
-References: <388547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sfml: 2.5.1 -> 2.6.2
+Date: Sun, 09 Mar 2025 23:00:43 +0000
+Message-ID: <388455.c2709116943@nixpkgs.nixlore.dev>
+In-Reply-To: <388455@nixpkgs.nixlore.dev>
+References: <388455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388547#pullrequestreview-2669550330
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388455#issuecomment-2709116943
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-x86_64-linux still builds and starts, lgtm
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>
+Command: `nixpkgs-review pr 388455`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- shadered
+- slade
+- sladeUnstable
+
+  :white_check_mark: 28 packages built:
+
+- antsimulator
+- attract-mode
+- csfml
+- cutecapture
+- dolphin-emu
+- dolphin-emu-primehack
+- empty-epsilon
+- extremetuxracer
+- guvcview
+- liblapin
+- liblapin.dev
+- libretro.dolphin
+- lutris
+- lutris-free
+- marble-marcher-ce
+- mars
+- opendungeons
+- openrw
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python313Packages.nocturne
+- python313Packages.nocturne.dist
+- qstopmotion
+- retroarch-free
+- retroarch-full
+- sfml
+- simplenes
+- vbam
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- qstopmotion
+- shadered
+- slade
+- sladeUnstable
+
+  :x: 2 packages failed to build:
+
+- retroarch-free
+- retroarch-full
+
+  :white_check_mark: 23 packages built:
+
+- antsimulator
+- attract-mode
+- csfml
+- cutecapture
+- dolphin-emu
+- dolphin-emu-primehack
+- empty-epsilon
+- extremetuxracer
+- guvcview
+- liblapin
+- liblapin.dev
+- libretro.dolphin
+- marble-marcher-ce
+- mars
+- opendungeons
+- openrw
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python313Packages.nocturne
+- python313Packages.nocturne.dist
+- sfml
+- simplenes
+- vbam

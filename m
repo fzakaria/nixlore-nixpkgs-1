@@ -1,49 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcrypt: unbreak on GCC 14, modernize
-Date: Sun, 09 Mar 2025 22:39:52 +0000
-Message-ID: <388546.c2709109208@nixpkgs.nixlore.dev>
-In-Reply-To: <388546@nixpkgs.nixlore.dev>
-References: <388546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-look: 1.0.2 -> 1.0.3
+Date: Sun, 09 Mar 2025 22:40:04 +0000
+Message-ID: <388344.merged.1741560004@nixpkgs.nixlore.dev>
+In-Reply-To: <388344@nixpkgs.nixlore.dev>
+References: <388344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388546#issuecomment-2709109208
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388344
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 388546`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13753223590
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcrypt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcrypt
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mcrypt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mcrypt
+Merged into master as a8e82077688cf77c937ce58a4a04c3e7bd6e617f.

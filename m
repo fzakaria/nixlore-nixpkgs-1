@@ -1,98 +1,47 @@
-From: "Anthony Tarbinian" <atar137h@gmail.com>
+From: "mlaradji" <mlaradji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] soundalike: init at 0.1.2
-Date: Sun, 09 Mar 2025 00:47:35 +0000
-Message-ID: <388332.patch.bd9ebda4bf20@nixpkgs.nixlore.dev>
-In-Reply-To: <388332@nixpkgs.nixlore.dev>
-References: <388332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tribler: 7.14.0 -> 8.2.3
+Date: Sun, 09 Mar 2025 00:56:09 +0000
+Message-ID: <388333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388332/commits/bd9ebda4bf20d7b53b76e1509aba7ceacfd9988e
-X-GitHub-Login: atar13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388333
+X-GitHub-Login: mlaradji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soundalike/package.nix | 73 ++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/so/soundalike/package.nix
+This pull request updates `tribler` to version [8.1.0](https://github.com/Tribler/tribler/releases/tag/v8.1.0).
 
-diff --git a/pkgs/by-name/so/soundalike/package.nix b/pkgs/by-name/so/soundalike/package.nix
-new file mode 100644
-index 000000000000..b38b65b7422d
---- /dev/null
-+++ b/pkgs/by-name/so/soundalike/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitea,
-+  chromaprint,
-+  makeWrapper,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule rec {
-+  pname = "soundalike";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "derat";
-+    repo = "soundalike";
-+    tag = "v${version}";
-+    hash = "sha256-mpYUVTj3Zll6kNuK5Mdzv1R7k5FZy6XFghhzmAPPVM8=";
-+  };
-+
-+  vendorHash = "sha256-7hRezOBcjB2wsx/SwV519wg3Azh+0kHMcAoc9aYPM3A=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X"
-+    "main.buildVersion=${version}"
-+  ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    chromaprint
-+  ];
-+
-+  doCheck = true;
-+  # need to grab another repo for music test data
-+  testDataVersion = "0.0.1";
-+  testData = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "derat";
-+    repo = "soundalike-testdata";
-+    tag = "v${testDataVersion}";
-+    hash = "sha256-7JQTnEjoYiiaQlnxsGcfj/9PYDWAkWq4/oxyczjEMo4=";
-+  };
-+  preCheck = ''
-+    # add soundalike to PATH to be available for unit tests
-+    export PATH="$GOPATH/bin:$PATH"
-+    # need to symlink test data to a relative path
-+    # that the unit tests are expecting
-+    ln -sfv ${testData} ./testdata
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-version";
-+  doInstallCheck = true;
-+
-+  # soundalike depends on fpcalc (chromparint) at runtime, so we
-+  # need to use wrapProgram to make it available
-+  postInstall = ''
-+    wrapProgram $out/bin/soundalike \
-+      --prefix PATH : ${lib.makeBinPath [ chromaprint ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Find duplicate audio files using acoustic fingerprints";
-+    homepage = "https://codeberg.org/derat/soundalike";
-+    changelog = "https://codeberg.org/derat/soundalike/releases/tag/v${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ atar13 ];
-+    mainProgram = "soundalike";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388333
+base-commit: fb2765ad1feff40f0152fd6aa9f5a8cbef5819e7

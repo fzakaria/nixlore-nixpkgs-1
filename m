@@ -1,16 +1,51 @@
-From: "ninofaivre" <ninofaivre@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/paperless:_Update_PrivateNetwork_in_case_?= =?utf-8?q?of_using_SQLite_for_pa=E2=80=A6?=
-Date: Sun, 09 Mar 2025 12:25:25 +0000
-Message-ID: <388414.c2708831260@nixpkgs.nixlore.dev>
-In-Reply-To: <388414@nixpkgs.nixlore.dev>
-References: <388414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bees: ensure that hashtable can be locked into memory
+Date: Sun, 09 Mar 2025 12:25:53 +0000
+Message-ID: <388422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388414#issuecomment-2708831260
-X-GitHub-Login: ninofaivre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388422
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If PAPERLESS_DBHOST is defined in [services.paperless.environmentFile](https://search.nixos.org/options?channel=unstable&show=services.paperless.environmentFile&from=0&size=50&sort=relevance&type=packages&query=services.paperless), this could cause a problem. It seems a bit silly to me because, I think obfuscating it from the github repo by doing something along the line of ```services.paperless.settings.PAPERLESS_DBHOST = builtins.readFile config.sops.secrets."MySecret".path``` should be enough for an IP (maybe it's just me, but I don't care about exposing a public IP in the nix store). So I'm waiting for feedback to know how to evolve this changes. Rn I'm thinking about something like ```PrivateNetwork = cfg.database.createLocally or ((cfg.settings ? PAPERLESS_DBHOST == false) && (cfg.environmentFile == null))```. This way it would not cause problem with setting PAPERLESS_DBHOST to a non-local database in cfg.environmentFile, but if you use environmentFile for something else, it will set PrivateNetwork to false even if you are using SQLite.
-To be fair cfg.environmentFile could also conflict with ```cfg.database.createLocally = true;``` if it sets PAPERLESS_DBHOST in the environmentFile (which would be even more silly).
+Ensure that the de‐duplication hash table can be fully locked into memory by setting `LimitMEMLOCK` and `MemoryMin`.
+
+Allowing the hash table memory to be displaced into swap can greatly reduce de‐duplication performance.
+
+Part of the original PR has been obsoleted by  #348054.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388422
+base-commit: 8778d2d61a4a05395257f5e20602692577d1a1c1

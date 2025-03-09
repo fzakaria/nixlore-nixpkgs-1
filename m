@@ -1,33 +1,59 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bees: ensure that hashtable can be locked into memory
-Date: Sun, 09 Mar 2025 12:25:54 +0000
-Message-ID: <388422.patch.5e6d2501da58@nixpkgs.nixlore.dev>
-In-Reply-To: <388422@nixpkgs.nixlore.dev>
-References: <388422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.simplekv: fix inputs
+Date: Sun, 09 Mar 2025 12:27:58 +0000
+Message-ID: <388393.c2708832252@nixpkgs.nixlore.dev>
+In-Reply-To: <388393@nixpkgs.nixlore.dev>
+References: <388393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388422/commits/5e6d2501da580280560984229c54eabfbc97977f
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388393#issuecomment-2708832252
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/bees.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/bees.nix b/nixos/modules/services/misc/bees.nix
-index 96c4789f86e0..1bf794988aa5 100644
---- a/nixos/modules/services/misc/bees.nix
-+++ b/nixos/modules/services/misc/bees.nix
-@@ -119,6 +119,10 @@ in
-               "${pkgs.bees}/bin/bees-service-wrapper run ${configOptsStr} -- --no-timestamps ${lib.escapeShellArgs fs.extraOptions}"
-             ];
-           SyslogIdentifier = "beesd"; # would otherwise be "bees-service-wrapper"
-+
-+          # Ensure that hashtable can be locked into memory
-+          LimitMEMLOCK = "${toString fs.hashTableSizeMB}M";
-+          MemoryMin = "${toString fs.hashTableSizeMB}M";
-         };
-         unitConfig.RequiresMountsFor = lib.mkIf (lib.hasPrefix "/" fs.spec) fs.spec;
-         wantedBy = [ "multi-user.target" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388393`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.simplekv
+- python312Packages.simplekv.dist
+- python313Packages.simplekv
+- python313Packages.simplekv.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.simplekv
+- python312Packages.simplekv.dist
+- python313Packages.simplekv
+- python313Packages.simplekv.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.simplekv
+- python312Packages.simplekv.dist
+- python313Packages.simplekv
+- python313Packages.simplekv.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.simplekv
+- python312Packages.simplekv.dist
+- python313Packages.simplekv
+- python313Packages.simplekv.dist

@@ -1,61 +1,31 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.configshell: fix build
-Date: Sun, 09 Mar 2025 04:01:33 +0000
-Message-ID: <388363.patch.714a275df27e@nixpkgs.nixlore.dev>
-In-Reply-To: <388363@nixpkgs.nixlore.dev>
-References: <388363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.rollbar: fix build
+Date: Sun, 09 Mar 2025 04:09:42 +0000
+Message-ID: <388359.c2708660402@nixpkgs.nixlore.dev>
+In-Reply-To: <388359@nixpkgs.nixlore.dev>
+References: <388359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388363/commits/714a275df27ed48abe0e50ed60ba578e73829f59
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388359#issuecomment-2708660402
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/configshell/default.nix     | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/configshell/default.nix b/pkgs/development/python-modules/configshell/default.nix
-index ff65269cb932..df0a5aa19170 100644
---- a/pkgs/development/python-modules/configshell/default.nix
-+++ b/pkgs/development/python-modules/configshell/default.nix
-@@ -2,15 +2,18 @@
-   lib,
-   fetchFromGitHub,
-   buildPythonPackage,
-+  pythonOlder,
-+  hatchling,
-+  hatch-vcs,
-   pyparsing,
--  six,
--  urwid,
- }:
- 
- buildPythonPackage rec {
-   pname = "configshell";
-   version = "2.0.0";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "open-iscsi";
-@@ -19,10 +22,13 @@ buildPythonPackage rec {
-     hash = "sha256-lP3WT9ASEj6WiCrurSU/e9FhIaeoQW/n9hi1XZMnV4Q=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-     pyparsing
--    six
--    urwid
-   ];
- 
-   # Module has no tests
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388359`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gigalixir
+- gigalixir.dist
+- python312Packages.rollbar
+- python312Packages.rollbar.dist
+- python313Packages.rollbar
+- python313Packages.rollbar.dist

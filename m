@@ -1,37 +1,68 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mpvScripts.mpv-osc-tethys: de-recursify
-Date: Sun, 09 Mar 2025 17:15:57 +0000
-Message-ID: <388475.patch.06eed8f55c36@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mpvScripts.vr-reversal: convert to buildLua
+Date: Sun, 09 Mar 2025 17:15:58 +0000
+Message-ID: <388475.patch.f7685d7b927d@nixpkgs.nixlore.dev>
 In-Reply-To: <388475@nixpkgs.nixlore.dev>
 References: <388475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388475/commits/06eed8f55c366e3a277cff61f28b0ebbac443c95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388475/commits/f7685d7b927d8179ea11ebeeeb384d4b36606f1c
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/video/mpv/scripts/vr-reversal.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix b/pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix
-index 6f0d6bddb4a4..2b9595ed35c9 100644
---- a/pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpv-osc-tethys.nix
-@@ -3,7 +3,7 @@
-   buildLua,
+diff --git a/pkgs/applications/video/mpv/scripts/vr-reversal.nix b/pkgs/applications/video/mpv/scripts/vr-reversal.nix
+index 6fb91e9ad780..362901869d40 100644
+--- a/pkgs/applications/video/mpv/scripts/vr-reversal.nix
++++ b/pkgs/applications/video/mpv/scripts/vr-reversal.nix
+@@ -1,42 +1,34 @@
+ {
+   lib,
+-  stdenvNoCC,
++  buildLua,
    fetchFromGitHub,
+   gitUpdater,
+   ffmpeg,
  }:
--buildLua (finalAttrs: {
-+buildLua {
-   pname = "mpv-osc-tethys";
-   version = "0-unstable-2024-08-19";
  
-@@ -23,4 +23,4 @@ buildLua (finalAttrs: {
-     license = lib.licenses.unfree; # no license specified
-     maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
+-stdenvNoCC.mkDerivation rec {
++buildLua rec {
+   pname = "vr-reversal";
+   version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dfaker";
+-    repo = pname;
++    repo = "vr-reversal";
+     rev = "v${version}";
+     sha256 = "1wn2ngcvn7wcsl3kmj782x5q9130qw951lj6ilrkafp6q6zscpqr";
    };
--})
-+}
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+ 
+-  dontBuild = true;
+-
+   # reset_rot is only available in ffmpeg 5.0, see 5bcc61ce87922ecccaaa0bd303a7e195929859a8
+   postPatch = lib.optionalString (lib.versionOlder ffmpeg.version "5.0") ''
+     substituteInPlace 360plugin.lua --replace-fail ":reset_rot=1:" ":"
+   '';
+ 
+-  installPhase = ''
+-    mkdir -p $out/share/mpv/scripts
+-    cp -r 360plugin.lua $out/share/mpv/scripts/
+-  '';
+-
+   passthru.scriptName = "360plugin.lua";
+ 
+   meta = with lib; {
+     description = "Script for mpv to play VR video with optional saving of head tracking data";
+     homepage = "https://github.com/dfaker/VR-reversal";
+     license = licenses.unlicense;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ schnusch ];
+   };
+ }

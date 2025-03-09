@@ -1,29 +1,17 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.nodriver: 0.39 -> 0.40
-Date: Sun, 09 Mar 2025 01:32:27 +0000
-Message-ID: <388307.c2708607785@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 01:33:42 +0000
+Message-ID: <388307.r2669296327@nixpkgs.nixlore.dev>
 In-Reply-To: <388307@nixpkgs.nixlore.dev>
 References: <388307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388307#issuecomment-2708607785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388307#pullrequestreview-2669296327
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388307`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.nodriver
-- python312Packages.nodriver.dist
-- python313Packages.nodriver
-- python313Packages.nodriver.dist
+Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>

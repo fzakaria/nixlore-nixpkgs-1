@@ -1,24 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 2.6.0 -> 2.7.1
-Date: Sun, 09 Mar 2025 13:28:03 +0000
-Message-ID: <387327.rc1986323695@nixpkgs.nixlore.dev>
-In-Reply-To: <387327.patch.034a3c9835c1@nixpkgs.nixlore.dev>
-References: <387327@nixpkgs.nixlore.dev> <387327.patch.034a3c9835c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cosmic-files: 1.0.0-alpha.1 -> 1.0.0-alpha.6
+Date: Sun, 09 Mar 2025 13:29:35 +0000
+Message-ID: <387450.merged.1741526975@nixpkgs.nixlore.dev>
+In-Reply-To: <387450@nixpkgs.nixlore.dev>
+References: <387450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387327#discussion_r1986323695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387450
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-> @@ -55,11 +56,6 @@ pythonpkgs.buildPythonApplication rec {
->  
->    pythonRelaxDeps = true;
->  
-> -  patches = [
-> -      # compatibility with openai 1.63.0
-> -      ./0000_openai_1.63.0.patch
-
-Please also delete the patch file, not just the mention here
+Merged into master as f3e941735768326e2f4bcf0adc4e485a6f8b58c5.

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-modules/gem-config: patch mathematical gem for Darwin
-Date: Sun, 09 Mar 2025 15:04:43 +0000
-Message-ID: <384539.merged.1741532683@nixpkgs.nixlore.dev>
-In-Reply-To: <384539@nixpkgs.nixlore.dev>
-References: <384539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpvacious: 0.37 -> 0.38
+Date: Sun, 09 Mar 2025 15:07:47 +0000
+Message-ID: <384465.r2669450212@nixpkgs.nixlore.dev>
+In-Reply-To: <384465@nixpkgs.nixlore.dev>
+References: <384465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384465#pullrequestreview-2669450212
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5503bc3f38be737141a0df341ab625ec01737544.
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

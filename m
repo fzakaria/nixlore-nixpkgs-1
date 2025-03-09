@@ -1,64 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ninofaivre" <ninofaivre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-simple-captcha: 0.6.1 -> 0.6.2
-Date: Sun, 09 Mar 2025 12:20:55 +0000
-Message-ID: <388421.patch.57ebadd5d255@nixpkgs.nixlore.dev>
-In-Reply-To: <388421@nixpkgs.nixlore.dev>
-References: <388421@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/paperless:_Update_PrivateNetwork_in_case_?= =?utf-8?q?of_using_SQLite_for_pa=E2=80=A6?=
+Date: Sun, 09 Mar 2025 12:25:25 +0000
+Message-ID: <388414.c2708831260@nixpkgs.nixlore.dev>
+In-Reply-To: <388414@nixpkgs.nixlore.dev>
+References: <388414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388421/commits/57ebadd5d25573bec50d55bd7947f8dcdc726cf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388414#issuecomment-2708831260
+X-GitHub-Login: ninofaivre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-simple-captcha/default.nix      | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-simple-captcha/default.nix b/pkgs/development/python-modules/django-simple-captcha/default.nix
-index a1ca4dd18696..210f1005bb58 100644
---- a/pkgs/development/python-modules/django-simple-captcha/default.nix
-+++ b/pkgs/development/python-modules/django-simple-captcha/default.nix
-@@ -9,7 +9,6 @@
-   # dependencies
-   django,
-   django-ranged-response,
--  djangorestframework,
-   pillow,
- 
-   # tests
-@@ -21,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-simple-captcha";
--  version = "0.6.1";
-+  version = "0.6.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mbi";
-     repo = "django-simple-captcha";
-     tag = "v${version}";
--    hash = "sha256-2/DDiGvQmNoC8SJabngt8RaHHo48ZDD+62Gb39aeCsg=";
-+    hash = "sha256-hOvZQCAAlMYaNpAN+junhfgWej92shto7ejhKUPqbX0=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -37,7 +36,6 @@ buildPythonPackage rec {
-     django
-     pillow
-     django-ranged-response
--    djangorestframework
-   ];
- 
-   nativeCheckInputs = [
-@@ -58,7 +56,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Customizable Django application to add captcha images to any Django form";
-     homepage = "https://github.com/mbi/django-simple-captcha";
--    changelog = "https://github.com/mbi/django-simple-captcha/blob/v${version}/CHANGES";
-+    changelog = "https://github.com/mbi/django-simple-captcha/blob/${src.tag}/CHANGES";
-     license = licenses.mit;
-     maintainers = with maintainers; [
-       mrmebelman
+If PAPERLESS_DBHOST is defined in [services.paperless.environmentFile](https://search.nixos.org/options?channel=unstable&show=services.paperless.environmentFile&from=0&size=50&sort=relevance&type=packages&query=services.paperless), this could cause a problem. It seems a bit silly to me because, I think obfuscating it from the github repo by doing something along the line of ```services.paperless.settings.PAPERLESS_DBHOST = builtins.readFile config.sops.secrets."MySecret".path``` should be enough for an IP (maybe it's just me, but I don't care about exposing a public IP in the nix store). So I'm waiting for feedback to know how to evolve this changes. Rn I'm thinking about something like ```PrivateNetwork = cfg.database.createLocally or ((cfg.settings ? PAPERLESS_DBHOST == false) && (cfg.environmentFile == null))```. This way it would not cause problem with setting PAPERLESS_DBHOST to a non-local database in cfg.environmentFile, but if you use environmentFile for something else, it will set PrivateNetwork to false even if you are using SQLite.
+To be fair cfg.environmentFile could also conflict with ```cfg.database.createLocally = true;``` if it sets PAPERLESS_DBHOST in the environmentFile (which would be even more silly).

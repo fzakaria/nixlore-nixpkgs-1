@@ -1,138 +1,49 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/samsung-unified-linux-driver: init
-Date: Sun, 09 Mar 2025 18:01:23 +0000
-Message-ID: <388490.patch.4a9c6f642c47@nixpkgs.nixlore.dev>
-In-Reply-To: <388490@nixpkgs.nixlore.dev>
-References: <388490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bviplus: fix build, modernize
+Date: Sun, 09 Mar 2025 18:05:32 +0000
+Message-ID: <388491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388490/commits/4a9c6f642c477e0711adbb63c39896a5ee756168
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388491
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/samsung-unified-linux-driver.nix     | 46 +++++++++++++++++++
- nixos/modules/module-list.nix                 |  1 +
- .../module.nix                                | 46 -------------------
- 3 files changed, 47 insertions(+), 46 deletions(-)
- create mode 100644 nixos/modules/misc/samsung-unified-linux-driver.nix
- delete mode 100644 pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/module.nix
+- #388196
 
-diff --git a/nixos/modules/misc/samsung-unified-linux-driver.nix b/nixos/modules/misc/samsung-unified-linux-driver.nix
-new file mode 100644
-index 000000000000..fcc955e816db
---- /dev/null
-+++ b/nixos/modules/misc/samsung-unified-linux-driver.nix
-@@ -0,0 +1,46 @@
-+# the original samsung-unified-linux-driver_1_00_36 has some paths
-+# hardcoded in binary files
-+#
-+# nixos samsung-unified-linux-driver_1_00_36 tries to fix those paths
-+# by patching the binaries
-+#
-+# this module is needed to put the expected files in the new paths
-+#
-+# printing works without problems
-+#
-+# scanning works, except one detail: sometimes it is possible to scan
-+# more pages in sequence.  most of the time though, scanning stops
-+# working after one page.  this problem happens both with scanimage
-+# and simple-scan.  errors indicate an I/O error.  scanning works
-+# again after turning the device off and on.  atm i have no idea how
-+# to fix this and no time to do more about it.
-+{
-+  config,
-+  pkgs,
-+  lib ? pkgs.lib,
-+  ...
-+}:
-+let
-+  cfg = config.services.samsung-unified-linux-driver;
-+  pkg = pkgs.samsung-unified-linux-driver_1;
-+in
-+{
-+  options = {
-+    services.samsung-unified-linux-driver = {
-+      enable = lib.mkEnableOption "samsung-unified-linux-driver";
-+    };
-+  };
-+  config = lib.mkIf cfg.enable {
-+    services.printing.drivers = [ pkg ];
-+    hardware.sane.extraBackends = [ pkg ];
-+    environment.etc = {
-+      "samsung/scanner/share/oem.conf".source = "${pkg}/etc/samsung/scanner/share/oem.conf";
-+      "smfp-common/scanner/share/libsane-smfp.cfg".source =
-+        "${pkg}/etc/smfp-common/scanner/share/libsane-smfp.cfg";
-+      "smfp-common/scanner/share/pagesize.xml".source =
-+        "${pkg}/etc/smfp-common/scanner/share/pagesize.xml";
-+      "sane.d/smfp.conf".source = "${pkg}/etc/sane.d/smfp.conf";
-+      "sane.d/dll.d/smfp-scanner.conf".source = "${pkg}/etc/sane.d/dll.d/smfp-scanner.conf";
-+    };
-+  };
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c498c1c61862..d138706378a8 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -875,6 +875,7 @@
-   ./services/misc/rkvm.nix
-   ./services/misc/rshim.nix
-   ./services/misc/safeeyes.nix
-+  ./services/misc/samsung-unified-linux-driver.nix
-   ./services/misc/sdrplay.nix
-   ./services/misc/servarr/lidarr.nix
-   ./services/misc/servarr/prowlarr.nix
-diff --git a/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/module.nix b/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/module.nix
-deleted file mode 100644
-index 63dfb21a31a7..000000000000
---- a/pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/module.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--# the original samsung-unified-linux-driver_1_00_36 has some paths
--# hardcoded in binary files
--#
--# nixos samsung-unified-linux-driver_1_00_36 tries to fix those paths
--# by patching the binaries
--#
--# this module is needed to put the expected files in the new paths
--#
--# printing works without problems
--#
--# scanning works, except one detail: sometimes it is possible to scan
--# more pages in sequence.  most of the time though, scanning stops
--# working after one page.  this problem happens both with scanimage
--# and simple-scan.  errors indicate an I/O error.  scanning works
--# again after turning the device off and on.  atm i have no idea how
--# to fix this and no time to do more about it.
--{
--  config,
--  pkgs,
--  lib ? pkgs.lib,
--  ...
--}:
--let
--  cfg = config.services.samsung-unified-linux-driver_1_00_36;
--  pkg = pkgs.samsung-unified-linux-driver_1_00_36;
--in
--{
--  options = {
--    services.samsung-unified-linux-driver_1_00_36 = {
--      enable = lib.mkEnableOption "samsung-unified-linux-driver_1_00_36";
--    };
--  };
--  config = lib.mkIf cfg.enable {
--    services.printing.drivers = [ pkg ];
--    hardware.sane.extraBackends = [ pkg ];
--    environment.etc = {
--      "samsung/scanner/share/oem.conf".source = "${pkg}/etc/samsung/scanner/share/oem.conf";
--      "smfp-common/scanner/share/libsane-smfp.cfg".source =
--        "${pkg}/etc/smfp-common/scanner/share/libsane-smfp.cfg";
--      "smfp-common/scanner/share/pagesize.xml".source =
--        "${pkg}/etc/smfp-common/scanner/share/pagesize.xml";
--      "sane.d/smfp.conf".source = "${pkg}/etc/sane.d/smfp.conf";
--      "sane.d/dll.d/smfp-scanner.conf".source = "${pkg}/etc/sane.d/dll.d/smfp-scanner.conf";
--    };
--  };
--}
+ref. #356812
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388491
+base-commit: aa70590e585cb4ccbe554df117ff135358d2bd25

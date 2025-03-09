@@ -1,63 +1,244 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pdisk: Modernise, fix build, 0.9 -> 0.10
-Date: Sun, 09 Mar 2025 17:42:12 +0000
-Message-ID: <388480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pdisk: Modernise
+Date: Sun, 09 Mar 2025 17:42:13 +0000
+Message-ID: <388480.patch.eeb00de3bb5e@nixpkgs.nixlore.dev>
+In-Reply-To: <388480@nixpkgs.nixlore.dev>
+References: <388480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388480/commits/eeb00de3bb5e510117da64e0fbbc2b93da0d3df7
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Modernisations:
-  - Switch to `finalAttrs`
-  - Don't use `pname` in `src` args
-  - `src.rev` -> `src.tag`
-  - Use `--replace-fail`
-  - Enable `strictDeps`
-  - Drop meta-wide `with lib`
-  - Add `meta.mainProgram`
-  - Migrate to pkgs/by-name
-- Added patch is from someone's AUR pdisk package fork: https://aur.archlinux.org/packages/pdisk#comment-975817
-  Since there's no stability guarantee here, copied the patch into the tree.
-- Yes, `src.hash` of version `0.10` is the same as `0.9`. No, that's not an error.
-  Apple's import of `pdisk-10.tar.gz` into the repo seems to have produced no changes to any of the tracked files: https://github.com/apple-oss-distributions/pdisk/commit/01f7971998bcc1556e64905931569b19d5514ecb
-
-  Making this a bump anyway, just to get the version increase of the way.
-
-Darwin build is untested, should be tested to make sure removing the deprecated inheriting from `darwin.apple_sdk.frameworks` didn't break anything.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Switch to finalAttrs
+- Don't use pname in src args
+- src.rev -> src.tag
+- Use --replace-fail
+- Enable strictDeps
+- Drop meta-wide "with lib"
+- Add meta.mainProgram
+- Migrate to pkgs/by-name
 ---
+ pkgs/by-name/pd/pdisk/package.nix   | 92 ++++++++++++++++++++++++++++
+ pkgs/tools/system/pdisk/default.nix | 95 -----------------------------
+ pkgs/top-level/all-packages.nix     |  4 --
+ 3 files changed, 92 insertions(+), 99 deletions(-)
+ create mode 100644 pkgs/by-name/pd/pdisk/package.nix
+ delete mode 100644 pkgs/tools/system/pdisk/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388480
-base-commit: aa70590e585cb4ccbe554df117ff135358d2bd25
+diff --git a/pkgs/by-name/pd/pdisk/package.nix b/pkgs/by-name/pd/pdisk/package.nix
+new file mode 100644
+index 000000000000..faf97b83f5d0
+--- /dev/null
++++ b/pkgs/by-name/pd/pdisk/package.nix
+@@ -0,0 +1,92 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  fetchpatch,
++  installShellFiles,
++  libbsd,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pdisk";
++  version = "0.9";
++
++  src = fetchFromGitHub {
++    owner = "apple-oss-distributions";
++    repo = "pdisk";
++    tag = "pdisk-${lib.versions.minor finalAttrs.version}";
++    hash = "sha256-+gBgnk/1juEHE0nXaz7laUaH7sxrX5SzsLGr0PHsdHs=";
++  };
++
++  patches = [
++    # Fix makefile for Unix
++    (fetchpatch {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/makefile.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
++      sha256 = "sha256-mLFclu8IlDN/gxNTI7Kei6ARketlAhJRu8ForFUzFU0=";
++    })
++    # Fix lseek usage in file_media.c
++    (fetchpatch {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/file_media.c.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
++      sha256 = "sha256-CCq5fApwx6w1GKDrgP+0nUdQy/5z5ON7/fdp4M63nko=";
++    })
++    # Fix open_partition_map call in cvt_pt.c
++    (fetchpatch {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/cvt_pt.c.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
++      sha256 = "sha256-jScPfzt9/fQHkf2MfHLvYsh/Rw2NZZXkzZiiVo8F5Mc=";
++    })
++    # Replace removed sys_nerr and sys_errlist with strerror
++    (fetchpatch {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/linux_strerror.patch?h=pdisk&id=d0c930ea8bcac008bbd0ade1811133a625caea54";
++      sha256 = "sha256-HGJIS+vTn6456KtaETutIgTPPBm2C9OHf1anG8yaJPo=";
++    })
++  ];
++
++  postPatch =
++    ''
++      substituteInPlace makefile \
++        --replace-fail 'cc' '${stdenv.cc.targetPrefix}cc'
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace makefile \
++        --replace-fail '-lbsd' '-framework CoreFoundation -framework IOKit'
++    '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    libbsd
++  ];
++
++  env.NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
++
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    for exe in pdisk cvt_pt; do
++      install -Dm755 -t $out/bin $exe
++    done
++
++    installManPage pdisk.8
++    install -Dm644 pdisk.html $out/share/doc/pdisk/pdisk.html
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Low-level Apple partition table editor for Linux, OSS Apple version";
++    homepage = "https://github.com/apple-oss-distributions/pdisk";
++    license = with lib.licenses; [
++      hpnd # original license statements seems to match this (in files that are shared with mac-fdisk)
++      apple-psl10 # new files
++    ];
++    mainProgram = "pdisk";
++    maintainers = with lib.maintainers; [ OPNA2608 ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/tools/system/pdisk/default.nix b/pkgs/tools/system/pdisk/default.nix
+deleted file mode 100644
+index 43e2ef61d70d..000000000000
+--- a/pkgs/tools/system/pdisk/default.nix
++++ /dev/null
+@@ -1,95 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  installShellFiles,
+-  libbsd,
+-  CoreFoundation,
+-  IOKit,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "pdisk";
+-  version = "0.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "apple-oss-distributions";
+-    repo = pname;
+-    rev = "${pname}-${lib.versions.minor version}";
+-    hash = "sha256-+gBgnk/1juEHE0nXaz7laUaH7sxrX5SzsLGr0PHsdHs=";
+-  };
+-
+-  patches = [
+-    # Fix makefile for Unix
+-    (fetchpatch {
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/makefile.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
+-      sha256 = "sha256-mLFclu8IlDN/gxNTI7Kei6ARketlAhJRu8ForFUzFU0=";
+-    })
+-    # Fix lseek usage in file_media.c
+-    (fetchpatch {
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/file_media.c.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
+-      sha256 = "sha256-CCq5fApwx6w1GKDrgP+0nUdQy/5z5ON7/fdp4M63nko=";
+-    })
+-    # Fix open_partition_map call in cvt_pt.c
+-    (fetchpatch {
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/cvt_pt.c.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
+-      sha256 = "sha256-jScPfzt9/fQHkf2MfHLvYsh/Rw2NZZXkzZiiVo8F5Mc=";
+-    })
+-    # Replace removed sys_nerr and sys_errlist with strerror
+-    (fetchpatch {
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/linux_strerror.patch?h=pdisk&id=d0c930ea8bcac008bbd0ade1811133a625caea54";
+-      sha256 = "sha256-HGJIS+vTn6456KtaETutIgTPPBm2C9OHf1anG8yaJPo=";
+-    })
+-  ];
+-
+-  postPatch =
+-    ''
+-      substituteInPlace makefile \
+-        --replace 'cc' '${stdenv.cc.targetPrefix}cc'
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      substituteInPlace makefile \
+-        --replace '-lbsd' '-framework CoreFoundation -framework IOKit'
+-    '';
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
+-
+-  buildInputs =
+-    lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-      libbsd
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+-      CoreFoundation
+-      IOKit
+-    ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
+-
+-  enableParallelBuilding = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm755 cvt_pt $out/bin/cvt_pt
+-    install -Dm755 pdisk $out/bin/pdisk
+-
+-    installManPage pdisk.8
+-    install -Dm644 pdisk.html $out/share/doc/pdisk/pdisk.html
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Low-level Apple partition table editor for Linux, OSS Apple version";
+-    homepage = "https://github.com/apple-oss-distributions/pdisk";
+-    license = with licenses; [
+-      hpnd # original license statements seems to match this (in files that are shared with mac-fdisk)
+-      apple-psl10 # new files
+-    ];
+-    maintainers = with maintainers; [ OPNA2608 ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 94c4bb31d57c..b45ebfd14f5f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3574,10 +3574,6 @@ with pkgs;
+ 
+   gzip = callPackage ../tools/compression/gzip { };
+ 
+-  pdisk = callPackage ../tools/system/pdisk {
+-    inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
+-  };
+-
+   plplot = callPackage ../development/libraries/plplot {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };

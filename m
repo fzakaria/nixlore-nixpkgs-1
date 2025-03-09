@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts:_smart{skip,-copy-paste-2}_=E2=86=92?= =?utf-8?q?_eisa01.*?=
-Date: Sun, 09 Mar 2025 18:20:21 +0000
-Message-ID: <388497.c2709000331@nixpkgs.nixlore.dev>
-In-Reply-To: <388497@nixpkgs.nixlore.dev>
-References: <388497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Sun, 09 Mar 2025 18:22:13 +0000
+Message-ID: <388463.c2709001181@nixpkgs.nixlore.dev>
+In-Reply-To: <388463@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388497#issuecomment-2709000331
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2709001181
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luftmensch-luftmensch @iynaix Would that be fine by you?
+> we should probably introduce a `services.dovecot.package` then
+
+Right, that would be part of that.

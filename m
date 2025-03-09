@@ -1,13 +1,13 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.29 -> 0.0.30
-Date: Sun, 09 Mar 2025 17:34:54 +0000
-Message-ID: <388442.c2708978339@nixpkgs.nixlore.dev>
-In-Reply-To: <388442@nixpkgs.nixlore.dev>
-References: <388442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflogs: 8.15.13 -> 8.16.2
+Date: Sun, 09 Mar 2025 17:36:23 +0000
+Message-ID: <388477.c2708979054@nixpkgs.nixlore.dev>
+In-Reply-To: <388477@nixpkgs.nixlore.dev>
+References: <388477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388442#issuecomment-2708978339
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388477#issuecomment-2708979054
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 388442`
+Command: `nixpkgs-review pr 388477`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- rcodesign
-- uutils-coreutils
-- uutils-coreutils-noprefix
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- rcodesign
-- uutils-coreutils
-- uutils-coreutils-noprefix
+- fflogs

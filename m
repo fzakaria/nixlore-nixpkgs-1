@@ -1,64 +1,49 @@
-From: "Petr Zahradnik" <junior@zahradnik.cz>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maiko: 2021-04-14 -> 250201-55e20ea9
-Date: Sun, 09 Mar 2025 23:19:05 +0000
-Message-ID: <388559.patch.afd21c4c5704@nixpkgs.nixlore.dev>
-In-Reply-To: <388559@nixpkgs.nixlore.dev>
-References: <388559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] osu-lazer{,-bin}: 2025.306.0 -> 2025.316.0
+Date: Sun, 09 Mar 2025 23:20:11 +0000
+Message-ID: <388560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388559/commits/afd21c4c57041a2a906b426bd4fe66d075f5d9b9
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388560
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maiko/package.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Releases:
+- https://github.com/ppy/osu/releases/tag/2025.310.0
+- https://github.com/ppy/osu/releases/tag/2025.316.0
 
-diff --git a/pkgs/by-name/ma/maiko/package.nix b/pkgs/by-name/ma/maiko/package.nix
-index 991d7d29a6b0..5f5b436d9cc5 100644
---- a/pkgs/by-name/ma/maiko/package.nix
-+++ b/pkgs/by-name/ma/maiko/package.nix
-@@ -6,28 +6,33 @@
-   xorg,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "maiko";
--  version = "2021-04-14";
-+  version = "250201-55e20ea9";
-+
-   src = fetchFromGitHub {
-     owner = "Interlisp";
-     repo = "maiko";
--    rev = "91fe7d51f9d607bcedde0e78e435ee188a8c84c0";
--    hash = "sha256-Y+ngep/xHw6RCU8XVRYSWH6S+9hJ74z50pGpIqS2CjM=";
-+    tag = "maiko-${finalAttrs.version}";
-+    hash = "sha256-7TmMvDaSmdbMa2fVbETRcyKndGM3CuaxI2cJj00WlSc=";
-   };
-+
-   nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [ xorg.libX11 ];
-+
-   installPhase = ''
-     runHook preInstall
-     find . -maxdepth 1 -executable -type f -exec install -Dt $out/bin '{}' \;
-     runHook postInstall
-   '';
--  meta = with lib; {
-+
-+  meta = {
-     description = "Medley Interlisp virtual machine";
-     homepage = "https://interlisp.org/";
-     changelog = "https://github.com/Interlisp/maiko/releases";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ehmry ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ehmry ];
-     inherit (xorg.libX11.meta) platforms;
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388560
+base-commit: a0d6450ceff636a2e34cdb02c4766149cb585b68

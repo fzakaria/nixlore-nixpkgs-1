@@ -1,45 +1,59 @@
-From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
+From: "nikolaizombie1" <fabio.matos999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waytrogen: 0.7.1 -> 0.7.2
-Date: Sun, 09 Mar 2025 15:59:13 +0000
-Message-ID: <388462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waytrogen: 0.7.1 -> 0.7.2
+Date: Sun, 09 Mar 2025 15:59:14 +0000
+Message-ID: <388462.patch.2e49cf12606f@nixpkgs.nixlore.dev>
+In-Reply-To: <388462@nixpkgs.nixlore.dev>
+References: <388462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388462/commits/2e49cf12606fb8b63e6517c620ff0aa684696d2e
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/waytrogen/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388462
-base-commit: 4e651defeb9525ca6f62bb317a10863584f7700f
+diff --git a/pkgs/by-name/wa/waytrogen/package.nix b/pkgs/by-name/wa/waytrogen/package.nix
+index 8bb6148490e3..95b9ca9752e5 100644
+--- a/pkgs/by-name/wa/waytrogen/package.nix
++++ b/pkgs/by-name/wa/waytrogen/package.nix
+@@ -13,24 +13,25 @@
+   rustc,
+   sqlite,
+   openssl,
++  desktop-file-utils,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "waytrogen";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nikolaizombie1";
+     repo = "waytrogen";
+     tag = version;
+-    hash = "sha256-Y83l6GKuaH+976MTOo03saVBh6gDegxyo3WRsRA+iQI=";
++    hash = "sha256-OO7HHmTa5qH0lFl+ZnsJMo4MxQCRnKn7kkO2BOGt8PA=";
+   };
+ 
+   useFetchCargoVendor = true;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-t3bDgY1Jtc/lE3WOnmti12shwsmSX3HhGBtYjesQ7hk=";
++    hash = "sha256-S+JW6OvmB9vj9cR9/qnw5EIECjpD8JPhxfgwDEEtlC0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -41,6 +42,7 @@ stdenv.mkDerivation rec {
+     rustPlatform.cargoSetupHook
+     cargo
+     rustc
++    desktop-file-utils
+   ];
+ 
+   buildInputs = [

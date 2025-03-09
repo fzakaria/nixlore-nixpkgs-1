@@ -1,47 +1,100 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "addy419" <addy419@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: fix darwin build
-Date: Sun, 09 Mar 2025 22:30:50 +0000
-Message-ID: <388547.patch.4849b38853f5@nixpkgs.nixlore.dev>
-In-Reply-To: <388547@nixpkgs.nixlore.dev>
-References: <388547@nixpkgs.nixlore.dev>
+Subject: ROCmPackages.hipfort : hipconfig not found
+Date: Sun, 09 Mar 2025 22:31:10 +0000
+Message-ID: <388548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388547/commits/4849b38853f554d05f9bee44361b407a05af28e4
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388548
+X-GitHub-Login: addy419
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream switched to APFS for dmg package.
+### Nixpkgs version
 
-Fixes #388526
+- Stable (24.11)
 
-Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+### Describe the bug
+
+Hi, I am facing an issue where `hipfc` is unable to see `hipconfig` in `/opt/rocm/hip/bin`. Here's the terminal output:
+
+```sh
+~ ➜ ls /opt/rocm/hip/bin
+clinfo  hipcc.bin                  hipcc.pl   hipconfig.bin  hipdemangleatp  hipvars.pm             rocminfo  roc-obj-extract
+hipcc   hipcc_cmake_linker_helper  hipconfig  hipconfig.pl   hipfc           rocm_agent_enumerator  roc-obj   roc-obj-ls
+
+~ ➜ /opt/rocm/hip/bin/hipfc fortran.f90
+ERROR: hipconfig not found at /opt/rocm/bin/hipconfig
+       Please install ROCm hip
+```
+
+And my config:
+```nix
+  # HIP
+  systemd.tmpfiles.rules =
+  let rocmEnv = pkgs.symlinkJoin {
+      name = "rocm-combined";
+      paths = with pkgs.rocmPackages; [
+        clr
+        hipfort
+      ];
+    };
+      in [
+    "L+    /opt/rocm/hip   -    -    -     -    ${rocmEnv}"
+  ];
+```
+
+### Steps to reproduce
+
+Try to compile something with hipcc or hipfc
+
+### Expected behaviour
+
+ROCm is found and compilation proceeds
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.16, NixOS, 24.11 (Vicuna), 24.11.20250221.11415c7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/sbjlznsffq2hi8d44cjwk2mkw0pxy471-source`
+
+### Notify maintainers
+
+@Madouura @Flakebi @mschwaig 
 ---
- pkgs/by-name/ob/obsidian/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
-index 56fbc1cfe209..beae1bf30a37 100644
---- a/pkgs/by-name/ob/obsidian/package.nix
-+++ b/pkgs/by-name/ob/obsidian/package.nix
-@@ -7,8 +7,7 @@
-   makeDesktopItem,
-   imagemagick,
-   writeScript,
--  undmg,
--  unzip,
-+  _7zz,
-   commandLineArgs ? "",
- }:
- let
-@@ -118,8 +117,7 @@ let
-     sourceRoot = "${appname}.app";
-     nativeBuildInputs = [
-       makeWrapper
--      undmg
--      unzip
-+      _7zz
-     ];
-     installPhase = ''
-       runHook preInstall
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388548

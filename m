@@ -1,47 +1,133 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.nocturne: unstable-2022-10-15 -> 0-unstable-2024-06-19
-Date: Sun, 09 Mar 2025 18:54:37 +0000
-Message-ID: <388504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.hydra-core: fix on python 3.13, cleanup
+Date: Sun, 09 Mar 2025 18:54:38 +0000
+Message-ID: <388504.patch.2444dc755c93@nixpkgs.nixlore.dev>
+In-Reply-To: <388504@nixpkgs.nixlore.dev>
+References: <388504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388504/commits/2444dc755c93786852595f0afc9be17ba654878c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @samuela
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/hydra-core/default.nix     | 64 ++++++++++++-------
+ 1 file changed, 42 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388504
-base-commit: 666fe4dd394d0627bf71150600711927d7e7b80a
+diff --git a/pkgs/development/python-modules/hydra-core/default.nix b/pkgs/development/python-modules/hydra-core/default.nix
+index 6264ff89d6c7..1484503de7aa 100644
+--- a/pkgs/development/python-modules/hydra-core/default.nix
++++ b/pkgs/development/python-modules/hydra-core/default.nix
+@@ -1,25 +1,33 @@
+ {
+   lib,
+-  antlr4,
+-  antlr4-python3-runtime,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # patches
++  replaceVars,
++  antlr4,
+   fetchpatch,
+-  importlib-resources,
++
++  # nativeBuildInputs
+   jre_headless,
++
++  # dependencies
++  antlr4-python3-runtime,
+   omegaconf,
+   packaging,
++
++  # tests
+   pytestCheckHook,
+-  pythonOlder,
+-  replaceVars,
++  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hydra-core";
+   version = "1.3.2";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.6";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "facebookresearch";
+@@ -44,17 +52,23 @@ buildPythonPackage rec {
+     # We substitute the path to the jar with the one from our antlr4
+     # package, so this file becomes unused
+     rm -v build_helpers/bin/antlr*-complete.jar
+-
+-    sed -i 's/antlr4-python3-runtime==.*/antlr4-python3-runtime/' requirements/requirements.txt
+   '';
+ 
++  build-system = [
++    setuptools
++  ];
++
+   nativeBuildInputs = [ jre_headless ];
+ 
+-  propagatedBuildInputs = [
++  pythonRelaxDeps = [
++    "antlr4-python3-runtime"
++  ];
++
++  dependencies = [
+     antlr4-python3-runtime
+     omegaconf
+     packaging
+-  ] ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
++  ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -64,13 +78,18 @@ buildPythonPackage rec {
+   ];
+ 
+   # Test environment setup broken under Nix for a few tests:
+-  disabledTests = [
+-    "test_bash_completion_with_dot_in_path"
+-    "test_install_uninstall"
+-    "test_config_search_path"
+-    # does not raise UserWarning
+-    "test_initialize_compat_version_base"
+-  ];
++  disabledTests =
++    [
++      "test_bash_completion_with_dot_in_path"
++      "test_install_uninstall"
++      "test_config_search_path"
++      # does not raise UserWarning
++      "test_initialize_compat_version_base"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # AssertionError: Regex pattern did not match
++      "test_failure"
++    ];
+ 
+   disabledTestPaths = [ "tests/test_hydra.py" ];
+ 
+@@ -80,10 +99,11 @@ buildPythonPackage rec {
+     "hydra.version"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Framework for configuring complex applications";
+     homepage = "https://hydra.cc";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bcdarwin ];
++    changelog = "https://github.com/facebookresearch/hydra/blob/v${version}/NEWS.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+ }

@@ -1,22 +1,30 @@
-From: "bakhtiyarneyman" <bakhtiyarneyman@users.noreply.github.com>
+From: "ushitora-anqou" <ushitora-anqou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Split zfs-import-* services into import and key load
-Date: Sun, 09 Mar 2025 03:17:52 +0000
-Message-ID: <388354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tailscale: 1.80.2 -> 1.80.3
+Date: Sun, 09 Mar 2025 03:19:18 +0000
+Message-ID: <388350.c2708648073@nixpkgs.nixlore.dev>
+In-Reply-To: <388350@nixpkgs.nixlore.dev>
+References: <388350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388354
-X-GitHub-Login: bakhtiyarneyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388350#issuecomment-2708648073
+X-GitHub-Login: ushitora-anqou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even the mighty @ElvishJerricco is [forced to hack things](https://github.com/ElvishJerricco/stage1-tpm-tailscale/blob/main/filesystems.nix) to implement TPM-based unlocking:
-- He disables the stock import service (which also unlocks), and essentially
-- Creates two in its place: 
-  - One to import the data set with a ZVol. 
-  - One to load the keys.
+## `nixpkgs-review` result
 
-`"/fstab".contents` voodoo magic decrypts the LUKS file system on the ZVol in the interim.  Seems like it would be easier if the original monolith were split into two: `zfs-import-POOL` and `zfs-load-keys-for-POOL`. Then the user would be able to plug in between the two as opposed to redefining them. I don't see any costs to this, please let me know if I missed something.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388350`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/388354
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper
+- trayscale

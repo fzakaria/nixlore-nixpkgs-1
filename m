@@ -1,70 +1,15 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typora: 1.9.3 -> 1.10.8
-Date: Sun, 09 Mar 2025 11:43:36 +0000
-Message-ID: <388417.patch.d7b7026c4956@nixpkgs.nixlore.dev>
-In-Reply-To: <388417@nixpkgs.nixlore.dev>
-References: <388417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goperf: 0-unstable-2025-02-14 -> 0-unstable-2025-03-05
+Date: Sun, 09 Mar 2025 11:45:41 +0000
+Message-ID: <388156.merged.1741520741@nixpkgs.nixlore.dev>
+In-Reply-To: <388156@nixpkgs.nixlore.dev>
+References: <388156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388417/commits/d7b7026c4956969a8e08dbc2e518a6a1c5ba8c21
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388156
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typora/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ty/typora/package.nix b/pkgs/by-name/ty/typora/package.nix
-index c0d60b0061b1..d7e4ba177195 100644
---- a/pkgs/by-name/ty/typora/package.nix
-+++ b/pkgs/by-name/ty/typora/package.nix
-@@ -22,10 +22,10 @@
- 
- let
-   pname = "typora";
--  version = "1.9.3";
-+  version = "1.10.8";
-   src = fetchurl {
-     url = "https://download.typora.io/linux/typora_${version}_amd64.deb";
--    hash = "sha256-3rR/CvFFjRPkz27mm1Wt5hwgRUnLL7lpLFKA2moILx8=";
-+    hash = "sha256-7auxTtdVafvM2fIpQVvEey1Q6eLVG3mLdjdZXcqSE/Q=";
-   };
- 
-   typoraBase = stdenv.mkDerivation {
-@@ -38,9 +38,11 @@ let
- 
-     installPhase = ''
-       runHook preInstall
-+
-       mkdir -p $out/bin $out/share
-       mv usr/share $out
-       ln -s $out/share/typora/Typora $out/bin/Typora
-+
-       runHook postInstall
-     '';
-   };
-@@ -119,17 +121,19 @@ stdenv.mkDerivation {
- 
-   installPhase = ''
-     runHook preInstall
-+
-     mkdir -p $out/bin
-     ln -s ${launchScript} $out/bin/typora
-     ln -s ${typoraBase}/share/ $out
-+
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Markdown editor, a markdown reader";
-     homepage = "https://typora.io/";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ npulidomateo ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ npulidomateo ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "typora";
-   };
+Merged into master as 6bec087c9286b5bc64647620b9ea166c98e79fa1.

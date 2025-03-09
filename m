@@ -1,27 +1,37 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bpfilter: init at 0.2.1
-Date: Sun, 09 Mar 2025 10:37:37 +0000
-Message-ID: <388342.rc1986286930@nixpkgs.nixlore.dev>
-In-Reply-To: <388342.patch.1134f5c92be0@nixpkgs.nixlore.dev>
-References: <388342@nixpkgs.nixlore.dev> <388342.patch.1134f5c92be0@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 10:38:24 +0000
+Message-ID: <388342.c2708789493@nixpkgs.nixlore.dev>
+In-Reply-To: <388342@nixpkgs.nixlore.dev>
+References: <388342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388342#discussion_r1986286930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388342#issuecomment-2708789493
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bp/bpfilter/package.nix b/pkgs/by-name/bp/bpfilter/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    substituteInPlace $lib/lib/pkgconfig/bpfilter.pc --replace-fail \''${prefix}/ ""
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "BPF-based packet filtering framework";
-> +    homepage = "https://github.com/facebook/bpfilter";
+## `nixpkgs-review` result
 
-I just noticed that there is <https://bpfilter.io/>. Do you think it might be a better choice for the homepage?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388342`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- bpfilter
+- bpfilter.dev
+- bpfilter.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- bpfilter
+- bpfilter.dev
+- bpfilter.lib

@@ -1,41 +1,19 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.scDDboost: fix build
-Date: Sun, 09 Mar 2025 20:25:24 +0000
-Message-ID: <388523.patch.d4dc93d483d2@nixpkgs.nixlore.dev>
-In-Reply-To: <388523@nixpkgs.nixlore.dev>
-References: <388523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dub: 1.38.1 -> 1.39.0
+Date: Sun, 09 Mar 2025 20:27:53 +0000
+Message-ID: <388200.r2669515834@nixpkgs.nixlore.dev>
+In-Reply-To: <388200@nixpkgs.nixlore.dev>
+References: <388200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388523/commits/d4dc93d483d25fea363d90b224c3c50538f8e151
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388200#pullrequestreview-2669515834
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 890112c4d635..4d5b3d7c4714 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1139,6 +1139,18 @@ let
-       ];
-     });
- 
-+    scDDboost = old.scDDboost.overrideAttrs (attrs: {
-+      postPatch = ''
-+        # https://code.bioconductor.org/browse/scDDboost/commit/f704a727c906075a2e271e9e2db93cf31e3822f5
-+        substituteInPlace "DESCRIPTION" \
-+          --replace-fail "c++11" "c++14"
-+        # https://code.bioconductor.org/browse/scDDboost/commit/74d46e266957b38fe77185fa3ce683f891706538
-+        substituteInPlace "src/Makevars" \
-+          --replace-fail "#CXX_STD = CXX11" "CXX_STD = CXX14"
-+      '';
-+    });
-+
-+
-     sf = old.sf.overrideAttrs (attrs: {
-       configureFlags = [
-         "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

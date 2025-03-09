@@ -1,36 +1,29 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ventoy: add johnrtitor as maintainer
-Date: Sun, 09 Mar 2025 18:35:46 +0000
-Message-ID: <388500.patch.388c49fb4600@nixpkgs.nixlore.dev>
-In-Reply-To: <388500@nixpkgs.nixlore.dev>
-References: <388500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamrip: 2.0.5 -> 2.0.5-unstable-2025-01-05
+Date: Sun, 09 Mar 2025 18:36:27 +0000
+Message-ID: <388446.rc1986389942@nixpkgs.nixlore.dev>
+In-Reply-To: <388446.patch.923c36a9dff0@nixpkgs.nixlore.dev>
+References: <388446@nixpkgs.nixlore.dev> <388446.patch.923c36a9dff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388500/commits/388c49fb46009d3146844cb721dd92f6121ead06
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388446#discussion_r1986389942
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me adopt this, will try to maintain this in my free time :)
+> diff --git a/pkgs/by-name/st/streamrip/package.nix b/pkgs/by-name/st/streamrip/package.nix
+> @@ -2,10 +2,8 @@
+> [...]
+>    fetchFromGitHub,
+> -
+>    ffmpeg,
+>  }:
+> -
+>  python3Packages.buildPythonApplication rec {
+>    pname = "streamrip";
+>    version = "2.0.5";
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
----
- pkgs/by-name/ve/ventoy/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Update the version according to https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning.
 
-diff --git a/pkgs/by-name/ve/ventoy/package.nix b/pkgs/by-name/ve/ventoy/package.nix
-index bbfaeaf2b0e4..af5c8f3f95c6 100644
---- a/pkgs/by-name/ve/ventoy/package.nix
-+++ b/pkgs/by-name/ve/ventoy/package.nix
-@@ -215,7 +215,9 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://www.ventoy.net/doc_news.html";
-     license = lib.licenses.gpl3Plus;
-     mainProgram = "ventoy";
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [
-+      johnrtitor
-+    ];
-     platforms = [
-       "x86_64-linux"
-       "i686-linux"
+Should be `2.0.5-unstable-2025-01-05`.

@@ -1,62 +1,51 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4-layer-shell: 1.0.4 -> 1.1.0
-Date: Sun, 09 Mar 2025 03:15:31 +0000
-Message-ID: <388345.c2708646819@nixpkgs.nixlore.dev>
-In-Reply-To: <388345@nixpkgs.nixlore.dev>
-References: <388345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zitadel: 2.58.3 -> 2.71.1
+Date: Sun, 09 Mar 2025 03:15:52 +0000
+Message-ID: <388353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388345#issuecomment-2708646819
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388353
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Just a boring update. I've tested this on 24.11 and didn't notice any breakage.
+I don't think there's anything interesting in the updates really, but with the plethora of minor version bumps it may have brought some features?
 
-## `nixpkgs-review` result
+I also added some version tags to the intermediate build steps.
+If it wasn't for the mess of five different build steps intertwined I would've converted to the *finalAttrs* pattern to make it easier to override, but given that it's half go and half npm with five different hashes I gave up.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 388345`
-
-Logs: https://github.com/donovanglover/nixpkgs-review-gha/actions/runs/13743922292
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- ags
-- astal.astal4
-- dynisland
-- gtk4-layer-shell
-- gtk4-layer-shell.dev
-- gtk4-layer-shell.devdoc
-- mixxc
-- mixxc.man
-- swayosd
-- syshud
-- sysmenu
-- syspower
-- walker
-- wleave
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- ags
-- astal.astal4
-- dynisland
-- gtk4-layer-shell
-- gtk4-layer-shell.dev
-- gtk4-layer-shell.devdoc
-- mixxc
-- mixxc.man
-- swayosd
-- syshud
-- sysmenu
-- syspower
-- walker
-- wleave
+GitHub: https://github.com/NixOS/nixpkgs/pull/388353
+base-commit: 67df6667f0c928f2f85b835216a134fd8ba38fd9

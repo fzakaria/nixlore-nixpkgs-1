@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils-noprefix: 0.0.29 -> 0.0.30
-Date: Sun, 09 Mar 2025 09:52:14 +0000
-Message-ID: <388406.patch.a69e75728098@nixpkgs.nixlore.dev>
-In-Reply-To: <388406@nixpkgs.nixlore.dev>
-References: <388406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.45.2 -> 0.45.3
+Date: Sun, 09 Mar 2025 10:02:47 +0000
+Message-ID: <388401.c2708774451@nixpkgs.nixlore.dev>
+In-Reply-To: <388401@nixpkgs.nixlore.dev>
+References: <388401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388406/commits/a69e75728098c825506aea10381f7deaaa29ade3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388401#issuecomment-2708774451
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-coreutils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 7c58c01e568d..a1b4da96fa90 100644
---- a/pkgs/by-name/uu/uutils-coreutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -14,19 +14,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "uutils-coreutils";
--  version = "0.0.29";
-+  version = "0.0.30";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     tag = version;
--    hash = "sha256-B6lz75uxROo7npiZNCdTt0NCxVvsaIgtWnuGOKevDQQ=";
-+    hash = "sha256-OZ9AsCJmQmn271OzEmqSZtt1OPn7zHTScQiiqvPhqB0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
-     name = "uutils-coreutils-${version}";
--    hash = "sha256-Z5A1Tyf7SbvIBVGG3YPxh4q/SLU+yNlVv2jBRNumNwM=";
-+    hash = "sha256-DsVLp2Y15k+KQI7S6A4hylOhJN016MEdEWx9VQIQEgQ=";
-   };
- 
-   nativeBuildInputs = [
+I would just be very careful with selecting the correct versions of all dependencies. Since Anytype is in the middle of a backwards-incompatible underlying store implementation replacement, selecting the wrong versions here could have unfortunate consequences. That is why I refrained from updating the Anytype version as of now. I am waiting for the full 0.46.0 release. Consider this just as a word of caution that we need to be sure the versions are correct.

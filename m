@@ -1,27 +1,20 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsmixer: init at 0.5.5
-Date: Sun, 09 Mar 2025 09:46:26 +0000
-Message-ID: <388391.rc1986268552@nixpkgs.nixlore.dev>
-In-Reply-To: <388391.patch.f4d30027df04@nixpkgs.nixlore.dev>
-References: <388391@nixpkgs.nixlore.dev> <388391.patch.f4d30027df04@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] grass: 8.4.0 -> 8.4.1
+Date: Sun, 09 Mar 2025 09:47:25 +0000
+Message-ID: <388405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388391#discussion_r1986268552
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388405
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rsmixer/package.nix b/pkgs/by-name/rs/rsmixer/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  pkg-config,
-> +  makeBinaryWrapper,
-> +  libpulseaudio,
-> +}:
-> +let
-> +  pname = "rsmixer";
+Bot-based backport to `release-24.11`, triggered by a label in #384841.
 
-It builds successfully but I couldn't really use it for anything other than listing audio sources. Trying to change volume or the default output is ignored. The program also hangs when I try to exit with `q`.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388405
+base-commit: ebcd631c3e5fb0c7f44eab9c8a6cca9f89617f76

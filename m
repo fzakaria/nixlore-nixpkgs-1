@@ -1,19 +1,29 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: fix database leak when serving media
-Date: Sun, 09 Mar 2025 15:45:19 +0000
-Message-ID: <386167.c2708924042@nixpkgs.nixlore.dev>
-In-Reply-To: <386167@nixpkgs.nixlore.dev>
-References: <386167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
+Date: Sun, 09 Mar 2025 16:33:59 +0000
+Message-ID: <386513.rc1986365090@nixpkgs.nixlore.dev>
+In-Reply-To: <386513.patch.bb76d746322a@nixpkgs.nixlore.dev>
+References: <386513@nixpkgs.nixlore.dev> <386513.patch.bb76d746322a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386167#issuecomment-2708924042
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r1986365090
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module now contains a warning and uses `system.stateVersion` to check if it should change `MEDIA_ROOT` or not. The `MEDIA_ROOT` `StateDirectory` is now only created if it's left at default. So if someone has different preferences it will not create the `StateDirectory` for `MEDIA_ROOT`.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1272,54 +1250,39 @@ when a package may need many items disabled to run the test suite.
+> [...]
+>  }
+>  ```
+>  
+> -This is especially useful when tests need to be conditionally disabled,
+> -for example:
+> +`pytestCheckHook` recognizes the following attributes/variables to include/whitelist tests and to exclude/blacklist tests:
+> +
+> +- `enabledTestPaths` and `disabledTestPath`: to specify path globs (files or directories) or test items.
 
-Both the newest NixOS and NixOS 24.11 are now tested.
-
-I forgot to ping the actual maintainer of this module when I opened the PR, sorry for that @jvanbruegge. I'd appreciate your input!
+```suggestion
+- `enabledTestPaths` and `disabledTestPaths`: to specify path globs (files or directories) or test items.
+```

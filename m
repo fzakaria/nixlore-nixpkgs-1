@@ -1,146 +1,51 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm.fetchDeps: ignore packageManager field in package.json
-Date: Sun, 09 Mar 2025 08:43:47 +0000
-Message-ID: <388252.c2708739490@nixpkgs.nixlore.dev>
-In-Reply-To: <388252@nixpkgs.nixlore.dev>
-References: <388252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsmixer: init at 0.5.5
+Date: Sun, 09 Mar 2025 08:46:42 +0000
+Message-ID: <388391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388252#issuecomment-2708739490
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388391
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+rsmixer is a TUI PulseAudio volume mixer.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Homepage: https://github.com/jantap/rsmixer
 
-Command: `nixpkgs-review pr 388252 --skip-package backrest --skip-package shadcn --skip-package follow  --skip-package documenso --skip-package wrangler --skip-package typespec`
+Supersedes #131520
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- froide
-- froide.dist
-- python312Packages.froide
-- python312Packages.froide.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 112 packages built:
-
-- aonsoku
-- apache-answer
-- artalk
-- astro-language-server
-- authelia
-- autobrr
-- autoprefixer
-- bash-language-server
-- bumpp
-- cdxgen
-- clash-verge-rev
-- concurrently
-- daed
-- deltachat-desktop
-- en-croissant
-- equibop
-- equicord
-- flood
-- geph.gui
-- ghostfolio
-- gitbutler
-- gitify
-- goofcord
-- gui-for-clash
-- gui-for-singbox
-- heroic
-- heroic-unwrapped
-- hoarder
-- homebox
-- homer
-- it-tools
-- jellyseerr
-- legcord
-- lemmy-ui
-- metacubexd
-- misskey
-- modrinth-app
-- modrinth-app-unwrapped
-- moonfire-nvr
-- moonlight
-- n8n
-- ni
-- ocis
-- overlayed
-- parca
-- pds
-- pgrok
-- pgrok.server
-- pingvin-share.backend
-- piped
-- podman-desktop
-- porn-vault
-- postcss-cli
-- pot
-- prisma
-- private-gpt
-- private-gpt.dist
-- python312Packages.django-filingcabinet
-- python312Packages.django-filingcabinet.dist
-- python313Packages.django-filingcabinet
-- python313Packages.django-filingcabinet.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.gradio
-- python313Packages.gradio-client
-- python313Packages.gradio-client.dist
-- python313Packages.gradio-pdf
-- python313Packages.gradio-pdf.dist
-- python313Packages.gradio.dist
-- readest
-- renovate
-- rmfakecloud
-- rquickshare
-- rquickshare-legacy
-- rsshub
-- siyuan
-- sketchybar-app-font
-- slimevr
-- stylelint-lsp
-- surrealist
-- synchrony
-- syncyomi
-- tabby-agent
-- tailwindcss-language-server
-- taler-challenger
-- taler-merchant
-- taler-sync
-- taler-wallet-core
-- taze
-- teleport (teleport_16)
-- teleport.client (teleport_16.client)
-- teleport_17
-- teleport_17.client
-- vencord
-- vencord-web-extension
-- vesktop
-- vikunja
-- voicevox
-- vtsls
-- wealthfolio
-- webcord-vencord
-- youtube-music
-- zammad
-- zenn-cli
-- zigbee2mqtt_2
-- zipline
-
-Skipped packages are known for failing on master.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388391
+base-commit: 4e651defeb9525ca6f62bb317a10863584f7700f

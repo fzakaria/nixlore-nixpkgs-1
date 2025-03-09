@@ -1,49 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mairix: switch to GitHub, unbreak on GCC 14
-Date: Sun, 09 Mar 2025 23:01:35 +0000
-Message-ID: <388550.c2709117309@nixpkgs.nixlore.dev>
-In-Reply-To: <388550@nixpkgs.nixlore.dev>
-References: <388550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: unbreak cross compilation
+Date: Sun, 09 Mar 2025 23:02:12 +0000
+Message-ID: <388297.merged.1741561332@nixpkgs.nixlore.dev>
+In-Reply-To: <388297@nixpkgs.nixlore.dev>
+References: <388297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388550#issuecomment-2709117309
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388297
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 388550`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13753365518
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mairix
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mairix
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mairix
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mairix
+Merged into staging as d435aedd7fa4783b0827e7cc8ca14b4eff759c7e.

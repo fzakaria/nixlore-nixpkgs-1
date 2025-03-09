@@ -1,59 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.simplekv: fix inputs
-Date: Sun, 09 Mar 2025 12:27:58 +0000
-Message-ID: <388393.c2708832252@nixpkgs.nixlore.dev>
-In-Reply-To: <388393@nixpkgs.nixlore.dev>
-References: <388393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pydal: 20250215.2 -> 20250228.1
+Date: Sun, 09 Mar 2025 12:29:09 +0000
+Message-ID: <388327.r2669413902@nixpkgs.nixlore.dev>
+In-Reply-To: <388327@nixpkgs.nixlore.dev>
+References: <388327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388393#issuecomment-2708832252
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388327#pullrequestreview-2669413902
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388393`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.simplekv
-- python312Packages.simplekv.dist
-- python313Packages.simplekv
-- python313Packages.simplekv.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.simplekv
-- python312Packages.simplekv.dist
-- python313Packages.simplekv
-- python313Packages.simplekv.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.simplekv
-- python312Packages.simplekv.dist
-- python313Packages.simplekv
-- python313Packages.simplekv.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.simplekv
-- python312Packages.simplekv.dist
-- python313Packages.simplekv
-- python313Packages.simplekv.dist
+changelog: https://github.com/web2py/pydal/compare/v20250215.2...v20250228.1

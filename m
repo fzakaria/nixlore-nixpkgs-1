@@ -1,45 +1,100 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ums: 10.12.0 -> 13.2.1
-Date: Sun, 09 Mar 2025 13:57:52 +0000
-Message-ID: <388436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ums: 10.12.0 -> 13.2.1
+Date: Sun, 09 Mar 2025 13:57:53 +0000
+Message-ID: <388436.patch.49cb60c0d66d@nixpkgs.nixlore.dev>
+In-Reply-To: <388436@nixpkgs.nixlore.dev>
+References: <388436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388436/commits/49cb60c0d66d6a8b9cc5d50103ff52b62880a84e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/um/ums/package.nix | 49 +++++++++++++++++----------------
+ 1 file changed, 26 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388436
-base-commit: 390cd3b868b25e9456ae9bf8e9c82a06e0500f28
+diff --git a/pkgs/by-name/um/ums/package.nix b/pkgs/by-name/um/ums/package.nix
+index 43a52adbab86..1fcda5dae0b2 100644
+--- a/pkgs/by-name/um/ums/package.nix
++++ b/pkgs/by-name/um/ums/package.nix
+@@ -5,51 +5,54 @@
+   makeWrapper,
+   libzen,
+   libmediainfo,
+-  jre8,
++  jdk17,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ums";
+-  version = "10.12.0";
++  version = "13.2.1";
+ 
+   src =
+-    {
+-      i686-linux = fetchurl {
+-        url =
+-          "mirror://sourceforge/project/unimediaserver/${version}/"
+-          + lib.toUpper "${pname}-${version}"
+-          + "-x86.tgz";
+-        sha256 = "0j3d5zcwwswlcr2vicmvnnr7n8cg3q46svz0mbmga4j3da4473i6";
++    let
++      selectSystem =
++        attrs:
++        attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++      arch = selectSystem {
++        x86_64-linux = "x86_64";
++        aarch64-linux = "arm64";
+       };
+-      x86_64-linux = fetchurl {
+-        url =
+-          "mirror://sourceforge/project/unimediaserver/${version}/"
+-          + lib.toUpper "${pname}-${version}"
+-          + "-x86_64.tgz";
+-        sha256 = "06f96vkf593aasyfw458fa4x3rnai2k83vpgzc83hlwr0rw70qfn";
++    in
++    fetchurl {
++      url = "mirror://sourceforge/project/unimediaserver/${version}/UMS-${version}-${arch}.tgz";
++      hash = selectSystem {
++        x86_64-linux = "sha256-MGi5S0jA9WVh7PuNei5hInUVZLcypJu8izwWJpDi42s=";
++        aarch64-linux = "sha256-9x1M1rZxwg65RdMmxQ2geeF0yXrukQ3dQPXKfQ2GRIw=";
+       };
+-    }
+-    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++    };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+-    cp -a . $out/
++    runHook preInstall
++
++    cp -a . $out
+     mkdir $out/bin
+     mv $out/documentation /$out/doc
+ 
+     # ums >= 9.0.0 ships its own JRE in the package. if we remove it, the `UMS.sh`
+     # script will correctly fall back to the JRE specified by JAVA_HOME
+-    rm -rf $out/jre8
++    rm -rf $out/jre17
+ 
+-    makeWrapper "$out/UMS.sh" "$out/bin/ums" \
+-      --prefix LD_LIBRARY_PATH ":" "${
++    makeWrapper $out/UMS.sh $out/bin/ums \
++      --prefix LD_LIBRARY_PATH : ${
+         lib.makeLibraryPath [
+           libzen
+           libmediainfo
+         ]
+-      }" \
+-      --set JAVA_HOME "${jre8}"
++      } \
++      --set JAVA_HOME ${jdk17}
++
++    runHook postInstall
+   '';
+ 
+   meta = {

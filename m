@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gphoto2: Add option for group name
-Date: Sat, 08 Mar 2025 22:04:34 +0000
-Message-ID: <296832.rc1986163459@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 08:22:14 +0000
+Message-ID: <296832.rc1986249596@nixpkgs.nixlore.dev>
 In-Reply-To: <296832.rc1986152508@nixpkgs.nixlore.dev>
 References: <296832@nixpkgs.nixlore.dev> <296832.rc1986152508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296832#discussion_r1986163459
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296832#discussion_r1986249596
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  inherit (nixos { }) config;
 > +  group = config.programs.gphoto2.group or "camera";
 
-> If the user sets programs.gphoto2.group = "foo", then the gphoto2 group will be "foo".
-
-Have you tested it?
+If you have some information, why not share it? I tried testing it, and first my entire computer crashed, and then there seems to be some unrelated issue with systemd on master.

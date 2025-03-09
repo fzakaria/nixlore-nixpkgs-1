@@ -1,35 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oscmix: init at 0-unstable-2025-06-01
-Date: Sun, 09 Mar 2025 02:35:25 +0000
-Message-ID: <380677.c2708632483@nixpkgs.nixlore.dev>
-In-Reply-To: <380677@nixpkgs.nixlore.dev>
-References: <380677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/beszel: init
+Date: Sun, 09 Mar 2025 08:24:41 +0000
+Message-ID: <380731.r2669346974@nixpkgs.nixlore.dev>
+In-Reply-To: <380731@nixpkgs.nixlore.dev>
+References: <380731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380677#issuecomment-2708632483
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#pullrequestreview-2669346974
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380677`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- oscmix
-- oscmix.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- oscmix
-- oscmix.man
+Reviewed-by: arunoruto <arunoruto@users.noreply.github.com>

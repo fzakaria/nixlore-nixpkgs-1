@@ -1,33 +1,23 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "i11010520" <i11010520@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma-fe: 3.11.0 -> 3.15.0
-Date: Sun, 09 Mar 2025 02:09:45 +0000
-Message-ID: <388343.c2708622882@nixpkgs.nixlore.dev>
-In-Reply-To: <388343@nixpkgs.nixlore.dev>
-References: <388343@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kitty
+Date: Sun, 09 Mar 2025 02:12:31 +0000
+Message-ID: <388238.c2708623982@nixpkgs.nixlore.dev>
+In-Reply-To: <388238@nixpkgs.nixlore.dev>
+References: <388238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388343#issuecomment-2708622882
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388238#issuecomment-2708623982
+X-GitHub-Login: i11010520
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hey [@i11010520](https://github.com/i11010520)
+> 
+> I also ran into a build issue for kitty but on nix-darwin.
+> 
+> I found a way to move past the kitty build error as described on [#388020](https://github.com/NixOS/nixpkgs/issues/388020) comment [#388020 (comment)](https://github.com/NixOS/nixpkgs/issues/388020#issuecomment-2708432623)
+> 
+> I am unsure if this is the expected behavior of a package build.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388343`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- akkoma-frontends.akkoma-fe
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- akkoma-frontends.akkoma-fe
+It was ok several weeks ago.

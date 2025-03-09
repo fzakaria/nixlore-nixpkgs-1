@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update-nix-fetchgit: patch for GHC >= 9.8
-Date: Sun, 09 Mar 2025 15:20:12 +0000
-Message-ID: <387909.c2708911486@nixpkgs.nixlore.dev>
-In-Reply-To: <387909@nixpkgs.nixlore.dev>
-References: <387909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-{beta,devedition}-unwrapped: 135.0b9 -> 137.0b2
+Date: Sun, 09 Mar 2025 15:21:53 +0000
+Message-ID: <387931.merged.1741533713@nixpkgs.nixlore.dev>
+In-Reply-To: <387931@nixpkgs.nixlore.dev>
+References: <387931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387909#issuecomment-2708911486
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387931
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thx
+Merged into master as d73069e8dbced248ed13da67a91fdd45e294fa97.

@@ -1,47 +1,63 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pass-secret-service: unstable-2022-07-18 -> 0-unstable-2023-12-16
-Date: Sun, 09 Mar 2025 21:07:27 +0000
-Message-ID: <388531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pass-secret-service: unstable-2022-07-18 -> 0-unstable-2023-12-16
+Date: Sun, 09 Mar 2025 21:07:28 +0000
+Message-ID: <388531.patch.97013e6c0a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <388531@nixpkgs.nixlore.dev>
+References: <388531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388531/commits/97013e6c0a7fa89645361830dfa4f81b7a781c79
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #384583
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/pass-secret-service/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388531
-base-commit: 1f8c4142b34fbd831b8f0f1196fd5db4a398c062
+diff --git a/pkgs/by-name/pa/pass-secret-service/package.nix b/pkgs/by-name/pa/pass-secret-service/package.nix
+index 6d86978faba4..a722b48c516d 100644
+--- a/pkgs/by-name/pa/pass-secret-service/package.nix
++++ b/pkgs/by-name/pa/pass-secret-service/package.nix
+@@ -6,20 +6,21 @@
+   gnupg,
+   coreutils,
+   nixosTests,
++  nix-update-script,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication {
+   pname = "pass-secret-service";
+   # PyPI has old alpha version. Since then the project has switched from using a
+   # seemingly abandoned D-Bus package pydbus and started using maintained
+   # dbus-next. So let's use latest from GitHub.
+-  version = "unstable-2022-07-18";
++  version = "0-unstable-2023-12-16";
+ 
+   src = fetchFromGitHub {
+     owner = "mdellweg";
+     repo = "pass_secret_service";
+-    rev = "fadc09be718ae1e507eeb8719f3a2ea23edb6d7a";
+-    hash = "sha256-lrNU5bkG4/fMu5rDywfiI8vNHyBsMf/fiWIeEHug03c=";
++    rev = "6335c85d9a790a6472e3de6eff87a15208caa5dc";
++    hash = "sha256-SSmI3HJCUWuwFXCu3Zg66X18POlzp3ADRj7HeE8GRio=";
+   };
+ 
+   # Need to specify session.conf file for tests because it won't be found under
+@@ -65,7 +66,12 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   checkTarget = "test";
+ 
+-  passthru.tests.pass-secret-service = nixosTests.pass-secret-service;
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [ "--version=branch" ];
++    };
++    tests.pass-secret-service = nixosTests.pass-secret-service;
++  };
+ 
+   meta = {
+     description = "Libsecret D-Bus API with pass as the backend";

@@ -1,15 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgedit-gfls: 0.2.1 -> 0.3.0
-Date: Sun, 09 Mar 2025 01:28:01 +0000
-Message-ID: <388337.c2708605947@nixpkgs.nixlore.dev>
-In-Reply-To: <388337@nixpkgs.nixlore.dev>
-References: <388337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nodriver: 0.39 -> 0.40
+Date: Sun, 09 Mar 2025 01:32:27 +0000
+Message-ID: <388307.c2708607785@nixpkgs.nixlore.dev>
+In-Reply-To: <388307@nixpkgs.nixlore.dev>
+References: <388307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388337#issuecomment-2708605947
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388307#issuecomment-2708607785
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would take care all libgedit-* bumps.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388307`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist

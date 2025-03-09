@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix.proxy: add curl
-Date: Sun, 09 Mar 2025 10:22:46 +0000
-Message-ID: <377287.merged.1741515766@nixpkgs.nixlore.dev>
-In-Reply-To: <377287@nixpkgs.nixlore.dev>
-References: <377287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: 0.5.0-unstable-2025-01-20 -> 0.5.0-unstable-2025-01-26
+Date: Sun, 09 Mar 2025 13:49:47 +0000
+Message-ID: <377232.c2708866306@nixpkgs.nixlore.dev>
+In-Reply-To: <377232@nixpkgs.nixlore.dev>
+References: <377232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377287
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377232#issuecomment-2708866306
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b064b7893b9aee1fde1dfb51ff73b2af3c94ca61.
+Superseded by #388273, which also fixed the test.

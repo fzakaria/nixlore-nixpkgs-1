@@ -1,83 +1,22 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskell.packages.ghc96.ghc-exactprint: use 1.7.1.0
-Date: Sun, 09 Mar 2025 19:22:45 +0000
-Message-ID: <388510.patch.f61f5fec6e55@nixpkgs.nixlore.dev>
-In-Reply-To: <388510@nixpkgs.nixlore.dev>
-References: <388510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylance: 0.23.2 -> 0.24.0
+Date: Sun, 09 Mar 2025 19:23:45 +0000
+Message-ID: <388444.rc1986400178@nixpkgs.nixlore.dev>
+In-Reply-To: <388444.rc1986399983@nixpkgs.nixlore.dev>
+References: <388444@nixpkgs.nixlore.dev> <388444.rc1986399983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510/commits/f61f5fec6e55be07c9647c8189af943e957c00ff
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388444#discussion_r1986400178
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-ghc-9.6.x.nix               |  3 +++
- .../configuration-hackage2nix/main.yaml       |  1 +
- .../haskell-modules/hackage-packages.nix      | 26 +++++++++++++++++++
- 3 files changed, 30 insertions(+)
+> diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+> @@ -122,8 +119,6 @@ buildPythonPackage rec {
+>        "test_iter_over_dataset_fixed_size_lists"
+>      ];
+>  
+> -  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 0d677b226f6b..5e1077e914a5 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -195,6 +195,9 @@ self: super:
-     ;
- 
-   singletons-base = dontCheck super.singletons-base;
-+
-+  # A given major version of ghc-exactprint only supports one version of GHC.
-+  ghc-exactprint = addBuildDepend self.extra super.ghc-exactprint_1_7_1_0;
- }
- # super.ghc is required to break infinite recursion as Nix is strict in the attrNames
- //
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 7b7a78b7f9fc..b150bb0fc185 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -61,6 +61,7 @@ extra-packages:
-   - ghc-exactprint == 0.6.*             # 2022-12-12: needed for GHC < 9.2
-   - ghc-exactprint == 1.5.*             # 2023-03-30: needed for GHC == 9.2
-   - ghc-exactprint == 1.6.*             # 2023-03-30: needed for GHC == 9.4
-+  - ghc-exactprint == 1.7.*             # 2025-03-09: needed for GHC == 9.6
-   - ghc-exactprint == 1.8.*             # 2024-05-20: needed for GHC == 9.8
-   - ghc-exactprint == 1.9.*             # 2024-08-27: needed for GHC == 9.10
-   - ghc-lib == 9.2.*                    # 2022-02-17: preserve for GHC 8.10, 9.0
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 376f312d4d38..6da3ed118093 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -120543,6 +120543,32 @@ self: {
-        hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-+  "ghc-exactprint_1_7_1_0" = callPackage
-+    ({ mkDerivation, base, bytestring, Cabal-syntax, containers
-+     , data-default, Diff, directory, fail, filemanip, filepath, free
-+     , ghc, ghc-boot, ghc-paths, HUnit, mtl, ordered-containers
-+     , silently, syb
-+     }:
-+     mkDerivation {
-+       pname = "ghc-exactprint";
-+       version = "1.7.1.0";
-+       sha256 = "sha256-fu+n3Z5TWIsxL+XkOxtfSWxDlH1426jYhrRQUvFOqs0=";
-+       isLibrary = true;
-+       isExecutable = true;
-+       libraryHaskellDepends = [
-+         base bytestring containers data-default directory fail filepath
-+         free ghc ghc-boot mtl ordered-containers syb
-+       ];
-+       testHaskellDepends = [
-+         base bytestring Cabal-syntax containers data-default Diff directory
-+         fail filemanip filepath ghc ghc-boot ghc-paths HUnit mtl
-+         ordered-containers silently syb
-+       ];
-+       description = "ExactPrint for GHC";
-+       license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-+     }) {};
-+
-   "ghc-exactprint" = callPackage
-     ({ mkDerivation, base, bytestring, Cabal-syntax, containers
-      , data-default, Diff, directory, extra, filepath, free, ghc
+It is the default for all packages using `buildPython{Package,Application}`.

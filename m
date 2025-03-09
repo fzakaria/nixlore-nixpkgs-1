@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.0.29 -> 0.0.30
-Date: Sun, 09 Mar 2025 21:26:12 +0000
-Message-ID: <388442.merged.1741555572@nixpkgs.nixlore.dev>
-In-Reply-To: <388442@nixpkgs.nixlore.dev>
-References: <388442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.nocturne: unstable-2022-10-15 -> 0-unstable-2024-06-19
+Date: Sun, 09 Mar 2025 21:34:40 +0000
+Message-ID: <388504.r2669529638@nixpkgs.nixlore.dev>
+In-Reply-To: <388504@nixpkgs.nixlore.dev>
+References: <388504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388442
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388504#pullrequestreview-2669529638
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e05f8bda630a0836d777d84de14b3c16eb758514.
+Approved.
+
+No concerns from me, thanks for the cleanup/update
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

@@ -1,27 +1,32 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-du: 1.2.1 -> 1.2.2
-Date: Sun, 09 Mar 2025 15:22:48 +0000
-Message-ID: <384318.rc1986349067@nixpkgs.nixlore.dev>
-In-Reply-To: <384318.rc1986079644@nixpkgs.nixlore.dev>
-References: <384318@nixpkgs.nixlore.dev> <384318.rc1986079644@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 15:44:01 +0000
+Message-ID: <384318.r2669457845@nixpkgs.nixlore.dev>
+In-Reply-To: <384318@nixpkgs.nixlore.dev>
+References: <384318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384318#discussion_r1986349067
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384318#pullrequestreview-2669457845
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-> @@ -13,17 +13,17 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "symphorien";
->      repo = "nix-du";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-WImnfkBU17SFQG1DzVUdsNq3hkiISNjAVZr2xGbgwHg=";
-> +    tag = "v${version}";
-> +    sha256 = "sha256-RkGPXjog2XR3ISlWMQZ1rzy3SwE5IPAKP09FIZ6LwkM=";
+Approved.
 
-done
+Diff LGTM, compiles and runs on my machine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384318`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-du
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

@@ -1,38 +1,127 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nagiosPlugins.check_ssl_cert: 2.86.1 -> 2.87.1
-Date: Sun, 09 Mar 2025 17:54:36 +0000
-Message-ID: <388487.patch.d2d1d8ee0371@nixpkgs.nixlore.dev>
-In-Reply-To: <388487@nixpkgs.nixlore.dev>
-References: <388487@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: package failing with GCC 14
+Date: Sun, 09 Mar 2025 17:55:49 +0000
+Message-ID: <388196.c2708988350@nixpkgs.nixlore.dev>
+In-Reply-To: <388196@nixpkgs.nixlore.dev>
+References: <388196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388487/commits/d2d1d8ee03713fb7fcbfae719380f7c18a398628
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196#issuecomment-2708988350
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/nagios-plugins/check_ssl_cert/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-index 12ae5787ff4b..dd3ca8b91eb8 100644
---- a/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-+++ b/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "check_ssl_cert";
--  version = "2.86.1";
-+  version = "2.87.1";
- 
-   src = fetchFromGitHub {
-     owner = "matteocorti";
-     repo = "check_ssl_cert";
-     tag = "v${version}";
--    hash = "sha256-CCE6TsgljeTmmBPaLqtrYFaaUBnYvVnJcz7KQ4gxec8=";
-+    hash = "sha256-pEMCYqPtk+18uNVUxRQ4awrRMuCqrQ6G8Ds6m3lhL9w=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Previous prs already delt with:
+- https://github.com/NixOS/nixpkgs/pull/357774
+- https://github.com/NixOS/nixpkgs/pull/358287
+- https://github.com/NixOS/nixpkgs/pull/358970
+- https://github.com/NixOS/nixpkgs/pull/359020
+- https://github.com/NixOS/nixpkgs/pull/359083
+- https://github.com/NixOS/nixpkgs/pull/359353
+- https://github.com/NixOS/nixpkgs/pull/359522
+- https://github.com/NixOS/nixpkgs/pull/360918
+- https://github.com/NixOS/nixpkgs/pull/361987
+- https://github.com/NixOS/nixpkgs/pull/362194
+- https://github.com/NixOS/nixpkgs/pull/362250
+- https://github.com/NixOS/nixpkgs/pull/364821
+- https://github.com/NixOS/nixpkgs/pull/365724
+- https://github.com/NixOS/nixpkgs/pull/366100
+- https://github.com/NixOS/nixpkgs/pull/366327
+- https://github.com/NixOS/nixpkgs/pull/366685
+- https://github.com/NixOS/nixpkgs/pull/366687
+- https://github.com/NixOS/nixpkgs/pull/366762
+- https://github.com/NixOS/nixpkgs/pull/366868
+- https://github.com/NixOS/nixpkgs/pull/367364
+- https://github.com/NixOS/nixpkgs/pull/367678
+- https://github.com/NixOS/nixpkgs/pull/367689
+- https://github.com/NixOS/nixpkgs/pull/367692
+- https://github.com/NixOS/nixpkgs/pull/367783
+- https://github.com/NixOS/nixpkgs/pull/367871
+- https://github.com/NixOS/nixpkgs/pull/367923
+- https://github.com/NixOS/nixpkgs/pull/368014
+- https://github.com/NixOS/nixpkgs/pull/368069
+- https://github.com/NixOS/nixpkgs/pull/368107
+- https://github.com/NixOS/nixpkgs/pull/368133
+- https://github.com/NixOS/nixpkgs/pull/368150
+- https://github.com/NixOS/nixpkgs/pull/368166
+- https://github.com/NixOS/nixpkgs/pull/368178
+- https://github.com/NixOS/nixpkgs/pull/368190
+- https://github.com/NixOS/nixpkgs/pull/368417
+- https://github.com/NixOS/nixpkgs/pull/368537
+- https://github.com/NixOS/nixpkgs/pull/368612
+- https://github.com/NixOS/nixpkgs/pull/368711
+- https://github.com/NixOS/nixpkgs/pull/368719
+- https://github.com/NixOS/nixpkgs/pull/368725
+- https://github.com/NixOS/nixpkgs/pull/368732
+- https://github.com/NixOS/nixpkgs/pull/368741
+- https://github.com/NixOS/nixpkgs/pull/368851
+- https://github.com/NixOS/nixpkgs/pull/368870
+- https://github.com/NixOS/nixpkgs/pull/368955
+- https://github.com/NixOS/nixpkgs/pull/369024
+- https://github.com/NixOS/nixpkgs/pull/369191
+- https://github.com/NixOS/nixpkgs/pull/369348
+- https://github.com/NixOS/nixpkgs/pull/369396
+- https://github.com/NixOS/nixpkgs/pull/369474
+- https://github.com/NixOS/nixpkgs/pull/369576
+- https://github.com/NixOS/nixpkgs/pull/369643
+- https://github.com/NixOS/nixpkgs/pull/369729
+- https://github.com/NixOS/nixpkgs/pull/369787
+- https://github.com/NixOS/nixpkgs/pull/369796
+- https://github.com/NixOS/nixpkgs/pull/369800
+- https://github.com/NixOS/nixpkgs/pull/369803
+- https://github.com/NixOS/nixpkgs/pull/369822
+- https://github.com/NixOS/nixpkgs/pull/369897
+- https://github.com/NixOS/nixpkgs/pull/369907
+- https://github.com/NixOS/nixpkgs/pull/369974
+- https://github.com/NixOS/nixpkgs/pull/370050
+- https://github.com/NixOS/nixpkgs/pull/370126
+- https://github.com/NixOS/nixpkgs/pull/370288
+- https://github.com/NixOS/nixpkgs/pull/370300
+- https://github.com/NixOS/nixpkgs/pull/370304
+- https://github.com/NixOS/nixpkgs/pull/370538
+- https://github.com/NixOS/nixpkgs/pull/370538
+- https://github.com/NixOS/nixpkgs/pull/370549
+- https://github.com/NixOS/nixpkgs/pull/370711
+- https://github.com/NixOS/nixpkgs/pull/370753
+- https://github.com/NixOS/nixpkgs/pull/370818
+- https://github.com/NixOS/nixpkgs/pull/371141
+- https://github.com/NixOS/nixpkgs/pull/371233
+- https://github.com/NixOS/nixpkgs/pull/371495
+- https://github.com/NixOS/nixpkgs/pull/371552
+- https://github.com/NixOS/nixpkgs/pull/372004
+- https://github.com/NixOS/nixpkgs/pull/372049
+- https://github.com/NixOS/nixpkgs/pull/372123
+- https://github.com/NixOS/nixpkgs/pull/372151
+- https://github.com/NixOS/nixpkgs/pull/372721
+- https://github.com/NixOS/nixpkgs/pull/372721
+- https://github.com/NixOS/nixpkgs/pull/372785
+- https://github.com/NixOS/nixpkgs/pull/372893
+- https://github.com/NixOS/nixpkgs/pull/373297
+- https://github.com/NixOS/nixpkgs/pull/373304
+- https://github.com/NixOS/nixpkgs/pull/373477
+- https://github.com/NixOS/nixpkgs/pull/373484
+- https://github.com/NixOS/nixpkgs/pull/373499
+- https://github.com/NixOS/nixpkgs/pull/374282
+- https://github.com/NixOS/nixpkgs/pull/374379
+- https://github.com/NixOS/nixpkgs/pull/375137
+- https://github.com/NixOS/nixpkgs/pull/375656
+- https://github.com/NixOS/nixpkgs/pull/375869
+- https://github.com/NixOS/nixpkgs/pull/375959
+- https://github.com/NixOS/nixpkgs/pull/376077
+- https://github.com/NixOS/nixpkgs/pull/376980
+- https://github.com/NixOS/nixpkgs/pull/377118
+- https://github.com/NixOS/nixpkgs/pull/377123
+- https://github.com/NixOS/nixpkgs/pull/378351
+- https://github.com/NixOS/nixpkgs/pull/378597
+- https://github.com/NixOS/nixpkgs/pull/378989
+- https://github.com/NixOS/nixpkgs/pull/380703
+- https://github.com/NixOS/nixpkgs/pull/380824
+- https://github.com/NixOS/nixpkgs/pull/384230
+- https://github.com/NixOS/nixpkgs/pull/384245
+- https://github.com/NixOS/nixpkgs/pull/384251
+- https://github.com/NixOS/nixpkgs/pull/384260
+- https://github.com/NixOS/nixpkgs/pull/384533
+- https://github.com/NixOS/nixpkgs/pull/384557
+- https://github.com/NixOS/nixpkgs/pull/386337

@@ -1,47 +1,203 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/local-ai: init; nixos/tests/local-ai: init
-Date: Sun, 09 Mar 2025 17:07:02 +0000
-Message-ID: <388472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/local-ai: init
+Date: Sun, 09 Mar 2025 17:07:03 +0000
+Message-ID: <388472.patch.8bb1b7d19642@nixpkgs.nixlore.dev>
+In-Reply-To: <388472@nixpkgs.nixlore.dev>
+References: <388472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388472/commits/8bb1b7d19642d32996ba9af69c0aeee270eff85a
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/381677
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix            |  1 +
+ nixos/modules/services/misc/local-ai.nix | 80 ++++++++++++++++++++++++
+ pkgs/by-name/lo/local-ai/module.nix      | 77 -----------------------
+ 3 files changed, 81 insertions(+), 77 deletions(-)
+ create mode 100644 nixos/modules/services/misc/local-ai.nix
+ delete mode 100644 pkgs/by-name/lo/local-ai/module.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388472
-base-commit: 20aa24255a55431fe37570e7d1fb042eb7974dca
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c498c1c61862..bc4df0608d8d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -825,6 +825,7 @@
+   ./services/misc/leaps.nix
+   ./services/misc/lifecycled.nix
+   ./services/misc/llama-cpp.nix
++  ./services/misc/local-ai.nix
+   ./services/misc/logkeys.nix
+   ./services/misc/mame.nix
+   ./services/misc/mbpfan.nix
+diff --git a/nixos/modules/services/misc/local-ai.nix b/nixos/modules/services/misc/local-ai.nix
+new file mode 100644
+index 000000000000..ff91f71c175e
+--- /dev/null
++++ b/nixos/modules/services/misc/local-ai.nix
+@@ -0,0 +1,80 @@
++{
++  pkgs,
++  config,
++  lib,
++  ...
++}:
++let
++  cfg = config.services.local-ai;
++  inherit (lib) mkOption types;
++in
++{
++  options.services.local-ai = {
++    enable = lib.mkEnableOption "Enable service";
++
++    package = lib.mkPackageOption pkgs "local-ai" { };
++
++    extraArgs = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++    };
++
++    port = mkOption {
++      type = types.port;
++      default = 8080;
++    };
++
++    threads = mkOption {
++      type = types.int;
++      default = 1;
++    };
++
++    models = mkOption {
++      type = types.either types.package types.str;
++      default = "models";
++    };
++
++    parallelRequests = mkOption {
++      type = types.int;
++      default = 1;
++    };
++
++    logLevel = mkOption {
++      type = types.enum [
++        "error"
++        "warn"
++        "info"
++        "debug"
++        "trace"
++      ];
++      default = "warn";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    systemd.services.local-ai = {
++      wantedBy = [ "multi-user.target" ];
++      environment.LLAMACPP_PARALLEL = toString cfg.parallelRequests;
++      serviceConfig = {
++        DynamicUser = true;
++        ExecStart = lib.escapeShellArgs (
++          [
++            "${cfg.package}/bin/local-ai"
++            "--address=:${toString cfg.port}"
++            "--threads=${toString cfg.threads}"
++            "--localai-config-dir=."
++            "--models-path=${cfg.models}"
++            "--log-level=${cfg.logLevel}"
++          ]
++          ++ lib.optional (cfg.parallelRequests > 1) "--parallel-requests"
++          ++ cfg.extraArgs
++        );
++        RuntimeDirectory = "local-ai";
++        WorkingDirectory = "%t/local-ai";
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ onny ];
++
++}
+diff --git a/pkgs/by-name/lo/local-ai/module.nix b/pkgs/by-name/lo/local-ai/module.nix
+deleted file mode 100644
+index cd82ee7406f2..000000000000
+--- a/pkgs/by-name/lo/local-ai/module.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  pkgs,
+-  config,
+-  lib,
+-  ...
+-}:
+-let
+-  cfg = config.services.local-ai;
+-  inherit (lib) mkOption types;
+-in
+-{
+-  options.services.local-ai = {
+-    enable = lib.mkEnableOption "Enable service";
+-
+-    package = lib.mkPackageOption pkgs "local-ai" { };
+-
+-    extraArgs = mkOption {
+-      type = types.listOf types.str;
+-      default = [ ];
+-    };
+-
+-    port = mkOption {
+-      type = types.port;
+-      default = 8080;
+-    };
+-
+-    threads = mkOption {
+-      type = types.int;
+-      default = 1;
+-    };
+-
+-    models = mkOption {
+-      type = types.either types.package types.str;
+-      default = "models";
+-    };
+-
+-    parallelRequests = mkOption {
+-      type = types.int;
+-      default = 1;
+-    };
+-
+-    logLevel = mkOption {
+-      type = types.enum [
+-        "error"
+-        "warn"
+-        "info"
+-        "debug"
+-        "trace"
+-      ];
+-      default = "warn";
+-    };
+-  };
+-
+-  config = lib.mkIf cfg.enable {
+-    systemd.services.local-ai = {
+-      wantedBy = [ "multi-user.target" ];
+-      environment.LLAMACPP_PARALLEL = toString cfg.parallelRequests;
+-      serviceConfig = {
+-        DynamicUser = true;
+-        ExecStart = lib.escapeShellArgs (
+-          [
+-            "${cfg.package}/bin/local-ai"
+-            "--address=:${toString cfg.port}"
+-            "--threads=${toString cfg.threads}"
+-            "--localai-config-dir=."
+-            "--models-path=${cfg.models}"
+-            "--log-level=${cfg.logLevel}"
+-          ]
+-          ++ lib.optional (cfg.parallelRequests > 1) "--parallel-requests"
+-          ++ cfg.extraArgs
+-        );
+-        RuntimeDirectory = "local-ai";
+-        WorkingDirectory = "%t/local-ai";
+-      };
+-    };
+-  };
+-}

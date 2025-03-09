@@ -1,87 +1,46 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udftools: 2.0 -> 2.3
-Date: Sun, 09 Mar 2025 13:10:52 +0000
-Message-ID: <388430.patch.791fbe96a246@nixpkgs.nixlore.dev>
-In-Reply-To: <388430@nixpkgs.nixlore.dev>
-References: <388430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lagrange:_1.18.4_=E2=86=92_1.18.5?=
+Date: Sun, 09 Mar 2025 13:13:33 +0000
+Message-ID: <388431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388430/commits/791fbe96a246030f91a69a3680bd600cea08b2fa
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388431
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ud/udftools/package.nix | 31 ++++++++++++++--------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+https://github.com/skyjake/lagrange/releases/tag/v1.18.5
 
-diff --git a/pkgs/by-name/ud/udftools/package.nix b/pkgs/by-name/ud/udftools/package.nix
-index 4d908eccb03c..c1f46bea9955 100644
---- a/pkgs/by-name/ud/udftools/package.nix
-+++ b/pkgs/by-name/ud/udftools/package.nix
-@@ -5,48 +5,49 @@
-   ncurses,
-   readline,
-   autoreconfHook,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "udftools";
--  version = "2.0";
-+  version = "2.3";
-+
-   src = fetchFromGitHub {
-     owner = "pali";
-     repo = "udftools";
--    rev = version;
--    sha256 = "0mz04h3rki6ljwfs15z83gf4vv816w7xgz923waiqgmfj9xpvx87";
-+    tag = version;
-+    hash = "sha256-SUdwJpJfbs6LhcyNMPJUhhpp/3htwT/EVep7+4PRgto=";
-   };
- 
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-   buildInputs = [
-     ncurses
-     readline
-   ];
--  nativeBuildInputs = [ autoreconfHook ];
- 
-   hardeningDisable = [ "fortify" ];
- 
--  env.NIX_CFLAGS_COMPILE = "-std=gnu90";
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu99";
- 
-   preConfigure = ''
-     sed -e '1i#include <limits.h>' -i cdrwtool/cdrwtool.c -i pktsetup/pktsetup.c
-     sed -e 's@[(]char[*][)]spm [+]=@spm = ((char*) spm) + @' -i wrudf/wrudf.c
--    sed -e '27i#include <string.h>' -i include/udf_endian.h
-     sed -e '38i#include <string.h>' -i wrudf/wrudf-cdrw.c
-     sed -e '12i#include <string.h>' -i wrudf/wrudf-cdr.c
-     sed -e '37i#include <stdlib.h>' -i wrudf/ide-pc.c
-     sed -e '46i#include <sys/sysmacros.h>' -i mkudffs/main.c
--
-     sed -e "s@\$(DESTDIR)/lib/udev/rules.d@$out/lib/udev/rules.d@" -i pktsetup/Makefile.am
-   '';
- 
--  postFixup = ''
--    sed -i -e "s@/usr/sbin/pktsetup@$out/sbin/pktsetup@" $out/lib/udev/rules.d/80-pktsetup.rules
--  '';
--
--  meta = with lib; {
-+  meta = {
-     description = "UDF tools";
--    maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
--    license = licenses.gpl2Plus;
-+    homepage = "https://github.com/pali/udftools";
-+    maintainers = with lib.maintainers; [ raskin ];
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl2Plus;
-   };
- }
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388431
+base-commit: e05b6934edf64557966b1781de5675e3b5acf8dc

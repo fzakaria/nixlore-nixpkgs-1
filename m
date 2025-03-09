@@ -1,15 +1,15 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "ritiek" <ritiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.cuda_nvprof: missing nvprof.lib in rpath of nvprof and children processes
-Date: Mon, 03 Mar 2025 11:25:24 +0000
-Message-ID: <342553.c2694058413@nixpkgs.nixlore.dev>
-In-Reply-To: <342553@nixpkgs.nixlore.dev>
-References: <342553@nixpkgs.nixlore.dev>
+Subject: Re: Package request: aic8800_driver
+Date: Sun, 09 Mar 2025 08:55:19 +0000
+Message-ID: <342133.c2708743716@nixpkgs.nixlore.dev>
+In-Reply-To: <342133@nixpkgs.nixlore.dev>
+References: <342133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342553#issuecomment-2694058413
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342133#issuecomment-2708743716
+X-GitHub-Login: ritiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue. Is there any way to help to fix this? I am quite new to running cuda on nixos, so any pointers on how to approach this would be super helpful.
+as a note, this chip is also used in radxa zero 3w.

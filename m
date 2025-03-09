@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] GNOME updates 2025-03-01
-Date: Sun, 09 Mar 2025 20:27:35 +0000
-Message-ID: <386284.merged.1741552055@nixpkgs.nixlore.dev>
-In-Reply-To: <386284@nixpkgs.nixlore.dev>
-References: <386284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_glib:_2.82.4_=E2=86=92_2.82.5?=
+Date: Sun, 09 Mar 2025 20:28:39 +0000
+Message-ID: <386268.c2709053011@nixpkgs.nixlore.dev>
+In-Reply-To: <386268@nixpkgs.nixlore.dev>
+References: <386268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386268#issuecomment-2709053011
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af4af3f3fb799af6c4f71230f9f3ec1e52cf29cf.
+That one will be part of #386514

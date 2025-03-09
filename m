@@ -1,19 +1,19 @@
 From: "doggobit0" <doggobit0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: efivar
-Date: Sun, 09 Mar 2025 00:38:39 +0000
-Message-ID: <388309.c2708588664@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 00:41:26 +0000
+Message-ID: <388309.c2708589666@nixpkgs.nixlore.dev>
 In-Reply-To: <388309@nixpkgs.nixlore.dev>
 References: <388309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388309#issuecomment-2708588664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388309#issuecomment-2708589666
 X-GitHub-Login: doggobit0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I'm currently building the image based on 24.04, and I am way further into the process than before. That implies that this commit would've been the one breaking it:
+Seems that this affects cross-compilation to 32-bit in general: https://github.com/rhboot/efivar/issues/270
 
-https://github.com/NixOS/nixpkgs/commit/405d72d3b3c30403fb2fa7304c323e3d4cf80e90
+EDIT: Upon looking into it, I don't think that the package itself is at fault, as there have been no changes to the file for 3 years: https://github.com/rhboot/efivar/commits/main/src/esl-iter.c
 
-However, I will confirm 100% in ~~100 years~~a few hours when it finishes :)
+I'm wondering whether it's because this package was not included into 24.04 to begin with. But I'm not sure where to check.

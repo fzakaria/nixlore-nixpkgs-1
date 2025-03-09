@@ -1,17 +1,17 @@
-From: "sekunho" <sekunho@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: 1.21.4-175 -> 1.21.4-207
-Date: Sun, 09 Mar 2025 10:21:10 +0000
-Message-ID: <380104.c2708783033@nixpkgs.nixlore.dev>
-In-Reply-To: <380104@nixpkgs.nixlore.dev>
-References: <380104@nixpkgs.nixlore.dev>
+Subject: Re: mcpelauncher-qt: Cant play multiplayer world and the audio is not working
+Date: Sun, 09 Mar 2025 10:32:56 +0000
+Message-ID: <380493.c2708787604@nixpkgs.nixlore.dev>
+In-Reply-To: <380493@nixpkgs.nixlore.dev>
+References: <380493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380104#issuecomment-2708783033
-X-GitHub-Login: sekunho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380493#issuecomment-2708787604
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like https://github.com/NixOS/nixpkgs/pull/383834 was merged first. Do you want to update this PR to bump to the newest version? (194 right now)
+I see. It's because the flatpak version is still packaging https://github.com/minecraft-linux/msa-manifest (https://github.com/flathub/io.mrarm.mcpelauncher/blob/master/io.mrarm.mcpelauncher.json#L91-L123), but it's said to be no longer needed in newer minecraft versions:
 
-Will get right on to it!
+> Xbox live integration of Minecraft Bedrock 1.16.20 and later is mostly handled inside the native game binary itself (official Xbox Authentication Library) and no longer requires this project.

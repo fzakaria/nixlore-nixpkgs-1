@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.reason: 3.14.0 -> 3.15.0
-Date: Sun, 09 Mar 2025 11:19:15 +0000
-Message-ID: <380792.c2708806631@nixpkgs.nixlore.dev>
-In-Reply-To: <380792@nixpkgs.nixlore.dev>
-References: <380792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osc: init at 0.4.7
+Date: Sun, 09 Mar 2025 11:24:48 +0000
+Message-ID: <380765.merged.1741519488@nixpkgs.nixlore.dev>
+In-Reply-To: <380765@nixpkgs.nixlore.dev>
+References: <380765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380792#issuecomment-2708806631
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380765
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380792`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- reason
-- rtop
+Merged into master as 0a661d37339d9a7a189ed22b88a577e5e77b8604.

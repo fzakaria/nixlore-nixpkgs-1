@@ -1,19 +1,28 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "clementpoiret" <clementpoiret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2025-02-20 -> sioyek3-alpha0-unstable-2025-03-05
-Date: Sun, 09 Mar 2025 03:31:29 +0000
-Message-ID: <387360.r2669308127@nixpkgs.nixlore.dev>
-In-Reply-To: <387360@nixpkgs.nixlore.dev>
-References: <387360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bibiman: init at 0.11.0
+Date: Sun, 09 Mar 2025 05:49:07 +0000
+Message-ID: <387542.rc1986225069@nixpkgs.nixlore.dev>
+In-Reply-To: <387542.rc1985113801@nixpkgs.nixlore.dev>
+References: <387542@nixpkgs.nixlore.dev> <387542.rc1985113801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387360#pullrequestreview-2669308127
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387542#discussion_r1986225069
+X-GitHub-Login: clementpoiret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bi/bibiman/package.nix b/pkgs/by-name/bi/bibiman/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "A TUI for fast and simple interacting with your BibLaTeX database";
+> +    homepage = "https://codeberg.org/lukeflo/bibiman";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ clementpoiret ];
+> +    mainProgram = "bibiman";
+> +    platforms = platforms.x86_64;
 
-I successfully tested the binary with a few PDFs on `x86_64-linux` in a Wayland compositor.
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Thanks for the hint @lukeflo 
+I will update the PR on Monday, I don't have my computer at hands this weekend 👌

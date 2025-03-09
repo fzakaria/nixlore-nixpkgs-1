@@ -1,15 +1,35 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catboost: use llvm 14 for cuda
-Date: Thu, 06 Mar 2025 08:25:40 +0000
-Message-ID: <333562.merged.1741249540@nixpkgs.nixlore.dev>
-In-Reply-To: <333562@nixpkgs.nixlore.dev>
-References: <333562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: Support `system.nix` by default
+Date: Sun, 09 Mar 2025 16:55:53 +0000
+Message-ID: <333788.c2708960001@nixpkgs.nixlore.dev>
+In-Reply-To: <333788@nixpkgs.nixlore.dev>
+References: <333788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333562
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333788#issuecomment-2708960001
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22d24c1503a34a5d17ef2066906a1b97a3f01e5c.
+My 2c as a big fan of "flake-less, channel-less" model: this is a great change.
+
+Would we like to default to building `/etc/nixos/system.nix` if it exists, over building `configuration.nix`, similarly how it is [done for flakes](https://github.com/NixOS/nixpkgs/blob/1908ad1385b4dae62d7c2225d25a39006a9177bc/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L440-L444)? This would pretty much non-breaking if the priority remains: build `flake.nix` if it exists, build `system.nix` if it exists, else fall back on `configuration.nix` + `<nixpkgs/nixos>`. This approach could still break for people who happen to be using `/etc/nixos/configuration.nix`, *and* have an unrelated file named `/etc/nixos/system.nix`. Should be fine if documented in breaking changes?
+
+Are there any plans to make  `system.nix` and the plumbing such as `lib/eval-config.nix` more of first-class citizens? Right now there's quite a big disconnect in how NixOS is built using flakes (explicit call to `lib.nixosSystem` - another variation of basically `lib/eval-config.nix`), and how it is usually built in a flake-less way (`/etc/nixos/configuration.nix` and `<nixpkgs/nixos>` inferred from the environment, these are sort of "implementation details" that users often remain ignorant of).
+
+In other words, do we see a future where perhaps `nixos-generate-config` also generates a `/etc/nixos/system.nix` with something like:
+```nix
+let
+  nixpkgs = <nixpkgs>; # keeping compat with the "channelful" model by default
+in
+import "${nixpkgs}/nixos/lib/eval-config.nix" {
+  system = null;
+  modules = [
+    ./configuration.nix
+  ];
+}
+```
+and this becomes a supported/recommended approach?
+
+Let me know if this issue is not a place to discuss this, I'll make a new one. I'm just curious and excited about any ways to demystify the NixOS build process and decouple it somewhat from `<nixpkgs/nixos>` / `<nixos-config>` assumptions / implementation details in `nixos-rebuild`.

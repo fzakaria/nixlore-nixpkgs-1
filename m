@@ -1,10 +1,12 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] joplin-desktop: XDG compliant desktop entry
-Date: Sun, 09 Mar 2025 02:16:20 +0000
-Message-ID: <388347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] joplin-desktop: XDG compliant desktop entry
+Date: Sun, 09 Mar 2025 02:16:21 +0000
+Message-ID: <388347.patch.e3c5f6176877@nixpkgs.nixlore.dev>
+In-Reply-To: <388347@nixpkgs.nixlore.dev>
+References: <388347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388347/commits/e3c5f6176877a456148049b7f3fbd79a3e445a31
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +20,27 @@ Two minor changes related to the desktop entry shipped with the package:
 
 [1]:https://specifications.freedesktop.org/desktop-entry-spec/latest/file-naming.html
 [2]:https://github.com/Vladimir-csp/uwsm/blob/master/uwsm/main.py#L204
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/jo/joplin-desktop/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388347
-base-commit: 5c2eeaafda070b7c357b839f13bb53c1d4334001
+diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
+index b8b46c977184..0b5ac3229259 100644
+--- a/pkgs/by-name/jo/joplin-desktop/package.nix
++++ b/pkgs/by-name/jo/joplin-desktop/package.nix
+@@ -53,11 +53,10 @@ let
+     extraInstallCommands = ''
+       wrapProgram $out/bin/${pname} \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+-      install -Dm444 ${appimageContents}/@joplinapp-desktop.desktop -t $out/share/applications
+-      install -Dm444 ${appimageContents}/@joplinapp-desktop.png -t $out/share/pixmaps
+-      substituteInPlace $out/share/applications/@joplinapp-desktop.desktop \
+-        --replace 'Exec=AppRun' 'Exec=${pname}' \
+-        --replace 'Icon=joplin' "Icon=@joplinapp-desktop"
++      install -Dm644 ${appimageContents}/@joplinapp-desktop.desktop $out/share/applications/joplin.desktop
++      install -Dm644 ${appimageContents}/@joplinapp-desktop.png $out/share/pixmaps/joplin.png
++      substituteInPlace $out/share/applications/joplin.desktop \
++        --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+     '';
+   };
+ 

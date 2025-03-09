@@ -1,30 +1,49 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osquery: add myself to the maintainers
-Date: Sun, 09 Mar 2025 11:04:44 +0000
-Message-ID: <388410.patch.27c0b8180ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <388410@nixpkgs.nixlore.dev>
-References: <388410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly: 1.28.0 -> 1.29.0
+Date: Sun, 09 Mar 2025 11:04:53 +0000
+Message-ID: <388381.c2708800954@nixpkgs.nixlore.dev>
+In-Reply-To: <388381@nixpkgs.nixlore.dev>
+References: <388381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388410/commits/27c0b8180ba25ee5e4ec7d0a087bca40b103230a
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388381#issuecomment-2708800954
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/osquery/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
-index bf7f2e802fe1..bdc8070d0c3f 100644
---- a/pkgs/tools/system/osquery/default.nix
-+++ b/pkgs/tools/system/osquery/default.nix
-@@ -105,6 +105,7 @@ stdenvNoCC.mkDerivation rec {
-       znewman01
-       lewo
-       squalus
-+      lesuisse
-     ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 388381`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13747697450
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redocly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redocly
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- redocly
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- redocly

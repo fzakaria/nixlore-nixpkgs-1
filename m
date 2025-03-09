@@ -1,32 +1,54 @@
-From: "Nik Armstrong" <nikalas.armstrong@outlook.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfxtop: Set platforms to linux
-Date: Sun, 09 Mar 2025 02:13:40 +0000
-Message-ID: <388346.patch.72b7693dfabe@nixpkgs.nixlore.dev>
-In-Reply-To: <388346@nixpkgs.nixlore.dev>
-References: <388346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] joplin-desktop: XDG compliant desktop entry
+Date: Sun, 09 Mar 2025 02:16:20 +0000
+Message-ID: <388347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388346/commits/72b7693dfabe7813cd59c75dbf55fd1febcbe509
-X-GitHub-Login: hangonasecond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388347
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zfxtop is only compatible with Linux but is currently available on all
-platforms in nixpkgs, see issue #342548
----
- pkgs/by-name/zf/zfxtop/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Two minor changes related to the desktop entry shipped with the package:
 
-diff --git a/pkgs/by-name/zf/zfxtop/package.nix b/pkgs/by-name/zf/zfxtop/package.nix
-index 71ac3b1e773f..82a3453ffc0c 100644
---- a/pkgs/by-name/zf/zfxtop/package.nix
-+++ b/pkgs/by-name/zf/zfxtop/package.nix
-@@ -21,6 +21,7 @@ buildGoModule rec {
-     description = "fetch top for gen Z with X written by bubbletea enjoyer";
-     homepage = "https://github.com/ssleert/zfxtop";
-     license = licenses.bsd2;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ wozeparrot ];
-     mainProgram = "zfxtop";
-   };
+- Use `joplin.desktop`, an [XDG compliant][1] filename. As things stand, there are issues when using, for example, `uwsm app {path to desktop entry}` to launch Joplin [[2]].
+
+- Install the application icon at `$out/share/pixmaps/joplin.png` and keep the `Icon=joplin` line in the desktop entry. Users of icon themes are then more likely to get the Joplin icon shipped by their icon theme to show up.
+
+[1]:https://specifications.freedesktop.org/desktop-entry-spec/latest/file-naming.html
+[2]:https://github.com/Vladimir-csp/uwsm/blob/master/uwsm/main.py#L204
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388347
+base-commit: 5c2eeaafda070b7c357b839f13bb53c1d4334001

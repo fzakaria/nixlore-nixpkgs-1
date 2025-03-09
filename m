@@ -1,47 +1,81 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x11iddle: drop
-Date: Sun, 09 Mar 2025 23:45:34 +0000
-Message-ID: <388568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x11idle: drop
+Date: Sun, 09 Mar 2025 23:45:35 +0000
+Message-ID: <388568.patch.58cf82fd2a4d@nixpkgs.nixlore.dev>
+In-Reply-To: <388568@nixpkgs.nixlore.dev>
+References: <388568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388568/commits/58cf82fd2a4d0f20cb953f9f1201a291f25f30c7
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/x1/x11idle/package.nix | 43 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/by-name/x1/x11idle/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388568
-base-commit: 6af46873e5c1449aea3b85f8bec46922debadf48
+diff --git a/pkgs/by-name/x1/x11idle/package.nix b/pkgs/by-name/x1/x11idle/package.nix
+deleted file mode 100644
+index 3bafab5b6a48..000000000000
+--- a/pkgs/by-name/x1/x11idle/package.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  libXScrnSaver,
+-  libX11,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  version = "9.2.4";
+-  pname = "x11idle-org";
+-
+-  src = fetchurl {
+-    url = "https://code.orgmode.org/bzg/org-mode/raw/release_${version}/contrib/scripts/x11idle.c";
+-    sha256 = "0fc5g57xd6bmghyl214gcff0ni3idv33i3gkr339kgn1mdjljv5g";
+-  };
+-
+-  buildInputs = [
+-    libXScrnSaver
+-    libX11
+-  ];
+-
+-  dontUnpack = true;
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    gcc -lXss -lX11 $src -o $out/bin/x11idle
+-  '';
+-
+-  meta = with lib; {
+-    description = ''
+-      Compute consecutive idle time for current X11 session with millisecond resolution
+-    '';
+-    longDescription = ''
+-      Idle time passes when the user does not act, i.e. when the user doesn't move the mouse or use the keyboard.
+-    '';
+-    homepage = "https://orgmode.org/";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.swflint ];
+-    mainProgram = "x11idle";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 07c6c8fe5a02..d930a0712fba 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1630,6 +1630,7 @@ mapAliases {
+ 
+   ### X ###
+ 
++  x11idle = throw "'x11idle' has been removed as the upstream is no longer available. Please see 'xprintidle' as an alternative"; # Added 2025-03-10
+   x509-limbo = throw "'x509-limbo' has been removed from nixpkgs"; # Added 2024-10-22
+   xarchive = throw "'xarchive' has been removed due to lack of maintenance upstream. Consider using 'file-roller' instead"; # Added 2024-10-19
+   xbmc-retroarch-advanced-launchers = throw "'xbmc-retroarch-advanced-launchers' has been renamed to/replaced by 'kodi-retroarch-advanced-launchers'"; # Converted to throw 2024-10-17

@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexpect: init at 1.0.22
-Date: Sun, 09 Mar 2025 20:18:56 +0000
-Message-ID: <388026.r2669513904@nixpkgs.nixlore.dev>
-In-Reply-To: <388026@nixpkgs.nixlore.dev>
-References: <388026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: 6.12 -> 6.13
+Date: Sun, 09 Mar 2025 23:04:33 +0000
+Message-ID: <388043.merged.1741561473@nixpkgs.nixlore.dev>
+In-Reply-To: <388043@nixpkgs.nixlore.dev>
+References: <388043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388026#pullrequestreview-2669513904
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388043
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as f4b629d08c7b4cd23076cb2e975479f6c30fd172.

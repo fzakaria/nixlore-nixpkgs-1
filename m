@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: fix cross for FreeBSD
-Date: Sun, 09 Mar 2025 12:12:23 +0000
-Message-ID: <387727.c2708826338@nixpkgs.nixlore.dev>
-In-Reply-To: <387727@nixpkgs.nixlore.dev>
-References: <387727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgt-puzzles: 20250216.b99f107 -> 20250303.7da4641
+Date: Sun, 09 Mar 2025 12:12:25 +0000
+Message-ID: <387918.merged.1741522345@nixpkgs.nixlore.dev>
+In-Reply-To: <387918@nixpkgs.nixlore.dev>
+References: <387918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387727#issuecomment-2708826338
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387918
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixed all the issues that don't require rewriting pg_config.
-
-One other things that comes to mind: The separate `libpq` package probably deals with the same problem. Did you try building and using in downstream dependencies, yet?
-
-Ofc, if those dependencies behave well, they will use pkg-config and don't need pg_config. But not all do...
+Merged into master as dfcc680d9a0f6793f0de3b4e38c2b751f812af70.

@@ -1,45 +1,60 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] chromium: fix build with Pipewire 1.4
-Date: Sun, 09 Mar 2025 07:45:51 +0000
-Message-ID: <388387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: fix build with Pipewire 1.4
+Date: Sun, 09 Mar 2025 07:45:52 +0000
+Message-ID: <388387.patch.66c52804ae9d@nixpkgs.nixlore.dev>
+In-Reply-To: <388387@nixpkgs.nixlore.dev>
+References: <388387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388387/commits/66c52804ae9d85fb4ce8fd7d38c600a39ff2a83c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/chromium/common.nix   |  3 +++
+ .../patches/webrtc-pipewire-1.4.patch         | 20 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/patches/webrtc-pipewire-1.4.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388387
-base-commit: c14f73cc5bdc2647814ba3987eae566b0103041d
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 7c1c6d40b4f5..c61236fd8e25 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -445,6 +445,9 @@ let
+         ./patches/cross-compile.patch
+         # Optional patch to use SOURCE_DATE_EPOCH in compute_build_timestamp.py (should be upstreamed):
+         ./patches/no-build-timestamps.patch
++        # Fix build with Pipewire 1.4
++        # Submitted upstream: https://webrtc-review.googlesource.com/c/src/+/380500
++        ./patches/webrtc-pipewire-1.4.patch
+       ]
+       ++ lib.optionals (packageName == "chromium") [
+         # This patch is limited to chromium and ungoogled-chromium because electron-source sets
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/webrtc-pipewire-1.4.patch b/pkgs/applications/networking/browsers/chromium/patches/webrtc-pipewire-1.4.patch
+new file mode 100644
+index 000000000000..a614188a9689
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/patches/webrtc-pipewire-1.4.patch
+@@ -0,0 +1,20 @@
++--- a/third_party/webrtc/modules/video_capture/linux/pipewire_session.cc
+++++ b/third_party/webrtc/modules/video_capture/linux/pipewire_session.cc
++@@ -87,7 +87,7 @@ PipeWireNode::PipeWireNode(PipeWireSession* session,
++       .param = OnNodeParam,
++   };
++ 
++-  pw_node_add_listener(proxy_, &node_listener_, &node_events, this);
+++  pw_node_add_listener(reinterpret_cast<pw_node*>(proxy_), &node_listener_, &node_events, this);
++ }
++ 
++ // static
++@@ -119,7 +119,7 @@ void PipeWireNode::OnNodeInfo(void* data, const pw_node_info* info) {
++       uint32_t id = info->params[i].id;
++       if (id == SPA_PARAM_EnumFormat &&
++           info->params[i].flags & SPA_PARAM_INFO_READ) {
++-        pw_node_enum_params(that->proxy_, 0, id, 0, UINT32_MAX, nullptr);
+++        pw_node_enum_params(reinterpret_cast<pw_node*>(that->proxy_), 0, id, 0, UINT32_MAX, nullptr);
++         break;
++       }
++     }

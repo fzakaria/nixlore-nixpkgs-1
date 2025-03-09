@@ -1,16 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpwgraph: 0.8.1 -> 0.8.2
+Subject: [PATCH 1/1] qpwgraph: 0.8.1 -> 0.8.2
 Date: Sun, 09 Mar 2025 09:21:12 +0000
-Message-ID: <388336.c2708754214@nixpkgs.nixlore.dev>
-In-Reply-To: <388336@nixpkgs.nixlore.dev>
-References: <388336@nixpkgs.nixlore.dev>
+Message-ID: <388398.patch.a0dec22aed75@nixpkgs.nixlore.dev>
+In-Reply-To: <388398@nixpkgs.nixlore.dev>
+References: <388398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388336#issuecomment-2708754214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388398/commits/a0dec22aed75f9d1a312fbdc4d58238358f708fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #388398
+(cherry picked from commit 1513a50f2a046a1728fda71b126c70fa40c54ef2)
+---
+ pkgs/applications/audio/qpwgraph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/qpwgraph/default.nix b/pkgs/applications/audio/qpwgraph/default.nix
+index 76261c239ba9..3ce6d57b3f14 100644
+--- a/pkgs/applications/audio/qpwgraph/default.nix
++++ b/pkgs/applications/audio/qpwgraph/default.nix
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qpwgraph";
+-  version = "0.8.1";
++  version = "0.8.2";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "rncbc";
+     repo = "qpwgraph";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-yvPV3Npne9oFvA6X49/aMgn7DrN2gCrPha3lJVKwcQ0=";
++    sha256 = "sha256-BU57Iprz+kQXybKtR26Qi+3gsLv761hlg4HAnay6hIA=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,40 +1,67 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.uv-dynamic-versioning: 0.4.1 -> 0.6.0
-Date: Sun, 09 Mar 2025 06:37:10 +0000
-Message-ID: <388382.patch.86c16d64fba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] uv-sort: init at 0.5.0
+Date: Sun, 09 Mar 2025 06:37:11 +0000
+Message-ID: <388382.patch.699421107e50@nixpkgs.nixlore.dev>
 In-Reply-To: <388382@nixpkgs.nixlore.dev>
 References: <388382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388382/commits/86c16d64fba3ea13740106a7e9a9890bbac26601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388382/commits/699421107e50dc956efa03a81339e46642e530c4
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uv-dynamic-versioning/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/uv/uv-sort/package.nix | 42 +++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/uv/uv-sort/package.nix
 
-diff --git a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-index 742b2891f45b..f31733bd045d 100644
---- a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-+++ b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "uv-dynamic-versioning";
--  version = "0.4.1";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     tag = "v${version}";
-     # Tests perform mock operations on the local repo
-     leaveDotGit = true;
--    hash = "sha256-5pc05yazeHyQvmNk0uy6XkLrmX4ZQF6Lj7fDDtVcpu4=";
-+    hash = "sha256-rcvNQ6QrVu2pp1aWTalNK2R7CW/NfFGmu4Dea1EN2ZA=";
-   };
- 
-   build-system = [
+diff --git a/pkgs/by-name/uv/uv-sort/package.nix b/pkgs/by-name/uv/uv-sort/package.nix
+new file mode 100644
+index 000000000000..5ef3a21e9d7d
+--- /dev/null
++++ b/pkgs/by-name/uv/uv-sort/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  fetchPypi,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "uv-sort";
++  version = "0.5.0";
++  pyproject = true;
++
++  # Build from GitHub does not work. Use fetchPypi instead of fetchFromGitHub.
++  # See https://github.com/NixOS/nixpkgs/pull/388382#issuecomment-2708857805
++  src = fetchPypi {
++    pname = "uv_sort";
++    inherit version;
++    hash = "sha256-qCShDuKBFS4omcsntZ1wzRtAKTbp8CfTw0IIAgxBvcE=";
++  };
++
++  build-system = with python3Packages; [
++    hatchling
++    uv-dynamic-versioning
++  ];
++
++  dependencies = with python3Packages; [
++    packaging
++    tomlkit
++    typer
++  ];
++
++  nativeCheckInputs = [
++    python3Packages.pytestCheckHook
++  ];
++
++  meta = {
++    description = "Sort uv's dependencies alphabetically";
++    homepage = "https://github.com/ninoseki/uv-sort";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aaronjheng ];
++    mainProgram = "uv-sort";
++  };
++}

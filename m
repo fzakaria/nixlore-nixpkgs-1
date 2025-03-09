@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.libusb1: 3.2.0 -> 3.3.0
-Date: Sun, 09 Mar 2025 17:15:45 +0000
-Message-ID: <388474.patch.705d4396dc01@nixpkgs.nixlore.dev>
-In-Reply-To: <388474@nixpkgs.nixlore.dev>
-References: <388474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mpvScripts: miscelaneous refactors
+Date: Sun, 09 Mar 2025 17:15:54 +0000
+Message-ID: <388475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388474/commits/705d4396dc0191dad502b4f8c4ca4812f0bcf5ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388475
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libusb1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Under `mpvScripts`:
+- `buildLua`: add `runtime-dependencies`, DRY-out the `PATH`-wrangling
+- `mpv-osc-tethys`: de-recursify attrsets
+- `vr-reversal`: convert to `buildLua`
 
-diff --git a/pkgs/development/python-modules/libusb1/default.nix b/pkgs/development/python-modules/libusb1/default.nix
-index 18a9603b0625..4ba25b72bb9a 100644
---- a/pkgs/development/python-modules/libusb1/default.nix
-+++ b/pkgs/development/python-modules/libusb1/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "libusb1";
--  version = "3.2.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vpelletier";
-     repo = "python-libusb1";
-     tag = version;
--    hash = "sha256-D2VMqrq1MQa6gp8vxDiLRAqTDyRGK3qVKo6YMmo5Zrg=";
-+    hash = "sha256-RPuSpkEsACbDkaG+nRuWAckvH/RStJgQWbfgTPY4OvQ=";
-   };
- 
-   patches = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388475
+base-commit: d7d81bbcb4f6b40ec92f5bbf81dcc4c9ef215383

@@ -1,27 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] openbao: add module and tests
-Date: Sun, 09 Mar 2025 22:19:11 +0000
-Message-ID: <386878.rc1986434292@nixpkgs.nixlore.dev>
-In-Reply-To: <386878.rc1986319550@nixpkgs.nixlore.dev>
-References: <386878@nixpkgs.nixlore.dev> <386878.rc1986319550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiotarfile: use fetchCargoVendor and refactor
+Date: Sun, 09 Mar 2025 22:38:28 +0000
+Message-ID: <386744.c2709108743@nixpkgs.nixlore.dev>
+In-Reply-To: <386744@nixpkgs.nixlore.dev>
+References: <386744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878#discussion_r1986434292
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386744#issuecomment-2709108743
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/openbao.nix b/nixos/modules/services/security/openbao.nix
-> @@ -0,0 +1,261 @@
-> [...]
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.openbao;
-> +  opt = options.services.openbao;
-> +
-> +  configFile = pkgs.writeText "openbao.hcl" ''
+Python 3.12 package failed with `/nix/store/y6lsn8yii574chgn4jjmrm38ncbr9p0m-unittest-check-hook/nix-support/setup-hook: line 6:  2264 Segmentation fault      (core dumped) /nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/bin/python3.12 -m unittest discover "${flagsArray[@]}"`.
 
-Hmm. I am a bit confused on details here. And I can't find any example config in JSON. https://openbao.org/docs/configuration/
+Built successfully when trying again ...

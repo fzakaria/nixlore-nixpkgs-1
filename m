@@ -1,17 +1,29 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gg: init at 0.2.18
-Date: Fri, 07 Mar 2025 08:45:21 +0000
-Message-ID: <295222.c2705863162@nixpkgs.nixlore.dev>
-In-Reply-To: <295222@nixpkgs.nixlore.dev>
-References: <295222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] formats.kdl: init
+Date: Sun, 09 Mar 2025 18:40:49 +0000
+Message-ID: <295211.rc1986390857@nixpkgs.nixlore.dev>
+In-Reply-To: <295211.patch.f85d6515fe25@nixpkgs.nixlore.dev>
+References: <295211@nixpkgs.nixlore.dev> <295211.patch.f85d6515fe25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295222#issuecomment-2705863162
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295211#discussion_r1986390857
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, but gg is already included in nixpkgs: https://github.com/NixOS/nixpkgs/blob/nixos-24.11/pkgs/by-name/go/go-graft/package.nix
+> diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+> @@ -364,6 +364,67 @@ have a predefined type and string generator already declared under
+> [...]
+> +`pkgs.formats.kdl` { }
+> +
+> +:   A function taking an empty attribute set (for future extensibility)
+> +    and returning a set with [KDL](https://kdl.dev/)-specific attributes `type`,
+> +    `lib` and `generate` as specified [below](#pkgs-formats-result).
+> +
+> +    `lib` is a set containing the functions `node` and `typed`, which are helper
+> +    functions indended to facilitate generating the required structure for pkgs.formats.kdl
 
-Sry I didn't notice that, I'll create a pr merge them.
+```suggestion
+    functions intended to facilitate generating the required structure for pkgs.formats.kdl
+```

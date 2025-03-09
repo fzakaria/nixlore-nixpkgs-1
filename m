@@ -1,49 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.96.4.25026 -> 1.97.2.25045
-Date: Sun, 09 Mar 2025 19:39:05 +0000
-Message-ID: <388513.patch.b134b36b5a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <388513@nixpkgs.nixlore.dev>
-References: <388513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Dataframe_image init
+Date: Sun, 09 Mar 2025 19:39:25 +0000
+Message-ID: <388352.rc1986403445@nixpkgs.nixlore.dev>
+In-Reply-To: <388352.patch.f8f3422e6bd1@nixpkgs.nixlore.dev>
+References: <388352@nixpkgs.nixlore.dev> <388352.patch.f8f3422e6bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388513/commits/b134b36b5a1a01c79dd5c0a5027e04b794e77c2f
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388352#discussion_r1986403445
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7891b38abc1f68dca5a74d9807e9543e89d8fe4)
----
- pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/dataframe_image/default.nix b/pkgs/development/python-modules/dataframe_image/default.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    # I've left in selenium/firefox dependencies I used as comments for
+> +    # convenience.
+> +
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Embed pandas DataFrames as images in pdf and markdown files when converting from Jupyter Notebooks";
+> +    homepage = "https://github.com/dexplo/dataframe_image";
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 5572076e6667..d87ea1df65eb 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -26,11 +26,11 @@ let
- 
-   sha256 =
-     {
--      x86_64-linux = "0xbnyi6g5a12bip1vh2b5ap5108gwxa9g9g3ncllllz3ak2jim5r";
--      x86_64-darwin = "0linvibppgjr4dwsrjpqd126m8izq757cnwkr0w4bv81k30j1jv6";
--      aarch64-linux = "1324p9av9vx8ywz55vdls53b34jp6csnqbm0y94v5azxjvwcr3kj";
--      aarch64-darwin = "160mwlz17fb0xq935ih35h8bd7dn7gmvy5szra0jdr754xcgn5z5";
--      armv7l-linux = "07dln5mgrhn0569m77rj30443hgk1z7z8xi442lh5y8ib729q10y";
-+      x86_64-linux = "14x7f1i5w8q40mbyc77nfw0kgccgfpzp3jg1r77lj307b8vlh0ma";
-+      x86_64-darwin = "1ma207pyhkn66hyswjhqpsm5n2180n5mclhw21ikd9jg4n63nwqs";
-+      aarch64-linux = "1qhx99s8n28lfs5fjl924qx04za4jqs7n286qz0izm9lhcdbdbid";
-+      aarch64-darwin = "1dm4l6crm79i16f3bs6m5v5icxsgzbwcmp4c66wcpnvzyqfqwz64";
-+      armv7l-linux = "1fp5bw8qkkzi9d9ifkfchidkgrad1kjl7hkwpgy5sdgvi49sbw8l";
-     }
-     .${system} or throwSystem;
- 
-@@ -41,7 +41,7 @@ callPackage ./generic.nix rec {
- 
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.94.2.24284";
-+  version = "1.97.2.25045";
-   pname = "vscodium";
- 
-   executableName = "codium";
+```suggestion
+    homepage = "https://www.dexplo.org/dataframe_image/";
+    downloadPage = "https://github.com/dexplo/dataframe_image";
+    changelog = "https://github.com/dexplo/dataframe_image/releases/tag/v${version}";
+```

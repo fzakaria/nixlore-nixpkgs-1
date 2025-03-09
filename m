@@ -1,45 +1,110 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opendungeons: unstable-2023-03-18 -> 0-unstable-2024-07-27
-Date: Sun, 09 Mar 2025 18:42:59 +0000
-Message-ID: <388503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opendungeons: unstable-2023-03-18 -> 0-unstable-2024-07-27
+Date: Sun, 09 Mar 2025 18:43:00 +0000
+Message-ID: <388503.patch.e0fb8d8f025f@nixpkgs.nixlore.dev>
+In-Reply-To: <388503@nixpkgs.nixlore.dev>
+References: <388503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388503/commits/e0fb8d8f025f56174988d19f238590918b659a9b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opendungeons/package.nix | 43 +++++++++++++++---------
+ 1 file changed, 27 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388503
-base-commit: 666fe4dd394d0627bf71150600711927d7e7b80a
+diff --git a/pkgs/by-name/op/opendungeons/package.nix b/pkgs/by-name/op/opendungeons/package.nix
+index 7478934a259c..d26b29df2f51 100644
+--- a/pkgs/by-name/op/opendungeons/package.nix
++++ b/pkgs/by-name/op/opendungeons/package.nix
+@@ -1,15 +1,22 @@
+ {
+   lib,
+   stdenv,
++  ogre_13,
++  cegui,
+   fetchFromGitHub,
++
++  # nativeBuildInputs
+   cmake,
+   pkg-config,
+-  ogre_13,
+-  cegui,
+-  boost,
+-  sfml,
+-  openal,
++
++  # buildInputs
++  boost183,
+   ois,
++  openal,
++  sfml,
++
++  # passthru
++  unstableGitUpdater,
+ }:
+ 
+ let
+@@ -24,13 +31,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "opendungeons";
+-  version = "unstable-2023-03-18";
++  version = "0-unstable-2024-07-27";
+ 
+   src = fetchFromGitHub {
+     owner = "paroj";
+     repo = "OpenDungeons";
+-    rev = "974378d75591214dccbe0fb26e6ec8a40c2156e0";
+-    hash = "sha256-vz9cT+rNcyKT3W9I9VRKcFol2SH1FhOhOALALjgKfIE=";
++    rev = "2574db9fbe99aeb6a058b7a27bc191da37978c95";
++    hash = "sha256-EeyLwZmaVzzbxPA4PIooVbw12wYb131x+rnIB8n4fgg=";
+   };
+ 
+   patches = [
+@@ -51,23 +58,27 @@ stdenv.mkDerivation {
+   ];
+ 
+   buildInputs = [
+-    ogre'
++    boost183
+     cegui'
+-    boost
+-    sfml
+-    openal
++    ogre'
+     ois
++    openal
++    sfml
+   ];
+ 
+   cmakeFlags = [
+-    "-DOD_TREAT_WARNINGS_AS_ERRORS=FALSE"
++    (lib.cmakeBool "OD_TREAT_WARNINGS_AS_ERRORS" false)
+   ];
+ 
+-  meta = with lib; {
++  passthru = {
++    updateScript = unstableGitUpdater { };
++  };
++
++  meta = {
+     description = "Open source, real time strategy game sharing game elements with the Dungeon Keeper series and Evil Genius";
+     mainProgram = "opendungeons";
+     homepage = "https://opendungeons.github.io";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       gpl3Plus
+       zlib
+       mit
+@@ -76,6 +87,6 @@ stdenv.mkDerivation {
+       ofl
+       cc-by-30
+     ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+ }

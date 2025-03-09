@@ -1,21 +1,30 @@
-From: "nyukuru" <nyukuru@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dunst: init module
-Date: Sun, 09 Mar 2025 21:41:49 +0000
-Message-ID: <387511.c2709082347@nixpkgs.nixlore.dev>
-In-Reply-To: <387511@nixpkgs.nixlore.dev>
-References: <387511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] habitat: use fetchCargoVendor & 1.6.848 -> 2.0.60
+Date: Sun, 09 Mar 2025 22:43:05 +0000
+Message-ID: <387434.r2669544134@nixpkgs.nixlore.dev>
+In-Reply-To: <387434@nixpkgs.nixlore.dev>
+References: <387434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387511#issuecomment-2709082347
-X-GitHub-Login: nyukuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387434#pullrequestreview-2669544134
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI theres a [dunst home-manager module](https://home-manager-options.extranix.com/?query=dunst&release=master), here's a brief comparison to this PR:
+Approved.
 
-I didn't think to check if hm had a module already so this was good insight
+## `nixpkgs-review` result
 
->  * this PR uses dunst as dbus package, while [hm creates a systemd service](https://github.com/nix-community/home-manager/blob/12e26a74e5eb1a31e13daaa08858689e25ebd449/modules/services/dunst.nix#L180-L196) and live config reloading works there
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-From what I could tell the functionality of reloading like done with the hm module doesn't work within nixpkgs. That is, systemd user services do not natively support restartTriggers and reloadTriggers. #246611
+Command: `nixpkgs-review pr 387434`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- habitat
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

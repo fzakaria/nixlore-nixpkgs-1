@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian: new package uses APFS, unable to open
-Date: Sun, 09 Mar 2025 22:22:27 +0000
-Message-ID: <388526.c2709101545@nixpkgs.nixlore.dev>
-In-Reply-To: <388526@nixpkgs.nixlore.dev>
-References: <388526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beecrypt: fix build with gcc 14, modernize
+Date: Sun, 09 Mar 2025 22:23:05 +0000
+Message-ID: <388495.r2669539590@nixpkgs.nixlore.dev>
+In-Reply-To: <388495@nixpkgs.nixlore.dev>
+References: <388495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388526#issuecomment-2709101545
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388495#pullrequestreview-2669539590
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken by https://github.com/NixOS/nixpkgs/pull/387328
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

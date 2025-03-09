@@ -1,23 +1,56 @@
-From: "Libadoxon" <Libadoxon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regreet: set right data dir (NixOS#377585)
-Date: Sat, 08 Mar 2025 22:14:13 +0000
-Message-ID: <383764.rc1986165431@nixpkgs.nixlore.dev>
-In-Reply-To: <383764.rc1986071434@nixpkgs.nixlore.dev>
-References: <383764@nixpkgs.nixlore.dev> <383764.rc1986071434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp3: 1.7.0 -> 1.8.0
+Date: Sun, 09 Mar 2025 00:54:04 +0000
+Message-ID: <383944.c2708594085@nixpkgs.nixlore.dev>
+In-Reply-To: <383944@nixpkgs.nixlore.dev>
+References: <383944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383764#discussion_r1986165431
-X-GitHub-Login: Libadoxon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383944#issuecomment-2708594085
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
-> @@ -167,10 +167,15 @@ in
->            group = config.users.users.${config.services.greetd.settings.default_session.user}.group;
->            mode = "0755";
->          };
-> +        dataDir =
-> +          if lib.versionAtLeast (cfg.package.version) "0.2.0" then
+## `nixpkgs-review` result
 
-There may be some weird edge case where a user uses an overlay for some obscure reason to downgrade the version, thought it would be nice to have but I can remove it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383944`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- credslayer
+- credslayer.dist
+
+  :white_check_mark: 26 packages built:
+
+- curlHTTP3
+- curlHTTP3.bin
+- curlHTTP3.dev
+- curlHTTP3.devdoc
+- curlHTTP3.man
+- hfinger
+- hfinger.dist
+- nghttp3
+- nghttp3.dev
+- nghttp3.doc
+- ngtcp2
+- ngtcp2.dev
+- ngtcp2.doc
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.pyshark
+- python312Packages.pyshark.dist
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.pyshark
+- python313Packages.pyshark.dist
+- termshark
+- tshark (wireshark-cli)
+- tshark.dev (wireshark-cli.dev)
+- wireshark (wireshark-qt)
+- wireshark.dev (wireshark-qt.dev)

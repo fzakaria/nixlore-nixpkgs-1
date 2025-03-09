@@ -1,19 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils-noprefix: 0.0.29 -> 0.0.30
-Date: Sun, 09 Mar 2025 12:14:21 +0000
-Message-ID: <388406.r2669410616@nixpkgs.nixlore.dev>
-In-Reply-To: <388406@nixpkgs.nixlore.dev>
-References: <388406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clasp-common-lisp: 2.6.0 -> 2.7.0
+Date: Sun, 09 Mar 2025 12:14:57 +0000
+Message-ID: <388335.merged.1741522497@nixpkgs.nixlore.dev>
+In-Reply-To: <388335@nixpkgs.nixlore.dev>
+References: <388335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388406#pullrequestreview-2669410616
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388335
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I manually tested a few utilities on both x86_64-linux and aarch64-linux. Both the package update and its outputs look fine.
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Merged into master as 38075bed8e6a6e92a360faafe7afb97a30ca812b.

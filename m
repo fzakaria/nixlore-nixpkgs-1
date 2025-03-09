@@ -1,40 +1,146 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pcffont: 0.0.16 -> 0.0.17
-Date: Sun, 09 Mar 2025 08:37:16 +0000
-Message-ID: <388390.patch.958589420aad@nixpkgs.nixlore.dev>
-In-Reply-To: <388390@nixpkgs.nixlore.dev>
-References: <388390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm.fetchDeps: ignore packageManager field in package.json
+Date: Sun, 09 Mar 2025 08:43:47 +0000
+Message-ID: <388252.c2708739490@nixpkgs.nixlore.dev>
+In-Reply-To: <388252@nixpkgs.nixlore.dev>
+References: <388252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388390/commits/958589420aad9178d7739b5679025762edddcf0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388252#issuecomment-2708739490
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pcffont/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pcffont/default.nix b/pkgs/development/python-modules/pcffont/default.nix
-index f663f812c826..714a54fbb24c 100644
---- a/pkgs/development/python-modules/pcffont/default.nix
-+++ b/pkgs/development/python-modules/pcffont/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pcffont";
--  version = "0.0.16";
-+  version = "0.0.17";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "pcffont";
-     inherit version;
--    hash = "sha256-erZ9zcXZqBg71subC8U7QA7nwwoh2lQeIzRAkmxBxzg=";
-+    hash = "sha256-rno4zgK3mdlkAGC76HkcNo+O8G+FW0oqdg0uuYqdJm4=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388252 --skip-package backrest --skip-package shadcn --skip-package follow  --skip-package documenso --skip-package wrangler --skip-package typespec`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- froide
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+
+  :white_check_mark: 112 packages built:
+
+- aonsoku
+- apache-answer
+- artalk
+- astro-language-server
+- authelia
+- autobrr
+- autoprefixer
+- bash-language-server
+- bumpp
+- cdxgen
+- clash-verge-rev
+- concurrently
+- daed
+- deltachat-desktop
+- en-croissant
+- equibop
+- equicord
+- flood
+- geph.gui
+- ghostfolio
+- gitbutler
+- gitify
+- goofcord
+- gui-for-clash
+- gui-for-singbox
+- heroic
+- heroic-unwrapped
+- hoarder
+- homebox
+- homer
+- it-tools
+- jellyseerr
+- legcord
+- lemmy-ui
+- metacubexd
+- misskey
+- modrinth-app
+- modrinth-app-unwrapped
+- moonfire-nvr
+- moonlight
+- n8n
+- ni
+- ocis
+- overlayed
+- parca
+- pds
+- pgrok
+- pgrok.server
+- pingvin-share.backend
+- piped
+- podman-desktop
+- porn-vault
+- postcss-cli
+- pot
+- prisma
+- private-gpt
+- private-gpt.dist
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python313Packages.gradio.dist
+- readest
+- renovate
+- rmfakecloud
+- rquickshare
+- rquickshare-legacy
+- rsshub
+- siyuan
+- sketchybar-app-font
+- slimevr
+- stylelint-lsp
+- surrealist
+- synchrony
+- syncyomi
+- tabby-agent
+- tailwindcss-language-server
+- taler-challenger
+- taler-merchant
+- taler-sync
+- taler-wallet-core
+- taze
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_17
+- teleport_17.client
+- vencord
+- vencord-web-extension
+- vesktop
+- vikunja
+- voicevox
+- vtsls
+- wealthfolio
+- webcord-vencord
+- youtube-music
+- zammad
+- zenn-cli
+- zigbee2mqtt_2
+- zipline
+
+Skipped packages are known for failing on master.

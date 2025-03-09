@@ -1,19 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcpelauncher-client: 1.1.2-qt6 -> 1.2.0-qt6
+Subject: [PATCH 0/2] btcpayserver: 1.13.7 -> 2.0.7
 Date: Sun, 09 Mar 2025 15:57:04 +0000
-Message-ID: <388240.r2669460774@nixpkgs.nixlore.dev>
-In-Reply-To: <388240@nixpkgs.nixlore.dev>
-References: <388240@nixpkgs.nixlore.dev>
+Message-ID: <388459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388240#pullrequestreview-2669460774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388459
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- [x] The [nix-bitcoin VM test](https://gist.github.com/erikarvstedt/9fb8eaf4b5aad042942bda1310dfc483) succeeds on `x86_64-linux`.
 
-Diff LGTM
+Notes for reviewers:
+You can verify GPG signatures with `refetch=1 pkgs/by-name/bt/btcpayserver/update.sh`.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+cc @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388459
+base-commit: 4e651defeb9525ca6f62bb317a10863584f7700f

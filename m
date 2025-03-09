@@ -1,51 +1,19 @@
-From: "craigdallimore" <craigdallimore@users.noreply.github.com>
+From: "doggobit0" <doggobit0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module Request: nixos/mcphub.nvim
-Date: Sun, 09 Mar 2025 00:37:07 +0000
-Message-ID: <388331@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: efivar
+Date: Sun, 09 Mar 2025 00:38:39 +0000
+Message-ID: <388309.c2708588664@nixpkgs.nixlore.dev>
+In-Reply-To: <388309@nixpkgs.nixlore.dev>
+References: <388309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388331
-X-GitHub-Login: craigdallimore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388309#issuecomment-2708588664
+X-GitHub-Login: doggobit0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+So I'm currently building the image based on 24.04, and I am way further into the process than before. That implies that this commit would've been the one breaking it:
 
-- Unstable (25.05)
+https://github.com/NixOS/nixpkgs/commit/405d72d3b3c30403fb2fa7304c323e3d4cf80e90
 
-### Describe the proposed module
-
-The repo describes itself as
-
-> A powerful Neovim plugin for managing MCP (Model Context Protocol) servers.
-
-The neovim plugin expects to interface with a node module which has a repo here: https://github.com/ravitemer/mcp-hub
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/388331
+However, I will confirm 100% in ~~100 years~~a few hours when it finishes :)

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcupsfilters: 2.1.0 -> 2.1.1
-Date: Sun, 09 Mar 2025 09:40:45 +0000
-Message-ID: <383227.merged.1741513245@nixpkgs.nixlore.dev>
-In-Reply-To: <383227@nixpkgs.nixlore.dev>
-References: <383227@nixpkgs.nixlore.dev>
+Subject: Re: nim_lk: failed to parse output of nix-prefetch-git
+Date: Sun, 09 Mar 2025 10:29:57 +0000
+Message-ID: <383283.c2708786485@nixpkgs.nixlore.dev>
+In-Reply-To: <383283@nixpkgs.nixlore.dev>
+References: <383283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383227
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383283#issuecomment-2708786485
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3e32b642a31e6714ec1b712de8c91a3352ce7e1.
+I discovered that nix-shell sets `$TMPDIR` to a directory without creating it, and `nix-prefetch-git` can't deal with that. https://git.sr.ht/~ehmry/nim_lk/commit/cf348716314d311c9a6fa24e773846bf04ed814c

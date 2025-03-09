@@ -1,27 +1,27 @@
 From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] openbao: add module and tests
-Date: Sun, 09 Mar 2025 22:04:36 +0000
-Message-ID: <386878.rc1986431560@nixpkgs.nixlore.dev>
-In-Reply-To: <386878.rc1986314114@nixpkgs.nixlore.dev>
-References: <386878@nixpkgs.nixlore.dev> <386878.rc1986314114@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 22:11:01 +0000
+Message-ID: <386878.rc1986432764@nixpkgs.nixlore.dev>
+In-Reply-To: <386878.rc1986315647@nixpkgs.nixlore.dev>
+References: <386878@nixpkgs.nixlore.dev> <386878.rc1986315647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878#discussion_r1986431560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878#discussion_r1986432764
 X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/openbao.nix b/nixos/modules/services/security/openbao.nix
-> @@ -0,0 +1,261 @@
+> diff --git a/nixos/tests/openbao.nix b/nixos/tests/openbao.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +      restartIfChanged = false; # do not restart on "nixos-rebuild switch". It would seal the storage and disrupt the clients.
-> +
-> +      startLimitIntervalSec = 60;
-> +      startLimitBurst = 3;
-> +      serviceConfig = {
-> +        User = "openbao";
-> +        Group = "openbao";
-> +        ExecStart = "${cfg.package}/bin/bao server ${configOptions}";
+> +  name = "openbao";
+> +  meta = with pkgs.lib.maintainers; {
+> +    maintainers = [ brianmay ];
+> +  };
+> +  nodes.machine =
+> +    { pkgs, ... }:
+> +    {
+> +      environment.systemPackages = [ pkgs.openbao ];
 
-Fixed.
+Probably a good idea.

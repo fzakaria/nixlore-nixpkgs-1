@@ -1,19 +1,26 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] electron-{bin,source,chromedriver}_35: init at 35.0.3
-Date: Sun, 09 Mar 2025 14:53:37 +0000
-Message-ID: <387294.c2708897973@nixpkgs.nixlore.dev>
-In-Reply-To: <387294@nixpkgs.nixlore.dev>
-References: <387294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] met: init at 0.0.5
+Date: Sun, 09 Mar 2025 15:04:16 +0000
+Message-ID: <387282.c2708903316@nixpkgs.nixlore.dev>
+In-Reply-To: <387282@nixpkgs.nixlore.dev>
+References: <387282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294#issuecomment-2708897973
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387282#issuecomment-2708903316
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I highly doubt lib.optionals is what we want, that's for lists.
-Maybe just `if cond then val else null` is the easiest?
-Not sure if that causes a rebuild or not.
+## `nixpkgs-review` result
 
-Or perhaps lib.optionalString works?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387282`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- met

@@ -1,45 +1,29 @@
-From: "Emery Hemingway" <emery@slow.janky.email>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nim_lk: 20241025 -> 20250309
-Date: Sun, 09 Mar 2025 12:04:17 +0000
-Message-ID: <388420.patch.6bcbe7d52143@nixpkgs.nixlore.dev>
-In-Reply-To: <388420@nixpkgs.nixlore.dev>
-References: <388420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tribler: 7.14.0 -> 8.2.3
+Date: Sun, 09 Mar 2025 12:05:25 +0000
+Message-ID: <388333.rc1986305329@nixpkgs.nixlore.dev>
+In-Reply-To: <388333.patch.df3bc5326076@nixpkgs.nixlore.dev>
+References: <388333@nixpkgs.nixlore.dev> <388333.patch.df3bc5326076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388420/commits/6bcbe7d52143faec96dd58ada0b1e7f2ae028051
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388333#discussion_r1986305329
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nim_lk/package.nix | 2 +-
- pkgs/by-name/ni/nim_lk/sbom.json   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tr/tribler/package.nix b/pkgs/by-name/tr/tribler/package.nix
+> @@ -1,131 +1,144 @@
+> [...]
+> -    cp $out/build/debian/tribler/usr/share/applications/org.tribler.Tribler.desktop $out/share/applications/
+> -    cp $out/build/debian/tribler/usr/share/pixmaps/tribler_big.xpm $out/share/icons/tribler.xpm
+> -    mkdir -p $out/share/copyright/tribler
+> -    mv $out/LICENSE $out/share/copyright/tribler
+> -  '';
+> +  configurePhase = ''
+> +    ln -s ${./pyproject.toml} pyproject.toml
+> +    ln -s ${./__main__.py} src/tribler/__main__.py
 
-diff --git a/pkgs/by-name/ni/nim_lk/package.nix b/pkgs/by-name/ni/nim_lk/package.nix
-index 17c069ba12b5..d4d80e83143c 100644
---- a/pkgs/by-name/ni/nim_lk/package.nix
-+++ b/pkgs/by-name/ni/nim_lk/package.nix
-@@ -17,7 +17,7 @@ buildNimSbom (finalAttrs: {
-     owner = "~ehmry";
-     repo = "nim_lk";
-     rev = finalAttrs.version;
--    hash = "sha256-1WD1UVi6N7tftE69LAhx86Qxc97oMHKARFsCVGqtEm4=";
-+    hash = "sha256-BZNQs8zMtBMcqafvU+WyjtBZQJ8zhQIPSR51j7C9Z6g=";
-   };
- 
-   buildInputs = [ openssl ];
-diff --git a/pkgs/by-name/ni/nim_lk/sbom.json b/pkgs/by-name/ni/nim_lk/sbom.json
-index 46000bf289a8..2d7dc359ea95 100644
---- a/pkgs/by-name/ni/nim_lk/sbom.json
-+++ b/pkgs/by-name/ni/nim_lk/sbom.json
-@@ -7,7 +7,7 @@
-       "bom-ref": "pkg:nim/nim_lk",
-       "name": "nim_lk",
-       "description": "Tool for generating Nim lockfiles",
--      "version": "20241025",
-+      "version": "20250309",
-       "authors": [
-         {
-           "name": "Emery Hemingway"
+You can cp the filesinstead of linkin 
+
+That way the tribler derivation wont have so many dependencies in its runtime closure

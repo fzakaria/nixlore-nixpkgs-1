@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnick: 2025.1.0 -> 2025.2.0
-Date: Sun, 09 Mar 2025 13:00:56 +0000
-Message-ID: <386607.merged.1741525256@nixpkgs.nixlore.dev>
-In-Reply-To: <386607@nixpkgs.nixlore.dev>
-References: <386607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] openbao: add module and tests
+Date: Sun, 09 Mar 2025 13:08:31 +0000
+Message-ID: <386878.rc1986319550@nixpkgs.nixlore.dev>
+In-Reply-To: <386878.patch.e803cf377ae7@nixpkgs.nixlore.dev>
+References: <386878@nixpkgs.nixlore.dev> <386878.patch.e803cf377ae7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386607
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878#discussion_r1986319550
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5ab593d6625b10544a53c6189f1e31b00bb9ffc.
+> diff --git a/nixos/modules/services/security/openbao.nix b/nixos/modules/services/security/openbao.nix
+> @@ -0,0 +1,261 @@
+> [...]
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.services.openbao;
+> +  opt = options.services.openbao;
+> +
+> +  configFile = pkgs.writeText "openbao.hcl" ''
+
+This file can be JSON, let's use an [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) style settings option.

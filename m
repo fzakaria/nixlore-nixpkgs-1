@@ -1,15 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "zvolin" <zvolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/12]_akkoma:_3.14.1_=E2=86=92_3.15.1?=
-Date: Sun, 09 Mar 2025 02:30:44 +0000
-Message-ID: <381201.c2708630801@nixpkgs.nixlore.dev>
-In-Reply-To: <381201@nixpkgs.nixlore.dev>
-References: <381201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17.{clang,tblgen}: fix builds on aarch64
+Date: Sun, 09 Mar 2025 12:09:20 +0000
+Message-ID: <381163.c2708825039@nixpkgs.nixlore.dev>
+In-Reply-To: <381163@nixpkgs.nixlore.dev>
+References: <381163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381201#issuecomment-2708630801
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381163#issuecomment-2708825039
+X-GitHub-Login: zvolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just removed `forceFetchGit = true`, as upstream tarballs appear to be available again.
+rebased and checked `clang_17`

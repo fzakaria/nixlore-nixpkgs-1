@@ -1,88 +1,47 @@
-From: "Petr Zahradnik" <junior@zahradnik.cz>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mailsend: modernize
+Subject: [PATCH 0/1] vowpal-wabbit: 9.6.0 -> 9.10.0
 Date: Sun, 09 Mar 2025 22:59:25 +0000
-Message-ID: <388552.patch.c97569906add@nixpkgs.nixlore.dev>
-In-Reply-To: <388552@nixpkgs.nixlore.dev>
-References: <388552@nixpkgs.nixlore.dev>
+Message-ID: <388553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388552/commits/c97569906adde1517e374b38c4ffafc00b79a4ab
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388553
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailsend/package.nix | 35 ++++++++++++++++++----------
- 1 file changed, 23 insertions(+), 12 deletions(-)
+https://github.com/VowpalWabbit/vowpal_wabbit/releases/tag/9.10.0
 
-diff --git a/pkgs/by-name/ma/mailsend/package.nix b/pkgs/by-name/ma/mailsend/package.nix
-index a3f2c59ebf52..11972b36023e 100644
---- a/pkgs/by-name/ma/mailsend/package.nix
-+++ b/pkgs/by-name/ma/mailsend/package.nix
-@@ -1,18 +1,21 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   fetchpatch,
-   openssl,
-+  versionCheckHook,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mailsend";
-   version = "1.19";
- 
--  src = fetchurl {
--    url = "https://github.com/muquit/mailsend/archive/${version}.tar.gz";
--    sha256 = "sha256-Vl72vibFjvdQZcVRnq6N1VuuMUKShhlpayjSQrc0k/c=";
-+  src = fetchFromGitHub {
-+    owner = "muquit";
-+    repo = "mailsend";
-+    tag = finalAttrs.version;
-+    hash = "sha256-g1V4NrFlIz8oh7IS+cGWG6eje6kBGvPZS7Q131ESrXI=";
-   };
- 
-   buildInputs = [
-@@ -23,9 +26,11 @@ stdenv.mkDerivation rec {
-   ];
- 
-   patches = [
--    (fetchurl {
-+    # OpenSSL 1.1 support for HMAC api
-+    (fetchpatch {
-+      name = "openssl-1-1-hmac.patch";
-       url = "https://github.com/muquit/mailsend/commit/960df6d7a11eef90128dc2ae660866b27f0e4336.patch";
--      sha256 = "0vz373zcfl19inflybfjwshcq06rvhx0i5g0f4b021cxfhyb1sm0";
-+      hash = "sha256-Gy4pZMYoUXcjMatw5BSk+IUKXjgpLCwPXtfC++WPKAM=";
-     })
-     # Pull fix pending upstream inclusion for parallel build failures:
-     #   https://github.com/muquit/mailsend/pull/165
-@@ -40,13 +45,19 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "-V";
-+
-+  meta = {
-     description = "CLI email sending tool";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ raskin ];
-+    platforms = lib.platforms.linux;
-     homepage = "https://github.com/muquit/mailsend";
-     downloadPage = "https://github.com/muquit/mailsend/releases";
-     mainProgram = "mailsend";
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388553
+base-commit: e692c8acc5341fccf8b4e4ad881da1367b06fc7f

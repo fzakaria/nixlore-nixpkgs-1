@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty-theme: 0-unstable-2025-02-16 -> 0-unstable-2025-02-20
-Date: Sun, 09 Mar 2025 14:51:38 +0000
-Message-ID: <386729.merged.1741531898@nixpkgs.nixlore.dev>
-In-Reply-To: <386729@nixpkgs.nixlore.dev>
-References: <386729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_temporal:_1.26.2_=E2=86=92_1.27.1?=
+Date: Sun, 09 Mar 2025 17:08:16 +0000
+Message-ID: <386740.c2708965649@nixpkgs.nixlore.dev>
+In-Reply-To: <386740@nixpkgs.nixlore.dev>
+References: <386740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386729
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386740#issuecomment-2708965649
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4c253e01feac22f6e38af5ed2ba4e49c89488c1.
+just found, that this is accepted as well: https://github.com/NixOS/nixpkgs/blob/20c097e47b01d08899a23f36c696c36ef359ee4d/pkgs/README.md?plain=1#L135

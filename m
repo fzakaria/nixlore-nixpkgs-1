@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.10.1 -> 0.11.0
-Date: Sun, 09 Mar 2025 13:39:38 +0000
-Message-ID: <388416.merged.1741527578@nixpkgs.nixlore.dev>
-In-Reply-To: <388416@nixpkgs.nixlore.dev>
-References: <388416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zitadel: 2.58.3 -> 2.71.1
+Date: Sun, 09 Mar 2025 13:39:40 +0000
+Message-ID: <388353.c2708861982@nixpkgs.nixlore.dev>
+In-Reply-To: <388353@nixpkgs.nixlore.dev>
+References: <388353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388416
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388353#issuecomment-2708861982
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2456f2f2a86cfea2a0eeedd49e731dc6c8442e7.
+One day I'll get those hashes right *\*sigh\**
+Tests should be fixed now.

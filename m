@@ -1,179 +1,33 @@
-From: "Elle Najt" <lnajt4@gmail.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dataframe_image: init at 0.2.7
-Date: Sun, 09 Mar 2025 03:01:51 +0000
-Message-ID: <388352.patch.f8f3422e6bd1@nixpkgs.nixlore.dev>
-In-Reply-To: <388352@nixpkgs.nixlore.dev>
-References: <388352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] iwe: 0.0.17 -> 0.0.27
+Date: Sun, 09 Mar 2025 03:04:10 +0000
+Message-ID: <388105.c2708642676@nixpkgs.nixlore.dev>
+In-Reply-To: <388105@nixpkgs.nixlore.dev>
+References: <388105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388352/commits/f8f3422e6bd17d74a776e98fa360d14ab1f93145
-X-GitHub-Login: ElleNajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388105#issuecomment-2708642676
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A python package for embedding pandas DataFrames as images into pdf and markdown documents
+## `nixpkgs-review` result
 
-While the selinium tests are failing, the chromium
-tests are not, and dfi.export(... table_conversion="chrome") works properly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For instance, the following code block runs and produces correct output:
+Command: `nixpkgs-review pr 388105`
 
-```python
-import pandas as pd
-import dataframe_image as dfi
-df = pd.DataFrame({"A": [1, 2, 3], "B": [4, 5, 6]})
-styled_df = df.style.background_gradient()
-dfi.export(styled_df, "styled_df.png", table_conversion="chrome", dpi=400)
-```
 ---
- .../dataframe_image/default.nix               | 126 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 128 insertions(+)
- create mode 100644 pkgs/development/python-modules/dataframe_image/default.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/dataframe_image/default.nix b/pkgs/development/python-modules/dataframe_image/default.nix
-new file mode 100644
-index 000000000000..a638a4fec2c2
---- /dev/null
-+++ b/pkgs/development/python-modules/dataframe_image/default.nix
-@@ -0,0 +1,126 @@
-+{
-+  stdenv,
-+  pkgs,
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  python3Packages,
-+  texlive,
-+  chromium,
-+  pandoc,
-+  playwright-driver,
-+}:
-+
-+let
-+  version = "0.2.7";
-+
-+  pythonDeps = with python3Packages; [
-+    notebook
-+    ipykernel
-+    pytest
-+    pytest-asyncio
-+    matplotlib
-+    pandas
-+    html2image
-+    nbconvert
-+    aiohttp
-+    requests
-+    pillow
-+    packaging
-+    mistune
-+    lxml
-+    beautifulsoup4
-+    cssutils
-+    playwright
-+    chromium
-+    pandoc
-+    setuptools-scm
-+    cssselect
-+    # selenium
-+  ];
-+
-+  testDeps = with python3Packages; [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
-+
-+  systemDeps = [
-+    texlive.combined.scheme-small
-+    playwright-driver.browsers
-+    chromium
-+    pandoc
-+    # pkgs.firefox-unwrapped
-+    # pkgs.geckodriver
-+  ];
-+
-+in
-+python3Packages.buildPythonPackage rec {
-+  pname = "dataframe_image";
-+  inherit version;
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "dexplo";
-+    repo = "dataframe_image";
-+    tag = "v${version}";
-+    hash = "sha256-rX3afHEKGBZHkHPPKZFPiw6lt7lRYkpMhKvZIorXFok=";
-+  };
-+
-+  nativeBuildInputs = testDeps ++ systemDeps;
-+  buildInputs = with python3Packages; [ setuptools ];
-+  propagatedBuildInputs = pythonDeps ++ systemDeps;
-+  nativeCheckInputs = testDeps ++ systemDeps ++ (with python3Packages; [ pytestCheckHook ]);
-+
-+  pythonImportsCheck = [ "dataframe_image" ];
-+  doCheck = true;
-+
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+    export JUPYTER_PLATFORM_DIRS=1
-+    export MPLCONFIGDIR=$TMPDIR/matplotlib
-+    export PLAYWRIGHT_BROWSERS_PATH=${playwright-driver.browsers}
-+    # export PATH="${pkgs.geckodriver}/bin:$PATH"
-+  '';
-+
-+  makeWrapperArgs = [
-+    "--set PLAYWRIGHT_BROWSERS_PATH ${playwright-driver.browsers}"
-+    # "--prefix PATH : ${pkgs.geckodriver}/bin"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "-k 'not selenium and not test_latex[playwright]'"
-+    # The selenium tests are failing as firefox drivers cannot be found.
-+    # test_latex[playwright] is timing out.
-+    #
-+    # As dfi.export( ... ,table_conversion="chrome") works with the current
-+    # build, and therefore selenium seems unnecessary, I'm disabling these
-+    # tests.
-+    #
-+    # More specifically, these are the errors I'm getting:
-+    #
-+    # E           selenium.common.exceptions.WebDriverException: Message:
-+    # Unsupported platform/architecture combination: linux/aarch64
-+    #
-+    # E           selenium.common.exceptions.NoSuchDriverException: Message: Unable
-+    # to obtain driver for firefox; For documentation on this error, please visit:
-+    # https://www.selenium.dev/documentation/webdriver/troubleshooting/errors/driver_location
-+    #
-+    # For the latter, the solution described on the webpage is to add the driver
-+    # location to the path. As the linked driver is gecko driver, I included this
-+    # in dependencies and I added geckodriver's binary to PATH in preCheck and
-+    # makeWrapperArgs. However, this did not resolve the test failures.
-+    #
-+    # I've left in selenium/firefox dependencies I used as comments for
-+    # convenience.
-+
-+  ];
-+
-+  meta = {
-+    description = "Embed pandas DataFrames as images in pdf and markdown files when converting from Jupyter Notebooks";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ lnajt ];
-+    homepage = "https://www.dexplo.org/dataframe_image/";
-+    downloadPage = "https://github.com/dexplo/dataframe_image";
-+    changelog = "https://github.com/dexplo/dataframe_image/releases/tag/v${version}";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d07af8fb5894..24db42228f16 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3035,6 +3035,8 @@ self: super: with self; {
- 
-   datadog = callPackage ../development/python-modules/datadog { };
- 
-+  dataframe_image = callPackage ../development/python-modules/dataframe_image { };
-+
-   datafusion = callPackage ../development/python-modules/datafusion {
-     inherit (pkgs.darwin.apple_sdk.frameworks) Security SystemConfiguration;
-     protoc = pkgs.protobuf;
+  :white_check_mark: 1 package built:
+
+- iwe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iwe

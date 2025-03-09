@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: re-enable tests for many packages
-Date: Sun, 09 Mar 2025 11:43:51 +0000
-Message-ID: <384127.c2708815129@nixpkgs.nixlore.dev>
-In-Reply-To: <384127@nixpkgs.nixlore.dev>
-References: <384127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holos: init at 0.104.1
+Date: Sun, 09 Mar 2025 12:33:07 +0000
+Message-ID: <384434.c2708834341@nixpkgs.nixlore.dev>
+In-Reply-To: <384434@nixpkgs.nixlore.dev>
+References: <384434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384127#issuecomment-2708815129
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384434#issuecomment-2708834341
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Love it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/195

@@ -1,279 +1,207 @@
 From: "cjshearer" <cjshearer@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] ideamaker: attempt using older openexr version
-Date: Sun, 09 Mar 2025 15:35:49 +0000
-Message-ID: <388453.patch.b64acec9a45b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] ideamaker: attempt using bundled qt libs
+Date: Sun, 09 Mar 2025 15:35:50 +0000
+Message-ID: <388453.patch.99bb66222fea@nixpkgs.nixlore.dev>
 In-Reply-To: <388453@nixpkgs.nixlore.dev>
 References: <388453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388453/commits/b64acec9a45b73f790d6efa0d2927332d0601558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388453/commits/99bb66222fea499d765348cc273459218d88d4ce
 X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/id/ideamaker/bootstrap.patch |  15 ++
- pkgs/by-name/id/ideamaker/package.nix     | 170 ++++++++++++++--------
- 2 files changed, 126 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/by-name/id/ideamaker/bootstrap.patch
+ pkgs/by-name/id/ideamaker/package.nix | 145 +++-----------------------
+ 1 file changed, 17 insertions(+), 128 deletions(-)
 
-diff --git a/pkgs/by-name/id/ideamaker/bootstrap.patch b/pkgs/by-name/id/ideamaker/bootstrap.patch
-new file mode 100644
-index 000000000000..8c61148b8bc2
---- /dev/null
-+++ b/pkgs/by-name/id/ideamaker/bootstrap.patch
-@@ -0,0 +1,15 @@
-+diff -ur openexr-v2.2.0-src-orig/OpenEXR/bootstrap openexr-v2.2.0-src/OpenEXR/bootstrap
-+--- OpenEXR/bootstrap	2015-03-31 01:02:41.000000000 -0400
-++++ OpenEXR/bootstrap	2015-03-31 01:03:35.000000000 -0400
-+@@ -47,11 +47,6 @@
-+     fi
-+ }
-+ 
-+-# Check if /usr/local/share/aclocal exists
-+-if [ -d /usr/local/share/aclocal ]; then
-+-	ACLOCAL_INCLUDE="$ACLOCAL_INCLUDE -I /usr/local/share/aclocal"
-+-fi	
-+-
-+ run_cmd aclocal -I m4 $ACLOCAL_INCLUDE
-+ run_cmd $LIBTOOLIZE --automake --copy
-+ run_cmd automake --add-missing --copy
-\ No newline at end of file
 diff --git a/pkgs/by-name/id/ideamaker/package.nix b/pkgs/by-name/id/ideamaker/package.nix
-index f43ca2035098..c0ef62eefb2d 100644
+index c0ef62eefb2d..dd2116f24cdc 100644
 --- a/pkgs/by-name/id/ideamaker/package.nix
 +++ b/pkgs/by-name/id/ideamaker/package.nix
-@@ -3,6 +3,7 @@
-   boost,
-   c-blosc,
+@@ -1,139 +1,30 @@
+ {
+   autoPatchelfHook,
+-  boost,
+-  c-blosc,
    common-updater-scripts,
-+  copyDesktopItems,
+   copyDesktopItems,
    curl,
    dpkg,
-   fetchFromGitHub,
-@@ -17,7 +18,6 @@
+-  fetchFromGitHub,
++  e2fsprogs,
+   fetchurl,
+-  ilmbase,
+-  jemalloc,
++  gnutls,
++  gtk3,
+   jq,
+   lib,
+-  libcork,
+   libGLU,
++  libpsl,
+   libsForQt5,
++  lz4,
    makeDesktopItem,
-   nlopt,
-   opencascade-occt_7_6,
--  openexr,
-   openssl_1_1,
-   openvdb,
-   poly2tri-c,
-@@ -26,37 +26,63 @@
-   tbb,
-   unzip,
+-  nlopt,
+-  opencascade-occt_7_6,
+-  openssl_1_1,
+-  openvdb,
+-  poly2tri-c,
++  nghttp2,
+   shared-mime-info,
+   stdenv,
+-  tbb,
+-  unzip,
    writeShellApplication,
-+  automake,
-+  libtool,
-+  pkgconf,
-+  autoconf,
-+  zlib,
+-  automake,
+-  libtool,
+-  pkgconf,
+-  autoconf,
+-  zlib,
  }:
--stdenv.mkDerivation (finalAttrs: {
-+let
+ let
    pname = "ideamaker";
    version = "5.1.4.8480";
--  src =
--    let
--      semver = lib.strings.concatStringsSep "." (
--        lib.lists.init (builtins.splitVersion finalAttrs.version)
--      );
--    in
--    fetchurl {
--      url = "https://downcdn.raise3d.com/ideamaker/release/${semver}/ideaMaker_${finalAttrs.version}-ubuntu_amd64.deb";
--      hash = "sha256-vOiHqdegFHqA1PYYvtXBQSIl+OVq2oyAT80ZFtaIxl8=";
-+  semver = lib.strings.concatStringsSep "." (lib.lists.init (builtins.splitVersion version));
-+  description = "Raise3D's 3D slicer software";
-+  openexr_2_2_1 = stdenv.mkDerivation rec {
-+    name = "openexr-2.2.1";
-+
-+    src = fetchurl {
-+      url = "http://download.savannah.nongnu.org/releases/openexr/${name}.tar.gz";
-+      sha256 = "1kdf2gqznsdinbd5vcmqnif442nyhdf9l7ckc51410qm2gv5m6lg";
-     };
+   semver = lib.strings.concatStringsSep "." (lib.lists.init (builtins.splitVersion version));
+   description = "Raise3D's 3D slicer software";
+-  openexr_2_2_1 = stdenv.mkDerivation rec {
+-    name = "openexr-2.2.1";
+-
+-    src = fetchurl {
+-      url = "http://download.savannah.nongnu.org/releases/openexr/${name}.tar.gz";
+-      sha256 = "1kdf2gqznsdinbd5vcmqnif442nyhdf9l7ckc51410qm2gv5m6lg";
+-    };
+-
+-    patches = [
+-      ./bootstrap.patch
+-    ];
+-
+-    outputs = [
+-      "bin"
+-      "dev"
+-      "out"
+-      "doc"
+-    ];
+-
+-    preConfigure = ''
+-      ./bootstrap
+-    '';
+-
+-    nativeBuildInputs = [ pkgconf ];
+-    buildInputs = [
+-      autoconf
+-      automake
+-      libtool
+-    ];
+-    propagatedBuildInputs = [
+-      ilmbase
+-      zlib
+-    ];
+-
+-    enableParallelBuilding = true;
+-
+-    meta = {
+-      homepage = "http://www.openexr.com/";
+-      license = lib.licenses.bsd3;
+-      platforms = lib.platforms.all;
+-      maintainers = with lib.maintainers; [ wkennington ];
+-    };
+-  };
+-
+-  openvdb_5_0_0 = (
+-    openvdb.overrideAttrs {
+-      # attempting to build https://github.com/NixOS/nixpkgs/commit/7053b097de9334b07f6b74476b6b206542695731
+-      version = "5.0.0";
+-      outputs = [ "out" ];
+-      src = fetchFromGitHub {
+-        owner = "AcademySoftwareFoundation";
+-        repo = "openvdb";
+-        rev = "v5.0.0";
+-        sha256 = "sha256-OzttcC8QfGirBI4Yb0EBCxDK4gvCsP5WOMX59vINVJg=";
+-      };
+-
+-      nativeBuildInputs = [ ];
+-
+-      buildInputs = [
+-        unzip
+-        openexr_2_2_1
+-        boost
+-        tbb
+-        jemalloc
+-        c-blosc
+-        ilmbase
+-      ];
+-
+-      cmakeFlags = [ ];
+-
+-      postFixup = "";
+-
+-      setSourceRoot = ''
+-        sourceRoot=$(echo */openvdb)
+-      '';
+-
+-      installTargets = "install_lib";
+-
+-      enableParallelBuilding = true;
+-
+-      buildFlags = ''
+-        lib
+-        DESTDIR=$(out)
+-        HALF_LIB=-lHalf
+-        TBB_LIB=-ltbb
+-        BLOSC_LIB=-lblosc
+-        LOG4CPLUS_LIB=
+-        BLOSC_INCLUDE_DIR=${c-blosc}/include/
+-        BLOSC_LIB_DIR=${c-blosc}/lib/
+-      '';
+-
+-      installFlags = ''DESTDIR=$(out)'';
+-
+-      NIX_CFLAGS_COMPILE = "-I${openexr_2_2_1.dev}/include/OpenEXR -I${ilmbase.dev}/include/OpenEXR/";
+-      NIX_LDFLAGS = "-lboost_iostreams";
+-    }
+-  );
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -151,16 +42,15 @@ stdenv.mkDerivation {
+   ];
  
--  nativeBuildInputs = [
--    autoPatchelfHook
--    dpkg
--    shared-mime-info
--    libsForQt5.wrapQtAppsHook
--  ];
-+    patches = [
-+      ./bootstrap.patch
-+    ];
- 
--  buildInputs = [
+   buildInputs = [
 -    curl
 -    libcork
--    libGLU
+     libGLU
 -    libsForQt5.quazip
 -    nlopt
 -    opencascade-occt_7_6
 -    openssl_1_1
--    (openvdb.overrideAttrs {
-+    outputs = [
-+      "bin"
-+      "dev"
-+      "out"
-+      "doc"
-+    ];
-+
-+    preConfigure = ''
-+      ./bootstrap
-+    '';
-+
-+    nativeBuildInputs = [ pkgconf ];
-+    buildInputs = [
-+      autoconf
-+      automake
-+      libtool
-+    ];
-+    propagatedBuildInputs = [
-+      ilmbase
-+      zlib
-+    ];
-+
-+    enableParallelBuilding = true;
-+
-+    meta = {
-+      homepage = "http://www.openexr.com/";
-+      license = lib.licenses.bsd3;
-+      platforms = lib.platforms.all;
-+      maintainers = with lib.maintainers; [ wkennington ];
-+    };
-+  };
-+
-+  openvdb_5_0_0 = (
-+    openvdb.overrideAttrs {
-       # attempting to build https://github.com/NixOS/nixpkgs/commit/7053b097de9334b07f6b74476b6b206542695731
-       version = "5.0.0";
-       outputs = [ "out" ];
-@@ -71,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-       buildInputs = [
-         unzip
--        openexr
-+        openexr_2_2_1
-         boost
-         tbb
-         jemalloc
-@@ -104,9 +130,35 @@ stdenv.mkDerivation (finalAttrs: {
- 
-       installFlags = ''DESTDIR=$(out)'';
- 
--      NIX_CFLAGS_COMPILE = "-I${openexr.dev}/include/OpenEXR -I${ilmbase.dev}/include/OpenEXR/";
-+      NIX_CFLAGS_COMPILE = "-I${openexr_2_2_1.dev}/include/OpenEXR -I${ilmbase.dev}/include/OpenEXR/";
-       NIX_LDFLAGS = "-lboost_iostreams";
--    })
-+    }
-+  );
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+  src = fetchurl {
-+    url = "https://downcdn.raise3d.com/ideamaker/release/${semver}/ideaMaker_${version}-ubuntu_amd64.deb";
-+    hash = "sha256-vOiHqdegFHqA1PYYvtXBQSIl+OVq2oyAT80ZFtaIxl8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
-+    dpkg
-+    shared-mime-info
-+    libsForQt5.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    libcork
-+    libGLU
-+    libsForQt5.quazip
-+    nlopt
-+    opencascade-occt_7_6
-+    openssl_1_1
-+    openvdb_5_0_0
-     poly2tri-c
-     tbb
+-    openvdb_5_0_0
+-    poly2tri-c
+-    tbb
++    lz4
++    e2fsprogs
++    gnutls
++    gtk3
++    nghttp2
++    libpsl
++    # libsForQt5.qtbase
++    # libsForQt5.qt5.qtwayland
    ];
-@@ -134,37 +186,37 @@ stdenv.mkDerivation (finalAttrs: {
-     install -D usr/share/ideamaker/icons/ideamaker-icon.png \
-       $out/share/pixmaps/ideamaker.png
  
--    ln -s ${finalAttrs.desktopItem}/share/applications $out/share/
+   installPhase = ''
+@@ -170,10 +60,9 @@ stdenv.mkDerivation {
+       $out/bin/ideamaker
+ 
+     mkdir $out/lib
+-    cp -a usr/lib/x86_64-linux-gnu/ideamaker/libIM* $out/lib
 -
-     runHook postInstall
-   '';
+-    patchelf --replace-needed libquazip.so.1 libquazip1-qt5.so $out/lib/*
+-    patchelf --replace-needed libpoly2tri.so.1 libpoly2tri-c-0.1.so $out/lib/*
++    # shopt -s extglob
++    # cp -a usr/lib/x86_64-linux-gnu/ideamaker/!(libQt5*) $out/lib
++    cp -a usr/lib/x86_64-linux-gnu/ideamaker/* $out/lib
  
--  desktopItem = makeDesktopItem {
--    name = "ideamaker";
--    exec = "ideamaker";
--    icon = "ideamaker";
--    desktopName = "Ideamaker";
--    comment = "ideaMaker - www.raise3d.com";
--    categories = [
--      "Qt"
--      "Utility"
--      "3DGraphics"
--      "Viewer"
--      "Engineering"
--    ];
--    genericName = finalAttrs.meta.description;
--    mimeTypes = [
--      "application/x-ideamaker"
--      "model/3mf"
--      "model/obj"
--      "model/stl"
--      "text/x.gcode"
--    ];
--    noDisplay = false;
--    startupNotify = true;
--    terminal = false;
--    type = "Application";
--  };
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "ideamaker";
-+      exec = "ideamaker";
-+      icon = "ideamaker";
-+      desktopName = "Ideamaker";
-+      comment = "ideaMaker - www.raise3d.com";
-+      categories = [
-+        "Qt"
-+        "Utility"
-+        "3DGraphics"
-+        "Viewer"
-+        "Engineering"
-+      ];
-+      genericName = description;
-+      mimeTypes = [
-+        "application/x-ideamaker"
-+        "model/3mf"
-+        "model/obj"
-+        "model/stl"
-+        "text/x.gcode"
-+      ];
-+      noDisplay = false;
-+      startupNotify = true;
-+      terminal = false;
-+      type = "Application";
-+    })
-+  ];
- 
-   passthru.updateScript = lib.getExe (writeShellApplication {
-     name = "ideamaker-update-script";
-@@ -183,12 +235,12 @@ stdenv.mkDerivation (finalAttrs: {
-   });
- 
-   meta = {
-+    inherit description;
-     homepage = "https://www.raise3d.com/ideamaker/";
-     changelog = "https://www.raise3d.com/download/ideamaker-release-notes/";
--    description = "Raise3D's 3D slicer software";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with lib.maintainers; [ cjshearer ];
-   };
--})
-+}
+     mimetypeDir=$out/share/icons/hicolor/128x128/mimetypes
+     mkdir -p ''$mimetypeDir

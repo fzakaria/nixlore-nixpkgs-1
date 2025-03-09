@@ -1,38 +1,48 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Wunst" <Wunst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pnpm: 10.5.2 -> 10.6.1
-Date: Sun, 09 Mar 2025 09:31:06 +0000
-Message-ID: <388402.patch.cb94994bdbd2@nixpkgs.nixlore.dev>
-In-Reply-To: <388402@nixpkgs.nixlore.dev>
-References: <388402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-npm-package, import-npm-lock: fix hooks with node-gyp
+Date: Sun, 09 Mar 2025 09:32:38 +0000
+Message-ID: <388403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388402/commits/cb94994bdbd2349e2ac920bd1ada31ba8185f82d
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388403
+X-GitHub-Login: Wunst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pnpm/pnpm/releases/tag/v10.6.0
-https://github.com/pnpm/pnpm/releases/tag/v10.6.1
+node-gyp build requires NIX_NODEJS_BUILDNPMPACKAGE=1 to be set, so set it in all hooks
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
-(cherry picked from commit 198e7a50f062b1c5d13ce56c2d275f53cc8f8026)
+Fixes: #385035
+
+export NIX_NODEJS_BUILDNPMPACKAGE=1in all build-npm-package and import-npm-lock hooks. This is required so packages using node-gyp can build without declaring more python dependencies
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux -- TODO
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable: -- NOT APPLICABLE
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`) -- TODO
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes) -- NOT APPLICABLE
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 8394d12afc01..e9bd67529eac 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-HBjZi6W/BzT8fij2yPG0OxvNhmd33s3igdFIWTkGA/w=";
-     };
-     "10" = {
--      version = "10.5.2";
--      hash = "sha256-eamNqpAki1CBXjFGB5DxGMVv4JkRM3CCbKoBU75tq6U=";
-+      version = "10.6.1";
-+      hash = "sha256-gSBIRaOWliqcS0nMLWyvu0mnWGUtPCQ/ISjLxjgIT+I=";
-     };
-   };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388403
+base-commit: 113fc0c0fd1db5e7fda18c3b3d2186ba3d59c1f6

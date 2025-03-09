@@ -1,52 +1,136 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fchaix" <fchaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ragenix: 0-unstable-2024-09-19 -> 2025.03.09
-Date: Sun, 09 Mar 2025 20:21:58 +0000
-Message-ID: <388521.patch.182f42923c4a@nixpkgs.nixlore.dev>
-In-Reply-To: <388521@nixpkgs.nixlore.dev>
-References: <388521@nixpkgs.nixlore.dev>
+Subject: gruvbox-plus-icons: dead links for some icons
+Date: Sun, 09 Mar 2025 20:22:56 +0000
+Message-ID: <388522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388521/commits/182f42923c4ae1bc2a087a39c30cc52a96164eae
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388522
+X-GitHub-Login: fchaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ragenix/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ra/ragenix/package.nix b/pkgs/by-name/ra/ragenix/package.nix
-index cd1fffcd2fb3..50fb8f42c5be 100644
---- a/pkgs/by-name/ra/ragenix/package.nix
-+++ b/pkgs/by-name/ra/ragenix/package.nix
-@@ -5,18 +5,18 @@
-   nix,
-   installShellFiles,
- }:
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ragenix";
--  version = "0-unstable-2024-09-19";
-+  version = "2025.03.09";
- 
-   src = fetchFromGitHub {
-     owner = "yaxitech";
-     repo = "ragenix";
--    rev = "687ee92114bce9c4724376cf6b21235abe880bfa";
--    hash = "sha256-03XIEjHeZEjHXctsXYUB+ZLQmM0WuhR6qWQjwekFk/M=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-iQf1WdNxaApOFHIx4RLMRZ4f8g+8Xp0Z1/E/Mz2rLxY=";
-   };
- 
--  cargoHash = "sha256-NO0VpLZTGjddh1aESulAx4pP4k1vdDm1+oCmf/ybuO4=";
-+  cargoHash = "sha256-aM7kjyJJ8h4Yd1k2FTE8Vk/ezAXcCbfdAPxuNewptNQ=";
-   useFetchCargoVendor = true;
- 
-   RAGENIX_NIX_BIN_PATH = lib.getExe nix;
-@@ -54,4 +54,4 @@ rustPlatform.buildRustPackage {
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     mainProgram = "ragenix";
-   };
--}
-+})
+- Unstable (25.05)
+
+### Describe the bug
+
+Installing fails due to broken links (see logs).
+
+### Steps to reproduce
+
+```
+{ config, pkgs, ... }:
+{
+# (...)    
+    iconTheme = {
+      package = pkgs.gruvbox-plus-icons;
+      name = "Gruvbox-Plus-Dark";
+    };
+# (...)
+}
+
+```
+
+imported in my config via home-manager.
+
+### Expected behaviour
+
+Install without breaking :)
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+building Nix...
+building the system configuration...
+these 8 derivations will be built:
+  /nix/store/0sg004h175q2gcy3zy1bivbmi3ycfysr-gruvbox-plus-icons-5.5.0.drv
+  /nix/store/pg1kagm3ksip50dyq0zsbm4077yarjfk-home-manager-path.drv
+  /nix/store/a6wgkkczxm7sdank7k2vg8gzwfafqn7z-activation-script.drv
+  /nix/store/75ad2ypdc4hvbpys3xfp36z9h77lny6v-home-manager-generation.drv
+  /nix/store/87cgq294l6ihk636w2l8j28bxi522rwx-unit-home-manager-ego.service.drv
+  /nix/store/3ladhqj2mqi16b84n73q82nycs0jx6fk-system-units.drv
+  /nix/store/dw9fb5463r94n7bw6q6ildz918z0ciy0-etc.drv
+  /nix/store/y2x8h3fa65pf3hvc25vfnmkfyshlrj22-nixos-system-nixpad-25.05beta764203.36fd87baa908.drv
+building '/nix/store/0sg004h175q2gcy3zy1bivbmi3ycfysr-gruvbox-plus-icons-5.5.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/5l8xh48kj3726r3gpx2jy1qx273i9zls-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: glibPreInstallPhase
+Running phase: installPhase
+gtk-update-icon-cache: Cache file created successfully.
+Running phase: dropIconThemeCache
+Running phase: fixupPhase
+Symlinking parent icon themes...
+  theme: Gruvbox-Plus-Dark
+    parent: breeze-dark -> /nix/store/wb9kkdhl821qmy6sxjylm23wr4l015p9-breeze-icons-5.116.0/share/icons/breeze-dark
+    parent:  hicolor    -> 
+shrinking RPATHs of ELF executables and libraries in /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0
+checking for references to /build/ in /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0...
+patching script interpreter paths in /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/input_device_settings-symbolic.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/mouse-symbolic.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/preferences-system-windows-move-symbolic.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/preferences-system-windows-actions-symbolic.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/roccat-symbolic.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/mouse-symbolic.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/wacom-symbolic.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/tablet-symbolic.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/kmousetool-symbolic.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/mouse-symbolic.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/gnome-wacom-symbolic.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/tablet-symbolic.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/fma-config-tool-symbolic.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/symbolic/caja-actions-symbolic.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/wacom.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/tablet.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/roccat.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/mouse.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/input_device_settings.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/mouse.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/gnome-wacom.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/tablet.svg
+ERROR: noBrokenSymlinks: the symlink /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/kmousetool.svg points to a missing target: /nix/store/mkr9pwy4a2s5ypvrz91kczg7234dg0qb-gruvbox-plus-icons-5.5.0/share/icons/Gruvbox-Plus-Dark/apps/16/mouse.svg
+ERROR: noBrokenSymlinks: found 12 dangling symlinks and 0 reflexive symlinks
+error: builder for '/nix/store/0sg004h175q2gcy3zy1bivbmi3ycfysr-gruvbox-plus-icons-5.5.0.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/pg1kagm3ksip50dyq0zsbm4077yarjfk-home-manager-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/75ad2ypdc4hvbpys3xfp36z9h77lny6v-home-manager-generation.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/87cgq294l6ihk636w2l8j28bxi522rwx-unit-home-manager-ego.service.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/3ladhqj2mqi16b84n73q82nycs0jx6fk-system-units.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/dw9fb5463r94n7bw6q6ildz918z0ciy0-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/y2x8h3fa65pf3hvc25vfnmkfyshlrj22-nixos-system-nixpad-25.05beta764203.36fd87baa908.drv' failed to build
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.17, NixOS, 25.05 (Warbler), 25.05beta764203.36fd87baa908`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+### Notify maintainers
+
+@eureka-cpu 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388522

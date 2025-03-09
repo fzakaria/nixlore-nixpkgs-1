@@ -1,27 +1,24 @@
-From: "MulliganSecurity" <MulliganSecurity@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i2pd-tools: init at 2.56.0
-Date: Sun, 09 Mar 2025 09:15:48 +0000
-Message-ID: <387286.rc1986261182@nixpkgs.nixlore.dev>
-In-Reply-To: <387286.rc1986153209@nixpkgs.nixlore.dev>
-References: <387286@nixpkgs.nixlore.dev> <387286.rc1986153209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: 2.6.0 -> 2.7.1
+Date: Sun, 09 Mar 2025 13:28:03 +0000
+Message-ID: <387327.rc1986323695@nixpkgs.nixlore.dev>
+In-Reply-To: <387327.patch.034a3c9835c1@nixpkgs.nixlore.dev>
+References: <387327@nixpkgs.nixlore.dev> <387327.patch.034a3c9835c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387286#discussion_r1986261182
-X-GitHub-Login: MulliganSecurity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387327#discussion_r1986323695
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/i2/i2pd-tools/package.nix b/pkgs/by-name/i2/i2pd-tools/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  stdenv,
-> +  fetchgit,
-> +  boost,
-> +  zlib,
-> +  openssl,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+> @@ -55,11 +56,6 @@ pythonpkgs.buildPythonApplication rec {
+>  
+>    pythonRelaxDeps = true;
+>  
+> -  patches = [
+> -      # compatibility with openai 1.63.0
+> -      ./0000_openai_1.63.0.patch
 
-will look that one up as I've never used it.
+Please also delete the patch file, not just the mention here

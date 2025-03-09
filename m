@@ -1,17 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mcpelauncher-qt: Cant play multiplayer world and the audio is not working
-Date: Sun, 09 Mar 2025 10:32:56 +0000
-Message-ID: <380493.c2708787604@nixpkgs.nixlore.dev>
-In-Reply-To: <380493@nixpkgs.nixlore.dev>
-References: <380493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber-lang: 0.3.5-alpha -> 0.4.0-alpha
+Date: Sun, 09 Mar 2025 10:49:55 +0000
+Message-ID: <380097.merged.1741517395@nixpkgs.nixlore.dev>
+In-Reply-To: <380097@nixpkgs.nixlore.dev>
+References: <380097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380493#issuecomment-2708787604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380097
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. It's because the flatpak version is still packaging https://github.com/minecraft-linux/msa-manifest (https://github.com/flathub/io.mrarm.mcpelauncher/blob/master/io.mrarm.mcpelauncher.json#L91-L123), but it's said to be no longer needed in newer minecraft versions:
-
-> Xbox live integration of Minecraft Bedrock 1.16.20 and later is mostly handled inside the native game binary itself (official Xbox Authentication Library) and no longer requires this project.
+Merged into master as d9371554298455f73975b626d8fdf64a83302038.

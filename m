@@ -1,27 +1,15 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "mAbduqayum" <mAbduqayum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joplin-desktop: XDG compliant desktop entry
-Date: Sun, 09 Mar 2025 11:46:10 +0000
-Message-ID: <388347.rc1986301390@nixpkgs.nixlore.dev>
-In-Reply-To: <388347.rc1986222439@nixpkgs.nixlore.dev>
-References: <388347@nixpkgs.nixlore.dev> <388347.rc1986222439@nixpkgs.nixlore.dev>
+Subject: Re: Prisma: Can't remove prisma package
+Date: Sun, 09 Mar 2025 11:53:09 +0000
+Message-ID: <388392.closed.1741521189@nixpkgs.nixlore.dev>
+In-Reply-To: <388392@nixpkgs.nixlore.dev>
+References: <388392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388347#discussion_r1986301390
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388392
+X-GitHub-Login: mAbduqayum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
-> @@ -53,11 +53,10 @@ let
-> [...]
-> -      install -Dm444 ${appimageContents}/@joplinapp-desktop.png -t $out/share/pixmaps
-> -      substituteInPlace $out/share/applications/@joplinapp-desktop.desktop \
-> -        --replace 'Exec=AppRun' 'Exec=${pname}' \
-> -        --replace 'Icon=joplin' "Icon=@joplinapp-desktop"
-> +      install -Dm644 ${appimageContents}/@joplinapp-desktop.desktop $out/share/applications/joplin.desktop
-> +      install -Dm644 ${appimageContents}/@joplinapp-desktop.png $out/share/pixmaps/joplin.png
-> +      substituteInPlace $out/share/applications/joplin.desktop \
-> +        --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-
-Makes sense, updated.
+Closed.

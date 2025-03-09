@@ -1,47 +1,49 @@
-From: "mlaradji" <mlaradji@users.noreply.github.com>
+From: "Mohamed Laradji" <mlaradji@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tribler: 7.14.0 -> 8.2.3
-Date: Sun, 09 Mar 2025 00:56:09 +0000
-Message-ID: <388333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pyipv8: 3.0.0 -> 3.0.2197-unstable-2025-07-29
+Date: Sun, 09 Mar 2025 00:56:10 +0000
+Message-ID: <388333.patch.fc5ac6f3aeb1@nixpkgs.nixlore.dev>
+In-Reply-To: <388333@nixpkgs.nixlore.dev>
+References: <388333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388333/commits/fc5ac6f3aeb1f2f352b2ec128e72663c9b2b8783
 X-GitHub-Login: mlaradji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates `tribler` to version [8.1.0](https://github.com/Tribler/tribler/releases/tag/v8.1.0).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pyipv8/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388333
-base-commit: fb2765ad1feff40f0152fd6aa9f5a8cbef5819e7
+diff --git a/pkgs/development/python-modules/pyipv8/default.nix b/pkgs/development/python-modules/pyipv8/default.nix
+index cca3f6fef912..55e65a97679a 100644
+--- a/pkgs/development/python-modules/pyipv8/default.nix
++++ b/pkgs/development/python-modules/pyipv8/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchPypi,
+   buildPythonPackage,
++  fetchFromGitHub,
+   cryptography,
+   libnacl,
+   aiohttp,
+@@ -16,12 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyipv8";
+-  version = "3.0.0";
++  version = "3.0.2197-unstable-2025-07-29";
+   format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-e8HoKKA1s93LbmvHs7gJqmCcuZZ9REenBwxKJFR6wjM=";
++  src = fetchFromGitHub {
++    owner = "tribler";
++    repo = "py-ipv8";
++    rev = "db39b85f4c28880dee24d1b59d8eae8ca8b9c03d";
++    hash = "sha256-VIcBPzpK8Cdaz/dRp9QK/MtK41jm8rs/pxnLS716FNM=";
+   };
+ 
+   propagatedBuildInputs = [

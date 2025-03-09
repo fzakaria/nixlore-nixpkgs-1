@@ -1,30 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11] mpd: 0.23.15 -> 0.23.17
-Date: Sun, 09 Mar 2025 09:29:21 +0000
-Message-ID: <388397.c2708756919@nixpkgs.nixlore.dev>
-In-Reply-To: <388397@nixpkgs.nixlore.dev>
-References: <388397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.deprecat: remove, python313Packages.ciscoconfparse: remove, python313Packages.ciscoconfparse2: init at 0.8.6
+Date: Sun, 09 Mar 2025 09:30:32 +0000
+Message-ID: <388215.merged.1741512632@nixpkgs.nixlore.dev>
+In-Reply-To: <388215@nixpkgs.nixlore.dev>
+References: <388215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388397#issuecomment-2708756919
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388215
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388397`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- mpd
-- mpd-small
-- mpd-small.doc
-- mpd.doc
-- mpd.man
+Merged into master as 4b3841feb874f5097b8e9d617899b170a2332a3d.

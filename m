@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fum: 1.2.0 -> 1.3.1
-Date: Sun, 09 Mar 2025 13:54:33 +0000
-Message-ID: <386504.merged.1741528473@nixpkgs.nixlore.dev>
-In-Reply-To: <386504@nixpkgs.nixlore.dev>
-References: <386504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: simplify check-related attribute inheritance
+Date: Sun, 09 Mar 2025 14:07:57 +0000
+Message-ID: <386489.c2708874512@nixpkgs.nixlore.dev>
+In-Reply-To: <386489@nixpkgs.nixlore.dev>
+References: <386489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386504
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386489#issuecomment-2708874512
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7756222261509b34645cbe3e62cd523ed34b03ae.
+OfBorg's Linux machines build `python3Packages.pytestCheckHook.tests` successfully, while `x86_64-darwin` times out after 3600 seconds.
+
+I'll merge this PR.

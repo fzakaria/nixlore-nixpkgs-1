@@ -1,13 +1,13 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/iosched: exclude loop devices by default; mention in release notes
-Date: Sat, 08 Mar 2025 23:26:16 +0000
-Message-ID: <385106.rc1986175124@nixpkgs.nixlore.dev>
-In-Reply-To: <385106.patch.901b87f8fd4d@nixpkgs.nixlore.dev>
-References: <385106@nixpkgs.nixlore.dev> <385106.patch.901b87f8fd4d@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 01:28:48 +0000
+Message-ID: <385106.rc1986193390@nixpkgs.nixlore.dev>
+In-Reply-To: <385106.rc1986175124@nixpkgs.nixlore.dev>
+References: <385106@nixpkgs.nixlore.dev> <385106.rc1986175124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385106#discussion_r1986175124
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385106#discussion_r1986193390
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- [hardware.block.iosched](options.html#hardware-block-iosched.defaultScheduler) allows configuration of I/O schedulers for block devices.
 
-Isn't it just `hardware.block`? According to the module below `hardware.block.iosched` doesn't exist.
+Oops. Corrected it.

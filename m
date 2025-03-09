@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadps4: 0.5.0-unstable-2025-01-20 -> 0.5.0-unstable-2025-01-26
-Date: Sun, 09 Mar 2025 13:49:47 +0000
-Message-ID: <377232.closed.1741528187@nixpkgs.nixlore.dev>
-In-Reply-To: <377232@nixpkgs.nixlore.dev>
-References: <377232@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bambu-studio
+Date: Sun, 09 Mar 2025 16:23:21 +0000
+Message-ID: <377178.c2708944642@nixpkgs.nixlore.dev>
+In-Reply-To: <377178@nixpkgs.nixlore.dev>
+References: <377178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377232
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377178#issuecomment-2708944642
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/376159 was merged and hydra [builds](https://hydra.nixos.org/build/291933185) the package. Can you check it again?

@@ -1,29 +1,19 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.rubymarshal: fix build
-Date: Sun, 09 Mar 2025 04:10:40 +0000
-Message-ID: <388362.c2708660656@nixpkgs.nixlore.dev>
-In-Reply-To: <388362@nixpkgs.nixlore.dev>
-References: <388362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4-layer-shell: 1.0.4 -> 1.1.0
+Date: Sun, 09 Mar 2025 04:12:18 +0000
+Message-ID: <388345.r2669312035@nixpkgs.nixlore.dev>
+In-Reply-To: <388345@nixpkgs.nixlore.dev>
+References: <388345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388362#issuecomment-2708660656
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388345#pullrequestreview-2669312035
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you! Commit message [should be](https://github.com/NixOS/nixpkgs/blob/f6d17c2d8747c90d66454baae36316c045fd35a5/CONTRIBUTING.md#writing-good-commit-messages) `gtk4-layer-shell: 1.0.4 -> 1.1.0`
 
-Command: `nixpkgs-review pr 388362`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.rubymarshal
-- python312Packages.rubymarshal.dist
-- python313Packages.rubymarshal
-- python313Packages.rubymarshal.dist
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

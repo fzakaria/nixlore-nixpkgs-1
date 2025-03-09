@@ -1,15 +1,16 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper-sws-extension: init at 2.14.0.3
-Date: Sun, 09 Mar 2025 23:47:02 +0000
-Message-ID: <388529.c2709136608@nixpkgs.nixlore.dev>
-In-Reply-To: <388529@nixpkgs.nixlore.dev>
-References: <388529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: 1.9.3 -> 1.10.8
+Date: Sun, 09 Mar 2025 23:54:58 +0000
+Message-ID: <388417.c2709141769@nixpkgs.nixlore.dev>
+In-Reply-To: <388417@nixpkgs.nixlore.dev>
+References: <388417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388529#issuecomment-2709136608
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388417#issuecomment-2709141769
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love help from any folks on Darwin to fix that ranlib issue we're hitting, I'm not familiar with Darwin stuff at all.
+Successfully created backport PR for `release-24.11`:
+- #388569

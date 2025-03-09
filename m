@@ -1,56 +1,56 @@
-From: "Petr Zahradnik" <junior@zahradnik.cz>
+From: "hqnna" <hqnna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdk4: unstable-2021-04-27 -> 4.2-unstable-2024-08-16
-Date: Sun, 09 Mar 2025 15:58:28 +0000
-Message-ID: <388460.patch.2dfa8c9adeaa@nixpkgs.nixlore.dev>
-In-Reply-To: <388460@nixpkgs.nixlore.dev>
-References: <388460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gleam_1.8.1_=E2=86=92_1.9.0?=
+Date: Sun, 09 Mar 2025 15:58:40 +0000
+Message-ID: <388461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388460/commits/2dfa8c9adeaa7dd43d5eebd89bc2b499a05bb055
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388461
+X-GitHub-Login: hqnna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdk4/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/md/mdk4/package.nix b/pkgs/by-name/md/mdk4/package.nix
-index 3a22b961b215..eda72b4882fd 100644
---- a/pkgs/by-name/md/mdk4/package.nix
-+++ b/pkgs/by-name/md/mdk4/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "mdk4";
--  version = "unstable-2021-04-27";
-+  version = "4.2-unstable-2024-08-16";
- 
-   src = fetchFromGitHub {
-     owner = "aircrack-ng";
-     repo = "mdk4";
--    rev = "e94422ce8e4b8dcd132d658345814df7e63bfa41";
--    sha256 = "sha256-pZS7HQBKlSZJGqoZlSyBUzXC3osswcB56cBzgm+Sbwg=";
-+    rev = "36ca143a2e6c0b75b5ec60143b0c5eddd3d2970c";
-+    hash = "sha256-iwESQgvt9gLQeDKVkf9KcztQmjdCLOE0+Q0FlfbbjEU=";
-   };
- 
-   preBuild = ''
-@@ -37,11 +37,13 @@ stdenv.mkDerivation {
-     "SBINDIR=$(PREFIX)/bin"
-   ];
- 
--  meta = with lib; {
-+  enableParallelBuilding = true;
-+
-+  meta = {
-     description = "Tool that injects data into wireless networks";
-     homepage = "https://github.com/aircrack-ng/mdk4";
--    maintainers = with maintainers; [ moni ];
--    license = licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ moni ];
-+    license = lib.licenses.gpl3Plus;
-     mainProgram = "mdk4";
-   };
- }
+- Unstable (25.05)
+
+### Package name
+
+gleam
+
+### Upstream version
+
+1.8.1
+
+### Nixpkgs version
+
+1.9.0
+
+### Changelog
+
+https://gleam.run/news/hello-echo-hello-git/
+
+### Notify maintainers
+
+@ankhers @Br1ght0ne @DianaOlympos @gleber @happysalada @minijackson @yurrriq @philtaken
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388461

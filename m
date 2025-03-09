@@ -1,95 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xbattbar: refactor
-Date: Sun, 09 Mar 2025 23:38:31 +0000
-Message-ID: <388567.patch.d1b07b4644c5@nixpkgs.nixlore.dev>
-In-Reply-To: <388567@nixpkgs.nixlore.dev>
-References: <388567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] x11iddle: drop
+Date: Sun, 09 Mar 2025 23:45:34 +0000
+Message-ID: <388568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388567/commits/d1b07b4644c57351d1688c7d2b85414bbafcf99e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388568
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xb/xbattbar/package.nix | 37 ++++++++++++++--------------
- 1 file changed, 19 insertions(+), 18 deletions(-)
+- #388196
 
-diff --git a/pkgs/by-name/xb/xbattbar/package.nix b/pkgs/by-name/xb/xbattbar/package.nix
-index f9e2fc3a1362..5d4b7b618eff 100644
---- a/pkgs/by-name/xb/xbattbar/package.nix
-+++ b/pkgs/by-name/xb/xbattbar/package.nix
-@@ -4,10 +4,9 @@
-   fetchgit,
-   libX11,
-   perl,
--  ...
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xbattbar";
-   version = "1.4.9";
- 
-@@ -15,22 +14,20 @@ stdenv.mkDerivation rec {
-   # repository.
-   src = fetchgit {
-     url = "https://salsa.debian.org/debian/xbattbar.git";
--    rev = "upstream/${version}";
--    sha256 = "10w7gs0l4hzhdn38yqyr3az7n4ncmfnd6hhhly6lk5dg7k441ck6";
-+    tag = "upstream/${finalAttrs.version}";
-+    hash = "sha256-ZrJAyDyvlUmNpxBC06yrzBJ7vhrZY4+GbfBDQoF+h4M=";
-   };
- 
-   buildInputs = [ libX11 ];
- 
--  # The following patches are applied:
--  # - sys-by-default: remove the APM checker binary, make the sys checker
--  #   script the default. Rationale: checking battery status by /proc/apm is
--  #   extremely oldschool and does not work on NixOS, while the sysfs script
--  #   does.
-+  # remove the APM checker binary, make the sys checker
-+  # script the default. Rationale: checking battery status by /proc/apm is
-+  # extremely oldschool and does not work on NixOS, while the sysfs script
-+  # does.
-+  patches = [ ./sys-by-default.patch ];
-   # - perl shebang patches for acpi/sys scripts
-   # - unhardcode path to checker scripts
-   # - add missing return type in main function
--  patches = [ ./sys-by-default.patch ];
--
-   postPatch = ''
-     substituteInPlace xbattbar.c \
-       --replace-fail "main(int argc" "int main(int argc"
-@@ -41,19 +38,23 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    mkdir -p $out/libexec
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,libexec}
-+
-     install -m 0755 xbattbar $out/bin/
-     install -m 0755 xbattbar-check-acpi $out/libexec/
-     install -m 0755 xbattbar-check-sys $out/libexec/
-+
-+    runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Display battery status in X11";
-     homepage = "https://salsa.debian.org/debian/xbattbar";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.q3k ];
-+    license = with lib; licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ q3k ];
-     mainProgram = "xbattbar";
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388568
+base-commit: 6af46873e5c1449aea3b85f8bec46922debadf48

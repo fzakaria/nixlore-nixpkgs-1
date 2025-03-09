@@ -1,27 +1,25 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "hellodword" <hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsmixer: init at 0.5.5
-Date: Sun, 09 Mar 2025 11:20:53 +0000
-Message-ID: <388391.rc1986296021@nixpkgs.nixlore.dev>
-In-Reply-To: <388391.rc1986268552@nixpkgs.nixlore.dev>
-References: <388391@nixpkgs.nixlore.dev> <388391.rc1986268552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.45.2 -> 0.45.3
+Date: Sun, 09 Mar 2025 11:28:50 +0000
+Message-ID: <388401.c2708809915@nixpkgs.nixlore.dev>
+In-Reply-To: <388401@nixpkgs.nixlore.dev>
+References: <388401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388391#discussion_r1986296021
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388401#issuecomment-2708809915
+X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rsmixer/package.nix b/pkgs/by-name/rs/rsmixer/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  pkg-config,
-> +  makeBinaryWrapper,
-> +  libpulseaudio,
-> +}:
-> +let
-> +  pname = "rsmixer";
+> check if there isn't an open PR already
 
-The repo is not really maintained, something may have changed in pulseaudio since then
+Sorry, totally forgot that...
+
+> what could have upstream realistically used to build the binaries at the time of release
+
+Thanks, that's brilliant and clear!
+
+> leaving this a draft and making this a -> 0.46.0 PR
+
+How about reverting this PR and making it to be a simple [test](https://github.com/squalus/anytype-flake/blob/master/anytype/test.nix)?

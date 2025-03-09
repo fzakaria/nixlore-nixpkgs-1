@@ -1,47 +1,47 @@
-From: "guylamar2006" <guychronister@outlook.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] windmill: 1.474.0 -> 1.475.0
-Date: Sun, 09 Mar 2025 18:00:02 +0000
-Message-ID: <388489.patch.5dd73e9bf062@nixpkgs.nixlore.dev>
-In-Reply-To: <388489@nixpkgs.nixlore.dev>
-References: <388489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] samsung-unified-linux-driver_1_00_36: drop; samsung-unified-linux-driver_1_00_39: init at 1.00.39
+Date: Sun, 09 Mar 2025 18:01:20 +0000
+Message-ID: <388490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388489/commits/5dd73e9bf06236c8f021e6daa30b31f0bc94e2d2
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388490
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/windmill/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes https://github.com/NixOS/nixpkgs/issues/381677
 
-diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
-index 47d9fea138a2..2eba2aadfca3 100644
---- a/pkgs/by-name/wi/windmill/package.nix
-+++ b/pkgs/by-name/wi/windmill/package.nix
-@@ -48,13 +48,13 @@
- 
- let
-   pname = "windmill";
--  version = "1.474.0";
-+  version = "1.475.0";
- 
-   src = fetchFromGitHub {
-     owner = "windmill-labs";
-     repo = "windmill";
-     rev = "v${version}";
--    hash = "sha256-9BtItmqyW4NbG4istssAYn4CWlfYAv33CE1enL+5LtE=";
-+    hash = "sha256-ycpw+Amir6maF1Z+W+Y5iBrtZNMUXbZuEuriAHTVCOA=";
-   };
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -189,7 +189,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-     sourceRoot = "${src.name}/frontend";
- 
--    npmDepsHash = "sha256-liWoAgAIgU8+J1x2mR7bGl9MOpCuGIf0Qa1nEouFnBU=";
-+    npmDepsHash = "sha256-1rWbHDySfMtRq7aHnFNAuYXzcnHkmPe03cHiBh584GA=";
- 
-     # without these you get a
-     # FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388490
+base-commit: aa70590e585cb4ccbe554df117ff135358d2bd25

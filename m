@@ -1,27 +1,511 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pyghmi: init at 1.5.77
-Date: Sun, 09 Mar 2025 17:03:41 +0000
-Message-ID: <383866.rc1986371275@nixpkgs.nixlore.dev>
-In-Reply-To: <383866.rc1986339098@nixpkgs.nixlore.dev>
-References: <383866@nixpkgs.nixlore.dev> <383866.rc1986339098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] treewide: migrate to pytest-cov-stub
+Date: Sun, 09 Mar 2025 18:10:16 +0000
+Message-ID: <384002.c2708995542@nixpkgs.nixlore.dev>
+In-Reply-To: <384002@nixpkgs.nixlore.dev>
+References: <384002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383866#discussion_r1986371275
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384002#issuecomment-2708995542
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyghmi/default.nix b/pkgs/development/python-modules/pyghmi/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pyghmi";
-> +  version = "1.5.76";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+## `nixpkgs-review` result
 
-I wasn't able to find any actively maintained GitHub mirror for this package, so maybe we still need to rely on PyPI for this package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384002 --checkout commit --package python312Packages.cftime --package borgmatic --package python313Packages.censys --package python312Packages.aiowaqi --package python312Packages.aioweenect --package python313Packages.cfn-flip --package python313Packages.cherrypy --package python313Packages.aiosteamist --package python312Packages.aiocron --package python313Packages.aiocron --package python312Packages.asteval --package python313Packages.aiowithings --package python313Packages.aiokef --package python312Packages.aiopvpc --package python313Packages.aioweenect --package python312Packages.bitlist --package python313Packages.cftime --package python313Packages.certauth --package python313Packages.aioconsole --package python313Packages.bitlist --package python313Packages.aiozoneinfo --package python313Packages.aiohue --package python312Packages.aioconsole --package python313Packages.async-modbus --package python312Packages.click-repl --package python312Packages.aiosteamist --package python313Packages.bluetooth-sensor-state-data --package python312Packages.brunt --package python312Packages.censys --package python313Packages.click-repl --package python312Packages.aiohttp-jinja2 --package python313Packages.aioshutil --package python313Packages.bluetooth-auto-recovery --package python313Packages.chacha20poly1305-reuseable --package python312Packages.aiosignal --package python312Packages.aiokef --package python312Packages.aioshutil --package python312Packages.bluetooth-sensor-state-data --package python313Packages.aiolimiter --package python313Packages.aiopvpc --package python313Packages.aiosignal --package python313Packages.aiohttp-jinja2 --package python312Packages.aiozoneinfo --package python312Packages.bluetooth-auto-recovery --package python312Packages.aiosonic --package python312Packages.chacha20poly1305-reuseable --package python312Packages.certauth --package python312Packages.cfn-flip --package python313Packages.brunt --package python313Packages.adguardhome --package python312Packages.aiohue --package python313Packages.aiosonic --package python313Packages.asteval --package python312Packages.aiowithings --package python312Packages.aiolimiter --package python313Packages.aiowaqi --package python312Packages.async-modbus --package python312Packages.cherrypy --package python312Packages.adguardhome`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.aiosonic
+- python313Packages.aiosonic.dist (python313Packages.aiosonic.dist.dist)
+
+  :white_check_mark: 116 packages built:
+
+- borgmatic
+- borgmatic.dist (borgmatic.dist.dist)
+- python312Packages.adguardhome
+- python312Packages.adguardhome.dist (python312Packages.adguardhome.dist.dist)
+- python312Packages.aioconsole
+- python312Packages.aioconsole.dist (python312Packages.aioconsole.dist.dist)
+- python312Packages.aiocron
+- python312Packages.aiocron.dist (python312Packages.aiocron.dist.dist)
+- python312Packages.aiohttp-jinja2
+- python312Packages.aiohttp-jinja2.dist (python312Packages.aiohttp-jinja2.dist.dist)
+- python312Packages.aiohue
+- python312Packages.aiohue.dist (python312Packages.aiohue.dist.dist)
+- python312Packages.aiokef
+- python312Packages.aiokef.dist (python312Packages.aiokef.dist.dist)
+- python312Packages.aiolimiter
+- python312Packages.aiolimiter.dist (python312Packages.aiolimiter.dist.dist)
+- python312Packages.aiopvpc
+- python312Packages.aiopvpc.dist (python312Packages.aiopvpc.dist.dist)
+- python312Packages.aioshutil
+- python312Packages.aioshutil.dist (python312Packages.aioshutil.dist.dist)
+- python312Packages.aiosignal
+- python312Packages.aiosignal.dist (python312Packages.aiosignal.dist.dist)
+- python312Packages.aiosonic
+- python312Packages.aiosonic.dist (python312Packages.aiosonic.dist.dist)
+- python312Packages.aiosteamist
+- python312Packages.aiosteamist.dist (python312Packages.aiosteamist.dist.dist)
+- python312Packages.aiowaqi
+- python312Packages.aiowaqi.dist (python312Packages.aiowaqi.dist.dist)
+- python312Packages.aioweenect
+- python312Packages.aioweenect.dist (python312Packages.aioweenect.dist.dist)
+- python312Packages.aiowithings
+- python312Packages.aiowithings.dist (python312Packages.aiowithings.dist.dist)
+- python312Packages.aiozoneinfo
+- python312Packages.aiozoneinfo.dist (python312Packages.aiozoneinfo.dist.dist)
+- python312Packages.asteval
+- python312Packages.asteval.dist (python312Packages.asteval.dist.dist)
+- python312Packages.async-modbus
+- python312Packages.async-modbus.dist (python312Packages.async-modbus.dist.dist)
+- python312Packages.bitlist
+- python312Packages.bitlist.dist (python312Packages.bitlist.dist.dist)
+- python312Packages.bluetooth-auto-recovery
+- python312Packages.bluetooth-auto-recovery.dist (python312Packages.bluetooth-auto-recovery.dist.dist)
+- python312Packages.bluetooth-sensor-state-data
+- python312Packages.bluetooth-sensor-state-data.dist (python312Packages.bluetooth-sensor-state-data.dist.dist)
+- python312Packages.brunt
+- python312Packages.brunt.dist (python312Packages.brunt.dist.dist)
+- python312Packages.censys
+- python312Packages.censys.dist (python312Packages.censys.dist.dist)
+- python312Packages.certauth
+- python312Packages.certauth.dist (python312Packages.certauth.dist.dist)
+- python312Packages.cfn-flip
+- python312Packages.cfn-flip.dist (python312Packages.cfn-flip.dist.dist)
+- python312Packages.cftime
+- python312Packages.cftime.dist (python312Packages.cftime.dist.dist)
+- python312Packages.chacha20poly1305-reuseable
+- python312Packages.chacha20poly1305-reuseable.dist (python312Packages.chacha20poly1305-reuseable.dist.dist)
+- python312Packages.cherrypy
+- python312Packages.cherrypy.dist (python312Packages.cherrypy.dist.dist)
+- python312Packages.click-repl
+- python312Packages.click-repl.dist (python312Packages.click-repl.dist.dist)
+- python313Packages.adguardhome
+- python313Packages.adguardhome.dist (python313Packages.adguardhome.dist.dist)
+- python313Packages.aioconsole
+- python313Packages.aioconsole.dist (python313Packages.aioconsole.dist.dist)
+- python313Packages.aiocron
+- python313Packages.aiocron.dist (python313Packages.aiocron.dist.dist)
+- python313Packages.aiohttp-jinja2
+- python313Packages.aiohttp-jinja2.dist (python313Packages.aiohttp-jinja2.dist.dist)
+- python313Packages.aiohue
+- python313Packages.aiohue.dist (python313Packages.aiohue.dist.dist)
+- python313Packages.aiokef
+- python313Packages.aiokef.dist (python313Packages.aiokef.dist.dist)
+- python313Packages.aiolimiter
+- python313Packages.aiolimiter.dist (python313Packages.aiolimiter.dist.dist)
+- python313Packages.aiopvpc
+- python313Packages.aiopvpc.dist (python313Packages.aiopvpc.dist.dist)
+- python313Packages.aioshutil
+- python313Packages.aioshutil.dist (python313Packages.aioshutil.dist.dist)
+- python313Packages.aiosignal
+- python313Packages.aiosignal.dist (python313Packages.aiosignal.dist.dist)
+- python313Packages.aiosteamist
+- python313Packages.aiosteamist.dist (python313Packages.aiosteamist.dist.dist)
+- python313Packages.aiowaqi
+- python313Packages.aiowaqi.dist (python313Packages.aiowaqi.dist.dist)
+- python313Packages.aioweenect
+- python313Packages.aioweenect.dist (python313Packages.aioweenect.dist.dist)
+- python313Packages.aiowithings
+- python313Packages.aiowithings.dist (python313Packages.aiowithings.dist.dist)
+- python313Packages.aiozoneinfo
+- python313Packages.aiozoneinfo.dist (python313Packages.aiozoneinfo.dist.dist)
+- python313Packages.asteval
+- python313Packages.asteval.dist (python313Packages.asteval.dist.dist)
+- python313Packages.async-modbus
+- python313Packages.async-modbus.dist (python313Packages.async-modbus.dist.dist)
+- python313Packages.bitlist
+- python313Packages.bitlist.dist (python313Packages.bitlist.dist.dist)
+- python313Packages.bluetooth-auto-recovery
+- python313Packages.bluetooth-auto-recovery.dist (python313Packages.bluetooth-auto-recovery.dist.dist)
+- python313Packages.bluetooth-sensor-state-data
+- python313Packages.bluetooth-sensor-state-data.dist (python313Packages.bluetooth-sensor-state-data.dist.dist)
+- python313Packages.brunt
+- python313Packages.brunt.dist (python313Packages.brunt.dist.dist)
+- python313Packages.censys
+- python313Packages.censys.dist (python313Packages.censys.dist.dist)
+- python313Packages.certauth
+- python313Packages.certauth.dist (python313Packages.certauth.dist.dist)
+- python313Packages.cfn-flip
+- python313Packages.cfn-flip.dist (python313Packages.cfn-flip.dist.dist)
+- python313Packages.cftime
+- python313Packages.cftime.dist (python313Packages.cftime.dist.dist)
+- python313Packages.chacha20poly1305-reuseable
+- python313Packages.chacha20poly1305-reuseable.dist (python313Packages.chacha20poly1305-reuseable.dist.dist)
+- python313Packages.cherrypy
+- python313Packages.cherrypy.dist (python313Packages.cherrypy.dist.dist)
+- python313Packages.click-repl
+- python313Packages.click-repl.dist (python313Packages.click-repl.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.aiosonic
+- python313Packages.aiosonic.dist (python313Packages.aiosonic.dist.dist)
+
+  :white_check_mark: 116 packages built:
+
+- borgmatic
+- borgmatic.dist (borgmatic.dist.dist)
+- python312Packages.adguardhome
+- python312Packages.adguardhome.dist (python312Packages.adguardhome.dist.dist)
+- python312Packages.aioconsole
+- python312Packages.aioconsole.dist (python312Packages.aioconsole.dist.dist)
+- python312Packages.aiocron
+- python312Packages.aiocron.dist (python312Packages.aiocron.dist.dist)
+- python312Packages.aiohttp-jinja2
+- python312Packages.aiohttp-jinja2.dist (python312Packages.aiohttp-jinja2.dist.dist)
+- python312Packages.aiohue
+- python312Packages.aiohue.dist (python312Packages.aiohue.dist.dist)
+- python312Packages.aiokef
+- python312Packages.aiokef.dist (python312Packages.aiokef.dist.dist)
+- python312Packages.aiolimiter
+- python312Packages.aiolimiter.dist (python312Packages.aiolimiter.dist.dist)
+- python312Packages.aiopvpc
+- python312Packages.aiopvpc.dist (python312Packages.aiopvpc.dist.dist)
+- python312Packages.aioshutil
+- python312Packages.aioshutil.dist (python312Packages.aioshutil.dist.dist)
+- python312Packages.aiosignal
+- python312Packages.aiosignal.dist (python312Packages.aiosignal.dist.dist)
+- python312Packages.aiosonic
+- python312Packages.aiosonic.dist (python312Packages.aiosonic.dist.dist)
+- python312Packages.aiosteamist
+- python312Packages.aiosteamist.dist (python312Packages.aiosteamist.dist.dist)
+- python312Packages.aiowaqi
+- python312Packages.aiowaqi.dist (python312Packages.aiowaqi.dist.dist)
+- python312Packages.aioweenect
+- python312Packages.aioweenect.dist (python312Packages.aioweenect.dist.dist)
+- python312Packages.aiowithings
+- python312Packages.aiowithings.dist (python312Packages.aiowithings.dist.dist)
+- python312Packages.aiozoneinfo
+- python312Packages.aiozoneinfo.dist (python312Packages.aiozoneinfo.dist.dist)
+- python312Packages.asteval
+- python312Packages.asteval.dist (python312Packages.asteval.dist.dist)
+- python312Packages.async-modbus
+- python312Packages.async-modbus.dist (python312Packages.async-modbus.dist.dist)
+- python312Packages.bitlist
+- python312Packages.bitlist.dist (python312Packages.bitlist.dist.dist)
+- python312Packages.bluetooth-auto-recovery
+- python312Packages.bluetooth-auto-recovery.dist (python312Packages.bluetooth-auto-recovery.dist.dist)
+- python312Packages.bluetooth-sensor-state-data
+- python312Packages.bluetooth-sensor-state-data.dist (python312Packages.bluetooth-sensor-state-data.dist.dist)
+- python312Packages.brunt
+- python312Packages.brunt.dist (python312Packages.brunt.dist.dist)
+- python312Packages.censys
+- python312Packages.censys.dist (python312Packages.censys.dist.dist)
+- python312Packages.certauth
+- python312Packages.certauth.dist (python312Packages.certauth.dist.dist)
+- python312Packages.cfn-flip
+- python312Packages.cfn-flip.dist (python312Packages.cfn-flip.dist.dist)
+- python312Packages.cftime
+- python312Packages.cftime.dist (python312Packages.cftime.dist.dist)
+- python312Packages.chacha20poly1305-reuseable
+- python312Packages.chacha20poly1305-reuseable.dist (python312Packages.chacha20poly1305-reuseable.dist.dist)
+- python312Packages.cherrypy
+- python312Packages.cherrypy.dist (python312Packages.cherrypy.dist.dist)
+- python312Packages.click-repl
+- python312Packages.click-repl.dist (python312Packages.click-repl.dist.dist)
+- python313Packages.adguardhome
+- python313Packages.adguardhome.dist (python313Packages.adguardhome.dist.dist)
+- python313Packages.aioconsole
+- python313Packages.aioconsole.dist (python313Packages.aioconsole.dist.dist)
+- python313Packages.aiocron
+- python313Packages.aiocron.dist (python313Packages.aiocron.dist.dist)
+- python313Packages.aiohttp-jinja2
+- python313Packages.aiohttp-jinja2.dist (python313Packages.aiohttp-jinja2.dist.dist)
+- python313Packages.aiohue
+- python313Packages.aiohue.dist (python313Packages.aiohue.dist.dist)
+- python313Packages.aiokef
+- python313Packages.aiokef.dist (python313Packages.aiokef.dist.dist)
+- python313Packages.aiolimiter
+- python313Packages.aiolimiter.dist (python313Packages.aiolimiter.dist.dist)
+- python313Packages.aiopvpc
+- python313Packages.aiopvpc.dist (python313Packages.aiopvpc.dist.dist)
+- python313Packages.aioshutil
+- python313Packages.aioshutil.dist (python313Packages.aioshutil.dist.dist)
+- python313Packages.aiosignal
+- python313Packages.aiosignal.dist (python313Packages.aiosignal.dist.dist)
+- python313Packages.aiosteamist
+- python313Packages.aiosteamist.dist (python313Packages.aiosteamist.dist.dist)
+- python313Packages.aiowaqi
+- python313Packages.aiowaqi.dist (python313Packages.aiowaqi.dist.dist)
+- python313Packages.aioweenect
+- python313Packages.aioweenect.dist (python313Packages.aioweenect.dist.dist)
+- python313Packages.aiowithings
+- python313Packages.aiowithings.dist (python313Packages.aiowithings.dist.dist)
+- python313Packages.aiozoneinfo
+- python313Packages.aiozoneinfo.dist (python313Packages.aiozoneinfo.dist.dist)
+- python313Packages.asteval
+- python313Packages.asteval.dist (python313Packages.asteval.dist.dist)
+- python313Packages.async-modbus
+- python313Packages.async-modbus.dist (python313Packages.async-modbus.dist.dist)
+- python313Packages.bitlist
+- python313Packages.bitlist.dist (python313Packages.bitlist.dist.dist)
+- python313Packages.bluetooth-auto-recovery
+- python313Packages.bluetooth-auto-recovery.dist (python313Packages.bluetooth-auto-recovery.dist.dist)
+- python313Packages.bluetooth-sensor-state-data
+- python313Packages.bluetooth-sensor-state-data.dist (python313Packages.bluetooth-sensor-state-data.dist.dist)
+- python313Packages.brunt
+- python313Packages.brunt.dist (python313Packages.brunt.dist.dist)
+- python313Packages.censys
+- python313Packages.censys.dist (python313Packages.censys.dist.dist)
+- python313Packages.certauth
+- python313Packages.certauth.dist (python313Packages.certauth.dist.dist)
+- python313Packages.cfn-flip
+- python313Packages.cfn-flip.dist (python313Packages.cfn-flip.dist.dist)
+- python313Packages.cftime
+- python313Packages.cftime.dist (python313Packages.cftime.dist.dist)
+- python313Packages.chacha20poly1305-reuseable
+- python313Packages.chacha20poly1305-reuseable.dist (python313Packages.chacha20poly1305-reuseable.dist.dist)
+- python313Packages.cherrypy
+- python313Packages.cherrypy.dist (python313Packages.cherrypy.dist.dist)
+- python313Packages.click-repl
+- python313Packages.click-repl.dist (python313Packages.click-repl.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :x: 8 packages failed to build:
+
+- borgmatic
+- borgmatic.dist (borgmatic.dist.dist)
+- python312Packages.cherrypy
+- python312Packages.cherrypy.dist (python312Packages.cherrypy.dist.dist)
+- python313Packages.aiosonic
+- python313Packages.aiosonic.dist (python313Packages.aiosonic.dist.dist)
+- python313Packages.cherrypy
+- python313Packages.cherrypy.dist (python313Packages.cherrypy.dist.dist)
+
+  :white_check_mark: 102 packages built:
+
+- python312Packages.adguardhome
+- python312Packages.adguardhome.dist (python312Packages.adguardhome.dist.dist)
+- python312Packages.aioconsole
+- python312Packages.aioconsole.dist (python312Packages.aioconsole.dist.dist)
+- python312Packages.aiocron
+- python312Packages.aiocron.dist (python312Packages.aiocron.dist.dist)
+- python312Packages.aiohttp-jinja2
+- python312Packages.aiohttp-jinja2.dist (python312Packages.aiohttp-jinja2.dist.dist)
+- python312Packages.aiohue
+- python312Packages.aiohue.dist (python312Packages.aiohue.dist.dist)
+- python312Packages.aiokef
+- python312Packages.aiokef.dist (python312Packages.aiokef.dist.dist)
+- python312Packages.aiolimiter
+- python312Packages.aiolimiter.dist (python312Packages.aiolimiter.dist.dist)
+- python312Packages.aiopvpc
+- python312Packages.aiopvpc.dist (python312Packages.aiopvpc.dist.dist)
+- python312Packages.aioshutil
+- python312Packages.aioshutil.dist (python312Packages.aioshutil.dist.dist)
+- python312Packages.aiosignal
+- python312Packages.aiosignal.dist (python312Packages.aiosignal.dist.dist)
+- python312Packages.aiosonic
+- python312Packages.aiosonic.dist (python312Packages.aiosonic.dist.dist)
+- python312Packages.aiosteamist
+- python312Packages.aiosteamist.dist (python312Packages.aiosteamist.dist.dist)
+- python312Packages.aiowaqi
+- python312Packages.aiowaqi.dist (python312Packages.aiowaqi.dist.dist)
+- python312Packages.aioweenect
+- python312Packages.aioweenect.dist (python312Packages.aioweenect.dist.dist)
+- python312Packages.aiowithings
+- python312Packages.aiowithings.dist (python312Packages.aiowithings.dist.dist)
+- python312Packages.aiozoneinfo
+- python312Packages.aiozoneinfo.dist (python312Packages.aiozoneinfo.dist.dist)
+- python312Packages.asteval
+- python312Packages.asteval.dist (python312Packages.asteval.dist.dist)
+- python312Packages.async-modbus
+- python312Packages.async-modbus.dist (python312Packages.async-modbus.dist.dist)
+- python312Packages.bitlist
+- python312Packages.bitlist.dist (python312Packages.bitlist.dist.dist)
+- python312Packages.brunt
+- python312Packages.brunt.dist (python312Packages.brunt.dist.dist)
+- python312Packages.censys
+- python312Packages.censys.dist (python312Packages.censys.dist.dist)
+- python312Packages.certauth
+- python312Packages.certauth.dist (python312Packages.certauth.dist.dist)
+- python312Packages.cfn-flip
+- python312Packages.cfn-flip.dist (python312Packages.cfn-flip.dist.dist)
+- python312Packages.cftime
+- python312Packages.cftime.dist (python312Packages.cftime.dist.dist)
+- python312Packages.chacha20poly1305-reuseable
+- python312Packages.chacha20poly1305-reuseable.dist (python312Packages.chacha20poly1305-reuseable.dist.dist)
+- python312Packages.click-repl
+- python312Packages.click-repl.dist (python312Packages.click-repl.dist.dist)
+- python313Packages.adguardhome
+- python313Packages.adguardhome.dist (python313Packages.adguardhome.dist.dist)
+- python313Packages.aioconsole
+- python313Packages.aioconsole.dist (python313Packages.aioconsole.dist.dist)
+- python313Packages.aiocron
+- python313Packages.aiocron.dist (python313Packages.aiocron.dist.dist)
+- python313Packages.aiohttp-jinja2
+- python313Packages.aiohttp-jinja2.dist (python313Packages.aiohttp-jinja2.dist.dist)
+- python313Packages.aiohue
+- python313Packages.aiohue.dist (python313Packages.aiohue.dist.dist)
+- python313Packages.aiokef
+- python313Packages.aiokef.dist (python313Packages.aiokef.dist.dist)
+- python313Packages.aiolimiter
+- python313Packages.aiolimiter.dist (python313Packages.aiolimiter.dist.dist)
+- python313Packages.aiopvpc
+- python313Packages.aiopvpc.dist (python313Packages.aiopvpc.dist.dist)
+- python313Packages.aioshutil
+- python313Packages.aioshutil.dist (python313Packages.aioshutil.dist.dist)
+- python313Packages.aiosignal
+- python313Packages.aiosignal.dist (python313Packages.aiosignal.dist.dist)
+- python313Packages.aiosteamist
+- python313Packages.aiosteamist.dist (python313Packages.aiosteamist.dist.dist)
+- python313Packages.aiowaqi
+- python313Packages.aiowaqi.dist (python313Packages.aiowaqi.dist.dist)
+- python313Packages.aioweenect
+- python313Packages.aioweenect.dist (python313Packages.aioweenect.dist.dist)
+- python313Packages.aiowithings
+- python313Packages.aiowithings.dist (python313Packages.aiowithings.dist.dist)
+- python313Packages.aiozoneinfo
+- python313Packages.aiozoneinfo.dist (python313Packages.aiozoneinfo.dist.dist)
+- python313Packages.asteval
+- python313Packages.asteval.dist (python313Packages.asteval.dist.dist)
+- python313Packages.async-modbus
+- python313Packages.async-modbus.dist (python313Packages.async-modbus.dist.dist)
+- python313Packages.bitlist
+- python313Packages.bitlist.dist (python313Packages.bitlist.dist.dist)
+- python313Packages.brunt
+- python313Packages.brunt.dist (python313Packages.brunt.dist.dist)
+- python313Packages.censys
+- python313Packages.censys.dist (python313Packages.censys.dist.dist)
+- python313Packages.certauth
+- python313Packages.certauth.dist (python313Packages.certauth.dist.dist)
+- python313Packages.cfn-flip
+- python313Packages.cfn-flip.dist (python313Packages.cfn-flip.dist.dist)
+- python313Packages.cftime
+- python313Packages.cftime.dist (python313Packages.cftime.dist.dist)
+- python313Packages.chacha20poly1305-reuseable
+- python313Packages.chacha20poly1305-reuseable.dist (python313Packages.chacha20poly1305-reuseable.dist.dist)
+- python313Packages.click-repl
+- python313Packages.click-repl.dist (python313Packages.click-repl.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :x: 6 packages failed to build:
+
+- python312Packages.cherrypy
+- python312Packages.cherrypy.dist (python312Packages.cherrypy.dist.dist)
+- python313Packages.aiosonic
+- python313Packages.aiosonic.dist (python313Packages.aiosonic.dist.dist)
+- python313Packages.cherrypy
+- python313Packages.cherrypy.dist (python313Packages.cherrypy.dist.dist)
+
+  :white_check_mark: 104 packages built:
+
+- borgmatic
+- borgmatic.dist (borgmatic.dist.dist)
+- python312Packages.adguardhome
+- python312Packages.adguardhome.dist (python312Packages.adguardhome.dist.dist)
+- python312Packages.aioconsole
+- python312Packages.aioconsole.dist (python312Packages.aioconsole.dist.dist)
+- python312Packages.aiocron
+- python312Packages.aiocron.dist (python312Packages.aiocron.dist.dist)
+- python312Packages.aiohttp-jinja2
+- python312Packages.aiohttp-jinja2.dist (python312Packages.aiohttp-jinja2.dist.dist)
+- python312Packages.aiohue
+- python312Packages.aiohue.dist (python312Packages.aiohue.dist.dist)
+- python312Packages.aiokef
+- python312Packages.aiokef.dist (python312Packages.aiokef.dist.dist)
+- python312Packages.aiolimiter
+- python312Packages.aiolimiter.dist (python312Packages.aiolimiter.dist.dist)
+- python312Packages.aiopvpc
+- python312Packages.aiopvpc.dist (python312Packages.aiopvpc.dist.dist)
+- python312Packages.aioshutil
+- python312Packages.aioshutil.dist (python312Packages.aioshutil.dist.dist)
+- python312Packages.aiosignal
+- python312Packages.aiosignal.dist (python312Packages.aiosignal.dist.dist)
+- python312Packages.aiosonic
+- python312Packages.aiosonic.dist (python312Packages.aiosonic.dist.dist)
+- python312Packages.aiosteamist
+- python312Packages.aiosteamist.dist (python312Packages.aiosteamist.dist.dist)
+- python312Packages.aiowaqi
+- python312Packages.aiowaqi.dist (python312Packages.aiowaqi.dist.dist)
+- python312Packages.aioweenect
+- python312Packages.aioweenect.dist (python312Packages.aioweenect.dist.dist)
+- python312Packages.aiowithings
+- python312Packages.aiowithings.dist (python312Packages.aiowithings.dist.dist)
+- python312Packages.aiozoneinfo
+- python312Packages.aiozoneinfo.dist (python312Packages.aiozoneinfo.dist.dist)
+- python312Packages.asteval
+- python312Packages.asteval.dist (python312Packages.asteval.dist.dist)
+- python312Packages.async-modbus
+- python312Packages.async-modbus.dist (python312Packages.async-modbus.dist.dist)
+- python312Packages.bitlist
+- python312Packages.bitlist.dist (python312Packages.bitlist.dist.dist)
+- python312Packages.brunt
+- python312Packages.brunt.dist (python312Packages.brunt.dist.dist)
+- python312Packages.censys
+- python312Packages.censys.dist (python312Packages.censys.dist.dist)
+- python312Packages.certauth
+- python312Packages.certauth.dist (python312Packages.certauth.dist.dist)
+- python312Packages.cfn-flip
+- python312Packages.cfn-flip.dist (python312Packages.cfn-flip.dist.dist)
+- python312Packages.cftime
+- python312Packages.cftime.dist (python312Packages.cftime.dist.dist)
+- python312Packages.chacha20poly1305-reuseable
+- python312Packages.chacha20poly1305-reuseable.dist (python312Packages.chacha20poly1305-reuseable.dist.dist)
+- python312Packages.click-repl
+- python312Packages.click-repl.dist (python312Packages.click-repl.dist.dist)
+- python313Packages.adguardhome
+- python313Packages.adguardhome.dist (python313Packages.adguardhome.dist.dist)
+- python313Packages.aioconsole
+- python313Packages.aioconsole.dist (python313Packages.aioconsole.dist.dist)
+- python313Packages.aiocron
+- python313Packages.aiocron.dist (python313Packages.aiocron.dist.dist)
+- python313Packages.aiohttp-jinja2
+- python313Packages.aiohttp-jinja2.dist (python313Packages.aiohttp-jinja2.dist.dist)
+- python313Packages.aiohue
+- python313Packages.aiohue.dist (python313Packages.aiohue.dist.dist)
+- python313Packages.aiokef
+- python313Packages.aiokef.dist (python313Packages.aiokef.dist.dist)
+- python313Packages.aiolimiter
+- python313Packages.aiolimiter.dist (python313Packages.aiolimiter.dist.dist)
+- python313Packages.aiopvpc
+- python313Packages.aiopvpc.dist (python313Packages.aiopvpc.dist.dist)
+- python313Packages.aioshutil
+- python313Packages.aioshutil.dist (python313Packages.aioshutil.dist.dist)
+- python313Packages.aiosignal
+- python313Packages.aiosignal.dist (python313Packages.aiosignal.dist.dist)
+- python313Packages.aiosteamist
+- python313Packages.aiosteamist.dist (python313Packages.aiosteamist.dist.dist)
+- python313Packages.aiowaqi
+- python313Packages.aiowaqi.dist (python313Packages.aiowaqi.dist.dist)
+- python313Packages.aioweenect
+- python313Packages.aioweenect.dist (python313Packages.aioweenect.dist.dist)
+- python313Packages.aiowithings
+- python313Packages.aiowithings.dist (python313Packages.aiowithings.dist.dist)
+- python313Packages.aiozoneinfo
+- python313Packages.aiozoneinfo.dist (python313Packages.aiozoneinfo.dist.dist)
+- python313Packages.asteval
+- python313Packages.asteval.dist (python313Packages.asteval.dist.dist)
+- python313Packages.async-modbus
+- python313Packages.async-modbus.dist (python313Packages.async-modbus.dist.dist)
+- python313Packages.bitlist
+- python313Packages.bitlist.dist (python313Packages.bitlist.dist.dist)
+- python313Packages.brunt
+- python313Packages.brunt.dist (python313Packages.brunt.dist.dist)
+- python313Packages.censys
+- python313Packages.censys.dist (python313Packages.censys.dist.dist)
+- python313Packages.certauth
+- python313Packages.certauth.dist (python313Packages.certauth.dist.dist)
+- python313Packages.cfn-flip
+- python313Packages.cfn-flip.dist (python313Packages.cfn-flip.dist.dist)
+- python313Packages.cftime
+- python313Packages.cftime.dist (python313Packages.cftime.dist.dist)
+- python313Packages.chacha20poly1305-reuseable
+- python313Packages.chacha20poly1305-reuseable.dist (python313Packages.chacha20poly1305-reuseable.dist.dist)
+- python313Packages.click-repl
+- python313Packages.click-repl.dist (python313Packages.click-repl.dist.dist)

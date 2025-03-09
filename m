@@ -1,78 +1,17 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 1.12.8 -> 1.13.0
-Date: Sun, 09 Mar 2025 15:20:41 +0000
-Message-ID: <388451.patch.39af0e4bc18f@nixpkgs.nixlore.dev>
-In-Reply-To: <388451@nixpkgs.nixlore.dev>
-References: <388451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyedflib: 0.1.39 -> 0.1.40
+Date: Sun, 09 Mar 2025 15:20:52 +0000
+Message-ID: <388110.r2669452946@nixpkgs.nixlore.dev>
+In-Reply-To: <388110@nixpkgs.nixlore.dev>
+References: <388110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388451/commits/39af0e4bc18f91e383df3873a1d064cd8a605645
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388110#pullrequestreview-2669452946
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 162114c6d600..ac33529a0d4a 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
-   alsa-utils,
-   copyDesktopItems,
--  electron_33,
-+  electron_34,
-   makeDesktopItem,
-   makeWrapper,
-   nix-update-script,
-@@ -15,16 +15,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "1.12.8";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-OXrkv5xEjwiC/fzLY+KFD48VAnJ5fXgGfOTPV+LuF5g=";
-+    hash = "sha256-m2zJoJBjbeTU+WlZeH8R84mYKsxpUxN93SKOIVCjoj4=";
-   };
- 
--  npmDepsHash = "sha256-AjljadHGDOI358mO5iCV8yXOvRn6XlwN4IPiussJWRU=";
-+  npmDepsHash = "sha256-TNX6QikNs/TI/Wt+eHIMwwORjjFIVAa1J/vHiOkHQXU=";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -42,7 +42,7 @@ buildNpmPackage rec {
-   buildPhase = ''
-     runHook preBuild
- 
--    cp -r ${electron_33.dist} electron-dist
-+    cp -r ${electron_34.dist} electron-dist
-     chmod -R u+w electron-dist
- 
-     npm exec electron-builder -- \
-@@ -50,7 +50,7 @@ buildNpmPackage rec {
-         -c.npmRebuild=true \
-         -c.asarUnpack="**/*.node" \
-         -c.electronDist=electron-dist \
--        -c.electronVersion=${electron_33.version}
-+        -c.electronVersion=${electron_34.version}
- 
-     runHook postBuild
-   '';
-@@ -72,7 +72,7 @@ buildNpmPackage rec {
-       popd
- 
-       # Linux needs 'aplay' for notification sounds
--      makeWrapper '${lib.getExe electron_33}' "$out/bin/teams-for-linux" \
-+      makeWrapper '${lib.getExe electron_34}' "$out/bin/teams-for-linux" \
-         --prefix PATH : ${
-           lib.makeBinPath [
-             alsa-utils
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

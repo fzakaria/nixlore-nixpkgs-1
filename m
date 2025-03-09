@@ -1,30 +1,22 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "H3cth0r" <H3cth0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] albert: 0.26.13 -> 0.27.5
-Date: Sun, 09 Mar 2025 14:46:13 +0000
-Message-ID: <385648.r2669445293@nixpkgs.nixlore.dev>
-In-Reply-To: <385648@nixpkgs.nixlore.dev>
-References: <385648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.wrapcco: init at 0.1.3
+Date: Sun, 09 Mar 2025 15:13:25 +0000
+Message-ID: <385673.c2708907982@nixpkgs.nixlore.dev>
+In-Reply-To: <385673@nixpkgs.nixlore.dev>
+References: <385673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385648#pullrequestreview-2669445293
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385673#issuecomment-2708907982
+X-GitHub-Login: H3cth0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @drupol ,
 
-## `nixpkgs-review` result
+Thank you for your guidance and for sharing the correct procedure for submitting the PR. I have made the necessary changes.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Please let me know if any further adjustments are needed to proceed with merging this package.
 
-Command: `nixpkgs-review pr 385648`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- albert
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Best regards,
+h3cth0r

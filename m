@@ -1,15 +1,17 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zls: 0.13.0 -> 0.14.0
-Date: Sun, 09 Mar 2025 09:29:32 +0000
-Message-ID: <387924.c2708756982@nixpkgs.nixlore.dev>
-In-Reply-To: <387924@nixpkgs.nixlore.dev>
-References: <387924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toolong: 1.4.0 -> 1.5.0
+Date: Sun, 09 Mar 2025 10:26:51 +0000
+Message-ID: <388011.r2669387965@nixpkgs.nixlore.dev>
+In-Reply-To: <388011@nixpkgs.nixlore.dev>
+References: <388011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387924#issuecomment-2708756982
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388011#pullrequestreview-2669387965
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's what I have seen in other places in `nixpkgs`, but the overrides for this would look odd. Imagine `(zls.override { zig_0_14 = zig_0_13; })`.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiosseclient: 0.1.7 -> 0.1.8
-Date: Sun, 09 Mar 2025 21:57:09 +0000
-Message-ID: <388530.c2709089109@nixpkgs.nixlore.dev>
-In-Reply-To: <388530@nixpkgs.nixlore.dev>
-References: <388530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protontricks: 1.12.0 -> 1.12.1
+Date: Sun, 09 Mar 2025 21:57:10 +0000
+Message-ID: <388440.c2709089111@nixpkgs.nixlore.dev>
+In-Reply-To: <388440@nixpkgs.nixlore.dev>
+References: <388440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388530#issuecomment-2709089109
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388440#issuecomment-2709089111
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,20 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 388530`
+Command: `nixpkgs-review pr 388440`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-component-tests.smartthings
-- home-assistant-custom-components.yassi
-- python312Packages.aiosseclient
-- python312Packages.aiosseclient.dist
-- python312Packages.pysmartthings
-- python312Packages.pysmartthings.dist
-- python313Packages.aiosseclient
-- python313Packages.aiosseclient.dist
-- python313Packages.pysmartthings
-- python313Packages.pysmartthings.dist
+- protontricks
+- protontricks.dist

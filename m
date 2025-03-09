@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.18.4_=E2=86=92_1.18.5?=
-Date: Sun, 09 Mar 2025 22:51:50 +0000
-Message-ID: <388431.merged.1741560710@nixpkgs.nixlore.dev>
-In-Reply-To: <388431@nixpkgs.nixlore.dev>
-References: <388431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange-tui: 1.18.4 -> 1.18.5
+Date: Sun, 09 Mar 2025 22:51:59 +0000
+Message-ID: <388434.closed.1741560719@nixpkgs.nixlore.dev>
+In-Reply-To: <388434@nixpkgs.nixlore.dev>
+References: <388434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388434
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f34657c147abd5b89cd8f48b44fad4c2ffede695.
+Closed without merging.

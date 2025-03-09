@@ -1,28 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "SailorSnoW" <SailorSnoW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bristol: fix build with gcc 14, modernize
-Date: Sun, 09 Mar 2025 20:40:59 +0000
-Message-ID: <388486.c2709057541@nixpkgs.nixlore.dev>
-In-Reply-To: <388486@nixpkgs.nixlore.dev>
-References: <388486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamrip: 2.0.5 -> 2.0.5-unstable-2025-01-05
+Date: Sun, 09 Mar 2025 20:41:24 +0000
+Message-ID: <388446.c2709057691@nixpkgs.nixlore.dev>
+In-Reply-To: <388446@nixpkgs.nixlore.dev>
+References: <388446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388486#issuecomment-2709057541
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388446#issuecomment-2709057691
+X-GitHub-Login: SailorSnoW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 388486`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13752301886
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bristol
+Squashed commits, sorry for all the formatting mess, I guess I should disable format on save on my nvim config as it seems alejandra does not follow nixfmt-rfc-style ?

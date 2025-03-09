@@ -1,17 +1,37 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiotarfile: use fetchCargoVendor and refactor
-Date: Sun, 09 Mar 2025 22:38:28 +0000
-Message-ID: <386744.c2709108743@nixpkgs.nixlore.dev>
-In-Reply-To: <386744@nixpkgs.nixlore.dev>
-References: <386744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ruff-api: use fetchCargoVendor and refactor
+Date: Sun, 09 Mar 2025 22:41:25 +0000
+Message-ID: <386812.r2669543776@nixpkgs.nixlore.dev>
+In-Reply-To: <386812@nixpkgs.nixlore.dev>
+References: <386812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386744#issuecomment-2709108743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386812#pullrequestreview-2669543776
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.12 package failed with `/nix/store/y6lsn8yii574chgn4jjmrm38ncbr9p0m-unittest-check-hook/nix-support/setup-hook: line 6:  2264 Segmentation fault      (core dumped) /nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/bin/python3.12 -m unittest discover "${flagsArray[@]}"`.
+Approved.
 
-Built successfully when trying again ...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386812`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.ruff-api
+- python312Packages.ruff-api.dist
+- ufmt (python312Packages.ufmt)
+- ufmt.dist (python312Packages.ufmt.dist)
+- python313Packages.ruff-api
+- python313Packages.ruff-api.dist
+- python313Packages.ufmt
+- python313Packages.ufmt.dist
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

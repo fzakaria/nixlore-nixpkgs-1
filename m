@@ -1,29 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tribler: 7.14.0 -> 8.2.3
-Date: Sun, 09 Mar 2025 12:30:58 +0000
-Message-ID: <388333.rc1986310994@nixpkgs.nixlore.dev>
-In-Reply-To: <388333.patch.df3bc5326076@nixpkgs.nixlore.dev>
-References: <388333@nixpkgs.nixlore.dev> <388333.patch.df3bc5326076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.luna-usb: 0.1.3 -> 0.2.0
+Date: Sun, 09 Mar 2025 12:33:00 +0000
+Message-ID: <388373.c2708834292@nixpkgs.nixlore.dev>
+In-Reply-To: <388373@nixpkgs.nixlore.dev>
+References: <388373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388333#discussion_r1986310994
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388373#issuecomment-2708834292
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tribler/package.nix b/pkgs/by-name/tr/tribler/package.nix
-> @@ -1,131 +1,144 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    rev = "v${version}";
-> +    owner = "tribler";
-> +    repo = "tribler";
-> +    hash = "sha256-hQ9O/ZqE7ZTduaFfdvS3szaJGwrv0Ch/HlcwMW23PPM=";
-> +  };
-> +
-> +  ipv8-rust-tunnels = python3.pkgs.buildPythonPackage rec {
-
-You can optionally put this into a seperate .nix file and then use callPackage to load it
-
-So this file is shorter
+The latest release of `cynthion` still has a dependency on `luna-usb~=0.1`. As long as nothing else depends on `luna-usb` in nixpkgs, think we should wait until `cynthion` updates to `amaranth=0.5` and then update this whole set of packages all in one go.

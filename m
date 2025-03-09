@@ -1,51 +1,75 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=BA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {movim,nixos/movim}: fix database options
-Date: Sun, 09 Mar 2025 12:58:59 +0000
-Message-ID: <388428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {movim,nixos/movim}: fix database options
+Date: Sun, 09 Mar 2025 12:59:00 +0000
+Message-ID: <388428.patch.076fdda0133c@nixpkgs.nixlore.dev>
+In-Reply-To: <388428@nixpkgs.nixlore.dev>
+References: <388428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388428/commits/076fdda0133cb6bdfc1c7691e20763e74b301f2d
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrong casing, doesn’t work with those not creating a local database, & has a bug with implementation on how it should be overriding the database support to the movim package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Wrong casing, doesn’t work with those not creating a local database, &
+has a bug with implementation on how it should be overriding the
+database support to the movim package.
 ---
+ nixos/modules/services/web-apps/movim.nix | 8 ++++++--
+ pkgs/by-name/mo/movim/package.nix         | 8 ++++----
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388428
-base-commit: e05b6934edf64557966b1781de5675e3b5acf8dc
+diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+index 6907eb8796a8..0c0b6c603cbc 100644
+--- a/nixos/modules/services/web-apps/movim.nix
++++ b/nixos/modules/services/web-apps/movim.nix
+@@ -53,10 +53,14 @@ let
+       p = cfg.package.override (
+         {
+           inherit phpCfg;
+-          withPgsql = cfg.database.type == "pgsql";
+-          withMysql = cfg.database.type == "mysql";
+           inherit (cfg) minifyStaticFiles;
+         }
++        // lib.optionalAttrs (cfg.database.type == "postgresql") {
++          withPostgreSQL = true;
++        }
++        // lib.optionalAttrs (cfg.database.type == "mysql") {
++          withMySQL = true;
++        }
+         // lib.optionalAttrs (lib.isAttrs cfg.minifyStaticFiles) (
+           with cfg.minifyStaticFiles;
+           {
+diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+index 7a00ae7dab49..463cc274b641 100644
+--- a/pkgs/by-name/mo/movim/package.nix
++++ b/pkgs/by-name/mo/movim/package.nix
+@@ -5,8 +5,8 @@
+   dash,
+   php,
+   phpCfg ? null,
+-  withPgsql ? true, # “strongly recommended” according to docs
+-  withMysql ? false,
++  withPostgreSQL ? true, # “strongly recommended” according to docs
++  withMySQL ? false,
+   minifyStaticFiles ? false, # default files are often not minified
+   esbuild,
+   lightningcss,
+@@ -67,14 +67,14 @@ php.buildComposerProject2 (finalAttrs: {
+           pdo
+           simplexml
+         ])
+-        ++ lib.optionals withPgsql (
++        ++ lib.optionals withPostgreSQL (
+           with all;
+           [
+             pdo_pgsql
+             pgsql
+           ]
+         )
+-        ++ lib.optionals withMysql (
++        ++ lib.optionals withMySQL (
+           with all;
+           [
+             mysqli

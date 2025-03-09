@@ -1,15 +1,30 @@
-From: "zvolin" <zvolin@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17.{clang,tblgen}: fix builds on aarch64
-Date: Sun, 09 Mar 2025 12:09:20 +0000
-Message-ID: <381163.c2708825039@nixpkgs.nixlore.dev>
-In-Reply-To: <381163@nixpkgs.nixlore.dev>
-References: <381163@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/12]_akkoma:_3.14.1_=E2=86=92_3.15.1?=
+Date: Sun, 09 Mar 2025 16:01:40 +0000
+Message-ID: <381201.r2669461662@nixpkgs.nixlore.dev>
+In-Reply-To: <381201@nixpkgs.nixlore.dev>
+References: <381201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381163#issuecomment-2708825039
-X-GitHub-Login: zvolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381201#pullrequestreview-2669461662
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased and checked `clang_17`
+Approved.
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 381201`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- akkoma
+- akkoma-frontends.admin-fe
+- akkoma-frontends.akkoma-fe
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

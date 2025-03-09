@@ -1,29 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.jh2: 5.0.5 -> 5.0.8
-Date: Sun, 09 Mar 2025 08:21:14 +0000
-Message-ID: <388368.c2708731372@nixpkgs.nixlore.dev>
-In-Reply-To: <388368@nixpkgs.nixlore.dev>
-References: <388368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: unbreak cross compilation
+Date: Sun, 09 Mar 2025 08:26:16 +0000
+Message-ID: <388297.rc1986250427@nixpkgs.nixlore.dev>
+In-Reply-To: <388297.patch.1c1aba79872d@nixpkgs.nixlore.dev>
+References: <388297@nixpkgs.nixlore.dev> <388297.patch.1c1aba79872d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388368#issuecomment-2708731372
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388297#discussion_r1986250427
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libqmi/package.nix b/pkgs/by-name/li/libqmi/package.nix
+> @@ -88,6 +88,7 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    doCheck = true;
+> +  patches = [ ./build_doc_deps_by_default.patch ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388368`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.jh2
-- python312Packages.jh2.dist
-- python313Packages.jh2
-- python313Packages.jh2.dist
+```suggestion
+  # https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/issues/124
+  patches = [ ./build_doc_deps_by_default.patch ];
+```

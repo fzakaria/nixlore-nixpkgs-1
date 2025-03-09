@@ -1,49 +1,74 @@
 From: "Mohamed Laradji" <mlaradji@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pyipv8: 3.0.0 -> 3.0.2197-unstable-2025-07-29
-Date: Sun, 09 Mar 2025 00:56:10 +0000
-Message-ID: <388333.patch.fc5ac6f3aeb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.ipv8-rust-tunnels: init at 0.1.33
+Date: Sun, 09 Mar 2025 00:56:11 +0000
+Message-ID: <388333.patch.148297d33225@nixpkgs.nixlore.dev>
 In-Reply-To: <388333@nixpkgs.nixlore.dev>
 References: <388333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388333/commits/fc5ac6f3aeb1f2f352b2ec128e72663c9b2b8783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388333/commits/148297d3322537d0c7ac54d944af8b1f3fce6057
 X-GitHub-Login: mlaradji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyipv8/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../ipv8-rust-tunnels/default.nix             | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ipv8-rust-tunnels/default.nix
 
-diff --git a/pkgs/development/python-modules/pyipv8/default.nix b/pkgs/development/python-modules/pyipv8/default.nix
-index cca3f6fef912..55e65a97679a 100644
---- a/pkgs/development/python-modules/pyipv8/default.nix
-+++ b/pkgs/development/python-modules/pyipv8/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchPypi,
-   buildPythonPackage,
-+  fetchFromGitHub,
-   cryptography,
-   libnacl,
-   aiohttp,
-@@ -16,12 +17,14 @@
+diff --git a/pkgs/development/python-modules/ipv8-rust-tunnels/default.nix b/pkgs/development/python-modules/ipv8-rust-tunnels/default.nix
+new file mode 100644
+index 000000000000..657d58c7cc4d
+--- /dev/null
++++ b/pkgs/development/python-modules/ipv8-rust-tunnels/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  rustPlatform,
++  fetchPypi,
++  buildPythonPackage,
++}:
++
++buildPythonPackage rec {
++  pname = "ipv8-rust-tunnels";
++  version = "0.1.33";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "ipv8_rust_tunnels";
++    hash = "sha256-LwQL/u+h6mwCo207OxSk9YKxuLuxXQhh07rSWrNFh7w=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-NwYLez9NFgS0GBXrcNrKJKV+s4HIHM8jHXfmkgya03M=";
++  };
++
++  nativeBuildInputs = with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
++  ];
++
++  meta = with lib; {
++    description = "A set of performance enhancements to the TunnelCommunity, the anonymization layer used in IPv8 and Tribler";
++    homepage = "https://github.com/Tribler/ipv8-rust-tunnels";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ mlaradji ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb1701b3f7d8..3d743f3ab6b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7153,6 +7153,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "pyipv8";
--  version = "3.0.0";
-+  version = "3.0.2197-unstable-2025-07-29";
-   format = "setuptools";
+   iptools = callPackage ../development/python-modules/iptools { };
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-e8HoKKA1s93LbmvHs7gJqmCcuZZ9REenBwxKJFR6wjM=";
-+  src = fetchFromGitHub {
-+    owner = "tribler";
-+    repo = "py-ipv8";
-+    rev = "db39b85f4c28880dee24d1b59d8eae8ca8b9c03d";
-+    hash = "sha256-VIcBPzpK8Cdaz/dRp9QK/MtK41jm8rs/pxnLS716FNM=";
-   };
++  ipv8-rust-tunnels = callPackage ../development/python-modules/ipv8-rust-tunnels { };
++
+   ipwhl = callPackage ../development/python-modules/ipwhl { };
  
-   propagatedBuildInputs = [
+   ipwhois = callPackage ../development/python-modules/ipwhois { };

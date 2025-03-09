@@ -1,21 +1,28 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.8.1 -> 1.9.1
-Date: Sun, 09 Mar 2025 20:40:32 +0000
-Message-ID: <388476.c2709057374@nixpkgs.nixlore.dev>
-In-Reply-To: <388476@nixpkgs.nixlore.dev>
-References: <388476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bristol: fix build with gcc 14, modernize
+Date: Sun, 09 Mar 2025 20:40:59 +0000
+Message-ID: <388486.c2709057541@nixpkgs.nixlore.dev>
+In-Reply-To: <388486@nixpkgs.nixlore.dev>
+References: <388486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388476#issuecomment-2709057374
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388486#issuecomment-2709057541
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As you'll see by the checks, it seems to be passing. However, it *wasn't* building until I added `checkFlags = [ "RUST_BACKTRACE=1" ]`. Before, it was giving me:
-```
-       > thread 'tests::echo::echo_dict' panicked at test-output/src/tests/echo.rs:64:6:
-       > run setup: DependencyResolutionFailed("Unable to determine package versions: error sending request for url (https://repo.hex.pm/packages/gleam_stdlib)")  
-```
+## `nixpkgs-review` result
 
-I'm undrafting this for now, because it does seem to work, but I don't know *why* that made it work. If anyone could help me figure out why, and if there's a better fix, I'd appreciate it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 388486`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13752301886
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bristol

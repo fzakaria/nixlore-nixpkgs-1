@@ -1,27 +1,22 @@
-From: "prtzl" <prtzl@users.noreply.github.com>
+From: "H3cth0r" <H3cth0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add gcc-arm-embedded-14
-Date: Sun, 09 Mar 2025 18:35:42 +0000
-Message-ID: <385908.c2709007518@nixpkgs.nixlore.dev>
-In-Reply-To: <385908@nixpkgs.nixlore.dev>
-References: <385908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.wrapcco: init at 0.1.3
+Date: Sun, 09 Mar 2025 20:16:08 +0000
+Message-ID: <385673.c2709048579@nixpkgs.nixlore.dev>
+In-Reply-To: <385673@nixpkgs.nixlore.dev>
+References: <385673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385908#issuecomment-2709007518
-X-GitHub-Login: prtzl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385673#issuecomment-2709048579
+X-GitHub-Login: H3cth0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mattkang  I see that gcc is cached, but gdb is **not**. It would make sense to cache it as well (i could not see it in jobs [here](https://hydra.nixos.org/jobset/nixpkgs/cross-trunk#tabs-jobs)). I don't know who to contact about this :/
+Hi @drupol ,
 
-Running:
-```
-nix shell nixpkgs#pkgsCross.arm-embedded.buildPackages.gcc
-```
-pulls from cache. In this example, `nixpkgs` is my `nixos-24.11` stable branch for my system. `unstable` would work the same.
+I believe all the checks have now passed. Could you kindly review and confirm if this is ready to be merged?
 
-Running:
-```
-nix shell nixpkgs#pkgsCross.arm-embedded.buildPackages.gdb
-```
-pull the source and starts building, which takes time (a bit over 2min on my 8-core ryzen).
+Thank you so much for your help!
+
+Best,
+h3cth0r

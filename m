@@ -1,59 +1,90 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "nikitax44" <nikitax44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdf4qt: 1.4.0.0 -> 1.5.0.0
-Date: Sun, 09 Mar 2025 19:53:49 +0000
-Message-ID: <388517.patch.b9fb8ece49c2@nixpkgs.nixlore.dev>
-In-Reply-To: <388517@nixpkgs.nixlore.dev>
-References: <388517@nixpkgs.nixlore.dev>
+Subject: ecc: fails to compile test file
+Date: Sun, 09 Mar 2025 19:55:14 +0000
+Message-ID: <388518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388517/commits/b9fb8ece49c2dd4bfbdcd7f4c020ae2cc2392fce
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388518
+X-GitHub-Login: nikitax44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdf4qt/find_lcms2_path.patch | 6 +++---
- pkgs/by-name/pd/pdf4qt/package.nix           | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pd/pdf4qt/find_lcms2_path.patch b/pkgs/by-name/pd/pdf4qt/find_lcms2_path.patch
-index eb38b07feb45..9c0d7fd96cc0 100644
---- a/pkgs/by-name/pd/pdf4qt/find_lcms2_path.patch
-+++ b/pkgs/by-name/pd/pdf4qt/find_lcms2_path.patch
-@@ -2,11 +2,11 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
- index 98752ec..aa029b3 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -55,7 +55,15 @@ endif()
-+@@ -55,7 +55,15 @@
-  qt_standard_project_setup()
-- 
-+
-  find_package(OpenSSL REQUIRED)
---find_package(lcms REQUIRED)
-+-find_package(lcms2 REQUIRED)
- +SET(LCMS2_NAMES ${LCMS2_NAMES} lcms2 liblcms2 liblcms2_static)
- +FIND_LIBRARY(LCMS2_LIBRARY NAMES ${LCMS2_NAMES} )
- +FIND_PATH(LCMS2_INCLUDE_DIR lcms2.h)
-diff --git a/pkgs/by-name/pd/pdf4qt/package.nix b/pkgs/by-name/pd/pdf4qt/package.nix
-index 47613a53fa84..813279d763d2 100644
---- a/pkgs/by-name/pd/pdf4qt/package.nix
-+++ b/pkgs/by-name/pd/pdf4qt/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdf4qt";
--  version = "1.4.0.0";
-+  version = "1.5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "JakubMelka";
-     repo = "PDF4QT";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-NlIy/C4uHRG5wwXPuqCShe113qhhsQ5jp50zrOLLA2c=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ELdmnOEKFGCtuf240R/0M6r8aPwRQiXurAxrqcCZvOI=";
-   };
- 
-   patches = [
+- Unstable (25.05)
+
+### Describe the bug
+
+cannot compile test file
+```
+ERROR [ecc_rs::bpf_compiler] Warning: supplying the --target argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers inmind. You may want to use an un-wrapped compiler instead.
+clang: error: unsupported option '-fzero-call-used-regs=used-gpr' for target 'bpf'
+clang: warning: ignoring '-fstack-protector-strong' option as it is not currently supported for target 'bpf' [-Woption-ignored]
+```
+
+### Steps to reproduce
+
+copy example from [eBPF docs](https://eunomia.dev/tutorials/1-helloworld/) or create empty file.
+then run `nix run 'nixpkgs#ecc' -- example.bpf.c`
+
+### Expected behaviour
+
+It should produce output file
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+INFO [ecc_rs::bpf_compiler] Compiling bpf object...
+INFO [ecc_rs::bpf_compiler] $ "clang" CommandArgs { inner: ["-g", "-O2", "-target", "bpf", "-Wno-unknown-attributes", "-D__TARGET_ARCH_x86", "-idirafter", "/nix/store/ls0g67nsklb2vn3vc9dnksa1adfgq32a-clang-wrapper-19.1.7/resource-root/include", "-idirafter", "/nix/store/1ycjq6h047qqwp3fm9sbl805xnrxlh2h-glibc-2.40-66-dev/include", "-I/tmp/.tmpGSY9mo/include", "-I/tmp/.tmpGSY9mo/include/vmlinux/x86", "-I/tmp/foo", "-c", "example.bpf.c", "-o", "example.bpf.o"] }
+INFO [ecc_rs::bpf_compiler]
+ERROR [ecc_rs::bpf_compiler] Warning: supplying the --target argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers inmind. You may want to use an un-wrapped compiler instead.
+clang: error: unsupported option '-fzero-call-used-regs=used-gpr' for target 'bpf'
+clang: warning: ignoring '-fstack-protector-strong' option as it is not currently supported for target 'bpf' [-Woption-ignored]
+
+Error: Failed to compile
+
+Caused by:
+    Failed to run clang(exit code = Some(1))
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.17, NixOS, 25.05 (Warbler), 25.05.20250306.10069ef`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.26.1`
+ - nixpkgs: `/nix/store/xq5rfjj1z2r8yx338arajg5vwsxh1fri-source`
+
+### Notify maintainers
+
+@oluceps
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388518

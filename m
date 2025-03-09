@@ -1,19 +1,26 @@
-From: "doggobit0" <doggobit0@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: efivar
-Date: Sun, 09 Mar 2025 00:41:26 +0000
-Message-ID: <388309.c2708589666@nixpkgs.nixlore.dev>
-In-Reply-To: <388309@nixpkgs.nixlore.dev>
-References: <388309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-curl: init at 0.9
+Date: Sun, 09 Mar 2025 00:43:49 +0000
+Message-ID: <388325.c2708590550@nixpkgs.nixlore.dev>
+In-Reply-To: <388325@nixpkgs.nixlore.dev>
+References: <388325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388309#issuecomment-2708589666
-X-GitHub-Login: doggobit0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388325#issuecomment-2708590550
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that this affects cross-compilation to 32-bit in general: https://github.com/rhboot/efivar/issues/270
+## `nixpkgs-review` result
 
-EDIT: Upon looking into it, I don't think that the package itself is at fault, as there have been no changes to the file for 3 years: https://github.com/rhboot/efivar/commits/main/src/esl-iter.c
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm wondering whether it's because this package was not included into 24.04 to begin with. But I'm not sure where to check.
+Command: `nixpkgs-review pr 388325`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- guile-curl

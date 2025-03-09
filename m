@@ -1,33 +1,31 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresql: fix cross for FreeBSD
-Date: Sun, 09 Mar 2025 12:08:00 +0000
-Message-ID: <387727.rc1986305863@nixpkgs.nixlore.dev>
-In-Reply-To: <387727.patch.247053e4accc@nixpkgs.nixlore.dev>
-References: <387727@nixpkgs.nixlore.dev> <387727.patch.247053e4accc@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 12:09:27 +0000
+Message-ID: <387727.rc1986306122@nixpkgs.nixlore.dev>
+In-Reply-To: <387727.rc1984078059@nixpkgs.nixlore.dev>
+References: <387727@nixpkgs.nixlore.dev> <387727.rc1984078059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387727#discussion_r1986305863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387727#discussion_r1986306122
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -277,6 +282,14 @@ let
+> @@ -377,6 +387,20 @@ let
 > [...]
-> +        # some version of this flag is required in all cross configurations
-> +        # since it cannot be automatically detected
-> +        ++
-> +          lib.optionals
-> +            ((!stdenv'.hostPlatform.isDarwin) && (!(stdenv'.buildPlatform.canExecute stdenv.hostPlatform)))
-> +            [
-> +              "LDFLAGS_EX_BE=-Wl,--export-dynamic"
-> +            ]
+> +          exec > >(sed ${
+> +            lib.concatMapStringsSep " " (
+> +              output: "-e s@${nativeBuild."${output}"}@${builtins.placeholder output}@g"
+> +            ) finalAttrs.outputs
+> +          })
+> +          exec -a "${builtins.placeholder "out"}/bin/pg_config" "${builtins.placeholder "dev"}/bin/.pg_config_native-wrapped" "\$@"
+> +          EOF
+> +          chmod +x "$dev/bin/pg_config_native"
 
-It would be good to understand *why* this flag can't be detected automatically. Is it inherent to cross-compilation? Or is just a limitation of the build system?
+> Do you think it's a bad enough hack that it shouldn't be in nixpkgs in order to build what it can?
 
-In general, PostgreSQL's autoconf-based build system is not built for cross-compilation at all. But since v16, they also have a meson based build system. I have a branch locally which builds with meson for 16+. Didn't need that in the end, when enabling the build for `pkgsStatic`... but maybe it would be time to pick this up again?
+It is indeed a very bad hack. I'd like to take a shot at rewriting pg_config as a script first, before judging whether this hack is too bad for right now or not.
 
-Cross-compiling should work much better with meson.
-
-Would support for v16+ be enough for your use-case? I assume that there is no need to build older versions for FreeBSD, because nobody is running those with nix there anyway, yet?
+I will give it a shot and come back with some results.

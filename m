@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grass: 8.4.0 -> 8.4.1
-Date: Sun, 09 Mar 2025 09:47:25 +0000
-Message-ID: <384841.c2708764200@nixpkgs.nixlore.dev>
-In-Reply-To: <384841@nixpkgs.nixlore.dev>
-References: <384841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix70: 7.0.9 -> 7.0.10
+Date: Sun, 09 Mar 2025 10:22:02 +0000
+Message-ID: <385024.r2669386973@nixpkgs.nixlore.dev>
+In-Reply-To: <385024@nixpkgs.nixlore.dev>
+References: <385024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384841#issuecomment-2708764200
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385024#pullrequestreview-2669386973
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #388405
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

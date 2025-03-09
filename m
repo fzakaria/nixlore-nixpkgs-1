@@ -1,49 +1,76 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <secinia@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yuhaiin: init at 0.3.8
-Date: Sun, 09 Mar 2025 17:59:57 +0000
-Message-ID: <388488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yuhaiin: init at 0.3.8
+Date: Sun, 09 Mar 2025 17:59:58 +0000
+Message-ID: <388488.patch.28a422e6ad14@nixpkgs.nixlore.dev>
+In-Reply-To: <388488@nixpkgs.nixlore.dev>
+References: <388488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388488/commits/28a422e6ad140570c8745a87238a9b8b57a56af7
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #287770
-
-Add github.com/yuhaiin/yuhaiin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/yu/yuhaiin/package.nix | 50 +++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/yu/yuhaiin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388488
-base-commit: d3ea0717ca16c41219df2f2f8f3f81f2a31d7347
+diff --git a/pkgs/by-name/yu/yuhaiin/package.nix b/pkgs/by-name/yu/yuhaiin/package.nix
+new file mode 100644
+index 000000000000..f662cd6b9467
+--- /dev/null
++++ b/pkgs/by-name/yu/yuhaiin/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++buildGoModule rec {
++  pname = "yuhaiin";
++  version = "0.3.8";
++
++  src = fetchFromGitHub {
++    owner = "yuhaiin";
++    repo = "yuhaiin";
++    tag = "v${version}";
++    hash = "sha256-9vrq2qKbBLObANzVWrP73BuhQdY0JSEdPci420lj3Fg=";
++  };
++
++  vendorHash = "sha256-FSm/oG0XkTqx93DrtVKoJAmIlkHNXEG20IanXuMxBgw=";
++
++  subPackages = [ "cmd/yuhaiin" ];
++
++  ldflags =
++    let
++      # https://github.com/yuhaiin/yuhaiin/blob/dbbcd93c3dce141a3323e03043d5d0eabe7252d1/makefile#L1
++      module = "github.com/Asutorufa/yuhaiin/internal";
++    in
++    [
++      "-s"
++      "-w"
++      "-X ${module}/version.Version=v${version}"
++      "-X ${module}/version.GitCommit=${src.rev}"
++      "-X ${module}/version.BuildDate=unknown"
++    ];
++
++  nativeCheckInputs = [
++    versionCheckHook
++  ];
++
++  versionCheckProgramArg = [ "--version" ];
++
++  meta = {
++    description = "Proxy kit for Linux/Windows/MacOS";
++    homepage = "https://github.com/yuhaiin/yuhaiin";
++    changelog = "https://github.com/yuhaiin/yuhaiin/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ oluceps ];
++    mainProgram = "yuhaiin";
++  };
++}

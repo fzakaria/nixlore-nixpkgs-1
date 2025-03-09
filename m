@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add gcc-arm-embedded-14
-Date: Sun, 09 Mar 2025 23:07:52 +0000
-Message-ID: <385908.c2709119797@nixpkgs.nixlore.dev>
-In-Reply-To: <385908@nixpkgs.nixlore.dev>
-References: <385908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 9.30.1 -> 9.31.0
+Date: Sun, 09 Mar 2025 23:46:32 +0000
+Message-ID: <385721.c2709136409@nixpkgs.nixlore.dev>
+In-Reply-To: <385721@nixpkgs.nixlore.dev>
+References: <385721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385908#issuecomment-2709119797
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385721#issuecomment-2709136409
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know who to contact about this :/
-
-Just open an PR adding that to `pkgs/top-level/release-cross.nix`.
+The service seems to no longer create that file at startup anymore. There's an existing PR (#380999) that includes a change to check for a different file that's still created

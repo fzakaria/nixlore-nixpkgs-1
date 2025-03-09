@@ -1,33 +1,27 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libvisual: remove SDL dependency and refactor
-Date: Sun, 09 Mar 2025 15:12:18 +0000
-Message-ID: <384912.rc1986347004@nixpkgs.nixlore.dev>
-In-Reply-To: <384912.rc1986343306@nixpkgs.nixlore.dev>
-References: <384912@nixpkgs.nixlore.dev> <384912.rc1986343306@nixpkgs.nixlore.dev>
+Date: Sun, 09 Mar 2025 15:26:25 +0000
+Message-ID: <384912.rc1986350148@nixpkgs.nixlore.dev>
+In-Reply-To: <384912.rc1986124081@nixpkgs.nixlore.dev>
+References: <384912@nixpkgs.nixlore.dev> <384912.rc1986124081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384912#discussion_r1986347004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384912#discussion_r1986350148
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/li/libvisual/package.nix b/pkgs/by-name/li/libvisual/package.nix
-> @@ -33,26 +34,26 @@ stdenv.mkDerivation rec {
+> @@ -2,16 +2,21 @@
 > [...]
-> +  buildInputs = [ glib ] ++ lib.optional (withLvTool) SDL_compat;
->  
->    configureFlags =
-> -    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-> -      # Remove when 0.5.x is published.
-> -      "--disable-lv-tool"
-> +    [
-> +      (lib.enableFeature withLvTool "lv-tool")
+>    SDL,
+>    autoreconfHook,
+>    autoconf-archive,
+>    glib,
+>    pkg-config,
+> +  fullVariant ? false,
+> +  withLvTool ? fullVariant,
+> +  withExamples ? fullVariant,
 
-> Honestly do we even need lvtool?
-
-Probably not
-
-> Or maybe even yeet this entire package?
-
-I had a similar thought: #388447
+I removed these flags.

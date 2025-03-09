@@ -1,51 +1,25 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 2.4.0 -> 2.4.2
-Date: Sun, 09 Mar 2025 11:06:51 +0000
-Message-ID: <388372.c2708801795@nixpkgs.nixlore.dev>
-In-Reply-To: <388372@nixpkgs.nixlore.dev>
-References: <388372@nixpkgs.nixlore.dev>
+Subject: Include patches for SSH host key check in litestream
+Date: Sun, 09 Mar 2025 11:07:55 +0000
+Message-ID: <388411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388372#issuecomment-2708801795
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388411
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Right now litestream is marked as vulnerable because of CVE-2024-41254 (The usage of the ssh.InsecureIgnoreHostKey() disables host key verification, possibly allowing attackers to obtain sensitive information via a man-in-the-middle attack.)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+There are 2 patches for that available which implement ssh host key pinning
 
-Command: `nixpkgs-review pr 388372`
+- https://github.com/benbjohnson/litestream/commit/f6c859061bfd7ccc2a21fcde3e9f0eb9ad98cd5e
+- https://github.com/benbjohnson/litestream/pull/609
 
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/13747700942
+If these patches don't break existing setups then IMO it would be a good idea to include them and remove the vulnerability from meta.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mongosh
-- open5gs
+CC @cideM
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mongosh
-- open5gs
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mongosh
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mongosh
+GitHub: https://github.com/NixOS/nixpkgs/issues/388411

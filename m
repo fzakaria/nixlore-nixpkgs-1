@@ -1,26 +1,16 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yopass-ng: init at 0.0.22
-Date: Mon, 10 Mar 2025 21:26:16 +0000
-Message-ID: <352574.c2711879415@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 21:31:01 +0000
+Message-ID: <352574.c2711890571@nixpkgs.nixlore.dev>
 In-Reply-To: <352574@nixpkgs.nixlore.dev>
 References: <352574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352574#issuecomment-2711879415
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352574#issuecomment-2711890571
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Huh.. why did you commit all of node_modules to git?
-
-Every release is a single file hardened binary executable! 
-
-All resources, website, webserver, css, images ... are embedded within the one static-
-linked-binary with virtual (in-memory) fast read-only and secure / immutable file system. 
-
-- No Container needed!
-- No File System Access needed!
-- Reduced attac surface. 
-- No external dependencies.
-- One file to update or clean removal.
+Yes - but it is rather difficult to verify that the node_modules are not tampered with.
+Not that I would expect them to be, but given that you market it as a more secure solution, tech-savvy users might think it is odd to vendor all node modules.

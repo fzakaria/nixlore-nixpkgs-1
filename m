@@ -1,93 +1,110 @@
 From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.trl: init at 0.15.2
-Date: Mon, 10 Mar 2025 16:13:39 +0000
-Message-ID: <388735.patch.b457279ba3e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.tyro: init at 0.9.19
+Date: Mon, 10 Mar 2025 16:13:40 +0000
+Message-ID: <388735.patch.4dfea7e0c0a4@nixpkgs.nixlore.dev>
 In-Reply-To: <388735@nixpkgs.nixlore.dev>
 References: <388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735/commits/b457279ba3e79cafe8b07a644493a2b37f50fde1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735/commits/4dfea7e0c0a40a0b7e891ea148968ea01e145599
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
- .../python-modules/trl/default.nix            | 53 +++++++++++++++++++
+ .../python-modules/tyro/default.nix           | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/trl/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tyro/default.nix
 
-diff --git a/pkgs/development/python-modules/trl/default.nix b/pkgs/development/python-modules/trl/default.nix
+diff --git a/pkgs/development/python-modules/tyro/default.nix b/pkgs/development/python-modules/tyro/default.nix
 new file mode 100644
-index 000000000000..1c75339a5fae
+index 000000000000..c0d4ccddee26
 --- /dev/null
-+++ b/pkgs/development/python-modules/trl/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/tyro/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  setuptools,
-+  setuptools-scm,
++  hatchling,
 +
 +  # dependencies
-+  accelerate,
-+  datasets,
++  docstring-parser,
 +  rich,
-+  transformers,
++  shtab,
++  typeguard,
++  typing-extensions,
++
++  # tests
++  attrs,
++  flax,
++  jax,
++  ml-collections,
++  omegaconf,
++  pydantic,
++  pytestCheckHook,
++  torch,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "trl";
-+  version = "0.15.2";
++  pname = "tyro";
++  version = "0.9.19";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "huggingface";
-+    repo = "trl";
++    owner = "brentyi";
++    repo = "tyro";
 +    tag = "v${version}";
-+    hash = "sha256-HsSmFXFqDOWVLa6VXdPZVS9C3bjYcsliR0TwNpPiQx4=";
++    hash = "sha256-A1Vplc84Xy8TufqmklPUzIdgiPpFcIjqV0eUgdKmYRM=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    accelerate
-+    datasets
++    docstring-parser
 +    rich
-+    transformers
++    shtab
++    typeguard
++    typing-extensions
 +  ];
 +
-+  # Many tests require internet access.
-+  doCheck = false;
++  nativeCheckInputs = [
++    attrs
++    flax
++    jax
++    ml-collections
++    omegaconf
++    pydantic
++    pytestCheckHook
++    torch
++  ];
 +
-+  pythonImportsCheck = [ "trl" ];
++  pythonImportsCheck = [ "tyro" ];
 +
 +  meta = {
-+    description = "Train transformer language models with reinforcement learning";
-+    homepage = "https://github.com/huggingface/trl";
-+    changelog = "https://github.com/huggingface/trl/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
++    description = "CLI interfaces & config objects, from types";
++    homepage = "https://github.com/brentyi/tyro";
++    changelog = "https://github.com/brentyi/tyro/releases/tag/v${version}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ hoh ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dfce50496beb..7bb745602db0 100644
+index 7bb745602db0..10acc3e55614 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17667,6 +17667,8 @@ self: super: with self; {
+@@ -18277,6 +18277,8 @@ self: super: with self; {
  
-   tritonclient = callPackage ../development/python-modules/tritonclient { };
+   typst = callPackage ../development/python-modules/typst { };
  
-+  trl = callPackage ../development/python-modules/trl { };
++  tyro = callPackage ../development/python-modules/tyro { };
 +
-   trlib = toPythonModule (
-     pkgs.trlib.override {
-       pythonSupport = true;
+   tzdata = callPackage ../development/python-modules/tzdata { };
+ 
+   tzlocal = callPackage ../development/python-modules/tzlocal { };

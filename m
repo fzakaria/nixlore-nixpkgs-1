@@ -1,26 +1,47 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fixup: remove less file
-Date: Mon, 10 Mar 2025 11:31:16 +0000
-Message-ID: <388662.patch.98a7c5c059c0@nixpkgs.nixlore.dev>
-In-Reply-To: <388662@nixpkgs.nixlore.dev>
-References: <388662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmountains: 2.10 -> 2.11
+Date: Mon, 10 Mar 2025 11:32:07 +0000
+Message-ID: <388563.c2710277702@nixpkgs.nixlore.dev>
+In-Reply-To: <388563@nixpkgs.nixlore.dev>
+References: <388563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388662/commits/98a7c5c059c007439987267cca38fe3c72e8d9fa
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388563#issuecomment-2710277702
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a junk got commited with
-https://github.com/NixOS/nixpkgs/commit/daa638c9dbd3637a00ecf3bdfd75fe53ccbdb861
+## `nixpkgs-review` result
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388563`
+
 ---
- less | 0
- 1 file changed, 0 insertions(+), 0 deletions(-)
- delete mode 100644 less
+### `x86_64-linux`
 
-diff --git a/less b/less
-deleted file mode 100644
-index e69de29bb2d1..000000000000
+  :white_check_mark: 1 package built:
+
+- xmountains
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xmountains
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- xmountains
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- xmountains

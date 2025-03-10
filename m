@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 133.0.6943.141-1 -> 134.0.6998.35-1
-Date: Sun, 09 Mar 2025 23:58:11 +0000
-Message-ID: <388443.c2709143177@nixpkgs.nixlore.dev>
-In-Reply-To: <388443@nixpkgs.nixlore.dev>
-References: <388443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] copilot-language-server: refactor to use GitHub release
+Date: Mon, 10 Mar 2025 00:06:50 +0000
+Message-ID: <388201.c2709148270@nixpkgs.nixlore.dev>
+In-Reply-To: <388201@nixpkgs.nixlore.dev>
+References: <388201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388443#issuecomment-2709143177
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388201#issuecomment-2709148270
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #388572
+> Fails on `aarch64-linux` with:
+> 
+> ```
+> Running phase: installPhase
+> install: cannot stat 'linux-arm64/copilot-language-server': No such file or directory
+> ```
+> 
+> Are you sure it is available for this platform?
+
+You are right! They enabled Linux arm64 builds with `1.277.0`.
+![image](https://github.com/user-attachments/assets/305c37ab-ccb2-4fae-9b9c-2da0da91e871)
+
+Bumping to the newest version would fix this. Should this be done in a separate commit, or can it be done in the same commit as the refactor?

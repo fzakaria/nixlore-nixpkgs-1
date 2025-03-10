@@ -1,20 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoxide: add nushell-integration test
-Date: Mon, 10 Mar 2025 18:38:07 +0000
-Message-ID: <381384.c2711496431@nixpkgs.nixlore.dev>
-In-Reply-To: <381384@nixpkgs.nixlore.dev>
-References: <381384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/services.mysql: fix wait for galera cluster sync to be done
+Date: Mon, 10 Mar 2025 21:44:29 +0000
+Message-ID: <381333.c2711917338@nixpkgs.nixlore.dev>
+In-Reply-To: <381333@nixpkgs.nixlore.dev>
+References: <381333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381384#issuecomment-2711496431
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381333#issuecomment-2711917338
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would recommend to add the test to zoxide, not to nushell. zoxide has an integration for nushell, not vice versa.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-@ck3d I had thought of this too. But since the most likely cause for a failure is a nushell upgrade, I thought it would be better to put the test here.
-On the other hand, the required action to fix it would probably be a zoxide package update.
-
-Perhaps the zoxide package maintainers have some thoughts on this? (cc @ysndr @cole-h @SuperSandro2000)
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-381333-to-release-24.11 origin/release-24.11
+cd .worktree/backport-381333-to-release-24.11
+git switch --create backport-381333-to-release-24.11
+git cherry-pick -x 41ec4243d12522fa20d009acf65f3c5da863c81f 534f90a2622be2f72a223d89f906a75e5ce98675 e00090dddf76e21568b5c316f35713625c1d0b65
+```

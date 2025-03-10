@@ -1,15 +1,23 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xvidcore: fix build for FreeBSD
-Date: Mon, 10 Mar 2025 07:49:02 +0000
-Message-ID: <387697.merged.1741592942@nixpkgs.nixlore.dev>
-In-Reply-To: <387697@nixpkgs.nixlore.dev>
-References: <387697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
+Date: Mon, 10 Mar 2025 08:05:37 +0000
+Message-ID: <387642.rc1986782857@nixpkgs.nixlore.dev>
+In-Reply-To: <387642.rc1986372137@nixpkgs.nixlore.dev>
+References: <387642@nixpkgs.nixlore.dev> <387642.rc1986372137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387697
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1986782857
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c522fe6785f7c659b2f33b972d5d1e630af47af9.
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -209,7 +210,7 @@ let
+>  
+>    modulesDir = pkgs.symlinkJoin {
+>      name = "dovecot-modules";
+> -    paths = map (pkg: "${pkg}/lib/dovecot") (
+> +    paths = map (pkg: "${pkg}/etc/dovecot/modules") (
+
+Fixed!

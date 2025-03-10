@@ -1,41 +1,51 @@
-From: "tennysontbardwell" <tennysontbardwell@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `rstudioWrapper` Breaks On MacOS in `buildenv` unless it is alone
-Date: Mon, 10 Mar 2025 22:11:33 +0000
-Message-ID: <388770.c2711962382@nixpkgs.nixlore.dev>
-In-Reply-To: <388770@nixpkgs.nixlore.dev>
-References: <388770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mir: 2.19.3 -> 2.20.0
+Date: Mon, 10 Mar 2025 22:13:54 +0000
+Message-ID: <388832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388770#issuecomment-2711962382
-X-GitHub-Login: tennysontbardwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388832
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this fixed it for me! Thank you!
+https://github.com/canonical/mir/releases/tag/v2.20.0
 
-Although, as @TomaSajt mentioned, I no longer get an app in `~/Home Manager Apps`. I personally don't mind much, but others might.[1]
+In theory, this will allow us to switch QtMir/Lomiri to regular Mir soon, instead of using the pinned Mir version it currently depends on. In practice, I haven't been able to get that to work properly yet.
 
-I am now much more familiar with nix after chasing down the `recommendedPackages` list for my overlay (github search did not find it at first, and that threw me for a loop!)
+While I'm debugging that, the bump should be fine for Miriway & miracle-wm already.
 
+## Things done
 
-[1]
-I notice that all other apps seem to produce an artifact in `$out/Applications`. Perhaps that is relevant, perhaps not!
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-~/Applications/Home Manager Apps
-$ ls -al
-total 0
-dr-xr-xr-x 12 root 384 Dec 31  1969 .
-dr-xr-xr-x  3 root  96 Dec 31  1969 ..
-lrwxr-xr-x  1 root  84 Dec 31  1969 Audacity.app -> /nix/store/brw45x51v23rn06z702dbf7axn6bf36l-audacity-3.7.1/Applications/Audacity.app
-lrwxr-xr-x  1 root  77 Dec 31  1969 Emacs.app -> /nix/store/4ppinmks1fhxfh4byjr97j08b3gg75sl-emacs-30.1/Applications/Emacs.app
-lrwxr-xr-x  1 root  84 Dec 31  1969 Firefox.app -> /nix/store/51wcpmzv9hyk5xd7rdqfg910cx6wbms2-firefox-135.0.1/Applications/Firefox.app
-lrwxr-xr-x  1 root  86 Dec 31  1969 KeePassXC.app -> /nix/store/m01g39yzf7njgs2fllprd3z8km6za71f-keepassxc-2.7.9/Applications/KeePassXC.app
-lrwxr-xr-x  1 root  88 Dec 31  1969 LibreWolf.app -> /nix/store/yq6yxcpf7646lx7kgyfqs3ikj4iswfyy-librewolf-135.0-1/Applications/LibreWolf.app
-lrwxr-xr-x  1 root  74 Dec 31  1969 UTM.app -> /nix/store/m3n2lbxskryhxz9s4ijp97r8ylvy1c4z-utm-4.6.4/Applications/UTM.app
-lrwxr-xr-x  1 root  85 Dec 31  1969 VLC.app -> /nix/store/h9zfd7j7kgr8w88vdmd79s7a67n6zgsl-vlc-bin-arm64-3.0.21/Applications/VLC.app
-lrwxr-xr-x  1 root  81 Dec 31  1969 Zotero.app -> /nix/store/rzddlw146fsggnv70bpmrj0jygwaw3vm-zotero-7.0.11/Applications/Zotero.app
-lrwxr-xr-x  1 root  88 Dec 31  1969 mpv.app -> /nix/store/dzyjqqm3gj3yz6k649k42p1xhj5b2d4b-mpv-with-scripts-0.39.0/Applications/mpv.app
-lrwxr-xr-x  1 root 100 Dec 31  1969 sioyek.app -> /nix/store/gbzzxlmivnsy0vy613mfdqap9av2k05s-sioyek-2.0.0-unstable-2025-02-20/Applications/sioyek.app
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388832
+base-commit: 109737ee78a3f22de58645586c1cb0ed40223b57

@@ -1,20 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] google-chrome: 133.0.6943.141 -> 134.0.6998.35
-Date: Mon, 10 Mar 2025 08:23:47 +0000
-Message-ID: <388625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome: 133.0.6943.141 -> 134.0.6998.35
+Date: Mon, 10 Mar 2025 08:23:48 +0000
+Message-ID: <388625.patch.a76a965e646a@nixpkgs.nixlore.dev>
+In-Reply-To: <388625@nixpkgs.nixlore.dev>
+References: <388625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388625/commits/a76a965e646a71c9e6baf211bcb57da717adbc15
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #388602.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c55bf4433ba39aec854fc1e5cc4b8c99b9f7584c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388625
-base-commit: b3e1a80ffd18a0b379217d7be180107b89dce661
+ pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index 482fd524c32b..56774092a244 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -171,11 +171,11 @@ let
+ 
+   linux = stdenv.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "133.0.6943.141";
++    version = "134.0.6998.35";
+ 
+     src = fetchurl {
+       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
+-      hash = "sha256-iMW9V3dARAG7kJgCCWIT0OBDsxYqDnp+CpwgcjAT8zI=";
++      hash = "sha256-9byRWcAqSlggSGYISqnja7a38rZ3uNSC9HrZmY+zyjA=";
+     };
+ 
+     # With strictDeps on, some shebangs were not being patched correctly
+@@ -274,11 +274,11 @@ let
+ 
+   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "133.0.6943.142";
++    version = "134.0.6998.45";
+ 
+     src = fetchurl {
+-      url = "http://dl.google.com/release2/chrome/ejubi5y7bpapjhrevtxffszuji_133.0.6943.142/GoogleChrome-133.0.6943.142.dmg";
+-      hash = "sha256-cDnCnswvtRkyrwv52/GFHPTsmRZItN3rgqqc62mS7Ao=";
++      url = "http://dl.google.com/release2/chrome/acywna3py5h6xead7weymurbrefq_134.0.6998.45/GoogleChrome-134.0.6998.45.dmg";
++      hash = "sha256-l4EgwwPjmYX7nlJF8AkeDcYP0sTswAwfr27sxtPw/08=";
+     };
+ 
+     dontPatch = true;

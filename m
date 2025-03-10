@@ -1,47 +1,55 @@
-From: "Futarimiti" <Futarimiti@users.noreply.github.com>
+From: "Carman Fu" <futarimiti@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-jdaddy: init at 2022-03-26
-Date: Mon, 10 Mar 2025 12:10:06 +0000
-Message-ID: <388671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-jdaddy: init at 2022-03-26
+Date: Mon, 10 Mar 2025 12:10:07 +0000
+Message-ID: <388671.patch.d4a5048be924@nixpkgs.nixlore.dev>
+In-Reply-To: <388671@nixpkgs.nixlore.dev>
+References: <388671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388671/commits/d4a5048be9249151ff7dc86c0d80b8400dafdde7
 X-GitHub-Login: Futarimiti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Different from existing `vimPlugins.jdaddy-vim` which uses [vim-scripts/jdaddy.vim](https://github.com/vim-scripts/jdaddy.vim/) and is no longer maintained
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388671
-base-commit: 611bfa1dd45636d94bf4447f1678ceeebda5ba9a
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 60ef35b40c8b..e6301235e1bd 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -17157,6 +17157,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  vim-jdaddy = buildVimPlugin {
++    pname = "vim-jdaddy";
++    version = "2022-03-26";
++    src = fetchFromGitHub {
++      owner = "tpope";
++      repo = "vim-jdaddy";
++      rev = "23b67752cb869dd9c8f3109173b69aa96a1f3acf";
++      sha256 = "1frkyq5zpwkwrrjcf0sscmr6q696vaaxnc0r93mk9psv5zbna4vl";
++    };
++    meta.homepage = "https://github.com/tpope/vim-jdaddy/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   vim-jetpack = buildVimPlugin {
+     pname = "vim-jetpack";
+     version = "2025-02-20";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6f979360ea2a..dbf186fd876f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1316,6 +1316,7 @@ https://github.com/mhinz/vim-janah/,,
+ https://github.com/artur-shaik/vim-javacomplete2/,,
+ https://github.com/pangloss/vim-javascript/,,
+ https://github.com/jelera/vim-javascript-syntax/,,
++https://github.com/tpope/vim-jdaddy/,HEAD,
+ https://github.com/tani/vim-jetpack/,HEAD,
+ https://github.com/lepture/vim-jinja/,,
+ https://github.com/seirl/vim-jinja-languages/,HEAD,

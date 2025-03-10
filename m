@@ -1,15 +1,15 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs, (emacs30-nox): emacsPackages no longer visible(?) to emacs
-Date: Mon, 10 Mar 2025 22:54:43 +0000
-Message-ID: <388829.c2712027425@nixpkgs.nixlore.dev>
-In-Reply-To: <388829@nixpkgs.nixlore.dev>
-References: <388829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 1.156.2 -> 1.156.3
+Date: Mon, 10 Mar 2025 22:57:34 +0000
+Message-ID: <388589.merged.1741647454@nixpkgs.nixlore.dev>
+In-Reply-To: <388589@nixpkgs.nixlore.dev>
+References: <388589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2712027425
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388589
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, looks similar. I suppose my error looks different because I have `package-archives` set to melpa and GNU elpa, so my error looks different.
+Merged into master as 10b93e45ca9d2cca3305a0660b23b88e9145e88f.

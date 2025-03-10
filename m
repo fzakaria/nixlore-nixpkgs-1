@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.11] matrix-authentication-service: 0.12.0 -> 0.14.1, open-policy-agent: 0.70.0 -> 1.1.0
-Date: Mon, 10 Mar 2025 09:01:41 +0000
-Message-ID: <388433.merged.1741597301@nixpkgs.nixlore.dev>
-In-Reply-To: <388433@nixpkgs.nixlore.dev>
-References: <388433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix various blocking haskell packages
+Date: Mon, 10 Mar 2025 09:02:03 +0000
+Message-ID: <388510.c2709865424@nixpkgs.nixlore.dev>
+In-Reply-To: <388510@nixpkgs.nixlore.dev>
+References: <388510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388433
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510#issuecomment-2709865424
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 74e09f0909b8cf93afd7473b791f42f2611b4dee.
+Thank you for doing this @mpscholten. As one of the upstream maintainers of the affected packages I would very much appreciate a quick bug report about the bound. (Well, okay, I now know the problem with taskwarrior.^^)

@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lavalink: init at 4.0.8; nixos/lavalink: init
-Date: Mon, 10 Mar 2025 17:42:12 +0000
-Message-ID: <344687.rc1987753433@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 17:43:28 +0000
+Message-ID: <344687.rc1987755057@nixpkgs.nixlore.dev>
 In-Reply-To: <344687.patch.4aa840d15418@nixpkgs.nixlore.dev>
 References: <344687@nixpkgs.nixlore.dev> <344687.patch.4aa840d15418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344687#discussion_r1987753433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344687#discussion_r1987755057
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/la/lavalink/package.nix b/pkgs/by-name/la/lavalink/package.nix
 > @@ -0,0 +1,55 @@
 > [...]
+> +  jdk21,
+> +  jdk ? jdk21,
+> +  fetchurl,
+> +  nixosTests,
+> +}:
 > +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.tests = { inherit (nixosTests) lavalink; };
-> +
-> +  meta = {
-> +    description = "A standalone audio sending node based on Lavaplayer and Koe";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "lavalink";
 
 ```suggestion
-    description = "Standalone audio sending node based on Lavaplayer and Koe";
+  pname = "lavalink";
 ```
+name is generated based on pname and version

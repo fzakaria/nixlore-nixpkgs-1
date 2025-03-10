@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_pcre: 7.5.0 -> 8.0.3
-Date: Sun, 09 Mar 2025 20:30:11 +0000
-Message-ID: <362820.merged.1741552211@nixpkgs.nixlore.dev>
-In-Reply-To: <362820@nixpkgs.nixlore.dev>
-References: <362820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mobsf: init at 4.3.0
+Date: Mon, 10 Mar 2025 12:16:34 +0000
+Message-ID: <363017.rc1987170046@nixpkgs.nixlore.dev>
+In-Reply-To: <363017@nixpkgs.nixlore.dev>
+References: <363017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362820
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363017#discussion_r1987170046
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9773378006bcc11232167f6659bfcc85c59c1c7e.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8068,6 +8068,11 @@
+>      githubId = 293586;
+>      name = "Adam Gamble";
+>    };
+> +  gamedungeon = {
+> +    github = "CountingBeeps";
+
+```suggestion
+    github = "GameDungeon";
+```

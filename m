@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sopel: 8.0.1 -> 8.0.2
-Date: Mon, 10 Mar 2025 11:37:12 +0000
-Message-ID: <388664.patch.832e84f57e33@nixpkgs.nixlore.dev>
-In-Reply-To: <388664@nixpkgs.nixlore.dev>
-References: <388664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] cinny-{unwrapped,desktop}: 4.5.0 -> 4.5.1
+Date: Mon, 10 Mar 2025 11:46:16 +0000
+Message-ID: <388665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388664/commits/832e84f57e33cb462498dfdea2bda22bd846dafd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388665
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sopel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #387356.
 
-diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
-index ac425065d52a..0c6298207e68 100644
---- a/pkgs/development/python-modules/sopel/default.nix
-+++ b/pkgs/development/python-modules/sopel/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "sopel";
--  version = "8.0.1";
-+  version = "8.0.2";
-   pyproject = true;
- 
-   disabled = isPyPy || pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Z9Tcn2lb5a7c6aVbhPjuO6trrZQwSBA1iaMiDzpe+DA=";
-+    hash = "sha256-7LNbnSri+yjH2Nw8rBCTO8Lg84VXY6A+xMXscEkUVK8=";
-   };
- 
-   build-system = [ setuptools ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388665
+base-commit: 1b47a1dbffce177e49d6174e540a5472432bffe2

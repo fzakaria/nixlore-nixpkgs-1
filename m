@@ -1,19 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.34.15 -> 3.40.4
-Date: Mon, 10 Mar 2025 09:23:57 +0000
-Message-ID: <384772.r2670279816@nixpkgs.nixlore.dev>
-In-Reply-To: <384772@nixpkgs.nixlore.dev>
-References: <384772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mumble: Enable build on Darwin
+Date: Mon, 10 Mar 2025 11:37:48 +0000
+Message-ID: <384691.c2710291415@nixpkgs.nixlore.dev>
+In-Reply-To: <384691@nixpkgs.nixlore.dev>
+References: <384691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384772#pullrequestreview-2670279816
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384691#issuecomment-2710291415
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks :-)
-
-Reviewed-by: autra <autra@users.noreply.github.com>
+friendly ping to @felixsinger - could you perhaps take another look? I hope that everything is ready to merge here.

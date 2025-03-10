@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: add libuuid to update script path
-Date: Mon, 10 Mar 2025 18:08:59 +0000
-Message-ID: <388724.c2711427913@nixpkgs.nixlore.dev>
-In-Reply-To: <388724@nixpkgs.nixlore.dev>
-References: <388724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {vimPlugins.sniprun,gdmd}: use replaceVars intead of substituteAll
+Date: Mon, 10 Mar 2025 18:09:26 +0000
+Message-ID: <388753.r2671823610@nixpkgs.nixlore.dev>
+In-Reply-To: <388753@nixpkgs.nixlore.dev>
+References: <388753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388724#issuecomment-2711427913
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388753#pullrequestreview-2671823610
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash merged to change commit message.
+Approved.
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

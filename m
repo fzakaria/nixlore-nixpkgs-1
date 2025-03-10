@@ -1,42 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.uproot: 5.5.2 -> 5.6.0
-Date: Mon, 10 Mar 2025 15:48:04 +0000
-Message-ID: <388725.patch.ecc53063d9d5@nixpkgs.nixlore.dev>
-In-Reply-To: <388725@nixpkgs.nixlore.dev>
-References: <388725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriametrics: 1.112.0 -> 1.113.0
+Date: Mon, 10 Mar 2025 15:48:54 +0000
+Message-ID: <388714.c2711048437@nixpkgs.nixlore.dev>
+In-Reply-To: <388714@nixpkgs.nixlore.dev>
+References: <388714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388725/commits/ecc53063d9d598790e4bb5159a42b65cbf052bf7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388714#issuecomment-2711048437
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/uproot5/compare/refs/tags/v5.5.2...v5.6.0
+> staging-next (in which the go bump is part of) will be ready quite soon, so I'd suggest to just wait for that
 
-Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.6.0
----
- pkgs/development/python-modules/uproot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index 9c34d6798579..239de084d40a 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "uproot";
--  version = "5.5.2";
-+  version = "5.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot5";
-     tag = "v${version}";
--    hash = "sha256-vMTZ3ajCEkKKerPXThSxk0vgGxK2Po9hVf8ofaGCO04=";
-+    hash = "sha256-9DObKSMGx6fgU6DHafqynd7XC36zdjzp24iyaugobw8=";
-   };
- 
-   build-system = [
+You are right the default change has already landed on staging-next. Yeah i can just wait for that

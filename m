@@ -1,47 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frost-Phoenix" <Frost-Phoenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-desktop: 1.16.2 -> 1.17.1
-Date: Mon, 10 Mar 2025 23:46:50 +0000
-Message-ID: <388848.patch.3ad4e9652553@nixpkgs.nixlore.dev>
-In-Reply-To: <388848@nixpkgs.nixlore.dev>
-References: <388848@nixpkgs.nixlore.dev>
+Subject: sfxr: sdl error on launch
+Date: Mon, 10 Mar 2025 23:52:06 +0000
+Message-ID: <388849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388848/commits/3ad4e96525530cb0ba2b06a47c4bd724d74db69d
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388849
+X-GitHub-Login: Frost-Phoenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
----
- pkgs/by-name/po/podman-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 6a8d20d75d76..72867ecf0378 100644
---- a/pkgs/by-name/po/podman-desktop/package.nix
-+++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -16,7 +16,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
--  version = "1.16.2";
-+  version = "1.17.1";
- 
-   passthru.updateScript = nix-update-script { };
- 
-@@ -24,12 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "containers";
-     repo = "podman-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ekprt+cWuvJck+H1aexIdTDQosBdDsTLlkBgIgd77dk=";
-+    hash = "sha256-7lqBS5iasLGsF3+2fZ19ksCOK3VvNFuBMdZs94vP3PI=";
-   };
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-pChWWQ5YgekcEsXagv0lWTDNXGKK1EbOgdWF48Nn3Hs=";
-+    hash = "sha256-BLzNETlvLqXAzPhTXOIQmwHhXudMxoNQ8WOlpsaKo6I=";
-   };
- 
-   patches = [
+- Unstable (25.05)
+
+### Describe the bug
+
+Cannot start `sfxr`.
+
+### Steps to reproduce
+
+```
+$ nix-shell -p sfxr
+$ sfxr
+```
+
+### Expected behaviour
+
+sfxr should launch an not crach.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[!] sdlkit.h:198  !SDL_Init(0x00000020 | 0x00000010)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.13.5-zen1, NixOS, 25.05 (Warbler), 25.05.20250307.36fd87b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/pqgpwakx0m4r75zg34954w5mwi5shg89-source`
+
+### Notify maintainers
+
+@fgaz 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388849

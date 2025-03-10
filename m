@@ -1,92 +1,146 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/doc: document how to use startx
-Date: Mon, 10 Mar 2025 19:21:30 +0000
-Message-ID: <388789.patch.6e6e387c6692@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests: add startx test
+Date: Mon, 10 Mar 2025 19:21:31 +0000
+Message-ID: <388789.patch.e3a482c21239@nixpkgs.nixlore.dev>
 In-Reply-To: <388789@nixpkgs.nixlore.dev>
 References: <388789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388789/commits/6e6e387c669205d5a05dd9e666435e8a4c69cb74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388789/commits/e3a482c2123982fc8ff7d6c5dda1e3541b505da4
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/configuration/x-windows.chapter.md | 48 +++++++++++++++++++
- nixos/doc/manual/redirects.json               |  3 ++
- 2 files changed, 51 insertions(+)
+ nixos/tests/all-tests.nix |   1 +
+ nixos/tests/startx.nix    | 108 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 109 insertions(+)
+ create mode 100644 nixos/tests/startx.nix
 
-diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
-index 2c77c638ca2d..7adf321f2b06 100644
---- a/nixos/doc/manual/configuration/x-windows.chapter.md
-+++ b/nixos/doc/manual/configuration/x-windows.chapter.md
-@@ -114,6 +114,54 @@ using lightdm for a user `alice`:
- }
- ```
- 
-+## Running X without a display manager  {#sec-x11-startx}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 87d07c0b0f23..1701231d3637 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1136,6 +1136,7 @@ in {
+   systemd-userdbd = handleTest ./systemd-userdbd.nix {};
+   systemd-homed = handleTest ./systemd-homed.nix {};
+   systemtap = handleTest ./systemtap.nix {};
++  startx = runTest ./startx.nix;
+   taler = handleTest ./taler {};
+   tandoor-recipes = handleTest ./tandoor-recipes.nix {};
+   tandoor-recipes-script-name = handleTest ./tandoor-recipes-script-name.nix {};
+diff --git a/nixos/tests/startx.nix b/nixos/tests/startx.nix
+new file mode 100644
+index 000000000000..eb83d60997e3
+--- /dev/null
++++ b/nixos/tests/startx.nix
+@@ -0,0 +1,108 @@
++{ lib, ... }:
 +
-+It is possible to avoid a display manager entirely and starting the X server
-+manually from a virtual terminal. Add to your configuration
-+```nix
 +{
-+  services.xserver.displayManager.startx = {
-+    enable = true;
-+    generateScript = true;
-+  };
++  name = "startx";
++  meta.maintainers = with lib.maintainers; [ rnhmjoj ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.getty.autologinUser = "root";
++
++      environment.systemPackages = with pkgs; [
++        xdotool
++        catclock
++      ];
++
++      programs.bash.promptInit = "PS1='# '";
++
++      # startx+bspwm setup
++      services.xserver = {
++        enable = true;
++        windowManager.bspwm = {
++          enable = true;
++          configFile = pkgs.writeShellScript "bspwrc" ''
++            bspc config border_width 2
++            bspc config window_gap 12
++            bspc rule -a xclock state=floating sticky=on
++          '';
++          sxhkd.configFile = pkgs.writeText "sxhkdrc" ''
++            # open a terminal
++            super + Return
++              urxvtc
++            # quit bspwm
++            super + alt + Escape
++              bspc quit
++          '';
++        };
++        displayManager.startx = {
++          enable = true;
++          generateScript = true;
++          extraCommands = ''
++            xrdb -load ~/.Xresources
++            xsetroot -solid '#343d46'
++            xsetroot -cursor_name trek
++            xclock &
++          '';
++        };
++      };
++
++      # enable some user services
++      security.polkit.enable = true;
++      services.urxvtd.enable = true;
++      programs.xss-lock.enable = true;
++    };
++
++  testScript = ''
++    import textwrap
++
++    sysu = "env XDG_RUNTIME_DIR=/run/user/0 systemctl --user";
++    prompt = "# "
++
++    with subtest("Wait for the autologin"):
++        machine.wait_until_tty_matches("1", prompt)
++
++    with subtest("Setup dotfiles"):
++        machine.execute(textwrap.dedent("""
++          cat <<EOF > ~/.Xresources
++            urxvt*foreground: #9b9081
++            urxvt*background: #181b20
++            urxvt*scrollBar:  false
++            urxvt*title:      myterm
++            urxvt*geometry:   80x240+0+0
++            xclock*geometry:  164x164+24+440
++          EOF
++        """))
++
++    with subtest("Can start the X server"):
++        machine.send_chars("startx\n")
++        machine.wait_for_x()
++        machine.wait_for_window("xclock")
++
++    with subtest("Graphical services are running"):
++        machine.succeed(f"{sysu} is-active graphical-session.target")
++        machine.succeed(f"{sysu} is-active urxvtd")
++        machine.succeed(f"{sysu} is-active xss-lock")
++
++    with subtest("Can interact with the WM"):
++        machine.wait_until_succeeds("pgrep sxhkd")
++        machine.wait_until_succeeds("pgrep bspwm")
++        # spawn some terminals
++        machine.send_key("meta_l-ret", delay=0.5)
++        machine.send_key("meta_l-ret", delay=0.5)
++        machine.send_key("meta_l-ret", delay=0.5)
++        # Note: this tests that resources have beeen loaded
++        machine.wait_for_window("myterm")
++        machine.screenshot("screenshot.png")
++
++    with subtest("Can stop the X server"):
++        # kill the WM
++        machine.send_key("meta_l-alt-esc")
++        machine.wait_until_tty_matches("1", prompt)
++
++    with subtest("Graphical session has stopped"):
++        machine.fail(f"{sysu} is-active graphical-session.target")
++        machine.fail(f"{sysu} is-active urxvtd")
++        machine.fail(f"{sysu} is-active xss-lock")
++  '';
 +}
-+```
-+then you can start the X server with the `startx` command.
-+
-+The second option will generate a base `xinitrc` script that will run your
-+window manager and set up the systemd user session.
-+You can extend the script using the [extraCommands](#opt-services.xserver.displayManager.startx.extraCommands) for example:
-+```nix
-+{
-+  services.xserver.displayManager.startx = {
-+    generateScript = true;
-+    extraCommands = ''
-+      xrdb -load .Xresources
-+      xsetroot -solid '#666661'
-+      xsetroot -cursor_name left_ptr
-+    '';
-+  };
-+}
-+```
-+or, alternatively, you can write your own from scratch in `~/.xinitrc`.
-+
-+In this case, remember you're responsible for starting the window manager, for
-+example
-+```shell
-+sxhkd &
-+bspwm &
-+```
-+and if you have enabled some systemd user service, you will probably want to
-+also add these lines too:
-+```shell
-+# import required env variables from the current shell
-+systemctl --user import-environment DISPLAY XDG_SESSION_ID
-+# start all graphical user services
-+systemctl --user start nixos-fake-graphical-session.target
-+# start the user dbus daemon
-+dbus-daemon --session --address="unix:path=/run/user/$(id -u)/bus" &
-+```
-+
- ## Intel Graphics drivers {#sec-x11--graphics-cards-intel}
- 
- The default and recommended driver for Intel Graphics in X.org is `modesetting`
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index 1acabd14592f..950266de4e35 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -272,6 +272,9 @@
-   "sec-x11-auto-login": [
-     "index.html#sec-x11-auto-login"
-   ],
-+  "sec-x11-startx": [
-+    "index.html#sec-x11-startx"
-+  ],
-   "sec-x11--graphics-cards-intel": [
-     "index.html#sec-x11--graphics-cards-intel"
-   ],

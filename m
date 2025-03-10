@@ -1,19 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.10.2 -> 4.11
-Date: Mon, 10 Mar 2025 11:18:47 +0000
-Message-ID: <388538.r2670606357@nixpkgs.nixlore.dev>
-In-Reply-To: <388538@nixpkgs.nixlore.dev>
-References: <388538@nixpkgs.nixlore.dev>
+Subject: Re: blender: Crash on launch
+Date: Mon, 10 Mar 2025 11:20:02 +0000
+Message-ID: <388300.c2710249535@nixpkgs.nixlore.dev>
+In-Reply-To: <388300@nixpkgs.nixlore.dev>
+References: <388300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388538#pullrequestreview-2670606357
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388300#issuecomment-2710249535
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds OK for me and release notes look reasonable
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+What GPU do you have and what driver is in-use? What is `glxinfo | grep -i version`? Blender requires OpenGL 4.3+.

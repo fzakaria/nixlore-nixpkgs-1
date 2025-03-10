@@ -1,49 +1,106 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/modules: disallow setting config, options in specialArgs of evalModules
-Date: Mon, 10 Mar 2025 22:25:56 +0000
-Message-ID: <388834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/modules: disallow setting config, options in specialArgs of evalModules
+Date: Mon, 10 Mar 2025 22:25:57 +0000
+Message-ID: <388834.patch.b74ffe1cb309@nixpkgs.nixlore.dev>
+In-Reply-To: <388834@nixpkgs.nixlore.dev>
+References: <388834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388834/commits/b74ffe1cb309020c14c651cc4ca981df494d6b26
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like an easy win to prevent breaking the module system entirely, see https://discourse.nixos.org/t/cannot-find-attribute-programs-firefox/61401/7 for context
-
-@Aleksanaa if you're interested to review
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix                           |  3 +++
+ lib/tests/modules.sh                      |  3 +++
+ lib/tests/modules/specialArgs-config.nix  | 18 ++++++++++++++++++
+ lib/tests/modules/specialArgs-options.nix | 18 ++++++++++++++++++
+ 4 files changed, 42 insertions(+)
+ create mode 100644 lib/tests/modules/specialArgs-config.nix
+ create mode 100644 lib/tests/modules/specialArgs-options.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388834
-base-commit: 8de309ca960f628d68d37f29f8cfafef40d13acc
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 935ef4baabad..ef6a2339895a 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -5,6 +5,7 @@ let
+     addErrorContext
+     all
+     any
++    assertMsg
+     attrByPath
+     attrNames
+     catAttrs
+@@ -101,6 +102,8 @@ let
+                 , # This would be remove in the future, Prefer _module.check option instead.
+                   check ? true
+                 }:
++    assert assertMsg (!specialArgs?config) "Do not set config in the specialArgs argument to evalModules.";
++    assert assertMsg (!specialArgs?options) "Do not set options in the specialArgs argument to evalModules.";
+     let
+       withWarnings = x:
+         warnIf (evalModulesArgs?args) "The args argument to evalModules is deprecated. Please set config._module.args instead."
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 1505782547f5..60f7536d0d43 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -137,6 +137,9 @@ checkConfigOutput '^true$' config.result ./module-argument-default.nix
+ # gvariant
+ checkConfigOutput '^true$' config.assertion ./gvariant.nix
+ 
++# specialArgs checks for evalModules
++checkConfigError 'Do not set config in the specialArgs argument to evalModules\.' config.fail.config ./specialArgs-config.nix
++checkConfigError 'Do not set options in the specialArgs argument to evalModules\.' config.fail.config ./specialArgs-options.nix
+ checkConfigOutput '"ok"' config.result ./specialArgs-lib.nix
+ 
+ # https://github.com/NixOS/nixpkgs/pull/131205
+diff --git a/lib/tests/modules/specialArgs-config.nix b/lib/tests/modules/specialArgs-config.nix
+new file mode 100644
+index 000000000000..a392a870a1ee
+--- /dev/null
++++ b/lib/tests/modules/specialArgs-config.nix
+@@ -0,0 +1,18 @@
++{ lib, ... }:
++{
++  config = {
++    _module.freeformType = lib.types.anything;
++
++    fail = lib.evalModules {
++      specialArgs = {
++        config = { };
++      };
++      modules = [
++        {
++          options.a = lib.mkEnableOption "a";
++          config.a = true;
++        }
++      ];
++    };
++  };
++}
+diff --git a/lib/tests/modules/specialArgs-options.nix b/lib/tests/modules/specialArgs-options.nix
+new file mode 100644
+index 000000000000..1a84770c9ef6
+--- /dev/null
++++ b/lib/tests/modules/specialArgs-options.nix
+@@ -0,0 +1,18 @@
++{ lib, ... }:
++{
++  config = {
++    _module.freeformType = lib.types.anything;
++
++    fail = lib.evalModules {
++      specialArgs = {
++        options = { };
++      };
++      modules = [
++        {
++          options.a = lib.mkEnableOption "a";
++          config.a = true;
++        }
++      ];
++    };
++  };
++}

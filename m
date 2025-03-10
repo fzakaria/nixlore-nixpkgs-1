@@ -1,28 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.11] tailscale: use buildGoModule and enable tests
-Date: Mon, 10 Mar 2025 15:55:59 +0000
-Message-ID: <387109.c2711068737@nixpkgs.nixlore.dev>
-In-Reply-To: <387109@nixpkgs.nixlore.dev>
-References: <387109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bibiman: init at 0.11.0
+Date: Mon, 10 Mar 2025 15:56:14 +0000
+Message-ID: <387542.r2671487562@nixpkgs.nixlore.dev>
+In-Reply-To: <387542@nixpkgs.nixlore.dev>
+References: <387542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109#issuecomment-2711068737
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387542#pullrequestreview-2671487562
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387109`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- tailscale
-- tailscale.derper
-- trayscale
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

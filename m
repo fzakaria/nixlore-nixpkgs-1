@@ -1,47 +1,34 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python313Packages.simplekv: fix dependencies
-Date: Mon, 10 Mar 2025 19:59:19 +0000
-Message-ID: <388796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python313Packages.simplekv: fix inputs
+Date: Mon, 10 Mar 2025 19:59:20 +0000
+Message-ID: <388796.patch.bec562981304@nixpkgs.nixlore.dev>
+In-Reply-To: <388796@nixpkgs.nixlore.dev>
+References: <388796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796/commits/bec562981304f4997fd129b81c3aa49b72e93a0e
 X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This fixes up python3Packages.simplekv to remove `pytestCheckHook` from `dependencies` (which ultimately end up in `propagatedBuildInputs` causing problems for downstream packages). Along the way I decided to include optional dependencies for each backend we can currently support. The other two backends we cannot support are also noted inline. Closes #382050. Supersedes / Closes #388393
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/simplekv/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388796
-base-commit: e77290ae696327a0ce801332204465a84351f9b5
+diff --git a/pkgs/development/python-modules/simplekv/default.nix b/pkgs/development/python-modules/simplekv/default.nix
+index 55daa60befe2..364b7156ba5f 100644
+--- a/pkgs/development/python-modules/simplekv/default.nix
++++ b/pkgs/development/python-modules/simplekv/default.nix
+@@ -26,8 +26,9 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies = [
+-    dulwich
++  dependencies = [ dulwich ];
++
++  nativeCheckInputs = [
+     mock
+     pytestCheckHook
+     six

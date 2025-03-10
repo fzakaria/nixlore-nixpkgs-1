@@ -1,39 +1,25 @@
-From: "PAEPCKE, Michael" <git@paepcke.de>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opnborg: add nix-update-script hook
-Date: Mon, 10 Mar 2025 18:53:12 +0000
-Message-ID: <388780.patch.a5a7cbe0c6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <388780@nixpkgs.nixlore.dev>
-References: <388780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 4.3.4 -> 4.3.5, some polishing for the module
+Date: Mon, 10 Mar 2025 18:59:34 +0000
+Message-ID: <388690.rc1987859936@nixpkgs.nixlore.dev>
+In-Reply-To: <388690.patch.0149780f3b72@nixpkgs.nixlore.dev>
+References: <388690@nixpkgs.nixlore.dev> <388690.patch.0149780f3b72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388780/commits/a5a7cbe0c6e789bbfefac359967bc66477299c86
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388690#discussion_r1987859936
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opnborg/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -128,8 +128,8 @@ let
+>        jobClassLabel = toString ([""] ++ processCfg.jobClasses);
+>        threads = toString (if processCfg.threads == null then cfg.sidekiqThreads else processCfg.threads);
+>      in {
+> -      after = [ "network.target" "mastodon-init-dirs.service" ] ++ commonServices;
+> -      requires = [ "mastodon-init-dirs.service" ] ++ commonServices;
+> +      after = [ "network.target" "mastodon-init-dirs.service" ];
+> +      requires = [ "mastodon-init-dirs.service" ];
 
-diff --git a/pkgs/by-name/op/opnborg/package.nix b/pkgs/by-name/op/opnborg/package.nix
-index d91d2d443381..be65fe8c6887 100644
---- a/pkgs/by-name/op/opnborg/package.nix
-+++ b/pkgs/by-name/op/opnborg/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- buildGoModule rec {
-   pname = "opnborg";
-@@ -21,6 +22,8 @@ buildGoModule rec {
-     "-w"
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/paepckehh/opnborg/releases/tag/v${version}";
-     homepage = "https://paepcke.de/opnborg";
+This will disrupt the order in which the necessary services are started.

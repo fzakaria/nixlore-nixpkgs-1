@@ -1,41 +1,50 @@
-From: "Bryan Bennett" <Bryan.Bennett@proton.me>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] maintainer-list: update bbenne10 information
-Date: Mon, 10 Mar 2025 19:59:24 +0000
-Message-ID: <388796.patch.15e3bd7ab07c@nixpkgs.nixlore.dev>
-In-Reply-To: <388796@nixpkgs.nixlore.dev>
-References: <388796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadps4: 0.6.0-unstable-2025-03-07 -> 0.6.0-unstable-2025-03-10
+Date: Mon, 10 Mar 2025 19:59:27 +0000
+Message-ID: <388797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796/commits/15e3bd7ab07cbb2c761615c759ff1af0c8521b3f
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388797
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+Changelog :
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b9cc3b38425e..3086156ab95b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2726,17 +2726,11 @@
-     name = "Brandon Elam Barker";
-   };
-   bbenne10 = {
--    email = "Bryan.Bennett@protonmail.com";
-+    email = "Bryan.Bennett+nixpkgs@proton.me";
-     matrix = "@bryan.bennett:matrix.org";
-     github = "bbenne10";
-     githubId = 687376;
-     name = "Bryan Bennett";
--    keys = [
--      {
--        # compare with https://keybase.io/bbenne10
--        fingerprint = "41EA 00B4 00F9 6970 1CB2  D3AF EF90 E3E9 8B8F 5C0B";
--      }
--    ];
-   };
-   bbenno = {
-     email = "nix@bbenno.com";
+https://github.com/shadps4-emu/shadPS4/commit/8bcdd9c068f262f03de3e5e5d264081834af7947
+https://github.com/shadps4-emu/shadPS4/commit/a711f4d86eb760047fa9183dc501a91d255c0e62
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388797
+base-commit: 6fd99a015fee44fe2a58414d5ef90142d644ece6

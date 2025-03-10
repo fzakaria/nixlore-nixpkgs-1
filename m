@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: disable DirectFB
-Date: Mon, 10 Mar 2025 16:55:41 +0000
-Message-ID: <387419.r2671650994@nixpkgs.nixlore.dev>
-In-Reply-To: <387419@nixpkgs.nixlore.dev>
-References: <387419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: support and enable __structuredAttrs in elisp build helpers
+Date: Mon, 10 Mar 2025 16:59:24 +0000
+Message-ID: <387193.c2711252462@nixpkgs.nixlore.dev>
+In-Reply-To: <387193@nixpkgs.nixlore.dev>
+References: <387193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387419#pullrequestreview-2671650994
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387193#issuecomment-2711252462
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good and ofborg is happy. This is also one of the few paths in which SDL1 causes mass-rebuilds (sdl -> directfb -> gst -> gtk -> ...) and i am happy to have less things pull in SDL1. Good work!
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Could you provide a minimal reproducing example (in a new issue, ideally)?  I do not see your `./emacs/init.el`.  Is `withNativeCompilation = false;` necessary?

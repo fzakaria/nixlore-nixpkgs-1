@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unity-test: refactor, add configuration options, pkg-config output, and check phase
-Date: Mon, 10 Mar 2025 19:58:27 +0000
-Message-ID: <388787.c2711682649@nixpkgs.nixlore.dev>
-In-Reply-To: <388787@nixpkgs.nixlore.dev>
-References: <388787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aiken: 1.1.12 -> 1.1.13
+Date: Mon, 10 Mar 2025 19:58:47 +0000
+Message-ID: <388782.r2672061483@nixpkgs.nixlore.dev>
+In-Reply-To: <388782@nixpkgs.nixlore.dev>
+References: <388782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388787#issuecomment-2711682649
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388782#pullrequestreview-2672061483
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested against my project that uses Unity, it works.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

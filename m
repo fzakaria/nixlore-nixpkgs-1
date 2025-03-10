@@ -1,77 +1,17 @@
-From: "Frost-Phoenix" <Frost-Phoenix@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sfxr: sdl error on launch
-Date: Mon, 10 Mar 2025 23:52:06 +0000
-Message-ID: <388849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] litemdview: unbreak on GCC 14
+Date: Mon, 10 Mar 2025 23:54:15 +0000
+Message-ID: <388843.r2672418685@nixpkgs.nixlore.dev>
+In-Reply-To: <388843@nixpkgs.nixlore.dev>
+References: <388843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388849
-X-GitHub-Login: Frost-Phoenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388843#pullrequestreview-2672418685
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.05)
-
-### Describe the bug
-
-Cannot start `sfxr`.
-
-### Steps to reproduce
-
-```
-$ nix-shell -p sfxr
-$ sfxr
-```
-
-### Expected behaviour
-
-sfxr should launch an not crach.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-[!] sdlkit.h:198  !SDL_Init(0x00000020 | 0x00000010)
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.13.5-zen1, NixOS, 25.05 (Warbler), 25.05.20250307.36fd87b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/pqgpwakx0m4r75zg34954w5mwi5shg89-source`
-
-### Notify maintainers
-
-@fgaz 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/388849
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

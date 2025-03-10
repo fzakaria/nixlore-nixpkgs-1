@@ -1,15 +1,31 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 133.0.6943.141 -> 134.0.6998.35
-Date: Mon, 10 Mar 2025 08:23:15 +0000
-Message-ID: <388602.merged.1741594995@nixpkgs.nixlore.dev>
-In-Reply-To: <388602@nixpkgs.nixlore.dev>
-References: <388602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratt: unstable-2023-02-12 -> 0-unstable-2025-03-10
+Date: Mon, 10 Mar 2025 08:23:36 +0000
+Message-ID: <388616.rc1986805909@nixpkgs.nixlore.dev>
+In-Reply-To: <388616.patch.0acb69e27138@nixpkgs.nixlore.dev>
+References: <388616@nixpkgs.nixlore.dev> <388616.patch.0acb69e27138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388602
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388616#discussion_r1986805909
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce1270a001da9d5a70721b60754c40440f6f4581.
+> diff --git a/pkgs/by-name/ra/ratt/package.nix b/pkgs/by-name/ra/ratt/package.nix
+> @@ -2,24 +2,39 @@
+> [...]
+>    lib,
+> +  scdoc,
+> +  installShellFiles,
+>  }:
+>  buildGoModule rec {
+>    pname = "ratt";
+> -  version = "unstable-2023-02-12";
+> +  version = "unstable-2025-03-10";
+
+```suggestion
+  version = "0-unstable-2025-03-10";
+```
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning

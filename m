@@ -1,19 +1,28 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL_compat: patch sdl-config to use setup-hook
-Date: Mon, 10 Mar 2025 15:44:02 +0000
-Message-ID: <387357.r2671449574@nixpkgs.nixlore.dev>
-In-Reply-To: <387357@nixpkgs.nixlore.dev>
-References: <387357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.11] tailscale: use buildGoModule and enable tests
+Date: Mon, 10 Mar 2025 15:55:59 +0000
+Message-ID: <387109.c2711068737@nixpkgs.nixlore.dev>
+In-Reply-To: <387109@nixpkgs.nixlore.dev>
+References: <387109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387357#pullrequestreview-2671449574
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109#issuecomment-2711068737
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Nice work! The CI seems successful (tho i am running `nixpkgs-review` again just to be sure.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Command: `nixpkgs-review pr 387109`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tailscale
+- tailscale.derper
+- trayscale

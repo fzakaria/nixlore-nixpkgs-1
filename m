@@ -1,23 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: add missing dependencies
-Date: Mon, 10 Mar 2025 18:46:00 +0000
-Message-ID: <388678.rc1987840277@nixpkgs.nixlore.dev>
-In-Reply-To: <388678.rc1987674105@nixpkgs.nixlore.dev>
-References: <388678@nixpkgs.nixlore.dev> <388678.rc1987674105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecc-rs: use `set` instead of `prefix` in wrapper
+Date: Mon, 10 Mar 2025 18:47:29 +0000
+Message-ID: <388749.c2711518167@nixpkgs.nixlore.dev>
+In-Reply-To: <388749@nixpkgs.nixlore.dev>
+References: <388749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388678#discussion_r1987840277
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388749#issuecomment-2711518167
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-> @@ -61,6 +76,9 @@ stdenv.mkDerivation rec {
->        libcap
->        inotify-tools
->      ]
-> +    ++ lib.optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isDarwin) libtirpc
-> +    ++ lib.optional (stdenv.hostPlatform.isLinux && withApparmor) libapparmor
+> but if I remove the -i flag, the issue in https://github.com/NixOS/nixpkgs/issues/388518 arises again
 
-Thanks, fixed.
+Please try if https://github.com/NixOS/nixpkgs/pull/388749/commits/7b57f3840d5dd7c155d7f5f641bb35c690061b06 fixes this

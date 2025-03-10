@@ -1,193 +1,481 @@
 From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] szurubooru: init at 2.5-unstable-2025-02-11
-Date: Mon, 10 Mar 2025 14:50:54 +0000
-Message-ID: <388710.patch.9e3eb0e7ecb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/szurubooru: init at 2.5-unstable-2025-02-11
+Date: Mon, 10 Mar 2025 14:50:55 +0000
+Message-ID: <388710.patch.db975d1558e8@nixpkgs.nixlore.dev>
 In-Reply-To: <388710@nixpkgs.nixlore.dev>
 References: <388710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388710/commits/9e3eb0e7ecb56d3efdcc3676434eb354a977ddef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388710/commits/db975d1558e828bb79c54b4fe0213333d06983a1
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/szurubooru/client.nix  | 36 +++++++++
- pkgs/servers/web-apps/szurubooru/default.nix | 20 +++++
- pkgs/servers/web-apps/szurubooru/server.nix  | 82 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 4 files changed, 140 insertions(+)
- create mode 100644 pkgs/servers/web-apps/szurubooru/client.nix
- create mode 100644 pkgs/servers/web-apps/szurubooru/default.nix
- create mode 100644 pkgs/servers/web-apps/szurubooru/server.nix
+ nixos/doc/manual/redirects.json               |  12 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/web-apps/szurubooru.md |  80 +++++
+ .../modules/services/web-apps/szurubooru.nix  | 331 ++++++++++++++++++
+ 4 files changed, 424 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/szurubooru.md
+ create mode 100644 nixos/modules/services/web-apps/szurubooru.nix
 
-diff --git a/pkgs/servers/web-apps/szurubooru/client.nix b/pkgs/servers/web-apps/szurubooru/client.nix
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 86854c1065ac..5970010e9e64 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -551,6 +551,18 @@
+   "module-services-youtrack-upgrade-2022_3-2023_1": [
+     "index.html#module-services-youtrack-upgrade-2022_3-2023_1"
+   ],
++  "module-services-szurubooru": [
++    "index.html#module-services-szurubooru"
++  ],
++  "module-services-szurubooru-basic-usage": [
++    "index.html#module-services-szurubooru-basic-usage"
++  ],
++  "module-services-szurubooru-reverse-proxy-configuration": [
++    "index.html#module-services-szurubooru-reverse-proxy-configuration"
++  ],
++  "module-services-szurubooru-extra-config": [
++    "index.html#module-services-szurubooru-extra-config"
++  ],
+   "module-services-suwayomi-server": [
+     "index.html#module-services-suwayomi-server"
+   ],
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fec4eda45b8b..78cebbee8ca5 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1663,6 +1663,7 @@
+   ./services/web-apps/stirling-pdf.nix
+   ./services/web-apps/strfry.nix
+   ./services/web-apps/suwayomi-server.nix
++  ./services/web-apps/szurubooru.nix
+   ./services/web-apps/trilium.nix
+   ./services/web-apps/tt-rss.nix
+   ./services/web-apps/vikunja.nix
+diff --git a/nixos/modules/services/web-apps/szurubooru.md b/nixos/modules/services/web-apps/szurubooru.md
 new file mode 100644
-index 000000000000..9553390862d4
+index 000000000000..368fe608d450
 --- /dev/null
-+++ b/pkgs/servers/web-apps/szurubooru/client.nix
-@@ -0,0 +1,36 @@
++++ b/nixos/modules/services/web-apps/szurubooru.md
+@@ -0,0 +1,80 @@
++# Szurubooru {#module-services-szurubooru}
++
++An image board engine dedicated for small and medium communities.
++
++## Configuration {#module-services-szurubooru-basic-usage}
++
++By default the module will execute Szurubooru server only, the web client only contains static files that can be reached via a reverse proxy.
++
++Here is a basic configuration:
++
++```nix
 +{
-+  src,
-+  version,
-+  lib,
-+  buildNpmPackage,
-+}:
++  services.szurubooru = {
++    enable = true;
 +
-+buildNpmPackage {
-+  pname = "szurubooru-client";
-+  inherit version;
++    server = {
++      port = 8080;
 +
-+  src = "${src}/client";
++      settings = {
++        domain = "https://szurubooru.domain.tld";
++        secretFile = /path/to/secret/file;
++      };
++    };
 +
-+  npmDepsHash = "sha256-HtcitZl2idgVleB6c0KCTSNLxh7hP8/G/RGdMaQG3iI=";
-+  makeCacheWritable = true;
-+
-+  npmBuildFlags = [
-+    "--gzip"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    mv ./public/* $out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Client of szurubooru, an image board engine for small and medium communities";
-+    homepage = "https://github.com/rr-/szurubooru";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ ratcornu ];
++    database = {
++      passwordFile = /path/to/secret/file;
++    };
 +  };
 +}
-diff --git a/pkgs/servers/web-apps/szurubooru/default.nix b/pkgs/servers/web-apps/szurubooru/default.nix
-new file mode 100644
-index 000000000000..67d7b57aa20f
---- /dev/null
-+++ b/pkgs/servers/web-apps/szurubooru/default.nix
-@@ -0,0 +1,20 @@
++```
++
++## Reverse proxy configuration {#module-services-szurubooru-reverse-proxy-configuration}
++
++The prefered method to run this service is behind a reverse proxy not to expose an open port. For example, here is a minimal Nginx configuration:
++
++```nix
 +{
-+  callPackage,
-+  fetchFromGitHub,
-+  recurseIntoAttrs,
++  services.szurubooru = {
++    enable = true;
++
++    server = {
++      port = 8080;
++      ...
++    };
++
++    ...
++  };
++
++  services.nginx.virtualHosts."szurubooru.domain.tld" = {
++    locations = {
++      "/api/".proxyPass = "http://localhost:8080/";
++      "/data/".root = config.services.szurubooru.dataDir;
++      "/" = {
++        root = config.services.szurubooru.client.package;
++        tryFiles = "$uri /index.htm";
++      };
++    };
++  };
++}
++```
++
++## Extra configuration {#module-services-szurubooru-extra-config}
++
++Not all configuration options of the server are available directly in this module, but you can add them in `services.szurubooru.server.settings`:
++
++```nix
++{
++  services.szurubooru = {
++    enable = true;
++
++    server.settings = {
++      domain = "https://szurubooru.domain.tld";
++      delete_source_files = "yes";
++      contact_email = "example@domain.tld";
++    };
++  };
++}
++```
++
++You can find all of the options in the default config file available [here](https://github.com/rr-/szurubooru/blob/master/server/config.yaml.dist).
+diff --git a/nixos/modules/services/web-apps/szurubooru.nix b/nixos/modules/services/web-apps/szurubooru.nix
+new file mode 100644
+index 000000000000..95b1a7ad7e8b
+--- /dev/null
++++ b/nixos/modules/services/web-apps/szurubooru.nix
+@@ -0,0 +1,331 @@
++{
++  config,
++  pkgs,
++  lib,
++  ...
 +}:
 +
 +let
-+  version = "2.5-unstable-2025-02-11";
-+  src = fetchFromGitHub {
-+    owner = "rr-";
-+    repo = "szurubooru";
-+    rev = "376f687c386f65522b2f65e98b998b21af26ee29";
-+    hash = "sha256-4w1iOYp+CVg60dYxRilj08D4Hle6R9Y0v+Nd3fws1Zc=";
-+  };
++  cfg = config.services.szurubooru;
++  inherit (lib)
++    mkOption
++    mkEnableOption
++    mkIf
++    mkPackageOption
++    types
++    ;
++  format = pkgs.formats.yaml { };
++  python = pkgs.python312;
 +in
 +
-+recurseIntoAttrs {
-+  client = callPackage ./client.nix { inherit src version; };
-+  server = callPackage ./server.nix { inherit src version; };
-+}
-diff --git a/pkgs/servers/web-apps/szurubooru/server.nix b/pkgs/servers/web-apps/szurubooru/server.nix
-new file mode 100644
-index 000000000000..a85b749c7426
---- /dev/null
-+++ b/pkgs/servers/web-apps/szurubooru/server.nix
-@@ -0,0 +1,82 @@
 +{
-+  src,
-+  version,
-+  lib,
-+  fetchPypi,
-+  python3,
-+}:
++  options = {
++    services.szurubooru = {
++      enable = mkEnableOption "Szurubooru, an image board engine dedicated for small and medium communities";
 +
-+let
-+  overrides = [
-+    (self: super: {
-+      alembic = super.alembic.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.14.1";
-+        src = fetchPypi {
-+          pname = "alembic";
-+          inherit version;
-+          sha256 = "sha256-SW6IgkWlOt8UmPyrMXE6Rpxlg2+N524BOZqhw+kN0hM=";
++      user = mkOption {
++        type = types.str;
++        default = "szurubooru";
++        description = ''
++          User account under which Szurubooru runs.
++        '';
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "szurubooru";
++        description = ''
++          Group under which Szurubooru runs.
++        '';
++      };
++
++      dataDir = mkOption {
++        type = types.path;
++        default = "/var/lib/szurubooru";
++        example = "/var/lib/szuru";
++        description = ''
++          The path to the data directory in which Szurubooru will store its data.
++        '';
++      };
++
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        example = true;
++        description = ''
++          Whether to open the firewall for the port in {option}`services.szurubooru.server.port`.
++        '';
++      };
++
++      server = {
++        package = mkPackageOption pkgs [
++          "szurubooru"
++          "server"
++        ] { };
++
++        port = mkOption {
++          type = types.port;
++          default = 8080;
++          example = 9000;
++          description = ''
++            Port to expose HTTP service.
++          '';
 +        };
-+        doCheck = false;
-+      });
 +
-+      pyheif = super.pyheif.overridePythonAttrs (oldAttrs: {
-+        doCheck = false;
-+      });
-+
-+      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.3.23";
-+        src = fetchPypi {
-+          pname = "SQLAlchemy";
-+          inherit version;
-+          sha256 = "sha256-b8ozZyV4Zm9lfBMVUsTviXnBYG5JT3jNUZl0LfsmkYs=";
++        threads = mkOption {
++          type = types.int;
++          default = 4;
++          example = 6;
++          description = ''Number of waitress threads to start.'';
 +        };
 +
-+        doCheck = false;
-+      });
-+    })
-+  ];
++        settings = mkOption {
++          type = types.submodule {
++            freeformType = format.type;
++            options = {
++              name = mkOption {
++                type = types.str;
++                default = "szurubooru";
++                example = "Szuru";
++                description = ''Name shown in the website title and on the front page.'';
++              };
 +
-+  python = python3.override {
-+    self = python;
-+    packageOverrides = lib.composeManyExtensions overrides;
++              domain = mkOption {
++                type = types.str;
++                example = "http://example.com";
++                description = ''Full URL to the homepage of this szurubooru site (with no trailing slash).'';
++              };
++
++              # NOTE: this is not a real upstream option
++              secretFile = mkOption {
++                type = types.path;
++                example = "/run/secrets/szurubooru-server-secret";
++                description = ''
++                  File containing a secret used to salt the users' password hashes and generate filenames for static content.
++                '';
++              };
++
++              delete_source_files = mkOption {
++                type = types.enum [
++                  "yes"
++                  "no"
++                ];
++                default = "no";
++                example = "yes";
++                description = ''Whether to delete thumbnails and source files on post delete.'';
++              };
++
++              smtp = {
++                host = mkOption {
++                  type = types.nullOr types.str;
++                  default = null;
++                  example = "localhost";
++                  description = ''Host of the SMTP server used to send reset password.'';
++                };
++
++                port = mkOption {
++                  type = types.nullOr types.port;
++                  default = null;
++                  example = 25;
++                  description = ''Port of the SMTP server.'';
++                };
++
++                user = mkOption {
++                  type = types.nullOr types.str;
++                  default = null;
++                  example = "bot";
++                  description = ''User to connect to the SMTP server.'';
++                };
++
++                # NOTE: this is not a real upstream option
++                passFile = mkOption {
++                  type = types.nullOr types.path;
++                  default = null;
++                  example = "/run/secrets/szurubooru-smtp-pass";
++                  description = ''File containing the password associated to the given user for the SMTP server.'';
++                };
++              };
++
++              data_url = mkOption {
++                type = types.str;
++                default = "${cfg.server.settings.domain}/data/";
++                defaultText = lib.literalExpression ''"''${services.szurubooru.server.settings.domain}/data/"'';
++                example = "http://example.com/content/";
++                description = ''Full URL to the data endpoint.'';
++              };
++
++              data_dir = mkOption {
++                type = types.path;
++                default = "${cfg.dataDir}/data";
++                defaultText = lib.literalExpression ''"''${services.szurubooru.dataDir}/data"'';
++                example = "/srv/szurubooru/data";
++                description = ''Path to the static files.'';
++              };
++
++              debug = mkOption {
++                type = types.int;
++                default = 0;
++                example = 1;
++                description = ''Whether to generate server logs.'';
++              };
++
++              show_sql = mkOption {
++                type = types.int;
++                default = 0;
++                example = 1;
++                description = ''Whether to show SQL in server logs.'';
++              };
++            };
++          };
++          description = ''
++            Configuration to write to {file}`config.yaml`.
++            See <https://github.com/rr-/szurubooru/blob/master/server/config.yaml.dist> for more information.
++          '';
++        };
++      };
++
++      client = {
++        package = mkPackageOption pkgs [
++          "szurubooru"
++          "client"
++        ] { };
++      };
++
++      database = {
++        host = mkOption {
++          type = types.str;
++          default = "localhost";
++          example = "192.168.1.2";
++          description = ''Host on which the PostgreSQL database runs.'';
++        };
++
++        port = mkOption {
++          type = types.port;
++          default = 5432;
++          description = ''The port under which PostgreSQL listens to.'';
++        };
++
++        name = mkOption {
++          type = types.str;
++          default = cfg.database.user;
++          defaultText = lib.literalExpression "szurubooru.database.name";
++          example = "szuru";
++          description = ''Name of the PostgreSQL database.'';
++        };
++
++        user = mkOption {
++          type = types.str;
++          default = "szurubooru";
++          example = "szuru";
++          description = ''PostgreSQL user.'';
++        };
++
++        passwordFile = mkOption {
++          type = types.path;
++          example = "/run/secrets/szurubooru-db-password";
++          description = ''A file containing the password for the PostgreSQL user.'';
++        };
++      };
++    };
 +  };
-+in
 +
-+python.pkgs.buildPythonApplication {
-+  pname = "szurubooru-server";
-+  inherit version;
-+  pyproject = true;
++  config = mkIf cfg.enable {
 +
-+  src = "${src}/server";
++    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.server.port ];
 +
-+  nativeBuildInputs = with python.pkgs; [ setuptools ];
-+  propagatedBuildInputs = with python.pkgs; [
-+    alembic
-+    certifi
-+    coloredlogs
-+    heif-image-plugin
-+    numpy
-+    pillow-avif-plugin
-+    pillow
-+    psycopg2-binary
-+    pyheif
-+    pynacl
-+    pyrfc3339
-+    pytz
-+    pyyaml
-+    sqlalchemy
-+    yt-dlp
-+  ];
++    users.groups = mkIf (cfg.group == "szurubooru") {
++      szurubooru = { };
++    };
 +
-+  postInstall = ''
-+    mkdir $out/bin
-+    install -m0755 $src/szuru-admin $out/bin/szuru-admin
-+  '';
++    users.users = mkIf (cfg.user == "szurubooru") {
++      szurubooru = {
++        group = cfg.group;
++        description = "Szurubooru Daemon user";
++        isSystemUser = true;
++      };
++    };
 +
-+  meta = with lib; {
-+    description = "Server of szurubooru, an image board engine for small and medium communities";
-+    homepage = "https://github.com/rr-/szurubooru";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ ratcornu ];
++    systemd.services.szurubooru =
++      let
++        configFile = format.generate "config.yaml" (
++          lib.pipe cfg.server.settings [
++            (
++              settings:
++              lib.recursiveUpdate settings {
++                secretFile = null;
++                secret = "$SZURUBOORU_SECRET";
++
++                smtp.pass = if settings.smtp.passFile != null then "$SZURUBOORU_SMTP_PASS" else null;
++                smtp.passFile = null;
++                smtp.enable = null;
++
++                database = "postgresql://${cfg.database.user}:$SZURUBOORU_DATABASE_PASSWORD@${cfg.database.host}:${toString cfg.database.port}/${cfg.database.name}";
++              }
++            )
++            (lib.filterAttrsRecursive (_: x: x != null))
++          ]
++        );
++        pyenv = python.buildEnv.override {
++          extraLibs = [ (python.pkgs.toPythonModule cfg.server.package) ];
++        };
++      in
++      {
++        description = "Server of Szurubooru, an image board engine dedicated for small and medium communities";
++
++        wantedBy = [
++          "multi-user.target"
++          "szurubooru-client.service"
++        ];
++        before = [ "szurubooru-client.service" ];
++        after = [
++          "network.target"
++          "network-online.target"
++        ];
++        wants = [ "network-online.target" ];
++
++        environment = {
++          PYTHONPATH = "${pyenv}/${pyenv.sitePackages}/";
++        };
++
++        path =
++          with pkgs;
++          [
++            envsubst
++            ffmpeg_4-full
++          ]
++          ++ (with python.pkgs; [
++            alembic
++            waitress
++          ]);
++
++        script = ''
++          export SZURUBOORU_SECRET="$(<${cfg.server.settings.secretFile})"
++          export SZURUBOORU_DATABASE_PASSWORD="$(<${cfg.database.passwordFile})"
++          ${lib.optionalString (cfg.server.settings.smtp.passFile != null) ''
++            export SZURUBOORU_SMTP_PASS=$(<${cfg.server.settings.smtp.passFile})
++          ''}
++          install -m0640 ${cfg.server.package.src}/config.yaml.dist ${cfg.dataDir}/config.yaml.dist
++          envsubst -i ${configFile} -o ${cfg.dataDir}/config.yaml
++          sed 's|script_location = |script_location = ${cfg.server.package.src}/|' ${cfg.server.package.src}/alembic.ini > ${cfg.dataDir}/alembic.ini
++          alembic upgrade head
++          waitress-serve --port ${toString cfg.server.port} --threads ${toString cfg.server.threads} szurubooru.facade:app
++        '';
++
++        serviceConfig = {
++          User = cfg.user;
++          Group = cfg.group;
++
++          Type = "simple";
++          Restart = "on-failure";
++
++          StateDirectory = mkIf (cfg.dataDir == "/var/lib/szurubooru") "szurubooru";
++          WorkingDirectory = cfg.dataDir;
++        };
++      };
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ ratcornu ];
++    doc = ./szurubooru.md;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96b2c89bebe3..fd44b147d7fd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9678,6 +9678,8 @@ with pkgs;
- 
-   svxlink = libsForQt5.callPackage ../applications/radio/svxlink { };
- 
-+  szurubooru = callPackage ../servers/web-apps/szurubooru { };
-+
-   tclap = tclap_1_2;
- 
-   tclap_1_2 = callPackage ../development/libraries/tclap/1.2.nix { };

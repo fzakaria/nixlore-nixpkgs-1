@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/tests/babeld: migrate to runTest
-Date: Mon, 10 Mar 2025 19:34:53 +0000
-Message-ID: <388795.patch.9b7b22afa112@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/tests/snapcast: migrate to runTest
+Date: Mon, 10 Mar 2025 19:34:54 +0000
+Message-ID: <388795.patch.6919956d0860@nixpkgs.nixlore.dev>
 In-Reply-To: <388795@nixpkgs.nixlore.dev>
 References: <388795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388795/commits/9b7b22afa112499fa239881f6951541d6ff0b2b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388795/commits/6919956d08603f6eefcd816f9b3248f5b5bafe20
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,419 +15,196 @@ Content-Transfer-Encoding: 8bit
 Part of #386873
 ---
  nixos/tests/all-tests.nix |   2 +-
- nixos/tests/babeld.nix    | 369 +++++++++++++++++++-------------------
- 2 files changed, 186 insertions(+), 185 deletions(-)
+ nixos/tests/snapcast.nix  | 157 +++++++++++++++++++-------------------
+ 2 files changed, 80 insertions(+), 79 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 11890b415347..6d4086f2b2ee 100644
+index 6d4086f2b2ee..55603049d448 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -190,7 +190,7 @@ in {
-   avahi = handleTest ./avahi.nix {};
-   avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
-   ayatana-indicators = runTest ./ayatana-indicators.nix;
--  babeld = handleTest ./babeld.nix {};
-+  babeld = runTest ./babeld.nix;
-   bazarr = handleTest ./bazarr.nix {};
-   bcachefs = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bcachefs.nix {};
-   beanstalkd = handleTest ./beanstalkd.nix {};
-diff --git a/nixos/tests/babeld.nix b/nixos/tests/babeld.nix
-index 8b2ee35370a2..4f536de2a7a5 100644
---- a/nixos/tests/babeld.nix
-+++ b/nixos/tests/babeld.nix
-@@ -1,210 +1,211 @@
+@@ -1036,7 +1036,7 @@ in {
+   slurm = handleTest ./slurm.nix {};
+   snmpd = handleTest ./snmpd.nix {};
+   smokeping = handleTest ./smokeping.nix {};
+-  snapcast = handleTest ./snapcast.nix {};
++  snapcast = runTest ./snapcast.nix;
+   snapper = handleTest ./snapper.nix {};
+   snipe-it = runTest ./web-apps/snipe-it.nix;
+   soapui = handleTest ./soapui.nix {};
+diff --git a/nixos/tests/snapcast.nix b/nixos/tests/snapcast.nix
+index 569a50ff39c1..2a3bf114ee70 100644
+--- a/nixos/tests/snapcast.nix
++++ b/nixos/tests/snapcast.nix
+@@ -1,93 +1,94 @@
 -import ./make-test-python.nix (
--  { pkgs, lib, ... }:
--  {
--    name = "babeld";
--    meta = with pkgs.lib.maintainers; {
--      maintainers = [ hexa ];
--    };
--
--    nodes = {
--      client =
--        { pkgs, lib, ... }:
--        {
--          virtualisation.vlans = [ 10 ];
--
--          networking = {
--            useDHCP = false;
--            interfaces."eth1" = {
--              ipv4.addresses = lib.mkForce [
--                {
--                  address = "192.168.10.2";
--                  prefixLength = 24;
--                }
--              ];
--              ipv4.routes = lib.mkForce [
--                {
--                  address = "0.0.0.0";
--                  prefixLength = 0;
--                  via = "192.168.10.1";
--                }
--              ];
--              ipv6.addresses = lib.mkForce [
--                {
--                  address = "2001:db8:10::2";
--                  prefixLength = 64;
--                }
--              ];
--              ipv6.routes = lib.mkForce [
--                {
--                  address = "::";
--                  prefixLength = 0;
--                  via = "2001:db8:10::1";
--                }
--              ];
--            };
+-  { pkgs, ... }:
 +{
 +  pkgs,
 +  ...
 +}:
+ 
+-  let
+-    port = 10004;
+-    tcpPort = 10005;
+-    httpPort = 10080;
+-    tcpStreamPort = 10006;
+-    bufferSize = 742;
+-  in
+-  {
+-    name = "snapcast";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ hexa ];
+-    };
++let
++  port = 10004;
++  tcpPort = 10005;
++  httpPort = 10080;
++  tcpStreamPort = 10006;
++  bufferSize = 742;
++in
 +{
-+  name = "babeld";
++  name = "snapcast";
 +  meta = with pkgs.lib.maintainers; {
 +    maintainers = [ hexa ];
 +  };
-+
+ 
+-    nodes = {
+-      server = {
+-        services.snapserver = {
+-          enable = true;
+-          port = port;
+-          tcp.port = tcpPort;
+-          http.port = httpPort;
+-          openFirewall = true;
+-          buffer = bufferSize;
+-          streams = {
+-            mpd = {
+-              type = "pipe";
+-              location = "/run/snapserver/mpd";
+-              query.mode = "create";
+-            };
+-            bluetooth = {
+-              type = "pipe";
+-              location = "/run/snapserver/bluetooth";
+-            };
+-            tcp = {
+-              type = "tcp";
+-              location = "127.0.0.1:${toString tcpStreamPort}";
+-            };
+-            meta = {
+-              type = "meta";
+-              location = "/mpd/bluetooth/tcp";
+-            };
 +  nodes = {
-+    client =
-+      { lib, ... }:
-+      {
-+        virtualisation.vlans = [ 10 ];
-+
-+        networking = {
-+          useDHCP = false;
-+          interfaces."eth1" = {
-+            ipv4.addresses = lib.mkForce [
-+              {
-+                address = "192.168.10.2";
-+                prefixLength = 24;
-+              }
-+            ];
-+            ipv4.routes = lib.mkForce [
-+              {
-+                address = "0.0.0.0";
-+                prefixLength = 0;
-+                via = "192.168.10.1";
-+              }
-+            ];
-+            ipv6.addresses = lib.mkForce [
-+              {
-+                address = "2001:db8:10::2";
-+                prefixLength = 64;
-+              }
-+            ];
-+            ipv6.routes = lib.mkForce [
-+              {
-+                address = "::";
-+                prefixLength = 0;
-+                via = "2001:db8:10::1";
-+              }
-+            ];
++    server = {
++      services.snapserver = {
++        enable = true;
++        port = port;
++        tcp.port = tcpPort;
++        http.port = httpPort;
++        openFirewall = true;
++        buffer = bufferSize;
++        streams = {
++          mpd = {
++            type = "pipe";
++            location = "/run/snapserver/mpd";
++            query.mode = "create";
++          };
++          bluetooth = {
++            type = "pipe";
++            location = "/run/snapserver/bluetooth";
++          };
++          tcp = {
++            type = "tcp";
++            location = "127.0.0.1:${toString tcpStreamPort}";
++          };
++          meta = {
++            type = "meta";
++            location = "/mpd/bluetooth/tcp";
            };
          };
-+      };
-+
-+    local_router =
-+      { lib, ... }:
-+      {
-+        virtualisation.vlans = [
-+          10
-+          20
-+        ];
-+
-+        networking = {
-+          useDHCP = false;
-+          firewall.enable = false;
-+
-+          interfaces."eth1" = {
-+            ipv4.addresses = lib.mkForce [
-+              {
-+                address = "192.168.10.1";
-+                prefixLength = 24;
-+              }
-+            ];
-+            ipv6.addresses = lib.mkForce [
-+              {
-+                address = "2001:db8:10::1";
-+                prefixLength = 64;
-+              }
-+            ];
-+          };
- 
--      local_router =
--        { pkgs, lib, ... }:
--        {
--          virtualisation.vlans = [
--            10
--            20
--          ];
--
--          networking = {
--            useDHCP = false;
--            firewall.enable = false;
--
--            interfaces."eth1" = {
--              ipv4.addresses = lib.mkForce [
--                {
--                  address = "192.168.10.1";
--                  prefixLength = 24;
--                }
--              ];
--              ipv6.addresses = lib.mkForce [
--                {
--                  address = "2001:db8:10::1";
--                  prefixLength = 64;
--                }
--              ];
--            };
--
--            interfaces."eth2" = {
--              ipv4.addresses = lib.mkForce [
--                {
--                  address = "192.168.20.1";
--                  prefixLength = 24;
--                }
--              ];
--              ipv6.addresses = lib.mkForce [
--                {
--                  address = "2001:db8:20::1";
--                  prefixLength = 64;
--                }
--              ];
--            };
-+          interfaces."eth2" = {
-+            ipv4.addresses = lib.mkForce [
-+              {
-+                address = "192.168.20.1";
-+                prefixLength = 24;
-+              }
-+            ];
-+            ipv6.addresses = lib.mkForce [
-+              {
-+                address = "2001:db8:20::1";
-+                prefixLength = 64;
-+              }
-+            ];
-           };
-+        };
- 
--          services.babeld = {
--            enable = true;
--            interfaces.eth2 = {
--              hello-interval = 1;
--              type = "wired";
--            };
--            extraConfig = ''
--              local-port-readwrite 33123
-+        services.babeld = {
-+          enable = true;
-+          interfaces.eth2 = {
-+            hello-interval = 1;
-+            type = "wired";
-+          };
-+          extraConfig = ''
-+            local-port-readwrite 33123
- 
--              import-table 254 # main
--              export-table 254 # main
-+            import-table 254 # main
-+            export-table 254 # main
- 
--              in ip 192.168.10.0/24 deny
--              in ip 192.168.20.0/24 deny
--              in ip 2001:db8:10::/64 deny
--              in ip 2001:db8:20::/64 deny
-+            in ip 192.168.10.0/24 deny
-+            in ip 192.168.20.0/24 deny
-+            in ip 2001:db8:10::/64 deny
-+            in ip 2001:db8:20::/64 deny
- 
--              in ip 192.168.30.0/24 allow
--              in ip 2001:db8:30::/64 allow
-+            in ip 192.168.30.0/24 allow
-+            in ip 2001:db8:30::/64 allow
- 
--              in deny
-+            in deny
- 
--              redistribute local proto 2
--              redistribute local deny
--            '';
--          };
-+            redistribute local proto 2
-+            redistribute local deny
-+          '';
-         };
--      remote_router =
--        { pkgs, lib, ... }:
--        {
--          virtualisation.vlans = [
--            20
--            30
--          ];
--
--          networking = {
--            useDHCP = false;
--            firewall.enable = false;
--
--            interfaces."eth1" = {
--              ipv4.addresses = lib.mkForce [
--                {
--                  address = "192.168.20.2";
--                  prefixLength = 24;
--                }
--              ];
--              ipv6.addresses = lib.mkForce [
--                {
--                  address = "2001:db8:20::2";
--                  prefixLength = 64;
--                }
--              ];
--            };
--
--            interfaces."eth2" = {
--              ipv4.addresses = lib.mkForce [
--                {
--                  address = "192.168.30.1";
--                  prefixLength = 24;
--                }
--              ];
--              ipv6.addresses = lib.mkForce [
--                {
--                  address = "2001:db8:30::1";
--                  prefixLength = 64;
--                }
--              ];
--            };
-+      };
-+    remote_router =
-+      { lib, ... }:
-+      {
-+        virtualisation.vlans = [
-+          20
-+          30
-+        ];
-+
-+        networking = {
-+          useDHCP = false;
-+          firewall.enable = false;
-+
-+          interfaces."eth1" = {
-+            ipv4.addresses = lib.mkForce [
-+              {
-+                address = "192.168.20.2";
-+                prefixLength = 24;
-+              }
-+            ];
-+            ipv6.addresses = lib.mkForce [
-+              {
-+                address = "2001:db8:20::2";
-+                prefixLength = 64;
-+              }
-+            ];
-           };
- 
--          services.babeld = {
--            enable = true;
--            interfaces.eth1 = {
--              hello-interval = 1;
--              type = "wired";
--            };
--            extraConfig = ''
--              local-port-readwrite 33123
-+          interfaces."eth2" = {
-+            ipv4.addresses = lib.mkForce [
-+              {
-+                address = "192.168.30.1";
-+                prefixLength = 24;
-+              }
-+            ];
-+            ipv6.addresses = lib.mkForce [
-+              {
-+                address = "2001:db8:30::1";
-+                prefixLength = 64;
-+              }
-+            ];
-+          };
-+        };
- 
--              import-table 254 # main
--              export-table 254 # main
-+        services.babeld = {
-+          enable = true;
-+          interfaces.eth1 = {
-+            hello-interval = 1;
-+            type = "wired";
-+          };
-+          extraConfig = ''
-+            local-port-readwrite 33123
- 
--              in ip 192.168.20.0/24 deny
--              in ip 192.168.30.0/24 deny
--              in ip 2001:db8:20::/64 deny
--              in ip 2001:db8:30::/64 deny
-+            import-table 254 # main
-+            export-table 254 # main
- 
--              in ip 192.168.10.0/24 allow
--              in ip 2001:db8:10::/64 allow
-+            in ip 192.168.20.0/24 deny
-+            in ip 192.168.30.0/24 deny
-+            in ip 2001:db8:20::/64 deny
-+            in ip 2001:db8:30::/64 deny
- 
--              in deny
-+            in ip 192.168.10.0/24 allow
-+            in ip 2001:db8:10::/64 allow
- 
--              redistribute local proto 2
--              redistribute local deny
--            '';
--          };
-+            in deny
- 
-+            redistribute local proto 2
-+            redistribute local deny
-+          '';
-         };
--    };
+-        environment.systemPackages = [ pkgs.snapcast ];
+-      };
+-      client = {
+-        environment.systemPackages = [ pkgs.snapcast ];
+       };
++      environment.systemPackages = [ pkgs.snapcast ];
++    };
++    client = {
++      environment.systemPackages = [ pkgs.snapcast ];
+     };
++  };
  
 -    testScript = ''
--      start_all()
-+      };
-+  };
-+
+-      import json
 +  testScript = ''
++    import json
+ 
+-      get_rpc_version = {"id": "1", "jsonrpc": "2.0", "method": "Server.GetRPCVersion"}
++    get_rpc_version = {"id": "1", "jsonrpc": "2.0", "method": "Server.GetRPCVersion"}
+ 
+-      start_all()
 +    start_all()
  
--      local_router.wait_for_unit("babeld.service")
--      remote_router.wait_for_unit("babeld.service")
-+    local_router.wait_for_unit("babeld.service")
-+    remote_router.wait_for_unit("babeld.service")
+-      server.wait_for_unit("snapserver.service")
+-      server.wait_until_succeeds("ss -ntl | grep -q ${toString port}")
+-      server.wait_until_succeeds("ss -ntl | grep -q ${toString tcpPort}")
+-      server.wait_until_succeeds("ss -ntl | grep -q ${toString httpPort}")
+-      server.wait_until_succeeds("ss -ntl | grep -q ${toString tcpStreamPort}")
++    server.wait_for_unit("snapserver.service")
++    server.wait_until_succeeds("ss -ntl | grep -q ${toString port}")
++    server.wait_until_succeeds("ss -ntl | grep -q ${toString tcpPort}")
++    server.wait_until_succeeds("ss -ntl | grep -q ${toString httpPort}")
++    server.wait_until_succeeds("ss -ntl | grep -q ${toString tcpStreamPort}")
  
--      local_router.wait_until_succeeds("ip route get 192.168.30.1")
--      local_router.wait_until_succeeds("ip route get 2001:db8:30::1")
-+    local_router.wait_until_succeeds("ip route get 192.168.30.1")
-+    local_router.wait_until_succeeds("ip route get 2001:db8:30::1")
+-      with subtest("check that pipes are created"):
+-          server.succeed("test -p /run/snapserver/mpd")
+-          server.succeed("test -p /run/snapserver/bluetooth")
++    with subtest("check that pipes are created"):
++        server.succeed("test -p /run/snapserver/mpd")
++        server.succeed("test -p /run/snapserver/bluetooth")
  
--      remote_router.wait_until_succeeds("ip route get 192.168.10.1")
--      remote_router.wait_until_succeeds("ip route get 2001:db8:10::1")
-+    remote_router.wait_until_succeeds("ip route get 192.168.10.1")
-+    remote_router.wait_until_succeeds("ip route get 2001:db8:10::1")
+-      with subtest("test tcp json-rpc"):
+-          server.succeed(f"echo '{json.dumps(get_rpc_version)}' | nc -w 1 localhost ${toString tcpPort}")
++    with subtest("test tcp json-rpc"):
++        server.succeed(f"echo '{json.dumps(get_rpc_version)}' | nc -w 1 localhost ${toString tcpPort}")
  
--      client.succeed("ping -c1 192.168.30.1")
--      client.succeed("ping -c1 2001:db8:30::1")
-+    client.succeed("ping -c1 192.168.30.1")
-+    client.succeed("ping -c1 2001:db8:30::1")
+-      with subtest("test http json-rpc"):
+-          server.succeed(
+-              "curl --fail http://localhost:${toString httpPort}/jsonrpc -d '{json.dumps(get_rpc_version)}'"
+-          )
++    with subtest("test http json-rpc"):
++        server.succeed(
++            "curl --fail http://localhost:${toString httpPort}/jsonrpc -d '{json.dumps(get_rpc_version)}'"
++        )
  
--      remote_router.succeed("ping -c1 192.168.10.2")
--      remote_router.succeed("ping -c1 2001:db8:10::2")
+-      with subtest("test a ipv6 connection"):
+-          server.execute("systemd-run --unit=snapcast-local-client snapclient -h ::1 -p ${toString port}")
+-          server.wait_until_succeeds(
+-              "journalctl -o cat -u snapserver.service | grep -q 'Hello from'"
+-          )
+-          server.wait_until_succeeds("journalctl -o cat -u snapcast-local-client | grep -q 'buffer: ${toString bufferSize}'")
++    with subtest("test a ipv6 connection"):
++        server.execute("systemd-run --unit=snapcast-local-client snapclient -h ::1 -p ${toString port}")
++        server.wait_until_succeeds(
++            "journalctl -o cat -u snapserver.service | grep -q 'Hello from'"
++        )
++        server.wait_until_succeeds("journalctl -o cat -u snapcast-local-client | grep -q 'buffer: ${toString bufferSize}'")
+ 
+-      with subtest("test a connection"):
+-          client.execute("systemd-run --unit=snapcast-client snapclient -h server -p ${toString port}")
+-          server.wait_until_succeeds(
+-              "journalctl -o cat -u snapserver.service | grep -q 'Hello from'"
+-          )
+-          client.wait_until_succeeds("journalctl -o cat -u snapcast-client | grep -q 'buffer: ${toString bufferSize}'")
 -    '';
 -  }
 -)
-+    remote_router.succeed("ping -c1 192.168.10.2")
-+    remote_router.succeed("ping -c1 2001:db8:10::2")
++    with subtest("test a connection"):
++        client.execute("systemd-run --unit=snapcast-client snapclient -h server -p ${toString port}")
++        server.wait_until_succeeds(
++            "journalctl -o cat -u snapserver.service | grep -q 'Hello from'"
++        )
++        client.wait_until_succeeds("journalctl -o cat -u snapcast-client | grep -q 'buffer: ${toString bufferSize}'")
 +  '';
 +}

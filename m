@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.nettigo-air-monitor: 4.0.0 -> 4.1.0
-Date: Mon, 10 Mar 2025 14:11:54 +0000
-Message-ID: <388694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.inkbird-ble: 0.7.1 -> 0.8.0
+Date: Mon, 10 Mar 2025 14:12:05 +0000
+Message-ID: <388695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388695
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/nettigo-air-monitor/compare/refs/tags/4.0.0...4.1.0
+Diff: https://github.com/Bluetooth-Devices/inkbird-ble/compare/refs/tags/v0.7.1...v0.8.0
 
-Changelog: https://github.com/bieniu/nettigo-air-monitor/releases/tag/4.1.0
+Changelog: https://github.com/Bluetooth-Devices/inkbird-ble/blob/v0.8.0/CHANGELOG.md
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388694
-base-commit: 4f000e2103d592b0f0c0db9eb57e9dfd63c8b430
+GitHub: https://github.com/NixOS/nixpkgs/pull/388695
+base-commit: 03b1cdf2510f1af11d0d517ba29f204d518e838f

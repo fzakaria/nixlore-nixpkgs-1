@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sandptel" <sandptel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vncrec: fix bulid with gcc 14
-Date: Mon, 10 Mar 2025 10:25:39 +0000
-Message-ID: <388570.merged.1741602339@nixpkgs.nixlore.dev>
-In-Reply-To: <388570@nixpkgs.nixlore.dev>
-References: <388570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trawl: init at 0.2.5
+Date: Mon, 10 Mar 2025 10:25:46 +0000
+Message-ID: <388656.rc1987008120@nixpkgs.nixlore.dev>
+In-Reply-To: <388656.rc1987003792@nixpkgs.nixlore.dev>
+References: <388656@nixpkgs.nixlore.dev> <388656.rc1987003792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388570
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388656#discussion_r1987008120
+X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5ac8807446293ce67456f0d32282c77bc7ef33a.
+> diff --git a/pkgs/by-name/tr/trawl/package.nix b/pkgs/by-name/tr/trawl/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    rev = "derivation";
+> +    hash = "sha256-/nUvV0tgPzOJ5L+EXw6J/1lgRT+BPnlkv7yzko15o6A";
+> +  };
+> +
+> +  cargoHash = "sha256-5kDWFJ6kmzrs5U1uOfmGTLE+z8DGcS+BIv8ZIUU4StA=";
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/lib/systemd/user
+
+Thanks for the suggestions

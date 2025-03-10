@@ -1,81 +1,33 @@
 From: "Bryan Bennett" <Bryan.Bennett@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python313Packages.simplekv: Add dependency groups for backends
-Date: Mon, 10 Mar 2025 19:59:22 +0000
-Message-ID: <388796.patch.613cca163818@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python313Packages.simplekv: Add bbenne10 as maintainer
+Date: Mon, 10 Mar 2025 19:59:23 +0000
+Message-ID: <388796.patch.01b6a6d00f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <388796@nixpkgs.nixlore.dev>
 References: <388796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796/commits/613cca1638182c1d4ca3edc3264c323b9e61c3b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796/commits/01b6a6d00f7ab75cfc16721b840d3a32c416ced1
 X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/simplekv/default.nix       | 32 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/simplekv/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/simplekv/default.nix b/pkgs/development/python-modules/simplekv/default.nix
-index 42d0ffa39a54..85828fdb1ead 100644
+index 85828fdb1ead..b47cef41fc9c 100644
 --- a/pkgs/development/python-modules/simplekv/default.nix
 +++ b/pkgs/development/python-modules/simplekv/default.nix
-@@ -1,12 +1,21 @@
- {
-   lib,
-   buildPythonPackage,
--  dulwich,
-   fetchFromGitHub,
--  mock,
--  pytestCheckHook,
-   pythonOlder,
-   setuptools,
-+
-+  # optional dependencies
-+  azure-storage-blob,
-+  boto3,
-+  dulwich,
-+  google-cloud-storage,
-+  pymongo,
-+  redis,
-+
-+  # testing
-+  mock,
-+  pytestCheckHook,
-   six,
- }:
- 
-@@ -27,11 +36,10 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
--    dulwich
-     mock
-     pytestCheckHook
-     six
--  ];
-+  ] ++ optional-dependencies.git;
- 
-   pythonImportsCheck = [ "simplekv" ];
- 
-@@ -40,6 +48,20 @@ buildPythonPackage rec {
-     "test_concurrent_mkdir"
-   ];
- 
-+  optional-dependencies = {
-+    amazon = [ boto3 ];
-+    azure = [ azure-storage-blob ];
-+    google = [ google-cloud-storage ];
-+    redis = [ redis ];
-+    mongodb = [ pymongo ];
-+    git = [ dulwich ];
-+    /*
-+      Additional potential dependencies not exposed here:
-+        sqlalchemy: Our version is too new for simplekv
-+        appengine-python-standard: Not packaged in nixpkgs
-+    */
-+  };
-+
-   meta = with lib; {
-     description = "Simple key-value store for binary data";
+@@ -67,6 +67,9 @@ buildPythonPackage rec {
      homepage = "https://github.com/mbr/simplekv";
+     changelog = "https://github.com/mbr/simplekv/releases/tag/${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    maintainers = with maintainers; [
++      fab
++      bbenne10
++    ];
+   };
+ }

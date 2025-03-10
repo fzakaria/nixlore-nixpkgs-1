@@ -1,47 +1,61 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] otf2: init at 3.0.3
-Date: Mon, 10 Mar 2025 22:47:51 +0000
-Message-ID: <388838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] otf2: init at 3.0.3
+Date: Mon, 10 Mar 2025 22:47:52 +0000
+Message-ID: <388838.patch.49fe698936f0@nixpkgs.nixlore.dev>
+In-Reply-To: <388838@nixpkgs.nixlore.dev>
+References: <388838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388838/commits/49fe698936f050b48d496b34e5bd30aee9bc1568
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Needed to bump `eztrace` to the latest version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ot/otf2/package.nix | 35 ++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/ot/otf2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388838
-base-commit: 48e1904591320993dbd699e4e37f0fa4d301afea
+diff --git a/pkgs/by-name/ot/otf2/package.nix b/pkgs/by-name/ot/otf2/package.nix
+new file mode 100644
+index 000000000000..4f13a14dd229
+--- /dev/null
++++ b/pkgs/by-name/ot/otf2/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  versionCheckHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "otf2";
++  version = "3.0.3";
++
++  src = fetchurl {
++    url = "http://perftools.pages.jsc.fz-juelich.de/cicd/otf2/tags/otf2-${finalAttrs.version}/otf2-${finalAttrs.version}.tar.gz";
++    hash = "sha256-GKOQX3kXNAOH4+3I5XZvMasa9B9OzFZl2mx2nKIcTug=";
++  };
++
++  configureFlags = [
++    "--enable-backend-test-runs"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  doCheck = true;
++  doInstallCheck = true;
++
++  versionCheckProgram = [ "${placeholder "out"}/bin/otf2-config" ];
++
++  meta = {
++    homepage = "https://www.vi-hps.org/projects/score-p";
++    changelog = "https://perftools.pages.jsc.fz-juelich.de/cicd/otf2/tags/otf2-${finalAttrs.version}/ChangeLog.txt";
++    description = "Open Trace Format 2 library";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ lesuisse ];
++  };
++})

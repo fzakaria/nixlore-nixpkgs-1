@@ -1,27 +1,19 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaults: 0.8.0 -> 0.9.0
-Date: Mon, 10 Mar 2025 08:18:52 +0000
-Message-ID: <388494.rc1986799847@nixpkgs.nixlore.dev>
-In-Reply-To: <388494.patch.3ae68895339e@nixpkgs.nixlore.dev>
-References: <388494@nixpkgs.nixlore.dev> <388494.patch.3ae68895339e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_texlive_2024-20241027_=E2=86=92_2024-final?=
+Date: Mon, 10 Mar 2025 08:33:56 +0000
+Message-ID: <388423.c2709793267@nixpkgs.nixlore.dev>
+In-Reply-To: <388423@nixpkgs.nixlore.dev>
+References: <388423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388494#discussion_r1986799847
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388423#issuecomment-2709793267
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vaults/package.nix b/pkgs/by-name/va/vaults/package.nix
-> @@ -22,23 +22,25 @@
-> [...]
-> -    hash = "sha256-93X2BCn6Ih2DqYJNvYvUCYrC1E6wpCT5X8Hyux/8mno=";
-> +    hash = "sha256-j0A6HlApV0l7LuB7ISHp+k/bSH5Icdv+aNQ9juCCO9I=";
->    };
->  
->    postPatch = ''
->      patchShebangs build-aux
-> +    substituteInPlace src/global_config_manager.rs \
-> +      --replace-fail 'expect("Could not load .flatpak-info")' "unwrap_or_else(|_| Ini::new())"
+> Is this visible on nixpkgs master?
 
-I am not entirely sure, what the current standard is, but potentially this would be better suited as a patch.
+No, I haven't had enough time to complete the PR. I got the binaries to compile (libs/LuaJIT was the only source of problems), but there are still small things to be done about some new scripts unfortunately. I'll get something out this week.
+
+Regarding 81742 > 1023: I fixed that by truncating the version number differently, to 367 (which at least will be monotonic, unlike Luigi's choice). I suppose this is a quirk of Nixpkgs Darwin because the issue hasn't popped anywhere else.

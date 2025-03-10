@@ -1,47 +1,27 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] varia: fix missing dependencies
-Date: Mon, 10 Mar 2025 16:20:04 +0000
-Message-ID: <388737.patch.544c3e3791d1@nixpkgs.nixlore.dev>
-In-Reply-To: <388737@nixpkgs.nixlore.dev>
-References: <388737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i3-swap-focus: init at 0.4.5
+Date: Mon, 10 Mar 2025 16:20:55 +0000
+Message-ID: <388654.rc1987627959@nixpkgs.nixlore.dev>
+In-Reply-To: <388654.patch.2fa97f57e40e@nixpkgs.nixlore.dev>
+References: <388654@nixpkgs.nixlore.dev> <388654.patch.2fa97f57e40e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388737/commits/544c3e3791d1c2f2429589b31ad7c6cc39846207
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388654#discussion_r1987627959
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/varia/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/i3/i3-swap-focus/package.nix b/pkgs/by-name/i3/i3-swap-focus/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  build-system = [
+> +    python3.pkgs.setuptools
+> +    python3.pkgs.wheel
+> +  ];
+> +
+> +  dependencies = with python3.pkgs; [
+> +    i3ipc
 
-diff --git a/pkgs/by-name/va/varia/package.nix b/pkgs/by-name/va/varia/package.nix
-index d6a19bbd71ab..dbdfca27386e 100644
---- a/pkgs/by-name/va/varia/package.nix
-+++ b/pkgs/by-name/va/varia/package.nix
-@@ -10,6 +10,7 @@
-   wrapGAppsHook4,
-   desktop-file-utils,
-   libadwaita,
-+  ffmpeg,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -27,6 +28,8 @@ python3Packages.buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace src/varia-py.in \
-       --replace-fail 'aria2cexec = sys.argv[1]' 'aria2cexec = "${lib.getExe aria2}"'
-+    substituteInPlace src/varia-py.in \
-+      --replace-fail 'ffmpegexec = sys.argv[2]' 'ffmpegexec = "${lib.getExe ffmpeg}"'
-   '';
- 
-   nativeBuildInputs = [
-@@ -45,6 +48,7 @@ python3Packages.buildPythonApplication rec {
-   propagatedBuildInputs = with python3Packages; [
-     pygobject3
-     aria2p
-+    yt-dlp
-   ];
- 
-   postInstall = ''
+can probably remove with; if there is only one dependency

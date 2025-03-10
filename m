@@ -1,38 +1,45 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dlib: 19.24.6 -> 19.24.8
-Date: Mon, 10 Mar 2025 20:45:37 +0000
-Message-ID: <388805.patch.e2e41f05a6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] viennarna: use dlib sources from nixpkgs
+Date: Mon, 10 Mar 2025 20:45:38 +0000
+Message-ID: <388805.patch.607b2513c1b9@nixpkgs.nixlore.dev>
 In-Reply-To: <388805@nixpkgs.nixlore.dev>
 References: <388805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388805/commits/e2e41f05a6b1f99fe7a634c7e538dce7217f6f25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388805/commits/607b2513c1b9f76b0a954525a7f6f75f79e6223d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dl/dlib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vi/viennarna/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/dl/dlib/package.nix b/pkgs/by-name/dl/dlib/package.nix
-index 8fca85081b32..16c34f2168dc 100644
---- a/pkgs/by-name/dl/dlib/package.nix
-+++ b/pkgs/by-name/dl/dlib/package.nix
-@@ -20,13 +20,13 @@
- }@inputs:
- (if cudaSupport then cudaPackages.backendStdenv else inputs.stdenv).mkDerivation rec {
-   pname = "dlib";
--  version = "19.24.6";
-+  version = "19.24.8";
- 
-   src = fetchFromGitHub {
-     owner = "davisking";
-     repo = "dlib";
-     tag = "v${version}";
--    sha256 = "sha256-BpE7ZrtiiaDqwy1G4IHOQBJMr6sAadFbRxsdObs1SIY=";
-+    sha256 = "sha256-b8DFlfBnF4Fk7beJPxQJDVHaCR7s5/4uAPi3RV9cBZ4=";
+diff --git a/pkgs/by-name/vi/viennarna/package.nix b/pkgs/by-name/vi/viennarna/package.nix
+index c8e08c2a2d38..61cf15ea0db0 100644
+--- a/pkgs/by-name/vi/viennarna/package.nix
++++ b/pkgs/by-name/vi/viennarna/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  dlib,
+   gsl,
+   mpfr,
+   perl,
+@@ -17,6 +18,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-mpn9aO04CJTe+01eaooocWKScAKM338W8KBdpujHFHM=";
    };
  
-   postPatch = ''
++  # use nixpkgs dlib sources instead of bundled ones
++  # using dlib-19.24.8 fixes the build with modern compilers (such as clang-19)
++  postPatch = ''
++    rm -rf ./src/dlib-19.24
++    cp -a ${dlib.src} ./src/dlib-19.24
++    find ./src/dlib-19.24 -type d -exec chmod +w {} \;
++  '';
++
+   buildInputs = [
+     gsl
+     mpfr

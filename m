@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ca5ua1" <ca5ua1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xearth: build fix with gcc 14, refactor
-Date: Mon, 10 Mar 2025 09:06:11 +0000
-Message-ID: <388565.merged.1741597571@nixpkgs.nixlore.dev>
-In-Reply-To: <388565@nixpkgs.nixlore.dev>
-References: <388565@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_HyperHDR_20.0.0.0_=E2=86=92_21.0.0.0?=
+Date: Mon, 10 Mar 2025 09:06:53 +0000
+Message-ID: <388630.c2709878176@nixpkgs.nixlore.dev>
+In-Reply-To: <388630@nixpkgs.nixlore.dev>
+References: <388630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388565
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388630#issuecomment-2709878176
+X-GitHub-Login: ca5ua1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 385be06d222856ddb631edacc41c60b101e4dcbf.
+By the way - dev updated compiling instructions - https://github.com/awawa-dev/HyperHDR/wiki/Compiling-HyperHDR

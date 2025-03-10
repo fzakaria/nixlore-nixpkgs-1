@@ -1,30 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] i3xrocks: init at 1.3.6-1
-Date: Mon, 10 Mar 2025 10:45:25 +0000
-Message-ID: <388629.rc1987038704@nixpkgs.nixlore.dev>
-In-Reply-To: <388629.patch.d8d5c742db7a@nixpkgs.nixlore.dev>
-References: <388629@nixpkgs.nixlore.dev> <388629.patch.d8d5c742db7a@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 10:45:28 +0000
+Message-ID: <388629.r2670508175@nixpkgs.nixlore.dev>
+In-Reply-To: <388629@nixpkgs.nixlore.dev>
+References: <388629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388629#discussion_r1987038704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388629#pullrequestreview-2670508175
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/i3/i3xrocks/package.nix b/pkgs/by-name/i3/i3xrocks/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [
-> +    autoconf
-> +    automake
-> +    pkg-config
-> +    xcbutilxrm
-> +    xorg.xcbutil
-
-```suggestion
-    xcbutil
-```
-You can import `xcbutil` directly
+Changes requested.

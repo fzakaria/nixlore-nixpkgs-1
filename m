@@ -1,21 +1,27 @@
-From: "nrabulinski" <nrabulinski@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zitadel: 2.58.3 -> 2.71.1
-Date: Mon, 10 Mar 2025 16:19:35 +0000
-Message-ID: <388353.r2671554264@nixpkgs.nixlore.dev>
-In-Reply-To: <388353@nixpkgs.nixlore.dev>
-References: <388353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix various blocking haskell packages
+Date: Mon, 10 Mar 2025 16:27:18 +0000
+Message-ID: <388510.rc1987638774@nixpkgs.nixlore.dev>
+In-Reply-To: <388510.patch.84990cbb5011@nixpkgs.nixlore.dev>
+References: <388510@nixpkgs.nixlore.dev> <388510.patch.84990cbb5011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388353#pullrequestreview-2671554264
-X-GitHub-Login: nrabulinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510#discussion_r1987638774
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2736,6 +2736,18 @@ self: super: {
+> [...]
+> +  # jailbreak to allow deepseq >= 1.5
+> +  blucontrol = doJailbreak super.blucontrol;
+> +
+> +    # jailbreak to allow base >= 4.19
+> +  taskwarrior = doJailbreak super.taskwarrior;
+> +
+> +  # jailbreak to allow network >= 3.2
+> +  zre = doJailbreak super.zre;
 
-Thanks for the update! The changes LGTM, I'll also try running this on my infrastructure.
-
-Would you be willing to take over those packages? Sadly I think I'll be slowly moving away from zitadel for the stuff I host and I'd hate to leave it without a maintainer :/
-
-Reviewed-by: nrabulinski <nrabulinski@users.noreply.github.com>
+I've just uploaded a fix for this. I didn't notice it in the parent PR (sorry and thanks!). It should get fixed tomorrow so no need for jailbreak (but I don't mind reverting it myself later).

@@ -1,15 +1,19 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice{-cn}: 11.1.0.11723 -> 12.1.0.17900
-Date: Sun, 09 Mar 2025 13:32:18 +0000
-Message-ID: <353978.closed.1741527138@nixpkgs.nixlore.dev>
-In-Reply-To: <353978@nixpkgs.nixlore.dev>
-References: <353978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: init at 2.2.6
+Date: Mon, 10 Mar 2025 17:16:19 +0000
+Message-ID: <353814.c2711297709@nixpkgs.nixlore.dev>
+In-Reply-To: <353814@nixpkgs.nixlore.dev>
+References: <353814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353978
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353814#issuecomment-2711297709
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/1kn2xki45nnhmyx1rc3vrw0i0k233dip-etherpad-lite-pnpm-deps.drv':
+         specified: sha256-IdnlJmjgOMR04WwAEabepD4DWJyXii7XzS5v27Y1LHY=
+            got:    sha256-tn08KTeOx290whXyln62wPX+6vY+SqNJKHk8dfrABMA=
+```

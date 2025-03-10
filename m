@@ -1,88 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.devdocs-nvim: init at 2025-03-09
-Date: Mon, 10 Mar 2025 08:01:01 +0000
-Message-ID: <388619.patch.ef628c525f55@nixpkgs.nixlore.dev>
-In-Reply-To: <388619@nixpkgs.nixlore.dev>
-References: <388619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnpm_10: 10.6.1 -> 10.6.2
+Date: Mon, 10 Mar 2025 08:01:25 +0000
+Message-ID: <388620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388619/commits/ef628c525f55324d4cd916893fbf331f62775b7d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388620
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../applications/editors/vim/plugins/overrides.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 3 files changed, 28 insertions(+)
+https://github.com/pnpm/pnpm/releases/tag/v10.6.2
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 45a184c8ab79..4891b688757e 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -3961,6 +3961,19 @@ final: prev:
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  devdocs-nvim = buildVimPlugin {
-+    pname = "devdocs.nvim";
-+    version = "2025-03-09";
-+    src = fetchFromGitHub {
-+      owner = "maskudo";
-+      repo = "devdocs.nvim";
-+      rev = "1f39d611427af27befbf0edb3284ef0def830dd7";
-+      sha256 = "11adw0b3kg0324gvpk9kb0s9crkg1rp1pgqgr1v08sc5lix7wjc5";
-+    };
-+    meta.homepage = "https://github.com/maskudo/devdocs.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   devdocs-vim = buildVimPlugin {
-     pname = "devdocs.vim";
-     version = "2018-08-27";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index b9e563875b18..d81e1c0b39d4 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -83,6 +83,8 @@
-   cmake,
-   icu,
-   ncurses,
-+  # devdocs-nvim dependencies
-+  pandoc,
-   # Preview-nvim dependencies
-   md-tui,
-   # sved dependencies
-@@ -1012,6 +1014,18 @@ in
-     };
-   };
- 
-+  devdocs-nvim = super.devdocs-nvim.overrideAttrs {
-+    nvimSkipModule = [
-+      # Error initializing Devdocs state
-+      "devdocs.state"
-+    ];
-+    runtimeDeps = [
-+      curl
-+      jq
-+      pandoc
-+    ];
-+  };
-+
-   diagram-nvim = super.diagram-nvim.overrideAttrs {
-     dependencies = [ self.image-nvim ];
-   };
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 796c3871a759..c80d212c7b87 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -303,6 +303,7 @@ https://github.com/carlitux/deoplete-ternjs/,,
- https://github.com/lighttiger2505/deoplete-vim-lsp/,,
- https://github.com/deoplete-plugins/deoplete-zsh/,,
- https://github.com/Shougo/deoplete.nvim/,,
-+https://github.com/maskudo/devdocs.nvim/,HEAD,
- https://github.com/rhysd/devdocs.vim/,,
- https://github.com/vmchale/dhall-vim/,,
- https://github.com/onsails/diaglist.nvim/,,
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388620
+base-commit: a07fcff9487ecc2e473710157d43167fcb3ac3c3

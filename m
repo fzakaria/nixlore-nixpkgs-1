@@ -1,17 +1,26 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdbook-pdf-outline: 0.1.4 -> 0.1.6
-Date: Sun, 09 Mar 2025 22:34:46 +0000
-Message-ID: <383630.r2669542112@nixpkgs.nixlore.dev>
-In-Reply-To: <383630@nixpkgs.nixlore.dev>
-References: <383630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stremio: fix license, move to by-name, refactor, add maintainer
+Date: Mon, 10 Mar 2025 00:27:24 +0000
+Message-ID: <383674.c2709164490@nixpkgs.nixlore.dev>
+In-Reply-To: <383674@nixpkgs.nixlore.dev>
+References: <383674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383630#pullrequestreview-2669542112
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383674#issuecomment-2709164490
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: nix-julia <nix-julia@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383674`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stremio

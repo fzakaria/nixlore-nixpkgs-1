@@ -1,24 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpvScripts.youtube-chat: refactor
-Date: Mon, 10 Mar 2025 17:38:00 +0000
-Message-ID: <388473.r2671749556@nixpkgs.nixlore.dev>
-In-Reply-To: <388473@nixpkgs.nixlore.dev>
-References: <388473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix various blocking haskell packages
+Date: Mon, 10 Mar 2025 17:41:43 +0000
+Message-ID: <388510.rc1987752715@nixpkgs.nixlore.dev>
+In-Reply-To: <388510.rc1987638774@nixpkgs.nixlore.dev>
+References: <388510@nixpkgs.nixlore.dev> <388510.rc1987638774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388473#pullrequestreview-2671749556
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510#discussion_r1987752715
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Output looks suspicous. Wouldn't this conflict with other scripts? (I am not too familiar with all the machinery around mpv scripts)
-```
-./results/mpvScripts.youtube-chat-x86_64-linux/
-└── share
-    └── mpv
-        └── scripts
-            ├── LICENSE
-            ├── main.lua
-            └── README.md
-```
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2736,6 +2736,18 @@ self: super: {
+> [...]
+> +  # jailbreak to allow deepseq >= 1.5
+> +  blucontrol = doJailbreak super.blucontrol;
+> +
+> +    # jailbreak to allow base >= 4.19
+> +  taskwarrior = doJailbreak super.taskwarrior;
+> +
+> +  # jailbreak to allow network >= 3.2
+> +  zre = doJailbreak super.zre;
+
+thanks 👍 I'll drop the commit from this PR then

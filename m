@@ -1,47 +1,99 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scx.full: 1.0.9 -> 1.0.10
-Date: Mon, 10 Mar 2025 05:08:37 +0000
-Message-ID: <388603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scx.full: 1.0.9 -> 1.0.10
+Date: Mon, 10 Mar 2025 05:08:38 +0000
+Message-ID: <388603.patch.d9004b80d2bc@nixpkgs.nixlore.dev>
+In-Reply-To: <388603@nixpkgs.nixlore.dev>
+References: <388603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388603/commits/d9004b80d2bc290de7c0291a9c6ce066d9e25bf7
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sched-ext/scx/releases/tag/v1.0.10
+add upstream patches to fix issue with scx_lavd (https://github.com/sched-ext/scx/issues/1482)
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ less                                          |  0
+ pkgs/os-specific/linux/scx/default.nix        | 10 ++++++++++
+ pkgs/os-specific/linux/scx/scx_cscheds.nix    |  2 +-
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix |  2 +-
+ pkgs/os-specific/linux/scx/version.json       |  6 +++---
+ 5 files changed, 15 insertions(+), 5 deletions(-)
+ create mode 100644 less
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388603
-base-commit: 38de2211625df57967d3b2f51d9baaf20f11f03a
+diff --git a/less b/less
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/os-specific/linux/scx/default.nix b/pkgs/os-specific/linux/scx/default.nix
+index 6e645f2f210e..112c6a9edc89 100644
+--- a/pkgs/os-specific/linux/scx/default.nix
++++ b/pkgs/os-specific/linux/scx/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   callPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+ }:
+ let
+   scx-common = rec {
+@@ -16,6 +17,15 @@ let
+       inherit (versionInfo.scx) hash;
+     };
+ 
++    patches = [
++      # Remove after new release
++      (fetchpatch2 {
++        name = "fix-builds-on-debug-fs-kernels";
++        url = "https://github.com/sched-ext/scx/commit/3c09e8c8c62efd701107f4c2071211db02341d62.patch?full_index=1";
++        hash = "sha256-jLMlCKBYQKS6sf5pZy5z19iSmX9bu9rlXHmGVaxTOho=";
++      })
++    ];
++
+     meta = {
+       homepage = "https://github.com/sched-ext/scx";
+       changelog = "https://github.com/sched-ext/scx/releases/tag/v${versionInfo.scx.version}";
+diff --git a/pkgs/os-specific/linux/scx/scx_cscheds.nix b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+index 84b07682015d..78861dfd5024 100644
+--- a/pkgs/os-specific/linux/scx/scx_cscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+@@ -26,7 +26,7 @@ let
+ in
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+   pname = "scx_cscheds";
+-  inherit (scx-common) version src;
++  inherit (scx-common) version src patches;
+ 
+   # scx needs specific commits of bpftool and libbpf
+   # can be found in meson.build of scx src
+diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+index 2e4cabfb95ea..fa002ea5811b 100644
+--- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+@@ -11,7 +11,7 @@
+ }:
+ rustPlatform.buildRustPackage {
+   pname = "scx_rustscheds";
+-  inherit (scx-common) version src;
++  inherit (scx-common) version src patches;
+ 
+   useFetchCargoVendor = true;
+   inherit (scx-common.versionInfo.scx) cargoHash;
+diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
+index 91b2346e4447..3b98f94a3f40 100644
+--- a/pkgs/os-specific/linux/scx/version.json
++++ b/pkgs/os-specific/linux/scx/version.json
+@@ -1,8 +1,8 @@
+ {
+   "scx": {
+-    "version": "1.0.9",
+-    "hash": "sha256-9F6/fkNnyHa9Ud7Kcp2TvRLQE/QEt/rDFETvwiPtx8E=",
+-    "cargoHash": "sha256-0K9NyvCgS1Y/puDSFgGoZmGJ5u9E/lEcFuiBUHReC7g="
++    "version": "1.0.10",
++    "hash": "sha256-IJn3MAPEwxImHUfHV7zPNlAlHXvzOkH0S7eJDNnupf0=",
++    "cargoHash": "sha256-d0TvLhBaDgqi4/dtVgL+UOn78uaqSpdFxm4kBdVyCR4="
+   },
+   "bpftool": {
+     "rev": "183e7010387d1fc9f08051426e9a9fbd5f8d409e",

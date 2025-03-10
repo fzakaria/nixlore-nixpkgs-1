@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2025.2.1 -> 2025.2.2
-Date: Mon, 10 Mar 2025 15:44:55 +0000
-Message-ID: <386880.c2711036257@nixpkgs.nixlore.dev>
-In-Reply-To: <386880@nixpkgs.nixlore.dev>
-References: <386880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.deal: 4.24.4 -> 4.24.5
+Date: Mon, 10 Mar 2025 16:21:32 +0000
+Message-ID: <386990.c2711143280@nixpkgs.nixlore.dev>
+In-Reply-To: <386990@nixpkgs.nixlore.dev>
+References: <386990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386880#issuecomment-2711036257
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386990#issuecomment-2711143280
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No.
+Apparently it fixes a build failure that is happening on stable. In my config it fails when building boot.json.

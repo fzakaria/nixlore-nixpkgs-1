@@ -1,30 +1,30 @@
 From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.cut-cross-entropy: init at 25.3.1
-Date: Mon, 10 Mar 2025 16:13:38 +0000
-Message-ID: <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.trl: init at 0.15.2
+Date: Mon, 10 Mar 2025 16:13:39 +0000
+Message-ID: <388735.patch.b457279ba3e7@nixpkgs.nixlore.dev>
 In-Reply-To: <388735@nixpkgs.nixlore.dev>
 References: <388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735/commits/ac3441361a9d2de4b68f54c48dc1978960a3a37b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735/commits/b457279ba3e79cafe8b07a644493a2b37f50fde1
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- .../cut-cross-entropy/default.nix             | 83 +++++++++++++++++++
+ .../python-modules/trl/default.nix            | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/development/python-modules/cut-cross-entropy/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trl/default.nix
 
-diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+diff --git a/pkgs/development/python-modules/trl/default.nix b/pkgs/development/python-modules/trl/default.nix
 new file mode 100644
-index 000000000000..df404e9c508a
+index 000000000000..1c75339a5fae
 --- /dev/null
-+++ b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/development/python-modules/trl/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -35,38 +35,23 @@ index 000000000000..df404e9c508a
 +  setuptools-scm,
 +
 +  # dependencies
-+  torch,
-+  triton,
-+
-+  # optional-dependencies
 +  accelerate,
 +  datasets,
-+  fire,
-+  huggingface-hub,
-+  pandas,
-+  pytestCheckHook,
-+  pythonAtLeast,
-+  tqdm,
++  rich,
 +  transformers,
 +}:
 +
-+buildPythonPackage {
-+  pname = "cut-cross-entropy";
-+  version = "25.3.1";
++buildPythonPackage rec {
++  pname = "trl";
++  version = "0.15.2";
 +  pyproject = true;
 +
-+  # The `ml-cross-entropy` Pypi comes from a third-party.
-+  # Apple recommends installing from the repo's main branch directly
 +  src = fetchFromGitHub {
-+    owner = "apple";
-+    repo = "ml-cross-entropy";
-+    rev = "24fbe4b5dab9a6c250a014573613c1890190536c"; # no tags
-+    hash = "sha256-BVPon+T7chkpozX/IZU3KZMw1zRzlYVvF/22JWKjT2Y=";
++    owner = "huggingface";
++    repo = "trl";
++    tag = "v${version}";
++    hash = "sha256-HsSmFXFqDOWVLa6VXdPZVS9C3bjYcsliR0TwNpPiQx4=";
 +  };
-+
-+  # Python 3.13 support requires PyTorch 2.6, which is not merged into master yet
-+  # https://github.com/NixOS/nixpkgs/pull/377785
-+  disabled = pythonAtLeast "3.13";
 +
 +  build-system = [
 +    setuptools
@@ -74,50 +59,35 @@ index 000000000000..df404e9c508a
 +  ];
 +
 +  dependencies = [
-+    torch
-+    triton
++    accelerate
++    datasets
++    rich
++    transformers
 +  ];
 +
-+  optional-dependencies = {
-+    transformers = [ transformers ];
-+    all = [
-+      accelerate
-+      datasets
-+      fire
-+      huggingface-hub
-+      pandas
-+      tqdm
-+      transformers
-+    ];
-+    # `deepspeed` is not yet packaged in nixpkgs
-+    # ++ lib.optionals (!stdenv.isDarwin) [
-+    #   deepspeed
-+    # ];
-+  };
++  # Many tests require internet access.
++  doCheck = false;
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [
-+    "cut_cross_entropy"
-+  ];
++  pythonImportsCheck = [ "trl" ];
 +
 +  meta = {
-+    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
-+    homepage = "https://github.com/apple/ml-cross-entropy";
-+    license = lib.licenses.aml;
++    description = "Train transformer language models with reinforcement learning";
++    homepage = "https://github.com/huggingface/trl";
++    changelog = "https://github.com/huggingface/trl/releases/tag/v${version}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ hoh ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e1419c3fe8f7..dfce50496beb 100644
+index dfce50496beb..7bb745602db0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3042,6 +3042,8 @@ self: super: with self; {
+@@ -17667,6 +17667,8 @@ self: super: with self; {
  
-   customtkinter = callPackage ../development/python-modules/customtkinter { };
+   tritonclient = callPackage ../development/python-modules/tritonclient { };
  
-+  cut-cross-entropy = callPackage ../development/python-modules/cut-cross-entropy { };
++  trl = callPackage ../development/python-modules/trl { };
 +
-   cvelib = callPackage ../development/python-modules/cvelib { };
- 
-   cvss = callPackage ../development/python-modules/cvss { };
+   trlib = toPythonModule (
+     pkgs.trlib.override {
+       pythonSupport = true;

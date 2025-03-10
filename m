@@ -1,17 +1,17 @@
-From: "MayNoii" <MayNoii@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Sun, 09 Mar 2025 17:31:21 +0000
-Message-ID: <287923.c2708976452@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 21:17:15 +0000
+Message-ID: <287923.c2711862091@nixpkgs.nixlore.dev>
 In-Reply-To: <287923@nixpkgs.nixlore.dev>
 References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2708976452
-X-GitHub-Login: MayNoii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2711862091
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested this config, it's working great! Just a note, though, that VueTorrent has now been added to nixpkgs, so you can just point to it with `${pkgs.vuetorrent}/share/vuetorrent` instead of downloading a release zip.
+That's nice to hear. I just extended the `serverConfig` option example with your vuetorrent path. Might be useful for others. The PR is here: https://github.com/fsnkty/nixpkgs/pull/2.
 
-Also, a question - the default download directory of `/var/lib/qBittorrent/qBittorrent/downloads` has full permissions, how does one access it as a regular user? Are we recommended to add our user to the "qbittorrent" group, similar to how the Transmission module works?
+As for the permissions I think it depends on your situation. One way would indeed be to add your user to the qbittorrent group. However I think you'd still get permission denied errors as `${cfg.profileDir}/qBittorrent/` has 700 permissions. Maybe It would make more sense to make it 750?

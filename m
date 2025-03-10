@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] airbyte: init at 0.50.50
-Date: Mon, 10 Mar 2025 08:36:23 +0000
-Message-ID: <282806.rc1986823738@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 08:36:48 +0000
+Message-ID: <282806.rc1986824302@nixpkgs.nixlore.dev>
 In-Reply-To: <282806.patch.a8711733446d@nixpkgs.nixlore.dev>
 References: <282806@nixpkgs.nixlore.dev> <282806.patch.a8711733446d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282806#discussion_r1986823738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282806#discussion_r1986824302
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ai/airbyte/package.nix b/pkgs/by-name/ai/airbyte/package.nix
 > @@ -0,0 +1,92 @@
 > [...]
-> +, docker
-> +, docker-compose
-> +, testers
-> +}:
-> +
 > +stdenv.mkDerivation rec {
 > +  pname = "airbyte";
 > +  version = "v0.50.50";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "airbytehq";
+> +    repo = pname;
+> +    rev = version;
 
 ```suggestion
-  version = "0.50.50";
+    repo = "airbyte";
+    tag = "v${version}";
 ```
+#277994

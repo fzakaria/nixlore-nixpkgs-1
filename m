@@ -1,20 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] bundlerUpdateScript: format `gemset.nix` with nixfmt
-Date: Mon, 10 Mar 2025 15:39:40 +0000
-Message-ID: <388722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bundlerUpdateScript: format `gemset.nix` with nixfmt
+Date: Mon, 10 Mar 2025 15:39:41 +0000
+Message-ID: <388722.patch.1cbcf830c3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <388722@nixpkgs.nixlore.dev>
+References: <388722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388722/commits/1cbcf830c3e2e60e855aa90ee1971c0338fbe729
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #369120.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3c85958fdc1b8cdd0976902b8e386dde5844690f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388722
-base-commit: aa05e2d41a9f8a0824b8a50c5e9643b2ee84356c
+ .../development/ruby-modules/bundler-update-script/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/bundler-update-script/default.nix b/pkgs/development/ruby-modules/bundler-update-script/default.nix
+index 037aeef4a0e7..2135e42a2279 100644
+--- a/pkgs/development/ruby-modules/bundler-update-script/default.nix
++++ b/pkgs/development/ruby-modules/bundler-update-script/default.nix
+@@ -7,6 +7,7 @@
+   coreutils,
+   git,
+   nix,
++  nixfmt-rfc-style,
+ }:
+ 
+ attrPath:
+@@ -21,6 +22,7 @@ let
+         coreutils
+         git
+         nix
++        nixfmt-rfc-style
+       ]
+     }
+     set -o errexit
+@@ -39,6 +41,7 @@ let
+     export BUNDLE_FORCE_RUBY_PLATFORM=1
+     bundler lock --update
+     bundix
++    nixfmt gemset.nix
+   '';
+ in
+ [

@@ -1,47 +1,37 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "willow" <52585984+Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exodus: 24.41.6 -> 25.9.2
-Date: Mon, 10 Mar 2025 17:40:34 +0000
-Message-ID: <388764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exodus: 24.41.6 -> 25.9.2
+Date: Mon, 10 Mar 2025 17:40:35 +0000
+Message-ID: <388764.patch.5dbc718f907f@nixpkgs.nixlore.dev>
+In-Reply-To: <388764@nixpkgs.nixlore.dev>
+References: <388764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388764/commits/5dbc718f907fd98ef71c59764284fec35a4acb3d
 X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates exodus to version 25.9.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ex/exodus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388764
-base-commit: c1247e1e3d2139b6b971d96f421002250400c381
+diff --git a/pkgs/by-name/ex/exodus/package.nix b/pkgs/by-name/ex/exodus/package.nix
+index c3f467367b2d..ce356f5d15a0 100644
+--- a/pkgs/by-name/ex/exodus/package.nix
++++ b/pkgs/by-name/ex/exodus/package.nix
+@@ -28,12 +28,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "exodus";
+-  version = "24.41.6";
++  version = "25.9.2";
+ 
+   src = requireFile {
+     name = "exodus-linux-x64-${finalAttrs.version}.zip";
+     url = "https://downloads.exodus.com/releases/exodus-linux-x64-${finalAttrs.version}.zip";
+-    hash = "sha256-lUL9n3EZVe2J7uCHUSJgI2g75Sp1Y/nfBTde7VId6sA=";
++    hash = "sha256-QEspr/n4TnwpCx9lBY874+dlcMvhXiYKhyqel7ebuzg=";
+   };
+ 
+   nativeBuildInputs = [ unzip ];

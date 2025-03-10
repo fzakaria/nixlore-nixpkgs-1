@@ -1,22 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Modular services
-Date: Sun, 09 Mar 2025 23:56:17 +0000
-Message-ID: <372170.rc1986457020@nixpkgs.nixlore.dev>
-In-Reply-To: <372170.patch.1f4e47626931@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev> <372170.patch.1f4e47626931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: 1.15.1 -> 1.15.2
+Date: Mon, 10 Mar 2025 12:26:34 +0000
+Message-ID: <372545.r2670777043@nixpkgs.nixlore.dev>
+In-Reply-To: <372545@nixpkgs.nixlore.dev>
+References: <372545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r1986457020
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372545#pullrequestreview-2670777043
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
-> @@ -0,0 +1,91 @@
-> +
-> +# Modular Services {#modular-services}
-> +
-> +Status: in development. This functionality is new in NixOS 25.05, and significant changes should be expected. We'd love to hear your feedback in
+[Upstream diff](https://github.com/flatpak/xdg-desktop-portal-gtk/compare/1.15.1...1.15.2) looks okay:
 
-the PR link can be added now ✌️
+- [One less g-s-d use case](https://github.com/flatpak/xdg-desktop-portal-gtk/commit/7ffa373918369710bce886f78df487bf5ff5b6e2), should have updated the comment next to that dependency

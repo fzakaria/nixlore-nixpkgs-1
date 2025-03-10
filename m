@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelfUnstable: 0.18.0-unstable-2025-01-07 -> 0.18.0-unstable-2025-02-15
-Date: Sat, 08 Mar 2025 22:28:19 +0000
-Message-ID: <375187.merged.1741472899@nixpkgs.nixlore.dev>
-In-Reply-To: <375187@nixpkgs.nixlore.dev>
-References: <375187@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_xdg-desktop-portal:_1.18.4_=E2=86=92_1.19.2?=
+Date: Mon, 10 Mar 2025 09:39:42 +0000
+Message-ID: <375498.c2709967583@nixpkgs.nixlore.dev>
+In-Reply-To: <375498@nixpkgs.nixlore.dev>
+References: <375498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375187
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375498#issuecomment-2709967583
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2093f75939c66eb5a692db069060766635ff3ff7.
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/387894.

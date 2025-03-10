@@ -1,15 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_godot=5F4_4.3-stable_=E2=86=92_4.4-stable?=
-Date: Sun, 09 Mar 2025 23:57:38 +0000
-Message-ID: <387021.closed.1741564658@nixpkgs.nixlore.dev>
-In-Reply-To: <387021@nixpkgs.nixlore.dev>
-References: <387021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.120.0 -> 0.121.0
+Date: Mon, 10 Mar 2025 00:52:50 +0000
+Message-ID: <387020.r2669595424@nixpkgs.nixlore.dev>
+In-Reply-To: <387020@nixpkgs.nixlore.dev>
+References: <387020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387021
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387020#pullrequestreview-2669595424
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Builds and runs successfully on `aarch64-darwin`.
+
+Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>

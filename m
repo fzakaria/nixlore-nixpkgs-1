@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.8.1 -> 1.9.1
-Date: Mon, 10 Mar 2025 18:17:35 +0000
-Message-ID: <388476.c2711447668@nixpkgs.nixlore.dev>
-In-Reply-To: <388476@nixpkgs.nixlore.dev>
-References: <388476@nixpkgs.nixlore.dev>
+Subject: Re: nixos/MODULENAME: SSH Exposed to site:github.com "BEGIN OPENSSH PRIVATE KEY"
+Date: Mon, 10 Mar 2025 18:21:40 +0000
+Message-ID: <388295.c2711456625@nixpkgs.nixlore.dev>
+In-Reply-To: <388295@nixpkgs.nixlore.dev>
+References: <388295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388476#issuecomment-2711447668
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388295#issuecomment-2711456625
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.9.1 has since been released (relevant changelog [here](https://github.com/gleam-lang/gleam/blob/5ad6721d1476aa68c18d01c3b9dda25d934ffb54/CHANGELOG.md)), so I bumped the version to it, and disabled the mentioned test.
+It happens, no harm in reporting it to be safe.

@@ -1,33 +1,27 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x11iddle: drop
-Date: Mon, 10 Mar 2025 12:32:28 +0000
-Message-ID: <388568.c2710432040@nixpkgs.nixlore.dev>
-In-Reply-To: <388568@nixpkgs.nixlore.dev>
-References: <388568@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 12:33:07 +0000
+Message-ID: <388568.rc1987195285@nixpkgs.nixlore.dev>
+In-Reply-To: <388568.rc1987163478@nixpkgs.nixlore.dev>
+References: <388568@nixpkgs.nixlore.dev> <388568.rc1987163478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388568#issuecomment-2710432040
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388568#discussion_r1987195285
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/x1/x11idle/package.nix b/pkgs/by-name/x1/x11idle/package.nix
+> @@ -6,12 +6,12 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+>    version = "9.2.4";
+>    pname = "x11idle-org";
+>  
+>    src = fetchurl {
+> -    url = "https://code.orgmode.org/bzg/org-mode/raw/release_${version}/contrib/scripts/x11idle.c";
+> +    url = "https://code.orgmode.org/bzg/org-mode/raw/release_${finalAttrs.version}/contrib/scripts/x11idle.c";
+>      sha256 = "0fc5g57xd6bmghyl214gcff0ni3idv33i3gkr339kgn1mdjljv5g";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388568`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- x11idle
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- x11idle
+changing the hash causes the package to not bulid anymore

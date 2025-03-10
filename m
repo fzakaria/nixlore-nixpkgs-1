@@ -1,47 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.django_5: fix django-import-export and indirectly glitchtip
-Date: Mon, 10 Mar 2025 23:41:28 +0000
-Message-ID: <388847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.django_5: fix django-import-export and indirectly glitchtip
+Date: Mon, 10 Mar 2025 23:41:29 +0000
+Message-ID: <388847.patch.90aa2717c9eb@nixpkgs.nixlore.dev>
+In-Reply-To: <388847@nixpkgs.nixlore.dev>
+References: <388847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388847/commits/90aa2717c9eb5230e6c0410dec2e55e61b911201
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by building glitchtip
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/django/5.nix      |  6 ++++++
+ ...t-rgument-to-LogEntry-objects-log_actions.diff | 15 +++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django/Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388847
-base-commit: 449d030cc433d6f39d1c5116f812e7df74bba1c3
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index 3dcf8217e327..c79c8a7f8c34 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -72,6 +72,12 @@ buildPythonPackage rec {
+         url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
+         hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
+       })
++
++      # fix regression which breaks django-import-export
++      # https://github.com/django-import-export/django-import-export/pull/2045
++      # https://github.com/django/django/pull/19233
++      # manual backport because commit doesn't apply on stable cleanly
++      ./Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff
+     ]
+     ++ lib.optionals withGdal [
+       (replaceVars ./django_5_set_geos_gdal_lib.patch {
+diff --git a/pkgs/development/python-modules/django/Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff b/pkgs/development/python-modules/django/Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff
+new file mode 100644
+index 000000000000..6831797f1fda
+--- /dev/null
++++ b/pkgs/development/python-modules/django/Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff
+@@ -0,0 +1,15 @@
++diff --git a/django/contrib/admin/models.py b/django/contrib/admin/models.py
++index 345b8cf341..2ed78d775b 100644
++--- a/django/contrib/admin/models.py
+++++ b/django/contrib/admin/models.py
++@@ -51,7 +51,9 @@ def log_action(
++             change_message=change_message,
++         )
++ 
++-    def log_actions(self, user_id, queryset, action_flag, change_message=""):
+++    def log_actions(
+++        self, user_id, queryset, action_flag, change_message="", *, single_object=False
+++    ):
++         # RemovedInDjango60Warning.
++         if type(self).log_action != LogEntryManager.log_action:
++             warnings.warn(

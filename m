@@ -1,47 +1,24 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nilaway: 0-unstable-2024-10-10 -> 0-unstable-2025-03-07
-Date: Mon, 10 Mar 2025 20:16:35 +0000
-Message-ID: <388800.patch.1f5a39ac7b49@nixpkgs.nixlore.dev>
-In-Reply-To: <388800@nixpkgs.nixlore.dev>
-References: <388800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecc-rs: use `set` instead of `prefix` in wrapper
+Date: Mon, 10 Mar 2025 20:19:04 +0000
+Message-ID: <388749.c2711728009@nixpkgs.nixlore.dev>
+In-Reply-To: <388749@nixpkgs.nixlore.dev>
+References: <388749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388800/commits/1f5a39ac7b49182ef8db9496db43ab973b0f9a3a
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388749#issuecomment-2711728009
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes build after the Go 1.24 upgrade in staging-next: https://hydra.nixos.org/build/291836003/log/tail
----
- pkgs/by-name/ni/nilaway/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> > > [4156c9d](https://github.com/NixOS/nixpkgs/commit/4156c9df4c89ae1e37df128c072276f97c92293f) breaks user's ability to modify the `EUNOMIA_HOME` and otherwise is no different from the current behaviour
+> > 
+> > 
+> > `--prefix` allows override by outer environment, I think that might be the reason it behaves differently in your local environment before.
+> 
+> `EUNOMIA_HOME` is expected to be a path and not `:`-separated array of paths
 
-diff --git a/pkgs/by-name/ni/nilaway/package.nix b/pkgs/by-name/ni/nilaway/package.nix
-index 4a899e7ef690..f333cb03e103 100644
---- a/pkgs/by-name/ni/nilaway/package.nix
-+++ b/pkgs/by-name/ni/nilaway/package.nix
-@@ -4,18 +4,18 @@
-   fetchFromGitHub,
- }:
- 
--buildGoModule rec {
-+buildGoModule {
-   pname = "nilaway";
--  version = "0-unstable-2024-10-10";
-+  version = "0-unstable-2025-03-07";
- 
-   src = fetchFromGitHub {
-     owner = "uber-go";
-     repo = "nilaway";
--    rev = "ba14292918d814eeaea4de62da2ad0daae92f8b0";
--    hash = "sha256-HAfuhGxmnMJvkz2vxBZ5kWsgSIw5KKlZp36HCLfCRxo=";
-+    rev = "19305c7c699bd0d370acd26d6769df1d7af8fb29";
-+    hash = "sha256-99L9dF76vZbh1NdXtKu5Bcnnca94Roybm3q18SDmZAk=";
-   };
- 
--  vendorHash = "sha256-5qaEvQoK5S0svqzFAbJb8wy8yApyRpz4QE8sOhcjdaA=";
-+  vendorHash = "sha256-pthCLpy5pISKwdmeaJxPq8BxJLUwLwS2/hGMBt6/O4I=";
- 
-   subPackages = [ "cmd/nilaway" ];
-   excludedPackages = [ "tools" ];
+Yeah I know (I wrote this part of home-finding code).
+
+I believe this is how it works, from [nixpkgs practice](https://github.com/NixOS/nixpkgs/blob/b7f73db2b5de1b189f968d63c8fe9efc1d49a598/pkgs/by-name/st/sticky/package.nix#L60) and [impl](https://github.com/NixOS/nixpkgs/blob/b7f73db2b5de1b189f968d63c8fe9efc1d49a598/pkgs/build-support/setup-hooks/make-wrapper.sh#L30)

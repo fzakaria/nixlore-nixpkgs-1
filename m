@@ -1,27 +1,47 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copilot-language-server: refactor to use GitHub release
-Date: Mon, 10 Mar 2025 00:06:50 +0000
-Message-ID: <388201.c2709148270@nixpkgs.nixlore.dev>
-In-Reply-To: <388201@nixpkgs.nixlore.dev>
-References: <388201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logdy: 0.13.1 -> 0.16.0
+Date: Mon, 10 Mar 2025 00:08:45 +0000
+Message-ID: <388263.c2709149636@nixpkgs.nixlore.dev>
+In-Reply-To: <388263@nixpkgs.nixlore.dev>
+References: <388263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388201#issuecomment-2709148270
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388263#issuecomment-2709149636
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fails on `aarch64-linux` with:
-> 
-> ```
-> Running phase: installPhase
-> install: cannot stat 'linux-arm64/copilot-language-server': No such file or directory
-> ```
-> 
-> Are you sure it is available for this platform?
+## `nixpkgs-review` result
 
-You are right! They enabled Linux arm64 builds with `1.277.0`.
-![image](https://github.com/user-attachments/assets/305c37ab-ccb2-4fae-9b9c-2da0da91e871)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Bumping to the newest version would fix this. Should this be done in a separate commit, or can it be done in the same commit as the refactor?
+Command: `nixpkgs-review pr 388263`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- logdy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- logdy
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- logdy
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- logdy

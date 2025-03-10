@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.deal: 4.24.4 -> 4.24.5
-Date: Mon, 10 Mar 2025 16:21:35 +0000
-Message-ID: <388738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.deal: 4.24.4 -> 4.24.5
+Date: Mon, 10 Mar 2025 16:21:36 +0000
+Message-ID: <388738.patch.92fefbf27772@nixpkgs.nixlore.dev>
+In-Reply-To: <388738@nixpkgs.nixlore.dev>
+References: <388738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388738/commits/92fefbf27772239ae3ed398c915b12fc11dd9f94
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #386990.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+(cherry picked from commit c1f0ad5b9566f482996ac375301d15157ea3498b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/388738
-base-commit: 75169302536e64e6089cffeaa49a5960f64a0a98
+ pkgs/development/python-modules/deal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
+index 6c2bd4f16f81..7a28b3d54eef 100644
+--- a/pkgs/development/python-modules/deal/default.nix
++++ b/pkgs/development/python-modules/deal/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "deal";
+-  version = "4.24.4";
++  version = "4.24.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "life4";
+     repo = "deal";
+     tag = version;
+-    hash = "sha256-4orpoYfPGSvquhg9w63uUe8QbBa2RUpxaEJ9uy28+fU=";
++    hash = "sha256-oSvLi+9JYnwilJa63MuGb2iir2Mjr3UewzpPLCtOVzs=";
+   };
+ 
+   postPatch = ''

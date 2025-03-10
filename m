@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 4.3.4 -> 4.3.5, some polishing for the module
-Date: Mon, 10 Mar 2025 16:57:50 +0000
-Message-ID: <388690.r2671656590@nixpkgs.nixlore.dev>
-In-Reply-To: <388690@nixpkgs.nixlore.dev>
-References: <388690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macopix: 1.7.4 -> 3.4.0, move to by-name/
+Date: Mon, 10 Mar 2025 16:57:56 +0000
+Message-ID: <388566.r2671656924@nixpkgs.nixlore.dev>
+In-Reply-To: <388566@nixpkgs.nixlore.dev>
+References: <388566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388690#pullrequestreview-2671656590
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388566#pullrequestreview-2671656924
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-How did you determine the unnecessary systemd dependencies?
+Builds and runs. Approved
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: polygon <polygon@users.noreply.github.com>

@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxr-loader: 1.1.43 -> 1.1.46
-Date: Mon, 10 Mar 2025 08:11:32 +0000
-Message-ID: <379744.c2709743346@nixpkgs.nixlore.dev>
-In-Reply-To: <379744@nixpkgs.nixlore.dev>
-References: <379744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.224.0 -> 1.224.1
+Date: Mon, 10 Mar 2025 17:56:09 +0000
+Message-ID: <379662.closed.1741629369@nixpkgs.nixlore.dev>
+In-Reply-To: <379662@nixpkgs.nixlore.dev>
+References: <379662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379744#issuecomment-2709743346
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379662
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-379744-to-release-24.11 origin/release-24.11
-cd .worktree/backport-379744-to-release-24.11
-git switch --create backport-379744-to-release-24.11
-git cherry-pick -x 7241426dffe09f9fa1ea68d3501b8d9588e776ce
-```
+Closed without merging.

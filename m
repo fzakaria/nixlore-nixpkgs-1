@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-jdaddy: init at 2022-03-26
-Date: Mon, 10 Mar 2025 12:30:57 +0000
-Message-ID: <388671.c2710427671@nixpkgs.nixlore.dev>
-In-Reply-To: <388671@nixpkgs.nixlore.dev>
-References: <388671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11iddle: drop
+Date: Mon, 10 Mar 2025 12:31:07 +0000
+Message-ID: <388568.r2670737436@nixpkgs.nixlore.dev>
+In-Reply-To: <388568@nixpkgs.nixlore.dev>
+References: <388568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388671#issuecomment-2710427671
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388568#pullrequestreview-2670737436
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388671 --package vimPlugins.vim-jdaddy`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.vim-jdaddy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.vim-jdaddy
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.vim-jdaddy
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.vim-jdaddy
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>

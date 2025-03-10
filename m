@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: make version and source overridable
-Date: Mon, 10 Mar 2025 15:41:08 +0000
-Message-ID: <388715.c2711024212@nixpkgs.nixlore.dev>
-In-Reply-To: <388715@nixpkgs.nixlore.dev>
-References: <388715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriametrics: 1.112.0 -> 1.113.0
+Date: Mon, 10 Mar 2025 15:41:20 +0000
+Message-ID: <388714.c2711024909@nixpkgs.nixlore.dev>
+In-Reply-To: <388714@nixpkgs.nixlore.dev>
+References: <388714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388715#issuecomment-2711024212
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388714#issuecomment-2711024909
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-People can just use `overrideAttrs`, no?
+staging-next (in which the go bump is part of) will be ready quite soon, so I'd suggest to just wait for that

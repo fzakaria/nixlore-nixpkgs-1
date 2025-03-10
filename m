@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikitax44" <nikitax44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-bit: 3.2.6 -> 3.2.8
-Date: Mon, 10 Mar 2025 19:15:24 +0000
-Message-ID: <388786.patch.7b91946f37b2@nixpkgs.nixlore.dev>
-In-Reply-To: <388786@nixpkgs.nixlore.dev>
-References: <388786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecc-rs: use `set` instead of `prefix` in wrapper
+Date: Mon, 10 Mar 2025 19:16:06 +0000
+Message-ID: <388749.c2711589557@nixpkgs.nixlore.dev>
+In-Reply-To: <388749@nixpkgs.nixlore.dev>
+References: <388749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388786/commits/7b91946f37b28f60229823e9a1ffcf9c56e14eb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388749#issuecomment-2711589557
+X-GitHub-Login: nikitax44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluent-bit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> but if I remove the `-i` flag, the issue in #388518 arises again
 
-diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
-index 851a6ca46868..48ffdd8618a0 100644
---- a/pkgs/by-name/fl/fluent-bit/package.nix
-+++ b/pkgs/by-name/fl/fluent-bit/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fluent-bit";
--  version = "3.2.6";
-+  version = "3.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "fluent";
-     repo = "fluent-bit";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-S0sb954n17z+zrVNkYd6yiV01aNbOLJLOV+34PRkSXQ=";
-+    hash = "sha256-E+y8lZ5fgJORFkig6aSVMYGk0US1b4xwjO9qnGu4R/Y=";
-   };
- 
-   # optional only to avoid linux rebuild
+the `clang-wrapped` reads the `NIX_HARDENING_ENABLE` env var (`env -u NIX_HARDENING_ENABLE ./result/bin/ecc-rs a.bpf.c` works fine). It either should be unset by the `wrapProgram` or the `clang-unwrapped` should be used instead.

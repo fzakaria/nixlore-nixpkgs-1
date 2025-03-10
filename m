@@ -1,15 +1,79 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: 6.12 -> 6.13
-Date: Sun, 09 Mar 2025 23:04:33 +0000
-Message-ID: <388043.merged.1741561473@nixpkgs.nixlore.dev>
-In-Reply-To: <388043@nixpkgs.nixlore.dev>
-References: <388043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lze: 0.8.0 -> 0.8.1
+Date: Mon, 10 Mar 2025 03:35:10 +0000
+Message-ID: <388044.c2709346098@nixpkgs.nixlore.dev>
+In-Reply-To: <388044@nixpkgs.nixlore.dev>
+References: <388044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388043
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388044#issuecomment-2709346098
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4b629d08c7b4cd23076cb2e975479f6c30fd172.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388044`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- lua51Packages.lze
+- lua51Packages.lzextras
+- luaPackages.lze (lua52Packages.lze)
+- lua53Packages.lze
+- lua54Packages.lze
+- luajitPackages.lze
+- luajitPackages.lzextras
+- vimPlugins.lze
+- vimPlugins.lzextras
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- lua51Packages.lze
+- lua51Packages.lzextras
+- luaPackages.lze (lua52Packages.lze)
+- lua53Packages.lze
+- lua54Packages.lze
+- luajitPackages.lze
+- luajitPackages.lzextras
+- vimPlugins.lze
+- vimPlugins.lzextras
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- lua51Packages.lze
+- lua51Packages.lzextras
+- luaPackages.lze (lua52Packages.lze)
+- lua53Packages.lze
+- lua54Packages.lze
+- luajitPackages.lze
+- luajitPackages.lzextras
+- vimPlugins.lze
+- vimPlugins.lzextras
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- lua51Packages.lze
+- lua51Packages.lzextras
+- luaPackages.lze (lua52Packages.lze)
+- lua53Packages.lze
+- lua54Packages.lze
+- luajitPackages.lze
+- luajitPackages.lzextras
+- vimPlugins.lze
+- vimPlugins.lzextras

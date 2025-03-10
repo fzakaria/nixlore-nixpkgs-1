@@ -1,29 +1,28 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] zoho-mail: init at 1.6.5
-Date: Mon, 10 Mar 2025 17:31:40 +0000
-Message-ID: <381390.rc1987738421@nixpkgs.nixlore.dev>
-In-Reply-To: <381390.patch.919dbe19f4f3@nixpkgs.nixlore.dev>
-References: <381390@nixpkgs.nixlore.dev> <381390.patch.919dbe19f4f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/opendkim: Add selector in multi domain
+Date: Mon, 10 Mar 2025 17:43:09 +0000
+Message-ID: <381432.rc1987754636@nixpkgs.nixlore.dev>
+In-Reply-To: <381432.rc1983363500@nixpkgs.nixlore.dev>
+References: <381432@nixpkgs.nixlore.dev> <381432.rc1983363500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381390#discussion_r1987738421
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381432#discussion_r1987754636
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zoho-mail/package.nix b/pkgs/by-name/zo/zoho-mail/package.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
+> @@ -9,28 +9,57 @@ let
 > [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "zoho-mail";
-> +  version = "1.6.5";
-> +
-> +  src = fetchurl {
-> +    url = "https://downloads.zohocdn.com/zmail-desktop/linux/zoho-mail-desktop-lite-installer-x64-v${version}.deb";
-> +    hash = "sha256-03jahxpn4lf7i8923v2wr3zahp7cw1s0l9ikivxbfxgighyabpa6";
+> +        "${cfg.keyPath}/${cfg.selector}.private"
+> +        "-s"
+> +        cfg.selector
+> +      ]
+> +      ++ lib.optionals (cfg.configFile != null) [
+> +        "-x"
+> +        cfg.configFile
+> +      ];
 
-```suggestion
-    hash = "sha256-Rt2lPHzxdbf6jjMmCnTg7Fyo/shc7CESisdRYm+HSg4=";
-```
+Hence my first modification. 
+As many not modified this part otherwise.

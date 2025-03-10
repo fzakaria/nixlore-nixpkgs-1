@@ -1,15 +1,67 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evremap: Only supports keys with fully alphabetic names
-Date: Mon, 10 Mar 2025 13:13:42 +0000
-Message-ID: <387975.c2710560210@nixpkgs.nixlore.dev>
-In-Reply-To: <387975@nixpkgs.nixlore.dev>
-References: <387975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lzextras: 0.2.1 -> 0.2.5
+Date: Mon, 10 Mar 2025 13:15:37 +0000
+Message-ID: <387832.c2710565626@nixpkgs.nixlore.dev>
+In-Reply-To: <387832@nixpkgs.nixlore.dev>
+References: <387832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387975#issuecomment-2710560210
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387832#issuecomment-2710565626
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for pointing this out. I'll generalize the regex and get a PR opened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387832`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.lzextras
+- luaPackages.lzextras (lua52Packages.lzextras)
+- lua53Packages.lzextras
+- lua54Packages.lzextras
+- luajitPackages.lzextras
+- vimPlugins.lzextras

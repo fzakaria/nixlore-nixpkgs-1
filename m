@@ -1,17 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] xdg-desktop-portal: 1.18.4 -> 1.20.0
-Date: Mon, 10 Mar 2025 12:35:20 +0000
-Message-ID: <387894.r2670789455@nixpkgs.nixlore.dev>
-In-Reply-To: <387894@nixpkgs.nixlore.dev>
-References: <387894@nixpkgs.nixlore.dev>
+Subject: Re: Evremap: Only supports keys with fully alphabetic names
+Date: Mon, 10 Mar 2025 12:38:51 +0000
+Message-ID: <387975.c2710448842@nixpkgs.nixlore.dev>
+In-Reply-To: <387975@nixpkgs.nixlore.dev>
+References: <387975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387894#pullrequestreview-2670789455
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387975#issuecomment-2710448842
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skimmed https://github.com/flatpak/xdg-desktop-portal/compare/1.19.1...1.19.2, only noticed one minor thing.
+It should be upper, digit, or underscore.
 
-That leaves https://github.com/flatpak/xdg-desktop-portal/compare/1.18.4...1.19.1
+https://github.com/ndesh26/evdev-rs/blob/8c0628511f537060d9602fb08bc62db446ffcc73/src/enums.rs#L319
+
+That list also has entries starting with BTN, not just KEY.

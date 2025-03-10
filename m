@@ -1,18 +1,16 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.vim-jdaddy: init at 2022-03-26
-Date: Mon, 10 Mar 2025 12:30:44 +0000
-Message-ID: <388671.r2670787248@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 12:30:57 +0000
+Message-ID: <388671.c2710427671@nixpkgs.nixlore.dev>
 In-Reply-To: <388671@nixpkgs.nixlore.dev>
 References: <388671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388671#pullrequestreview-2670787248
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388671#issuecomment-2710427671
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
@@ -47,5 +45,3 @@ Command: `nixpkgs-review pr 388671 --package vimPlugins.vim-jdaddy`
   :white_check_mark: 1 package built:
 
 - vimPlugins.vim-jdaddy
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

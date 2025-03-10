@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minify-html: init at 0.15.0
-Date: Mon, 10 Mar 2025 17:39:49 +0000
-Message-ID: <388756.c2711357038@nixpkgs.nixlore.dev>
-In-Reply-To: <388756@nixpkgs.nixlore.dev>
-References: <388756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komac: 2.10.1 -> 2.11.0
+Date: Mon, 10 Mar 2025 17:40:16 +0000
+Message-ID: <388758.c2711358138@nixpkgs.nixlore.dev>
+In-Reply-To: <388758@nixpkgs.nixlore.dev>
+References: <388758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388756#issuecomment-2711357038
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388758#issuecomment-2711358138
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 388756`
+Command: `nixpkgs-review pr 388758`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.minify-html
-- python312Packages.minify-html.dist
-- python313Packages.minify-html
-- python313Packages.minify-html.dist
+- komac
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.minify-html
-- python312Packages.minify-html.dist
-- python313Packages.minify-html
-- python313Packages.minify-html.dist
+- komac
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.minify-html
-- python312Packages.minify-html.dist
-- python313Packages.minify-html
-- python313Packages.minify-html.dist
+- komac
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.minify-html
-- python312Packages.minify-html.dist
-- python313Packages.minify-html
-- python313Packages.minify-html.dist
+- komac

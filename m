@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nixos/tests/botamusique: migrate to runTest
-Date: Mon, 10 Mar 2025 19:34:52 +0000
-Message-ID: <388795.patch.c249dcf2f3f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/tests/babeld: migrate to runTest
+Date: Mon, 10 Mar 2025 19:34:53 +0000
+Message-ID: <388795.patch.9b7b22afa112@nixpkgs.nixlore.dev>
 In-Reply-To: <388795@nixpkgs.nixlore.dev>
 References: <388795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388795/commits/c249dcf2f3f88308c7e3ec621ea1efa954da76f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388795/commits/9b7b22afa112499fa239881f6951541d6ff0b2b6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,128 +14,420 @@ Content-Transfer-Encoding: 8bit
 
 Part of #386873
 ---
- nixos/tests/all-tests.nix   |  2 +-
- nixos/tests/botamusique.nix | 94 +++++++++++++++++++------------------
- 2 files changed, 49 insertions(+), 47 deletions(-)
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/babeld.nix    | 369 +++++++++++++++++++-------------------
+ 2 files changed, 186 insertions(+), 185 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index fc7ea0a75ae7..11890b415347 100644
+index 11890b415347..6d4086f2b2ee 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -212,7 +212,7 @@ in {
-   boot-stage2 = handleTest ./boot-stage2.nix {};
-   borgbackup = handleTest ./borgbackup.nix {};
-   borgmatic = handleTest ./borgmatic.nix {};
--  botamusique = handleTest ./botamusique.nix {};
-+  botamusique = runTest ./botamusique.nix;
-   bpf = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bpf.nix {};
-   bpftune = handleTest ./bpftune.nix {};
-   breitbandmessung = handleTest ./breitbandmessung.nix {};
-diff --git a/nixos/tests/botamusique.nix b/nixos/tests/botamusique.nix
-index c87224d52a94..30a005aa49f9 100644
---- a/nixos/tests/botamusique.nix
-+++ b/nixos/tests/botamusique.nix
-@@ -1,55 +1,57 @@
+@@ -190,7 +190,7 @@ in {
+   avahi = handleTest ./avahi.nix {};
+   avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
+   ayatana-indicators = runTest ./ayatana-indicators.nix;
+-  babeld = handleTest ./babeld.nix {};
++  babeld = runTest ./babeld.nix;
+   bazarr = handleTest ./bazarr.nix {};
+   bcachefs = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bcachefs.nix {};
+   beanstalkd = handleTest ./beanstalkd.nix {};
+diff --git a/nixos/tests/babeld.nix b/nixos/tests/babeld.nix
+index 8b2ee35370a2..4f536de2a7a5 100644
+--- a/nixos/tests/babeld.nix
++++ b/nixos/tests/babeld.nix
+@@ -1,210 +1,211 @@
 -import ./make-test-python.nix (
 -  { pkgs, lib, ... }:
--
 -  {
--    name = "botamusique";
--    meta.maintainers = with lib.maintainers; [ hexa ];
+-    name = "babeld";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ hexa ];
+-    };
 -
 -    nodes = {
--      machine =
--        { config, ... }:
+-      client =
+-        { pkgs, lib, ... }:
 -        {
--          networking.extraHosts = ''
--            127.0.0.1 all.api.radio-browser.info
--          '';
+-          virtualisation.vlans = [ 10 ];
 -
--          services.murmur = {
--            enable = true;
--            registerName = "NixOS tests";
--          };
+-          networking = {
+-            useDHCP = false;
+-            interfaces."eth1" = {
+-              ipv4.addresses = lib.mkForce [
+-                {
+-                  address = "192.168.10.2";
+-                  prefixLength = 24;
+-                }
+-              ];
+-              ipv4.routes = lib.mkForce [
+-                {
+-                  address = "0.0.0.0";
+-                  prefixLength = 0;
+-                  via = "192.168.10.1";
+-                }
+-              ];
+-              ipv6.addresses = lib.mkForce [
+-                {
+-                  address = "2001:db8:10::2";
+-                  prefixLength = 64;
+-                }
+-              ];
+-              ipv6.routes = lib.mkForce [
+-                {
+-                  address = "::";
+-                  prefixLength = 0;
+-                  via = "2001:db8:10::1";
+-                }
+-              ];
+-            };
 +{
 +  pkgs,
-+  lib,
 +  ...
 +}:
-+
 +{
-+  name = "botamusique";
-+  meta.maintainers = with lib.maintainers; [ hexa ];
++  name = "babeld";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ hexa ];
++  };
 +
 +  nodes = {
-+    machine =
-+      { config, ... }:
++    client =
++      { lib, ... }:
 +      {
-+        networking.extraHosts = ''
-+          127.0.0.1 all.api.radio-browser.info
-+        '';
++        virtualisation.vlans = [ 10 ];
 +
-+        services.murmur = {
-+          enable = true;
-+          registerName = "NixOS tests";
-+        };
- 
--          services.botamusique = {
--            enable = true;
--            settings = {
--              server = {
--                channel = "NixOS tests";
--              };
--              bot = {
--                version = false;
--                auto_check_update = false;
--              };
-+        services.botamusique = {
-+          enable = true;
-+          settings = {
-+            server = {
-+              channel = "NixOS tests";
-+            };
-+            bot = {
-+              version = false;
-+              auto_check_update = false;
-             };
++        networking = {
++          useDHCP = false;
++          interfaces."eth1" = {
++            ipv4.addresses = lib.mkForce [
++              {
++                address = "192.168.10.2";
++                prefixLength = 24;
++              }
++            ];
++            ipv4.routes = lib.mkForce [
++              {
++                address = "0.0.0.0";
++                prefixLength = 0;
++                via = "192.168.10.1";
++              }
++            ];
++            ipv6.addresses = lib.mkForce [
++              {
++                address = "2001:db8:10::2";
++                prefixLength = 64;
++              }
++            ];
++            ipv6.routes = lib.mkForce [
++              {
++                address = "::";
++                prefixLength = 0;
++                via = "2001:db8:10::1";
++              }
++            ];
            };
          };
--    };
 +      };
-+  };
++
++    local_router =
++      { lib, ... }:
++      {
++        virtualisation.vlans = [
++          10
++          20
++        ];
++
++        networking = {
++          useDHCP = false;
++          firewall.enable = false;
++
++          interfaces."eth1" = {
++            ipv4.addresses = lib.mkForce [
++              {
++                address = "192.168.10.1";
++                prefixLength = 24;
++              }
++            ];
++            ipv6.addresses = lib.mkForce [
++              {
++                address = "2001:db8:10::1";
++                prefixLength = 64;
++              }
++            ];
++          };
+ 
+-      local_router =
+-        { pkgs, lib, ... }:
+-        {
+-          virtualisation.vlans = [
+-            10
+-            20
+-          ];
+-
+-          networking = {
+-            useDHCP = false;
+-            firewall.enable = false;
+-
+-            interfaces."eth1" = {
+-              ipv4.addresses = lib.mkForce [
+-                {
+-                  address = "192.168.10.1";
+-                  prefixLength = 24;
+-                }
+-              ];
+-              ipv6.addresses = lib.mkForce [
+-                {
+-                  address = "2001:db8:10::1";
+-                  prefixLength = 64;
+-                }
+-              ];
+-            };
+-
+-            interfaces."eth2" = {
+-              ipv4.addresses = lib.mkForce [
+-                {
+-                  address = "192.168.20.1";
+-                  prefixLength = 24;
+-                }
+-              ];
+-              ipv6.addresses = lib.mkForce [
+-                {
+-                  address = "2001:db8:20::1";
+-                  prefixLength = 64;
+-                }
+-              ];
+-            };
++          interfaces."eth2" = {
++            ipv4.addresses = lib.mkForce [
++              {
++                address = "192.168.20.1";
++                prefixLength = 24;
++              }
++            ];
++            ipv6.addresses = lib.mkForce [
++              {
++                address = "2001:db8:20::1";
++                prefixLength = 64;
++              }
++            ];
+           };
++        };
+ 
+-          services.babeld = {
+-            enable = true;
+-            interfaces.eth2 = {
+-              hello-interval = 1;
+-              type = "wired";
+-            };
+-            extraConfig = ''
+-              local-port-readwrite 33123
++        services.babeld = {
++          enable = true;
++          interfaces.eth2 = {
++            hello-interval = 1;
++            type = "wired";
++          };
++          extraConfig = ''
++            local-port-readwrite 33123
+ 
+-              import-table 254 # main
+-              export-table 254 # main
++            import-table 254 # main
++            export-table 254 # main
+ 
+-              in ip 192.168.10.0/24 deny
+-              in ip 192.168.20.0/24 deny
+-              in ip 2001:db8:10::/64 deny
+-              in ip 2001:db8:20::/64 deny
++            in ip 192.168.10.0/24 deny
++            in ip 192.168.20.0/24 deny
++            in ip 2001:db8:10::/64 deny
++            in ip 2001:db8:20::/64 deny
+ 
+-              in ip 192.168.30.0/24 allow
+-              in ip 2001:db8:30::/64 allow
++            in ip 192.168.30.0/24 allow
++            in ip 2001:db8:30::/64 allow
+ 
+-              in deny
++            in deny
+ 
+-              redistribute local proto 2
+-              redistribute local deny
+-            '';
+-          };
++            redistribute local proto 2
++            redistribute local deny
++          '';
+         };
+-      remote_router =
+-        { pkgs, lib, ... }:
+-        {
+-          virtualisation.vlans = [
+-            20
+-            30
+-          ];
+-
+-          networking = {
+-            useDHCP = false;
+-            firewall.enable = false;
+-
+-            interfaces."eth1" = {
+-              ipv4.addresses = lib.mkForce [
+-                {
+-                  address = "192.168.20.2";
+-                  prefixLength = 24;
+-                }
+-              ];
+-              ipv6.addresses = lib.mkForce [
+-                {
+-                  address = "2001:db8:20::2";
+-                  prefixLength = 64;
+-                }
+-              ];
+-            };
+-
+-            interfaces."eth2" = {
+-              ipv4.addresses = lib.mkForce [
+-                {
+-                  address = "192.168.30.1";
+-                  prefixLength = 24;
+-                }
+-              ];
+-              ipv6.addresses = lib.mkForce [
+-                {
+-                  address = "2001:db8:30::1";
+-                  prefixLength = 64;
+-                }
+-              ];
+-            };
++      };
++    remote_router =
++      { lib, ... }:
++      {
++        virtualisation.vlans = [
++          20
++          30
++        ];
++
++        networking = {
++          useDHCP = false;
++          firewall.enable = false;
++
++          interfaces."eth1" = {
++            ipv4.addresses = lib.mkForce [
++              {
++                address = "192.168.20.2";
++                prefixLength = 24;
++              }
++            ];
++            ipv6.addresses = lib.mkForce [
++              {
++                address = "2001:db8:20::2";
++                prefixLength = 64;
++              }
++            ];
+           };
+ 
+-          services.babeld = {
+-            enable = true;
+-            interfaces.eth1 = {
+-              hello-interval = 1;
+-              type = "wired";
+-            };
+-            extraConfig = ''
+-              local-port-readwrite 33123
++          interfaces."eth2" = {
++            ipv4.addresses = lib.mkForce [
++              {
++                address = "192.168.30.1";
++                prefixLength = 24;
++              }
++            ];
++            ipv6.addresses = lib.mkForce [
++              {
++                address = "2001:db8:30::1";
++                prefixLength = 64;
++              }
++            ];
++          };
++        };
+ 
+-              import-table 254 # main
+-              export-table 254 # main
++        services.babeld = {
++          enable = true;
++          interfaces.eth1 = {
++            hello-interval = 1;
++            type = "wired";
++          };
++          extraConfig = ''
++            local-port-readwrite 33123
+ 
+-              in ip 192.168.20.0/24 deny
+-              in ip 192.168.30.0/24 deny
+-              in ip 2001:db8:20::/64 deny
+-              in ip 2001:db8:30::/64 deny
++            import-table 254 # main
++            export-table 254 # main
+ 
+-              in ip 192.168.10.0/24 allow
+-              in ip 2001:db8:10::/64 allow
++            in ip 192.168.20.0/24 deny
++            in ip 192.168.30.0/24 deny
++            in ip 2001:db8:20::/64 deny
++            in ip 2001:db8:30::/64 deny
+ 
+-              in deny
++            in ip 192.168.10.0/24 allow
++            in ip 2001:db8:10::/64 allow
+ 
+-              redistribute local proto 2
+-              redistribute local deny
+-            '';
+-          };
++            in deny
+ 
++            redistribute local proto 2
++            redistribute local deny
++          '';
+         };
+-    };
  
 -    testScript = ''
 -      start_all()
++      };
++  };
++
 +  testScript = ''
 +    start_all()
  
--      machine.wait_for_unit("murmur.service")
--      machine.wait_for_unit("botamusique.service")
-+    machine.wait_for_unit("murmur.service")
-+    machine.wait_for_unit("botamusique.service")
+-      local_router.wait_for_unit("babeld.service")
+-      remote_router.wait_for_unit("babeld.service")
++    local_router.wait_for_unit("babeld.service")
++    remote_router.wait_for_unit("babeld.service")
  
--      machine.sleep(10)
-+    machine.sleep(10)
+-      local_router.wait_until_succeeds("ip route get 192.168.30.1")
+-      local_router.wait_until_succeeds("ip route get 2001:db8:30::1")
++    local_router.wait_until_succeeds("ip route get 192.168.30.1")
++    local_router.wait_until_succeeds("ip route get 2001:db8:30::1")
  
--      machine.wait_until_succeeds(
--          "journalctl -u murmur.service -e | grep -q '<1:botamusique(-1)> Authenticated'"
--      )
-+    machine.wait_until_succeeds(
-+        "journalctl -u murmur.service -e | grep -q '<1:botamusique(-1)> Authenticated'"
-+    )
+-      remote_router.wait_until_succeeds("ip route get 192.168.10.1")
+-      remote_router.wait_until_succeeds("ip route get 2001:db8:10::1")
++    remote_router.wait_until_succeeds("ip route get 192.168.10.1")
++    remote_router.wait_until_succeeds("ip route get 2001:db8:10::1")
  
--      with subtest("Check systemd hardening"):
--          output = machine.execute("systemctl show botamusique.service")[1]
--          machine.log(output)
--          output = machine.execute("systemd-analyze security botamusique.service")[1]
--          machine.log(output)
+-      client.succeed("ping -c1 192.168.30.1")
+-      client.succeed("ping -c1 2001:db8:30::1")
++    client.succeed("ping -c1 192.168.30.1")
++    client.succeed("ping -c1 2001:db8:30::1")
+ 
+-      remote_router.succeed("ping -c1 192.168.10.2")
+-      remote_router.succeed("ping -c1 2001:db8:10::2")
 -    '';
 -  }
 -)
-+    with subtest("Check systemd hardening"):
-+        output = machine.execute("systemctl show botamusique.service")[1]
-+        machine.log(output)
-+        output = machine.execute("systemd-analyze security botamusique.service")[1]
-+        machine.log(output)
++    remote_router.succeed("ping -c1 192.168.10.2")
++    remote_router.succeed("ping -c1 2001:db8:10::2")
 +  '';
 +}

@@ -1,19 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make nix.settings.system-features default mergeable again
-Date: Mon, 10 Mar 2025 12:10:48 +0000
-Message-ID: <383052.c2710375322@nixpkgs.nixlore.dev>
-In-Reply-To: <383052@nixpkgs.nixlore.dev>
-References: <383052@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_signal-desktop(aarch64-linux)_7.36.0_?= =?utf-8?q?=E2=86=92_7.42.0?=
+Date: Mon, 10 Mar 2025 16:32:40 +0000
+Message-ID: <382881.c2711175766@nixpkgs.nixlore.dev>
+In-Reply-To: <382881@nixpkgs.nixlore.dev>
+References: <382881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383052#issuecomment-2710375322
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382881#issuecomment-2711175766
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > All this seems to be a workaround because of limitations with lists. There should probably be an attrset of features, with enable/disable flags for each.
-> 
-> Feels like this should be a different pull request. It would also need to handle lists as well for backwards compatibility.
+I've managed to package it "from source" here: #388586. It's still using prebuilt binaries for some dependencies, just like the official builder, but it should be possible to package them separately.
 
-Also unsure if the freeform type of nixos actually let's us do this easily.
+It's my first electron package so there's likely room for improvement ~and I haven't patched out the Apple emojis yet,~ but other than that it seems to be usable - I've been using it since yesterday with my primary account and haven't noticed any issues.
+
+(For Asahi Linux users: this version uses electron from nixpkgs instead of the packaged one so the `-js-flags=--no-decommit-pooled-pages` workaround is not needed.)

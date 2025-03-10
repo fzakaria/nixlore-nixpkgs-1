@@ -1,44 +1,23 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rstudioWrapper: don't create dangling symlink on darwin
-Date: Mon, 10 Mar 2025 18:45:57 +0000
-Message-ID: <388779.patch.508b581122bb@nixpkgs.nixlore.dev>
-In-Reply-To: <388779@nixpkgs.nixlore.dev>
-References: <388779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: add missing dependencies
+Date: Mon, 10 Mar 2025 18:46:00 +0000
+Message-ID: <388678.rc1987840277@nixpkgs.nixlore.dev>
+In-Reply-To: <388678.rc1987674105@nixpkgs.nixlore.dev>
+References: <388678@nixpkgs.nixlore.dev> <388678.rc1987674105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388779/commits/508b581122bb37ae75f1956c938893d42e4fbb93
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388678#discussion_r1987840277
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/wrapper-rstudio.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+> @@ -61,6 +76,9 @@ stdenv.mkDerivation rec {
+>        libcap
+>        inotify-tools
+>      ]
+> +    ++ lib.optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isDarwin) libtirpc
+> +    ++ lib.optional (stdenv.hostPlatform.isLinux && withApparmor) libapparmor
 
-diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
-index 35bfcbb99f7b..fdba8b6f5255 100644
---- a/pkgs/development/r-modules/wrapper-rstudio.nix
-+++ b/pkgs/development/r-modules/wrapper-rstudio.nix
-@@ -1,4 +1,6 @@
- {
-+  lib,
-+  stdenv,
-   runCommand,
-   R,
-   rstudio,
-@@ -54,7 +56,13 @@ runCommand (rstudio.name + "-wrapper")
-         ''
-       else
-         ''
--          ln -s ${rstudio}/share $out
-+          ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+            # symlink files from unwrapped rstudio so that the desktop file and the icons
-+            # are also installed when using the wrapped version
-+            # TODO: figure out how to handle darwin .app structures
-+            ln -s ${rstudio}/share $out
-+          ''}
-+
-           makeWrapper ${rstudio}/bin/rstudio $out/bin/rstudio \
-             --set R_PROFILE_USER $out/$fixLibsR
-         ''
+Thanks, fixed.

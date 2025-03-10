@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket-minimal: 8.15 -> 8.16
-Date: Mon, 10 Mar 2025 09:29:31 +0000
-Message-ID: <388645.patch.d602f796183d@nixpkgs.nixlore.dev>
-In-Reply-To: <388645@nixpkgs.nixlore.dev>
-References: <388645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10: 10.6.1 -> 10.6.2
+Date: Mon, 10 Mar 2025 09:35:07 +0000
+Message-ID: <388620.c2709954441@nixpkgs.nixlore.dev>
+In-Reply-To: <388620@nixpkgs.nixlore.dev>
+References: <388620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388645/commits/d602f796183dfcb1a6c643a63542f2cd2d07c190
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388620#issuecomment-2709954441
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/racket/manifest.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/racket/manifest.json b/pkgs/development/interpreters/racket/manifest.json
-index adb19437139a..022680c991ab 100644
---- a/pkgs/development/interpreters/racket/manifest.json
-+++ b/pkgs/development/interpreters/racket/manifest.json
-@@ -1,11 +1,11 @@
- {
--  "version": "8.15",
-+  "version": "8.16",
-   "full": {
--    "filename": "racket-8.15-src.tgz",
--    "sha256": "602b848459daf1b2222a46a9094e85ae2d28e480067219957fa46af8400e1233"
-+    "filename": "racket-8.16-src.tgz",
-+    "sha256": "b233a968f4a561f7b005ce06f2c4c29428562f308c1a04d28e2e2286f6b945c3"
-   },
-   "minimal": {
--    "filename": "racket-minimal-8.15-src.tgz",
--    "sha256": "1ac132c56bc52312049fa4f0849237f66713e8e0a7ab6c4780504633ee8f1dc3"
-+    "filename": "racket-minimal-8.16-src.tgz",
-+    "sha256": "4e727db75574ab11d6bec7af5e5d72a084fa7f662e200c35d5bc200772f5ce96"
-   }
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388620`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- aonsoku
+- authelia
+- pnpm (pnpm_10)
+- renovate
+- vencord
+- vencord-web-extension
+- webcord-vencord
+- youtube-music
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- authelia
+- pnpm (pnpm_10)
+- renovate
+- vencord
+- vencord-web-extension
+- youtube-music
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- authelia
+- pnpm (pnpm_10)
+- renovate
+- vencord
+- vencord-web-extension
+- youtube-music

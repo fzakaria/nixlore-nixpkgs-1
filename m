@@ -1,47 +1,103 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/firefox: migrate to runTest
-Date: Mon, 10 Mar 2025 18:19:20 +0000
-Message-ID: <388774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/firefox: migrate to runTest
+Date: Mon, 10 Mar 2025 18:19:21 +0000
+Message-ID: <388774.patch.8ed2c5f96192@nixpkgs.nixlore.dev>
+In-Reply-To: <388774@nixpkgs.nixlore.dev>
+References: <388774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388774/commits/8ed2c5f96192addbf8e83dff1080df7ba2c15ca9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix | 26 +++++++++++++++++++++-----
+ nixos/tests/firefox.nix   | 20 ++++++++++++++------
+ 2 files changed, 35 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388774
-base-commit: 1ac930de53957ffad73a8b18e11c61b2d1e94432
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e8f38da60ab6..fc7ea0a75ae7 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -387,11 +387,27 @@ in {
+   filesystems-overlayfs = runTest ./filesystems-overlayfs.nix;
+   firefly-iii = handleTest ./firefly-iii.nix {};
+   firefly-iii-data-importer = handleTest ./firefly-iii-data-importer.nix {};
+-  firefox = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox; };
+-  firefox-beta = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-beta; };
+-  firefox-devedition = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-devedition; };
+-  firefox-esr    = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr; }; # used in `tested` job
+-  firefox-esr-128 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-128; };
++  firefox = runTest {
++    imports = [./firefox.nix ];
++    _module.args.firefoxPackage = pkgs.firefox;
++  };
++  firefox-beta = runTest {
++    imports = [ ./firefox.nix ] ;
++    _module.args.firefoxPackage = pkgs.firefox-beta;
++  };
++  firefox-devedition = runTest {
++    imports = [ ./firefox.nix ];
++    _module.args.firefoxPackage = pkgs.firefox-devedition;
++  };
++  firefox-esr = runTest {
++     # used in `tested` job
++    imports = [ ./firefox.nix ] ;
++    _module.args.firefoxPackage = pkgs.firefox-esr;
++  };
++  firefox-esr-128 = runTest {
++    imports = [ ./firefox.nix ] ;
++    _module.args.firefoxPackage = pkgs.firefox-esr-128;
++  };
+   firefoxpwa = handleTest ./firefoxpwa.nix {};
+   firejail = handleTest ./firejail.nix {};
+   firewall = handleTest ./firewall.nix { nftables = false; };
+diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
+index 9388af953a35..53dac8c3b794 100644
+--- a/nixos/tests/firefox.nix
++++ b/nixos/tests/firefox.nix
+@@ -1,4 +1,9 @@
+-import ./make-test-python.nix ({ lib, pkgs, firefoxPackage, ... }:
++{
++  lib,
++  pkgs,
++  firefoxPackage,
++  ...
++}:
+ {
+   name = firefoxPackage.pname;
+ 
+@@ -9,7 +14,8 @@ import ./make-test-python.nix ({ lib, pkgs, firefoxPackage, ... }:
+   nodes.machine =
+     { pkgs, ... }:
+ 
+-    { imports = [ ./common/x11.nix ];
++    {
++      imports = [ ./common/x11.nix ];
+       environment.systemPackages = [ pkgs.xdotool ];
+ 
+       programs.firefox = {
+@@ -31,9 +37,11 @@ import ./make-test-python.nix ({ lib, pkgs, firefoxPackage, ... }:
+ 
+     };
+ 
+-  testScript = let
+-    exe = lib.getExe firefoxPackage;
+-  in ''
++  testScript =
++    let
++      exe = lib.getExe firefoxPackage;
++    in
++    ''
+       from contextlib import contextmanager
+ 
+ 
+@@ -97,4 +105,4 @@ import ./make-test-python.nix ({ lib, pkgs, firefoxPackage, ... }:
+           machine.screenshot("screen")
+     '';
+ 
+-})
++}

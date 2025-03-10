@@ -1,27 +1,15 @@
-From: "sandptel" <sandptel@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trawl: init at 0.2.5
-Date: Mon, 10 Mar 2025 10:25:46 +0000
-Message-ID: <388656.rc1987008120@nixpkgs.nixlore.dev>
-In-Reply-To: <388656.rc1987003792@nixpkgs.nixlore.dev>
-References: <388656@nixpkgs.nixlore.dev> <388656.rc1987003792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.translate-toolkit: 3.14.7 -> 3.15.0
+Date: Mon, 10 Mar 2025 10:27:15 +0000
+Message-ID: <388651.merged.1741602435@nixpkgs.nixlore.dev>
+In-Reply-To: <388651@nixpkgs.nixlore.dev>
+References: <388651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388656#discussion_r1987008120
-X-GitHub-Login: sandptel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388651
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trawl/package.nix b/pkgs/by-name/tr/trawl/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    rev = "derivation";
-> +    hash = "sha256-/nUvV0tgPzOJ5L+EXw6J/1lgRT+BPnlkv7yzko15o6A";
-> +  };
-> +
-> +  cargoHash = "sha256-5kDWFJ6kmzrs5U1uOfmGTLE+z8DGcS+BIv8ZIUU4StA=";
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/lib/systemd/user
-
-Thanks for the suggestions
+Merged into master as e591233b5354f4552c9bd37a1fcfc1b7b7ab0651.

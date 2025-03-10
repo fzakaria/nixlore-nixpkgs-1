@@ -1,29 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badgemagic-rs: init at 0-unstable-2024-08-01
-Date: Mon, 10 Mar 2025 16:11:41 +0000
-Message-ID: <369134.rc1987612591@nixpkgs.nixlore.dev>
-In-Reply-To: <369134.patch.3aa53a417b9b@nixpkgs.nixlore.dev>
-References: <369134@nixpkgs.nixlore.dev> <369134.patch.3aa53a417b9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Mon, 10 Mar 2025 16:35:28 +0000
+Message-ID: <369283.rc1987652174@nixpkgs.nixlore.dev>
+In-Reply-To: <369283.rc1987599991@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev> <369283.rc1987599991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369134#discussion_r1987612591
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1987652174
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/badgemagic-rs/package.nix b/pkgs/by-name/ba/badgemagic-rs/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
+> @@ -0,0 +1,54 @@
 > [...]
+> +        runHook postInstall
+> +      '';
 > +
-> +  buildInputs = [
-> +    dbus
-> +    udev
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk.frameworks.AppKit
-> +    darwin.apple_sdk.frameworks.CoreGraphics
-> +    darwin.apple_sdk.frameworks.Foundation
+> +    passthru = {
+> +      inherit typstDeps;
+> +    };
+> +  }
+> +)
 
-```suggestion
-```
-Not required
+I really like this change and encourage its adoption.

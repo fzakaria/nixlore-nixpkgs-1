@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "pwnwriter" <pwnwriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
-Date: Sun, 09 Mar 2025 23:00:19 +0000
-Message-ID: <387888.r2669545493@nixpkgs.nixlore.dev>
-In-Reply-To: <387888@nixpkgs.nixlore.dev>
-References: <387888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] is-fast: init at 0.1.3
+Date: Mon, 10 Mar 2025 01:27:44 +0000
+Message-ID: <388004.c2709215967@nixpkgs.nixlore.dev>
+In-Reply-To: <388004@nixpkgs.nixlore.dev>
+References: <388004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#pullrequestreview-2669545493
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388004#issuecomment-2709215967
+X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the insights,  Could you check now?

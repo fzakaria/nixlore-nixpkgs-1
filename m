@@ -1,17 +1,22 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bibiman: init at 0.11.0
-Date: Mon, 10 Mar 2025 15:56:14 +0000
-Message-ID: <387542.r2671487562@nixpkgs.nixlore.dev>
-In-Reply-To: <387542@nixpkgs.nixlore.dev>
-References: <387542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SDL_compat: patch sdl-config to use setup-hook
+Date: Mon, 10 Mar 2025 16:04:34 +0000
+Message-ID: <387357.rc1987600002@nixpkgs.nixlore.dev>
+In-Reply-To: <387357.rc1987558013@nixpkgs.nixlore.dev>
+References: <387357@nixpkgs.nixlore.dev> <387357.rc1987558013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387542#pullrequestreview-2671487562
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387357#discussion_r1987600002
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/SDL_compat/package.nix b/pkgs/by-name/sd/SDL_compat/package.nix
+> @@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      ln -s $out/lib/pkgconfig/sdl12_compat.pc $out/lib/pkgconfig/sdl.pc
+>    '';
+>  
+> +  patches = [ ./find-headers.patch ];
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Done

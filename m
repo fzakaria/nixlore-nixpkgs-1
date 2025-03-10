@@ -1,90 +1,48 @@
-From: "Caleb Norton" <n0603919@outlook.com>
+From: "sandptel" <sandptel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infnoise: 0.3.2 -> 0.3.3
-Date: Mon, 10 Mar 2025 06:39:37 +0000
-Message-ID: <388608.patch.bc4de002cffe@nixpkgs.nixlore.dev>
-In-Reply-To: <388608@nixpkgs.nixlore.dev>
-References: <388608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] regolith-rofication: init at 1.5.0
+Date: Mon, 10 Mar 2025 06:39:57 +0000
+Message-ID: <388609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388608/commits/bc4de002cffe010be2a15d6aa687a4fd1942a668
-X-GitHub-Login: gigamonster256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388609
+X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/infnoise/makefile.patch | 14 --------------
- pkgs/by-name/in/infnoise/package.nix    | 19 +++++++++----------
- 2 files changed, 9 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/by-name/in/infnoise/makefile.patch
+homepage: https://github.com/regolith-linux/regolith-rofication
+Other Relevant Links: https://github.com/regolith-linux/regolith-desktop/issues/604 | https://github.com/sandptel/regolith-nix | https://summerofcode.withgoogle.com/archive/2024/projects/kWEY5sJj
 
-diff --git a/pkgs/by-name/in/infnoise/makefile.patch b/pkgs/by-name/in/infnoise/makefile.patch
-deleted file mode 100644
-index 871a6c508ce6..000000000000
---- a/pkgs/by-name/in/infnoise/makefile.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/software/Makefile.linux b/software/Makefile.linux
--index db48aa5..df8b3d2 100644
----- a/software/Makefile.linux
--+++ b/software/Makefile.linux
--@@ -1,6 +1,6 @@
---GIT_VERSION := $(shell git --no-pager describe --tags --always)
---GIT_COMMIT  := $(shell git rev-parse --verify HEAD)
---GIT_DATE    := $(firstword $(shell git --no-pager show --date=iso-strict --format="%ad" --name-only))
--+GIT_VERSION ?= $(shell git --no-pager describe --tags --always)
--+GIT_COMMIT  ?= $(shell git rev-parse --verify HEAD)
--+GIT_DATE    ?= $(firstword $(shell git --no-pager show --date=iso-strict --format="%ad" --name-only))
-- 
-- PREFIX = $(DESTDIR)/usr/local
-- 
-diff --git a/pkgs/by-name/in/infnoise/package.nix b/pkgs/by-name/in/infnoise/package.nix
-index c596f9e76c79..08ee53e739f1 100644
---- a/pkgs/by-name/in/infnoise/package.nix
-+++ b/pkgs/by-name/in/infnoise/package.nix
-@@ -9,29 +9,26 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "infnoise";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "leetronics";
-     repo = "infnoise";
--    rev = "e80ddd78085abf3d06df2e0d8c08fd33dade78eb";
--    sha256 = "sha256-9MKG1InkV+yrQPBTgi2gZJ3y9Fokb6WbxuAnM7n7FyA=";
-+    rev = "19bb69894724d87b32b7b9b86022bb4b26c919f8";
-+    sha256 = "sha256-O2P4uOwO7wKLYLufdW3KQeyuFBoQPdSepnTUeq0CSJY=";
-   };
- 
-   patches = [
--    # Patch makefile so we can set defines from the command line instead of it depending on .git
--    ./makefile.patch
--
--    # Fix getc return type
-+    # Patch providing version info at compile time
-     (fetchpatch {
--      url = "https://github.com/leetronics/infnoise/commit/7ed7014e14253311c07e530c8f89f1c8f4705c2b.patch";
--      sha256 = "sha256-seB/fJaxQ/rXJp5iPtnobXXOccQ2KUAk6HFx31dhOhs=";
-+      url = "https://github.com/leetronics/infnoise/commit/04d52a975bf78d2aff2bb4c176c286715e1948ba.patch";
-+      sha256 = "sha256-vtPAR6gCyny9UP+U6/7X8CPEUuMDl7RIyICIwiaWyfc=";
-     })
-   ];
- 
-   GIT_COMMIT = finalAttrs.src.rev;
-   GIT_VERSION = finalAttrs.version;
--  GIT_DATE = "2019-08-12";
-+  GIT_DATE = "2023-02-14";
- 
-   buildInputs = [ libftdi ];
- 
-@@ -44,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = ''
-     make -C tools
-+    # 2e6cfbe made findlongest executable, but it's a C file
-+    chmod -x tools/*.c
-     find ./tools/ -executable -type f -exec \
-       sh -c "install -Dm755 {} $out/bin/infnoise-\$(basename {})" \;
-   '';
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388609
+base-commit: 78295868781712939637f60d1270b44315d7f0c6

@@ -1,27 +1,15 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.audiotools: 3.1.1 -> 3.1.1-unstable-2020-07-29
-Date: Mon, 10 Mar 2025 10:08:03 +0000
-Message-ID: <386416.rc1986980106@nixpkgs.nixlore.dev>
-In-Reply-To: <386416.rc1986893599@nixpkgs.nixlore.dev>
-References: <386416@nixpkgs.nixlore.dev> <386416.rc1986893599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taterclient-ddnet: 10.1.1 -> 10.1.2
+Date: Mon, 10 Mar 2025 10:14:09 +0000
+Message-ID: <386498.merged.1741601649@nixpkgs.nixlore.dev>
+In-Reply-To: <386498@nixpkgs.nixlore.dev>
+References: <386498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386416#discussion_r1986980106
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386498
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/audiotools/default.nix b/pkgs/development/python-modules/audiotools/default.nix
-> @@ -7,26 +7,59 @@
-> [...]
-> +
-> +  preConfigure = ''
-> +    # needed because mp3lame is not reported in pkg-config
-> +    substituteInPlace setup.cfg \
-> +      --replace-fail "mp3lame:           probe" "mp3lame:           yes"
-> +  '';
-> +
-> +  # needed for the PY_SSIZE_T_CLEAN macro
-
-ah I see, will fix
+Merged into master as 9e97e63d59957776bf7df4ac7c669b8d97ff4474.

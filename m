@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: hotfix to current commit
-Date: Mon, 10 Mar 2025 10:50:23 +0000
-Message-ID: <387114.r2670497265@nixpkgs.nixlore.dev>
-In-Reply-To: <387114@nixpkgs.nixlore.dev>
-References: <387114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.5.0 -> 4.5.1
+Date: Mon, 10 Mar 2025 11:45:45 +0000
+Message-ID: <387356.merged.1741607145@nixpkgs.nixlore.dev>
+In-Reply-To: <387356@nixpkgs.nixlore.dev>
+References: <387356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387114#pullrequestreview-2670497265
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387356
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks, I skimmed the [upstream diff](https://github.com/GSConnect/gnome-shell-extension-gsconnect/compare/v58...7c387edc71cf7461641d228c455a0bff9ec3202e) and it looks okay to me.
+Merged into master as a8f7a58440912cdc109985330841ff7de8708854.

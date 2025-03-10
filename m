@@ -1,15 +1,33 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox-bin: add linux-aarch64 to mozillaPlatfoms, update.nix, and release_sources.nix
-Date: Tue, 04 Mar 2025 21:05:30 +0000
-Message-ID: <318937.merged.1741122330@nixpkgs.nixlore.dev>
-In-Reply-To: <318937@nixpkgs.nixlore.dev>
-References: <318937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-svg2pdfconverter: init at 1.3.0
+Date: Mon, 10 Mar 2025 21:14:40 +0000
+Message-ID: <319013.r2672218895@nixpkgs.nixlore.dev>
+In-Reply-To: <319013@nixpkgs.nixlore.dev>
+References: <319013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318937
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319013#pullrequestreview-2672218895
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2970ff278228fa4c9a859359b97fbdc30259a098.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 319013`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sphinxcontrib-svg2pdfconverter
+- python312Packages.sphinxcontrib-svg2pdfconverter.dist
+- python313Packages.sphinxcontrib-svg2pdfconverter
+- python313Packages.sphinxcontrib-svg2pdfconverter.dist
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

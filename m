@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: 1.21.4-175 -> 1.21.4-207
-Date: Mon, 10 Mar 2025 08:04:28 +0000
-Message-ID: <380104.c2709728253@nixpkgs.nixlore.dev>
-In-Reply-To: <380104@nixpkgs.nixlore.dev>
-References: <380104@nixpkgs.nixlore.dev>
+Subject: Re: mcpelauncher-qt: Cant play multiplayer world and the audio is not working
+Date: Mon, 10 Mar 2025 09:22:10 +0000
+Message-ID: <380493.c2709919569@nixpkgs.nixlore.dev>
+In-Reply-To: <380493@nixpkgs.nixlore.dev>
+References: <380493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380104#issuecomment-2709728253
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380493#issuecomment-2709919569
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-380104-to-release-24.11 origin/release-24.11
-cd .worktree/backport-380104-to-release-24.11
-git switch --create backport-380104-to-release-24.11
-git cherry-pick -x 74dfb0428ac428d39a44e559eef183f09ad683e1
-```
+Could you try to grab some logs somewhere? Also @Morxemplum @phanirithvij

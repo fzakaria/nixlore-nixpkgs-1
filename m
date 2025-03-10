@@ -1,15 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] freeipa: Cleanup obsolete patches
-Date: Mon, 10 Mar 2025 19:06:57 +0000
-Message-ID: <388755.merged.1741633617@nixpkgs.nixlore.dev>
-In-Reply-To: <388755@nixpkgs.nixlore.dev>
-References: <388755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] signal-desktop-source: init at 7.46.0
+Date: Mon, 10 Mar 2025 19:07:45 +0000
+Message-ID: <388586.c2711570085@nixpkgs.nixlore.dev>
+In-Reply-To: <388586@nixpkgs.nixlore.dev>
+References: <388586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388755
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388586#issuecomment-2711570085
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a7eae75ed4e4c14f27deee26de7750f8a6f10bc3.
+> you should be able to just replace the emoji-datasource-apple dependency with emoji-datasource-google using a conventional patch
+
+Done, it only works for the small emojis though.

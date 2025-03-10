@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
-Date: Mon, 10 Mar 2025 02:19:28 +0000
-Message-ID: <387888.r2669654029@nixpkgs.nixlore.dev>
-In-Reply-To: <387888@nixpkgs.nixlore.dev>
-References: <387888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 1.16.2 -> 1.17.1
+Date: Mon, 10 Mar 2025 03:03:08 +0000
+Message-ID: <387796.c2709312819@nixpkgs.nixlore.dev>
+In-Reply-To: <387796@nixpkgs.nixlore.dev>
+References: <387796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#pullrequestreview-2669654029
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387796#issuecomment-2709312819
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Needs a new PR with the current conflicts.

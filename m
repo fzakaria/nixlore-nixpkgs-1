@@ -1,17 +1,17 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcluster: 0.19.7 -> 0.23.0
-Date: Mon, 10 Mar 2025 06:07:40 +0000
-Message-ID: <388502.r2669880015@nixpkgs.nixlore.dev>
-In-Reply-To: <388502@nixpkgs.nixlore.dev>
-References: <388502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joplin-desktop: XDG compliant desktop entry
+Date: Mon, 10 Mar 2025 06:22:27 +0000
+Message-ID: <388347.r2669899631@nixpkgs.nixlore.dev>
+In-Reply-To: <388347@nixpkgs.nixlore.dev>
+References: <388347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388502#pullrequestreview-2669880015
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388347#pullrequestreview-2669899631
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: 10.1.9 -> 10.1.10
-Date: Mon, 10 Mar 2025 15:35:55 +0000
-Message-ID: <388520.merged.1741620955@nixpkgs.nixlore.dev>
-In-Reply-To: <388520@nixpkgs.nixlore.dev>
-References: <388520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix various blocking haskell packages
+Date: Mon, 10 Mar 2025 15:38:41 +0000
+Message-ID: <388510.c2711016361@nixpkgs.nixlore.dev>
+In-Reply-To: <388510@nixpkgs.nixlore.dev>
+References: <388510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388520
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510#issuecomment-2711016361
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e7e3d48b7cdaf2f09f2431e882aa9499186ea6b.
+@dalpd thanks for mentioning, I'll drop the jailbreak from this branch then 👍 
+
+@maralorn sorry, will open an issue next time 👍  I thought you might have seen my comment on the other PR already where I tagged everyone who maintains a broken build.

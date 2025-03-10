@@ -1,20 +1,17 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "pwnwriter" <pwnwriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
-Date: Mon, 10 Mar 2025 16:08:45 +0000
-Message-ID: <387642.r2671524363@nixpkgs.nixlore.dev>
-In-Reply-To: <387642@nixpkgs.nixlore.dev>
-References: <387642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] is-fast: init at 0.1.3
+Date: Mon, 10 Mar 2025 16:15:59 +0000
+Message-ID: <388004.c2711127736@nixpkgs.nixlore.dev>
+In-Reply-To: <388004@nixpkgs.nixlore.dev>
+References: <388004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#pullrequestreview-2671524363
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388004#issuecomment-2711127736
+X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested again, again after after cherry-picking the commit onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/36fd87baa9083f34f7f5027900b62ee6d09b1f2f):
+https://github.com/user-attachments/assets/1339b9ab-a5c9-42a4-9710-e4920f569023
 
-*   With proper configuration file, `dovecot` starts and handles POP3- and IMAP-connections, without the need to create `/etc/dovecot` or other files in privileged directories.
-*   The test derivations `dovecot.tests nixosTests.{alps,dovecot,gitlab,opensmtpd,opensmtpd-rspamd,parsedmarc,rss2email}` build/pass successfully.
-
-It feels a bit awkward to hardcode a path like `/run/current-system/sw/lib/dovecot/modules/settings` in the binary, but I don't understand the dovecot module system good enough to approve or oppose that design.
+Didn't double check with the build 😅 , should build now

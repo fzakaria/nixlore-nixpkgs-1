@@ -1,13 +1,13 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.audiotools: 3.1.1 -> 3.1.1-unstable-2020-07-29
-Date: Mon, 10 Mar 2025 09:35:31 +0000
-Message-ID: <386416.rc1986925213@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 09:59:17 +0000
+Message-ID: <386416.rc1986964836@nixpkgs.nixlore.dev>
 In-Reply-To: <386416.rc1986893599@nixpkgs.nixlore.dev>
 References: <386416@nixpkgs.nixlore.dev> <386416.rc1986893599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386416#discussion_r1986925213
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386416#discussion_r1986964836
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # needed for the PY_SSIZE_T_CLEAN macro
 
-OK changed it to "need to change probe to yes because mp3lame is not reported in pkg-config"
+I might not have been obvious (sorry) that I was talking about this comment:
+`# needed for the PY_SSIZE_T_CLEAN macro`

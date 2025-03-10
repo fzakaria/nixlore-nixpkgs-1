@@ -1,15 +1,15 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "Frostlefog" <Frostlefog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
-Date: Mon, 10 Mar 2025 20:10:56 +0000
-Message-ID: <380249.c2711708688@nixpkgs.nixlore.dev>
-In-Reply-To: <380249@nixpkgs.nixlore.dev>
-References: <380249@nixpkgs.nixlore.dev>
+Subject: Re: mcpelauncher-qt: Cant play multiplayer world and the audio is not working
+Date: Mon, 10 Mar 2025 21:04:54 +0000
+Message-ID: <380493.c2711829025@nixpkgs.nixlore.dev>
+In-Reply-To: <380493@nixpkgs.nixlore.dev>
+References: <380493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2711708688
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380493#issuecomment-2711829025
+X-GitHub-Login: Frostlefog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been using this Module for a few days now and it's been working great! :+1: LGTM
+I couldn't grab any logs, neither the nix package or flatpak

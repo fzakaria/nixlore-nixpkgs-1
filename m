@@ -1,15 +1,28 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: switch to openexr_3
-Date: Sun, 09 Mar 2025 16:57:19 +0000
-Message-ID: <375774.c2708960515@nixpkgs.nixlore.dev>
-In-Reply-To: <375774@nixpkgs.nixlore.dev>
-References: <375774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rundeck: init
+Date: Mon, 10 Mar 2025 10:21:12 +0000
+Message-ID: <375846.rc1987000894@nixpkgs.nixlore.dev>
+In-Reply-To: <375846.rc1979815124@nixpkgs.nixlore.dev>
+References: <375846@nixpkgs.nixlore.dev> <375846.rc1979815124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375774#issuecomment-2708960515
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r1987000894
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ZeroEcks btw I'm quite suprised that homebrew didn't seem to have this boolean set. I'm really quite sure it is needed, if my understanding is correct.
+> diff --git a/nixos/modules/services/web-apps/rundeck.nix b/nixos/modules/services/web-apps/rundeck.nix
+> @@ -0,0 +1,550 @@
+> [...]
+> +        ];
+> +        RestartSec = "10s";
+> +        Restart = "always";
+> +        TimeoutStartSec = "5min";
+> +      };
+> +
+> +      preStart = ''
+> +        cat > ${cfg.configDir}/rundeck-config.properties <<EOF
+
+tmpfiles would be great for simple static file.
+But in this case im not sure that would be the best approach.

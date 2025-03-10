@@ -1,62 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Mon, 10 Mar 2025 16:04:34 +0000
-Message-ID: <369283.rc1987599991@nixpkgs.nixlore.dev>
-In-Reply-To: <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev> <369283.patch.5e43ed5495ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badgemagic-rs: init at 0-unstable-2024-08-01
+Date: Mon, 10 Mar 2025 16:11:24 +0000
+Message-ID: <369134.rc1987612099@nixpkgs.nixlore.dev>
+In-Reply-To: <369134.patch.3aa53a417b9b@nixpkgs.nixlore.dev>
+References: <369134@nixpkgs.nixlore.dev> <369134.patch.3aa53a417b9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1987599991
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369134#discussion_r1987612099
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-typst-package.nix b/pkgs/build-support/build-typst-package.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/by-name/ba/badgemagic-rs/package.nix b/pkgs/by-name/ba/badgemagic-rs/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +        runHook postInstall
-> +      '';
+> +  src = fetchFromGitHub {
+> +    owner = "fossasia";
+> +    repo = "badgemagic-rs";
+> +    rev = "e7989e7";
+> +    hash = "sha256-LNcYYMoavF4Ir+LBBx5iU5PviMIoT4szZT0A9PViGtk=";
+> +  };
 > +
-> +    passthru = {
-> +      inherit typstDeps;
-> +    };
-> +  }
-> +)
-
-If you decide to adopt the `lib.extendMkDerivation` pattern, here's the patch:
+> +  cargoHash = "sha256-T11DNcxg3oPLYGT6s6XmO/py0J8ATMfYEphgVsx3RK8=";
 
 ```suggestion
-lib.extendMkDerivation {
-  constructDrv = stdenvNoCC.mkDerivation;
-
-  excludeDrvArgNames = [
-    "typstDeps"
-  ];
-
-  extendDrvArgs =
-    finalAttrs:
-    {
-      typstDeps ? [ ],
-      ...
-    }@attrs:
-    {
-      name = "typst-package-${finalAttrs.pname}-${finalAttrs.version}";
-
-      installPhase =
-        let
-          outDir = "$out/lib/typst-packages/${finalAttrs.pname}/${finalAttrs.version}";
-        in
-        ''
-          runHook preInstall
-          mkdir -p ${outDir}
-          cp -r . ${outDir}
-          runHook postInstall
-        '';
-
-      passthru = {
-        inherit typstDeps;
-      };
-    };
-}
+  useFetchCargoVendor = true;
+  cargoHash = "";
 ```
+We recently switched to a new fetcher for cargo dependencies

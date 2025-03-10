@@ -1,42 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-44 -> 7.1.1-45
-Date: Mon, 10 Mar 2025 17:36:07 +0000
-Message-ID: <388762.patch.428ade6d95b4@nixpkgs.nixlore.dev>
-In-Reply-To: <388762@nixpkgs.nixlore.dev>
-References: <388762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: fix merging of shared_preload_libraries option
+Date: Mon, 10 Mar 2025 17:36:42 +0000
+Message-ID: <388754.c2711349916@nixpkgs.nixlore.dev>
+In-Reply-To: <388754@nixpkgs.nixlore.dev>
+References: <388754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388762/commits/428ade6d95b408cba33ffea88e018fb08eb53f0c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388754#issuecomment-2711349916
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-44...7.1.1-45
+I get this error now:
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md#711-45---2025-03-09
----
- pkgs/applications/graphics/ImageMagick/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+       error: The option `services.postgresql.settings.shared_preload_libraries' has conflicting definition values:
+       - In `/nix/store/gn56z7lky5l5hxr27ywbp37585dfy985-source/modules/postgres.nix': "pg_stat_statements"
+       - In `/nix/store/gn56z7lky5l5hxr27ywbp37585dfy985-source/modules/postgres.nix': "pg_repack"
+       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
+```
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index f1c1f7f933be..c9e736a9d275 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -84,13 +84,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-44";
-+  version = "7.1.1-45";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
--    rev = finalAttrs.version;
--    hash = "sha256-DsJRTLMyjU2mMEGq/2qEJvjdYa698TEZZqkxuWtd/A4=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-7oE+fkozhTqTagcwpzttKLZoq4gT1nSib4JssRmz3YI=";
-   };
- 
-   outputs = [
+https://github.com/NuschtOS/nixos-modules/blob/518f78bafdd1b00bb620d53d12026007c5124086/modules/postgres.nix#L188

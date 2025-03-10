@@ -1,75 +1,47 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.enlighten: 1.13.0 -> 1.14.1
-Date: Mon, 10 Mar 2025 13:18:17 +0000
-Message-ID: <388674.c2710572847@nixpkgs.nixlore.dev>
-In-Reply-To: <388674@nixpkgs.nixlore.dev>
-References: <388674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libvirt-glib: adjust description
+Date: Mon, 10 Mar 2025 13:18:42 +0000
+Message-ID: <388682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388674#issuecomment-2710572847
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388682
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: builder for '/nix/store/x0kbm8437lf6fdagy22hrrbd5r8m34rz-python3.12-enlighten-1.14.0.drv' failed with exit code 1;
-       last 25 log lines:
-       >         self.tty.clear()
-       >
-       >         # Counter 1 in auto-refresh list
-       >         self.assertIn(counter1, manager.autorefresh)
-       >
-       >         # If auto-refreshed counter hasn't been refreshed recently, refresh
-       >         counter1.last_update = 0
-       >         counter2.refresh()
-       >         self.tty.stdout.write(u'X\n')
-       >         output = self.tty.stdread.readline()
-       >         self.assertRegex(output, 'counter2.+counter1')
-       >
-       >         # If auto-refreshed counter has been refreshed recently, skip
-       >         counter1.last_update = counter1.start + 5.0
-       >         counter2.refresh()
-       >         self.tty.stdout.write(u'X\n')
-       >         output = self.tty.stdread.readline()
-       >         self.assertRegex(output, 'counter2')
-       > >       self.assertNotRegex(output, 'counter1')
-       > E       AssertionError: Regex matched: 'counter1' matches 'counter1' in '\x1b[6n\x1b[25;1H\r\x1b[Kcounter2\x1b[24;1H\r\x1b[Kcounter1\x1b[23;1HX\n'
-       >
-       > tests/test_manager.py:384: AssertionError
-       > =========================== short test summary info ============================
-       > FAILED tests/test_manager.py::TestManager::test_autorefresh - AssertionError: Regex matched: 'counter1' matches 'counter1' in '\x1b[6n\x1...
-       > ============= 1 failed, 136 passed, 1 skipped in 92.83s (0:01:32) ==============
-       For full logs, run 'nix log /nix/store/x0kbm8437lf6fdagy22hrrbd5r8m34rz-python3.12-enlighten-1.14.0.drv'.
-error: 1 dependencies of derivation '/nix/store/57zzka2s27j8wqdq22kkffb566ciy235-python3.12-nsz-4.6.1.drv' failed to build
-error: builder for '/nix/store/qx0fn0wzms2swka07hc6mzw18zv2qn9z-python3.13-enlighten-1.14.0.drv' failed with exit code 1;
-       last 25 log lines:
-       >         self.tty.clear()
-       >
-       >         # Counter 1 in auto-refresh list
-       >         self.assertIn(counter1, manager.autorefresh)
-       >
-       >         # If auto-refreshed counter hasn't been refreshed recently, refresh
-       >         counter1.last_update = 0
-       >         counter2.refresh()
-       >         self.tty.stdout.write(u'X\n')
-       >         output = self.tty.stdread.readline()
-       >         self.assertRegex(output, 'counter2.+counter1')
-       >
-       >         # If auto-refreshed counter has been refreshed recently, skip
-       >         counter1.last_update = counter1.start + 5.0
-       >         counter2.refresh()
-       >         self.tty.stdout.write(u'X\n')
-       >         output = self.tty.stdread.readline()
-       >         self.assertRegex(output, 'counter2')
-       > >       self.assertNotRegex(output, 'counter1')
-       > E       AssertionError: Regex matched: 'counter1' matches 'counter1' in '\x1b[6n\x1b[25;1H\r\x1b[Kcounter2\x1b[24;1H\r\x1b[Kcounter1\x1b[23;1HX\n'
-       >
-       > tests/test_manager.py:384: AssertionError
-       > =========================== short test summary info ============================
-       > FAILED tests/test_manager.py::TestManager::test_autorefresh - AssertionError: Regex matched: 'counter1' matches 'counter1' in '\x1b[6n\x1...
-       > ============= 1 failed, 136 passed, 1 skipped in 92.77s (0:01:32) ==============
-       For full logs, run 'nix log /nix/store/qx0fn0wzms2swka07hc6mzw18zv2qn9z-python3.13-enlighten-1.14.0.drv'.
-error: 1 dependencies of derivation '/nix/store/pyp44ngswkjgci8563m75p1fqs20vh3r-python3.13-nsz-4.6.1.drv' failed to build
-error: 4 dependencies of derivation '/nix/store/zqmvmwpqygdj20s43q8k02pqw87zxg86-review-shell.drv' failed to build
-```
+Make sure that this is a C-library for development and not the libvirt management tooling.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388682
+base-commit: 6a49fd91fe223da58595a8fdf900261d47e01de4

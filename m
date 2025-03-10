@@ -1,17 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "nikitax44" <nikitax44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-44 -> 7.1.1-45
-Date: Mon, 10 Mar 2025 19:51:21 +0000
-Message-ID: <388762.r2672045616@nixpkgs.nixlore.dev>
-In-Reply-To: <388762@nixpkgs.nixlore.dev>
-References: <388762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecc-rs: use `set` instead of `prefix` in wrapper
+Date: Mon, 10 Mar 2025 19:52:13 +0000
+Message-ID: <388749.c2711669428@nixpkgs.nixlore.dev>
+In-Reply-To: <388749@nixpkgs.nixlore.dev>
+References: <388749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388762#pullrequestreview-2672045616
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388749#issuecomment-2711669428
+X-GitHub-Login: nikitax44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+ad0116d19aff5e8bc88730af4627328482e8770c did not help

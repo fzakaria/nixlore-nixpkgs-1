@@ -1,13 +1,13 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mnamer: 2.5.4 -> 2.5.5
-Date: Mon, 10 Mar 2025 19:18:46 +0000
-Message-ID: <357983.rc1987884399@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 19:41:09 +0000
+Message-ID: <357983.rc1987914159@nixpkgs.nixlore.dev>
 In-Reply-To: <357983.rc1987535964@nixpkgs.nixlore.dev>
 References: <357983@nixpkgs.nixlore.dev> <357983.rc1987535964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357983#discussion_r1987884399
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357983#discussion_r1987914159
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      name = "fix-cached-session-object-error";
 > +      url = "https://patch-diff.githubusercontent.com/raw/jkwill87/mnamer/pull/291.patch";
 
-Oh really? I've never heard this. Is this written somewhere? What's the preferred alternative, checking the patch in to nixpkgs?
+For small patches we store them in nixpkgs, yes.
+
+I'll see if I can find the guidelines. Really we just need a stable URL, which in practice means we only accept merged commits.

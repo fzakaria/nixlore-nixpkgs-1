@@ -1,55 +1,59 @@
-From: "Carman Fu" <futarimiti@163.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.YankAssassin-vim: init at 2022-03-11
-Date: Mon, 10 Mar 2025 15:01:56 +0000
-Message-ID: <388713.patch.30c55f865e80@nixpkgs.nixlore.dev>
-In-Reply-To: <388713@nixpkgs.nixlore.dev>
-References: <388713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] victoriametrics: 1.112.0 -> 1.113.0
+Date: Mon, 10 Mar 2025 15:07:05 +0000
+Message-ID: <388714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388713/commits/30c55f865e80d17209f06e79c8cca0179d4b9fa1
-X-GitHub-Login: Futarimiti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388714
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 2 files changed, 14 insertions(+)
+https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.113.0
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 60ef35b40c8b..91f82ebcb2c0 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -497,6 +497,19 @@ final: prev:
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  YankAssassin-vim = buildVimPlugin {
-+    pname = "YankAssassin.vim";
-+    version = "2022-03-11";
-+    src = fetchFromGitHub {
-+      owner = "svban";
-+      repo = "YankAssassin.vim";
-+      rev = "55ce478a08333c086bcccdf087453085f85854d4";
-+      sha256 = "0w0g49knan6vmmpcdj8fvdn2bmyydpihf4jfyza6iy7gsk8kmr66";
-+    };
-+    meta.homepage = "https://github.com/svban/YankAssassin.vim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   YankRing-vim = buildVimPlugin {
-     pname = "YankRing.vim";
-     version = "2015-07-29";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 6f979360ea2a..5ce5f74ccb67 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -37,6 +37,7 @@ https://github.com/chrisbra/SudoEdit.vim/,,
- https://github.com/hsitz/VimOrganizer/,,
- https://github.com/VundleVim/Vundle.vim/,,
- https://github.com/esneider/YUNOcommit.vim/,,
-+https://github.com/svban/YankAssassin.vim/,HEAD,
- https://github.com/vim-scripts/YankRing.vim/,,
- https://github.com/ycm-core/YouCompleteMe/,,
- https://github.com/vim-scripts/a.vim/,,
+1.113.0 needs go1.24 see
+```
+> go: go.mod requires go >= 1.24.0 (running go 1.23.6; GOTOOLCHAIN=local)
+```
+and
+```
+FEATURE: upgrade Go builder from Go1.23.6 to Go1.24. See [Go1.24 release notes](https://tip.golang.org/doc/go1.24).
+```
+from the release notes.
+
+~TODO: Waits for https://github.com/NixOS/nixpkgs/pull/381448 to [land on master](https://nixpk.gs/pr-tracker.html?pr=381448) to avoid setting explicit go build version~
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388714
+base-commit: 8211d9d30177efa63661bdf1461cbf3ecbc84a99

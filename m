@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kulala-ls: init at 1.9.0
-Date: Mon, 10 Mar 2025 14:22:47 +0000
-Message-ID: <385105.c2710775655@nixpkgs.nixlore.dev>
-In-Reply-To: <385105@nixpkgs.nixlore.dev>
-References: <385105@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kmscon: prevents entering the desktop environment
+Date: Mon, 10 Mar 2025 15:04:41 +0000
+Message-ID: <385497.c2710909543@nixpkgs.nixlore.dev>
+In-Reply-To: <385497@nixpkgs.nixlore.dev>
+References: <385497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385105#issuecomment-2710775655
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385497#issuecomment-2710909543
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tert0 thanks for the review.
+What if you overlay kmscon with a downgraded version before the version bump? Will it still happen?

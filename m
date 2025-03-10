@@ -1,15 +1,35 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wivrn: OpenXr software refuses to launch/render
-Date: Mon, 10 Mar 2025 19:51:31 +0000
-Message-ID: <387590.c2711667887@nixpkgs.nixlore.dev>
-In-Reply-To: <387590@nixpkgs.nixlore.dev>
-References: <387590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] is-fast: init at 0.1.3
+Date: Mon, 10 Mar 2025 19:54:08 +0000
+Message-ID: <388004.rc1987930995@nixpkgs.nixlore.dev>
+In-Reply-To: <388004.patch.3012179e66b0@nixpkgs.nixlore.dev>
+References: <388004@nixpkgs.nixlore.dev> <388004.patch.3012179e66b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387590#issuecomment-2711667887
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388004#discussion_r1987930995
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here. I'm not at my desktop right now so I can't troubleshoot it. Could you send the contents of the openvrpaths.path file, before and after overriding? I think the issue is because WiVRn is linking against some version of OpenComposite and overriding it in the package doesn't appear to change that. That would be fine and all but that doesn't explain why OpenComposite itself doesn't appear to work. It's possible the Nixpkgs version doesn't but that seems unlikely considering it was recently updated to the tagged versions.
+> diff --git a/pkgs/by-name/is/is-fast/package.nix b/pkgs/by-name/is/is-fast/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    oniguruma
+> +  ];
+> +
+> +  env = {
+> +    OPENSSL_NO_VENDOR = true;
+> +    RUSTONIG_SYSTEM_LIBONIG = true;
+> +  };
+> +
+
+```suggestion
+
+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+  # Error creating config directory: Operation not permitted (os error 1)
+  # Using writableTmpDirAsHomeHomeHook is not working
+    "--skip=generate_config::tests::test_run_creates_config_file"
+  ];
+
+```

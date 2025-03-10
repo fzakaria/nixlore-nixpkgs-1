@@ -1,33 +1,24 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xbattbar: fix build with gcc 14, refactor
-Date: Mon, 10 Mar 2025 11:56:14 +0000
-Message-ID: <388567.c2710338625@nixpkgs.nixlore.dev>
-In-Reply-To: <388567@nixpkgs.nixlore.dev>
-References: <388567@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 11:57:26 +0000
+Message-ID: <388567.rc1987143625@nixpkgs.nixlore.dev>
+In-Reply-To: <388567.patch.d1b07b4644c5@nixpkgs.nixlore.dev>
+References: <388567@nixpkgs.nixlore.dev> <388567.patch.d1b07b4644c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388567#issuecomment-2710338625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388567#discussion_r1987143625
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/xb/xbattbar/package.nix b/pkgs/by-name/xb/xbattbar/package.nix
+> @@ -28,27 +27,36 @@ stdenv.mkDerivation rec {
+>    #   does.
+>    # - perl shebang patches for acpi/sys scripts
+>    # - unhardcode path to checker scripts
+> -  patchPhase = ''
+> -    patch -p1 < ${./sys-by-default.patch}
+> +  # - add missing return type in main function
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388567`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xbattbar
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xbattbar
+This comment should be attached to `postPatch`

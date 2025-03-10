@@ -1,47 +1,15 @@
-From: "amesgen" <amesgen@amesgen.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundlerUpdateScript: format `gemset.nix` with nixfmt
-Date: Mon, 10 Mar 2025 15:39:41 +0000
-Message-ID: <388722.patch.1cbcf830c3e2@nixpkgs.nixlore.dev>
-In-Reply-To: <388722@nixpkgs.nixlore.dev>
-References: <388722@nixpkgs.nixlore.dev>
+Subject: Re: steam: failed to load steamui.so
+Date: Mon, 10 Mar 2025 15:40:14 +0000
+Message-ID: <388721.c2711021368@nixpkgs.nixlore.dev>
+In-Reply-To: <388721@nixpkgs.nixlore.dev>
+References: <388721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388722/commits/1cbcf830c3e2e60e855aa90ee1971c0338fbe729
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388721#issuecomment-2711021368
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c85958fdc1b8cdd0976902b8e386dde5844690f)
----
- .../development/ruby-modules/bundler-update-script/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/ruby-modules/bundler-update-script/default.nix b/pkgs/development/ruby-modules/bundler-update-script/default.nix
-index 037aeef4a0e7..2135e42a2279 100644
---- a/pkgs/development/ruby-modules/bundler-update-script/default.nix
-+++ b/pkgs/development/ruby-modules/bundler-update-script/default.nix
-@@ -7,6 +7,7 @@
-   coreutils,
-   git,
-   nix,
-+  nixfmt-rfc-style,
- }:
- 
- attrPath:
-@@ -21,6 +22,7 @@ let
-         coreutils
-         git
-         nix
-+        nixfmt-rfc-style
-       ]
-     }
-     set -o errexit
-@@ -39,6 +41,7 @@ let
-     export BUNDLE_FORCE_RUBY_PLATFORM=1
-     bundler lock --update
-     bundix
-+    nixfmt gemset.nix
-   '';
- in
- [
+Do you have a minimal config that reproduces the issue?

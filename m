@@ -1,72 +1,97 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mastodon: 4.3.4 -> 4.3.5
-Date: Mon, 10 Mar 2025 12:03:46 +0000
-Message-ID: <388668.patch.796a82222c38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mastodon: 4.3.5 -> 4.3.6
+Date: Mon, 10 Mar 2025 12:03:47 +0000
+Message-ID: <388668.patch.60d28783f683@nixpkgs.nixlore.dev>
 In-Reply-To: <388668@nixpkgs.nixlore.dev>
 References: <388668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388668/commits/796a82222c3843b860d0551607ff711090f101c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388668/commits/60d28783f683f992d7634f998e4125e46584e8a8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/mastodon/mastodon/releases/tag/v4.3.5
+Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.3.6
 ---
- pkgs/servers/mastodon/gemset.nix | 8 ++++----
- pkgs/servers/mastodon/source.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/servers/mastodon/gemset.nix | 16 ++++++++--------
+ pkgs/servers/mastodon/source.nix |  4 ++--
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/servers/mastodon/gemset.nix b/pkgs/servers/mastodon/gemset.nix
-index d61446218e45..5615cc8d11e9 100644
+index 5615cc8d11e9..eb7580d17a1e 100644
 --- a/pkgs/servers/mastodon/gemset.nix
 +++ b/pkgs/servers/mastodon/gemset.nix
-@@ -1368,10 +1368,10 @@
+@@ -2460,10 +2460,10 @@
      platforms = [ ];
      source = {
        remotes = [ "https://rubygems.org" ];
--      sha256 = "13wcwdpdx1asjxvqpyxwlcazzsjisls28jjn28d9cqw9zwszcm1p";
-+      sha256 = "06yllpzx5ib7cv1ar03279gm2qywnzsqfiz42g5y9fmp7z24yiik";
+-      sha256 = "1km0wqx9pj609jidvrqfsvzbzfgdnlpdnv7i7xfqm3wb55vk5w6y";
++      sha256 = "1hjnb5b5m549irs0h1455ipzsv82pikdagx9wjb6r4j1bkjy494d";
        type = "gem";
      };
--    version = "2.3.3";
-+    version = "2.3.4";
+-    version = "2.1.2";
++    version = "2.1.3";
    };
-   flatware-rspec = {
+   omniauth-cas = {
      dependencies = [
-@@ -1382,10 +1382,10 @@
+@@ -2503,10 +2503,10 @@
      platforms = [ ];
      source = {
        remotes = [ "https://rubygems.org" ];
--      sha256 = "0dgl20mi9a5iwcy6v9jq148ljy9rrvyjhp1rpd1sgadfw6kxzbhc";
-+      sha256 = "1gqkjilaqbd6qq80rx3fbjppjbllndvhd629yyd29943lrp3m9nb";
+-      sha256 = "00nn24s74miy7p65y8lwpjfwgcn7fwld61f9ghngal4asgw6pfwa";
++      sha256 = "1c2i8yry06qpqg4k8xps5aj0hfw7l7m5vdqf85sbpr04ngfdpq6l";
        type = "gem";
      };
--    version = "2.3.3";
-+    version = "2.3.4";
+-    version = "2.2.1";
++    version = "2.2.3";
    };
-   fog-core = {
+   omniauth_openid_connect = {
+     dependencies = [
+@@ -3204,10 +3204,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "12mv97fz3jp6nl4bc36wiqwdiivv5lgqcpfnan91w20rzapljk22";
++      sha256 = "1yzhcwvfkrlb8l79w24yjclv636jn6rnznp95shmssk934bi1vnc";
+       type = "gem";
+     };
+-    version = "2.2.11";
++    version = "2.2.13";
+   };
+   rack-attack = {
+     dependencies = [ "rack" ];
+@@ -3970,10 +3970,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1adq06m684gnpjp6qyb8shgj8jjy2npcfg7y6mg2ab9ilfdq6684";
++      sha256 = "0vgsvdaglz1spx9gxrr6xh7qqhi4qd8jd06h2ihwxmazj9ajld6y";
+       type = "gem";
+     };
+-    version = "1.17.0";
++    version = "1.18.0";
+   };
+   ruby-vips = {
      dependencies = [
 diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index b95cb2d38edd..eaea11dae632 100644
+index eaea11dae632..a83b99514390 100644
 --- a/pkgs/servers/mastodon/source.nix
 +++ b/pkgs/servers/mastodon/source.nix
 @@ -5,14 +5,14 @@
    patches ? [ ],
  }:
  let
--  version = "4.3.4";
-+  version = "4.3.5";
+-  version = "4.3.5";
++  version = "4.3.6";
  in
  (applyPatches {
    src = fetchFromGitHub {
      owner = "mastodon";
      repo = "mastodon";
      rev = "v${version}";
--    hash = "sha256-2FpiFSK9CBm7eHqVvV8pPp6fLc5jCcUektpSyxNnXtw=";
-+    hash = "sha256-sGjb9D2BcCd8a7f8XPUI/FN6Za7uTv5i123/zkS24i0=";
+-    hash = "sha256-sGjb9D2BcCd8a7f8XPUI/FN6Za7uTv5i123/zkS24i0=";
++    hash = "sha256-cTJmSrQ+xlDfrAyHKeiIvrUOgAh9DQT2NNizN8XT3P0=";
    };
    patches = patches ++ [ ];
  })

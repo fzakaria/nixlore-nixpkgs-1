@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neotest-mocha: init at 2024-07-30
-Date: Mon, 10 Mar 2025 13:19:13 +0000
-Message-ID: <382004.merged.1741612753@nixpkgs.nixlore.dev>
-In-Reply-To: <382004@nixpkgs.nixlore.dev>
-References: <382004@nixpkgs.nixlore.dev>
+Subject: Re: Python3Packages.simplekv: Improperly adds pytestCheckHook to dependencies
+Date: Mon, 10 Mar 2025 13:41:07 +0000
+Message-ID: <382050.c2710637279@nixpkgs.nixlore.dev>
+In-Reply-To: <382050@nixpkgs.nixlore.dev>
+References: <382050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382004
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382050#issuecomment-2710637279
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a49fd91fe223da58595a8fdf900261d47e01de4.
+What does it mean for the upstream to handle their optional requirements? We can't pull in a python project's optional dependency groups reasonably, can we? Without that ability, we have to do the mapping manually. 
+
+If we do it at all, we should do it manually and fully. If we don't, we shouldn't do it partially. Your PR does it partially (and does not address a generalize-able usecase, imo).

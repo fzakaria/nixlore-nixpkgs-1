@@ -1,47 +1,57 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.paco:_4.2.2_=E2=86=92_4.2.3;_coqPackage?= =?utf-8?q?s.ITree:_5.2.0_=E2=86=92_5.2.1?=
-Date: Mon, 10 Mar 2025 16:29:34 +0000
-Message-ID: <388739@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.paco:_4.2.2_=E2=86=92_4.2.3?=
+Date: Mon, 10 Mar 2025 16:29:35 +0000
+Message-ID: <388739.patch.f289fc21f281@nixpkgs.nixlore.dev>
+In-Reply-To: <388739@nixpkgs.nixlore.dev>
+References: <388739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388739/commits/f289fc21f2812375e47c3081fc019d84c3239db5
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested: https://github.com/coq-community/coq-nix-toolbox/pull/334
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+coqPackages.ITree: 5.2.0 → 5.2.1
 ---
+ pkgs/development/coq-modules/ITree/default.nix | 4 +++-
+ pkgs/development/coq-modules/paco/default.nix  | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388739
-base-commit: 40ce21b7510f9c0fd3441ddae1bd49a54c18cbf6
+diff --git a/pkgs/development/coq-modules/ITree/default.nix b/pkgs/development/coq-modules/ITree/default.nix
+index 981afa1180bd..8491e8c4bb29 100644
+--- a/pkgs/development/coq-modules/ITree/default.nix
++++ b/pkgs/development/coq-modules/ITree/default.nix
+@@ -14,9 +14,11 @@ mkCoqDerivation rec {
+   defaultVersion =
+     with lib.versions;
+     lib.switch coq.version [
+-      { case = range "8.13" "9.0"; out = "5.2.0+20241009"; }
++      { case = range "8.14" "9.0"; out = "5.2.1"; }
++      { case = isEq "8.13"; out = "5.2.0+20241009"; }
+       { case = range "8.10" "8.16"; out = "4.0.0"; }
+     ] null;
++  release."5.2.1".sha256 = "sha256-3ExKHXIA8EnzAPzSbdB9FTN2OcLCVS5WtmrHOiN9UiQ=";
+   release."5.2.0+20241009".sha256 = "sha256-eg47YgnIonCq7XOUgh9uzoKsuFCvsOSTZhgFLNNcPD0=";
+   release."5.2.0+20241009".rev = "abd1c7d3935cf03f02bf90e028e6cd3d3dce7713";
+   release."5.2.0".sha256 = "sha256-rKLz7ekZf/9xcQefBRsAdULmk81olzQ1W28y61vCDsY=";
+diff --git a/pkgs/development/coq-modules/paco/default.nix b/pkgs/development/coq-modules/paco/default.nix
+index 97b5061c8e58..ceb0a6a5064b 100644
+--- a/pkgs/development/coq-modules/paco/default.nix
++++ b/pkgs/development/coq-modules/paco/default.nix
+@@ -13,12 +13,14 @@ mkCoqDerivation {
+   defaultVersion =
+     with lib.versions;
+     lib.switch coq.coq-version [
+-      { case = range "8.13" "9.0"; out = "4.2.2"; }
++      { case = range "8.14" "9.0"; out = "4.2.3"; }
++      { case = isEq "8.13"; out = "4.2.2"; }
+       { case = range "8.12" "8.17"; out = "4.1.2"; }
+       { case = range "8.9" "8.13"; out = "4.1.1"; }
+       { case = range "8.6" "8.13"; out = "4.0.2"; }
+       { case = isEq "8.5"; out = "1.2.8"; }
+     ] null;
++  release."4.2.3".sha256 = "sha256-ldUjNd5daUu2B3v4tk20/iXFgyUuW4XHlbubTInpwcs=";
+   release."4.2.2".sha256 = "sha256-qr6o45Q90FK+kkBUJ+W7QhiA0YQRb1RUwwXUpTTFt8A=";
+   release."4.2.0".sha256 = "sha256-YHYtiz9hium96n3owL/C99AjJAFTlTCmmb2+ttevgMY=";
+   release."4.1.2".sha256 = "sha256:1l8mwakqp4wnppsldl8wp2j24h1jvadnvrsgf35xnvdyygypjp2v";

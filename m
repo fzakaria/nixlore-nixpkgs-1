@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g2o: 20230806 -> 20241228
-Date: Sun, 09 Mar 2025 21:38:44 +0000
-Message-ID: <378587.merged.1741556324@nixpkgs.nixlore.dev>
-In-Reply-To: <378587@nixpkgs.nixlore.dev>
-References: <378587@nixpkgs.nixlore.dev>
+Subject: Re: zfs-kernel-2.3.0: not possible to build using kernel 6.13
+Date: Mon, 10 Mar 2025 17:57:12 +0000
+Message-ID: <378790.c2711399210@nixpkgs.nixlore.dev>
+In-Reply-To: <378790@nixpkgs.nixlore.dev>
+References: <378790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378587
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378790#issuecomment-2711399210
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34fc64d5a521c7cc12e520613b4c0cccd46c88ce.
+2.3.1 supports 6.13 kernel: https://github.com/openzfs/zfs/pull/17114

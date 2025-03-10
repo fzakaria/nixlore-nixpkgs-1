@@ -1,38 +1,55 @@
-From: "Sandeep Patel" <96694484+sandptel@users.noreply.github.com>
+From: "ca5ua1" <ca5ua1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] i3xrocks: init at 1.3.6-1
-Date: Mon, 10 Mar 2025 08:54:17 +0000
-Message-ID: <388629.patch.d8d5c742db7a@nixpkgs.nixlore.dev>
-In-Reply-To: <388629@nixpkgs.nixlore.dev>
-References: <388629@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_HyperHDR_20.0.0.0_=E2=86=92_21.0.0.0?=
+Date: Mon, 10 Mar 2025 08:57:24 +0000
+Message-ID: <388630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388629/commits/d8d5c742db7a71b2f6f48d2995d0e30791617c1e
-X-GitHub-Login: sandptel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388630
+X-GitHub-Login: ca5ua1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/i3/i3xrocks/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/i3/i3xrocks/package.nix b/pkgs/by-name/i3/i3xrocks/package.nix
-index e0dcee67e2e5..24a1126b924e 100644
---- a/pkgs/by-name/i3/i3xrocks/package.nix
-+++ b/pkgs/by-name/i3/i3xrocks/package.nix
-@@ -21,13 +21,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-qZWuYRwgSNVURxaZDzBU6yUcpIMUeGZg3HXlI8KzyX4=";
-   };
- 
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-   buildInputs = [
-     autoconf
-     automake
-     pkg-config
-     xcbutilxrm
-     xcbutil
--    autoreconfHook
-   ];
- 
-   meta = {
+- Unstable (25.05)
+
+### Package name
+
+hyperhdr
+
+### Upstream version
+
+21.0.0.0
+
+### Nixpkgs version
+
+20.0.0.0
+
+### Changelog
+
+https://github.com/awawa-dev/HyperHDR/releases/tag/v21.0.0.0
+
+### Notify maintainers
+
+@mweinelt 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388630

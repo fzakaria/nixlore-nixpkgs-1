@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libtrawldb: init at 0.1-3
-Date: Mon, 10 Mar 2025 16:23:17 +0000
-Message-ID: <388642.r2671559794@nixpkgs.nixlore.dev>
-In-Reply-To: <388642@nixpkgs.nixlore.dev>
-References: <388642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.deal: 4.24.4 -> 4.24.5
+Date: Mon, 10 Mar 2025 16:25:14 +0000
+Message-ID: <388738.merged.1741623914@nixpkgs.nixlore.dev>
+In-Reply-To: <388738@nixpkgs.nixlore.dev>
+References: <388738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388642#pullrequestreview-2671559794
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388738
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-24.11 as 32dbacf8bec03cb06ac5e604181686afe42211ff.

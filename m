@@ -1,15 +1,32 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] victoriametrics: 1.112.0 -> 1.113.0
-Date: Mon, 10 Mar 2025 15:41:20 +0000
-Message-ID: <388714.c2711024909@nixpkgs.nixlore.dev>
-In-Reply-To: <388714@nixpkgs.nixlore.dev>
-References: <388714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedistar: useFetchCargoVendor
+Date: Mon, 10 Mar 2025 15:42:47 +0000
+Message-ID: <388720.c2711029215@nixpkgs.nixlore.dev>
+In-Reply-To: <388720@nixpkgs.nixlore.dev>
+References: <388720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388714#issuecomment-2711024909
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388720#issuecomment-2711029215
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging-next (in which the go bump is part of) will be ready quite soon, so I'd suggest to just wait for that
+thanks for fixing it...
+
+i saw the warning when merging fedistar, but it never broke _eval_ for me. is that some nix flag or impurity, or something i should do differently when merging rust packages next time?
+```
+$ nix-build --builders '' -A fedistar
+evaluation warning: rustPlatform.fetchCargoTarball is deprecated in favor of rustPlatform.fetchCargoVendor.
+                    If you are using buildRustPackage, try setting useFetchCargoVendor = true and regenerating cargoHash.
+                    See the 25.05 release notes for more information.
+/nix/store/vwypk347acs6jngbhfiai7iw5rljqq1k-fedistar-1.11.0
+$ git show
+commit 79bd76304cc84c038e844c1034771315c68ca5d1 (HEAD)
+Merge: 0611e68f8e2c 7d568727cf97
+Author: Colin <colin@uninsane.org>
+Date:   2025-03-10 15:10:35 +0000
+
+    fedistar: init at 1.11.0 (#366043)
+```
+```

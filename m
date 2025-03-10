@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nikitax44" <nikitax44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {vimPlugins.sniprun,gdmd}: use replaceVars intead of substituteAll
-Date: Mon, 10 Mar 2025 18:12:07 +0000
-Message-ID: <388753.merged.1741630327@nixpkgs.nixlore.dev>
-In-Reply-To: <388753@nixpkgs.nixlore.dev>
-References: <388753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecc-rs: use `set` instead of `prefix` in wrapper
+Date: Mon, 10 Mar 2025 18:12:08 +0000
+Message-ID: <388749.c2711434997@nixpkgs.nixlore.dev>
+In-Reply-To: <388749@nixpkgs.nixlore.dev>
+References: <388749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388753
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388749#issuecomment-2711434997
+X-GitHub-Login: nikitax44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ac930de53957ffad73a8b18e11c61b2d1e94432.
+`ecc-rs` also needs `sed` and `sh`:
+https://github.com/eunomia-bpf/eunomia-bpf/blob/291304bf415817d2f5b46a3655d9f9594b8672a6/compiler/cmd/src/config/mod.rs#L215 and
+https://github.com/sagiegurari/run_script/blob/d7abcffdcf314b907bb2325a4c0f6698f96f93f6/src/runner.rs#L172

@@ -1,15 +1,24 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian: new package uses APFS, unable to open
-Date: Mon, 10 Mar 2025 22:12:30 +0000
-Message-ID: <388526.c2711963912@nixpkgs.nixlore.dev>
-In-Reply-To: <388526@nixpkgs.nixlore.dev>
-References: <388526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdisk: Modernise, fix build, 0.9 -> 0.10
+Date: Mon, 10 Mar 2025 22:15:44 +0000
+Message-ID: <388480.rc1988097586@nixpkgs.nixlore.dev>
+In-Reply-To: <388480.rc1986952443@nixpkgs.nixlore.dev>
+References: <388480@nixpkgs.nixlore.dev> <388480.rc1986952443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388526#issuecomment-2711963912
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388480#discussion_r1988097586
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter i was unaware of that, thank you for the heads up! will look into it once i find some time <3
+> diff --git a/pkgs/by-name/pd/pdisk/package.nix b/pkgs/by-name/pd/pdisk/package.nix
+> @@ -41,30 +39,30 @@ stdenv.mkDerivation rec {
+>        url = "https://aur.archlinux.org/cgit/aur.git/plain/linux_strerror.patch?h=pdisk&id=d0c930ea8bcac008bbd0ade1811133a625caea54";
+>        sha256 = "sha256-HGJIS+vTn6456KtaETutIgTPPBm2C9OHf1anG8yaJPo=";
+>      })
+> +
+> +    # Fix missing includes on Linux
+> +    ./cmdline.patch
+
+fair enough

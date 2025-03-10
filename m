@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imv: add patch for libnsgif
-Date: Mon, 10 Mar 2025 15:48:05 +0000
-Message-ID: <388255.c2711045685@nixpkgs.nixlore.dev>
-In-Reply-To: <388255@nixpkgs.nixlore.dev>
-References: <388255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 11.1.3 -> 12.0.0
+Date: Mon, 10 Mar 2025 15:57:47 +0000
+Message-ID: <388208.merged.1741622267@nixpkgs.nixlore.dev>
+In-Reply-To: <388208@nixpkgs.nixlore.dev>
+References: <388208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388255#issuecomment-2711045685
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388208
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like the url is not stable
-
-It was my mistake, I switched from `fetchurl` to `fetchpatch` but forgot to update the hash. The URL is stable, it still returns the old hash with `fetchurl`.
+Merged into master as 345bccdc47e23ca4430e5074321aac5289b971c4.

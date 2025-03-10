@@ -1,26 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otf2: init at 3.0.3
-Date: Mon, 10 Mar 2025 23:57:13 +0000
-Message-ID: <388838.c2712109497@nixpkgs.nixlore.dev>
-In-Reply-To: <388838@nixpkgs.nixlore.dev>
-References: <388838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stardust-xr-*: use fetchCargoVendor
+Date: Mon, 10 Mar 2025 23:57:52 +0000
+Message-ID: <388813.r2672421946@nixpkgs.nixlore.dev>
+In-Reply-To: <388813@nixpkgs.nixlore.dev>
+References: <388813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388838#issuecomment-2712109497
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388813#pullrequestreview-2672421946
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
++20 -18,516 LGTM!
 
-Command: `nixpkgs-review pr 388838`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- otf2
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

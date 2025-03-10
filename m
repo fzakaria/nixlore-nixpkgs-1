@@ -1,47 +1,47 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nilaway: 0-unstable-2024-10-10 -> 0-unstable-2025-03-07
-Date: Mon, 10 Mar 2025 20:16:34 +0000
-Message-ID: <388800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nilaway: 0-unstable-2024-10-10 -> 0-unstable-2025-03-07
+Date: Mon, 10 Mar 2025 20:16:35 +0000
+Message-ID: <388800.patch.1f5a39ac7b49@nixpkgs.nixlore.dev>
+In-Reply-To: <388800@nixpkgs.nixlore.dev>
+References: <388800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388800/commits/1f5a39ac7b49182ef8db9496db43ab973b0f9a3a
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also fixes build after the Go 1.24 upgrade in staging-next: https://hydra.nixos.org/build/291836003/log/tail
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nilaway/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388800
-base-commit: 85c607e61ff3ab09528c20dc445486d159b14c47
+diff --git a/pkgs/by-name/ni/nilaway/package.nix b/pkgs/by-name/ni/nilaway/package.nix
+index 4a899e7ef690..f333cb03e103 100644
+--- a/pkgs/by-name/ni/nilaway/package.nix
++++ b/pkgs/by-name/ni/nilaway/package.nix
+@@ -4,18 +4,18 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule {
+   pname = "nilaway";
+-  version = "0-unstable-2024-10-10";
++  version = "0-unstable-2025-03-07";
+ 
+   src = fetchFromGitHub {
+     owner = "uber-go";
+     repo = "nilaway";
+-    rev = "ba14292918d814eeaea4de62da2ad0daae92f8b0";
+-    hash = "sha256-HAfuhGxmnMJvkz2vxBZ5kWsgSIw5KKlZp36HCLfCRxo=";
++    rev = "19305c7c699bd0d370acd26d6769df1d7af8fb29";
++    hash = "sha256-99L9dF76vZbh1NdXtKu5Bcnnca94Roybm3q18SDmZAk=";
+   };
+ 
+-  vendorHash = "sha256-5qaEvQoK5S0svqzFAbJb8wy8yApyRpz4QE8sOhcjdaA=";
++  vendorHash = "sha256-pthCLpy5pISKwdmeaJxPq8BxJLUwLwS2/hGMBt6/O4I=";
+ 
+   subPackages = [ "cmd/nilaway" ];
+   excludedPackages = [ "tools" ];

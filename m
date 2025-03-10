@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.10.2 -> 4.11
-Date: Mon, 10 Mar 2025 20:18:22 +0000
-Message-ID: <388538.merged.1741637902@nixpkgs.nixlore.dev>
-In-Reply-To: <388538@nixpkgs.nixlore.dev>
-References: <388538@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: backrest
+Date: Mon, 10 Mar 2025 20:40:20 +0000
+Message-ID: <388168.c2711773389@nixpkgs.nixlore.dev>
+In-Reply-To: <388168@nixpkgs.nixlore.dev>
+References: <388168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388538
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388168#issuecomment-2711773389
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f88c43f34c6d6efafd815537ef9b697f9c27f89f.
+Now it builds on my main machine where I previously could reproduce this. Seems likely it's just a flaky test, if it happens again I'd disable it.

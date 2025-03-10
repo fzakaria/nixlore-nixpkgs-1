@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix various blocking haskell packages
-Date: Mon, 10 Mar 2025 09:02:03 +0000
-Message-ID: <388510.c2709865424@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 09:02:18 +0000
+Message-ID: <388510.r2670219286@nixpkgs.nixlore.dev>
 In-Reply-To: <388510@nixpkgs.nixlore.dev>
 References: <388510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510#issuecomment-2709865424
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510#pullrequestreview-2670219286
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for doing this @mpscholten. As one of the upstream maintainers of the affected packages I would very much appreciate a quick bug report about the bound. (Well, okay, I now know the problem with taskwarrior.^^)
+Approved.
+
+Reviewed-by: sorki <sorki@users.noreply.github.com>

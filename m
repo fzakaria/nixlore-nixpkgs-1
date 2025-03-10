@@ -1,31 +1,56 @@
-From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=BA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_nixos/movim:_add_overridden_package_to_=C3=B0_envir?= =?utf-8?q?onment_(inc._symlinks)?=
-Date: Mon, 10 Mar 2025 15:57:36 +0000
-Message-ID: <388728.patch.bc27f99008d8@nixpkgs.nixlore.dev>
-In-Reply-To: <388728@nixpkgs.nixlore.dev>
-References: <388728@nixpkgs.nixlore.dev>
+Subject: Package request: pythonPackages.unsloth
+Date: Mon, 10 Mar 2025 15:59:04 +0000
+Message-ID: <388729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388728/commits/bc27f99008d8f3d5a33f4644547a065877d0ad16
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388729
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/movim.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the package
 
-diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-index 0c0b6c603cbc..07ff67233317 100644
---- a/nixos/modules/services/web-apps/movim.nix
-+++ b/nixos/modules/services/web-apps/movim.nix
-@@ -504,7 +504,7 @@ in
-   };
- 
-   config = mkIf cfg.enable {
--    environment.systemPackages = [ cfg.package ];
-+    environment.systemPackages = [ package ];
- 
-     users = {
-       users =
+Unsloth is an open-source Python framework designed to accelerate the fine-tuning of large language models (LLMs) such as Llama 3, Phi 3.5, and Mistral.
+
+### Upstream homepage
+
+https://unsloth.ai/
+
+### Source URL
+
+https://github.com/unslothai/unsloth
+
+### License
+
+Apache-2.0 license
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388729

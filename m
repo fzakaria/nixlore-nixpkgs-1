@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "HollowMan6" <HollowMan6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stremio: fix license, move to by-name, refactor, add maintainer
-Date: Mon, 10 Mar 2025 00:27:30 +0000
-Message-ID: <383674.merged.1741566450@nixpkgs.nixlore.dev>
-In-Reply-To: <383674@nixpkgs.nixlore.dev>
-References: <383674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdbook-pdf-outline: 0.1.4 -> 0.1.6
+Date: Mon, 10 Mar 2025 14:02:51 +0000
+Message-ID: <383630.rc1987352830@nixpkgs.nixlore.dev>
+In-Reply-To: <383630.rc1986437113@nixpkgs.nixlore.dev>
+References: <383630@nixpkgs.nixlore.dev> <383630.rc1986437113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383674
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383630#discussion_r1987352830
+X-GitHub-Login: HollowMan6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82da93c56933971b5b275e5a6e26f21f085dc937.
+> diff --git a/pkgs/by-name/md/mdbook-pdf-outline/package.nix b/pkgs/by-name/md/mdbook-pdf-outline/package.nix
+> @@ -26,7 +26,10 @@ python3Packages.buildPythonApplication rec {
+>    meta = with lib; {
+>      homepage = "https://github.com/HollowMan6/mdbook-pdf";
+>      license = licenses.gpl3Plus;
+> -    maintainers = with maintainers; [ nix-julia ];
+> +    maintainers = with maintainers; [
+> +      nix-julia
+> +      hollowman6
+> +    ];
+
+Thank you for bringing mdbook-pdf-outline to nix in the first place, too!

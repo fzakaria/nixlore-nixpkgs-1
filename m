@@ -1,19 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbps: fix build with gcc 14
-Date: Mon, 10 Mar 2025 11:25:12 +0000
-Message-ID: <388558.r2670621525@nixpkgs.nixlore.dev>
-In-Reply-To: <388558@nixpkgs.nixlore.dev>
-References: <388558@nixpkgs.nixlore.dev>
+Subject: Re: firefox: AI Chatbot is enabled by default on firefox 136.0
+Date: Mon, 10 Mar 2025 11:28:31 +0000
+Message-ID: <388658.c2710269616@nixpkgs.nixlore.dev>
+In-Reply-To: <388658@nixpkgs.nixlore.dev>
+References: <388658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388558#pullrequestreview-2670621525
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388658#issuecomment-2710269616
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is literally the first feature they point out in https://www.mozilla.org/en-US/firefox/136.0/releasenotes/, and it is not part of a staged rollout.
 
-Patch matches what is expected
-
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+That being said, you need to log in with one of the services for the feature to become active/useful. You can disable this feature entirely by disabling `browser.ml.chat.enabled` in `about:config`.

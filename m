@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/opendkim: Add selector in multi domain
-Date: Mon, 10 Mar 2025 15:51:38 +0000
-Message-ID: <381432.rc1987576636@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 15:54:27 +0000
+Message-ID: <381432.rc1987581817@nixpkgs.nixlore.dev>
 In-Reply-To: <381432.rc1983363500@nixpkgs.nixlore.dev>
 References: <381432@nixpkgs.nixlore.dev> <381432.rc1983363500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381432#discussion_r1987576636
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381432#discussion_r1987581817
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,28 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        cfg.configFile
 > +      ];
 
-I think that is better : 
-
-```
-[
-  "-f"
-  "-l"
-  "-p"
-  cfg.socket
-] ++ (if cfg.domainConfigs != { } then [
-  "-x"
-  configFile
-] else
-  [
-    "-d"
-    cfg.domains
-    "-k"
-    "${cfg.keyPath}/${cfg.selector}.private"
-    "-s"
-    cfg.selector
-  ] ++ lib.optionals (cfg.configFile != null) [
-    "-x"
-    cfg.configFile
-  ]
-);
-```
+Nesting of multiple if's just makes the code less readable.

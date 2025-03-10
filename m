@@ -1,27 +1,27 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.libsysinfo: init
-Date: Mon, 10 Mar 2025 09:57:16 +0000
-Message-ID: <387377.rc1986961421@nixpkgs.nixlore.dev>
-In-Reply-To: <387377.patch.6813f7fdaaa4@nixpkgs.nixlore.dev>
-References: <387377@nixpkgs.nixlore.dev> <387377.patch.6813f7fdaaa4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i2pd-tools: init at 2.56.0
+Date: Mon, 10 Mar 2025 09:59:04 +0000
+Message-ID: <387286.rc1986964476@nixpkgs.nixlore.dev>
+In-Reply-To: <387286.patch.86ced763827c@nixpkgs.nixlore.dev>
+References: <387286@nixpkgs.nixlore.dev> <387286.patch.86ced763827c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387377#discussion_r1986961421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387286#discussion_r1986964476
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libsysinfo.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libsysinfo.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/i2/i2pd-tools/package.nix b/pkgs/by-name/i2/i2pd-tools/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  lib,
-> +  mkDerivation,
-> +  fetchurl,
-> +  fetchFromGitHub,
-> +}:
-> +let
-> +  pcFile = fetchurl {
-> +    url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/a613e66a54d54251878412b74c1e99defdac4192/devel/libsysinfo/files/libsysinfo.pc.in";
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Toolsuite to work with keys and eepsites";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ MulliganSecurity ];
 
-has the pc file been removed or broken after this commit?
+Did you added yourself to the maintainers list? The CI show evaluation failing on undefined `MulliganSecurity`

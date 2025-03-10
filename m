@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sfml: 2.5.1 -> 2.6.2
-Date: Mon, 10 Mar 2025 02:04:04 +0000
-Message-ID: <388455.merged.1741572244@nixpkgs.nixlore.dev>
-In-Reply-To: <388455@nixpkgs.nixlore.dev>
-References: <388455@nixpkgs.nixlore.dev>
+Subject: Re: gruvbox-plus-icons: dead links for some icons
+Date: Mon, 10 Mar 2025 02:23:47 +0000
+Message-ID: <388522.c2709272212@nixpkgs.nixlore.dev>
+In-Reply-To: <388522@nixpkgs.nixlore.dev>
+References: <388522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388455
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388522#issuecomment-2709272212
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dba02c7790249c2d05dfcc3e2dc39a38631cd0db.
+@fchaix would you mind confirming the issue goes away if you use the 6.2.0 branch that Gliczy has been working on?

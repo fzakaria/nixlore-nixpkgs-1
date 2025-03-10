@@ -1,47 +1,145 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rathole: migrate to runTest
-Date: Mon, 10 Mar 2025 20:44:17 +0000
-Message-ID: <388804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rathole: migrate to runTest
+Date: Mon, 10 Mar 2025 20:44:18 +0000
+Message-ID: <388804.patch.f6c293d733bb@nixpkgs.nixlore.dev>
+In-Reply-To: <388804@nixpkgs.nixlore.dev>
+References: <388804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388804/commits/f6c293d733bbc0e8eb0ed2f34b2cecce6911d213
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/rathole.nix   | 90 +++++++++++++++++++--------------------
+ 2 files changed, 46 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388804
-base-commit: f09635ef8e1c8b525c88de32be4f4ca4b3c55767
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c860c8a6a782..31375e829d97 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -969,7 +969,7 @@ in {
+   radicle = runTest ./radicle.nix;
+   ragnarwm = handleTest ./ragnarwm.nix {};
+   rasdaemon = handleTest ./rasdaemon.nix {};
+-  rathole = handleTest ./rathole.nix {};
++  rathole = runTest ./rathole.nix;
+   readarr = handleTest ./readarr.nix {};
+   realm = handleTest ./realm.nix {};
+   readeck = runTest ./readeck.nix;
+diff --git a/nixos/tests/rathole.nix b/nixos/tests/rathole.nix
+index 56d7a0129f80..a6c11af62888 100644
+--- a/nixos/tests/rathole.nix
++++ b/nixos/tests/rathole.nix
+@@ -1,43 +1,44 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
++{ lib, ... }:
+ 
+-  let
+-    successMessage = "Success 3333115147933743662";
+-  in
+-  {
+-    name = "rathole";
+-    meta.maintainers = with lib.maintainers; [ xokdvium ];
+-    nodes = {
+-      server = {
+-        networking = {
+-          useNetworkd = true;
+-          useDHCP = false;
+-          firewall.enable = false;
+-        };
++let
++  successMessage = "Success 3333115147933743662";
++in
++{
++  name = "rathole";
++  meta.maintainers = with lib.maintainers; [ xokdvium ];
++  nodes = {
++    server = {
++      networking = {
++        useNetworkd = true;
++        useDHCP = false;
++        firewall.enable = false;
++      };
+ 
+-        systemd.network.networks."01-eth1" = {
+-          name = "eth1";
+-          networkConfig.Address = "10.0.0.1/24";
+-        };
++      systemd.network.networks."01-eth1" = {
++        name = "eth1";
++        networkConfig.Address = "10.0.0.1/24";
++      };
+ 
+-        services.rathole = {
+-          enable = true;
+-          role = "server";
+-          settings = {
+-            server = {
+-              bind_addr = "0.0.0.0:2333";
+-              services = {
+-                success-message = {
+-                  bind_addr = "0.0.0.0:80";
+-                  token = "hunter2";
+-                };
++      services.rathole = {
++        enable = true;
++        role = "server";
++        settings = {
++          server = {
++            bind_addr = "0.0.0.0:2333";
++            services = {
++              success-message = {
++                bind_addr = "0.0.0.0:80";
++                token = "hunter2";
+               };
+             };
+           };
+         };
+       };
++    };
+ 
+-      client = {
++    client =
++      { pkgs, ... }:
++      {
+         networking = {
+           useNetworkd = true;
+           useDHCP = false;
+@@ -72,18 +73,17 @@ import ./make-test-python.nix (
+           };
+         };
+       };
+-    };
++  };
+ 
+-    testScript = ''
+-      start_all()
+-      server.wait_for_unit("rathole.service")
+-      server.wait_for_open_port(2333)
+-      client.wait_for_unit("rathole.service")
+-      server.wait_for_open_port(80)
+-      response = server.succeed("curl http://127.0.0.1/success-message.txt")
+-      assert "${successMessage}" in response, "Got invalid response"
+-      response = client.succeed("curl http://10.0.0.1/success-message.txt")
+-      assert "${successMessage}" in response, "Got invalid response"
+-    '';
+-  }
+-)
++  testScript = ''
++    start_all()
++    server.wait_for_unit("rathole.service")
++    server.wait_for_open_port(2333)
++    client.wait_for_unit("rathole.service")
++    server.wait_for_open_port(80)
++    response = server.succeed("curl http://127.0.0.1/success-message.txt")
++    assert "${successMessage}" in response, "Got invalid response"
++    response = client.succeed("curl http://10.0.0.1/success-message.txt")
++    assert "${successMessage}" in response, "Got invalid response"
++  '';
++}

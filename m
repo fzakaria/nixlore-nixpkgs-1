@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pop-wallpapers: init at 1.0.5
-Date: Mon, 10 Mar 2025 08:17:05 +0000
-Message-ID: <357710.merged.1741594625@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 08:17:37 +0000
+Message-ID: <357710.c2709756395@nixpkgs.nixlore.dev>
 In-Reply-To: <357710@nixpkgs.nixlore.dev>
 References: <357710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357710
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357710#issuecomment-2709756395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de030e45d46cb8aa49f254ed6b98e40159adf0b4.
+Successfully created backport PR for `release-24.11`:
+- #388624

@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {hdr10plus_tool,humility,ion}: use fetchCargoVendor
-Date: Mon, 10 Mar 2025 16:33:13 +0000
-Message-ID: <388730.r2671592029@nixpkgs.nixlore.dev>
-In-Reply-To: <388730@nixpkgs.nixlore.dev>
-References: <388730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: make version and source overridable
+Date: Mon, 10 Mar 2025 16:34:19 +0000
+Message-ID: <388715.c2711180715@nixpkgs.nixlore.dev>
+In-Reply-To: <388715@nixpkgs.nixlore.dev>
+References: <388715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388730#pullrequestreview-2671592029
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388715#issuecomment-2711180715
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You can always combine override and overrideAttrs and https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/pf/pflotran/package.nix#L35-L41 is not ugly.
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+We had similar interfaces in kdePackages before and removed them again because usage with the FOD was error prone and sometimes even hid errors.

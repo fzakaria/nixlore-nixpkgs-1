@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/nextcloud: use LoadCredential to read secrets
-Date: Sat, 08 Mar 2025 12:00:23 +0000
-Message-ID: <367433.c2708231766@nixpkgs.nixlore.dev>
-In-Reply-To: <367433@nixpkgs.nixlore.dev>
-References: <367433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chime: init at 0.7-unstable-2023-03-06
+Date: Mon, 10 Mar 2025 07:56:19 +0000
+Message-ID: <367491.rc1986770943@nixpkgs.nixlore.dev>
+In-Reply-To: <367491.patch.a60d20ee7591@nixpkgs.nixlore.dev>
+References: <367491@nixpkgs.nixlore.dev> <367491.patch.a60d20ee7591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367433#issuecomment-2708231766
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367491#discussion_r1986770943
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have it on since a while and after the initial fixes I barely get any regressions. Maybe every 2 to 4 weeks. It is surprising. 😂
+> diff --git a/pkgs/development/python-modules/chime/default.nix b/pkgs/development/python-modules/chime/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  poetry-core,
+> +  stdenv,
+> +  unstableGitUpdater,
+> +}:
+> +
+> +buildPythonPackage {
+> +  pname = "chime";
+> +  version = "0-unstable-2023-03-06";
+
+```suggestion
+  version = "0.7-unstable-2023-03-06";
+```
+Last "release" was 0.7

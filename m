@@ -1,21 +1,47 @@
-From: "YikeZhou" <YikeZhou@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: circt: incompatible with cmake `find_package`
-Date: Mon, 10 Mar 2025 02:28:34 +0000
-Message-ID: <388175.c2709276820@nixpkgs.nixlore.dev>
-In-Reply-To: <388175@nixpkgs.nixlore.dev>
-References: <388175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.12.8 -> 1.13.0
+Date: Mon, 10 Mar 2025 02:31:14 +0000
+Message-ID: <388451.c2709279493@nixpkgs.nixlore.dev>
+In-Reply-To: <388451@nixpkgs.nixlore.dev>
+References: <388451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388175#issuecomment-2709276820
-X-GitHub-Login: YikeZhou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388451#issuecomment-2709279493
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello everyone,
+## `nixpkgs-review` result
 
-Thank you for your quick and helpful responses! @pineapplehunter I tried the following CMake commands, and this patch works smoothly.
-```cmake
-find_package(CIRCT REQUIRED CONFIG)
-include_directories(${CIRCT_INCLUDE_DIRS})
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388451`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux

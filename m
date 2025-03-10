@@ -1,17 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: 1.15.1 -> 1.15.2
-Date: Mon, 10 Mar 2025 12:26:34 +0000
-Message-ID: <372545.r2670777043@nixpkgs.nixlore.dev>
-In-Reply-To: <372545@nixpkgs.nixlore.dev>
-References: <372545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyquil: relax numpy
+Date: Mon, 10 Mar 2025 12:27:54 +0000
+Message-ID: <372090.r2670780228@nixpkgs.nixlore.dev>
+In-Reply-To: <372090@nixpkgs.nixlore.dev>
+References: <372090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372545#pullrequestreview-2670777043
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372090#pullrequestreview-2670780228
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Upstream diff](https://github.com/flatpak/xdg-desktop-portal-gtk/compare/1.15.1...1.15.2) looks okay:
+Approved.
 
-- [One less g-s-d use case](https://github.com/flatpak/xdg-desktop-portal-gtk/commit/7ffa373918369710bce886f78df487bf5ff5b6e2), should have updated the comment next to that dependency
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 372090`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python313Packages.cirq
+- python313Packages.cirq-rigetti
+- python313Packages.cirq-rigetti.dist
+- python313Packages.cirq.dist
+- python313Packages.pyquil
+- python313Packages.pyquil.dist
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.cirq
+- python312Packages.cirq-rigetti
+- python312Packages.cirq-rigetti.dist
+- python312Packages.cirq.dist
+- python312Packages.pyquil
+- python312Packages.pyquil.dist
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.45.2 -> 0.45.3
-Date: Mon, 10 Mar 2025 00:50:13 +0000
-Message-ID: <384248.merged.1741567813@nixpkgs.nixlore.dev>
-In-Reply-To: <384248@nixpkgs.nixlore.dev>
-References: <384248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-mail: 5.2.3 -> 5.3.0
+Date: Mon, 10 Mar 2025 01:20:30 +0000
+Message-ID: <384184.c2709209099@nixpkgs.nixlore.dev>
+In-Reply-To: <384184@nixpkgs.nixlore.dev>
+References: <384184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384248
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384184#issuecomment-2709209099
+X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 349a7560e56f03cb254030682662cc8b1ebfcc4f.
+can confirm this works well, can we get it merged?

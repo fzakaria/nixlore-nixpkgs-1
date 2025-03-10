@@ -1,27 +1,17 @@
-From: "kagehisa" <kagehisa@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbip-ssh: init at 0-unstable-2024-10-09
-Date: Sat, 08 Mar 2025 21:52:56 +0000
-Message-ID: <374864.rc1986161922@nixpkgs.nixlore.dev>
-In-Reply-To: <374864.rc1974427451@nixpkgs.nixlore.dev>
-References: <374864@nixpkgs.nixlore.dev> <374864.rc1974427451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
+Date: Mon, 10 Mar 2025 21:04:31 +0000
+Message-ID: <374694.c2711828237@nixpkgs.nixlore.dev>
+In-Reply-To: <374694@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374864#discussion_r1986161922
-X-GitHub-Login: kagehisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#issuecomment-2711828237
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usbip-ssh/package.nix b/pkgs/by-name/us/usbip-ssh/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    repo = "usbip-ssh";
-> +    rev = "1b38f2d7854048bf6129ffe992f3c9caa630e377";
-> +    hash = "sha256-3kGGMlIMTXnBVLgsZijc0yLbyaZZSDf7lr46mg0viWw=";
-> +  };
-> +
-> +  buildInputs = [
-> +    perl
-> +    openssh
+Rebased. I removed the `preCheck` hook that disabled the failing Oryon tests, as now they are disabled upstream: https://github.com/FEX-Emu/FEX/pull/4309
 
-Ok, thanks for your patience! I removed everything except perl from `buildInputs`. Tested it and it works fine.
+(Tested, still runs HL2)

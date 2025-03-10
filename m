@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchard: 0.28.2 -> 0.28.3
-Date: Mon, 10 Mar 2025 19:26:51 +0000
-Message-ID: <388644.merged.1741634811@nixpkgs.nixlore.dev>
-In-Reply-To: <388644@nixpkgs.nixlore.dev>
-References: <388644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dayon: 16.0.1 -> 16.0.2
+Date: Mon, 10 Mar 2025 19:28:52 +0000
+Message-ID: <388639.r2671998772@nixpkgs.nixlore.dev>
+In-Reply-To: <388639@nixpkgs.nixlore.dev>
+References: <388639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388639#pullrequestreview-2671998772
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7de37b11d5643dc1797b432785affe612cf55f79.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

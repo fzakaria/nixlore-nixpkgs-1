@@ -1,22 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varia: fix missing dependencies
-Date: Mon, 10 Mar 2025 16:43:52 +0000
-Message-ID: <388737.rc1987665726@nixpkgs.nixlore.dev>
-In-Reply-To: <388737.patch.544c3e3791d1@nixpkgs.nixlore.dev>
-References: <388737@nixpkgs.nixlore.dev> <388737.patch.544c3e3791d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] habitat: patch out usage of yanked `env` crate, use fetchCargoVendor
+Date: Mon, 10 Mar 2025 16:44:04 +0000
+Message-ID: <388718.c2711209226@nixpkgs.nixlore.dev>
+In-Reply-To: <388718@nixpkgs.nixlore.dev>
+References: <388718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388737#discussion_r1987665726
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388718#issuecomment-2711209226
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/varia/package.nix b/pkgs/by-name/va/varia/package.nix
-> @@ -27,6 +28,8 @@ python3Packages.buildPythonApplication rec {
->    postPatch = ''
->      substituteInPlace src/varia-py.in \
->        --replace-fail 'aria2cexec = sys.argv[1]' 'aria2cexec = "${lib.getExe aria2}"'
-> +    substituteInPlace src/varia-py.in \
-
-substituteInPlace supports having multiple arguments in a single call
+We could update it but I cannot really test if its working or not, as I have no idea how the program is supposed to work.
+This was the simpler solution for me.

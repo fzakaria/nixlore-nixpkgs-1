@@ -1,29 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/opendkim: Add selector in multi domain
-Date: Mon, 10 Mar 2025 17:44:46 +0000
-Message-ID: <381432.rc1987756894@nixpkgs.nixlore.dev>
-In-Reply-To: <381432.rc1983337245@nixpkgs.nixlore.dev>
-References: <381432@nixpkgs.nixlore.dev> <381432.rc1983337245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoxide: add nushell-integration test
+Date: Mon, 10 Mar 2025 18:38:07 +0000
+Message-ID: <381384.c2711496431@nixpkgs.nixlore.dev>
+In-Reply-To: <381384@nixpkgs.nixlore.dev>
+References: <381384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381432#discussion_r1987756894
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381384#issuecomment-2711496431
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
-> @@ -9,28 +9,57 @@ let
-> [...]
-> +        SigningTable = "refile:${cfg.keyPath}/SigningTable";
-> +      }
-> +    else
-> +      (lib.optionalAttrs (cfg.trustedHosts != [ ]) {
-> +        InternalHosts = "refile:/etc/opendkim/TrustedHosts";
-> +        ExternalIgnoreList = "refile:/etc/opendkim/TrustedHosts";
-> +      })
-> +      // cfg.settings;
+> I would recommend to add the test to zoxide, not to nushell. zoxide has an integration for nushell, not vice versa.
 
-It's not just a visual rearrangement. 
-But respect for the logic in place.
-In any case, I thank you for your feedback and for the time you gave to my PR.
+@ck3d I had thought of this too. But since the most likely cause for a failure is a nushell upgrade, I thought it would be better to put the test here.
+On the other hand, the required action to fix it would probably be a zoxide package update.
+
+Perhaps the zoxide package maintainers have some thoughts on this? (cc @ysndr @cole-h @SuperSandro2000)

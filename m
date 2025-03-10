@@ -1,45 +1,55 @@
-From: "Futarimiti" <Futarimiti@users.noreply.github.com>
+From: "Carman Fu" <futarimiti@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-classpath: init at 2020-04-07
-Date: Mon, 10 Mar 2025 01:31:36 +0000
-Message-ID: <388584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-classpath: init at 2020-04-07
+Date: Mon, 10 Mar 2025 01:31:37 +0000
+Message-ID: <388584.patch.9db434507321@nixpkgs.nixlore.dev>
+In-Reply-To: <388584@nixpkgs.nixlore.dev>
+References: <388584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388584/commits/9db4345073215ea0e6cd5ed07a13c4af385ab3d1
 X-GitHub-Login: Futarimiti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388584
-base-commit: 7bec37ec87e5c67e629ab5eeb8b427d5e11102a2
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 60ef35b40c8b..b458e288a843 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15505,6 +15505,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  vim-classpath = buildVimPlugin {
++    pname = "vim-classpath";
++    version = "2020-04-07";
++    src = fetchFromGitHub {
++      owner = "tpope";
++      repo = "vim-classpath";
++      rev = "88a7e8a62d4603e79787cb381fc5cac562c29bb0";
++      sha256 = "0k67r76djvhqsc76af72s11hrxschsj1rx2rb3xsi3q5rm0ff5mg";
++    };
++    meta.homepage = "https://github.com/tpope/vim-classpath/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   vim-clojure-highlight = buildVimPlugin {
+     pname = "vim-clojure-highlight";
+     version = "2015-07-05";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6f979360ea2a..61826ff4eb0e 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1189,6 +1189,7 @@ https://github.com/kristijanhusak/vim-carbon-now-sh/,,
+ https://github.com/m-pilia/vim-ccls/,,
+ https://github.com/t9md/vim-choosewin/,,
+ https://github.com/rhysd/vim-clang-format/,,
++https://github.com/tpope/vim-classpath/,HEAD,
+ https://github.com/guns/vim-clojure-highlight/,,
+ https://github.com/guns/vim-clojure-static/,,
+ https://github.com/rstacruz/vim-closer/,,

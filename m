@@ -1,44 +1,31 @@
-From: "6543" <6543@obermui.de>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] services.mysql: make sql statements consistent uppercase
-Date: Mon, 10 Mar 2025 21:57:37 +0000
-Message-ID: <388828.patch.75b69fb55e6f@nixpkgs.nixlore.dev>
-In-Reply-To: <388828@nixpkgs.nixlore.dev>
-References: <388828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 2412 -> 2503
+Date: Mon, 10 Mar 2025 21:57:44 +0000
+Message-ID: <388659.r2672292962@nixpkgs.nixlore.dev>
+In-Reply-To: <388659@nixpkgs.nixlore.dev>
+References: <388659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388828/commits/75b69fb55e6f5bf0ee3f13b5fa7ecf4dc16b3aac
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388659#pullrequestreview-2672292962
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/mysql.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index d1be22d30037..3177b202b7a6 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -426,7 +426,7 @@ in
-                   ( echo 'CREATE DATABASE IF NOT EXISTS `${database.name}`;'
- 
-                     ${lib.optionalString (database.schema != null) ''
--                    echo 'use `${database.name}`;'
-+                    echo 'USE `${database.name}`;'
- 
-                     # TODO: this silently falls through if database.schema does not exist,
-                     # we should catch this somehow and exit, but can't do it here because we're in a subshell.
-@@ -457,9 +457,9 @@ in
-               ''
-                 # Set up the replication slave
- 
--                ( echo "stop slave;"
--                  echo "change master to master_host='${cfg.replication.masterHost}', master_user='${cfg.replication.masterUser}', master_password='${cfg.replication.masterPassword}';"
--                  echo "start slave;"
-+                ( echo "STOP SLAVE;"
-+                  echo "CHANGE MASTER TO MASTER_HOST='${cfg.replication.masterHost}', MASTER_USER='${cfg.replication.masterUser}', MASTER_PASSWORD='${cfg.replication.masterPassword}';"
-+                  echo "START SLAVE;"
-                 ) | ${cfg.package}/bin/mysql -u ${superUser} -N
-               ''}
- 
+![image](https://github.com/user-attachments/assets/df47abb3-8d28-40d5-9f07-2eb28b8b3e9d)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388659`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolphin-emu
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

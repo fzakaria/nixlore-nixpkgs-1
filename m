@@ -1,56 +1,15 @@
-From: "tmuaz" <tmuaz@users.noreply.github.com>
+From: "nikitax44" <nikitax44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: frame0
-Date: Mon, 10 Mar 2025 20:39:19 +0000
-Message-ID: <388803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecc-rs: use `set` instead of `prefix` in wrapper
+Date: Mon, 10 Mar 2025 20:41:12 +0000
+Message-ID: <388749.c2711775038@nixpkgs.nixlore.dev>
+In-Reply-To: <388749@nixpkgs.nixlore.dev>
+References: <388749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388803
-X-GitHub-Login: tmuaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388749#issuecomment-2711775038
+X-GitHub-Login: nikitax44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
-
-hand-drawn style UI mockup tool
-
-### Upstream homepage
-
-https://frame0.app/
-
-### Source URL
-
-https://files.frame0.app/releases/linux/x64/frame0_1.0.0~beta.13_amd64.deb
-
-### License
-
-unfree
-
-### Platforms
-
-x86_64-linux, aarch64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/388803
+I guess the `EUNOMIA_HOME` should be outside of scope of this pull request. `EUNOMIA_HOME` is fine as it is now.

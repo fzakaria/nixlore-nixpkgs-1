@@ -1,31 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nikitax44" <nikitax44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 2412 -> 2503
-Date: Mon, 10 Mar 2025 21:57:44 +0000
-Message-ID: <388659.r2672292962@nixpkgs.nixlore.dev>
-In-Reply-To: <388659@nixpkgs.nixlore.dev>
-References: <388659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecc-rs: use `set` instead of `prefix` in wrapper
+Date: Mon, 10 Mar 2025 21:59:12 +0000
+Message-ID: <388749.c2711941265@nixpkgs.nixlore.dev>
+In-Reply-To: <388749@nixpkgs.nixlore.dev>
+References: <388749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388659#pullrequestreview-2672292962
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388749#issuecomment-2711941265
+X-GitHub-Login: nikitax44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+1ac9279f17054bf65b40742783da55da54c1ba0f
 
-![image](https://github.com/user-attachments/assets/df47abb3-8d28-40d5-9f07-2eb28b8b3e9d)
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388659`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dolphin-emu
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+`EUNOMIA_HOME` should be user-overridable. just use `--set-default EUNOMIA_HOME ''`

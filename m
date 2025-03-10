@@ -1,21 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian: new package uses APFS, unable to open
-Date: Mon, 10 Mar 2025 14:33:30 +0000
-Message-ID: <388526.c2710808724@nixpkgs.nixlore.dev>
-In-Reply-To: <388526@nixpkgs.nixlore.dev>
-References: <388526@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kitty
+Date: Mon, 10 Mar 2025 14:37:31 +0000
+Message-ID: <388238.c2710822497@nixpkgs.nixlore.dev>
+In-Reply-To: <388238@nixpkgs.nixlore.dev>
+References: <388238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388526#issuecomment-2710808724
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388238#issuecomment-2710822497
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, [@w-lfchen](https://github.com/w-lfchen) thank you very much for your PR!!
-> 
-> But it still fails for me on two MacBooks (three including a friends), with the same error as before, am i too inpatient or should it work by now? (using unstable)
-> 
-> Thanks in advance! :)
+> Ignoring doc/test targets temporarily to overcome kitty build error:
 
-https://nixpk.gs/pr-tracker.html?pr=388547
+I found that even with that stanza in place, _darwin-rebuild build --flake_ still fails for me in the same way.

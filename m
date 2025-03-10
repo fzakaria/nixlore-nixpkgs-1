@@ -1,16 +1,21 @@
-From: "Wunst" <Wunst@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-npm-package, import-npm-lock: fix hooks with node-gyp
-Date: Mon, 10 Mar 2025 16:16:26 +0000
-Message-ID: <388403.c2711128925@nixpkgs.nixlore.dev>
-In-Reply-To: <388403@nixpkgs.nixlore.dev>
-References: <388403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zitadel: 2.58.3 -> 2.71.1
+Date: Mon, 10 Mar 2025 16:19:35 +0000
+Message-ID: <388353.r2671554264@nixpkgs.nixlore.dev>
+In-Reply-To: <388353@nixpkgs.nixlore.dev>
+References: <388353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388403#issuecomment-2711128925
-X-GitHub-Login: Wunst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388353#pullrequestreview-2671554264
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not been able to run `review` as my machine has "only" 16 gigs of RAM + 8 gigs zramSwap and soft locked after building ~1000 packages. So putting this out for review, someone else may want to check this.
-This did fix a personal NodeJS project build (using `importNpmLock`) with `sqlite3` for me.
+Approved.
+
+Thanks for the update! The changes LGTM, I'll also try running this on my infrastructure.
+
+Would you be willing to take over those packages? Sadly I think I'll be slowly moving away from zitadel for the stuff I host and I'd hate to leave it without a maintainer :/
+
+Reviewed-by: nrabulinski <nrabulinski@users.noreply.github.com>

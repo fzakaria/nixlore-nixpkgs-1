@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.pydaikin: 2.13.8 -> 2.14.0
-Date: Mon, 10 Mar 2025 14:04:19 +0000
-Message-ID: <388535.merged.1741615459@nixpkgs.nixlore.dev>
-In-Reply-To: <388535@nixpkgs.nixlore.dev>
-References: <388535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amber-lang: generate bash completion; fix build on darwin
+Date: Mon, 10 Mar 2025 14:10:47 +0000
+Message-ID: <388412.c2710739176@nixpkgs.nixlore.dev>
+In-Reply-To: <388412@nixpkgs.nixlore.dev>
+References: <388412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388535
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388412#issuecomment-2710739176
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03b1cdf2510f1af11d0d517ba29f204d518e838f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388412`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- amber-lang

@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Mon, 10 Mar 2025 16:35:28 +0000
-Message-ID: <369283.rc1987652174@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2025 16:36:14 +0000
+Message-ID: <369283.rc1987653436@nixpkgs.nixlore.dev>
 In-Reply-To: <369283.rc1987599991@nixpkgs.nixlore.dev>
 References: <369283@nixpkgs.nixlore.dev> <369283.rc1987599991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1987652174
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#discussion_r1987653436
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  }
 > +)
 
-I really like this change and encourage its adoption.
+Me too!

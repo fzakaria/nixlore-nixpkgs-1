@@ -1,18 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/osquery: fix database_path + logger_path opts per systemd docs
-Date: Wed, 05 Mar 2025 17:02:49 +0000
-Message-ID: <370003.c2701547246@nixpkgs.nixlore.dev>
-In-Reply-To: <370003@nixpkgs.nixlore.dev>
-References: <370003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] include-what-you-use: 0.22 -> 0.23
+Date: Mon, 10 Mar 2025 14:20:16 +0000
+Message-ID: <369857.merged.1741616416@nixpkgs.nixlore.dev>
+In-Reply-To: <369857@nixpkgs.nixlore.dev>
+References: <369857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370003#issuecomment-2701547246
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369857
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I quickly checked OSQuery source code, it does not look like they support it.
-
-
-Backport in #387336
+Merged into master as 4fd0eda66e62efacb44a9c5548dfe7018a06d507.

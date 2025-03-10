@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Fitsneezy" <Fitsneezy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox_4_2: 4.2.3 -> 4.2.5
-Date: Mon, 10 Mar 2025 18:05:51 +0000
-Message-ID: <388515.c2711420610@nixpkgs.nixlore.dev>
-In-Reply-To: <388515@nixpkgs.nixlore.dev>
-References: <388515@nixpkgs.nixlore.dev>
+Subject: Re: nixos/MODULENAME: SSH Exposed to site:github.com "BEGIN OPENSSH PRIVATE KEY"
+Date: Mon, 10 Mar 2025 18:08:27 +0000
+Message-ID: <388295.c2711426729@nixpkgs.nixlore.dev>
+In-Reply-To: <388295@nixpkgs.nixlore.dev>
+References: <388295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388515#issuecomment-2711420610
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388295#issuecomment-2711426729
+X-GitHub-Login: Fitsneezy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test netbox_4_2
+... Whoops.

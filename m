@@ -1,17 +1,40 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] thorium: init at 126.0.6478.231
-Date: Mon, 10 Mar 2025 15:33:35 +0000
-Message-ID: <366956.r2671416638@nixpkgs.nixlore.dev>
-In-Reply-To: <366956@nixpkgs.nixlore.dev>
-References: <366956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xdas: init at 0.2.1
+Date: Mon, 10 Mar 2025 15:44:20 +0000
+Message-ID: <366785.c2711034601@nixpkgs.nixlore.dev>
+In-Reply-To: <366785@nixpkgs.nixlore.dev>
+References: <366785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366956#pullrequestreview-2671416638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366785#issuecomment-2711034601
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-I don't think we accept Chromium forks that don't keep up with upstream releases. At the moment the Thorium project is six versions behind.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366785`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.xdas
+- python312Packages.xdas.dist
+- python312Packages.xinterp
+- python312Packages.xinterp.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.seisbench
+- python312Packages.seisbench.dist
+```
+error: hash mismatch in fixed-output derivation '/nix/store/2mf933c9za144p50s559zvlpv4031xfp-xinterp-0.1.2-vendor.tar.gz.drv':
+         specified: sha256-kUPmHvEQ8hyt/04k7GBrYEB5M//PlgE0iFhDCCgmwQo=
+            got:    sha256-NryjI9mfX7trqoAazwUPXn2UB3e3QnAMBm08HtV14f4=
+```
+You need to use `rustPlatform.fetchCargoVendor`.

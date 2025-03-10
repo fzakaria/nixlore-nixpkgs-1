@@ -1,15 +1,22 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 133.0.6943.141 -> 134.0.6998.35
-Date: Mon, 10 Mar 2025 15:46:08 +0000
-Message-ID: <388602.c2711039790@nixpkgs.nixlore.dev>
-In-Reply-To: <388602@nixpkgs.nixlore.dev>
-References: <388602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
+Date: Mon, 10 Mar 2025 15:46:48 +0000
+Message-ID: <388679.rc1987567569@nixpkgs.nixlore.dev>
+In-Reply-To: <388679.patch.52b5b5d36076@nixpkgs.nixlore.dev>
+References: <388679@nixpkgs.nixlore.dev> <388679.patch.52b5b5d36076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388602#issuecomment-2711039790
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#discussion_r1987567569
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/388724
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13417,6 +13417,8 @@ with pkgs;
+>      wmClass = "firefox-aurora";
+>    };
+>  
+> +  waterfox = callPackage ../by-name/wa/waterfox { };
+
+now that `waterfox` is within `pkgs/by-name`, you can remove this line

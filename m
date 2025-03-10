@@ -1,62 +1,48 @@
-From: "nikitax44" <nikitax44@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ecc-rs: use `set` instead of `prefix` in wrapper
-Date: Mon, 10 Mar 2025 20:28:43 +0000
-Message-ID: <388749.c2711748519@nixpkgs.nixlore.dev>
-In-Reply-To: <388749@nixpkgs.nixlore.dev>
-References: <388749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evremap: Fix key type regex
+Date: Mon, 10 Mar 2025 20:36:08 +0000
+Message-ID: <388802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388749#issuecomment-2711748519
-X-GitHub-Login: nikitax44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388802
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > > [4156c9d](https://github.com/NixOS/nixpkgs/commit/4156c9df4c89ae1e37df128c072276f97c92293f) breaks user's ability to modify the `EUNOMIA_HOME` and otherwise is no different from the current behaviour
-> > > 
-> > > 
-> > > `--prefix` allows override by outer environment, I think that might be the reason it behaves differently in your local environment before.
-> > 
-> > 
-> > `EUNOMIA_HOME` is expected to be a path and not `:`-separated array of paths
-> 
-> Yeah I know (I wrote this part of home-finding code).
-> 
-> I believe this is how it works, from [nixpkgs practice](https://github.com/NixOS/nixpkgs/blob/b7f73db2b5de1b189f968d63c8fe9efc1d49a598/pkgs/by-name/st/sticky/package.nix#L60) and [impl](https://github.com/NixOS/nixpkgs/blob/b7f73db2b5de1b189f968d63c8fe9efc1d49a598/pkgs/build-support/setup-hooks/make-wrapper.sh#L30)
+## Things done
 
+This fixes the evremap key type to fully map the available keys.
+I have not rebuilt the package or tested the service, but did test the regular expression itself in a repl against `builtins.match`.
 
-I checked a4aa6bec9ed2d2d1c27cd54d167461775a34ebf1 and it does not work this way.
-`ecc-rs`:
-```sh
-#! /nix/store/11ciq72n4fdv8rw6wgjgasfv4mjs1jrw-bash-5.2p37/bin/bash -e
-export LIBCLANG_PATH='/nix/store/j6hkmkijipl535dpimvjyh8bv5qjin4h-clang-19.1.7-lib/lib'
-EUNOMIA_HOME=${EUNOMIA_HOME:+':'$EUNOMIA_HOME':'}
-EUNOMIA_HOME=${EUNOMIA_HOME/':''$HOME/.local/share/eunomia'':'/':'}
-EUNOMIA_HOME='$HOME/.local/share/eunomia'$EUNOMIA_HOME
-EUNOMIA_HOME=${EUNOMIA_HOME#':'}
-EUNOMIA_HOME=${EUNOMIA_HOME%':'}
-export EUNOMIA_HOME
-export PATH='/nix/store/ls0g67nsklb2vn3vc9dnksa1adfgq32a-clang-wrapper-19.1.7/bin:/nix/store/ppczfasmhhi2h0xfca89qm2rw6pdng9b-llvm-binutils-19.1.7/bin:/nix/store/fcny04vmfnkqc4ym5m9znckswlq9pglg-gnused-4.9/bin:/nix/store/4k90qpzh1a4sldhnf7cxwkm9c0agq4fp-bash-interactive-5.2p37/bin'
-exec -a "$0" "/nix/store/3sg0r2fr9yx3h8w7xpv52nrqnz4x3l4c-ecc-1.0.27/bin/.ecc-rs-wrapped" "$@"
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I replaced the last line with `/usr/bin/env`
+---
 
-`env -i ./ecc-rs` gave me
-```
-PWD=/tmp/foo
-LIBCLANG_PATH=/nix/store/j6hkmkijipl535dpimvjyh8bv5qjin4h-clang-19.1.7-lib/lib
-SHLVL=1
-EUNOMIA_HOME=$HOME/.local/share/eunomia
-PATH=/nix/store/ls0g67nsklb2vn3vc9dnksa1adfgq32a-clang-wrapper-19.1.7/bin:/nix/store/ppczfasmhhi2h0xfca89qm2rw6pdng9b-llvm-binutils-19.1.7/bin:/nix/store/fcny04vmfnkqc4ym5m9znckswlq9pglg-gnused-4.9/bin:/nix/store/4k90qpzh1a4sldhnf7cxwkm9c0agq4fp-bash-interactive-5.2p37/bin
-_=/usr/bin/env
-```
-and `env -i EUNOMIA_HOME=$HOME/.local/share/eunomia ./ecc-rs` produces
-```
-PWD=/tmp/foo
-LIBCLANG_PATH=/nix/store/j6hkmkijipl535dpimvjyh8bv5qjin4h-clang-19.1.7-lib/lib
-SHLVL=1
-EUNOMIA_HOME=$HOME/.local/share/eunomia:/home/nikita/.local/share/eunomia
-PATH=/nix/store/ls0g67nsklb2vn3vc9dnksa1adfgq32a-clang-wrapper-19.1.7/bin:/nix/store/ppczfasmhhi2h0xfca89qm2rw6pdng9b-llvm-binutils-19.1.7/bin:/nix/store/fcny04vmfnkqc4ym5m9znckswlq9pglg-gnused-4.9/bin:/nix/store/4k90qpzh1a4sldhnf7cxwkm9c0agq4fp-bash-interactive-5.2p37/bin
-_=/usr/bin/env
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388802
+base-commit: 98b8c3e5d3fd8c228af2f1218f964d377c363b7e

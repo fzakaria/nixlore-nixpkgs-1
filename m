@@ -1,40 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.pgsodium: patch shebangs properly
-Date: Mon, 10 Mar 2025 21:13:21 +0000
-Message-ID: <388809.patch.f9823a68efb4@nixpkgs.nixlore.dev>
-In-Reply-To: <388809@nixpkgs.nixlore.dev>
-References: <388809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnu-efi: 3.0.18 -> 4.0.0, adopt, modernise; gnu-efi_3: init at 3.0.19
+Date: Mon, 10 Mar 2025 21:13:28 +0000
+Message-ID: <388761.c2711853706@nixpkgs.nixlore.dev>
+In-Reply-To: <388761@nixpkgs.nixlore.dev>
+References: <388761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388809/commits/f9823a68efb49918fed3b8ebce4a894c6ba3c43a
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761#issuecomment-2711853706
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some scripts in the package were not patched correctly, which made the
-passthru test fail.
----
- pkgs/servers/sql/postgresql/ext/pgsodium.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/pgsodium.nix b/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-index c92cd819cafe..8525fd81947a 100644
---- a/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bash,
-   libsodium,
-   postgresql,
-   postgresqlTestExtension,
-@@ -20,6 +21,7 @@ buildPostgresqlExtension (finalAttrs: {
-   };
- 
-   buildInputs = [
-+    bash # required for patchShebangs
-     libsodium
-   ];
- 
+IANAL but the extra disclaimer added in the [efilib license](https://github.com/ncroxon/gnu-efi/blob/master/licenses/LICENSE.efilib) to the original BSD-2-Clause license doesn't make it a different license (it only applies to the EFI spec and information on the original website efilib was hosted in, and not the actual software) so I've gone and reverted adding the efilib license to lib/licenses. However, we've discovered in Matrix that GNU-EFI is also licensed under "BSD-Axis Without Modification" but upstream has mistakenly labeled it "BSD-2-Clause".

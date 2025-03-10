@@ -1,17 +1,51 @@
-From: "sellout" <sellout@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.yaya-hedgehog: remove dependency override
-Date: Mon, 10 Mar 2025 15:16:47 +0000
-Message-ID: <388573.c2710948892@nixpkgs.nixlore.dev>
-In-Reply-To: <388573@nixpkgs.nixlore.dev>
-References: <388573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] habitat: patch out usage of yanked `env` crate, use fetchCargoVendor
+Date: Mon, 10 Mar 2025 15:18:10 +0000
+Message-ID: <388718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388573#issuecomment-2710948892
-X-GitHub-Login: sellout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388718
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I should have mentioned this, and @maralorn has this context, but for anyone else who comes across this PR …
+A NOOP crate called `env` is included as a dependency of the project. The `env` crate has been yanked from `crates.io` since then, and someone else "stole" that name, so now the checksums don't match.
 
-The other breakage has been fixed in Hackage, and should propagate to `haskell-updates` shortly. The change here has been tested against the fixed versions (see https://github.com/NixOS/nixpkgs/pull/371032#issuecomment-2708944457).
+`importCargoLock` has cached that dependency, so it wasn't complaining, but when I was migrating to `fetchCargoVendor`, it caught this issue.
+
+Upstream has also realized this issue, and fixed it. This is what I `fetchpatch`-ed.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388718
+base-commit: 30358ab7a7d272b4653d7306f0837511c5e2f9af

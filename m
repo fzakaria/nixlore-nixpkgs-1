@@ -1,17 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.libsysinfo: init
-Date: Mon, 10 Mar 2025 08:14:11 +0000
-Message-ID: <387377.c2709748917@nixpkgs.nixlore.dev>
-In-Reply-To: <387377@nixpkgs.nixlore.dev>
-References: <387377@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_balanceofsatoshis_15.8.15_=E2=86=92_19.4.16?=
+Date: Mon, 10 Mar 2025 09:05:45 +0000
+Message-ID: <387503.closed.1741597545@nixpkgs.nixlore.dev>
+In-Reply-To: <387503@nixpkgs.nixlore.dev>
+References: <387503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387377#issuecomment-2709748917
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387503
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs/os-specific/bsd/freebsd/pkgs functions like pkgs/by-name - this can be built as `freebsd.libsysinfo`, though you probably want `pkgsCross.x86_64-freebsd.freebsd.libsysinfo`.
-
-I've added the requested information.
+Closed.

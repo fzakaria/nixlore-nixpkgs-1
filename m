@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-pyright.pyright: 1.1.394 -> 1.1.396
-Date: Mon, 10 Mar 2025 22:48:11 +0000
-Message-ID: <388839.patch.2b59a05cfb41@nixpkgs.nixlore.dev>
-In-Reply-To: <388839@nixpkgs.nixlore.dev>
-References: <388839@nixpkgs.nixlore.dev>
+Subject: Re: emacs, (emacs30-nox): emacsPackages no longer visible(?) to emacs
+Date: Mon, 10 Mar 2025 22:54:43 +0000
+Message-ID: <388829.c2712027425@nixpkgs.nixlore.dev>
+In-Reply-To: <388829@nixpkgs.nixlore.dev>
+References: <388829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388839/commits/2b59a05cfb41125cc57e84b79012b79f7bbc086a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2712027425
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/ms-pyright.pyright/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-pyright.pyright/default.nix b/pkgs/applications/editors/vscode/extensions/ms-pyright.pyright/default.nix
-index 5dce86ab3a80..b8ab88818b71 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-pyright.pyright/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-pyright.pyright/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ms-pyright";
-     name = "pyright";
--    version = "1.1.394";
--    hash = "sha256-LQYC4dZ0lJ+NkQjRGW0HQ16TK2NI0ZK2IYytkxoBhR0=";
-+    version = "1.1.396";
-+    hash = "sha256-QKfFJvzyPlF9tPDeg271/oZ506hIlr3OX7JuF0f6kEE=";
-   };
- 
-   meta = {
+Yes, looks similar. I suppose my error looks different because I have `package-archives` set to melpa and GNU elpa, so my error looks different.

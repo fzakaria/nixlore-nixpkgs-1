@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tmcl" <tmcl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.open-clip-torch: 2.30.0 -> 2.31.0
-Date: Mon, 10 Mar 2025 11:03:12 +0000
-Message-ID: <386782.merged.1741604592@nixpkgs.nixlore.dev>
-In-Reply-To: <386782@nixpkgs.nixlore.dev>
-References: <386782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] openbao: add module and tests
+Date: Mon, 10 Mar 2025 11:43:35 +0000
+Message-ID: <386878.rc1987124148@nixpkgs.nixlore.dev>
+In-Reply-To: <386878.patch.e803cf377ae7@nixpkgs.nixlore.dev>
+References: <386878@nixpkgs.nixlore.dev> <386878.patch.e803cf377ae7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386782
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878#discussion_r1987124148
+X-GitHub-Login: tmcl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69c2bfd099a2c8f9f92e6e0fbafc8e373921b88f.
+> diff --git a/nixos/modules/services/security/openbao.nix b/nixos/modules/services/security/openbao.nix
+> @@ -0,0 +1,274 @@
+> [...]
+> +    # openbao in dev mode will refuse to start if its configuration sets listener
+> +    ${lib.optionalString (!cfg.dev) ''
+> +      listener "tcp" {
+> +        address = "${cfg.address}"
+> +        ${
+> +          if (cfg.tlsCertFile == null || cfg.tlsKeyFile == null) then
+> +            ''
+> +              tls_disable = "true"
+
+Please require some new option like `cfg.insecure` to enable this. If neither insecure nor (tlsCertFile && tlsKeyFile) are set, then it should be an assertion failure. The openbao documentation explicitly states that it defaults to https and recommends against http, so it is jarring to discover that we reverse that here.

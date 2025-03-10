@@ -1,15 +1,17 @@
-From: "izelnakri" <izelnakri@users.noreply.github.com>
+From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
-Date: Mon, 10 Mar 2025 18:15:54 +0000
-Message-ID: <387888.c2711443626@nixpkgs.nixlore.dev>
-In-Reply-To: <387888@nixpkgs.nixlore.dev>
-References: <387888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifyd: 0.3.5-unstable-2024-12-27 -> 0.4.0
+Date: Mon, 10 Mar 2025 18:19:51 +0000
+Message-ID: <387652.r2671846372@nixpkgs.nixlore.dev>
+In-Reply-To: <387652@nixpkgs.nixlore.dev>
+References: <387652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#issuecomment-2711443626
-X-GitHub-Login: izelnakri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387652#pullrequestreview-2671846372
+X-GitHub-Login: anderslundstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @HeitorAugustoLN, looking forward to your approval as well. Let's get this merged! ;)
+Approved.
+
+Reviewed-by: anderslundstedt <anderslundstedt@users.noreply.github.com>

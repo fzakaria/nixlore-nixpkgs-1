@@ -1,22 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL_compat: patch sdl-config to use setup-hook
-Date: Mon, 10 Mar 2025 16:04:34 +0000
-Message-ID: <387357.rc1987600002@nixpkgs.nixlore.dev>
-In-Reply-To: <387357.rc1987558013@nixpkgs.nixlore.dev>
-References: <387357@nixpkgs.nixlore.dev> <387357.rc1987558013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.11] tailscale: use buildGoModule and enable tests
+Date: Mon, 10 Mar 2025 16:10:12 +0000
+Message-ID: <387109.merged.1741623012@nixpkgs.nixlore.dev>
+In-Reply-To: <387109@nixpkgs.nixlore.dev>
+References: <387109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387357#discussion_r1987600002
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387109
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/SDL_compat/package.nix b/pkgs/by-name/sd/SDL_compat/package.nix
-> @@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
->      ln -s $out/lib/pkgconfig/sdl12_compat.pc $out/lib/pkgconfig/sdl.pc
->    '';
->  
-> +  patches = [ ./find-headers.patch ];
-
-Done
+Merged into release-24.11 as ff85627fc554ee4dde6d1cac8c83755e016ff17f.

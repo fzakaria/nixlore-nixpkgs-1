@@ -1,27 +1,15 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nicotine-plus: 3.3.8 -> 3.3.10
-Date: Mon, 10 Mar 2025 19:38:16 +0000
-Message-ID: <388785.c2711638032@nixpkgs.nixlore.dev>
-In-Reply-To: <388785@nixpkgs.nixlore.dev>
-References: <388785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] libmodsecurity: 3.0.13 -> 3.0.14
+Date: Mon, 10 Mar 2025 19:40:40 +0000
+Message-ID: <388790.merged.1741635640@nixpkgs.nixlore.dev>
+In-Reply-To: <388790@nixpkgs.nixlore.dev>
+References: <388790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388785#issuecomment-2711638032
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388790
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388785`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nicotine-plus
-- nicotine-plus.dist
+Merged into release-24.11 as f68d5a32d23093fd3f8e82bc605599aee65c3220.

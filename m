@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1333 -> 3.0.1335
-Date: Mon, 10 Mar 2025 14:03:51 +0000
-Message-ID: <388638.merged.1741615431@nixpkgs.nixlore.dev>
-In-Reply-To: <388638@nixpkgs.nixlore.dev>
-References: <388638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprswitch: init at 3.3.2
+Date: Mon, 10 Mar 2025 14:07:06 +0000
+Message-ID: <388687.rc1987360154@nixpkgs.nixlore.dev>
+In-Reply-To: <388687.patch.8d41e45d35d4@nixpkgs.nixlore.dev>
+References: <388687@nixpkgs.nixlore.dev> <388687.patch.8d41e45d35d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388638
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388687#discussion_r1987360154
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f4cfabbc73210b9d104198da7254de8dd8e3438.
+> diff --git a/pkgs/by-name/hy/hyprswitch/package.nix b/pkgs/by-name/hy/hyprswitch/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  wrapGAppsHook4,
+> +  gtk4-layer-shell,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```

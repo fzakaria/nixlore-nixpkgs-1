@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "clementpoiret" <clementpoiret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.20.0 -> 1.21.0
-Date: Mon, 10 Mar 2025 10:21:58 +0000
-Message-ID: <387065.c2710087576@nixpkgs.nixlore.dev>
-In-Reply-To: <387065@nixpkgs.nixlore.dev>
-References: <387065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bibiman: init at 0.11.0
+Date: Mon, 10 Mar 2025 10:34:10 +0000
+Message-ID: <387542.rc1987021402@nixpkgs.nixlore.dev>
+In-Reply-To: <387542.rc1985112864@nixpkgs.nixlore.dev>
+References: <387542@nixpkgs.nixlore.dev> <387542.rc1985112864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387065#issuecomment-2710087576
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387542#discussion_r1987021402
+X-GitHub-Login: clementpoiret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/bi/bibiman/package.nix b/pkgs/by-name/bi/bibiman/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "bibiman";
+> +  version = "0.11.0";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-b684N4QFpj/bpDF3XdpUACPXQBXUFOiy3To7y1GY1ug=";
+> +  };
+
+Done, I switched to `fetchFromGitea`

@@ -1,60 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.275.0 -> 1.280.0
-Date: Mon, 10 Mar 2025 13:41:05 +0000
-Message-ID: <388686.patch.42c892425798@nixpkgs.nixlore.dev>
-In-Reply-To: <388686@nixpkgs.nixlore.dev>
-References: <388686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11iddle: drop
+Date: Mon, 10 Mar 2025 13:42:44 +0000
+Message-ID: <388568.r2671004317@nixpkgs.nixlore.dev>
+In-Reply-To: <388568@nixpkgs.nixlore.dev>
+References: <388568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388686/commits/42c892425798005ee784221588db2ce68ecef036
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388568#pullrequestreview-2671004317
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package-lock.json | 4 ++--
- pkgs/by-name/co/copilot-language-server/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/co/copilot-language-server/package-lock.json b/pkgs/by-name/co/copilot-language-server/package-lock.json
-index 9f08fecf4535..f5f68a310487 100644
---- a/pkgs/by-name/co/copilot-language-server/package-lock.json
-+++ b/pkgs/by-name/co/copilot-language-server/package-lock.json
-@@ -1,12 +1,12 @@
- {
-     "name": "@github/copilot-language-server",
--    "version": "1.275.0",
-+    "version": "1.280.0",
-     "lockfileVersion": 3,
-     "requires": true,
-     "packages": {
-         "": {
-             "name": "@github/copilot-language-server",
--            "version": "1.275.0",
-+            "version": "1.280.0",
-             "license": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
-             "dependencies": {
-                 "vscode-languageserver-protocol": "^3.17.5"
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index 6aa4b6aa92de..fff7ec334a6c 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -6,14 +6,14 @@
- 
- buildNpmPackage rec {
-   pname = "copilot-language-server";
--  version = "1.275.0";
-+  version = "1.280.0";
- 
-   src = fetchurl {
-     url = "https://registry.npmjs.org/@github/copilot-language-server/-/copilot-language-server-${version}.tgz";
--    hash = "sha256-OVqtwz9T5vSYAZc8nof0jXn7H40i1r7SAS6jK4xeSlo=";
-+    hash = "sha256-6UniNoKUoATY+7amMoyWmo0DxEM82Iuu2Jf8P2raWx4=";
-   };
- 
--  npmDepsHash = "sha256-PLX/mN7xu8gMh2BkkyTncP3+rJ3nBmX+pHxl0ONXbe4=";
-+  npmDepsHash = "sha256-BtErMpXdRC0t9DNa3hKU+tct6e9K+tMP+LcbmwSJrLI=";
- 
-   postPatch = ''
-     ln -s ${./package-lock.json} package-lock.json
+Let's wait 1 week for the maintainer to reply. If not, I'd imagine that removing the package is for the best, as it's not part of the core X11 libraries.

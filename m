@@ -1,22 +1,17 @@
-From: "mfenniak" <mfenniak@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-web: fix ebook conversion missing config_binariesdir setting
-Date: Sun, 09 Mar 2025 18:56:38 +0000
-Message-ID: <366642.rc1986394316@nixpkgs.nixlore.dev>
-In-Reply-To: <366642.rc1986345296@nixpkgs.nixlore.dev>
-References: <366642@nixpkgs.nixlore.dev> <366642.rc1986345296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] thorium: init at 126.0.6478.231
+Date: Mon, 10 Mar 2025 15:33:35 +0000
+Message-ID: <366956.r2671416638@nixpkgs.nixlore.dev>
+In-Reply-To: <366956@nixpkgs.nixlore.dev>
+References: <366956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366642#discussion_r1986394316
-X-GitHub-Login: mfenniak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366956#pullrequestreview-2671416638
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
-> @@ -121,6 +121,7 @@ in
->          ]
->          ++ optional (cfg.options.calibreLibrary != null) "config_calibre_dir = '${cfg.options.calibreLibrary}'"
->          ++ optional cfg.options.enableBookConversion "config_converterpath = '${pkgs.calibre}/bin/ebook-convert'"
-> +        ++ optional cfg.options.enableBookConversion "config_binariesdir = '${pkgs.calibre}/bin/'"
+Changes requested.
 
-👍  Change applied, thanks for the recommendation.
+I don't think we accept Chromium forks that don't keep up with upstream releases. At the moment the Thorium project is six versions behind.

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycrdt: 0.12.8 -> 0.12.9
-Date: Mon, 10 Mar 2025 16:47:03 +0000
-Message-ID: <388643.merged.1741625223@nixpkgs.nixlore.dev>
-In-Reply-To: <388643@nixpkgs.nixlore.dev>
-References: <388643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11iddle: drop
+Date: Mon, 10 Mar 2025 16:47:16 +0000
+Message-ID: <388568.c2711217564@nixpkgs.nixlore.dev>
+In-Reply-To: <388568@nixpkgs.nixlore.dev>
+References: <388568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388643
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388568#issuecomment-2711217564
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05cef3fabedd33eb9b0466557550e992fac7abef.
+Org, as of 9.7 defaults to the `xprintidle` command when it is available.  This is already packaged, and I suspect is more actively maintained than `x11idle`.  I'm in favor of removing `x11idle` myself.

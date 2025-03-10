@@ -1,51 +1,90 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jsonschema-rs: init at 0.29.1
-Date: Mon, 10 Mar 2025 16:49:00 +0000
-Message-ID: <388746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jsonschema-rs: init at 0.29.1
+Date: Mon, 10 Mar 2025 16:49:01 +0000
+Message-ID: <388746.patch.ddacf10c7c02@nixpkgs.nixlore.dev>
+In-Reply-To: <388746@nixpkgs.nixlore.dev>
+References: <388746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388746/commits/ddacf10c7c02e3b3ed46802a1005cae59ee35d8d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A high-performance JSON Schema validator for Python. Based on the jsonschema-rs Rust crate.
-
-https://github.com/Stranger6667/jsonschema
-
-@DutchGerman
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jsonschema-rs/default.nix  | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jsonschema-rs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388746
-base-commit: 05cef3fabedd33eb9b0466557550e992fac7abef
+diff --git a/pkgs/development/python-modules/jsonschema-rs/default.nix b/pkgs/development/python-modules/jsonschema-rs/default.nix
+new file mode 100644
+index 000000000000..b11211ff687d
+--- /dev/null
++++ b/pkgs/development/python-modules/jsonschema-rs/default.nix
+@@ -0,0 +1,51 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  hypothesis,
++  lib,
++  pytestCheckHook,
++  pythonOlder,
++  rustPlatform,
++}:
++
++buildPythonPackage rec {
++  pname = "jsonschema-rs";
++  version = "0.29.1";
++
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  # Fetching from Pypi, because there is no Cargo.lock in the GitHub repo.
++  src = fetchPypi {
++    inherit version;
++    pname = "jsonschema_rs";
++    hash = "sha256-qfiWqeRRdjA3TxdTZHBYNsIvCdW9W7sG7AYRMytnAv0=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-kVi4EFig0ZGnOSVjzfJuGeR7BiEngP1Jhj6NvbhMVy4=";
++  };
++
++  nativeBuildInputs = with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
++  ];
++
++  nativeCheckInputs = [
++    hypothesis
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "jsonschema_rs" ];
++
++  meta = {
++    description = "High-performance JSON Schema validator for Python";
++    homepage = "https://github.com/Stranger6667/jsonschema/tree/master/crates/jsonschema-py";
++    changelog = "https://github.com/Stranger6667/jsonschema/blob/python-v${version}/crates/jsonschema-py/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = lib.teams.apm.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2cd4b17b455d..d87daf16c239 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6917,6 +6917,8 @@ self: super: with self; {
+ 
+   jsonschema-path = callPackage ../development/python-modules/jsonschema-path { };
+ 
++  jsonschema-rs = callPackage ../development/python-modules/jsonschema-rs { };
++
+   jsonschema-spec = callPackage ../development/python-modules/jsonschema-spec { };
+ 
+   jsonschema-specifications = callPackage ../development/python-modules/jsonschema-specifications { };

@@ -1,45 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postgresql: fix merging of shared_preload_libraries option
-Date: Mon, 10 Mar 2025 18:33:13 +0000
-Message-ID: <388776.patch.1ee5d49f14c0@nixpkgs.nixlore.dev>
-In-Reply-To: <388776@nixpkgs.nixlore.dev>
-References: <388776@nixpkgs.nixlore.dev>
+Subject: Re: `rstudioWrapper` Breaks On MacOS in `buildenv` unless it is alone
+Date: Mon, 10 Mar 2025 18:33:25 +0000
+Message-ID: <388770.c2711484556@nixpkgs.nixlore.dev>
+In-Reply-To: <388770@nixpkgs.nixlore.dev>
+References: <388770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388776/commits/1ee5d49f14c064c3ff2794fbf4f6117e45b7e8a3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388770#issuecomment-2711484556
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #386804
-
-The issue with coercing to `types.str` is that it's not mergeable, so
-any declarations will result in an eval error like this:
-
-    error: The option `interactive.nodes.tmp.services.postgresql.settings.shared_preload_libraries' has conflicting definition values:
-    - In `/home/ma27/Projects/nixpkgs-hack/tmp.nix@node-tmp': "foo"
-    - In `/home/ma27/Projects/nixpkgs-hack/tmp.nix@node-tmp': "bar2"
-    Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
-
-Using a mergeable type (`types.comma`, i.e. a string, where all declarations
-get joined with a comma as delimiter) fixes the problem.
-
-(cherry picked from commit 8bf1e138bc2a866637681b2dac07f82eb2f5e98e)
----
- nixos/modules/services/databases/postgresql.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 4053aad8abf3..ec9fa1ce3cdb 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -428,7 +428,7 @@ in
-             ]);
-             options = {
-               shared_preload_libraries = mkOption {
--                type = nullOr (coercedTo (listOf str) (concatStringsSep ", ") str);
-+                type = nullOr (coercedTo (listOf str) (concatStringsSep ",") commas);
-                 default = null;
-                 example = literalExpression ''[ "auto_explain" "anon" ]'';
-                 description = ''
+Thanks for reporting, I'll try to get it fixed soon.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Treewide Nix reformat pass 1 [skip treewide]
-Date: Tue, 18 Feb 2025 20:14:21 +0000
-Message-ID: <322537.c2666840799@nixpkgs.nixlore.dev>
-In-Reply-To: <322537@nixpkgs.nixlore.dev>
-References: <322537@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install asks for experimental flake option even if no flake is used and provides wrong command in the error message
+Date: Mon, 10 Mar 2025 17:30:49 +0000
+Message-ID: <322473.c2711335293@nixpkgs.nixlore.dev>
+In-Reply-To: <322473@nixpkgs.nixlore.dev>
+References: <322473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322537#issuecomment-2666840799
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322473#issuecomment-2711335293
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/formatting-team-meeting-2025-02-18/60511/1
+Just ran into this installing a new system from a custom live cd. the only help i found was this issue... this feels pretty crucial to fix.

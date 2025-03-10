@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.96.4.25026 -> 1.97.2.25045
-Date: Sun, 09 Mar 2025 16:04:34 +0000
-Message-ID: <383513.c2708933744@nixpkgs.nixlore.dev>
-In-Reply-To: <383513@nixpkgs.nixlore.dev>
-References: <383513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: init at 0.10.10
+Date: Mon, 10 Mar 2025 08:41:18 +0000
+Message-ID: <383512.r2670162081@nixpkgs.nixlore.dev>
+In-Reply-To: <383512@nixpkgs.nixlore.dev>
+References: <383512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383513#issuecomment-2708933744
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383512#pullrequestreview-2670162081
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-383513-to-release-24.11 origin/release-24.11
-cd .worktree/backport-383513-to-release-24.11
-git switch --create backport-383513-to-release-24.11
-git cherry-pick -x c7891b38abc1f68dca5a74d9807e9543e89d8fe4
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383512`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xremap
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

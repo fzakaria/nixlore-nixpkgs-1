@@ -1,15 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts:_smart{skip,-copy-paste-2}_=E2=86=92?= =?utf-8?q?_eisa01.*?=
-Date: Mon, 10 Mar 2025 01:42:20 +0000
-Message-ID: <388497.c2709230615@nixpkgs.nixlore.dev>
-In-Reply-To: <388497@nixpkgs.nixlore.dev>
-References: <388497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.detectron2: fix on darwin, cleanup
+Date: Mon, 10 Mar 2025 01:43:36 +0000
+Message-ID: <388545.merged.1741571016@nixpkgs.nixlore.dev>
+In-Reply-To: <388545@nixpkgs.nixlore.dev>
+References: <388545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388497#issuecomment-2709230615
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388545
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, looks good to me
+Merged into master as 4957613fe2351224fe2b985a642f2551a778313c.

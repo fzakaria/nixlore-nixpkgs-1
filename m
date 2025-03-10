@@ -1,47 +1,49 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s0ix-selftest-tool: switch to makeBinPath
-Date: Mon, 10 Mar 2025 13:50:01 +0000
-Message-ID: <388688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s0ix-selftest-tool: switch to makeBinPath
+Date: Mon, 10 Mar 2025 13:50:02 +0000
+Message-ID: <388688.patch.d6631f6bda45@nixpkgs.nixlore.dev>
+In-Reply-To: <388688@nixpkgs.nixlore.dev>
+References: <388688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388688/commits/d6631f6bda45f58ae767dc14628ff2c3fcb21b98
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #385861
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/s0/s0ix-selftest-tool/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388688
-base-commit: a47246c8443ee555a5c544ba9af35c5f830333ca
+diff --git a/pkgs/by-name/s0/s0ix-selftest-tool/package.nix b/pkgs/by-name/s0/s0ix-selftest-tool/package.nix
+index b607fcc861f6..95f2ec060c2a 100644
+--- a/pkgs/by-name/s0/s0ix-selftest-tool/package.nix
++++ b/pkgs/by-name/s0/s0ix-selftest-tool/package.nix
+@@ -19,7 +19,7 @@
+ }:
+ 
+ let
+-  deps = [
++  deps = lib.makeBinPath [
+     acpica-tools
+     bc
+     coreutils
+@@ -47,7 +47,7 @@ stdenv.mkDerivation {
+ 
+   # don't use the bundled turbostat binary
+   postPatch = ''
+-    substituteInPlace s0ix-selftest-tool.sh --replace '"$DIR"/turbostat' 'turbostat'
++    substituteInPlace s0ix-selftest-tool.sh --replace-fail '"$DIR"/turbostat' 'turbostat'
+   '';
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -57,7 +57,7 @@ stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+     install -Dm555 s0ix-selftest-tool.sh "$out/bin/s0ix-selftest-tool"
+-    wrapProgram "$out/bin/s0ix-selftest-tool" --prefix PATH : ${lib.escapeShellArg deps}
++    wrapProgram "$out/bin/s0ix-selftest-tool" --prefix PATH : ${deps}
+     runHook postInstall
+   '';
+ 

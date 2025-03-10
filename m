@@ -1,47 +1,54 @@
 From: "sanana" <umutinanerdogan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] gnu-efi_3: init at 3.0.19
-Date: Mon, 10 Mar 2025 17:33:47 +0000
-Message-ID: <388761.patch.4d057a792466@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] refind: fix build by using `gnu-efi_3` instead of `gnu-efi`
+Date: Mon, 10 Mar 2025 17:33:48 +0000
+Message-ID: <388761.patch.52918060b954@nixpkgs.nixlore.dev>
 In-Reply-To: <388761@nixpkgs.nixlore.dev>
 References: <388761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761/commits/4d057a7924668c163aa2675c1c1705b0ff77daaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761/commits/52918060b954949e22a71e65534938b464bb5871
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNU-EFI was updated to 4.0.0, however rEFInd does not support 4.0.0 yet,
-so we have to keep GNU-EFI 3.
 ---
- pkgs/by-name/gn/gnu-efi_3/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/gn/gnu-efi_3/package.nix
+ pkgs/by-name/re/refind/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnu-efi_3/package.nix b/pkgs/by-name/gn/gnu-efi_3/package.nix
-new file mode 100644
-index 000000000000..ad04a677616e
---- /dev/null
-+++ b/pkgs/by-name/gn/gnu-efi_3/package.nix
-@@ -0,0 +1,20 @@
-+{
-+  fetchFromGitHub,
-+  gnu-efi,
-+  refind,
-+}:
-+
-+gnu-efi.overrideAttrs (
-+  finalAttrs: prevAttrs: {
-+    version = "3.0.19";
-+    src = fetchFromGitHub {
-+      owner = "ncroxon";
-+      repo = "gnu-efi";
-+      rev = finalAttrs.version;
-+      hash = "sha256-xtiKglLXm9m4li/8tqbOsyM6ThwGhyu/g4kw5sC4URY=";
-+    };
-+    passthru.tests = {
-+      inherit refind;
-+    };
-+  }
-+)
+diff --git a/pkgs/by-name/re/refind/package.nix b/pkgs/by-name/re/refind/package.nix
+index 2b77b5b7916e..24c108f1423a 100644
+--- a/pkgs/by-name/re/refind/package.nix
++++ b/pkgs/by-name/re/refind/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  gnu-efi,
++  gnu-efi_3,
+   nixosTests,
+   efibootmgr,
+   openssl,
+@@ -54,17 +54,17 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ gnu-efi ];
++  buildInputs = [ gnu-efi_3 ];
+ 
+   hardeningDisable = [ "stackprotector" ];
+ 
+   makeFlags =
+     [
+       "prefix="
+-      "EFIINC=${gnu-efi}/include/efi"
+-      "EFILIB=${gnu-efi}/lib"
+-      "GNUEFILIB=${gnu-efi}/lib"
+-      "EFICRT0=${gnu-efi}/lib"
++      "EFIINC=${gnu-efi_3}/include/efi"
++      "EFILIB=${gnu-efi_3}/lib"
++      "GNUEFILIB=${gnu-efi_3}/lib"
++      "EFICRT0=${gnu-efi_3}/lib"
+       "HOSTARCH=${hostarch}"
+       "ARCH=${hostarch}"
+     ]

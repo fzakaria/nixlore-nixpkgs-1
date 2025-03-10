@@ -1,15 +1,23 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `rstudioWrapper` Breaks On MacOS in `buildenv` unless it is alone
-Date: Mon, 10 Mar 2025 18:33:25 +0000
-Message-ID: <388770.c2711484556@nixpkgs.nixlore.dev>
-In-Reply-To: <388770@nixpkgs.nixlore.dev>
-References: <388770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: downgrade to the last working version
+Date: Mon, 10 Mar 2025 18:35:12 +0000
+Message-ID: <388594.c2711488580@nixpkgs.nixlore.dev>
+In-Reply-To: <388594@nixpkgs.nixlore.dev>
+References: <388594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388770#issuecomment-2711484556
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388594#issuecomment-2711488580
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting, I'll try to get it fixed soon.
+> I was unable to find any guidance on how downgrading is handled on Nixpkgs, or if it is even allowed, so I have created this PR as a draft. Please notify me of any changes I need to make.
+
+Downgrades are definitely allowed in nixpkgs, but they generally either is a pure revert of the commit introducing the change or use the same commit message style as the PR bumping the version, so in this case:
+
+```
+linuxKernel.kernels.linux_lqx: 6.13.5-lqx1 -> 6.12.16-lqx1
+```
+
+But in this particular case, considering that upstream just made a patch in the main branch I would wait until they cut a new release. I expect that this will not take long.

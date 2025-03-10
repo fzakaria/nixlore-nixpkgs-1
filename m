@@ -1,49 +1,65 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtfm: 0.6.0 -> 0.6.1 and drop dependency on crystal 1.14
-Date: Mon, 10 Mar 2025 13:58:23 +0000
-Message-ID: <388691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtfm: 0.6.0 -> 0.6.1
+Date: Mon, 10 Mar 2025 13:58:24 +0000
+Message-ID: <388691.patch.f432327ae637@nixpkgs.nixlore.dev>
+In-Reply-To: <388691@nixpkgs.nixlore.dev>
+References: <388691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388691/commits/f432327ae6376e74276e18363a85263a5c9fb5f5
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/hugopl/rtfm/issues/22
-
-Part of https://github.com/NixOS/nixpkgs/issues/380143
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rt/rtfm/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388691
-base-commit: a47246c8443ee555a5c544ba9af35c5f830333ca
+diff --git a/pkgs/by-name/rt/rtfm/package.nix b/pkgs/by-name/rt/rtfm/package.nix
+index bf5856c57ba5..aa232c8c3ddd 100644
+--- a/pkgs/by-name/rt/rtfm/package.nix
++++ b/pkgs/by-name/rt/rtfm/package.nix
+@@ -2,7 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  crystal_1_14,
++  crystal,
+   wrapGAppsHook4,
+   gobject-introspection,
+   desktopToDarwinBundle,
+@@ -20,13 +20,13 @@
+   writeShellScript,
+ }:
+ let
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hugopl";
+     repo = "rtfm";
+     tag = "v${version}";
+-    hash = "sha256-KuxGQs7TPn2Lmgk/NjfoRsBtkTY0GC/DOUlQZXCdRXE=";
++    hash = "sha256-qWQ2V7o7swbnXGgPOcnZ5Mg/SpjHOYpaD1HL6kgutCs=";
+   };
+ 
+   gtk-doc =
+@@ -45,7 +45,7 @@ let
+       ];
+     };
+ in
+-crystal_1_14.buildCrystalPackage {
++crystal.buildCrystalPackage {
+   pname = "rtfm";
+   inherit version src;
+ 
+@@ -57,7 +57,7 @@ crystal_1_14.buildCrystalPackage {
+       --replace-fail 'basedir = Path.new("/usr/share/doc")' 'basedir = Path.new(ARGV[0]? || "${gtk-doc}/share/doc")' \
+       --replace-fail 'webkit2gtk-4.0' 'webkitgtk-6.0'
+     substituteInPlace src/doc2dash/create_crystal_docset.cr \
+-      --replace-fail 'doc_source = Path.new(ARGV[0]? || "/usr/share/doc/crystal/api")' 'doc_source = Path.new(ARGV[0]? || "${crystal_1_14}/share/doc/crystal/api")'
++      --replace-fail 'doc_source = Path.new(ARGV[0]? || "/usr/share/doc/crystal/api")' 'doc_source = Path.new(ARGV[0]? || "${crystal}/share/doc/crystal/api")'
+     substituteInPlace src/doc2dash/docset_builder.cr \
+       --replace-fail 'File.copy(original, real_dest)' 'File.copy(original, real_dest); File.chmod(real_dest, 0o600)'
+     substituteInPlace Makefile \

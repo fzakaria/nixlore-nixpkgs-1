@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matter-server: fix permission denied error in 7.0.1
-Date: Sun, 09 Mar 2025 20:32:31 +0000
-Message-ID: <384651.merged.1741552351@nixpkgs.nixlore.dev>
-In-Reply-To: <384651@nixpkgs.nixlore.dev>
-References: <384651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.34.15 -> 3.40.4
+Date: Mon, 10 Mar 2025 09:23:57 +0000
+Message-ID: <384772.r2670279816@nixpkgs.nixlore.dev>
+In-Reply-To: <384772@nixpkgs.nixlore.dev>
+References: <384772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384772#pullrequestreview-2670279816
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5d70cfec294cc3dc8eb73e1b86622156f562f37.
+Approved.
+
+Thanks :-)
+
+Reviewed-by: autra <autra@users.noreply.github.com>

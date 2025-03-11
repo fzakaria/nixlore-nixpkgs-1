@@ -1,179 +1,49 @@
-From: "alikindsys" <alice@blocovermelho.org>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] etterna: init at 0.74.3
-Date: Tue, 11 Mar 2025 21:04:21 +0000
-Message-ID: <389089.patch.f41cf2cf30cf@nixpkgs.nixlore.dev>
-In-Reply-To: <389089@nixpkgs.nixlore.dev>
-References: <389089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yara: remove unused dependency to pcre
+Date: Tue, 11 Mar 2025 21:07:21 +0000
+Message-ID: <389090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389089/commits/f41cf2cf30cf1c0a110adab0c968ff865e06f0fc
-X-GitHub-Login: alikindsys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389090
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/etternagame/etterna/releases/tag/v0.74.3
----
- maintainers/maintainer-list.nix               |   8 +-
- .../et/etterna/fix-download-manager.patch     |  16 +++
- pkgs/by-name/et/etterna/package.nix           | 109 ++++++++++++++++++
- 3 files changed, 130 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/et/etterna/fix-download-manager.patch
- create mode 100644 pkgs/by-name/et/etterna/package.nix
+YARA does not need it since YARA 2, it has its own engine.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 202946cb4f7b..71a40e63fd7f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1168,9 +1168,11 @@
-     githubId = 36565196;
-     name = "Alikind System";
- 
--    keys = [{
--      fingerprint = "7D31 15DC D912 C15A 2781  F7BB 511C B44B C752 2A89";
--    }];
-+    keys = [
-+      {
-+        fingerprint = "7D31 15DC D912 C15A 2781  F7BB 511C B44B C752 2A89";
-+      }
-+    ];
-   };
-   alirezameskin = {
-     email = "alireza.meskin@gmail.com";
-diff --git a/pkgs/by-name/et/etterna/fix-download-manager.patch b/pkgs/by-name/et/etterna/fix-download-manager.patch
-new file mode 100644
-index 000000000000..432eaa73db1e
---- /dev/null
-+++ b/pkgs/by-name/et/etterna/fix-download-manager.patch
-@@ -0,0 +1,16 @@
-+diff --git a/src/Etterna/Singletons/DownloadManager.cpp b/src/Etterna/Singletons/DownloadManager.cpp
-+index b42ccd30..3606107d 100644
-+--- a/src/Etterna/Singletons/DownloadManager.cpp
-++++ b/src/Etterna/Singletons/DownloadManager.cpp
-+@@ -6265,7 +6265,10 @@ Download::Install()
-+ {
-+ 	Core::Platform::requestUserAttention();
-+ 	Message* msg;
-+-	if (!SongManager::InstallSmzip(m_TempFileName))
-++
-++	auto path = FILEMAN->ResolvePath(m_TempFileName);
-++
-++	if (!SongManager::InstallSmzip(path))
-+ 		msg = new Message("DownloadFailed");
-+ 	else
-+ 		msg = new Message("PackDownloaded");
-diff --git a/pkgs/by-name/et/etterna/package.nix b/pkgs/by-name/et/etterna/package.nix
-new file mode 100644
-index 000000000000..7221ced0f88d
---- /dev/null
-+++ b/pkgs/by-name/et/etterna/package.nix
-@@ -0,0 +1,109 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  # deps
-+  cmake,
-+  pkg-config,
-+  openssl,
-+  libGLU,
-+  xorg,
-+  alsa-lib,
-+  libjack2,
-+  libpulseaudio,
-+  libogg,
-+  sse2neon,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "etterna";
-+  version = "0.74.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "etternagame";
-+    repo = "etterna";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zzCk6axISswfTAk7rRha5HFzIHQ0AjpAZyAWzH+Cn1s=";
-+  };
-+
-+  patches = [ ./fix-download-manager.patch ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    alsa-lib
-+    libjack2
-+    libpulseaudio
-+    libGLU
-+    libogg
-+    sse2neon
-+    xorg.libXinerama
-+    xorg.libXrandr
-+    xorg.libX11
-+    xorg.libXext # Needed for DPMS
-+    xorg.libXvMC
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "etterna";
-+      desktopName = "Etterna";
-+      genericName = "Rhythm and dance game";
-+      icon = "etterna";
-+      tryExec = "etterna";
-+      exec = "etterna";
-+      categories = [
-+        "Application"
-+        "Game"
-+        "ArcadeGame"
-+      ];
-+      comment = "A cross-platform rhythm video game.";
-+      terminal = false;
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{bin,share/etterna}
-+    mkdir -p $out/share/applications
-+    # copy select necessary game files into virtual fs
-+    cp -r /build/source/{Announcers,Assets,BGAnimations,BackgroundEffects,BackgroundTransitions,Data,GameTools,NoteSkins,Scripts,Themes} "$out/share/etterna"
-+
-+    # copy binary
-+    cp /build/source/Etterna $out/bin/.etterna-unwrapped
-+
-+    # Install the Icon
-+    install -Dm644 /build/source/Docs/images/etterna-logo-light.svg "$out/share/icons/hicolor/scalable/apps/etterna.svg"
-+
-+    # wacky insertion of wrapper directly into phase, so that $out is set
-+    cat > $out/bin/etterna << EOF
-+    #!${stdenv.shell}
-+    export ETTERNA_ROOT_DIR="\$HOME/.local/share/etterna"
-+    export ETTERNA_ADDITIONAL_ROOT_DIRS="$out/share/etterna"
-+    echo "HOME: \$HOME"
-+    echo "PWD: \$(pwd)"
-+    echo "ETTERNA_ADDITIONAL_ROOT_DIRS: \$ETTERNA_ADDITIONAL_ROOT_DIRS"
-+    exec $out/bin/.etterna-unwrapped "\$@"
-+    EOF
-+    chmod +x $out/bin/etterna
-+    runHook postInstall
-+  '';
-+
-+  cmakeFlags = [ "-D WITH_CRASHPAD=OFF" ];
-+
-+  meta = {
-+    description = "Advanced cross-platform rhythm game focused on keyboard play";
-+    homepage = "https://etternaonline.com";
-+    changelog = "https://github.com/etternagame/etterna/release/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ alikindsys ];
-+    mainProgram = "etterna";
-+  };
-+})
+Part of #356387
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389090
+base-commit: 0010823d6c0e4f522380c01a02981021bec4e161

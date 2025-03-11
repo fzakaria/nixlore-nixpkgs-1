@@ -1,22 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] postgresql: provide PL/Perl, PL/Python and PL/Tcl as packages
-Date: Tue, 11 Mar 2025 15:35:49 +0000
-Message-ID: <385859.rc1989570002@nixpkgs.nixlore.dev>
-In-Reply-To: <385859.patch.527713c1dbac@nixpkgs.nixlore.dev>
-References: <385859@nixpkgs.nixlore.dev> <385859.patch.527713c1dbac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
+Date: Tue, 11 Mar 2025 15:40:03 +0000
+Message-ID: <385706.rc1989585361@nixpkgs.nixlore.dev>
+In-Reply-To: <385706.rc1988894493@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev> <385706.rc1988894493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859#discussion_r1989570002
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r1989585361
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-> @@ -22,6 +22,8 @@
->    The `nixLog` function, which logs unconditionally, was also re-introduced and modified to prefix messages with the function name of the caller.
->    For more information, [see this PR](https://github.com/NixOS/nixpkgs/pull/370742).
->  
-> +- `postgresql`'s `pythonSupport` argument has been changed. It is now enabled by default, but to use PL/Python the extension needs to be added explicitly with `postgresql.withPackages`. If you were using `postgresql.override { pythonSupport = true; }` before, change it to `postgresql.withPackages (ps: [ ps.plpython3 ])`. `plperl` and `pltcl` are also available.
+> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+> @@ -65,10 +66,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      # CMake runs a check to see if the compiler works.
+> +      # This includes including headers which requires a libc.
+> +      # Skip these checks because a libc cannot be used when one doesn't exist.
+> +      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
+> +      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
+> +    ];
+> +
+> +  NIX_CFLAGS_COMPILE = lib.optionalString isFullBuild "-Wno-unused-command-line-argument";
 
-I think the `are also available` isn't explicit enough about the fact that you still have to adjust your Nix code for those cases as well.
+No? You were mentioning adding `-nostartfiles` to the CFLAGS.

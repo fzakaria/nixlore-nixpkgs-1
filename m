@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qhexedit2: 0.8.9 -> 0.8.10
-Date: Tue, 11 Mar 2025 04:15:04 +0000
-Message-ID: <373802.c2712559745@nixpkgs.nixlore.dev>
-In-Reply-To: <373802@nixpkgs.nixlore.dev>
-References: <373802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emmet-language-server: 2.6.0 -> 2.6.1, repackage using pnpm.fetchDeps
+Date: Tue, 11 Mar 2025 05:33:01 +0000
+Message-ID: <373745.c2712699018@nixpkgs.nixlore.dev>
+In-Reply-To: <373745@nixpkgs.nixlore.dev>
+References: <373745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373802#issuecomment-2712559745
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373745#issuecomment-2712699018
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a new release of qhexedit2 anyway, I'll update this PR to that.
+Thanks for the report! I applied the same patch as I did for `n8n` and other pnpm packages.
+
+(next force-push will be just a rebase to master)

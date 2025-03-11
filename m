@@ -1,27 +1,34 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
-Date: Tue, 11 Mar 2025 15:40:03 +0000
-Message-ID: <385706.rc1989585361@nixpkgs.nixlore.dev>
-In-Reply-To: <385706.rc1988894493@nixpkgs.nixlore.dev>
-References: <385706@nixpkgs.nixlore.dev> <385706.rc1988894493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] postgresql: provide PL/Perl, PL/Python and PL/Tcl as packages
+Date: Tue, 11 Mar 2025 15:56:14 +0000
+Message-ID: <385859.r2674075723@nixpkgs.nixlore.dev>
+In-Reply-To: <385859@nixpkgs.nixlore.dev>
+References: <385859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r1989585361
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859#pullrequestreview-2674075723
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
-> @@ -65,10 +66,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      # CMake runs a check to see if the compiler works.
-> +      # This includes including headers which requires a libc.
-> +      # Skip these checks because a libc cannot be used when one doesn't exist.
-> +      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
-> +      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
-> +    ];
-> +
-> +  NIX_CFLAGS_COMPILE = lib.optionalString isFullBuild "-Wno-unused-command-line-argument";
+I'm thinking out loud for a moment:
 
-No? You were mentioning adding `-nostartfiles` to the CFLAGS.
+We can easily build postgres with tcl/python/perl support by default given the closure-size overhead is rather small (and at least python/perl are on most systems anyways).
+Now, wouldn't it be easier to give the wrapper the ability to not only add postgresql extensions to its env, but also tcl/perl/python packages? E.g.
+
+```nix
+postgresql.buildEnv {
+  postgresqlExtensions = ps: [ ... ];
+  python3Packages = ps: [ ... ];
+  python3Interpreter = pkgs.python3;
+}
+```
+
+and let `postgresql.withPackages` be a wrapper for this (I'd argue that this is still what you want in most cases and I'd expect the fallout of just deprecating it rather high).
+
+I'm wondering if this is a little simpler than splitting the pl* part into their own outputs and then "re-importing" this via the extension loading wrapper.
+
+The implementation looks good so far.
+
+Oh, and I'd like to apologize for not reviewing this earlier: was kinda busy with university exam stuff and being sick, so I didn't have the spoons for reviewing larger PRs.

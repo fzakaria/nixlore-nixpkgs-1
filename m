@@ -1,27 +1,26 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix various blocking haskell packages
-Date: Tue, 11 Mar 2025 16:11:36 +0000
-Message-ID: <388510.rc1989656236@nixpkgs.nixlore.dev>
-In-Reply-To: <388510.rc1989191095@nixpkgs.nixlore.dev>
-References: <388510@nixpkgs.nixlore.dev> <388510.rc1989191095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termusic: 0.9.1 -> 0.10.0
+Date: Tue, 11 Mar 2025 16:25:12 +0000
+Message-ID: <388541.c2714975484@nixpkgs.nixlore.dev>
+In-Reply-To: <388541@nixpkgs.nixlore.dev>
+References: <388541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510#discussion_r1989656236
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388541#issuecomment-2714975484
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2736,6 +2737,12 @@ self: super: {
-> [...]
->      }))
->    ];
-> +
-> +  # jailbreak to allow deepseq >= 1.5, https://github.com/jumper149/blucontrol/issues/3
-> +  blucontrol = doJailbreak super.blucontrol;
-> +
-> +  # jailbreak to allow rerefined >=0.7.0, https://github.com/raehik/binrep/issues/12
-> +  binrep = doJailbreak super.binrep;
+## `nixpkgs-review` result
 
-Thanks, great, I'll drop the jailbreak from this PR 👍
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388541`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- termusic

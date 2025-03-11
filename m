@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] vscode-extensions.techtheawesome.rust-yew: 0.2.2 -> 0.2.3
-Date: Tue, 11 Mar 2025 00:12:24 +0000
-Message-ID: <388854.patch.fd14ab815698@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] vscode-extensions.tuttieee.emacs-mcx: 0.47.0 -> 0.65.1
+Date: Tue, 11 Mar 2025 00:12:25 +0000
+Message-ID: <388854.patch.225b7ccbe3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/fd14ab8156985f8eab3e7e36351d21de80eee4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/225b7ccbe3cb302de03e09d142dba2994a3feddc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e17ef57232b7..733c40ac2b1b 100644
+index 733c40ac2b1b..b0c14ff71fc0 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4849,8 +4849,8 @@ let
+@@ -4981,8 +4981,8 @@ let
          mktplcRef = {
-           name = "rust-yew";
-           publisher = "techtheawesome";
--          version = "0.2.2";
--          hash = "sha256-t9DYY1fqW7M5F1pbIUtnnodxMzIzURew4RXT78djWMI=";
-+          version = "0.2.3";
-+          hash = "sha256-JEFNYSyGCsmsiJ89R4fWy/cUU6pDW1HA2P1Sr90QJHU=";
+           name = "emacs-mcx";
+           publisher = "tuttieee";
+-          version = "0.47.0";
+-          hash = "sha256-dGty5+1+JEtJgl/DiyqEB/wuf3K8tCj1qWKua6ongIs=";
++          version = "0.65.1";
++          hash = "sha256-YHdwjd8o/QtNae/7VLgouw2v5Ork+acchfxHr4Ycz/E=";
          };
          meta = {
-           description = "VSCode extension that provides some language features for Yew's html macro syntax";
+           changelog = "https://github.com/whitphx/vscode-emacs-mcx/blob/main/CHANGELOG.md";

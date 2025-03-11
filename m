@@ -1,19 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.locust: 2.32.6 -> 2.33.1, fix build
-Date: Tue, 11 Mar 2025 10:24:41 +0000
-Message-ID: <388942.r2673804688@nixpkgs.nixlore.dev>
-In-Reply-To: <388942@nixpkgs.nixlore.dev>
-References: <388942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimblast: 0.1-unstable-2025-03-06 -> 0.1-unstable-2025-03-11
+Date: Tue, 11 Mar 2025 10:24:53 +0000
+Message-ID: <388946.merged.1741688693@nixpkgs.nixlore.dev>
+In-Reply-To: <388946@nixpkgs.nixlore.dev>
+References: <388946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388942#pullrequestreview-2673804688
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388946
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM, couldn't test nixpkgs-review because it gets killed by the OOM killer :')
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Merged into master as 33e5f83bac817ac541c376a41a06e5e030810332.

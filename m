@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: disable DirectFB
-Date: Tue, 11 Mar 2025 21:21:32 +0000
-Message-ID: <387419.rc1990144210@nixpkgs.nixlore.dev>
-In-Reply-To: <387419.patch.019bbf203afc@nixpkgs.nixlore.dev>
-References: <387419@nixpkgs.nixlore.dev> <387419.patch.019bbf203afc@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 21:47:59 +0000
+Message-ID: <387419.rc1990170501@nixpkgs.nixlore.dev>
+In-Reply-To: <387419.rc1990144210@nixpkgs.nixlore.dev>
+References: <387419@nixpkgs.nixlore.dev> <387419.rc1990144210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387419#discussion_r1990144210
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387419#discussion_r1990170501
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ [
 > +    (lib.mesonEnable "directfb" false)
 
-It would make sense to move this up to he non-conditional list instead of having this in the middle between conditionals. E.g. under `(lib.mesonEnable "doc" enableDocumentation)`.
+Done

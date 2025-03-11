@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphite-cli: remove diegs from maintainers
-Date: Tue, 11 Mar 2025 19:54:59 +0000
-Message-ID: <389031.c2715546593@nixpkgs.nixlore.dev>
-In-Reply-To: <389031@nixpkgs.nixlore.dev>
-References: <389031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbiton: 2.68.8 -> 2.68.9
+Date: Tue, 11 Mar 2025 19:55:11 +0000
+Message-ID: <388961.r2675961309@nixpkgs.nixlore.dev>
+In-Reply-To: <388961@nixpkgs.nixlore.dev>
+References: <388961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389031#issuecomment-2715546593
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388961#pullrequestreview-2675961309
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash merged 👍🏻
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

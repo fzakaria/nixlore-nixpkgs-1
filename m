@@ -1,26 +1,15 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: 0.31.2 -> 0.31.3
-Date: Tue, 11 Mar 2025 07:39:16 +0000
-Message-ID: <388702.c2712997404@nixpkgs.nixlore.dev>
-In-Reply-To: <388702@nixpkgs.nixlore.dev>
-References: <388702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.textual: 1.0.0 -> 2.1.2, python312Packages.textual-autocomplete: 3.0.0a13 -> 4.0.0a0
+Date: Tue, 11 Mar 2025 07:39:45 +0000
+Message-ID: <388904.c2712999246@nixpkgs.nixlore.dev>
+In-Reply-To: <388904@nixpkgs.nixlore.dev>
+References: <388904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388702#issuecomment-2712997404
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388904#issuecomment-2712999246
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388702`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tanka
+I also updated `python312Packages.textual-textarea` in https://github.com/NixOS/nixpkgs/pull/382551

@@ -1,27 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
-Date: Tue, 11 Mar 2025 14:37:03 +0000
-Message-ID: <385706.rc1989439409@nixpkgs.nixlore.dev>
-In-Reply-To: <385706.rc1988894493@nixpkgs.nixlore.dev>
-References: <385706@nixpkgs.nixlore.dev> <385706.rc1988894493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: add multiple URLs for fetching SDK
+Date: Tue, 11 Mar 2025 15:12:18 +0000
+Message-ID: <385650.r2674989085@nixpkgs.nixlore.dev>
+In-Reply-To: <385650@nixpkgs.nixlore.dev>
+References: <385650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r1989439409
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385650#pullrequestreview-2674989085
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
-> @@ -65,10 +66,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      # CMake runs a check to see if the compiler works.
-> +      # This includes including headers which requires a libc.
-> +      # Skip these checks because a libc cannot be used when one doesn't exist.
-> +      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
-> +      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
-> +    ];
-> +
-> +  NIX_CFLAGS_COMPILE = lib.optionalString isFullBuild "-Wno-unused-command-line-argument";
+Approved.
 
-I believe LLVM libc already has that flag set.
+Sorry for missing this, looks great!
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

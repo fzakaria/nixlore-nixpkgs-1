@@ -1,29 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etterna: init at 0.74.3
-Date: Tue, 11 Mar 2025 21:23:14 +0000
-Message-ID: <389089.rc1990146025@nixpkgs.nixlore.dev>
-In-Reply-To: <389089.patch.f41cf2cf30cf@nixpkgs.nixlore.dev>
-References: <389089@nixpkgs.nixlore.dev> <389089.patch.f41cf2cf30cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.sqlalchemy: 2.0.38 -> 2.0.39
+Date: Tue, 11 Mar 2025 21:24:11 +0000
+Message-ID: <389093.merged.1741728251@nixpkgs.nixlore.dev>
+In-Reply-To: <389093@nixpkgs.nixlore.dev>
+References: <389093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389089#discussion_r1990146025
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389093
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/etterna/package.nix b/pkgs/by-name/et/etterna/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "etterna";
-> +  version = "0.74.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "etternagame";
-> +    repo = "etterna";
-> +    rev = "v${finalAttrs.version}";
-
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Merged into staging as cf2d0e234121afb842bedd54a919426a29cf6432.

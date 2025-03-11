@@ -1,17 +1,20 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: srb2-legacy
-Date: Tue, 11 Mar 2025 17:44:21 +0000
-Message-ID: <383183.c2715200231@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 18:01:44 +0000
+Message-ID: <383183.c2715243094@nixpkgs.nixlore.dev>
 In-Reply-To: <383183@nixpkgs.nixlore.dev>
 References: <383183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383183#issuecomment-2715200231
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383183#issuecomment-2715243094
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was looking into this, but I got a bit confused. `srb2-legacy` seems to be a fork of `srb2` which is also open source. And the fork brings some QoL-changes of SRB2 2.2 to SRB2 2.1?
+@polygon 
+taken from a matrix conversation
 
-Forgive my ignorance, we seem to already have `srb2` packaged, what would be the reason to also package this fork? I couldn't find any information about this on the forks page? Do people not like 2.2 and want to keep 2.1 updated?
+> in a nutshell: 2.2 was so drastically different that it's more different than doom 1 was compared to doom 2, and with those changes came some controversy that some people just didn't really like, so legacy started by continuing 2.1's development under a different team.
+
+> in the last month, it has grown quickly in popularity thanks to a new master server for legacy starting up, which is why a new package for legacy is being requested

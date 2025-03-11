@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joaoymoreira" <joaoymoreira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] projectm-sdl-cpp: 0-unstable-2024-08-07 -> 0-unstable-2025-02-28
-Date: Tue, 11 Mar 2025 00:47:14 +0000
-Message-ID: <388860.patch.6fcf86b712c9@nixpkgs.nixlore.dev>
-In-Reply-To: <388860@nixpkgs.nixlore.dev>
-References: <388860@nixpkgs.nixlore.dev>
+Subject: Package request: orbiter
+Date: Tue, 11 Mar 2025 00:50:10 +0000
+Message-ID: <388861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388860/commits/6fcf86b712c9801cf29ec501668f07faa0220e13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388861
+X-GitHub-Login: joaoymoreira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/projectm-sdl-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-index 8ef432e17b37..4e3bc3d94fc1 100644
---- a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-+++ b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation {
-   pname = "projectm-sdl-cpp";
--  version = "0-unstable-2024-08-07";
-+  version = "0-unstable-2025-02-28";
- 
-   src = fetchFromGitHub {
-     owner = "projectM-visualizer";
-     repo = "frontend-sdl-cpp";
--    rev = "df6bfb51d7be335b4c258e2085f13d14e27f14a9";
--    hash = "sha256-WcQMwI0i7hON31FpgBSSUoqqlENj6SUwKTXfl7i6jn4=";
-+    rev = "9d93ead331553738568fb789d5e95bfb2388e953";
-+    hash = "sha256-ubylUiVVs7GqirWgawY3ruL/yyZIy8QNJ3wEdTc+4Pc=";
-     fetchSubmodules = true;
-   };
- 
+Spaceflight simulator based on Newtonian mechanics.
+
+### Upstream homepage
+
+https://orbiterwiki.org
+
+### Source URL
+
+https://github.com/orbitersim/orbiter
+
+### License
+
+MIT
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+https://github.com/orbitersim/orbiter/blob/main/COMPILE.md
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388861

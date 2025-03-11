@@ -1,27 +1,23 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
-Date: Tue, 11 Mar 2025 11:13:50 +0000
-Message-ID: <388941.rc1989005674@nixpkgs.nixlore.dev>
-In-Reply-To: <388941.rc1988881979@nixpkgs.nixlore.dev>
-References: <388941@nixpkgs.nixlore.dev> <388941.rc1988881979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
+Date: Tue, 11 Mar 2025 11:15:32 +0000
+Message-ID: <388953.rc1989008738@nixpkgs.nixlore.dev>
+In-Reply-To: <388953.patch.75545814743d@nixpkgs.nixlore.dev>
+References: <388953@nixpkgs.nixlore.dev> <388953.patch.75545814743d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#discussion_r1989005674
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#discussion_r1989008738
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
-> @@ -21,19 +26,34 @@ buildPythonPackage rec {
-> [...]
-> +  postInstall = ''
-> +    mkdir -p $out/include
-> +    cp -r ${src}/src/ducc0 $out/include
-> +  '';
-> +
->    DUCC0_OPTIMIZATION = "portable-strip";
->  
->    meta = with lib; {
+> diff --git a/nixos/tests/web-servers/h2o/basic.nix b/nixos/tests/web-servers/h2o/basic.nix
+> @@ -102,6 +109,9 @@ import ../../make-test-python.nix (
+>                HTTP
+>                TLS
+>              ];
+> +            firewall.allowedUDPPorts = with port; [
+> +              TLS
 
-Okay, sure. Then I delete it. I hope that `with lib.maintainers` is still okay. I think it makes the maintainers list more readable. But please let me know if I should change that as well.
+remove the with and use `port.TLS`

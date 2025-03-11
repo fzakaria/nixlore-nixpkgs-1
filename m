@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartdns: 46 -> 46.1
-Date: Tue, 11 Mar 2025 01:03:14 +0000
-Message-ID: <388862.patch.62d791c7faa9@nixpkgs.nixlore.dev>
-In-Reply-To: <388862@nixpkgs.nixlore.dev>
-References: <388862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 1.16.2 -> 1.17.1
+Date: Tue, 11 Mar 2025 01:05:08 +0000
+Message-ID: <388848.c2712192766@nixpkgs.nixlore.dev>
+In-Reply-To: <388848@nixpkgs.nixlore.dev>
+References: <388848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388862/commits/62d791c7faa9388f1be3c7344b702cf02d290edf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388848#issuecomment-2712192766
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smartdns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@khaneliman interesting (I can't reproduce it on my macbook m3 pro). (Also tried with `--argstr sandbox relaxed`.) Are you able to consistently hit it with 1.71.1? (What about 1.16.2?)
 
-diff --git a/pkgs/by-name/sm/smartdns/package.nix b/pkgs/by-name/sm/smartdns/package.nix
-index c7b0f7ecd630..0b06b19c84df 100644
---- a/pkgs/by-name/sm/smartdns/package.nix
-+++ b/pkgs/by-name/sm/smartdns/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "smartdns";
--  version = "46";
-+  version = "46.1";
- 
-   src = fetchFromGitHub {
-     owner = "pymumu";
-     repo = pname;
-     rev = "Release${version}";
--    hash = "sha256-7JNP8vacYENBbbCxBtSpVu9j5vCBVBsQ/OeVPoRxlE4=";
-+    hash = "sha256-IvaED1V1pP0/Qk2oND3fVr7PMXSnT9jFeuikEkndX0o=";
-   };
- 
-   buildInputs = [ openssl ];
+I may take a look on the community builder later. Maybe I'll be able to trigger it there.

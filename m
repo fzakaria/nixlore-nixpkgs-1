@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.fontbakery: fix build
-Date: Tue, 11 Mar 2025 10:30:54 +0000
-Message-ID: <388876.c2713577689@nixpkgs.nixlore.dev>
-In-Reply-To: <388876@nixpkgs.nixlore.dev>
-References: <388876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Tue, 11 Mar 2025 10:31:37 +0000
+Message-ID: <388735.rc1988920797@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.rc1988499117@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.rc1988499117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388876#issuecomment-2713577689
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r1988920797
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you like to fix that in this PR?
+> diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "unsloth-zoo";
+> +  version = "2025-02-v2";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    repo = pname;
 
-No thanks.
+Thanks for the docs on this!

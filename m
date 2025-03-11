@@ -1,23 +1,23 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs, (emacs30-nox): emacsPackages no longer visible(?) to emacs
-Date: Tue, 11 Mar 2025 07:50:36 +0000
-Message-ID: <388829.c2713031269@nixpkgs.nixlore.dev>
-In-Reply-To: <388829@nixpkgs.nixlore.dev>
-References: <388829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/code-server: recommend libargon2 over `npx argon2-cli`
+Date: Tue, 11 Mar 2025 07:51:48 +0000
+Message-ID: <388640.rc1988611740@nixpkgs.nixlore.dev>
+In-Reply-To: <388640.rc1986901277@nixpkgs.nixlore.dev>
+References: <388640@nixpkgs.nixlore.dev> <388640.rc1986901277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2713031269
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388640#discussion_r1988611740
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also confirm this. I get errors of the form
+> diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
+> @@ -86,7 +86,7 @@ in
+>        hashedPassword = lib.mkOption {
+>          default = "";
+>          description = ''
+> -          Create the password with: `echo -n 'thisismypassword' | npx argon2-cli -e`.
+> +          Create the password with: {command}`echo -n 'thisismypassword' | nix run nixpkgs#libargon2 -- "$(pwgen 20 -n1)" -e`
 
-```
-Unable to activate package ‘org-roam’.
-Required package ‘emacsql-4.1.0’ is unavailable
-Unable to activate package ‘magit-section’.
-Required package ‘llama-0.6.1’ is unavailable
-...
-```
+oh, you're right. sorry

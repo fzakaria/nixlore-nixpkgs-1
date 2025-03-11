@@ -1,53 +1,121 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: 1.16.2 -> 1.17.1
-Date: Tue, 11 Mar 2025 00:58:14 +0000
-Message-ID: <388848.c2712185188@nixpkgs.nixlore.dev>
-In-Reply-To: <388848@nixpkgs.nixlore.dev>
-References: <388848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartdns: 46 -> 46.1
+Date: Tue, 11 Mar 2025 01:03:13 +0000
+Message-ID: <388862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388848#issuecomment-2712185188
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388862
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, forgot I kicked this off
-```bash
-podman-desktop-x86_64-darwin> dist/extension.js  917.45 kB │ map: 483.38 kB
-podman-desktop-x86_64-darwin> ✓ built in 461ms
-podman-desktop-x86_64-darwin> Copying files to /private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/extensions/kubectl-cli/builtin/kubectl-cli.cdix
-podman-desktop-x86_64-darwin> Zipping files to /private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/extensions/kubectl-cli/kubectl-cli.cdix
-podman-desktop-x86_64-darwin>   • electron-builder  version=25.1.8 os=24.3.0
-podman-desktop-x86_64-darwin>   • loaded configuration  file=/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/.electron-builder.config.cjs
-podman-desktop-x86_64-darwin>   • description is missed in the package.json  appPackageFile=/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/package.json
-podman-desktop-x86_64-darwin>   • author is missed in the package.json  appPackageFile=/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/package.json
-podman-desktop-x86_64-darwin>   • writing effective config  file=dist/builder-effective-config.yaml
-podman-desktop-x86_64-darwin>   • skipped dependencies rebuild  reason=npmRebuild is set to false
-podman-desktop-x86_64-darwin>   • packaging       platform=darwin arch=x64 electron=34.3.0 appOutDir=dist/mac
-podman-desktop-x86_64-darwin>   • copying Electron  source=/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/electron-dist/Electron.app destination=/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/sour
-ce/dist/mac/Electron.app
-podman-desktop-x86_64-darwin>   ⨯ spawn EPERM     failedTask=build stackTrace=Error: spawn EPERM
-podman-desktop-x86_64-darwin>     at ChildProcess.spawn (node:internal/child_process:420:11)
-podman-desktop-x86_64-darwin>     at spawn (node:child_process:753:9)
-podman-desktop-x86_64-darwin>     at execFile (node:child_process:346:17)
-podman-desktop-x86_64-darwin>     at /private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/builder-util/src/util.ts:99:13
-podman-desktop-x86_64-darwin>     at new Promise (<anonymous>)
-podman-desktop-x86_64-darwin>     at exec (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/builder-util/src/util.ts:98:10)
-podman-desktop-x86_64-darwin>     at getValidIdentities (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/codeSign/macCodeSign.ts:241:11)
-podman-desktop-x86_64-darwin>     at _findIdentity (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/codeSign/macCodeSign.ts:276:23)
-podman-desktop-x86_64-darwin>     at findIdentity (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/codeSign/macCodeSign.ts:330:14)
-podman-desktop-x86_64-darwin>     at MacPackager.sign (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/macPackager.ts:246:36)
-podman-desktop-x86_64-darwin>     at /private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/macPackager.ts:498:11
-podman-desktop-x86_64-darwin> From previous event:
-podman-desktop-x86_64-darwin>     at processImmediate (node:internal/timers:491:21)
-podman-desktop-x86_64-darwin> From previous event:
-podman-desktop-x86_64-darwin>     at readDirectoryAndSign (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/macPackager.ts:496:29)
-podman-desktop-x86_64-darwin>     at MacPackager.signApp (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/macPackager.ts:506:11)
-podman-desktop-x86_64-darwin>     at MacPackager.doSignAfterPack (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/platformPackager.ts:346:21)
-podman-desktop-x86_64-darwin>     at MacPackager.doPack (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/platformPackager.ts:331:7)
-podman-desktop-x86_64-darwin>     at MacPackager.pack (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/macPackager.ts:215:9)
-podman-desktop-x86_64-darwin>     at Packager.doBuild (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/packager.ts:459:9)
-podman-desktop-x86_64-darwin>     at executeFinally (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/builder-util/src/promise.ts:12:14)
-podman-desktop-x86_64-darwin>     at Packager.build (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/app-builder-lib/src/packager.ts:393:31)
-podman-desktop-x86_64-darwin>     at executeFinally (/private/tmp/nix-build-podman-desktop-1.17.1.drv-0/source/node_modules/builder-util/src/promise.ts:12:14)
+Automatic update generated by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update) tools. This update was made based on information from https://repology.org/project/smartdns/versions.
+
+meta.description for smartdns is: A local DNS server to obtain the fastest website IP for the best Internet experience
+
+meta.homepage for smartdns is: https://github.com/pymumu/smartdns
+
+###### Updates performed
+- Version update
+
+###### To inspect upstream changes
+
+- [Release on GitHub](https://github.com/pymumu/smartdns/releases/tag/Release46.1)
+
+- [Compare changes on GitHub](https://github.com/pymumu/smartdns/compare/Release46...Release46.1)
+
+###### Impact
+
+**Checks done**
+
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 46.1 with grep in /nix/store/slis7danc7z5dg4gzlncx6r4hwjr2mjk-smartdns-46.1
+- found 46.1 in filename of file in /nix/store/slis7danc7z5dg4gzlncx6r4hwjr2mjk-smartdns-46.1
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+2 total rebuild path(s)
+
+2 package rebuild(s)
+
+First fifty rebuilds by attrpath
+
+smartdns
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from the cache**:
+```
+nix-store -r /nix/store/slis7danc7z5dg4gzlncx6r4hwjr2mjk-smartdns-46.1 \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
+  --option trusted-public-keys '
+  nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The nixpkgs-update cache is only trusted for this store-path realization.)
+For the cached download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A smartdns https://github.com/r-ryantm/nixpkgs/archive/62d791c7faa9388f1be3c7344b702cf02d290edf.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/62d791c7faa9388f1be3c7344b702cf02d290edf#smartdns
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/slis7danc7z5dg4gzlncx6r4hwjr2mjk-smartdns-46.1
+ls -la /nix/store/slis7danc7z5dg4gzlncx6r4hwjr2mjk-smartdns-46.1/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- smartdns
+
+---
+
+###### Maintainer pings
+
+cc @LEXUGE for [testing](https://github.com/ryantm/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+> [!TIP]
+> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs-merge-bot).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388862
+base-commit: 2f6bd4fc680b8e1f48a15ffe459d6620cad9d97c

@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilaway: 0-unstable-2024-10-10 -> 0-unstable-2025-03-07
-Date: Tue, 11 Mar 2025 14:55:51 +0000
-Message-ID: <388800.r2674928421@nixpkgs.nixlore.dev>
-In-Reply-To: <388800@nixpkgs.nixlore.dev>
-References: <388800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] treewide: avoid running dotnet fetch-deps script twice
+Date: Tue, 11 Mar 2025 14:55:56 +0000
+Message-ID: <388989.c2714649225@nixpkgs.nixlore.dev>
+In-Reply-To: <388989@nixpkgs.nixlore.dev>
+References: <388989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388800#pullrequestreview-2674928421
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388989#issuecomment-2714649225
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+I think it just needs NIXPKGS_ALLOW_INSECURE=1, right?

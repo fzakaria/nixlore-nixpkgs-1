@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] vscode-extensions.golang.go: 0.41.4 -> 0.47.1
-Date: Tue, 11 Mar 2025 00:11:29 +0000
-Message-ID: <388854.patch.4eb2cf4217b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] vscode-extensions.grapecity.gc-excelviewer: 4.2.56 -> 4.2.63
+Date: Tue, 11 Mar 2025 00:11:30 +0000
+Message-ID: <388854.patch.571492f108a7@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/4eb2cf4217b0e99f18607d70c0ffa43ed344b3e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/571492f108a7cc465d94448443c55dc2bcfa5b7b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index d152ff3f0950..c3f2b99770d2 100644
+index c3f2b99770d2..dcb09448e8d2 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2220,8 +2220,8 @@ let
+@@ -2236,8 +2236,8 @@ let
          mktplcRef = {
-           name = "Go";
-           publisher = "golang";
--          version = "0.41.4";
--          hash = "sha256-ntrEI/l+UjzqGJmtyfVf/+sZJstZy3fm/PSWKTd7/Q0=";
-+          version = "0.47.1";
-+          hash = "sha256-FKbPvXIO7SGt9C2lD7+0Q6yD0QNzrdef1ltsYXPmAi0=";
+           name = "gc-excelviewer";
+           publisher = "grapecity";
+-          version = "4.2.56";
+-          hash = "sha256-lrKkxaqPDouWzDP1uUE4Rgt9mI61jUOi/xZ85A0mnrk=";
++          version = "4.2.63";
++          hash = "sha256-oEsRnkwuickSyLy3nEqSlAQ8JNemORtu2jijCFGgGWY=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/golang.Go/changelog";
+           description = "Edit Excel spreadsheets and CSV files in Visual Studio Code and VS Code for the Web";

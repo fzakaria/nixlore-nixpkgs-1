@@ -1,13 +1,13 @@
-From: "GameDungeon" <GameDungeon@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mobsf: init at 4.3.0
-Date: Tue, 11 Mar 2025 16:34:17 +0000
-Message-ID: <363017.rc1989703110@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 18:27:27 +0000
+Message-ID: <363017.rc1989908149@nixpkgs.nixlore.dev>
 In-Reply-To: <363017.rc1987170804@nixpkgs.nixlore.dev>
 References: <363017@nixpkgs.nixlore.dev> <363017.rc1987170804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363017#discussion_r1989703110
-X-GitHub-Login: GameDungeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363017#discussion_r1989908149
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  makeWrapperArgs = [
 > +    "--set MOBSF_JADX_BINARY ${jadx}/bin/jadx"
 
-The main program for jadx is jadx-gui, which getExe grabs, but it is the wrong exe for this use. Not sure if there is a better way to grab it, but this change as written won't work here.
+`lib.getExe' jadx "jadx"`, then

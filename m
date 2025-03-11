@@ -1,48 +1,23 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.simplekv: fix dependencies
-Date: Tue, 11 Mar 2025 12:37:02 +0000
-Message-ID: <388796.rc1989163554@nixpkgs.nixlore.dev>
-In-Reply-To: <388796.rc1988801614@nixpkgs.nixlore.dev>
-References: <388796@nixpkgs.nixlore.dev> <388796.rc1988801614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.latest: 2.25 -> 2.26
+Date: Tue, 11 Mar 2025 12:38:32 +0000
+Message-ID: <388965.rc1989167399@nixpkgs.nixlore.dev>
+In-Reply-To: <388965.patch.a09345e0e7f9@nixpkgs.nixlore.dev>
+References: <388965@nixpkgs.nixlore.dev> <388965.patch.a09345e0e7f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796#discussion_r1989163554
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965#discussion_r1989167399
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simplekv/default.nix b/pkgs/development/python-modules/simplekv/default.nix
-> @@ -1,4 +1,9 @@
->  {
-> +  azure-storage-blob,
-> +  boto3,
-> +  google-cloud-storage,
-> +  pymongo,
-> +  redis,
+> diff --git a/pkgs/by-name/ni/nil/package.nix b/pkgs/by-name/ni/nil/package.nix
+> @@ -20,9 +20,7 @@ rustPlatform.buildRustPackage rec {
+>    useFetchCargoVendor = true;
+>    cargoHash = "sha256-7TR/xTc66WpPszJDrpisVvHXl2+FGrUOskZAkGyY04Q=";
+>  
+> -  nativeBuildInputs = [
+> -    (lib.getBin nixVersions.latest)
 
-I'll just put this here :)
-```nix
-{
-  lib,
-  buildPythonPackage,
-  fetchFromGitHub,
-  pythonOlder,
-  setuptools,
-
-  # optional dependencies
-  azure-storage-blob,
-  boto3,
-  dulwich,
-  google-cloud-storage,
-  pymongo,
-  redis,
-
-  # testing
-  mock,
-  pytestCheckHook,
-  six,
-}:
-```
-
-As previously stated, it's a nonblocking nit, so ofc I would also accept your PR if you find this idea to be silly ^^
+@oxalica please confirm we no longer need this with nix 2.24.

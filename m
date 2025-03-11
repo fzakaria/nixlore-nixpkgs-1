@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tartube-yt-dlp: 2.5.062 -> 2.5.100
-Date: Tue, 11 Mar 2025 08:42:57 +0000
-Message-ID: <379254.merged.1741682577@nixpkgs.nixlore.dev>
-In-Reply-To: <379254@nixpkgs.nixlore.dev>
-References: <379254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Proftpd: init
+Date: Tue, 11 Mar 2025 11:43:37 +0000
+Message-ID: <379111.c2713838469@nixpkgs.nixlore.dev>
+In-Reply-To: <379111@nixpkgs.nixlore.dev>
+References: <379111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379254
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379111#issuecomment-2713838469
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e12c2fdeaa71a11a726a1e6b53f5773727b64fc0.
+Pushed a new commit with the following changes:
+
+* split dev & man outputs
+* strict deps
+* ncurses for ftptop
+* perl for the ftpasswd shebang (also, built against libxcrypt-legacy since ftpasswd only supports sha256-crypt)
+* we decided to remove the module for now: the trivial systemd service is easy enough to write on your own and we'll probably want something more sophisticated here eventually.

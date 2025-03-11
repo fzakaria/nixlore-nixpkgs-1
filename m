@@ -1,15 +1,27 @@
-From: "youwen5" <youwen5@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] manga-tui: 0.5.0 -> 0.6.0
-Date: Tue, 11 Mar 2025 23:05:40 +0000
-Message-ID: <388947.r2676329018@nixpkgs.nixlore.dev>
-In-Reply-To: <388947@nixpkgs.nixlore.dev>
-References: <388947@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 23:06:08 +0000
+Message-ID: <388947.rc1990250105@nixpkgs.nixlore.dev>
+In-Reply-To: <388947.rc1990246687@nixpkgs.nixlore.dev>
+References: <388947@nixpkgs.nixlore.dev> <388947.rc1990246687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388947#pullrequestreview-2676329018
-X-GitHub-Login: youwen5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388947#discussion_r1990250105
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ma/manga-tui/package.nix b/pkgs/by-name/ma/manga-tui/package.nix
+> @@ -21,27 +20,25 @@ rustPlatform.buildRustPackage {
+> [...]
+> -      with darwin.apple_sdk.frameworks;
+> -      [
+> -        Security
+> -        SystemConfiguration
+> -      ]
+> -    );
+> +  buildInputs = [
+> +    dbus
+
+Just booted up the linux machine to build that and push 👍

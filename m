@@ -1,35 +1,30 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "ljuzig" <ljuzig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] electron-{bin,source,chromedriver}_35: init at 35.0.3
-Date: Tue, 11 Mar 2025 13:32:30 +0000
-Message-ID: <387294.c2714262285@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 14:13:27 +0000
+Message-ID: <387294.c2714458816@nixpkgs.nixlore.dev>
 In-Reply-To: <387294@nixpkgs.nixlore.dev>
 References: <387294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294#issuecomment-2714262285
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294#issuecomment-2714458816
+X-GitHub-Login: ljuzig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.5 hours later:
+The Electron build script should include a flag similar to `-Wno-unknown-warning-option`, as already used in the Chromium build script:
+
+```bash
+# Don't spam warnings about unknown warning options. This is useful because
+# our Clang is always older than Chromium's and the build logs have a size
+# of approx. 25 MB without this option (and this saves e.g. 66 %).
+env.NIX_CFLAGS_COMPILE = "-Wno-unknown-warning-option";
 ```
-FAILED: gen/third_party/electron_node/config.gypi
-python3 ../../third_party/electron_node/tools/generate_config_gypi.py gen/third_party/electron_node/config.gypi --out-dir . --dep-file gen/third_party/electron_node/generate_config_gypi.d --node-gn-path //third_party/electron_node
-Traceback (most recent call last):
-  File "/build/src/out/Release/../../third_party/electron_node/tools/generate_config_gypi.py", line 113, in <module>
-    main()
-  File "/build/src/out/Release/../../third_party/electron_node/tools/generate_config_gypi.py", line 100, in main
-    config = get_gn_config(args.out_dir)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/build/src/out/Release/../../third_party/electron_node/tools/generate_config_gypi.py", line 32, in get_gn_config
-    gn_args = subprocess.check_output(
-              ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/lib/python3.12/subprocess.py", line 468, in check_output
-    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/26yi95240650jxp5dj78xzch70i1kzlz-python3-3.12.9/lib/python3.12/subprocess.py", line 573, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['gn', 'args', '--list', '--short', '-C', '.']' returned non-zero exit status 1.
+
+Currently, building Electron generates around 40k lines of warnings like this one:
+
 ```
-EDIT: Trying again with the below commit.
+warning: unknown warning option '-Wno-nontrivial-memcall'; did you mean '-Wno-nontrivial-memaccess'? [-Wunknown-warning-option]
+```
+
+Adding this flag would significantly reduce unnecessary log verbosity.

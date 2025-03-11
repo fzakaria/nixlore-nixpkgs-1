@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.dns:_9.1.0_=E2=86=92_10.0.0_&_rel?= =?utf-8?q?ated_updates?=
-Date: Tue, 11 Mar 2025 05:00:01 +0000
-Message-ID: <386916.merged.1741669201@nixpkgs.nixlore.dev>
-In-Reply-To: <386916@nixpkgs.nixlore.dev>
-References: <386916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs{28,29}: remove
+Date: Tue, 11 Mar 2025 05:07:51 +0000
+Message-ID: <386593.rc1988401655@nixpkgs.nixlore.dev>
+In-Reply-To: <386593.rc1988104519@nixpkgs.nixlore.dev>
+References: <386593@nixpkgs.nixlore.dev> <386593.rc1988104519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386916
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386593#discussion_r1988401655
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 625b3f5b7d6d448b84e59182f6dfaa67b9cd577e.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -412,12 +412,19 @@ mapAliases {
+>    elixir_ls = elixir-ls; # Added 2023-03-20
+>  
+>    # Emacs
+> +  emacs28 = throw "Emacs 28 is removed due to CVEs which are fixed in Emacs 30"; # Added 2025-03-03
+>    emacs28-gtk2 = throw "emacs28-gtk2 was removed because GTK2 is EOL; migrate to emacs28{,-gtk3,-nox} or to more recent versions of Emacs."; # Added 2024-09-20
+
+Which part may be confusing?  Would it be better to remove `which are fixed in Emacs 30`?

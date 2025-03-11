@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] vscode-extensions.lokalise.i18n-ally: 2.8.1 -> 2.13.1
-Date: Tue, 11 Mar 2025 00:11:44 +0000
-Message-ID: <388854.patch.1c790c90f016@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] vscode-extensions.ltex-plus.vscode-ltex-plus: 15.3.0 -> 15.4.0
+Date: Tue, 11 Mar 2025 00:11:45 +0000
+Message-ID: <388854.patch.74a2aca994ca@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/1c790c90f0160245949a33ca7742160b7a4eaac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/74a2aca994cad426152d648106f882b95bc27a47
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e6b2041ab9c4..67f2db807252 100644
+index 67f2db807252..a93c3d801c25 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3067,8 +3067,8 @@ let
+@@ -3079,8 +3079,8 @@ let
          mktplcRef = {
-           name = "i18n-ally";
-           publisher = "Lokalise";
--          version = "2.8.1";
--          hash = "sha256-oDW7ijcObfOP7ZNggSHX0aiI5FkoJ/iQD92bRV0eWVQ=";
-+          version = "2.13.1";
-+          hash = "sha256-Qraxg8FrMnBqbvR6ww3cJPFauY5zqe8P2hANqE1z95c=";
+           name = "vscode-ltex-plus";
+           publisher = "ltex-plus";
+-          version = "15.3.0";
+-          hash = "sha256-hkHFDLeH+kJ7MJIYtXmCfi8LlCGujy/yPotwkZDrmHY=";
++          version = "15.4.0";
++          hash = "sha256-ET7ZnXKiT4IAoySMaZn0O2awsKtWMGgnTT7xOEcSim4=";
          };
          meta = {
-           license = lib.licenses.mit;
+           description = "VS Code extension for grammar/spell checking using LanguageTool with support for LaTeX, Markdown, and others";

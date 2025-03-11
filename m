@@ -1,17 +1,20 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 1.23.0 -> 1.25.1
+Subject: [PATCH 0/1] [Backport release-24.11] longcat: init at 0.0.12
 Date: Tue, 11 Mar 2025 13:14:09 +0000
-Message-ID: <388869.c2714188794@nixpkgs.nixlore.dev>
-In-Reply-To: <388869@nixpkgs.nixlore.dev>
-References: <388869@nixpkgs.nixlore.dev>
+Message-ID: <388973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388869#issuecomment-2714188794
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to merge this from github website on my phone im getting "Invalid email for web commit."
+Bot-based backport to `release-24.11`, triggered by a label in #380813.
 
-Has anyone had that error before?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388973
+base-commit: 9381b3e6a9b50590d05ded3afcf432032d9fa66d

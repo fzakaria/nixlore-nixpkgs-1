@@ -1,228 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.{qtile,ragnarwm}: migrate to runTestOn
-Date: Tue, 11 Mar 2025 20:27:21 +0000
-Message-ID: <389073.patch.1434add94c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <389073@nixpkgs.nixlore.dev>
-References: <389073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krane: 3.7.0 -> 3.7.1
+Date: Tue, 11 Mar 2025 20:30:26 +0000
+Message-ID: <389074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389073/commits/1434add94c3ab74a63db4165ec361a9d5cd89188
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389074
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix     |   4 +-
- nixos/tests/qtile/default.nix | 100 +++++++++++++++++-----------------
- nixos/tests/ragnarwm.nix      |  68 +++++++++++------------
- 3 files changed, 84 insertions(+), 88 deletions(-)
+https://github.com/Shopify/krane/blob/v3.7.1/CHANGELOG.md#371
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index bec1dc19d8e6..4b0a32608a02 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -959,7 +959,7 @@ in {
-   qgis = handleTest ./qgis.nix { package = pkgs.qgis; };
-   qgis-ltr = handleTest ./qgis.nix { package = pkgs.qgis-ltr; };
-   qownnotes = handleTest ./qownnotes.nix {};
--  qtile = handleTestOn ["x86_64-linux" "aarch64-linux"] ./qtile/default.nix {};
-+  qtile = runTestOn ["x86_64-linux" "aarch64-linux"] ./qtile/default.nix;
-   quake3 = handleTest ./quake3.nix {};
-   quicktun = handleTest ./quicktun.nix {};
-   quickwit = handleTest ./quickwit.nix {};
-@@ -968,7 +968,7 @@ in {
-   radarr = handleTest ./radarr.nix {};
-   radicale = handleTest ./radicale.nix {};
-   radicle = runTest ./radicle.nix;
--  ragnarwm = handleTest ./ragnarwm.nix {};
-+  ragnarwm = runTestOn ["x86_64-linux" "aarch64-linux"] ./ragnarwm.nix;
-   rasdaemon = handleTest ./rasdaemon.nix {};
-   rathole = handleTest ./rathole.nix {};
-   readarr = handleTest ./readarr.nix {};
-diff --git a/nixos/tests/qtile/default.nix b/nixos/tests/qtile/default.nix
-index 547a53dcf123..edd2cb3409da 100644
---- a/nixos/tests/qtile/default.nix
-+++ b/nixos/tests/qtile/default.nix
-@@ -1,54 +1,52 @@
--import ../make-test-python.nix (
--  { lib, ... }:
--  {
--    name = "qtile";
-+{ lib, ... }:
-+{
-+  name = "qtile";
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+  };
-+
-+  nodes.machine =
-+    { pkgs, lib, ... }:
-+    let
-+      # We create a custom Qtile configuration file that adds a widget from
-+      # qtile-extras to the bar. This ensure that the qtile-extras package
-+      # also works, and that extraPackages behave as expected.
-+
-+      config-deriv = pkgs.callPackage ./config.nix { };
-+    in
-+    {
-+      imports = [
-+        ../common/x11.nix
-+        ../common/user-account.nix
-+      ];
-+      test-support.displayManager.auto.user = "alice";
-+
-+      services.xserver.windowManager.qtile = {
-+        enable = true;
-+        configFile = "${config-deriv}/config.py";
-+        extraPackages = ps: [ ps.qtile-extras ];
-+      };
- 
--    meta = {
--      maintainers = with lib.maintainers; [ sigmanificient ];
--    };
-+      services.displayManager.defaultSession = lib.mkForce "qtile";
- 
--    nodes.machine =
--      { pkgs, lib, ... }:
--      let
--        # We create a custom Qtile configuration file that adds a widget from
--        # qtile-extras to the bar. This ensure that the qtile-extras package
--        # also works, and that extraPackages behave as expected.
--
--        config-deriv = pkgs.callPackage ./config.nix { };
--      in
--      {
--        imports = [
--          ../common/x11.nix
--          ../common/user-account.nix
--        ];
--        test-support.displayManager.auto.user = "alice";
--
--        services.xserver.windowManager.qtile = {
--          enable = true;
--          configFile = "${config-deriv}/config.py";
--          extraPackages = ps: [ ps.qtile-extras ];
--        };
--
--        services.displayManager.defaultSession = lib.mkForce "qtile";
--
--        environment.systemPackages = [ pkgs.kitty ];
--      };
-+      environment.systemPackages = [ pkgs.kitty ];
-+    };
- 
--    testScript = ''
--      with subtest("ensure x starts"):
--          machine.wait_for_x()
--          machine.wait_for_file("/home/alice/.Xauthority")
--          machine.succeed("xauth merge ~alice/.Xauthority")
--
--      with subtest("ensure client is available"):
--          machine.succeed("qtile --version")
--
--      with subtest("ensure we can open a new terminal"):
--          machine.sleep(2)
--          machine.send_key("meta_l-ret")
--          machine.wait_for_window(r"alice.*?machine")
--          machine.sleep(2)
--          machine.screenshot("terminal")
--    '';
--  }
--)
-+  testScript = ''
-+    with subtest("ensure x starts"):
-+        machine.wait_for_x()
-+        machine.wait_for_file("/home/alice/.Xauthority")
-+        machine.succeed("xauth merge ~alice/.Xauthority")
-+
-+    with subtest("ensure client is available"):
-+        machine.succeed("qtile --version")
-+
-+    with subtest("ensure we can open a new terminal"):
-+        machine.sleep(2)
-+        machine.send_key("meta_l-ret")
-+        machine.wait_for_window(r"alice.*?machine")
-+        machine.sleep(2)
-+        machine.screenshot("terminal")
-+  '';
-+}
-diff --git a/nixos/tests/ragnarwm.nix b/nixos/tests/ragnarwm.nix
-index d944fac4b910..f951f4aff389 100644
---- a/nixos/tests/ragnarwm.nix
-+++ b/nixos/tests/ragnarwm.nix
-@@ -1,40 +1,38 @@
--import ./make-test-python.nix (
--  { lib, ... }:
--  {
--    name = "ragnarwm";
-+{ lib, ... }:
-+{
-+  name = "ragnarwm";
- 
--    meta = {
--      maintainers = with lib.maintainers; [ sigmanificient ];
--    };
-+  meta = {
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+  };
- 
--    nodes.machine =
--      { pkgs, lib, ... }:
--      {
--        imports = [
--          ./common/x11.nix
--          ./common/user-account.nix
--        ];
--        test-support.displayManager.auto.user = "alice";
--        services.displayManager.defaultSession = lib.mkForce "ragnar";
--        services.xserver.windowManager.ragnarwm.enable = true;
-+  nodes.machine =
-+    { pkgs, lib, ... }:
-+    {
-+      imports = [
-+        ./common/x11.nix
-+        ./common/user-account.nix
-+      ];
-+      test-support.displayManager.auto.user = "alice";
-+      services.displayManager.defaultSession = lib.mkForce "ragnar";
-+      services.xserver.windowManager.ragnarwm.enable = true;
- 
--        # Setup the default terminal of Ragnar
--        environment.systemPackages = [ pkgs.alacritty ];
--      };
-+      # Setup the default terminal of Ragnar
-+      environment.systemPackages = [ pkgs.alacritty ];
-+    };
- 
--    testScript = ''
--      with subtest("ensure x starts"):
--          machine.wait_for_x()
--          machine.wait_for_file("/home/alice/.Xauthority")
--          machine.succeed("xauth merge ~alice/.Xauthority")
-+  testScript = ''
-+    with subtest("ensure x starts"):
-+        machine.wait_for_x()
-+        machine.wait_for_file("/home/alice/.Xauthority")
-+        machine.succeed("xauth merge ~alice/.Xauthority")
- 
--      with subtest("ensure we can open a new terminal"):
--          # Sleeping a bit before the test, as it may help for sending keys
--          machine.sleep(2)
--          machine.send_key("meta_l-ret")
--          machine.wait_for_window(r"alice.*?machine")
--          machine.sleep(2)
--          machine.screenshot("terminal")
--    '';
--  }
--)
-+    with subtest("ensure we can open a new terminal"):
-+        # Sleeping a bit before the test, as it may help for sending keys
-+        machine.sleep(2)
-+        machine.send_key("meta_l-ret")
-+        machine.wait_for_window(r"alice.*?machine")
-+        machine.sleep(2)
-+        machine.screenshot("terminal")
-+  '';
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389074
+base-commit: e8fff3c3d09d82cf080fafae5824dc08c8c3e95a

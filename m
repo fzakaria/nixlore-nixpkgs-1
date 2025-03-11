@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cables: 0.5.7 -> 0.5.9
-Date: Tue, 11 Mar 2025 18:54:57 +0000
-Message-ID: <389049.patch.84599ad7d7a0@nixpkgs.nixlore.dev>
-In-Reply-To: <389049@nixpkgs.nixlore.dev>
-References: <389049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nexusmods-app: 0.7.3 -> 0.8.2
+Date: Tue, 11 Mar 2025 18:57:05 +0000
+Message-ID: <388999.c2715411922@nixpkgs.nixlore.dev>
+In-Reply-To: <388999@nixpkgs.nixlore.dev>
+References: <388999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389049/commits/84599ad7d7a034d47822662dc0702017f3fe4eb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388999#issuecomment-2715411922
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cables/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cables/package.nix b/pkgs/by-name/ca/cables/package.nix
-index 4eef4162ac9e..47c3deec6cc5 100644
---- a/pkgs/by-name/ca/cables/package.nix
-+++ b/pkgs/by-name/ca/cables/package.nix
-@@ -7,12 +7,12 @@
- 
- let
-   pname = "cables";
--  version = "0.5.7";
-+  version = "0.5.9";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/cables-gl/cables_electron/releases/download/v${version}/cables-${version}-linux-x64.AppImage";
--    sha256 = "sha256-J/2XIzUeJkgra7bCmQkzAplr4VT8TEbuhed9iN3zyvA=";
-+    sha256 = "sha256-WNWjD2z8u/dVAY21ver7hSmUgm9gTcN2kvOcwG1nX3I=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388999`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- nexusmods-app
+- nexusmods-app-unfree
+- nixpkgs-manual

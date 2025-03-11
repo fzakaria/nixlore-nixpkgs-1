@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
-Date: Tue, 11 Mar 2025 11:07:16 +0000
-Message-ID: <388679.c2713713161@nixpkgs.nixlore.dev>
-In-Reply-To: <388679@nixpkgs.nixlore.dev>
-References: <388679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mwxml: 0.3.5 -> 0.3.6
+Date: Tue, 11 Mar 2025 11:09:00 +0000
+Message-ID: <388938.r2673969823@nixpkgs.nixlore.dev>
+In-Reply-To: <388938@nixpkgs.nixlore.dev>
+References: <388938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#issuecomment-2713713161
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388938#pullrequestreview-2673969823
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabling [RLBox sandboxing](https://hacks.mozilla.org/2021/12/webassembly-and-back-again-fine-grained-sandboxing-in-firefox-95/) is a surprising red flag IMO. https://github.com/BrowserWorks/Waterfox/commit/2d4e2b4a302b80e71f612d81d118f38d8af0135b
+Approved.
 
-Also, this should likely be `waterfox-bin` to indicate it is not a source build.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

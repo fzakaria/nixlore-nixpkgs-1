@@ -1,47 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.sqlalchemy: 2.0.38 -> 2.0.39
-Date: Tue, 11 Mar 2025 21:11:32 +0000
-Message-ID: <389093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.sqlalchemy: 2.0.38 -> 2.0.39
+Date: Tue, 11 Mar 2025 21:11:33 +0000
+Message-ID: <389093.patch.eaf7326729ea@nixpkgs.nixlore.dev>
+In-Reply-To: <389093@nixpkgs.nixlore.dev>
+References: <389093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389093/commits/eaf7326729ea7debc9af2ce60f4c3e4863ac3c4c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_39
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389093
-base-commit: 859666701589009d779f47a6c7e2a423f18d7358
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index fff3fe067247..83823e97ce42 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -43,7 +43,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "sqlalchemy";
+-  version = "2.0.38";
++  version = "2.0.39";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -52,7 +52,7 @@ buildPythonPackage rec {
+     owner = "sqlalchemy";
+     repo = "sqlalchemy";
+     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-If4PEBD67pm0fs1TZkJTKNuFPRfc6SxIEm94ymyDvow=";
++    hash = "sha256-AuzaBrVR58kuyXF87GEQRrSb/b8yZqjOeWMz3JagoqA=";
+   };
+ 
+   postPatch = ''

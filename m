@@ -1,27 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dovecot: add missing dependencies
-Date: Tue, 11 Mar 2025 06:40:05 +0000
-Message-ID: <388678.rc1988503000@nixpkgs.nixlore.dev>
-In-Reply-To: <388678.rc1988489230@nixpkgs.nixlore.dev>
-References: <388678@nixpkgs.nixlore.dev> <388678.rc1988489230@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 06:41:21 +0000
+Message-ID: <388678.r2673028708@nixpkgs.nixlore.dev>
+In-Reply-To: <388678@nixpkgs.nixlore.dev>
+References: <388678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388678#discussion_r1988503000
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388678#pullrequestreview-2673028708
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-> @@ -38,15 +48,20 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    nativeBuildInputs = [
-> +    flex
-> +    bison
->      perl
->      pkg-config
-> -  ];
-> +  ] ++ lib.optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isDarwin) rpcsvc-proto;
+Approved.
 
-Fixed!
+Reviewed-by: drupol <drupol@users.noreply.github.com>

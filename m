@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.0 -> 2.3.1
-Date: Tue, 11 Mar 2025 15:50:43 +0000
-Message-ID: <388821.merged.1741708243@nixpkgs.nixlore.dev>
-In-Reply-To: <388821@nixpkgs.nixlore.dev>
-References: <388821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] zfs_{2_3,unstable}: 2.3.0 -> 2.3.1
+Date: Tue, 11 Mar 2025 15:51:17 +0000
+Message-ID: <389010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388821
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389010
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b62d2a95c72fb068aecd374a7262b37ed92df82b.
+Bot-based backport to `release-24.11`, triggered by a label in #388821.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389010
+base-commit: 9381b3e6a9b50590d05ded3afcf432032d9fa66d

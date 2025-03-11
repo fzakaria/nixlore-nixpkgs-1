@@ -1,76 +1,50 @@
-From: "Iwan" <tracnar@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unfs3: fix build on gcc-14
-Date: Tue, 11 Mar 2025 20:41:51 +0000
-Message-ID: <389081.patch.afceaf4fb370@nixpkgs.nixlore.dev>
-In-Reply-To: <389081@nixpkgs.nixlore.dev>
-References: <389081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.CryptRandom: 1.54 -> 1.57
+Date: Tue, 11 Mar 2025 20:43:47 +0000
+Message-ID: <389082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389081/commits/afceaf4fb3701df79622aec3ddb05d9c82900cbb
-X-GitHub-Login: iwanb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389082
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unfs3/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+Fixes CVE-2025-1828.
 
-diff --git a/pkgs/by-name/un/unfs3/package.nix b/pkgs/by-name/un/unfs3/package.nix
-index 0548512aa400..72d0b32f98bf 100644
---- a/pkgs/by-name/un/unfs3/package.nix
-+++ b/pkgs/by-name/un/unfs3/package.nix
-@@ -1,5 +1,6 @@
- {
-   fetchFromGitHub,
-+  fetchpatch2,
-   lib,
-   stdenv,
-   flex,
-@@ -7,6 +8,8 @@
-   autoreconfHook,
-   pkg-config,
-   libtirpc,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -20,6 +23,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-5iAriIutBhwyZVS7AG2fnkrHOI7pNAKfYv062Cy0WXw=";
-   };
- 
-+  patches = [
-+    # Fix implicit declaration warning with GCC 14
-+    (fetchpatch2 {
-+      url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/152dc14a65a89f253294cc5b4c96cf0d6658711a/main/unfs3/implicit.patch";
-+      hash = "sha256-zrF87fJhc8mDgIs0vsMoqIHYQPtKWn2XMBSePvHOByA=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     flex
-     bison
-@@ -33,6 +44,22 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false; # no test suite
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/unfsd";
-+  versionCheckProgramArg = [ "-h" ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "${pname}-(.*)"
-+      ];
-+    };
-+  };
-+
-   meta = {
-     description = "User-space NFSv3 file system server";
- 
+Changes:
+https://github.com/perl-Crypt-OpenPGP/Crypt-Random/blob/1.57/Changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389082
+base-commit: 8db87f2960223e68b1d0ccc79c1b85e6037e2f4a

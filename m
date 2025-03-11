@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1oom: 1.11.1 -> 1.11.2
-Date: Tue, 11 Mar 2025 20:26:39 +0000
-Message-ID: <387411.merged.1741724799@nixpkgs.nixlore.dev>
-In-Reply-To: <387411@nixpkgs.nixlore.dev>
-References: <387411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] electron-{bin,source,chromedriver}_35: init at 35.0.3
+Date: Tue, 11 Mar 2025 20:30:40 +0000
+Message-ID: <387294.c2715636366@nixpkgs.nixlore.dev>
+In-Reply-To: <387294@nixpkgs.nixlore.dev>
+References: <387294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387411
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294#issuecomment-2715636366
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8fff3c3d09d82cf080fafae5824dc08c8c3e95a.
+So we either have to do `lib.toInt` in `common.nix` or change "133" to 133 in `info.json`. Doing both leads to the eval error above.
+
+But if we consider that the update script is pretty complicated, we might be better of doing `lib.toInt`.

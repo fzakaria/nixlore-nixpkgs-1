@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] vscode-extensions.fortran-lang.linter-gfortran: 3.4.2024061701 -> 3.4.2025030111
-Date: Tue, 11 Mar 2025 00:11:25 +0000
-Message-ID: <388854.patch.c2a2a92e6b84@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] vscode-extensions.github.github-vscode-theme: 6.3.4 -> 6.3.5
+Date: Tue, 11 Mar 2025 00:11:26 +0000
+Message-ID: <388854.patch.0fd67e5d2039@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/c2a2a92e6b84541aa36fe0a4c65f4734cb950f80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/0fd67e5d2039142a4d5866a19238844694d41072
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 15647b59c87b..3c670b224973 100644
+index 3c670b224973..e36707f0e30d 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1967,8 +1967,8 @@ let
+@@ -2139,8 +2139,8 @@ let
          mktplcRef = {
-           name = "linter-gfortran";
-           publisher = "fortran-lang";
--          version = "3.4.2024061701";
--          hash = "sha256-i357EzQ8cm8NPsMBbsV5ToMoBDa59Bh6ylC9tNjMY6s=";
-+          version = "3.4.2025030111";
-+          hash = "sha256-8gw7VAgT4+724cCjQcYESPTsnckd02vdBsCzskiZLKY=";
+           name = "github-vscode-theme";
+           publisher = "github";
+-          version = "6.3.4";
+-          hash = "sha256-JbI0B7jxt/2pNg/hMjAE5pBBa3LbUdi+GF0iEZUDUDM=";
++          version = "6.3.5";
++          hash = "sha256-dOadoYBPcYrpzmqOpJwG+/nPwTfJtlsOFDU3FctdR0o=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/fortran-lang.linter-gfortran/changelog";
+           description = "GitHub theme for VS Code";

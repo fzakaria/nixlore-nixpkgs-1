@@ -1,55 +1,56 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] ps3-disc-dumper: use nix-update-script
-Date: Tue, 11 Mar 2025 14:37:38 +0000
-Message-ID: <388989.patch.b416182de97b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] nexusmods-app: use nix-update-script
+Date: Tue, 11 Mar 2025 14:37:39 +0000
+Message-ID: <388989.patch.c2e511c47131@nixpkgs.nixlore.dev>
 In-Reply-To: <388989@nixpkgs.nixlore.dev>
 References: <388989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388989/commits/b416182de97b8ce8ad51ebda026dd69c3e51ca1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388989/commits/c2e511c47131440fff1d1c1082a25a6feb5dbcd0
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ps/ps3-disc-dumper/package.nix | 3 ++-
- pkgs/by-name/ps/ps3-disc-dumper/update.sh   | 8 --------
- 2 files changed, 2 insertions(+), 9 deletions(-)
- delete mode 100755 pkgs/by-name/ps/ps3-disc-dumper/update.sh
+ pkgs/by-name/ne/nexusmods-app/package.nix | 3 ++-
+ pkgs/by-name/ne/nexusmods-app/update.bash | 9 ---------
+ 2 files changed, 2 insertions(+), 10 deletions(-)
+ delete mode 100755 pkgs/by-name/ne/nexusmods-app/update.bash
 
-diff --git a/pkgs/by-name/ps/ps3-disc-dumper/package.nix b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-index d4560a3dded0..7d90e7ad1549 100644
---- a/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-+++ b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-@@ -5,6 +5,7 @@
-   zlib,
-   openssl,
-   dotnetCorePackages,
+diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+index 8278059128b8..d49e972513cc 100644
+--- a/pkgs/by-name/ne/nexusmods-app/package.nix
++++ b/pkgs/by-name/ne/nexusmods-app/package.nix
+@@ -11,6 +11,7 @@
+   makeFontsConf,
+   runCommand,
+   xdg-utils,
 +  nix-update-script,
+   pname ? "nexusmods-app",
  }:
- 
- buildDotnetModule rec {
-@@ -37,7 +38,7 @@ buildDotnetModule rec {
-     openssl
-   ];
- 
--  passthru.updateScript = ./update.sh;
-+  passthru.updateScript = nix-update-script { };
+ let
+@@ -181,7 +182,7 @@ buildDotnetModule (finalAttrs: {
+           NexusMods.App list-tools
+         '';
+       };
+-    updateScript = ./update.bash;
++    updateScript = nix-update-script { };
+   };
  
    meta = {
-     description = "Handy utility to make decrypted PS3 disc dumps";
-diff --git a/pkgs/by-name/ps/ps3-disc-dumper/update.sh b/pkgs/by-name/ps/ps3-disc-dumper/update.sh
+diff --git a/pkgs/by-name/ne/nexusmods-app/update.bash b/pkgs/by-name/ne/nexusmods-app/update.bash
 deleted file mode 100755
-index 0ea59c5145c8..000000000000
---- a/pkgs/by-name/ps/ps3-disc-dumper/update.sh
+index fac4a04e422a..000000000000
+--- a/pkgs/by-name/ne/nexusmods-app/update.bash
 +++ /dev/null
-@@ -1,8 +0,0 @@
+@@ -1,9 +0,0 @@
 -#!/usr/bin/env nix-shell
--#!nix-shell --pure -i bash -p bash nix nix-update git cacert
--set -eo pipefail
+-#!nix-shell -I nixpkgs=./. -i bash -p nix-update
+-#shellcheck shell=bash
 -
--prev_version=$(nix eval --raw -f. ps3-disc-dumper.version)
--nix-update ps3-disc-dumper
--[[ $(nix eval --raw -f. ps3-disc-dumper.version) == "$prev_version" ]] ||
--  $(nix-build . -A ps3-disc-dumper.fetch-deps --no-out-link)
+-set -o errexit -o nounset -o pipefail
+-
+-package=nexusmods-app
+-nix-update "$package"
+-"$(nix-build --attr "$package".fetch-deps --no-out-link)"

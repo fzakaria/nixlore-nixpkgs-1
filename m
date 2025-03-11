@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] vscode-extensions.pollywoggames.pico8-ls: 0.5.5 -> 0.5.7
-Date: Tue, 11 Mar 2025 00:12:08 +0000
-Message-ID: <388854.patch.4a261ddca02a@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] vscode-extensions.prisma.prisma: 4.11.0 -> 6.4.1
+Date: Tue, 11 Mar 2025 00:12:09 +0000
+Message-ID: <388854.patch.04f8f1db1b46@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/4a261ddca02a0c1a60fc914b04c5e7422b58771c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/04f8f1db1b46bbd5a99a12811471abdcdef2a1a4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8610b77d7a38..78b3f194c741 100644
+index 78b3f194c741..8c83a9f28170 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3979,8 +3979,8 @@ let
+@@ -3996,8 +3996,8 @@ let
          mktplcRef = {
-           name = "pico8-ls";
-           publisher = "PollywogGames";
--          version = "0.5.5";
--          hash = "sha256-MTIBCZcqJ+Dq1ECTkj24QIrg4MqT/xWcyYkp6vJRlnM=";
-+          version = "0.5.7";
-+          hash = "sha256-2cPuEpqr/qvxT9xqMDk345pTk5slSXMc1i80VqV2y2c=";
+           name = "prisma";
+           publisher = "Prisma";
+-          version = "4.11.0";
+-          hash = "sha256-fHvwv9E/O8ZvhnyY7nNF/SIyl87z8KVEXTbhU/37EP0=";
++          version = "6.4.1";
++          hash = "sha256-cftmEKH+nfGaSyNuDq2XxPYXmXV5ygWQgVZiNQaIgm4=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/PollywogGames.pico8-ls/changelog";
+           changelog = "https://marketplace.visualstudio.com/items/Prisma.prisma/changelog";

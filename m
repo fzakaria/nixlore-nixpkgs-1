@@ -1,15 +1,29 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.shapely: 2.0.6 -> 2.0.7
-Date: Tue, 11 Mar 2025 07:37:12 +0000
-Message-ID: <383474.merged.1741678632@nixpkgs.nixlore.dev>
-In-Reply-To: <383474@nixpkgs.nixlore.dev>
-References: <383474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixVersions.nix_2_26: Update and improve packaging
+Date: Tue, 11 Mar 2025 11:29:03 +0000
+Message-ID: <383508.c2713791339@nixpkgs.nixlore.dev>
+In-Reply-To: <383508@nixpkgs.nixlore.dev>
+References: <383508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383474
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383508#issuecomment-2713791339
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2941e015fd6a91737b29e4aca51b3c5f86e1a02a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383508`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.nix_2_26
+- nixVersions.nix_2_26.dev
+- nixVersions.nix_2_26.doc
+- nixVersions.nix_2_26.man

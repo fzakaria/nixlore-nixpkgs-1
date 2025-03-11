@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cosmic-settings: 1.0.0-alpha.1 -> 1.0.0-alpha.6
-Date: Tue, 11 Mar 2025 10:54:21 +0000
-Message-ID: <386420.r2673917314@nixpkgs.nixlore.dev>
-In-Reply-To: <386420@nixpkgs.nixlore.dev>
-References: <386420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: re add setEnv to cargo build hooks
+Date: Tue, 11 Mar 2025 11:17:51 +0000
+Message-ID: <386191.merged.1741691871@nixpkgs.nixlore.dev>
+In-Reply-To: <386191@nixpkgs.nixlore.dev>
+References: <386191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386420#pullrequestreview-2673917314
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386191
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into staging as 009de0667f91d4bd46fe5a2aa70d8e1f325291da.

@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.prophet: 1.1.5 -> 1.1.6, fix build
-Date: Tue, 11 Mar 2025 11:06:31 +0000
-Message-ID: <369207.c2713711396@nixpkgs.nixlore.dev>
-In-Reply-To: <369207@nixpkgs.nixlore.dev>
-References: <369207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.libbs: init at 2.8.0
+Date: Tue, 11 Mar 2025 15:35:33 +0000
+Message-ID: <369305.c2714791550@nixpkgs.nixlore.dev>
+In-Reply-To: <369305@nixpkgs.nixlore.dev>
+References: <369305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369207#issuecomment-2713711396
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369305#issuecomment-2714791550
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed the bump was already done as part of #363952. Would need to rebase for the changelog URL fix.
+Is network access to localhost not okay? It launches a server and then uses a client to test it 
+Since this is a network service I think that's the only way to test it

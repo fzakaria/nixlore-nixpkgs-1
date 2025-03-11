@@ -1,33 +1,17 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pwntools: update shell completions
-Date: Tue, 11 Mar 2025 08:17:25 +0000
-Message-ID: <388920.patch.99eab666eca3@nixpkgs.nixlore.dev>
-In-Reply-To: <388920@nixpkgs.nixlore.dev>
-References: <388920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix propagatedUserEnvPkgs when __structuredAttrs is true
+Date: Tue, 11 Mar 2025 08:19:01 +0000
+Message-ID: <388908.c2713110125@nixpkgs.nixlore.dev>
+In-Reply-To: <388908@nixpkgs.nixlore.dev>
+References: <388908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388920/commits/99eab666eca3861c76f09529bfd3eced984edfd4
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388908#issuecomment-2713110125
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pwntools/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> When `__structuredAttrs` is false, `propagatedUserEnvPkgs` is a space separated string. The output file `$out/nix-support/propagated-user-env-packages` is identical in both cases.
 
-diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-index 4e6a06900892..3522bf88f7f8 100644
---- a/pkgs/development/python-modules/pwntools/default.nix
-+++ b/pkgs/development/python-modules/pwntools/default.nix
-@@ -79,7 +79,9 @@ buildPythonPackage rec {
-   doCheck = false; # no setuptools tests for the package
- 
-   postInstall = ''
--    installShellCompletion --bash extra/bash_completion.d/shellcraft
-+    installShellCompletion --cmd pwn \
-+      --bash extra/bash_completion.d/pwn \
-+      --zsh extra/zsh_completion/_pwn
-   '';
- 
-   postFixup = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+Ah, you're right... I only looked at how the arguments are passed... but those two functions literally do the separation by spaces that we then already have.. so in this specific case it does indeed not make a difference.

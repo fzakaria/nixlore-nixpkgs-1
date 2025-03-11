@@ -1,27 +1,17 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
-Date: Tue, 11 Mar 2025 11:07:10 +0000
-Message-ID: <388953.rc1988993840@nixpkgs.nixlore.dev>
-In-Reply-To: <388953.patch.75545814743d@nixpkgs.nixlore.dev>
-References: <388953@nixpkgs.nixlore.dev> <388953.patch.75545814743d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
+Date: Tue, 11 Mar 2025 11:07:16 +0000
+Message-ID: <388679.c2713713161@nixpkgs.nixlore.dev>
+In-Reply-To: <388679@nixpkgs.nixlore.dev>
+References: <388679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#discussion_r1988993840
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#issuecomment-2713713161
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/h2o/vhost-options.nix b/nixos/modules/services/web-servers/h2o/vhost-options.nix
-> @@ -152,6 +152,24 @@ in
-> [...]
->              };
->              recommendations = tlsRecommendationsOption;
-> +            quic = mkOption {
-> +              type = types.either types.bool types.attrs;
-> +              default = false;
-> +              description = ''
-> +                Enables QUIC on the on the UDP port for TLS. An attrset can be
-> +                provide for fine-turning QUIC behavior. See
+Disabling [RLBox sandboxing](https://hacks.mozilla.org/2021/12/webassembly-and-back-again-fine-grained-sandboxing-in-firefox-95/) is a surprising red flag IMO. https://github.com/BrowserWorks/Waterfox/commit/2d4e2b4a302b80e71f612d81d118f38d8af0135b
 
-can be provided
+Also, this should likely be `waterfox-bin` to indicate it is not a source build.

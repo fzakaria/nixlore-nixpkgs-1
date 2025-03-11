@@ -1,52 +1,77 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rgp: 2.3 -> 2.5
-Date: Tue, 11 Mar 2025 16:15:00 +0000
-Message-ID: <389014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rgp: 2.3 -> 2.5
+Date: Tue, 11 Mar 2025 16:15:01 +0000
+Message-ID: <389014.patch.81d0aed5d0bc@nixpkgs.nixlore.dev>
+In-Reply-To: <389014@nixpkgs.nixlore.dev>
+References: <389014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389014/commits/81d0aed5d0bcf64b87a3dc20ca7c6da3750a97f3
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And fix libxml2 breakage from https://github.com/NixOS/nixpkgs/pull/396195#issuecomment-2881757108.
-
 Changelog: https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/tag/v2.5
-Changelog: https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/tag/v2.4
-
-Tested capturing vkcube and looking at the result.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rgp/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389014
-base-commit: 2c5a11f61d48ea69c48efe61fafc2322d5d375ca
+diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
+index aaccbdba360f..57239437c85b 100644
+--- a/pkgs/development/tools/rgp/default.nix
++++ b/pkgs/development/tools/rgp/default.nix
+@@ -5,6 +5,7 @@
+   fetchurl,
+   autoPatchelfHook,
+   dbus,
++  directx-shader-compiler,
+   fontconfig,
+   freetype,
+   glib,
+@@ -18,21 +19,23 @@
+   libxcb,
+   libXi,
+   libxkbcommon,
++  libxml2_13,
+   ncurses,
+   wayland,
++  xcbutil,
+   zlib,
+ }:
+ 
+ let
+-  buildNum = "2024-09-26-1411";
++  buildNum = "2025-06-12-1681";
+ in
+ stdenv.mkDerivation {
+   pname = "rgp";
+-  version = "2.3";
++  version = "2.5";
+ 
+   src = fetchurl {
+     url = "https://gpuopen.com/download/radeon-developer-tool-suite/RadeonDeveloperToolSuite-${buildNum}.tgz";
+-    hash = "sha256-mgIFDStgat4E+67TaSLrcwgWTu7zLf7Nkn6zBlgeVcQ=";
++    hash = "sha256-e7IxoaZi77klrihRO6vDh1o2Clj5lNsVlzQ7btgLsu4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,6 +45,7 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [
+     dbus
++    directx-shader-compiler
+     fontconfig
+     freetype
+     glib
+@@ -55,8 +59,10 @@ stdenv.mkDerivation {
+     libxcb
+     libXi
+     libxkbcommon
++    libxml2_13
+     ncurses
+     wayland
++    xcbutil
+     zlib
+   ];
+ 

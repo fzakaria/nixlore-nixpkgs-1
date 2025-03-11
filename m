@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sguimmara" <sguimmara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docker-color-output: init at 2.5.1
-Date: Tue, 11 Mar 2025 17:23:25 +0000
-Message-ID: <384824.rc1989798861@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 17:24:46 +0000
+Message-ID: <384824.rc1989800916@nixpkgs.nixlore.dev>
 In-Reply-To: <384824.rc1989302041@nixpkgs.nixlore.dev>
 References: <384824@nixpkgs.nixlore.dev> <384824.rc1989302041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384824#discussion_r1989798861
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384824#discussion_r1989800916
+X-GitHub-Login: sguimmara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  vendorHash = null;
 > +
 
-If this is the case, simply drop it.
+Drop the entire suggestion or just the `versionCheckProgramArg` line ?

@@ -1,77 +1,79 @@
 From: "0xthefr34k" <tayayassine6@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] 4.3.9 -> 4.3.10
-Date: Tue, 11 Mar 2025 21:10:00 +0000
-Message-ID: <389092.patch.c1936ac744ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] exegol: 4.3.9 -> 4.3.10
+Date: Tue, 11 Mar 2025 21:10:01 +0000
+Message-ID: <389092.patch.b4480a2f7523@nixpkgs.nixlore.dev>
 In-Reply-To: <389092@nixpkgs.nixlore.dev>
 References: <389092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389092/commits/c1936ac744ff916ce4f27079cd23a1d7ca0e6f57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389092/commits/b4480a2f752373a902cfac615ca9adb4d8e243a2
 X-GitHub-Login: 0xTheFr34k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ex/exegol/package.nix | 38 ++++++++++--------------------
- 1 file changed, 12 insertions(+), 26 deletions(-)
+ pkgs/by-name/ex/exegol/package.nix | 33 +++++++++++++++++++++++-------
+ 1 file changed, 26 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
-index 5a1b997d84ea..1103f124edbe 100644
+index 1103f124edbe..260e4af963e5 100644
 --- a/pkgs/by-name/ex/exegol/package.nix
 +++ b/pkgs/by-name/ex/exegol/package.nix
-@@ -1,32 +1,20 @@
--{
--  fetchPypi,
--  lib,
--  python3,
--  xorg,
--}:
-+{ fetchPypi, lib, python3, xorg, }:
+@@ -1,22 +1,39 @@
+-{ fetchPypi, lib, python3, xorg, }:
++{
++  fetchPypi,
++  lib,
++  python3,
++  xorg,
++}:
  python3.pkgs.buildPythonApplication rec {
    pname = "exegol";
--  version = "4.3.9";
--  format = "setuptools";
-+  version = "4.3.10";
-+  format = "pyproject";
+   version = "4.3.10";
+   format = "pyproject";
  
--  # Project has no unit tests
--  doCheck = false;
-+  doCheck = true;
-+  pythonRelaxDeps = true;
+-  doCheck = true;
+-  pythonRelaxDeps = true;
++  pythonRelaxDeps = [
++    "rich"
++  ];
  
--  propagatedBuildInputs =
--    with python3.pkgs;
--    [
--      pyyaml
--      gitpython
--      docker
--      requests
--      rich
--      argcomplete
--    ]
--    ++ [ xorg.xhost ];
-+  nativeBuildInputs = with python3.pkgs; [ pdm-backend ];
-+
-+  propagatedBuildInputs = with python3.pkgs;
-+    [ pyyaml gitpython docker requests rich argcomplete ] ++ [ xorg.xhost ];
+   nativeBuildInputs = with python3.pkgs; [ pdm-backend ];
+ 
+-  propagatedBuildInputs = with python3.pkgs;
+-    [ pyyaml gitpython docker requests rich argcomplete ] ++ [ xorg.xhost ];
++  propagatedBuildInputs =
++    with python3.pkgs;
++    [
++      pyyaml
++      gitpython
++      docker
++      requests
++      rich
++      argcomplete
++    ]
++    ++ [ xorg.xhost ];
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-CoPQMEk8eagYU/TfaPAM6ItfSCZbrvzUww8H9ND8VUk=";
-+    hash = "sha256-BtOW7EBbFil7yyhL6uayTUUkDldI8+xxolfQZtX+00c=";
+     hash = "sha256-BtOW7EBbFil7yyhL6uayTUUkDldI8+xxolfQZtX+00c=";
    };
  
++  doCheck = true;
++
    meta = with lib; {
-@@ -43,9 +31,7 @@ python3.pkgs.buildPythonApplication rec {
+     description = "Fully featured and community-driven hacking environment";
+     longDescription = ''
+@@ -31,7 +48,9 @@ python3.pkgs.buildPythonApplication rec {
      changelog = "https://github.com/ThePorgs/Exegol/releases/tag/${version}";
      license = licenses.gpl3Only;
      mainProgram = "exegol";
--    maintainers = with maintainers; [
--      _0b11stan
--      charB66
--    ];
-+    maintainers = with maintainers; [ _0b11stan charB66 ];
+-    maintainers = with maintainers; [ _0b11stan charB66 ];
++    maintainers = with maintainers; [
++      _0b11stan
++      charB66
++    ];
    };
  }
-+
+-

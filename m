@@ -1,43 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imagemagick: 7.1.1-44 -> 7.1.1-45
-Date: Tue, 11 Mar 2025 05:39:27 +0000
-Message-ID: <388891.patch.bbcb31f9b02b@nixpkgs.nixlore.dev>
-In-Reply-To: <388891@nixpkgs.nixlore.dev>
-References: <388891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update Nvidia busid check
+Date: Tue, 11 Mar 2025 05:43:21 +0000
+Message-ID: <388892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388891/commits/bbcb31f9b02b58bcb809c5a57bf87d70389e9135
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388892
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-44...7.1.1-45
+Update the regex for busID check, and also add clarification for common issues.
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md#711-45---2025-03-09
-(cherry picked from commit 428ade6d95b408cba33ffea88e018fb08eb53f0c)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index da1f6a067a30..81a0b510736d 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -50,13 +50,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-44";
-+  version = "7.1.1-45";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
--    rev = finalAttrs.version;
--    hash = "sha256-DsJRTLMyjU2mMEGq/2qEJvjdYa698TEZZqkxuWtd/A4=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-7oE+fkozhTqTagcwpzttKLZoq4gT1nSib4JssRmz3YI=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388892
+base-commit: 56f4e06f2a80a31d827c55d083ae4450f637231d

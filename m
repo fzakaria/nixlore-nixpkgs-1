@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msgpack-tools: 0.6 -> 1.0-unstable-2021-09-12
-Date: Mon, 10 Mar 2025 22:46:09 +0000
-Message-ID: <372840.c2712014679@nixpkgs.nixlore.dev>
-In-Reply-To: <372840@nixpkgs.nixlore.dev>
-References: <372840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rockstarlang: init at 2.0.30
+Date: Tue, 11 Mar 2025 00:09:06 +0000
+Message-ID: <372755.c2712125545@nixpkgs.nixlore.dev>
+In-Reply-To: <372755@nixpkgs.nixlore.dev>
+References: <372755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372840#issuecomment-2712014679
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372755#issuecomment-2712125545
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can check the ofborg log in the Checks tab. I think it was some GCC error about integer conversions
+Good point !
+
+Thanks for spotting this !
+
+I have also updated from 2.0.29 to 2.0.30

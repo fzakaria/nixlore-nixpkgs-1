@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] postgresql: provide PL/Perl, PL/Python and PL/Tcl as packages
-Date: Tue, 11 Mar 2025 16:13:55 +0000
-Message-ID: <385859.rc1989661230@nixpkgs.nixlore.dev>
-In-Reply-To: <385859.rc1989048637@nixpkgs.nixlore.dev>
-References: <385859@nixpkgs.nixlore.dev> <385859.rc1989048637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
+Date: Tue, 11 Mar 2025 16:15:21 +0000
+Message-ID: <385706.rc1989664377@nixpkgs.nixlore.dev>
+In-Reply-To: <385706.rc1988894493@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev> <385706.rc1988894493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859#discussion_r1989661230
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r1989664377
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -242,16 +264,20 @@ let
+> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+> @@ -65,10 +66,22 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +          # flags will remove unused sections from all shared libraries and binaries - including
-> +          # those paths. This avoids a lot of circular dependency problems with different outputs,
-> +          # and allows splitting them cleanly.
-> +          CFLAGS =
-> +            "-fdata-sections -ffunction-sections"
-> +            + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections");
-> +        }
-> +        // lib.optionalAttrs perlSupport { PERL = lib.getExe perl; }
+> +      # CMake runs a check to see if the compiler works.
+> +      # This includes including headers which requires a libc.
+> +      # Skip these checks because a libc cannot be used when one doesn't exist.
+> +      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
+> +      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
+> +    ];
+> +
+> +  NIX_CFLAGS_COMPILE = lib.optionalString isFullBuild "-Wno-unused-command-line-argument";
 
-Yes, we do, otherwise it gives some error at build time.
+Ah, right. So that sounds like it would be better to not set it in our wrapper and let build systems take care of it, so we don't end up trying passing it in contexts where it'll have no effect and produce an error?

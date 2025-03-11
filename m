@@ -1,49 +1,23 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "double-daruma" <double-daruma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.125.0 -> 1.126.0
-Date: Tue, 11 Mar 2025 16:40:24 +0000
-Message-ID: <389015.patch.1a8621e863ab@nixpkgs.nixlore.dev>
-In-Reply-To: <389015@nixpkgs.nixlore.dev>
-References: <389015@nixpkgs.nixlore.dev>
+Subject: nixos/caddy: Secure admin API
+Date: Tue, 11 Mar 2025 16:43:18 +0000
+Message-ID: <389016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389015/commits/1a8621e863abbe5b44cff623ad6a3900ff18a3ac
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389016
+X-GitHub-Login: double-daruma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.126.0
+The Caddy admin API is *insecure* by default by exposing the admin API over HTTP on localhost. If the default configuration is not changed, any user on the system can change the Caddy configuration arbitrarily, making Caddy always vulnerable to SSRFs and always  insecure in the presence of other users.
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
+
+# A possible Solution
+The default Caddy config in NixOS could be changed to use a unix socket instead.
+Also there appears to be an environment variable that controls the default behavior (https://github.com/caddyserver/caddy/issues/5317). Setting this in the systemd unit might be sufficient to use a unix socket while still making it easily possible for users to overwrite this.
+
+>  Linux package maintainers [...] could make the decision to set a different value for this environment variable to give users better security by default without users having to explicitly configure their admin address to use a Unix socket
+
 ---
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index 4d01dbb77d25..71b6fdf50035 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.125.0";
-+  version = "1.126.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-eo4JxNhVdAUeUmh0yUDE7+6csNbgdrYvf7UU/AMce7U=";
-+    hash = "sha256-fEJ4gxftC9oPhmcvbMdwxbZsHVfed9NS8Sjb7BTmTQo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-eAlybi5yDlnhdvVet5Xab4s1emyJrlQuEf3YzusU2M4=";
-+    hash = "sha256-P0JNGaRUd3fiwfPLnXQGeTDTURLgqO6g4KRIs86omYg=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/389016

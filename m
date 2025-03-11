@@ -1,27 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astal: move source to a separate package
-Date: Tue, 11 Mar 2025 08:19:35 +0000
-Message-ID: <377238.rc1988661518@nixpkgs.nixlore.dev>
-In-Reply-To: <377238.rc1987576647@nixpkgs.nixlore.dev>
-References: <377238@nixpkgs.nixlore.dev> <377238.rc1987576647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] bundler: 2.5.22 -> 2.6.2
+Date: Tue, 11 Mar 2025 14:21:29 +0000
+Message-ID: <377415.c2714498912@nixpkgs.nixlore.dev>
+In-Reply-To: <377415@nixpkgs.nixlore.dev>
+References: <377415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377238#discussion_r1988661518
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415#issuecomment-2714498912
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/astal/source.nix b/pkgs/development/libraries/astal/source.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +}:
-> +(fetchFromGitHub {
-> +  owner = "Aylur";
-> +  repo = "astal";
-> +  rev = "cac0fc63bfe098b26753db8262f5d95ac42b281b";
-> +  hash = "sha256-kNtKWbQ+gMzmAF7KNSZ4Hb8/2cfSNoURCyRSB0nx2I4=";
-> +}).overrideAttrs
-> +  (old: rec {
-
-Didn't know that overrideAttrs can have finalAttrs, fixed, thanks!
+I need this for a mastodon update and going to clean out the outstanding regresions (turns out most of them are pre-existing and caused by outdated lock files) and push them onto the PR.

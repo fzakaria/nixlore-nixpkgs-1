@@ -1,17 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/caddy: Secure admin API
-Date: Tue, 11 Mar 2025 19:04:18 +0000
-Message-ID: <389016.c2715428187@nixpkgs.nixlore.dev>
-In-Reply-To: <389016@nixpkgs.nixlore.dev>
-References: <389016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.20.15 -> 2.20.16
+Date: Tue, 11 Mar 2025 19:05:24 +0000
+Message-ID: <388794.r2675822900@nixpkgs.nixlore.dev>
+In-Reply-To: <388794@nixpkgs.nixlore.dev>
+References: <388794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389016#issuecomment-2715428187
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388794#pullrequestreview-2675822900
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lets go with the unix socket then
+Approved.
 
-i'll do some testing
+Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>

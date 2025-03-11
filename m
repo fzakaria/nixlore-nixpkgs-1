@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpt-cli: 0.3.2 -> 0.4.0
-Date: Tue, 11 Mar 2025 14:54:46 +0000
-Message-ID: <388995.c2714644284@nixpkgs.nixlore.dev>
-In-Reply-To: <388995@nixpkgs.nixlore.dev>
-References: <388995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilaway: 0-unstable-2024-10-10 -> 0-unstable-2025-03-07
+Date: Tue, 11 Mar 2025 14:55:51 +0000
+Message-ID: <388800.r2674928421@nixpkgs.nixlore.dev>
+In-Reply-To: <388800@nixpkgs.nixlore.dev>
+References: <388800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388995#issuecomment-2714644284
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388800#pullrequestreview-2674928421
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks
 
-Command: `nixpkgs-review pr 388995`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gpt-cli
-- gpt-cli.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gpt-cli
-- gpt-cli.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gpt-cli
-- gpt-cli.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gpt-cli
-- gpt-cli.dist
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

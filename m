@@ -1,21 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gdm: add xorg option
-Date: Tue, 11 Mar 2025 10:14:42 +0000
-Message-ID: <388902.c2713514245@nixpkgs.nixlore.dev>
-In-Reply-To: <388902@nixpkgs.nixlore.dev>
-References: <388902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mir: 2.19.3 -> 2.20.0
+Date: Tue, 11 Mar 2025 10:15:14 +0000
+Message-ID: <388832.c2713518218@nixpkgs.nixlore.dev>
+In-Reply-To: <388832@nixpkgs.nixlore.dev>
+References: <388832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388902#issuecomment-2713514245
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388832#issuecomment-2713518218
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a timeline to make this option the default at some point?
+## `nixpkgs-review` result
 
-We will follow upstream GNOME. See https://gitlab.gnome.org/GNOME/gnome-session/-/merge_requests/99 for that.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388832`
 
 ---
+### `x86_64-linux`
 
-Also related: https://gitlab.gnome.org/GNOME/gnome-session/-/merge_requests/112
+  :white_check_mark: 4 packages built:
+
+- mir
+- mir.dev
+- miracle-wm
+- miriway

@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] vscode-extensions.tailscale.vscode-tailscale: 0.6.4 -> 1.0.0
-Date: Tue, 11 Mar 2025 00:12:23 +0000
-Message-ID: <388854.patch.4ed11b8b884f@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] vscode-extensions.techtheawesome.rust-yew: 0.2.2 -> 0.2.3
+Date: Tue, 11 Mar 2025 00:12:24 +0000
+Message-ID: <388854.patch.fd14ab815698@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/4ed11b8b884f1d0f968a5d01cf0e457a961eee75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/fd14ab8156985f8eab3e7e36351d21de80eee4b0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 80554ec681ad..e17ef57232b7 100644
+index e17ef57232b7..733c40ac2b1b 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4762,8 +4762,8 @@ let
+@@ -4849,8 +4849,8 @@ let
          mktplcRef = {
-           name = "vscode-tailscale";
-           publisher = "tailscale";
--          version = "0.6.4";
--          sha256 = "1jcq5kdcdyb5yyy0p9cnv56vmclvb6wdwq8xvy1qbkfdqbmy05gm";
-+          version = "1.0.0";
-+          sha256 = "sha256-MKiCZ4Vu+0HS2Kl5+60cWnOtb3udyEriwc+qb/7qgUg=";
+           name = "rust-yew";
+           publisher = "techtheawesome";
+-          version = "0.2.2";
+-          hash = "sha256-t9DYY1fqW7M5F1pbIUtnnodxMzIzURew4RXT78djWMI=";
++          version = "0.2.3";
++          hash = "sha256-JEFNYSyGCsmsiJ89R4fWy/cUU6pDW1HA2P1Sr90QJHU=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/tailscale.vscode-tailscale/changelog";
+           description = "VSCode extension that provides some language features for Yew's html macro syntax";

@@ -1,59 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
-Date: Tue, 11 Mar 2025 16:49:00 +0000
-Message-ID: <388941.c2715047692@nixpkgs.nixlore.dev>
-In-Reply-To: <388941@nixpkgs.nixlore.dev>
-References: <388941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] signal-desktop-source: init at 7.46.0
+Date: Tue, 11 Mar 2025 16:50:48 +0000
+Message-ID: <388586.c2715053643@nixpkgs.nixlore.dev>
+In-Reply-To: <388586@nixpkgs.nixlore.dev>
+References: <388586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#issuecomment-2715047692
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388586#issuecomment-2715053643
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> A possible inspiration for less binaries, which I personally like: https://cyberchaos.dev/cyberchaoscreatures/nixlib/-/tree/main/overlays/signal-desktop?ref_type=heads
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388941`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
+That's interesting but not really useful for nixpkgs due to licensing.

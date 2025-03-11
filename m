@@ -1,31 +1,44 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixVersions.latest: 2.25 -> 2.26
-Date: Tue, 11 Mar 2025 12:25:09 +0000
-Message-ID: <388965.patch.a59a1479ed30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nil: don't depend on latest nix version
+Date: Tue, 11 Mar 2025 12:25:10 +0000
+Message-ID: <388965.patch.a09345e0e7f9@nixpkgs.nixlore.dev>
 In-Reply-To: <388965@nixpkgs.nixlore.dev>
 References: <388965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965/commits/a59a1479ed300a4d2d21d480f936305a49d610a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965/commits/a09345e0e7f9fbcaff91b54e8a5f1191c92eee24
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I think this was added when we didn't had nix 2.24 as the default.
+I don't think this should be needed anymore?
 ---
- pkgs/tools/package-management/nix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ni/nil/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index f6cb97c7d157..c5c5e4910ba7 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -201,7 +201,7 @@ in lib.makeExtensible (self: ({
-     self_attribute_name = "git";
-   };
+diff --git a/pkgs/by-name/ni/nil/package.nix b/pkgs/by-name/ni/nil/package.nix
+index 9d9a59704211..2a60b5c08343 100644
+--- a/pkgs/by-name/ni/nil/package.nix
++++ b/pkgs/by-name/ni/nil/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  nixVersions,
++  nix,
+   nix-update-script,
+ }:
  
--  latest = self.nix_2_25;
-+  latest = self.nix_2_26;
+@@ -20,9 +20,7 @@ rustPlatform.buildRustPackage rec {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-7TR/xTc66WpPszJDrpisVvHXl2+FGrUOskZAkGyY04Q=";
  
-   # The minimum Nix version supported by Nixpkgs
-   # Note that some functionality *might* have been backported into this Nix version,
+-  nativeBuildInputs = [
+-    (lib.getBin nixVersions.latest)
+-  ];
++  nativeBuildInputs = [ nix ];
+ 
+   env.CFG_RELEASE = version;
+ 

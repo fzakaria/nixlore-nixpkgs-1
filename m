@@ -1,17 +1,33 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buildPythonPackage: Enable direct attribute overriding via overrideAttrs (the non-staging ones)
-Date: Tue, 11 Mar 2025 21:28:08 +0000
-Message-ID: <376372.c2715747306@nixpkgs.nixlore.dev>
-In-Reply-To: <376372@nixpkgs.nixlore.dev>
-References: <376372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-documentai: init at 3.1.0
+Date: Tue, 11 Mar 2025 22:41:21 +0000
+Message-ID: <376392.r2676274053@nixpkgs.nixlore.dev>
+In-Reply-To: <376392@nixpkgs.nixlore.dev>
+References: <376392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376372#issuecomment-2715747306
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376392#pullrequestreview-2676274053
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package `ansible-later` fails to build on the `master` branch (see issue #388909). Let's try again without it.
+Approved.
 
-@ofborg build ansible ansible-lint ansible-navigator ansible_2_16 ansible_2_17 ansible_2_18 molecule python312Packages.ansible-compat python312Packages.ansible-core python312Packages.ansible-kernel python312Packages.ansible-runner python312Packages.ansible-vault-rw python312Packages.molecule python312Packages.pytest-ansible python312Packages.pytest-testinfra scap-security-guide
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376392`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.google-cloud-documentai
+- python312Packages.google-cloud-documentai.dist
+- python313Packages.google-cloud-documentai
+- python313Packages.google-cloud-documentai.dist
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

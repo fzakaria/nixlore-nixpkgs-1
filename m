@@ -1,33 +1,35 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnxruntime: buildInputs dep on onnxruntime
-Date: Tue, 11 Mar 2025 23:26:26 +0000
-Message-ID: <382903.rc1990285108@nixpkgs.nixlore.dev>
-In-Reply-To: <382903.rc1989645783@nixpkgs.nixlore.dev>
-References: <382903@nixpkgs.nixlore.dev> <382903.rc1989645783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] follow: 0.2.0-beta.2 -> 0.3.7
+Date: Tue, 11 Mar 2025 23:44:05 +0000
+Message-ID: <383051.rc1990307439@nixpkgs.nixlore.dev>
+In-Reply-To: <383051.rc1978396470@nixpkgs.nixlore.dev>
+References: <383051@nixpkgs.nixlore.dev> <383051.rc1978396470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382903#discussion_r1990285108
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383051#discussion_r1990307439
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
-> @@ -50,6 +50,13 @@ buildPythonPackage {
+> diff --git a/pkgs/by-name/fo/follow/package.nix b/pkgs/by-name/fo/follow/package.nix
+> @@ -30,19 +30,18 @@ stdenv.mkDerivation rec {
 > [...]
->        onnxruntime.protobuf
-> +
-> +      # https://github.com/NixOS/nixpkgs/pull/357656 patches the onnx lib to ${pkgs.onnxruntime}/lib
-> +      # but these files are copied into this package too. If the origional non-python onnxruntime
-> +      # package is GC-ed, cuda support in this python package will break.
-> +      # Two options, rebuild onnxruntime twice with the different paths hard-coded, or just hold a runtime
-> +      # dependency between the two. Option 2, because onnxruntime takes forever to build with cuda support.
-> +      onnxruntime
+>  
+>    env = {
+>      ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+>  
+>      # This environment variables inject the production Vite config at build time.
+>      # Copy from:
+> -    # 1. https://github.com/RSSNext/Follow/blob/v0.2.0-beta.2/.github/workflows/build.yml#L18
+> +    # 1. https://github.com/RSSNext/Follow/blob/v0.3.7/.github/workflows/build.yml#L18
 
-I don't know the internals on how buildInputs work, but inside of the python package files is a dlopen-ed path that has the store path to the non-python version.
+I went through the git log, this is the initial url:
 
-Since building the python derivation requires the non-python one, it will work until a gc might delete the non-python path.
+https://github.com/RSSNext/Follow/blob/0745ac07dd2a4a34e4251c034678ace15c302697/.github/workflows/build.yml#L18
 
-Or if you deploy a system with a tool like deploy-rs, it will just not copy over the non-python onnxruntime files.
+vs proposed
 
-Just setting the requirement here seems like the most sensible option to avoid two builds (can take a couple hours each with cuda), and hard linking makes the space increase negligible anyways.
+https://github.com/RSSNext/Follow/blob/v0.3.7/.github/workflows/build.yml#L18
+
+of note is which line is highlighted

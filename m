@@ -1,77 +1,89 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libcmatrix: init at 0.0.3
-Date: Tue, 11 Mar 2025 18:14:16 +0000
-Message-ID: <389041.patch.7e555fc8fd2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chatty: 0.8.4 -> 0.8.6
+Date: Tue, 11 Mar 2025 18:14:17 +0000
+Message-ID: <389041.patch.a6c1047538a1@nixpkgs.nixlore.dev>
 In-Reply-To: <389041@nixpkgs.nixlore.dev>
 References: <389041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389041/commits/7e555fc8fd2af557ab5a62ed425c0744e52ac04e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389041/commits/a6c1047538a106d30d1c8299ee236d2bab5278bf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcmatrix/package.nix | 52 ++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/li/libcmatrix/package.nix
+Diff: https://gitlab.gnome.org/World/Chatty/-/compare/v0.8.4...v0.8.6
 
-diff --git a/pkgs/by-name/li/libcmatrix/package.nix b/pkgs/by-name/li/libcmatrix/package.nix
-new file mode 100644
-index 000000000000..4994dfe8697d
---- /dev/null
-+++ b/pkgs/by-name/li/libcmatrix/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  fetchFromGitLab,
-+  glib,
-+  json-glib,
-+  lib,
-+  libgcrypt,
-+  libsecret,
-+  libsoup_3,
-+  meson,
-+  ninja,
-+  olm,
-+  pkg-config,
-+  sqlite,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libcmatrix";
-+  version = "0.0.3";
-+
-+  src = fetchFromGitLab {
-+    domain = "source.puri.sm";
-+    owner = "Librem5";
-+    repo = "libcmatrix";
+Changelog: https://gitlab.gnome.org/World/Chatty/-/blob/v0.8.6/NEWS
+---
+ pkgs/by-name/ch/chatty/package.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chatty/package.nix b/pkgs/by-name/ch/chatty/package.nix
+index 909e13940a6a..b93bbd84b9f0 100644
+--- a/pkgs/by-name/ch/chatty/package.nix
++++ b/pkgs/by-name/ch/chatty/package.nix
+@@ -18,12 +18,10 @@
+   gtk4,
+   gtksourceview5,
+   gst_all_1,
+-  json-glib,
+-  libgcrypt,
++  libcmatrix,
+   libadwaita,
+   libphonenumber,
+   modemmanager,
+-  olm,
+   pidgin,
+   protobuf,
+   sqlite,
+@@ -32,17 +30,22 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "chatty";
+-  version = "0.8.4";
++  version = "0.8.6";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "Chatty";
+-    rev = "v${finalAttrs.version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-1CHreTkw1C3tc6vOCG+7Y/u4R/xTFOnlI4mcxjY/alY=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Usaqkb6zClVtYCL1VUv4iNeKs2GZECO9sOdPk3N8iLM=";
-+  };
++    hash = "sha256-iPqV3xluzHPm8TCOOLvczoAPe3LuJuhWEBnQWBUU18U=";
+   };
+ 
++  postPatch = ''
++    # https://gitlab.gnome.org/World/Chatty/-/merge_requests/1465
++    substituteInPlace src/matrix/chatty-ma-account.c \
++      --replace-fail '#include <libsecret/secret.h>' ""
++  '';
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    json-glib
-+    libgcrypt
-+    libsecret
-+    libsoup_3
-+    olm
-+    sqlite
-+  ];
-+
-+  meta = {
-+    changelog = "https://source.puri.sm/Librem5/libcmatrix/-/blob/${finalAttrs.src.tag}/NEWS";
-+    description = "Matrix protocol library written in C using GObject";
-+    homepage = "https://source.puri.sm/Librem5/libcmatrix";
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+})
+   nativeBuildInputs = [
+     appstream-glib
+     desktop-file-utils
+@@ -63,12 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk4
+     gtksourceview5
+     gst_all_1.gstreamer
+-    json-glib
+-    libgcrypt
++    libcmatrix
+     libadwaita
+     libphonenumber
+     modemmanager
+-    olm
+     pidgin
+     protobuf
+     sqlite
+@@ -85,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "XMPP and SMS messaging via libpurple and ModemManager";
+     mainProgram = "chatty";
+     homepage = "https://gitlab.gnome.org/World/Chatty";
+-    changelog = "https://gitlab.gnome.org/World/Chatty/-/blob/${finalAttrs.src.rev}/NEWS";
++    changelog = "https://gitlab.gnome.org/World/Chatty/-/blob/${finalAttrs.src.tag}/NEWS";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ dotlambda ];
+     platforms = platforms.linux;

@@ -1,15 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.mysql: add galera cluster options
-Date: Tue, 11 Mar 2025 21:33:44 +0000
-Message-ID: <388978.c2715756706@nixpkgs.nixlore.dev>
-In-Reply-To: <388978@nixpkgs.nixlore.dev>
-References: <388978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libX11: 1.8.11 -> 1.8.12
+Date: Tue, 11 Mar 2025 21:34:41 +0000
+Message-ID: <388611.r2676169837@nixpkgs.nixlore.dev>
+In-Reply-To: <388611@nixpkgs.nixlore.dev>
+References: <388611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388978#issuecomment-2715756706
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388611#pullrequestreview-2676169837
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Qubasa
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

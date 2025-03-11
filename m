@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.brother: 4.3.1 -> 5.0.0
-Date: Tue, 11 Mar 2025 03:10:41 +0000
-Message-ID: <388875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.brother: 4.3.1 -> 5.0.0
+Date: Tue, 11 Mar 2025 03:10:42 +0000
+Message-ID: <388875.patch.ac9c82e0a376@nixpkgs.nixlore.dev>
+In-Reply-To: <388875@nixpkgs.nixlore.dev>
+References: <388875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388875/commits/ac9c82e0a37615286508323afee10181d9099fe3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,40 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bieniu/brother/compare/refs/tags/4.3.1...5.0.0
 
 Changelog: https://github.com/bieniu/brother/releases/tag/5.0.0
-
-closes https://github.com/NixOS/nixpkgs/pull/382583
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/brother/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388875
-base-commit: e92e18417c9561fefd61192fee2d2f30869020a7
+diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
+index eafcb2dc96a8..01a1fac72a1f 100644
+--- a/pkgs/development/python-modules/brother/default.nix
++++ b/pkgs/development/python-modules/brother/default.nix
+@@ -15,16 +15,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "brother";
+-  version = "4.3.1";
++  version = "5.0.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "bieniu";
+     repo = "brother";
+     tag = version;
+-    hash = "sha256-fWa5FNBGV8tnJ3CozMicXLGsDvnTjNzU8PdV266MeeQ=";
++    hash = "sha256-hMHvrZV6Q4ih0XvLH/pDArdHSE/X8JlpeN2YyMrYJGQ=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python wrapper for getting data from Brother laser and inkjet printers via SNMP";
+     homepage = "https://github.com/bieniu/brother";
+-    changelog = "https://github.com/bieniu/brother/releases/tag/${version}";
++    changelog = "https://github.com/bieniu/brother/releases/tag/${src.tag}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ hexa ];
+   };

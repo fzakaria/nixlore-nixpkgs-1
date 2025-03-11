@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaak: init at 2025.1.2
-Date: Mon, 10 Mar 2025 17:30:18 +0000
-Message-ID: <384648.merged.1741627818@nixpkgs.nixlore.dev>
-In-Reply-To: <384648@nixpkgs.nixlore.dev>
-References: <384648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] electron-{24,27,28,29,30,31}-bin: remove
+Date: Tue, 11 Mar 2025 02:16:28 +0000
+Message-ID: <384809.c2712324241@nixpkgs.nixlore.dev>
+In-Reply-To: <384809@nixpkgs.nixlore.dev>
+References: <384809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384648
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384809#issuecomment-2712324241
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1247e1e3d2139b6b971d96f421002250400c381.
+Logseq is about to be updatedto Electron 35:
+https://github.com/logseq/logseq/pull/11780

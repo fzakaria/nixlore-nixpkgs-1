@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Tue, 11 Mar 2025 11:33:02 +0000
-Message-ID: <382551.rc1989038190@nixpkgs.nixlore.dev>
-In-Reply-To: <382551.patch.8ccf4d5aaee1@nixpkgs.nixlore.dev>
-References: <382551@nixpkgs.nixlore.dev> <382551.patch.8ccf4d5aaee1@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 12:15:12 +0000
+Message-ID: <382551.rc1989122906@nixpkgs.nixlore.dev>
+In-Reply-To: <382551.rc1989038190@nixpkgs.nixlore.dev>
+References: <382551@nixpkgs.nixlore.dev> <382551.rc1989038190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#discussion_r1989038190
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#discussion_r1989122906
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  pythonRelaxDeps = true;
 > +  # pythonRelaxDeps = true;
 
-I assume you meant to completely remove this
+Yes indeed!

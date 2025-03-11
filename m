@@ -1,41 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svd2rust: 0.35.0 -> 0.36.0
-Date: Tue, 11 Mar 2025 01:12:45 +0000
-Message-ID: <388863.patch.67e58cfa0c85@nixpkgs.nixlore.dev>
-In-Reply-To: <388863@nixpkgs.nixlore.dev>
-References: <388863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 134.0.6998.35 -> 134.0.6998.88
+Date: Tue, 11 Mar 2025 01:13:08 +0000
+Message-ID: <388864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388863/commits/67e58cfa0c8563ff69457c3e0cd80b764a33423e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svd2rust/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #388816.
 
-diff --git a/pkgs/by-name/sv/svd2rust/package.nix b/pkgs/by-name/sv/svd2rust/package.nix
-index c6a0ed83a860..1dd1dda5dbd7 100644
---- a/pkgs/by-name/sv/svd2rust/package.nix
-+++ b/pkgs/by-name/sv/svd2rust/package.nix
-@@ -6,15 +6,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svd2rust";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-KLwIwJtPBQ8Sa94/IEJhIGTx/n3oYQKINmNV5L5TJV0=";
-+    hash = "sha256-HdE4XWAM1e25kRwryMzGqo2sUpzgwk2aiWsi+qXZ7bU=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-hac29ixPEjm/07isiEndlxyFFDib2K5FAAEN3WsdHmw=";
-+  cargoHash = "sha256-JiGTGdrudmDCNmJOtHgIBwTVCLB3m4RCqxlypa2KdDQ=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388864
+base-commit: 417faafb4c37a7bd7ae4268a4834f21cceef5143

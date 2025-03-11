@@ -1,49 +1,49 @@
-From: "wahtique" <wahtique@users.noreply.github.com>
+From: "wahtique" <william.veal-phan@ik.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scala-cli: 1.6.2 -> 1.7.0
-Date: Tue, 11 Mar 2025 17:31:09 +0000
-Message-ID: <389027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scala-cli: 1.6.2 -> 1.7.0
+Date: Tue, 11 Mar 2025 17:31:10 +0000
+Message-ID: <389027.patch.7c33a5965a08@nixpkgs.nixlore.dev>
+In-Reply-To: <389027@nixpkgs.nixlore.dev>
+References: <389027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389027/commits/7c33a5965a0833d85970b625798f935997c55743
 X-GitHub-Login: wahtique
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note : https://github.com/VirtusLab/scala-cli/releases/tag/v1.7.0
-
-Manually ran update script
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/scala-cli/sources.json        | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389027
-base-commit: 5303bb263c6d8ae7b9dd77c4cfaa7929d4b9a081
+diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
+index 381f50754913..1b433498dac1 100644
+--- a/pkgs/development/tools/build-managers/scala-cli/sources.json
++++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
+@@ -1,21 +1,21 @@
+ {
+-  "version": "1.6.2",
++  "version": "1.7.0",
+   "assets": {
+     "aarch64-darwin": {
+       "asset": "scala-cli-aarch64-apple-darwin.gz",
+-      "sha256": "039cprk224i1vszk86vhxg6rz637smrrnfbz449sy7pk6qlzq7xi"
++      "sha256": "0hg0fsd43ncdvybdnvk47n3x50kyb55wh5j0z9z24caa08j25i55"
+     },
+     "aarch64-linux": {
+       "asset": "scala-cli-aarch64-pc-linux.gz",
+-      "sha256": "1p0vf33m0nrb8s6hhm4c931ialp20v37w2v7m3f46w11s4hmk6qj"
++      "sha256": "0xcmkbhxvbmj35n315fbsvzvc7ycibpqjaspqimkgff2q6i3dwqb"
+     },
+     "x86_64-darwin": {
+       "asset": "scala-cli-x86_64-apple-darwin.gz",
+-      "sha256": "1y9x84s7k8lcnb074q0pljjcgr8in2ll7lqxfwh5yrapxzjm7jh8"
++      "sha256": "1yr4ma98111gc0c9bdxby4nvfjgv8y05h9vnihxgiqjif9930vms"
+     },
+     "x86_64-linux": {
+       "asset": "scala-cli-x86_64-pc-linux.gz",
+-      "sha256": "15xx7ijj7cahhkzn5knnx3kcc2rrycshhqfk24l73lf0j2b5gzhf"
++      "sha256": "0nxi9a2g9h60gsgbjgi3g54picrljwik4iazkgpmnravrzl9rqq7"
+     }
+   }
+ }

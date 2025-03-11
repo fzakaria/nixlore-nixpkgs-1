@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] home-assistant: 2025.3.1 -> 2025.3.2
-Date: Tue, 11 Mar 2025 17:33:19 +0000
-Message-ID: <389025.c2715170827@nixpkgs.nixlore.dev>
-In-Reply-To: <389025@nixpkgs.nixlore.dev>
-References: <389025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix propagatedUserEnvPkgs when __structuredAttrs is true
+Date: Tue, 11 Mar 2025 17:33:22 +0000
+Message-ID: <388908.rc1989819705@nixpkgs.nixlore.dev>
+In-Reply-To: <388908.patch.adad17e2d039@nixpkgs.nixlore.dev>
+References: <388908@nixpkgs.nixlore.dev> <388908.patch.adad17e2d039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389025#issuecomment-2715170827
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388908#discussion_r1989819705
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, we just need to work out how to best collaborate.
+> diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
+> @@ -19,5 +19,5 @@ mkdir $out
+>  # in stdenv.
+>  mkdir $out/nix-support
+>  if [ "$propagatedUserEnvPkgs" ]; then
+> -    printf '%s ' $propagatedUserEnvPkgs > $out/nix-support/propagated-user-env-packages
+> +    printf '%s ' "${propagatedUserEnvPkgs[@]}" > $out/nix-support/propagated-user-env-packages
+
+I personally prefer
+
+```suggestion
+    echo -n "${propagatedUserEnvPkgs[*]} " > $out/nix-support/propagated-user-env-packages
+```
+
+but it's not a blocker.

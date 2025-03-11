@@ -1,19 +1,34 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "dshatz" <dshatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Torzu: udev rules have no effect on Joycons
-Date: Tue, 11 Mar 2025 07:59:27 +0000
-Message-ID: <374238.c2713057064@nixpkgs.nixlore.dev>
-In-Reply-To: <374238@nixpkgs.nixlore.dev>
-References: <374238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-desktop: fix browser biometrics
+Date: Tue, 11 Mar 2025 19:00:35 +0000
+Message-ID: <374068.c2715419533@nixpkgs.nixlore.dev>
+In-Reply-To: <374068@nixpkgs.nixlore.dev>
+References: <374068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374238#issuecomment-2713057064
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374068#issuecomment-2715419533
+X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All good, I completely missed that upstream accepted the fix.  
+I have also tested this and fingerprint unlock is working.
 
-Though it works, it still has a problem with the Bluetooth connection either eventually dropping or timing out after a few minutes of play... shame I don't have time to troubleshoot it further.
+Instructions on how to test for those who use `flake.nix`.
 
-Anyway thanks again for the follow up 🍻
+**flake.nix**:
+```nix
+{
+  inputs = {
+    nixpkgs-bitwarden.url = "github:nixos/nixpkgs/6fd0382c80e18f0883709fb5a6bf9f40bc671a62";
+    ...
+  }
+}
+```
+
+**configuration.nix**:
+```nix
+system.environmentPackages = [
+  inputs.nixpkgs-bitwarden.legacyPackages.x86_64-linux.bitwarden-desktop
+];
+```

@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svdtools: 0.4.4 -> 0.4.5
-Date: Tue, 11 Mar 2025 20:44:24 +0000
-Message-ID: <389083.patch.8b1fbb305693@nixpkgs.nixlore.dev>
-In-Reply-To: <389083@nixpkgs.nixlore.dev>
-References: <389083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unfs3: fix build on gcc-14
+Date: Tue, 11 Mar 2025 20:45:26 +0000
+Message-ID: <389081.rc1990103887@nixpkgs.nixlore.dev>
+In-Reply-To: <389081.patch.afceaf4fb370@nixpkgs.nixlore.dev>
+References: <389081@nixpkgs.nixlore.dev> <389081.patch.afceaf4fb370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389083/commits/8b1fbb305693d63b0647b78293ba31e21552932a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389081#discussion_r1990103887
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svdtools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/un/unfs3/package.nix b/pkgs/by-name/un/unfs3/package.nix
+> @@ -20,6 +23,14 @@ stdenv.mkDerivation rec {
+> [...]
+>    };
+>  
+> +  patches = [
+> +    # Fix implicit declaration warning with GCC 14
+> +    (fetchpatch {
+> +      url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/152dc14a65a89f253294cc5b4c96cf0d6658711a/main/unfs3/implicit.patch";
+> +      hash = "sha256-YjTVOBpxda5MAYwmtg+I34HgmJDXaTi6xr/XWrOMINg=";
+> +    })
 
-diff --git a/pkgs/by-name/sv/svdtools/package.nix b/pkgs/by-name/sv/svdtools/package.nix
-index 6d510db665d7..0380316c7377 100644
---- a/pkgs/by-name/sv/svdtools/package.nix
-+++ b/pkgs/by-name/sv/svdtools/package.nix
-@@ -6,15 +6,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svdtools";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchCrate {
-     inherit version pname;
--    hash = "sha256-gZK0PdvubxyDD9wqhz3vuXeP33ibsZE5AZin7H2mnNQ=";
-+    hash = "sha256-XwgDjSn19qbmh/yX4h5vG0C4rTRxd9tT1ZzUm1Y1ckg=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-gunDbKMGd0f+TDt5tqh5siw0jnTtlpohteA4NNQHj24=";
-+  cargoHash = "sha256-h99NTKW1Re680GNsmKTW35OpJVlfYFj05QVZ9rHXgYY=";
- 
-   meta = with lib; {
-     description = "Tools to handle vendor-supplied, often buggy SVD files";
+Can you use `fetchpatch2` and `?full_index=1`?

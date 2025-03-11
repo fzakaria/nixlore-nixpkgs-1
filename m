@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-cpp: init at 0.23.4
-Date: Tue, 11 Mar 2025 13:44:05 +0000
-Message-ID: <387939.rc1989311307@nixpkgs.nixlore.dev>
-In-Reply-To: <387939.patch.0d8deee4c0b8@nixpkgs.nixlore.dev>
-References: <387939@nixpkgs.nixlore.dev> <387939.patch.0d8deee4c0b8@nixpkgs.nixlore.dev>
+Subject: Re: vscode-extensions.vadimcn.vscode-lldb: MacOS doesn't see debugserver
+Date: Tue, 11 Mar 2025 14:29:08 +0000
+Message-ID: <387776.c2714529750@nixpkgs.nixlore.dev>
+In-Reply-To: <387776@nixpkgs.nixlore.dev>
+References: <387776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387939#discussion_r1989311307
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387776#issuecomment-2714529750
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tree-sitter-cpp/default.nix b/pkgs/development/python-modules/tree-sitter-cpp/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  setuptools,
-> +  tree-sitter,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "tree-sitter-python";
-
-?
+I guess I can be the maintainer just for a while. Seems like there are no complexities in the code I will suffer from.

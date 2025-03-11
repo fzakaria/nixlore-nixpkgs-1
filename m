@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] activemq: 6.1.5 -> 6.1.6
-Date: Tue, 11 Mar 2025 01:14:56 +0000
-Message-ID: <388865.patch.476e078248dc@nixpkgs.nixlore.dev>
-In-Reply-To: <388865@nixpkgs.nixlore.dev>
-References: <388865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sioyek: 2.0.0-unstable-2025-02-20 -> 2.0.0-unstable-2025-03-11; replace nix-update
+Date: Tue, 11 Mar 2025 01:17:46 +0000
+Message-ID: <388866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388865/commits/476e078248dce4f56ff2da4ddea4c842044eacd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388866
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/activemq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Supersedes https://github.com/NixOS/nixpkgs/pull/387360. Changes: https://github.com/ahrm/sioyek/compare/a64ad82b2c14e1ef821c13ddf1291ebb6aaafca6...66880e1ebd9a81f6d80835f21d2309ea15d13ffd
 
-diff --git a/pkgs/by-name/ac/activemq/package.nix b/pkgs/by-name/ac/activemq/package.nix
-index 9898b183c3cf..427e8e81bf7c 100644
---- a/pkgs/by-name/ac/activemq/package.nix
-+++ b/pkgs/by-name/ac/activemq/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "6.1.5";
-+  version = "6.1.6";
- in
- stdenvNoCC.mkDerivation {
-   pname = "activemq";
-@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://apache/activemq/${version}/apache-activemq-${version}-bin.tar.gz";
--    hash = "sha256-JrLLSm6+Be1vSBTTryRcZfbiGK0PrmJ/pM2uYnGuN9E=";
-+    hash = "sha256-MqxpLaSG1+goGVht08VmG7u11tQlmYMqSUeXBYYI8KQ=";
-   };
- 
-   installPhase = ''
+Disable `nix-update` opt-in until https://github.com/Mic92/nix-update/issues/321 is fixed.
+
+Sorry for the noise, should have done this last update!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388866
+base-commit: 041b09442cbd5e89b2abb02cee56ba9e10e97dc3

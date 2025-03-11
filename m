@@ -1,27 +1,33 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Tue, 11 Mar 2025 10:31:37 +0000
-Message-ID: <388735.rc1988920797@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.rc1988499117@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.rc1988499117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sioyek: 2.0.0-unstable-2025-02-20 -> 2.0.0-unstable-2025-03-11; replace nix-update
+Date: Tue, 11 Mar 2025 10:32:12 +0000
+Message-ID: <388866.rc1988921845@nixpkgs.nixlore.dev>
+In-Reply-To: <388866.patch.bba169e23d80@nixpkgs.nixlore.dev>
+References: <388866@nixpkgs.nixlore.dev> <388866.patch.bba169e23d80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r1988920797
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388866#discussion_r1988921845
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/by-name/si/sioyek/package.nix b/pkgs/by-name/si/sioyek/package.nix
+> @@ -74,12 +74,13 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +
-> +buildPythonPackage rec {
-> +  pname = "unsloth-zoo";
-> +  version = "2025-02-v2";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    repo = pname;
+> -  };
+> +  # keep disabled until https://github.com/Mic92/nix-update/issues/321 is fixed
+> +  # passthru.updateScript = nix-update-script {
+> +  #   extraArgs = [
+> +  #     "--version"
+> +  #     "branch=development"
+> +  #   ];
+> +  # };
 
-Thanks for the docs on this!
+Could something like this be an alternative?
+
+```suggestion
+  passthru.updateScript = unstableGitUpdater {
+    branch = "development"
+  };
+```

@@ -1,17 +1,29 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] eztrace: 1.1-11 -> 2.1.1, fix build, adopt, otf2: fix cross
-Date: Tue, 11 Mar 2025 06:29:57 +0000
-Message-ID: <388855.r2673000501@nixpkgs.nixlore.dev>
-In-Reply-To: <388855@nixpkgs.nixlore.dev>
-References: <388855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Tue, 11 Mar 2025 06:30:31 +0000
+Message-ID: <388735.rc1988492537@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388855#pullrequestreview-2673000501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r1988492537
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  pandas ? null,
+> +  fire ? null,
+> +  tqdm ? null
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "cut-cross-entropy";
+> +  version = "unstable-2024-03-10";
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+```suggestion
+  version = "0-unstable-2024-03-10";
+```

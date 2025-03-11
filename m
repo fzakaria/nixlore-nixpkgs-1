@@ -1,15 +1,18 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbiton: 2.68.8 -> 2.68.9
-Date: Tue, 11 Mar 2025 19:55:40 +0000
-Message-ID: <388961.merged.1741722940@nixpkgs.nixlore.dev>
-In-Reply-To: <388961@nixpkgs.nixlore.dev>
-References: <388961@nixpkgs.nixlore.dev>
+Subject: Re: Package readd request: Logseq
+Date: Tue, 11 Mar 2025 19:58:15 +0000
+Message-ID: <389011.c2715562609@nixpkgs.nixlore.dev>
+In-Reply-To: <389011@nixpkgs.nixlore.dev>
+References: <389011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388961
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389011#issuecomment-2715562609
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1c52a9768de8fd35ffa7877c2be6b506e6f501f.
+Electron 35 is being worked on in https://github.com/NixOS/nixpkgs/pull/387294
+
+Also, in my experience, being behind a few versions of electron doesn't often cause problems.
+(They might, in this specific case, I haven't checked)

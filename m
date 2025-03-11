@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debos: init at 1.1.5
-Date: Tue, 11 Mar 2025 13:10:25 +0000
-Message-ID: <376345.rc1989240406@nixpkgs.nixlore.dev>
-In-Reply-To: <376345.rc1989221685@nixpkgs.nixlore.dev>
-References: <376345@nixpkgs.nixlore.dev> <376345.rc1989221685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] buildPythonPackage: Enable direct attribute overriding via overrideAttrs (the non-staging ones)
+Date: Tue, 11 Mar 2025 21:28:08 +0000
+Message-ID: <376372.c2715747306@nixpkgs.nixlore.dev>
+In-Reply-To: <376372@nixpkgs.nixlore.dev>
+References: <376372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376345#discussion_r1989240406
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376372#issuecomment-2715747306
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/debos/package.nix b/pkgs/by-name/de/debos/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  version = "1.1.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "go-debos";
-> +    repo = "debos";
-> +    rev = "e5100810da9a0aa3e0ad4c11c71be73a224e3c60";
-> +    hash = "sha256-WK0C5Qned3z5AbRFfk4RuM8ZrUAmCRstBtgNbZeY3/Y=";
-> +  };
+The package `ansible-later` fails to build on the `master` branch (see issue #388909). Let's try again without it.
 
-In this case why not using `fetchpatch`?
+@ofborg build ansible ansible-lint ansible-navigator ansible_2_16 ansible_2_17 ansible_2_18 molecule python312Packages.ansible-compat python312Packages.ansible-core python312Packages.ansible-kernel python312Packages.ansible-runner python312Packages.ansible-vault-rw python312Packages.molecule python312Packages.pytest-ansible python312Packages.pytest-testinfra scap-security-guide

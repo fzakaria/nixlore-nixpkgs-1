@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: add update script
-Date: Tue, 11 Mar 2025 07:02:28 +0000
-Message-ID: <384085.merged.1741676548@nixpkgs.nixlore.dev>
-In-Reply-To: <384085@nixpkgs.nixlore.dev>
-References: <384085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2025-01-25 -> nightly-2025-03-28
+Date: Tue, 11 Mar 2025 16:14:34 +0000
+Message-ID: <384323.c2714935781@nixpkgs.nixlore.dev>
+In-Reply-To: <384323@nixpkgs.nixlore.dev>
+References: <384323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384085
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384323#issuecomment-2714935781
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63ada85d01d3283107545c8cd9040d9c72709827.
+@liberodark 
+
+What are your opinions/thoughts on my review? I noticed you force pushed without integrating them.

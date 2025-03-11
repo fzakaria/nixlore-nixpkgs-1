@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphite-cli: remove diegs from maintainers
-Date: Tue, 11 Mar 2025 17:51:18 +0000
-Message-ID: <389031.r2675581979@nixpkgs.nixlore.dev>
-In-Reply-To: <389031@nixpkgs.nixlore.dev>
-References: <389031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilaway: 0-unstable-2024-10-10 -> 0-unstable-2025-03-07
+Date: Tue, 11 Mar 2025 17:51:51 +0000
+Message-ID: <388800.merged.1741715511@nixpkgs.nixlore.dev>
+In-Reply-To: <388800@nixpkgs.nixlore.dev>
+References: <388800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389031#pullrequestreview-2675581979
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388800
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into staging-next as 1da00e7a1adac91467f89296b0f5407804f9b3be.

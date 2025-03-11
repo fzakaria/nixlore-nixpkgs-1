@@ -1,128 +1,69 @@
-From: "Allison Bentley" <allison@bentley.sh>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apple-sdk: add multiple URLs for fetching SDK, prioritizing apple CDN
-Date: Tue, 11 Mar 2025 15:13:03 +0000
-Message-ID: <389000.patch.2935fe68b9ac@nixpkgs.nixlore.dev>
-In-Reply-To: <389000@nixpkgs.nixlore.dev>
-References: <389000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox-tui: 0.1.0 -> 0.2.0
+Date: Tue, 11 Mar 2025 15:16:57 +0000
+Message-ID: <388996.c2714725028@nixpkgs.nixlore.dev>
+In-Reply-To: <388996@nixpkgs.nixlore.dev>
+References: <388996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389000/commits/2935fe68b9acbdb3dd0017051729a8c643d27f8f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388996#issuecomment-2714725028
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6feabbdbdd8b2d72ac34776f43b1311038ceb6b9)
----
- .../by-name/ap/apple-sdk/common/fetch-sdk.nix |  4 +-
- .../ap/apple-sdk/metadata/versions.json       | 45 +++++++++++++++----
- 2 files changed, 38 insertions(+), 11 deletions(-)
+# [nixpkgs-reviewd](https://github.com/nixosbrasil/nixpkgs-reviewd) workflow finished
 
-diff --git a/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix b/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix
-index d96c27509dda..876fdcb01397 100644
---- a/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix
-+++ b/pkgs/by-name/ap/apple-sdk/common/fetch-sdk.nix
-@@ -6,14 +6,14 @@
- }:
- 
- {
--  url,
-+  urls,
-   version,
-   hash,
- }:
- 
- fetchurl {
-   pname = "macOS-SDK";
--  inherit version url hash;
-+  inherit version urls hash;
- 
-   recursiveHash = true;
- 
-diff --git a/pkgs/by-name/ap/apple-sdk/metadata/versions.json b/pkgs/by-name/ap/apple-sdk/metadata/versions.json
-index a895d77da0d1..7f5f05226c75 100644
---- a/pkgs/by-name/ap/apple-sdk/metadata/versions.json
-+++ b/pkgs/by-name/ap/apple-sdk/metadata/versions.json
-@@ -1,46 +1,73 @@
- {
-   "10.12": {
--    "url": "https://web.archive.org/web/20250214030312/http://swcdn.apple.com/content/downloads/22/62/041-88607/wg8avdk0jo75k9a13gentz9stwqgrqmcv6/CLTools_SDK_OSX1012.pkg",
-+    "urls": [
-+      "http://swcdn.apple.com/content/downloads/22/62/041-88607/wg8avdk0jo75k9a13gentz9stwqgrqmcv6/CLTools_SDK_OSX1012.pkg",
-+      "https://web.archive.org/web/20250214030312/http://swcdn.apple.com/content/downloads/22/62/041-88607/wg8avdk0jo75k9a13gentz9stwqgrqmcv6/CLTools_SDK_OSX1012.pkg"
-+    ],
-     "version": "10.12.2",
-     "hash": "sha256-Jf2WIB9bY/rPwe0AOW3YWJY/6EqVe41yhezdTGOO3M8="
-   },
-   "10.13": {
--    "url": "https://web.archive.org/web/20250214030514/http://swcdn.apple.com/content/downloads/33/36/041-90419-A_7JJ4H9ZHO2/xs88ob5wjz6riz7g6764twblnvksusg4ps/CLTools_SDK_macOS1013.pkg",
-+    "urls": [
-+      "http://swcdn.apple.com/content/downloads/33/36/041-90419-A_7JJ4H9ZHO2/xs88ob5wjz6riz7g6764twblnvksusg4ps/CLTools_SDK_macOS1013.pkg",
-+      "https://web.archive.org/web/20250214030514/http://swcdn.apple.com/content/downloads/33/36/041-90419-A_7JJ4H9ZHO2/xs88ob5wjz6riz7g6764twblnvksusg4ps/CLTools_SDK_macOS1013.pkg"
-+    ],
-     "version": "10.13.2",
-     "hash": "sha256-8nd55fiJLfRWABAbMaHXjp6i20RqupmKedwmhb3S0/A="
-   },
-   "10.14": {
--    "url": "https://web.archive.org/web/20250214030729/http://swcdn.apple.com/content/downloads/41/57/061-26573-A_JMOA8GZGDR/lj8yrtu8dgs40fw9k8f5fkoviwkp0og6vs/CLTools_SDK_macOS1014.pkg",
-+    "urls": [
-+      "http://swcdn.apple.com/content/downloads/41/57/061-26573-A_JMOA8GZGDR/lj8yrtu8dgs40fw9k8f5fkoviwkp0og6vs/CLTools_SDK_macOS1014.pkg",
-+      "https://web.archive.org/web/20250214030729/http://swcdn.apple.com/content/downloads/41/57/061-26573-A_JMOA8GZGDR/lj8yrtu8dgs40fw9k8f5fkoviwkp0og6vs/CLTools_SDK_macOS1014.pkg"
-+    ],
-     "version": "10.14.6",
-     "hash": "sha256-NMNkycIl3AVZCw0ZpHNkaeYVS9LAZVSddHw5loL9dhk="
-   },
-   "10.15": {
--    "url": "https://web.archive.org/web/20250214031018/https://swcdn.apple.com/content/downloads/50/51/071-29699-A_YC8SX0OHH3/7479xojqghsvgtnt3dxjpnxuz9sjpmbmds/CLTools_macOSLMOS_SDK.pkg",
-+    "urls": [
-+      "https://swcdn.apple.com/content/downloads/50/51/071-29699-A_YC8SX0OHH3/7479xojqghsvgtnt3dxjpnxuz9sjpmbmds/CLTools_macOSLMOS_SDK.pkg",
-+      "https://web.archive.org/web/20250214031018/https://swcdn.apple.com/content/downloads/50/51/071-29699-A_YC8SX0OHH3/7479xojqghsvgtnt3dxjpnxuz9sjpmbmds/CLTools_macOSLMOS_SDK.pkg"
-+    ],
-     "version": "10.15.6",
-     "hash": "sha256-mPJQC+v4yNiOCKLQfhidB2WH2MMclSCP1odvOoGdVPw="
-   },
-   "11": {
--    "url": "https://web.archive.org/web/20250210235110/https://swcdn.apple.com/content/downloads/02/62/071-54303-A_EU2CL1YVT7/943i95dpeyi2ghlnj2mgyq3t202t5gf18b/CLTools_macOSNMOS_SDK.pkg",
-+    "urls": [
-+      "https://swcdn.apple.com/content/downloads/02/62/071-54303-A_EU2CL1YVT7/943i95dpeyi2ghlnj2mgyq3t202t5gf18b/CLTools_macOSNMOS_SDK.pkg",
-+      "https://web.archive.org/web/20250210235110/https://swcdn.apple.com/content/downloads/02/62/071-54303-A_EU2CL1YVT7/943i95dpeyi2ghlnj2mgyq3t202t5gf18b/CLTools_macOSNMOS_SDK.pkg"
-+    ],
-     "version": "11.3",
-     "hash": "sha256-/go8utcx3jprf6c8V/DUbXwsmNYSFchOAai1OaJs3Bg="
-   },
-   "12": {
--    "url": "https://web.archive.org/web/20250210235341/https://swcdn.apple.com/content/downloads/24/42/002-83793-A_74JRE8GVAT/rlnkct919wgc5c0pjq986z5bb9h62uvni2/CLTools_macOSNMOS_SDK.pkg",
-+    "urls": [
-+      "https://swcdn.apple.com/content/downloads/24/42/002-83793-A_74JRE8GVAT/rlnkct919wgc5c0pjq986z5bb9h62uvni2/CLTools_macOSNMOS_SDK.pkg",
-+      "https://web.archive.org/web/20250210235341/https://swcdn.apple.com/content/downloads/24/42/002-83793-A_74JRE8GVAT/rlnkct919wgc5c0pjq986z5bb9h62uvni2/CLTools_macOSNMOS_SDK.pkg"
-+    ],
-     "version": "12.3",
-     "hash": "sha256-qG21ssNUmkqxPLTXALGP2N/RBHu8NMlI1dWvGlV+Wm8="
-   },
-   "13": {
--    "url": "https://web.archive.org/web/20250210235949/https://swcdn.apple.com/content/downloads/15/62/032-84673-A_7A1TG1RF8Z/xpc8q44ggn2pkn82iwr0fi1zeb9cxi8ath/CLTools_macOSNMOS_SDK.pkg",
-+    "urls": [
-+      "https://swcdn.apple.com/content/downloads/15/62/032-84673-A_7A1TG1RF8Z/xpc8q44ggn2pkn82iwr0fi1zeb9cxi8ath/CLTools_macOSNMOS_SDK.pkg",
-+      "https://web.archive.org/web/20250210235949/https://swcdn.apple.com/content/downloads/15/62/032-84673-A_7A1TG1RF8Z/xpc8q44ggn2pkn82iwr0fi1zeb9cxi8ath/CLTools_macOSNMOS_SDK.pkg"
-+    ],
-     "version": "13.3",
-     "hash": "sha256-zZ4pbgoXunLGwdYDemxOfyH4CE5WGfMy2s5jN+0q4B4="
-   },
-   "14": {
--    "url": "https://web.archive.org/web/20250211001355/https://swcdn.apple.com/content/downloads/14/48/052-59890-A_I0F5YGAY0Y/p9n40hio7892gou31o1v031ng6fnm9sb3c/CLTools_macOSNMOS_SDK.pkg",
-+    "urls": [
-+      "https://swcdn.apple.com/content/downloads/14/48/052-59890-A_I0F5YGAY0Y/p9n40hio7892gou31o1v031ng6fnm9sb3c/CLTools_macOSNMOS_SDK.pkg",
-+      "https://web.archive.org/web/20250211001355/https://swcdn.apple.com/content/downloads/14/48/052-59890-A_I0F5YGAY0Y/p9n40hio7892gou31o1v031ng6fnm9sb3c/CLTools_macOSNMOS_SDK.pkg"
-+    ],
-     "version": "14.4",
-     "hash": "sha256-QozDiwY0Czc0g45vPD7G4v4Ra+3DujCJbSads3fJjjM="
-   },
-   "15": {
--    "url": "https://web.archive.org/web/20250210234739/https://swcdn.apple.com/content/downloads/36/33/072-44426-A_G1AII30AST/ddbss9h6gse6a32rg6luosbrm6vgniu033/CLTools_macOSNMOS_SDK.pkg",
-+    "urls": [
-+      "https://swcdn.apple.com/content/downloads/36/33/072-44426-A_G1AII30AST/ddbss9h6gse6a32rg6luosbrm6vgniu033/CLTools_macOSNMOS_SDK.pkg",
-+      "https://web.archive.org/web/20250210234739/https://swcdn.apple.com/content/downloads/36/33/072-44426-A_G1AII30AST/ddbss9h6gse6a32rg6luosbrm6vgniu033/CLTools_macOSNMOS_SDK.pkg"
-+    ],
-     "version": "15.2",
-     "hash": "sha256-OP5Ah/JnSZ6sD42BD5vGDmikgFzjsfFBmz1hvQD1dOI="
-   }
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/13790975011
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388996`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- distrobox-tui
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388996`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- distrobox-tui
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388996`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- distrobox-tui
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388996`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- distrobox-tui

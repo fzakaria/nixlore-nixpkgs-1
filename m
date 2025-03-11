@@ -1,46 +1,62 @@
-From: "Cottand" <nico.dc@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad_1_9: 1.9.6 -> 1.9.7
-Date: Tue, 11 Mar 2025 21:25:49 +0000
-Message-ID: <389096.patch.25aa0b4cabcf@nixpkgs.nixlore.dev>
-In-Reply-To: <389096@nixpkgs.nixlore.dev>
-References: <389096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.mypy-boto3-*: updates
+Date: Tue, 11 Mar 2025 21:26:12 +0000
+Message-ID: <389065.c2715743871@nixpkgs.nixlore.dev>
+In-Reply-To: <389065@nixpkgs.nixlore.dev>
+References: <389065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389096/commits/25aa0b4cabcf123e29690d33cdbd6121d35c414b
-X-GitHub-Login: cottand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389065#issuecomment-2715743871
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nomad/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index 55a98cdfd0de..6beedfbbfe44 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildGoModule,
-   buildGo122Module,
--  buildGo123Module,
-+  buildGo124Module,
-   fetchFromGitHub,
-   nixosTests,
-   installShellFiles,
-@@ -109,10 +109,10 @@ rec {
-   };
- 
-   nomad_1_9 = generic {
--    buildGoModule = buildGo123Module;
--    version = "1.9.6";
--    sha256 = "sha256-j+3ecQsFicdYX4GddwaKEwoIFu88kdjI5Kl8bHUQQwE=";
--    vendorHash = "sha256-frHIP86NsW6C9GRdPaZQc3PilolXJ2ojaNZYlrMcbOg=";
-+    buildGoModule = buildGo124Module;
-+    version = "1.9.7";
-+    sha256 = "sha256-U02H6DPr1friQ9EwqD/wQnE2Fm20OE5xNccPDJfnsqI=";
-+    vendorHash = "sha256-9GnwqkexJAxrhW9yJFaDTdSaZ+p+/dcMuhlusp4cmyw=";
-     license = lib.licenses.bsl11;
-     passthru.tests.nomad = nixosTests.nomad;
-     preCheck = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389065`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+
+  :white_check_mark: 32 packages built:
+
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-ce
+- python312Packages.mypy-boto3-ce.dist
+- python312Packages.mypy-boto3-connect
+- python312Packages.mypy-boto3-connect.dist
+- python312Packages.mypy-boto3-medialive
+- python312Packages.mypy-boto3-medialive.dist
+- python312Packages.mypy-boto3-pca-connector-ad
+- python312Packages.mypy-boto3-pca-connector-ad.dist
+- python312Packages.mypy-boto3-securityhub
+- python312Packages.mypy-boto3-securityhub.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-ce
+- python313Packages.mypy-boto3-ce.dist
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-connect.dist
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-medialive.dist
+- python313Packages.mypy-boto3-pca-connector-ad
+- python313Packages.mypy-boto3-pca-connector-ad.dist
+- python313Packages.mypy-boto3-securityhub
+- python313Packages.mypy-boto3-securityhub.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

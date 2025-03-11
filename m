@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.vallox-websocket-api: modernize
-Date: Tue, 11 Mar 2025 17:42:48 +0000
-Message-ID: <389022.merged.1741714968@nixpkgs.nixlore.dev>
-In-Reply-To: <389022@nixpkgs.nixlore.dev>
-References: <389022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove -nostdlibinc flag from clang when building for android-prebuilt
+Date: Tue, 11 Mar 2025 17:42:57 +0000
+Message-ID: <389028.c2715196785@nixpkgs.nixlore.dev>
+In-Reply-To: <389028@nixpkgs.nixlore.dev>
+References: <389028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389022
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389028#issuecomment-2715196785
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a59e705cc0f403253d2e663039e44a1512872b2.
+Is this the prebuilt Android toolchain? It presumably regressed because it was previously in an LLVM patch, which don’t get applied to prebuilt toolchains.

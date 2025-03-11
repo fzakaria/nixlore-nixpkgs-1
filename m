@@ -1,15 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: re add setEnv to cargo build hooks
-Date: Tue, 11 Mar 2025 11:17:51 +0000
-Message-ID: <386191.merged.1741691871@nixpkgs.nixlore.dev>
-In-Reply-To: <386191@nixpkgs.nixlore.dev>
-References: <386191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/limine: init module
+Date: Tue, 11 Mar 2025 12:54:52 +0000
+Message-ID: <386368.rc1989204852@nixpkgs.nixlore.dev>
+In-Reply-To: <386368.rc1988791043@nixpkgs.nixlore.dev>
+References: <386368@nixpkgs.nixlore.dev> <386368.rc1988791043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386191
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1989204852
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 009de0667f91d4bd46fe5a2aa70d8e1f325291da.
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -129,6 +129,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
+>  # Systemd-boot
+>  /nixos/modules/system/boot/loader/systemd-boot      @JulienMalka
+>  
+> +# Limine
+> +/nixos/modules/system/boot/loader/limine        @lzcunt
+> +
+
+I asked to be added in a comment here. Yes, I approve being added as a code owner here and I approve the PR too

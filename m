@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: 0.1-unstable-2025-03-06 -> 0.1-unstable-2025-03-11
-Date: Tue, 11 Mar 2025 10:24:53 +0000
-Message-ID: <388946.merged.1741688693@nixpkgs.nixlore.dev>
-In-Reply-To: <388946@nixpkgs.nixlore.dev>
-References: <388946@nixpkgs.nixlore.dev>
+Subject: Re: manga-tui: cannot update to 0.6.0 due to tests failing in Nix sandbox
+Date: Tue, 11 Mar 2025 10:25:58 +0000
+Message-ID: <388897.c2713555090@nixpkgs.nixlore.dev>
+In-Reply-To: <388897@nixpkgs.nixlore.dev>
+References: <388897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388946
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388897#issuecomment-2713555090
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33e5f83bac817ac541c376a41a06e5e030810332.
+Please ignore my previous comment, with some more research I managed to get a successful build 🎉

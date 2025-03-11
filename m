@@ -1,30 +1,17 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] databricks-cli: add taranarmo as maintainer
-Date: Tue, 11 Mar 2025 10:47:08 +0000
-Message-ID: <388951.patch.a1854c77d365@nixpkgs.nixlore.dev>
-In-Reply-To: <388951@nixpkgs.nixlore.dev>
-References: <388951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cliff: 4.8.0 -> 4.9.1
+Date: Tue, 11 Mar 2025 10:47:44 +0000
+Message-ID: <388858.r2673891111@nixpkgs.nixlore.dev>
+In-Reply-To: <388858@nixpkgs.nixlore.dev>
+References: <388858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388951/commits/a1854c77d36583f56b5bae63e6baae3cbf18f8f9
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388858#pullrequestreview-2673891111
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/databricks-cli/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
-index 6f2a8937ad13..a31d005657d0 100644
---- a/pkgs/by-name/da/databricks-cli/package.nix
-+++ b/pkgs/by-name/da/databricks-cli/package.nix
-@@ -66,6 +66,7 @@ buildGoModule rec {
-     license = licenses.databricks;
-     maintainers = with maintainers; [
-       kfollesdal
-+      taranarmo
-     ];
-   };
- }
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

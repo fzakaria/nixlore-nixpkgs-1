@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcluster: 0.19.7 -> 0.23.0
-Date: Tue, 11 Mar 2025 23:31:20 +0000
-Message-ID: <388502.merged.1741735880@nixpkgs.nixlore.dev>
-In-Reply-To: <388502@nixpkgs.nixlore.dev>
-References: <388502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Tue, 11 Mar 2025 23:33:21 +0000
+Message-ID: <388463.c2715956306@nixpkgs.nixlore.dev>
+In-Reply-To: <388463@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388502
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2715956306
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cafa38037f8053b843664a4ed969c59f3425a49f.
+We'll also have to deal with the plugin packages because they are dovecot version dependent. Here's a proof of concept for pigeonhole: https://github.com/2xsaiko/nixpkgs/commit/push-sntmrkppzolr
+
+And a (as of right now very non working) change adding the package option back https://github.com/2xsaiko/nixpkgs/commit/push-truxwztylsmm

@@ -1,15 +1,47 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixVersions.nix_2_26: Update and improve packaging
-Date: Tue, 11 Mar 2025 12:25:33 +0000
-Message-ID: <383508.c2713989354@nixpkgs.nixlore.dev>
-In-Reply-To: <383508@nixpkgs.nixlore.dev>
-References: <383508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komodo: init at 1.16.12
+Date: Tue, 11 Mar 2025 13:24:52 +0000
+Message-ID: <383475.c2714231835@nixpkgs.nixlore.dev>
+In-Reply-To: <383475@nixpkgs.nixlore.dev>
+References: <383475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383508#issuecomment-2713989354
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383475#issuecomment-2714231835
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/pull/388965
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383475`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- komodo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- komodo
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- komodo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- komodo

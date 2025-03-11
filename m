@@ -1,30 +1,33 @@
-From: "Sergei Zimmerman" <xokdvium@proton.me>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] eztrace: add meta.downloadPage
-Date: Tue, 11 Mar 2025 00:12:17 +0000
-Message-ID: <388855.patch.bf1a4caeccac@nixpkgs.nixlore.dev>
-In-Reply-To: <388855@nixpkgs.nixlore.dev>
-References: <388855@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] vscode-extensions.signageos.signageos-vscode-sops: 0.9.1 -> 0.9.2
+Date: Tue, 11 Mar 2025 00:12:18 +0000
+Message-ID: <388854.patch.4e969610dc53@nixpkgs.nixlore.dev>
+In-Reply-To: <388854@nixpkgs.nixlore.dev>
+References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388855/commits/bf1a4caeccacb744f49508119b63db5b255a2f59
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/4e969610dc53622b1c5bbac70e346556558c1dd0
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ez/eztrace/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ez/eztrace/package.nix b/pkgs/by-name/ez/eztrace/package.nix
-index 3f5ddb0a8125..9b95c11d6737 100644
---- a/pkgs/by-name/ez/eztrace/package.nix
-+++ b/pkgs/by-name/ez/eztrace/package.nix
-@@ -79,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Tool that aims at generating automatically execution trace from HPC programs";
-     homepage = "https://eztrace.gitlab.io/eztrace/index.html";
-+    downloadPage = "https://gitlab.com/eztrace/eztrace/";
-     license = lib.licenses.cecill-b;
-     maintainers = [ lib.maintainers.xokdvium ];
-     mainProgram = "eztrace";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 4e34a29c71e3..91cb13141ef1 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4457,8 +4457,8 @@ let
+         mktplcRef = {
+           name = "signageos-vscode-sops";
+           publisher = "signageos";
+-          version = "0.9.1";
+-          hash = "sha256-b1Gp+tL5/e97xMuqkz4EvN0PxI7cJOObusEkcp+qKfM=";
++          version = "0.9.2";
++          hash = "sha256-qlFD8sMvdKpLkXiYT9UybgCvxUJrbXpAcnmPxk91Tbs=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/signageos.signageos-vscode-sops/changelog";

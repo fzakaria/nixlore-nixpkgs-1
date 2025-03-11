@@ -1,17 +1,15 @@
-From: "ljuzig" <ljuzig@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] electron-{bin,source,chromedriver}_35: init at 35.0.3
-Date: Tue, 11 Mar 2025 20:35:52 +0000
-Message-ID: <387294.c2715646462@nixpkgs.nixlore.dev>
-In-Reply-To: <387294@nixpkgs.nixlore.dev>
-References: <387294@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: imv
+Date: Tue, 11 Mar 2025 20:47:18 +0000
+Message-ID: <387495.closed.1741726038@nixpkgs.nixlore.dev>
+In-Reply-To: <387495@nixpkgs.nixlore.dev>
+References: <387495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294#issuecomment-2715646462
-X-GitHub-Login: ljuzig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387495
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But if we consider that the update script is pretty complicated, we might be better of doing `lib.toInt`.
-
-I'm currently rebuilding `electron 33` with `lib.toInt`. I'll update you if the build succeeds.
+Closed.

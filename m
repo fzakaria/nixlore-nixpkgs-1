@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update: 1.9.0 -> 1.10.0
-Date: Tue, 11 Mar 2025 20:36:11 +0000
-Message-ID: <388987.closed.1741725371@nixpkgs.nixlore.dev>
-In-Reply-To: <388987@nixpkgs.nixlore.dev>
-References: <388987@nixpkgs.nixlore.dev>
+Subject: Re: ghostty: marked as broken on Darwin/macOS
+Date: Tue, 11 Mar 2025 20:42:01 +0000
+Message-ID: <388984.c2715658668@nixpkgs.nixlore.dev>
+In-Reply-To: <388984@nixpkgs.nixlore.dev>
+References: <388984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388987
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388984#issuecomment-2715658668
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Makes sense. Sad but true. Hopefully this has been cleared up for in the future when this question is raised again...

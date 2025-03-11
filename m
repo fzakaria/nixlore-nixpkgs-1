@@ -1,15 +1,29 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vfkit: fix race condition in test suite
-Date: Tue, 11 Mar 2025 14:16:13 +0000
-Message-ID: <388542.c2714472697@nixpkgs.nixlore.dev>
-In-Reply-To: <388542@nixpkgs.nixlore.dev>
-References: <388542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kitty: 0.39.1->0.40.0
+Date: Tue, 11 Mar 2025 14:20:31 +0000
+Message-ID: <388182.c2714493966@nixpkgs.nixlore.dev>
+In-Reply-To: <388182@nixpkgs.nixlore.dev>
+References: <388182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388542#issuecomment-2714472697
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388182#issuecomment-2714493966
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm blocked as a maintainer of podman-desktop since I cannot [add](https://github.com/NixOS/nixpkgs/pull/388478) podman as a dependency without breaking some podman-desktop users. I can wait of course, but this is an unnecessary slowdown. But I guess I have a different perception of urgency for a package to be unbroken in this branch than others. If that's the case, I'll indeed have to wait.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388182`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo

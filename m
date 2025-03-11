@@ -1,27 +1,27 @@
-From: "hakujin" <hakujin@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shen-sbcl: 3.0.3 -> 39.1
-Date: Mon, 10 Mar 2025 14:43:40 +0000
-Message-ID: <380807.rc1987443230@nixpkgs.nixlore.dev>
-In-Reply-To: <380807.rc1958401031@nixpkgs.nixlore.dev>
-References: <380807@nixpkgs.nixlore.dev> <380807.rc1958401031@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 01:49:17 +0000
+Message-ID: <380807.rc1988240131@nixpkgs.nixlore.dev>
+In-Reply-To: <380807.patch.8eb346672070@nixpkgs.nixlore.dev>
+References: <380807@nixpkgs.nixlore.dev> <380807.patch.8eb346672070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380807#discussion_r1987443230
-X-GitHub-Login: hakujin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380807#discussion_r1988240131
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/sh/shen-sbcl/package.nix b/pkgs/by-name/sh/shen-sbcl/package.nix
-> @@ -1,43 +1,36 @@
+> @@ -1,43 +1,40 @@
 > [...]
+>    pname = "shen-sbcl";
+> -  version = "3.0.3";
 > -
-> +  version = "0-${kernel-version}";
->    nativeBuildInputs = [ sbcl ];
-> -
-> -  preBuild = ''
-> -    ln -s ${shen-sources} kernel
-> +  src = fetchzip {
-> +    url = "https://www.shenlanguage.org/Download/${kernel-version}.zip";
+> -  src = fetchurl {
+> -    url = "https://github.com/Shen-Language/shen-cl/releases/download/v${version}/shen-cl-v${version}-sources.tar.gz";
+> -    sha256 = "0mc10jlrxqi337m6ngwbr547zi4qgk69g1flz5dsddjy5x41j0yz";
+> +  version = "39.1";
+> +  nativeBuildInputs = [ sbcl ];
 
-Done.
+Nit: Usually goes below `src`. Should also leave an empty line before and after `src`

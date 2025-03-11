@@ -1,77 +1,50 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nvidia: update description of BusIds for caveats
-Date: Tue, 11 Mar 2025 05:43:23 +0000
-Message-ID: <388892.patch.72ffdcd4a6c1@nixpkgs.nixlore.dev>
-In-Reply-To: <388892@nixpkgs.nixlore.dev>
-References: <388892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feishin: 0.12.2 -> 0.12.3
+Date: Tue, 11 Mar 2025 05:51:07 +0000
+Message-ID: <388893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388892/commits/72ffdcd4a6c11c44403318c6a60f7ebf519a68bb
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388893
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/nvidia.nix | 30 ++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 6 deletions(-)
+**Diff:** https://github.com/jeffvli/feishin/compare/v0.12.2...v0.12.3
+**Changelog:** https://github.com/jeffvli/feishin/releases/tag/v0.12.3
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 2d52d1e8b28f..068e23aa3347 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -120,30 +120,48 @@ in
-       prime.nvidiaBusId = lib.mkOption {
-         type = busIDType;
-         default = "";
--        example = "PCI:1:0:0";
-+        example = "PCI:1@0:0:0";
-         description = ''
-           Bus ID of the NVIDIA GPU. You can find it using lspci; for example if lspci
--          shows the NVIDIA GPU at "01:00.0", set this option to "PCI:1:0:0".
-+          shows the NVIDIA GPU at "0001:02:03.4", set this option to "PCI:2@1:3:4".
-+
-+          lspci might omit the PCI domain (0001 in above example) if it is zero.
-+          In which case, use "@0" instead.
-+
-+          Please be aware that this option takes decimal address while lspci reports
-+          hexadecimal address. So for device at domain "10000", use "@65536".
-         '';
-       };
- 
-       prime.intelBusId = lib.mkOption {
-         type = busIDType;
-         default = "";
--        example = "PCI:0:2:0";
-+        example = "PCI:0@0:2:0";
-         description = ''
-           Bus ID of the Intel GPU. You can find it using lspci; for example if lspci
--          shows the Intel GPU at "00:02.0", set this option to "PCI:0:2:0".
-+          shows the Intel GPU at "0001:02:03.4", set this option to "PCI:2@1:3:4".
-+
-+          lspci might omit the PCI domain (0001 in above example) if it is zero.
-+          In which case, use "@0" instead.
-+
-+          Please be aware that this option takes decimal address while lspci reports
-+          hexadecimal address. So for device at domain "10000", use "@65536".
-         '';
-       };
- 
-       prime.amdgpuBusId = lib.mkOption {
-         type = busIDType;
-         default = "";
--        example = "PCI:4:0:0";
-+        example = "PCI:4@0:0:0";
-         description = ''
-           Bus ID of the AMD APU. You can find it using lspci; for example if lspci
--          shows the AMD APU at "04:00.0", set this option to "PCI:4:0:0".
-+          shows the AMD APU at "0001:02:03.4", set this option to "PCI:2@1:3:4".
-+
-+          lspci might omit the PCI domain (0001 in above example) if it is zero.
-+          In which case, use "@0" instead.
-+
-+          Please be aware that this option takes decimal address while lspci reports
-+          hexadecimal address. So for device at domain "10000", use "@65536".
-         '';
-       };
- 
+**Maintainers:** @onny and @jlbribeiro (me)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388893
+base-commit: 56f4e06f2a80a31d827c55d083ae4450f637231d

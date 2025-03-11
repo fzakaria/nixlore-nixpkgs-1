@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] vscode-extensions.divyanshuagrawal.competitive-programming-helper: 5.10.0 -> 2025.2.1739868073
-Date: Tue, 11 Mar 2025 00:11:14 +0000
-Message-ID: <388854.patch.35935784ac22@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] vscode-extensions.dracula-theme.theme-dracula: 2.24.3 -> 2.25.1
+Date: Tue, 11 Mar 2025 00:11:15 +0000
+Message-ID: <388854.patch.8c7afdaa1803@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/35935784ac22e10ae00e5d01f2d70cc0a2f725e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/8c7afdaa1803717fa1a4f0e839e889fdacb426fd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index a720d5db97b4..6e4f650d48f7 100644
+index 6e4f650d48f7..a2aa747c0f83 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1511,8 +1511,8 @@ let
+@@ -1575,8 +1575,8 @@ let
          mktplcRef = {
-           name = "competitive-programming-helper";
-           publisher = "DivyanshuAgrawal";
--          version = "5.10.0";
--          hash = "sha256-KALTldVaptKt8k2Y6PMqhJEMrayB4yn86x2CxHn6Ba0=";
-+          version = "2025.2.1739868073";
-+          hash = "sha256-W4APEDgURHNflJCaBRZ5O1mIuAHVSDjHbmhhgsziiGs=";
+           name = "theme-dracula";
+           publisher = "dracula-theme";
+-          version = "2.24.3";
+-          hash = "sha256-3B18lEu8rXVXySdF3+xsPnAyruIuEQJDhlNw82Xm6b0=";
++          version = "2.25.1";
++          hash = "sha256-ijGbdiqbDQmZYVqZCx2X4W7KRNV3UDddWvz+9x/vfcA=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DivyanshuAgrawal.competitive-programming-helper/changelog";
+           changelog = "https://marketplace.visualstudio.com/items/dracula-theme.theme-dracula/changelog";

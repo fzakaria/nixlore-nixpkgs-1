@@ -1,8 +1,8 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: kicad
-Date: Tue, 11 Mar 2025 12:32:56 +0000
-Message-ID: <325952.reopened.1741696376@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 13:08:03 +0000
+Message-ID: <325952.closed.1741698483@nixpkgs.nixlore.dev>
 In-Reply-To: <325952@nixpkgs.nixlore.dev>
 References: <325952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

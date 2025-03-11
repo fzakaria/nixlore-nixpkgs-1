@@ -1,15 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shen-sbcl: 3.0.3 -> 39.1
-Date: Tue, 11 Mar 2025 10:10:42 +0000
-Message-ID: <380807.r2672525488@nixpkgs.nixlore.dev>
-In-Reply-To: <380807@nixpkgs.nixlore.dev>
-References: <380807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] longcat: init at 0.0.12
+Date: Tue, 11 Mar 2025 13:13:10 +0000
+Message-ID: <380813.r2674474717@nixpkgs.nixlore.dev>
+In-Reply-To: <380813@nixpkgs.nixlore.dev>
+References: <380813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380807#pullrequestreview-2672525488
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380813#pullrequestreview-2674474717
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM after changing the commit message to `shen-sbcl: 3.0.3 -> 39.1`. Also left some nits to align the package with conventions
+Approved.
+
+~nyan
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

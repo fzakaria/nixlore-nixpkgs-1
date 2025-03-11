@@ -1,48 +1,17 @@
-From: "Ritiek Malhotra" <ritiekmalhotra123@gmail.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustlings: add gcc to PATH
-Date: Tue, 11 Mar 2025 17:00:20 +0000
-Message-ID: <389021.patch.995ed90d3d20@nixpkgs.nixlore.dev>
-In-Reply-To: <389021@nixpkgs.nixlore.dev>
-References: <389021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] signal-desktop-source: init at 7.46.0
+Date: Tue, 11 Mar 2025 17:07:13 +0000
+Message-ID: <388586.c2715102902@nixpkgs.nixlore.dev>
+In-Reply-To: <388586@nixpkgs.nixlore.dev>
+References: <388586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389021/commits/995ed90d3d20e729a7d0aff8c8a95562465fb57d
-X-GitHub-Login: ritiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388586#issuecomment-2715102902
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the following traceback when compiling an exercise:
+> That's interesting but not really useful for nixpkgs due to licensing.
 
-```bash
-$ rustlings run
-error: linker `cc` not found
-  |
-  = note: No such file or directory (os error 2)
-
-error: could not compile `exercises` (bin "variables1") due to 1 previous error
-```
----
- pkgs/by-name/ru/rustlings/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ru/rustlings/package.nix b/pkgs/by-name/ru/rustlings/package.nix
-index 48a56690b2d1..5c3f1549df0c 100644
---- a/pkgs/by-name/ru/rustlings/package.nix
-+++ b/pkgs/by-name/ru/rustlings/package.nix
-@@ -8,6 +8,7 @@
-   cargo,
-   rustc,
-   clippy,
-+  gcc,
-   makeWrapper,
- }:
- let
-@@ -47,6 +48,7 @@ rustPlatform.buildRustPackage {
-         cargo
-         rustc
-         clippy
-+        gcc
-       ]
-     }
-   '';
+Could you elaborate which license in that link is problematic?

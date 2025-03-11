@@ -1,26 +1,26 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan-exporter: init at 0.0.6
-Date: Tue, 11 Mar 2025 09:20:15 +0000
-Message-ID: <388935.c2713288466@nixpkgs.nixlore.dev>
-In-Reply-To: <388935@nixpkgs.nixlore.dev>
-References: <388935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gdm: add xorg option
+Date: Tue, 11 Mar 2025 09:21:10 +0000
+Message-ID: <388902.rc1988776213@nixpkgs.nixlore.dev>
+In-Reply-To: <388902.r2673441776@nixpkgs.nixlore.dev>
+References: <388902@nixpkgs.nixlore.dev> <388902.r2673441776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388935#issuecomment-2713288466
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388902#discussion_r1988776213
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+> @@ -215,7 +221,9 @@ in
+>        services.gnome.core-shell.enable = true;
+>        services.gnome.core-utilities.enable = mkDefault true;
+>  
+> -      services.displayManager.sessionPackages = [ pkgs.gnome-session.sessions ];
+> +      services.displayManager.sessionPackages = [
+> +        (pkgs.gnome-session.override { x11Support = !cfg.waylandOnly; }).sessions
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Lower, we use `gnome-session` for portal configs. Same in the `gdm` module. I wonder if we should use the overridden packages there as well.
 
-Command: `nixpkgs-review pr 388935`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plan-exporter
+Probably not necessary, since we only take the `sessions` output here.

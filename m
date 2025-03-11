@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove gebner from maintainers
-Date: Tue, 11 Mar 2025 15:38:42 +0000
-Message-ID: <388952.merged.1741707522@nixpkgs.nixlore.dev>
-In-Reply-To: <388952@nixpkgs.nixlore.dev>
-References: <388952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: build modernize and gofix binaries
+Date: Tue, 11 Mar 2025 15:40:11 +0000
+Message-ID: <388985.c2714811903@nixpkgs.nixlore.dev>
+In-Reply-To: <388985@nixpkgs.nixlore.dev>
+References: <388985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388952
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388985#issuecomment-2714811903
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10b1173dcc46a4b73208dfa9924e8bd3a1586556.
+> gotools is the correct package for those https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/go/gotools/package.nix
+
+gopls is a separate Go module, these tools can't be built as part of gotools.

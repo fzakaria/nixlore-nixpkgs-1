@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
-Date: Tue, 11 Mar 2025 07:43:14 +0000
-Message-ID: <387642.rc1988596732@nixpkgs.nixlore.dev>
-In-Reply-To: <387642.rc1988570953@nixpkgs.nixlore.dev>
-References: <387642@nixpkgs.nixlore.dev> <387642.rc1988570953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] experienced-pixel-dungeon: 2.18.2 -> 2.19
+Date: Tue, 11 Mar 2025 07:51:08 +0000
+Message-ID: <387929.merged.1741679468@nixpkgs.nixlore.dev>
+In-Reply-To: <387929@nixpkgs.nixlore.dev>
+References: <387929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1988596732
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387929
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/load-extended-modules.patch b/pkgs/servers/mail/dovecot/load-extended-modules.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +--- a/src/config/config-parser.h
-> ++++ b/src/config/config-parser.h
-> +@@ -1,7 +1,7 @@
-> + #ifndef CONFIG_PARSER_H
-> + #define CONFIG_PARSER_H
-> + 
-> +-#define CONFIG_MODULE_DIR MODULEDIR"/settings"
-> ++#define CONFIG_MODULE_DIR "/run/current-system/sw/lib/dovecot/modules/settings"
-
-Yes, but this setting only affects the loading of external modules. Built-in dovecot modules do not need this change.
+Merged into master as 0ad191ebd6fe4e202f366653717e83b22a3d59ea.

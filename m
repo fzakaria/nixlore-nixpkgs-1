@@ -1,15 +1,47 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termusic: 0.9.1 -> 0.10.0
-Date: Tue, 11 Mar 2025 16:48:16 +0000
-Message-ID: <388541.c2715044717@nixpkgs.nixlore.dev>
-In-Reply-To: <388541@nixpkgs.nixlore.dev>
-References: <388541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 0.14.5 -> 0.15.2
+Date: Tue, 11 Mar 2025 17:34:49 +0000
+Message-ID: <388512.c2715175094@nixpkgs.nixlore.dev>
+In-Reply-To: <388512@nixpkgs.nixlore.dev>
+References: <388512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388541#issuecomment-2715044717
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388512#issuecomment-2715175094
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging this so quickly, @donovanglover, much appreciated 🚀
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388512`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- versatiles
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- versatiles
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- versatiles
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- versatiles

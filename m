@@ -1,33 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterdisplay: 3.3.2 -> 3.4.1
-Date: Tue, 11 Mar 2025 05:16:22 +0000
-Message-ID: <386433.c2712666544@nixpkgs.nixlore.dev>
-In-Reply-To: <386433@nixpkgs.nixlore.dev>
-References: <386433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mochi: init at 1.18.7
+Date: Tue, 11 Mar 2025 07:17:18 +0000
+Message-ID: <386106.rc1988553681@nixpkgs.nixlore.dev>
+In-Reply-To: <386106.patch.3b5a74d614d4@nixpkgs.nixlore.dev>
+References: <386106@nixpkgs.nixlore.dev> <386106.patch.3b5a74d614d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386433#issuecomment-2712666544
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386106#discussion_r1988553681
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    changelog = "https://mochi.cards/changelog.html";
+> +    license = lib.licenses.unfree;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    maintainers = with lib.maintainers; [ poopsicles ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +  };
+> +in
+> +if stdenvNoCC.hostPlatform.isDarwin then darwin else darwin
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386433`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- betterdisplay
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- betterdisplay
+```suggestion
+if stdenvNoCC.hostPlatform.isDarwin then darwin else linux
+```
+Typo?

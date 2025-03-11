@@ -1,37 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.fmt: 0.9.0 -> 0.10.0
-Date: Tue, 11 Mar 2025 02:33:01 +0000
-Message-ID: <388870.patch.fdaf567fed41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] acgtk: fix build with fmt 0.10.0
+Date: Tue, 11 Mar 2025 02:33:02 +0000
+Message-ID: <388870.patch.545829c5d1fb@nixpkgs.nixlore.dev>
 In-Reply-To: <388870@nixpkgs.nixlore.dev>
 References: <388870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388870/commits/fdaf567fed415a6d65138668e8bb0fbaca48890a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388870/commits/545829c5d1fb3d87e211b9686efa5c86a13a0892
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/fmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ac/acgtk/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/fmt/default.nix b/pkgs/development/ocaml-modules/fmt/default.nix
-index bd86aa8f68b9..b46f9acd8800 100644
---- a/pkgs/development/ocaml-modules/fmt/default.nix
-+++ b/pkgs/development/ocaml-modules/fmt/default.nix
-@@ -14,12 +14,12 @@ if lib.versionOlder ocaml.version "4.08" then
- else
+diff --git a/pkgs/by-name/ac/acgtk/package.nix b/pkgs/by-name/ac/acgtk/package.nix
+index 420f53ef35d6..599e2f522002 100644
+--- a/pkgs/by-name/ac/acgtk/package.nix
++++ b/pkgs/by-name/ac/acgtk/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  fetchpatch,
+   ocamlPackages,
+ }:
  
-   stdenv.mkDerivation rec {
--    version = "0.9.0";
-+    version = "0.10.0";
-     pname = "ocaml${ocaml.version}-fmt";
+@@ -18,6 +19,14 @@ stdenv.mkDerivation {
+     hash = "sha256-XuPcubt1lvnQio+km6MhmDu41NXNVXKKpzGd/Y1XzLo=";
+   };
  
-     src = fetchurl {
-       url = "https://erratique.ch/software/fmt/releases/fmt-${version}.tbz";
--      sha256 = "sha256-8fsggFoi3XWhN9cnBKNw53ic9r32OUjmgX0cImwUEmE=";
-+      sha256 = "sha256-eDgec+FW2F85LzfkKFqsmYd3MWWZsBIXMhlXT3xdKZc=";
-     };
- 
-     nativeBuildInputs = [
++  # Compatibility with fmt 0.10.0
++  patches = [
++    (fetchpatch {
++      url = "https://gitlab.inria.fr/ACG/dev/ACGtk/-/commit/613454b376d10974f539ab398a269be061c5bc9c.patch";
++      hash = "sha256-l/V8oEgntnFtrhpTQSk7PkpaX+dBq4izG/tloCQRbDY=";
++    })
++  ];
++
+   # Compatibility with logs 0.8.0
+   postPatch = ''
+     substituteInPlace src/utils/dune \

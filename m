@@ -1,34 +1,20 @@
-From: "Talya Connor" <ashe@kivikakk.ee>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/outline: remove non-existent systemd option
-Date: Tue, 11 Mar 2025 04:30:27 +0000
-Message-ID: <388886.patch.9173c8976403@nixpkgs.nixlore.dev>
-In-Reply-To: <388886@nixpkgs.nixlore.dev>
-References: <388886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] qq: 3.2.15-2025.1.10 -> 3.2.16-2025.3.7
+Date: Tue, 11 Mar 2025 04:32:13 +0000
+Message-ID: <388887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388886/commits/9173c8976403e072129c50d62c0baa20335222ee
-X-GitHub-Login: kivikakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388887
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe PrivateHome once existed? It doesn't now, though, and this is the
-only instance of it in all of nixpkgs!
+Bot-based backport to `release-24.11`, triggered by a label in #388672.
 
-    Mar 11 15:18:28 kala systemd[1]: /etc/systemd/system/outline.service:46: Unknown key 'PrivateHome' in section [Service], ignoring.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- nixos/modules/services/web-apps/outline.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
-index 801af166b0ff..c0791445e1cf 100644
---- a/nixos/modules/services/web-apps/outline.nix
-+++ b/nixos/modules/services/web-apps/outline.nix
-@@ -781,7 +781,6 @@ in
-           Group = cfg.group;
-           Restart = "always";
-           ProtectSystem = "strict";
--          PrivateHome = true;
-           PrivateTmp = true;
-           UMask = "0007";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/388887
+base-commit: 1a4b5f1f1102c8b4cf0d36a350dea72306222559

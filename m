@@ -1,15 +1,33 @@
-From: "tohmais" <tohmais@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: unleashed-recompiled
-Date: Tue, 11 Mar 2025 03:29:32 +0000
-Message-ID: <386262.c2712480182@nixpkgs.nixlore.dev>
-In-Reply-To: <386262@nixpkgs.nixlore.dev>
-References: <386262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterdisplay: 3.3.2 -> 3.4.1
+Date: Tue, 11 Mar 2025 05:16:22 +0000
+Message-ID: <386433.c2712666544@nixpkgs.nixlore.dev>
+In-Reply-To: <386433@nixpkgs.nixlore.dev>
+References: <386433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386262#issuecomment-2712480182
-X-GitHub-Login: tohmais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386433#issuecomment-2712666544
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that the Flatpak worked, at least for me, without steam-run. However, there's probably a good chance it only works because I have the dependencies it needs loaded as part of my `programs.nix-ld.libraries` set already. Dunno though, because it just worked out of the box and I didn't need to debug anything.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386433`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- betterdisplay
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- betterdisplay

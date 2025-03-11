@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove -nostdlibinc flag from clang when building for android-prebuilt
-Date: Tue, 11 Mar 2025 17:42:57 +0000
-Message-ID: <389028.c2715196785@nixpkgs.nixlore.dev>
-In-Reply-To: <389028@nixpkgs.nixlore.dev>
-References: <389028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamrip: 2.0.5 -> 2.1.0
+Date: Tue, 11 Mar 2025 17:43:09 +0000
+Message-ID: <388759.c2715197231@nixpkgs.nixlore.dev>
+In-Reply-To: <388759@nixpkgs.nixlore.dev>
+References: <388759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389028#issuecomment-2715196785
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388759#issuecomment-2715197231
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this the prebuilt Android toolchain? It presumably regressed because it was previously in an LLVM patch, which don’t get applied to prebuilt toolchains.
+> Works fine for me on `x86_64-linux`.
+
+Current master build works fine for me, but from this PR doesn't

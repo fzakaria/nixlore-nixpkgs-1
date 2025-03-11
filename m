@@ -1,24 +1,43 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/limine: init module
-Date: Tue, 11 Mar 2025 09:28:26 +0000
-Message-ID: <386368.rc1988791043@nixpkgs.nixlore.dev>
-In-Reply-To: <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
-References: <386368@nixpkgs.nixlore.dev> <386368.patch.12779dc09152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] maintainers/scripts/update: Allow updating in (reverse) topological order
+Date: Tue, 11 Mar 2025 09:44:44 +0000
+Message-ID: <386490.c2713388081@nixpkgs.nixlore.dev>
+In-Reply-To: <386490@nixpkgs.nixlore.dev>
+References: <386490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386368#discussion_r1988791043
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386490#issuecomment-2713388081
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/OWNERS b/ci/OWNERS
-> @@ -129,6 +129,9 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @NixOS/nix-team @raitobeza
->  # Systemd-boot
->  /nixos/modules/system/boot/loader/systemd-boot      @JulienMalka
->  
-> +# Limine
-> +/nixos/modules/system/boot/loader/limine        @lzcunt
-> +
+Examples of where reverse topological order failed in https://github.com/NixOS/nixpkgs/pull/386514 due to bumped min version in the dependent:
 
-Can we have the approval of this user for this?
+
+- libadwaita
+  - snapshot
+  - gnome-calendar
+  - gnome-maps
+- gtk4
+  - g-i-s
+  - x-d-p-g
+  - gtksourceview_5
+  - gtkmm4
+- glib
+  - glibmm
+  - gvfs
+- vte
+  - gnome-terminal
+- e-d-s:
+  - evo
+
+Not much we can do about that without analysing sources or build outputs.
+
+----
+
+Examples where the dependency was incorrectly detected:
+
+- sysprof should come after glib (due to libsysprof-capture)
+
+We could collect alternative attr names when uniqueing them but so far it has not been so common as to bother me into implementing that.

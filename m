@@ -1,30 +1,33 @@
-From: "Sergei Zimmerman" <xokdvium@proton.me>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] eztrace: add meta.homepage
-Date: Tue, 11 Mar 2025 00:12:14 +0000
-Message-ID: <388855.patch.66a1d99b3faa@nixpkgs.nixlore.dev>
-In-Reply-To: <388855@nixpkgs.nixlore.dev>
-References: <388855@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] vscode-extensions.sdras.night-owl: 2.0.1 -> 2.1.1
+Date: Tue, 11 Mar 2025 00:12:15 +0000
+Message-ID: <388854.patch.2671b497cdba@nixpkgs.nixlore.dev>
+In-Reply-To: <388854@nixpkgs.nixlore.dev>
+References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388855/commits/66a1d99b3faa64459a9de4461ebd539ac6a6965e
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/2671b497cdbacd438ccc3f7c0f92bf1fe62c0195
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ez/eztrace/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ez/eztrace/package.nix b/pkgs/by-name/ez/eztrace/package.nix
-index a541c3b85792..8ccebfc8396c 100644
---- a/pkgs/by-name/ez/eztrace/package.nix
-+++ b/pkgs/by-name/ez/eztrace/package.nix
-@@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Tool that aims at generating automatically execution trace from HPC programs";
-+    homepage = "https://eztrace.gitlab.io/eztrace/index.html";
-     license = lib.licenses.cecill-b;
-     maintainers = [ lib.maintainers.xokdvium ];
-     mainProgram = "eztrace";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index c0509b832fd3..ba4a5bbf420e 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4342,8 +4342,8 @@ let
+         mktplcRef = {
+           name = "night-owl";
+           publisher = "sdras";
+-          version = "2.0.1";
+-          hash = "sha256-AqfcVV9GYZ+GLgusXfij9z4WzrU9cCHp3sdZb0i6HzE=";
++          version = "2.1.1";
++          hash = "sha256-mTvnUw/018p/1lJTje9rZ1JJXq4NiaI0d4UnRthnZtg=";
+         };
+         meta = {
+           changelog = "https://github.com/sdras/night-owl-vscode-theme/blob/main/CHANGELOG.md#${

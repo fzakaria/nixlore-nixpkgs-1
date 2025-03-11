@@ -1,15 +1,30 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split zfs-import-* services into import and key load
-Date: Tue, 11 Mar 2025 06:31:23 +0000
-Message-ID: <388354.c2712824213@nixpkgs.nixlore.dev>
-In-Reply-To: <388354@nixpkgs.nixlore.dev>
-References: <388354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amazing-marvin: init at 1.66.2
+Date: Tue, 11 Mar 2025 06:41:05 +0000
+Message-ID: <388330.rc1988504420@nixpkgs.nixlore.dev>
+In-Reply-To: <388330.patch.4352a05bb32e@nixpkgs.nixlore.dev>
+References: <388330@nixpkgs.nixlore.dev> <388330.patch.4352a05bb32e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388354#issuecomment-2712824213
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388330#discussion_r1988504420
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I forgot to even mention that if the goal is just TPM2 unlocking, then systemd-credentials with TPM2 binding is a great option I'd like to better integrate with NixOS's ZFS module.
+> diff --git a/pkgs/by-name/am/amazing-marvin/package.nix b/pkgs/by-name/am/amazing-marvin/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +let
+> +  pname = "amazing-marvin";
+> +  version = "1.66.2";
+> +
+> +  src = fetchurl {
+> +    url = "https://amazingmarvin.s3.amazonaws.com/Marvin-${version}.AppImage";
+> +    sha256 = "sha256-T3tkLLZPLhb6NdOwr2xBVJAqDOPvkFhzxPIJJEQ7cyY=";
+
+```suggestion
+    hash = "sha256-T3tkLLZPLhb6NdOwr2xBVJAqDOPvkFhzxPIJJEQ7cyY=";
+```
+- #325892

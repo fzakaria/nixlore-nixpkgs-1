@@ -1,13 +1,13 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cewl: 5.5.2 -> 6.2.1
-Date: Tue, 11 Mar 2025 02:41:46 +0000
-Message-ID: <388868.c2712364703@nixpkgs.nixlore.dev>
-In-Reply-To: <388868@nixpkgs.nixlore.dev>
-References: <388868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: disable auto-signing (on darwin)
+Date: Tue, 11 Mar 2025 02:46:29 +0000
+Message-ID: <388871.c2712371957@nixpkgs.nixlore.dev>
+In-Reply-To: <388871@nixpkgs.nixlore.dev>
+References: <388871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388868#issuecomment-2712364703
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388871#issuecomment-2712371957
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 388868`
+Command: `nixpkgs-review pr 388871`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- cewl
+- podman-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop

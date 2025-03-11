@@ -1,55 +1,33 @@
-From: "Sergei Zimmerman" <xokdvium@proton.me>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] eztrace: fix reported version and use versionCheckHook
-Date: Tue, 11 Mar 2025 00:12:18 +0000
-Message-ID: <388855.patch.6a640f04c995@nixpkgs.nixlore.dev>
-In-Reply-To: <388855@nixpkgs.nixlore.dev>
-References: <388855@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] vscode-extensions.sswg.swift-lang: 1.10.4 -> 1.12.0
+Date: Tue, 11 Mar 2025 00:12:19 +0000
+Message-ID: <388854.patch.70490225e082@nixpkgs.nixlore.dev>
+In-Reply-To: <388854@nixpkgs.nixlore.dev>
+References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388855/commits/6a640f04c995c31ab2425700516a1731357a83f5
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/70490225e0820186e36abb9417b72ef1a65bda73
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream seemingly forgot to bump their patch version
-for 2.1.1 and do a gitlab release as well.
-
-Use `versionCheckHook` as a smoke test for
-installation completeness.
 ---
- pkgs/by-name/ez/eztrace/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ez/eztrace/package.nix b/pkgs/by-name/ez/eztrace/package.nix
-index 9b95c11d6737..a55d917bfde2 100644
---- a/pkgs/by-name/ez/eztrace/package.nix
-+++ b/pkgs/by-name/ez/eztrace/package.nix
-@@ -9,6 +9,7 @@
-   libbfd,
-   libopcodes,
-   otf2,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -43,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
-                      "find_program(OTF2_CONFIG "${lib.getExe' otf2 "otf2-config"}" REQUIRED)" \
-       --replace-fail "find_program(OTF2_PRINT otf2-print REQUIRED)" \
-                      "find_program(OTF2_PRINT "${lib.getExe' otf2 "otf2-print"}" REQUIRED)"
-+    # 2.1.1 incorrectly reports 2.1.0. TODO: Remove after next release
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "2.1.0" "${finalAttrs.version}"
-     patchShebangs test
-   '';
- 
-@@ -76,6 +80,9 @@ stdenv.mkDerivation (finalAttrs: {
-     moveToOutput bin/eztrace_create_plugin "$dev"
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   meta = {
-     description = "Tool that aims at generating automatically execution trace from HPC programs";
-     homepage = "https://eztrace.gitlab.io/eztrace/index.html";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 91cb13141ef1..979550a5f9e5 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4573,8 +4573,8 @@ let
+         mktplcRef = {
+           name = "swift-lang";
+           publisher = "sswg";
+-          version = "1.10.4";
+-          hash = "sha256-5NrWBuaNdDNF0ON0HUwdwPFsRO3Hfe0UW4AooJbjiA0=";
++          version = "1.12.0";
++          hash = "sha256-Dzf8mJCDWT2pHPJcTywEqnki8aVsMO92+wLQ4fjHzb8=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/sswg.swift-lang/changelog";

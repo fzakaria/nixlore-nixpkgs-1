@@ -1,17 +1,15 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedimint: 0.5.0 -> 0.5.1
-Date: Tue, 11 Mar 2025 02:24:09 +0000
-Message-ID: <388837.r2672567412@nixpkgs.nixlore.dev>
-In-Reply-To: <388837@nixpkgs.nixlore.dev>
-References: <388837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 1.16.2 -> 1.17.1
+Date: Tue, 11 Mar 2025 02:25:30 +0000
+Message-ID: <388848.c2712337945@nixpkgs.nixlore.dev>
+In-Reply-To: <388848@nixpkgs.nixlore.dev>
+References: <388848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388837#pullrequestreview-2672567412
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388848#issuecomment-2712337945
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dpc <dpc@users.noreply.github.com>
+OK I know what's going on. It has nothing to do with this version bump. I will send a fix in a second.

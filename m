@@ -1,29 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "happenslol" <happenslol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Tue, 11 Mar 2025 13:13:42 +0000
-Message-ID: <382551.rc1989246492@nixpkgs.nixlore.dev>
-In-Reply-To: <382551.patch.1e95f5e24c70@nixpkgs.nixlore.dev>
-References: <382551@nixpkgs.nixlore.dev> <382551.patch.1e95f5e24c70@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vesktop
+Date: Tue, 11 Mar 2025 13:48:30 +0000
+Message-ID: <382379.c2714364468@nixpkgs.nixlore.dev>
+In-Reply-To: <382379@nixpkgs.nixlore.dev>
+References: <382379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#discussion_r1989246492
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382379#issuecomment-2714364468
+X-GitHub-Login: happenslol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textual-textarea/default.nix b/pkgs/development/python-modules/textual-textarea/default.nix
-> @@ -1,21 +1,27 @@
-> [...]
->  
->  buildPythonPackage rec {
->    pname = "textual-textarea";
->    version = "0.15.0";
->    pyproject = true;
->  
-> -  disabled = pythonOlder "3.8";
-> +  disabled = pythonOlder "3.9";
+> I recently began hitting this, ZFS user as well. I get this without overriding any derivation argument. Is there a workaround, or does this simply mean that using packages that rely on pnpm is not possible, and finding alternatives is necessary?
+> 
+> Edit: So, as a very stupid solution, I ran a quick loop to attempt rebuilding again and again after waiting 10 seconds (not sure if the wait is actually necessary). Eventually, after a couple of minutes, the build succeeded. It looks like this is a behavior that is not 100% of the time.
 
-```suggestion
-```
-I would just get rid of this honestly.
+When I ran into this, the solution that worked short term was putting `/tmp` on a `tmpfs`. Basically `mount -t tmpfs -o size=20Gi tmp /tmp` and then the build should work normally since it's now in ram.

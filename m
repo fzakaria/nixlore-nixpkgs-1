@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-color-output: init at 2.5.1
-Date: Tue, 11 Mar 2025 16:54:37 +0000
-Message-ID: <384824.rc1989748398@nixpkgs.nixlore.dev>
-In-Reply-To: <384824.rc1989302041@nixpkgs.nixlore.dev>
-References: <384824@nixpkgs.nixlore.dev> <384824.rc1989302041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Attempt to fix nsight.
+Date: Tue, 11 Mar 2025 16:58:26 +0000
+Message-ID: <384560.c2715079548@nixpkgs.nixlore.dev>
+In-Reply-To: <384560@nixpkgs.nixlore.dev>
+References: <384560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384824#discussion_r1989748398
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384560#issuecomment-2715079548
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docker-color-output/package.nix b/pkgs/by-name/do/docker-color-output/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    owner = "devemio";
-> +    repo = pname;
-> +    rev = "${version}";
-> +    hash = "sha256-rnCZ+6t6iOiLBynp1EPshO+/otAdtu8yy1FqFkYB07w=";
-> +  };
-> +
-> +  vendorHash = null;
-> +
-
-I know that this is the case for `buildPython{Application,Package}` ones.
-Maybe ask on the Go matrix room.
+Hi! Amazing, thank you, and sorry for dropping the ball review-wise, it's been hectic. We'll have to run a broader testsuite for the cuda version bump (and check if there are any other PRs open proposing the same change). We also need to reformat the commit messages as per https://github.com/NixOS/nixpkgs/blob/5ab5ab8a5ed098222fa2d8284ad692bdc6617090/CONTRIBUTING.md. E.g. for the cudaPackages bump: https://github.com/NixOS/nixpkgs/commit/1620cc6e9ad6672ebaf2201cbde7a90152ebbef7

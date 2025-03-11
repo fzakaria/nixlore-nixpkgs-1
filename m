@@ -1,45 +1,65 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gcc: remove .la files
-Date: Tue, 11 Mar 2025 15:47:29 +0000
-Message-ID: <389009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gcc: remove .la files
+Date: Tue, 11 Mar 2025 15:47:30 +0000
+Message-ID: <389009.patch.2b21c29f9a55@nixpkgs.nixlore.dev>
+In-Reply-To: <389009@nixpkgs.nixlore.dev>
+References: <389009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389009/commits/2b21c29f9a5520c5989204374c43c25be90fecc7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gcc/common/builder.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389009
-base-commit: 7356db3c2099ab291985188793d5ea0533f02f0f
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+index 47b3ed1d3adc..4900af162adf 100644
+--- a/pkgs/development/compilers/gcc/common/builder.nix
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -278,7 +278,6 @@ originalAttrs:
+       targetLibDir="''${targetConfig+$targetConfig/}lib"
+ 
+       moveToOutput "$targetLibDir/lib*.so*" "''${!outputLib}"
+-      moveToOutput "$targetLibDir/lib*.la"  "''${!outputLib}"
+       moveToOutput "$targetLibDir/lib*.dylib" "''${!outputLib}"
+       moveToOutput "$targetLibDir/lib*.dll.a" "''${!outputLib}"
+       moveToOutput "$targetLibDir/lib*.dll" "''${!outputLib}"
+@@ -288,19 +287,18 @@ originalAttrs:
+           moveToOutput "$targetLibDir/lib*.a" "''${!outputLib}"
+       fi
+ 
+-      for i in "''${!outputLib}"/$targetLibDir/*.{la,py}; do
++      for i in "''${!outputLib}"/$targetLibDir/*.py; do
+           substituteInPlace "$i" --replace "$out" "''${!outputLib}"
+       done
+ 
+       # Multilib and cross can't exist at the same time, so just use lib64 here
+       if [ -n "$enableMultilib" ]; then
+           moveToOutput "lib64/lib*.so*" "''${!outputLib}"
+-          moveToOutput "lib64/lib*.la"  "''${!outputLib}"
+           moveToOutput "lib64/lib*.dylib" "''${!outputLib}"
+           moveToOutput "lib64/lib*.dll.a" "''${!outputLib}"
+           moveToOutput "lib64/lib*.dll" "''${!outputLib}"
+ 
+-          for i in "''${!outputLib}"/lib64/*.{la,py}; do
++          for i in "''${!outputLib}"/lib64/*.py; do
+               substituteInPlace "$i" --replace "$out" "''${!outputLib}"
+           done
+       fi
+@@ -313,6 +311,12 @@ originalAttrs:
+       # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
+       rm -rf $out/bin/gccbug
+ 
++      # Remove .la files, they're not adjusted for the makeCompatibilitySymlink magic,
++      # which confuses libtool and leads to weird linking errors.
++      # Removing the files just makes libtool link .so files directly, which is usually
++      # what we want anyway.
++      find $out -name '*.la' -delete
++
+       if type "install_name_tool"; then
+           for i in "''${!outputLib}"/lib/*.*.dylib "''${!outputLib}"/lib/*.so.[0-9]; do
+               install_name_tool -id "$i" "$i" || true

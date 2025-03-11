@@ -1,15 +1,18 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tiptapy: init at 0.20.0
-Date: Tue, 11 Mar 2025 08:22:19 +0000
-Message-ID: <388727.merged.1741681339@nixpkgs.nixlore.dev>
-In-Reply-To: <388727@nixpkgs.nixlore.dev>
-References: <388727@nixpkgs.nixlore.dev>
+Subject: <https://search.nixos.org/options> does not show related packages
+Date: Tue, 11 Mar 2025 08:23:51 +0000
+Message-ID: <388922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388727
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388922
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5886d0481bd5bf7acc8508debf0ac9fbd51ada92.
+https://github.com/NixOS/nixpkgs/blob/52e3095f6d812b91b22fb7ad0bfc1ab416453634/nixos/modules/services/x11/xserver.nix#L314
+
+I suggest that the `services.xserver.videoDrivers` option’s documentation say from where these driver names are to be chosen. For example, [it seems I ought to use a driver named “i915g”](https://github.com/NixOS/nixpkgs/issues/388300#issuecomment-2713116111), but I have no idea whether that means I ought to put `"i915g"` in this option or whether that will mess things up.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388922

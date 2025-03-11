@@ -1,27 +1,23 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Morxemplum" <Morxemplum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
-Date: Tue, 11 Mar 2025 10:22:32 +0000
-Message-ID: <380249.c2713545562@nixpkgs.nixlore.dev>
-In-Reply-To: <380249@nixpkgs.nixlore.dev>
-References: <380249@nixpkgs.nixlore.dev>
+Subject: Re: mcpelauncher-qt: Cant play multiplayer world and the audio is not working
+Date: Tue, 11 Mar 2025 22:41:33 +0000
+Message-ID: <380493.c2715862721@nixpkgs.nixlore.dev>
+In-Reply-To: <380493@nixpkgs.nixlore.dev>
+References: <380493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2713545562
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380493#issuecomment-2715862721
+X-GitHub-Login: Morxemplum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elikoga 
-> I am not quite sure wether `cc-by-40 # geocities` is correct as the license for maxminds geo db
+So from what I'm reading from the logs, it seems like there's something happening with the web sockets that are forcing them to close the connection.
 
-IANAL, but the README of https://github.com/GitSquared/node-geolite2-redist says:
-> The databases themselves are provided by MaxMind under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-> 
-> For the library, see [LICENSE](https://github.com/GitSquared/node-geolite2-redist/blob/master/LICENSE).
+<s>Seeing as the [flatpak](https://flathub.org/apps/io.mrarm.mcpelauncher) has *already* been updated to use 1.2.0, that probably means the error you're experiencing with the Nix package is the bug that was found in 1.1.2 and has been fixed in 1.2.0; you've said that you don't experience this problem with the flatpak.
 
-They, however, also list limitations and have a full EULA: https://www.maxmind.com/en/geolite2/eula
-Point 3 states:
-> Subject to the terms and conditions of this Agreement, to the extent the Services contain any copyrightable elements those copyrightable elements are governed by the Creative Commons License.
+With this deduction, and the pull request updating mcpelauncher 1.2.0 being merged, I'd consider this issue FIXED.
 
-Not sure what to make of this, if someone is more familiar with this I'd appreciate the help
+Unless this issue can be reproduced in the updated Nixpkg, this issue can be closed.</s>
+
+(Update: I can't read)

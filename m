@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/opendkim: Add selector in multi domain
-Date: Tue, 11 Mar 2025 15:59:00 +0000
-Message-ID: <381432.rc1989631955@nixpkgs.nixlore.dev>
-In-Reply-To: <381432.patch.a36cde347ce9@nixpkgs.nixlore.dev>
-References: <381432@nixpkgs.nixlore.dev> <381432.patch.a36cde347ce9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] element-{web,desktop}: 1.11.91 -> 1.11.95
+Date: Tue, 11 Mar 2025 17:09:27 +0000
+Message-ID: <381196.c2715108427@nixpkgs.nixlore.dev>
+In-Reply-To: <381196@nixpkgs.nixlore.dev>
+References: <381196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381432#discussion_r1989631955
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381196#issuecomment-2715108427
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
-> @@ -133,16 +207,51 @@ in
-> [...]
-> +              lib.mapAttrsToList (domain: conf: ''
-> +                mkdir -p "${cfg.keyPath}/${domain}"
-> +                if ! test -f ${domain}/${conf.selector}.private; then
-> +                  ${pkgs.opendkim}/bin/opendkim-genkey -b ${toString cfg.keySize} -s ${conf.selector} -d ${domain} -D "${cfg.keyPath}/${domain}"
-> +                  echo "Generated OpenDKIM key for ${domain}! Please update your DNS settings:\n"
-> +                  echo "-------------------------------------------------------------"
-> +                  cat ${domain}/${conf.selector}.txt
-> +                  echo "-------------------------------------------------------------"
-
-```suggestion
-                  cat ${domain}/${conf.selector}.txt
-```
+element-desktop [v1.11.95](https://github.com/element-hq/element-desktop/releases/tag/v1.11.95) is out.

@@ -1,27 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts: add maintainer activity script
-Date: Tue, 11 Mar 2025 22:57:34 +0000
-Message-ID: <389099.rc1990237513@nixpkgs.nixlore.dev>
-In-Reply-To: <389099.patch.b6e9aad23686@nixpkgs.nixlore.dev>
-References: <389099@nixpkgs.nixlore.dev> <389099.patch.b6e9aad23686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL: replace SDL with SDL_compat
+Date: Tue, 11 Mar 2025 22:58:25 +0000
+Message-ID: <389106.c2715885760@nixpkgs.nixlore.dev>
+In-Reply-To: <389106@nixpkgs.nixlore.dev>
+References: <389106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389099#discussion_r1990237513
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389106#issuecomment-2715885760
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/inactive-maintainers/get-maintainer-activity.mjs b/maintainers/scripts/inactive-maintainers/get-maintainer-activity.mjs
-> @@ -0,0 +1,104 @@
-> [...]
-> +async function getCommitActivity(githubUsername) {
-> +    try {
-> +        return await $`gh api "repos/NixOS/nixpkgs/commits?author=${githubUsername}&per_page=1"\
-> +            --jq ".[] | { "date": .commit.author.date, "url": .html_url }"`.then(value => parse(value.stdout));
-> +    } catch (error) {
-> +        return null;
-> +    }
-> +}
+> I opened #386495 some time ago; it makes SDL_compat use SDL3 under the hood. If we are going to do mass migration then maybe we should merge it first to avoid doing it twice. It may be a bit more risky since sdl2-compat is newer, but I know that Arch Linux already uses this setup so it probably works reasonably well.
 
-Theses 3 functions are quite similar, any way to factor the redundant logic?
+This is a good point, but i'd like to break only one thing at a time if possible. But happy to hear other opinions.

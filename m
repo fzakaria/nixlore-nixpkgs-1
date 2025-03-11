@@ -1,26 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tparted: init at 2025-01-24
-Date: Tue, 11 Mar 2025 04:47:06 +0000
-Message-ID: <379607.c2712613755@nixpkgs.nixlore.dev>
-In-Reply-To: <379607@nixpkgs.nixlore.dev>
-References: <379607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ilia: init at 3.1
+Date: Tue, 11 Mar 2025 06:53:15 +0000
+Message-ID: <380024.rc1988518191@nixpkgs.nixlore.dev>
+In-Reply-To: <380024.patch.e86827c89f44@nixpkgs.nixlore.dev>
+References: <380024@nixpkgs.nixlore.dev> <380024.patch.e86827c89f44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379607#issuecomment-2712613755
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380024#discussion_r1988518191
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/il/ilia/package.nix b/pkgs/by-name/il/ilia/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    libgee
+> +    ninja
+> +    gtk-layer-shell
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/share $out/share/glib-2.0/schemas
+> +    cp src/ilia $out/share
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379607`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tparted
+Can you use `install` directly?

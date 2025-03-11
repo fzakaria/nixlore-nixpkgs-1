@@ -1,32 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: 0.7.3 -> 0.8.2
-Date: Tue, 11 Mar 2025 18:57:05 +0000
-Message-ID: <388999.c2715411922@nixpkgs.nixlore.dev>
-In-Reply-To: <388999@nixpkgs.nixlore.dev>
-References: <388999@nixpkgs.nixlore.dev>
+Subject: Re: nixos/caddy: Secure admin API
+Date: Tue, 11 Mar 2025 18:57:21 +0000
+Message-ID: <389016.c2715412468@nixpkgs.nixlore.dev>
+In-Reply-To: <389016@nixpkgs.nixlore.dev>
+References: <389016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388999#issuecomment-2715411922
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389016#issuecomment-2715412468
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+then defaulting it to localhost:2019?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388999`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
-- nixpkgs-manual
+and add an assertion on admin != "off" && enableReload

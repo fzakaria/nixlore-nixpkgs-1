@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
-Date: Tue, 11 Mar 2025 08:06:00 +0000
-Message-ID: <387642.rc1988637552@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 08:06:32 +0000
+Message-ID: <387642.rc1988638323@nixpkgs.nixlore.dev>
 In-Reply-To: <387642.rc1988570953@nixpkgs.nixlore.dev>
 References: <387642@nixpkgs.nixlore.dev> <387642.rc1988570953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1988637552
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1988638323
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +-#define CONFIG_MODULE_DIR MODULEDIR"/settings"
 > ++#define CONFIG_MODULE_DIR "/run/current-system/sw/lib/dovecot/modules/settings"
 
-Is there a public link to the mailing list post? Perhaps it would be nice to add a comment in the nix file to revisit this from time to time?
+> Fair enough, but that doesn't mean this is better than the previous iteration :D
+
+The patch is greatly simplified.

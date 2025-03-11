@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah-unwrapped: 1.39.1 -> 1.39.2
-Date: Tue, 11 Mar 2025 18:42:03 +0000
-Message-ID: <389045.patch.d899eed1f6b7@nixpkgs.nixlore.dev>
-In-Reply-To: <389045@nixpkgs.nixlore.dev>
-References: <389045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.18.1 -> 0.18.2
+Date: Tue, 11 Mar 2025 18:42:40 +0000
+Message-ID: <388960.c2715380639@nixpkgs.nixlore.dev>
+In-Reply-To: <388960@nixpkgs.nixlore.dev>
+References: <388960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389045/commits/d899eed1f6b79993843e4056b7c3a68db99dcb77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388960#issuecomment-2715380639
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buildah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index 468f419f93c7..59fdbc570dc2 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -18,13 +18,13 @@
- 
- buildGoModule rec {
-   pname = "buildah";
--  version = "1.39.1";
-+  version = "1.39.2";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "buildah";
-     rev = "v${version}";
--    hash = "sha256-/ECkB9IxNClHic1wuR1auymOLmH7YjyUWazqSXPHk6o=";
-+    hash = "sha256-OmDchq0ngdDbgDUyrz/jRwrCI1FJNKeq7ZLMOK4B+z0=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388960`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gotosocial
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gotosocial
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gotosocial
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gotosocial

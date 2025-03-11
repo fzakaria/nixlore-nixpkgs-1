@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrobox-tui: 0.1.0 -> 0.2.0
-Date: Tue, 11 Mar 2025 18:30:41 +0000
-Message-ID: <388996.merged.1741717841@nixpkgs.nixlore.dev>
-In-Reply-To: <388996@nixpkgs.nixlore.dev>
-References: <388996@nixpkgs.nixlore.dev>
+Subject: Re: nixos/caddy: Secure admin API
+Date: Tue, 11 Mar 2025 18:30:57 +0000
+Message-ID: <389016.c2715347384@nixpkgs.nixlore.dev>
+In-Reply-To: <389016@nixpkgs.nixlore.dev>
+References: <389016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388996
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389016#issuecomment-2715347384
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 041b09442cbd5e89b2abb02cee56ba9e10e97dc3.
+Assigning to the maintainers of the package for discussions

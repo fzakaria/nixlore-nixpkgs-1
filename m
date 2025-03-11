@@ -1,49 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.rtree: 1.3.0 -> 1.4.0
-Date: Tue, 11 Mar 2025 10:33:38 +0000
-Message-ID: <388949.patch.8b29f74548da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.rtree: raise minimal python version to 3.9
+Date: Tue, 11 Mar 2025 10:33:39 +0000
+Message-ID: <388949.patch.bc7a33189ed8@nixpkgs.nixlore.dev>
 In-Reply-To: <388949@nixpkgs.nixlore.dev>
 References: <388949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388949/commits/8b29f74548da2aea057bbd02d9f9ed03a3e105a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388949/commits/bc7a33189ed8a73a7049e1d837f2d23c42cc1277
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- pkgs/development/python-modules/rtree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/rtree/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/rtree/default.nix b/pkgs/development/python-modules/rtree/default.nix
-index 87f14d64a84c..71637985b810 100644
+index 71637985b810..a30e420c0589 100644
 --- a/pkgs/development/python-modules/rtree/default.nix
 +++ b/pkgs/development/python-modules/rtree/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "rtree";
--  version = "1.3.0";
-+  version = "1.4.0";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   version = "1.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Toblerity";
-     repo = "rtree";
-     tag = version;
--    hash = "sha256-yuSPRb8SRz+FRmwFCKDx+gtp9IWaneQ84jDuZP7TX0A=";
-+    hash = "sha256-swFvo57EUy69OInJNQzOzhjmfEIGL0aJSvYhzcmSzSs=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
-   postPatch = ''
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "R-Tree spatial index for Python GIS";
-     homepage = "https://github.com/Toblerity/rtree";
--    changelog = "https://github.com/Toblerity/rtree/blob/${version}/CHANGES.rst";
-+    changelog = "https://github.com/Toblerity/rtree/blob/${src.tag}/CHANGES.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; teams.geospatial.members ++ [ bgamari ];
-   };
+   src = fetchFromGitHub {
+     owner = "Toblerity";

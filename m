@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] postgresql: provide PL/Perl, PL/Python and PL/Tcl as packages
-Date: Tue, 11 Mar 2025 11:38:45 +0000
-Message-ID: <385859.rc1989048637@nixpkgs.nixlore.dev>
-In-Reply-To: <385859.patch.527713c1dbac@nixpkgs.nixlore.dev>
-References: <385859@nixpkgs.nixlore.dev> <385859.patch.527713c1dbac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
+Date: Tue, 11 Mar 2025 14:37:03 +0000
+Message-ID: <385706.rc1989439409@nixpkgs.nixlore.dev>
+In-Reply-To: <385706.rc1988894493@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev> <385706.rc1988894493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859#discussion_r1989048637
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r1989439409
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -242,16 +264,20 @@ let
+> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+> @@ -65,10 +66,22 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +          # flags will remove unused sections from all shared libraries and binaries - including
-> +          # those paths. This avoids a lot of circular dependency problems with different outputs,
-> +          # and allows splitting them cleanly.
-> +          CFLAGS =
-> +            "-fdata-sections -ffunction-sections"
-> +            + (if stdenv'.cc.isClang then " -flto" else " -fmerge-constants -Wl,--gc-sections");
-> +        }
-> +        // lib.optionalAttrs perlSupport { PERL = lib.getExe perl; }
+> +      # CMake runs a check to see if the compiler works.
+> +      # This includes including headers which requires a libc.
+> +      # Skip these checks because a libc cannot be used when one doesn't exist.
+> +      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
+> +      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
+> +    ];
+> +
+> +  NIX_CFLAGS_COMPILE = lib.optionalString isFullBuild "-Wno-unused-command-line-argument";
 
-Do we still need the `perl` in `buildInputs` then?
+I believe LLVM libc already has that flag set.

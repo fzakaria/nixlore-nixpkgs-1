@@ -1,15 +1,15 @@
-From: "mreineck" <mreineck@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
-Date: Tue, 11 Mar 2025 17:56:10 +0000
-Message-ID: <388941.c2715228985@nixpkgs.nixlore.dev>
-In-Reply-To: <388941@nixpkgs.nixlore.dev>
-References: <388941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.54.5 -> 0.55.1
+Date: Tue, 11 Mar 2025 17:56:34 +0000
+Message-ID: <388824.c2715229853@nixpkgs.nixlore.dev>
+In-Reply-To: <388824@nixpkgs.nixlore.dev>
+References: <388824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#issuecomment-2715228985
-X-GitHub-Login: mreineck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388824#issuecomment-2715229853
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, it seems that this is not  a `long double` issue ... is it possible by any chance that `ptrdiff_t` is not equivalent to `int64_t` on Darwin?
+(`staging-next` got merged to `master` now)

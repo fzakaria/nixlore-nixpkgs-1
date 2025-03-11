@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: use new completions
-Date: Tue, 11 Mar 2025 06:38:32 +0000
-Message-ID: <388788.r2673020691@nixpkgs.nixlore.dev>
-In-Reply-To: <388788@nixpkgs.nixlore.dev>
-References: <388788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: add missing dependencies
+Date: Tue, 11 Mar 2025 06:40:05 +0000
+Message-ID: <388678.rc1988503000@nixpkgs.nixlore.dev>
+In-Reply-To: <388678.rc1988489230@nixpkgs.nixlore.dev>
+References: <388678@nixpkgs.nixlore.dev> <388678.rc1988489230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388788#pullrequestreview-2673020691
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388678#discussion_r1988503000
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we can take the opportunity to fix the missing phase hooks in here too ? WDYT?
+> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+> @@ -38,15 +48,20 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    nativeBuildInputs = [
+> +    flex
+> +    bison
+>      perl
+>      pkg-config
+> -  ];
+> +  ] ++ lib.optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isDarwin) rpcsvc-proto;
+
+Fixed!

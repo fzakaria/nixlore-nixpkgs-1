@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] vscode-extensions.matangover.mypy: 0.2.3 -> 0.4.1
-Date: Tue, 11 Mar 2025 00:11:48 +0000
-Message-ID: <388854.patch.1b18c9c15f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] vscode-extensions.maximedenes.vscoq: 0.3.8 -> 2.2.5
+Date: Tue, 11 Mar 2025 00:11:49 +0000
+Message-ID: <388854.patch.46d41ddbe52f@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/1b18c9c15f80e2c4aea15d18069248c1139d7fb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/46d41ddbe52fbd0ba2dd5e8bd1bc5362ef0ae683
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 335c6279e172..8b15da4dfdda 100644
+index 8b15da4dfdda..ec882167f498 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3138,8 +3138,8 @@ let
+@@ -3198,8 +3198,8 @@ let
          mktplcRef = {
-           name = "mypy";
-           publisher = "matangover";
--          version = "0.2.3";
--          hash = "sha256-m/8j89M340fiMF7Mi7FT2+Xag3fbMGWf8Gt9T8hLdmo=";
-+          version = "0.4.1";
-+          hash = "sha256-hCgOclEnjhWTLMZPXJkoxgFN4pqZ1MKTzmRtjeHbLeU=";
+           publisher = "maximedenes";
+           name = "vscoq";
+-          version = "0.3.8";
+-          hash = "sha256-0FX5KBsvUmI+JMGBnaI3kJmmD+Y6XFl7LRHU0ADbHos=";
++          version = "2.2.5";
++          hash = "sha256-ctaeTgdK1JijSI3YD54iWEBNVrbaad408wD43fH78h4=";
          };
-         meta.license = lib.licenses.mit;
-       };
+         meta = {
+           description = "VsCoq is an extension for Visual Studio Code (VS Code) and VSCodium with support for the Coq Proof Assistant";

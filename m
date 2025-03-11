@@ -1,28 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
-Date: Tue, 11 Mar 2025 10:59:50 +0000
-Message-ID: <388941.rc1988979991@nixpkgs.nixlore.dev>
-In-Reply-To: <388941.rc1988881979@nixpkgs.nixlore.dev>
-References: <388941@nixpkgs.nixlore.dev> <388941.rc1988881979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyme: add shell completion and manpages
+Date: Tue, 11 Mar 2025 11:00:07 +0000
+Message-ID: <388921.c2713689623@nixpkgs.nixlore.dev>
+In-Reply-To: <388921@nixpkgs.nixlore.dev>
+References: <388921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#discussion_r1988979991
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388921#issuecomment-2713689623
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
-> @@ -21,19 +26,34 @@ buildPythonPackage rec {
-> [...]
-> +  postInstall = ''
-> +    mkdir -p $out/include
-> +    cp -r ${src}/src/ducc0 $out/include
-> +  '';
-> +
->    DUCC0_OPTIMIZATION = "portable-strip";
->  
->    meta = with lib; {
+## `nixpkgs-review` result
 
-Sorry, let me explain.
-The `with` pattern is generally discouraged. Use `lib.licenses` and `lib.maintainers` explicitly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388921`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cyme
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cyme

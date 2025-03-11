@@ -1,15 +1,17 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs, (emacs30-nox): emacsPackages no longer visible(?) to emacs
-Date: Tue, 11 Mar 2025 19:12:54 +0000
-Message-ID: <388829.c2715445690@nixpkgs.nixlore.dev>
-In-Reply-To: <388829@nixpkgs.nixlore.dev>
-References: <388829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustlings: add gcc to PATH
+Date: Tue, 11 Mar 2025 19:13:14 +0000
+Message-ID: <389021.r2675842491@nixpkgs.nixlore.dev>
+In-Reply-To: <389021@nixpkgs.nixlore.dev>
+References: <389021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2715445690
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389021#pullrequestreview-2675842491
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wow stdenv bug, that's scary. thanks for your efforts! :)
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

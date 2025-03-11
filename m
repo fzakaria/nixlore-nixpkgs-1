@@ -1,27 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shen-sbcl: 3.0.3 -> 39.1
-Date: Tue, 11 Mar 2025 01:49:26 +0000
-Message-ID: <380807.rc1988240233@nixpkgs.nixlore.dev>
-In-Reply-To: <380807.patch.8eb346672070@nixpkgs.nixlore.dev>
-References: <380807@nixpkgs.nixlore.dev> <380807.patch.8eb346672070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_pam_ldapd: 0.9.12 -> 0.9.13
+Date: Tue, 11 Mar 2025 08:49:55 +0000
+Message-ID: <380770.merged.1741682995@nixpkgs.nixlore.dev>
+In-Reply-To: <380770@nixpkgs.nixlore.dev>
+References: <380770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380807#discussion_r1988240233
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380770
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shen-sbcl/package.nix b/pkgs/by-name/sh/shen-sbcl/package.nix
-> @@ -1,43 +1,40 @@
-> [...]
-> +  version = "39.1";
-> +  nativeBuildInputs = [ sbcl ];
-> +  src = fetchzip {
-> +    url = "https://www.shenlanguage.org/Download/S${finalAttrs.version}.zip";
-> +    hash = "sha256-reN9avgYGYCMiA5BeHLhRK51liKF2ctqIgxf+4IWjVY=";
->    };
-> +  dontStrip = true; # necessary to prevent runtime errors with sbcl
-> +  buildPhase = ''
-
-Nit: Multi-line attributes are usually separated by empty lines
+Merged into master as fc249cabb8d50a7e992b60305ffc52ff3a9d9e60.

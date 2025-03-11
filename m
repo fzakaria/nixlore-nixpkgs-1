@@ -1,47 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasm-tools: 1.226.0 -> 1.227.1
-Date: Tue, 11 Mar 2025 05:05:21 +0000
-Message-ID: <388768.c2712643438@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 05:10:37 +0000
+Message-ID: <388768.merged.1741669837@nixpkgs.nixlore.dev>
 In-Reply-To: <388768@nixpkgs.nixlore.dev>
 References: <388768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388768#issuecomment-2712643438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388768
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388768`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wasm-tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wasm-tools
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wasm-tools
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wasm-tools
+Merged into master as 56f4e06f2a80a31d827c55d083ae4450f637231d.

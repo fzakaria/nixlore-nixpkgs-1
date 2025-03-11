@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.diff-cover: 9.2.3 -> 9.2.4
-Date: Tue, 11 Mar 2025 19:50:04 +0000
-Message-ID: <389032.merged.1741722604@nixpkgs.nixlore.dev>
-In-Reply-To: <389032@nixpkgs.nixlore.dev>
-References: <389032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuget-to-json: fix missing tool packages
+Date: Tue, 11 Mar 2025 19:53:50 +0000
+Message-ID: <388841.r2675953479@nixpkgs.nixlore.dev>
+In-Reply-To: <388841@nixpkgs.nixlore.dev>
+References: <388841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389032
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388841#pullrequestreview-2675953479
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 540a3d5768ce764340e9b084805172b85364a767.
+Approved.
+
+Running a fetchdeps for `rzls` with this change doesn't cause powershell to be removed
+
+Also the passthru update script would have succeeded without manual intervention with this change
+
+Reviewed-by: tris203 <tris203@users.noreply.github.com>

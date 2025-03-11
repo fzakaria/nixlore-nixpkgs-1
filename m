@@ -1,30 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amazing-marvin: init at 1.66.2
-Date: Tue, 11 Mar 2025 06:44:59 +0000
-Message-ID: <388330.rc1988508670@nixpkgs.nixlore.dev>
-In-Reply-To: <388330.patch.4352a05bb32e@nixpkgs.nixlore.dev>
-References: <388330@nixpkgs.nixlore.dev> <388330.patch.4352a05bb32e@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 06:45:05 +0000
+Message-ID: <388330.r2673028204@nixpkgs.nixlore.dev>
+In-Reply-To: <388330@nixpkgs.nixlore.dev>
+References: <388330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388330#discussion_r1988508670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388330#pullrequestreview-2673028204
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amazing-marvin/package.nix b/pkgs/by-name/am/amazing-marvin/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +appimageTools.wrapType2 {
-> +  inherit pname version src;
-> +  extraInstallCommands = ''
-> +    install -m 444 -D ${appimageContents}/marvin.desktop $out/share/applications/marvin.desktop
-> +    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/marvin.png \
-> +      $out/share/icons/hicolor/512x512/apps/marvin.png
-> +    substituteInPlace $out/share/applications/marvin.desktop \
-> +      --replace 'Exec=AppRun' 'Exec=${pname}'
-
-```suggestion
-      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-```
-- #260776
+Changes requested.

@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: 1.50.0 -> 1.50.1
-Date: Tue, 11 Mar 2025 02:52:05 +0000
-Message-ID: <388874.patch.7083f71015de@nixpkgs.nixlore.dev>
-In-Reply-To: <388874@nixpkgs.nixlore.dev>
-References: <388874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: disable auto-signing (on darwin)
+Date: Tue, 11 Mar 2025 02:52:37 +0000
+Message-ID: <388871.c2712382401@nixpkgs.nixlore.dev>
+In-Reply-To: <388871@nixpkgs.nixlore.dev>
+References: <388871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388874/commits/7083f71015de3082e7b52e7318f43b101f4918cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388871#issuecomment-2712382401
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
-index fafde4121d47..a63c8f2b29c9 100644
---- a/pkgs/by-name/bu/buf/package.nix
-+++ b/pkgs/by-name/bu/buf/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "buf";
--  version = "1.50.0";
-+  version = "1.50.1";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "buf";
-     rev = "v${version}";
--    hash = "sha256-XRz6hju80NWi87NgVM/JzRNDIJeJSpZPVVEOoxvQAwc=";
-+    hash = "sha256-n4X8Wgi/5z6fteR+uxr68R3kD7eorMzlAW8jacTZGHg=";
-   };
- 
--  vendorHash = "sha256-7+fHUpYTAy/wBZKq58riNsZ29KnHUG0fWRUYfFhCaOY=";
-+  vendorHash = "sha256-HU4Di8ri2d93EUscCx8/gRiEJdLTcnKUaQ4kesKfZ+w=";
- 
-   patches = [
-     # Skip a test that requires networking to be available to work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388871`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop

@@ -1,27 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tytools: 0.9.8 -> 0.9.9
-Date: Tue, 11 Mar 2025 06:58:42 +0000
-Message-ID: <385393.rc1988526364@nixpkgs.nixlore.dev>
-In-Reply-To: <385393.rc1979266381@nixpkgs.nixlore.dev>
-References: <385393@nixpkgs.nixlore.dev> <385393.rc1979266381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: create music folder with systemd.tmpfiles
+Date: Tue, 11 Mar 2025 07:17:44 +0000
+Message-ID: <385295.r2673128909@nixpkgs.nixlore.dev>
+In-Reply-To: <385295@nixpkgs.nixlore.dev>
+References: <385295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385393#discussion_r1988526364
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385295#pullrequestreview-2673128909
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/tytools/default.nix b/pkgs/development/embedded/tytools/default.nix
-> @@ -5,29 +5,45 @@
-> [...]
-> +    cp bin/Fast/tyuploader $out/bin/
-> +    cp bin/Fast/tycmd $out/bin/
-> +    cp bin/Fast/tycommander $out/bin/
-> +    cp src/tytools/tycommander/tycommander_linux.desktop $out/share/applications/tycommander.desktop
-> +    cp src/tytools/tyuploader/tyuploader_linux.desktop $out/share/applications/tyuploader.desktop
-> +  '';
-> +
->    meta = with lib; {
+Approved.
 
-- #208242
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

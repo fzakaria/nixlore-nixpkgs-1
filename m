@@ -1,17 +1,27 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versatiles: 0.14.5 -> 0.15.2
-Date: Tue, 11 Mar 2025 20:44:20 +0000
-Message-ID: <388512.r2676079891@nixpkgs.nixlore.dev>
-In-Reply-To: <388512@nixpkgs.nixlore.dev>
-References: <388512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imv: add patch for libnsgif
+Date: Tue, 11 Mar 2025 20:45:59 +0000
+Message-ID: <388255.c2715666433@nixpkgs.nixlore.dev>
+In-Reply-To: <388255@nixpkgs.nixlore.dev>
+References: <388255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388512#pullrequestreview-2676079891
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388255#issuecomment-2715666433
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388255`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- imv
+- imv.man

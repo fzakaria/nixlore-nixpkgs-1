@@ -1,15 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.mysql: add galera cluster options
-Date: Tue, 11 Mar 2025 15:25:45 +0000
-Message-ID: <388978.c2714757360@nixpkgs.nixlore.dev>
-In-Reply-To: <388978@nixpkgs.nixlore.dev>
-References: <388978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.0 -> 2.3.1
+Date: Tue, 11 Mar 2025 15:29:50 +0000
+Message-ID: <388821.r2675059294@nixpkgs.nixlore.dev>
+In-Reply-To: <388821@nixpkgs.nixlore.dev>
+References: <388821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388978#issuecomment-2714757360
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388821#pullrequestreview-2675059294
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin you are the maintainer of the mariadb galera cluster tests ... you might wana have a look into it ... before I finalize it :)
+Approved.
+
+Reviewed-by: LostAttractor <LostAttractor@users.noreply.github.com>

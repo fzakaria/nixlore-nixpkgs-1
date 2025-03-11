@@ -1,27 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: 2.2.0-unstable-2025-01-23 -> 2.3.0-rc
-Date: Tue, 11 Mar 2025 19:55:06 +0000
-Message-ID: <385289.c2715546922@nixpkgs.nixlore.dev>
-In-Reply-To: <385289@nixpkgs.nixlore.dev>
-References: <385289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcec: 6.0.2 -> 7.0.0
+Date: Tue, 11 Mar 2025 20:13:11 +0000
+Message-ID: <385262.merged.1741723991@nixpkgs.nixlore.dev>
+In-Reply-To: <385262@nixpkgs.nixlore.dev>
+References: <385262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385289#issuecomment-2715546922
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385262
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 385289`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- orca-slicer
-- orca-slicer.debug
+Merged into master as 0d1f4d4ef7ec46b71e3f574b7130574fa63d6a75.

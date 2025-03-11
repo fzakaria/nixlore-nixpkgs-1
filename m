@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] vscode-extensions.dart-code.dart-code: 3.61.20230324 -> 3.107.20250303
-Date: Tue, 11 Mar 2025 13:11:20 +0000
-Message-ID: <388972.patch.cfeef10e8939@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] vscode-extensions.iliazeus.vscode-ansi: 1.1.6 -> 1.1.7
+Date: Tue, 11 Mar 2025 13:11:21 +0000
+Message-ID: <388972.patch.2148a410f9d7@nixpkgs.nixlore.dev>
 In-Reply-To: <388972@nixpkgs.nixlore.dev>
 References: <388972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388972/commits/cfeef10e8939a051a50ec075229b0d41631007ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388972/commits/2148a410f9d74ab28c004267b86428dbd7416729
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c02e5c1a253e..adcf8c6aacfa 100644
+index adcf8c6aacfa..f5e56a73a612 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1233,8 +1233,8 @@ let
+@@ -2491,8 +2491,8 @@ let
          mktplcRef = {
-           name = "dart-code";
-           publisher = "dart-code";
--          version = "3.61.20230324";
--          hash = "sha256-VVQ32heyzLjM5HdeNAK5PwqB1NsSQ9iQJBwJiJXlu+g=";
-+          version = "3.107.20250303";
-+          hash = "sha256-soeCh6873BzpcSf5RKK2Kmr2wvK1sLKER7mYOIvvsEs=";
+           name = "vscode-ansi";
+           publisher = "iliazeus";
+-          version = "1.1.6";
+-          hash = "sha256-ZPV8zd/GkXOGf6s8fz9ZPmC3i1jO0wFAqV0E67lW0do=";
++          version = "1.1.7";
++          hash = "sha256-3/rsYq+HZgRW2Vd91ZW9rkXWUTUFzG/mCWD0pm++WA4=";
          };
- 
-         meta.license = lib.licenses.mit;
+         meta = {
+           description = "ANSI color styling for text documents";

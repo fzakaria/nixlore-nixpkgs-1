@@ -1,19 +1,27 @@
-From: "zaldnoay" <zaldnoay@users.noreply.github.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frp: support multiple instances
-Date: Tue, 11 Mar 2025 07:42:12 +0000
-Message-ID: <386406.c2713007097@nixpkgs.nixlore.dev>
-In-Reply-To: <386406@nixpkgs.nixlore.dev>
-References: <386406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mochi: init at 1.18.7
+Date: Tue, 11 Mar 2025 07:49:53 +0000
+Message-ID: <386106.rc1988607973@nixpkgs.nixlore.dev>
+In-Reply-To: <386106.rc1988553681@nixpkgs.nixlore.dev>
+References: <386106@nixpkgs.nixlore.dev> <386106.rc1988553681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386406#issuecomment-2713007097
-X-GitHub-Login: zaldnoay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386106#discussion_r1988607973
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems that the release notes 23.11 fails to build because of the renamed options. Any idea how to fix it?
+> diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    changelog = "https://mochi.cards/changelog.html";
+> +    license = lib.licenses.unfree;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    maintainers = with lib.maintainers; [ poopsicles ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +  };
+> +in
+> +if stdenvNoCC.hostPlatform.isDarwin then darwin else darwin
 
-It seems that these codes are need to document breaking changes in the release notes for future Nixos versions? https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md
-
-Also I remember that if there are breaking changes, the test modules also need to be modified and pass these tests. See this: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/frp.nix
+yes sigh, i was testing the hash thing

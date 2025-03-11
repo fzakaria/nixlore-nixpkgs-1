@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Morxemplum" <Morxemplum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2_image: 2.8.4 -> 2.8.5
-Date: Mon, 10 Mar 2025 21:50:24 +0000
-Message-ID: <380306.c2711927404@nixpkgs.nixlore.dev>
-In-Reply-To: <380306@nixpkgs.nixlore.dev>
-References: <380306@nixpkgs.nixlore.dev>
+Subject: Re: mcpelauncher-qt: Cant play multiplayer world and the audio is not working
+Date: Tue, 11 Mar 2025 05:11:31 +0000
+Message-ID: <380493.c2712655930@nixpkgs.nixlore.dev>
+In-Reply-To: <380493@nixpkgs.nixlore.dev>
+References: <380493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380306#issuecomment-2711927404
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380493#issuecomment-2712655930
+X-GitHub-Login: Morxemplum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Could you try to grab some logs somewhere? Also [@Morxemplum](https://github.com/Morxemplum) [@phanirithvij](https://github.com/phanirithvij)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5274
+Hm. Interesting. Perhaps this is the bug that is being referred to with the latest mcpelauncher update?
+
+But yeah if you need to get logs, make sure that you are running the client on the terminal by running the following command
+
+`mcpelauncher-client -dg ~/.local/share/mcpelauncher/versions/1.21.62.01`. Or of course, replace the version number with one you have installed.

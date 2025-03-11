@@ -1,23 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs{28,29}: remove
-Date: Tue, 11 Mar 2025 05:07:51 +0000
-Message-ID: <386593.rc1988401655@nixpkgs.nixlore.dev>
-In-Reply-To: <386593.rc1988104519@nixpkgs.nixlore.dev>
-References: <386593@nixpkgs.nixlore.dev> <386593.rc1988104519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-embassy: init at 0.3.4
+Date: Tue, 11 Mar 2025 06:50:13 +0000
+Message-ID: <386666.r2673044694@nixpkgs.nixlore.dev>
+In-Reply-To: <386666@nixpkgs.nixlore.dev>
+References: <386666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386593#discussion_r1988401655
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386666#pullrequestreview-2673044694
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -412,12 +412,19 @@ mapAliases {
->    elixir_ls = elixir-ls; # Added 2023-03-20
->  
->    # Emacs
-> +  emacs28 = throw "Emacs 28 is removed due to CVEs which are fixed in Emacs 30"; # Added 2025-03-03
->    emacs28-gtk2 = throw "emacs28-gtk2 was removed because GTK2 is EOL; migrate to emacs28{,-gtk3,-nox} or to more recent versions of Emacs."; # Added 2024-09-20
+Approved.
 
-Which part may be confusing?  Would it be better to remove `which are fixed in Emacs 30`?
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

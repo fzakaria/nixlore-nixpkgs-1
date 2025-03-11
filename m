@@ -1,49 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dissect-eventlog: 3.9 -> 3.10
-Date: Tue, 11 Mar 2025 09:25:21 +0000
-Message-ID: <388937.patch.96c1952b1d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <388937@nixpkgs.nixlore.dev>
-References: <388937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.simplekv: fix dependencies
+Date: Tue, 11 Mar 2025 09:31:55 +0000
+Message-ID: <388796.rc1988797702@nixpkgs.nixlore.dev>
+In-Reply-To: <388796.patch.01b6a6d00f7a@nixpkgs.nixlore.dev>
+References: <388796@nixpkgs.nixlore.dev> <388796.patch.01b6a6d00f7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388937/commits/96c1952b1d8a63d871b86ba19241f302f4cc0a6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796#discussion_r1988797702
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/dissect-eventlog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/simplekv/default.nix b/pkgs/development/python-modules/simplekv/default.nix
+> @@ -40,11 +45,28 @@ buildPythonPackage rec {
+>      "test_concurrent_mkdir"
+>    ];
 
-diff --git a/pkgs/development/python-modules/dissect-eventlog/default.nix b/pkgs/development/python-modules/dissect-eventlog/default.nix
-index bd1d61583ba4..0fcb82a6388b 100644
---- a/pkgs/development/python-modules/dissect-eventlog/default.nix
-+++ b/pkgs/development/python-modules/dissect-eventlog/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-eventlog";
--  version = "3.9";
-+  version = "3.10";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.eventlog";
-     tag = version;
--    hash = "sha256-MXjWHbw/iEzKo4cgiYAHLzt6/Y7s9o9cPNV5TD0gqW8=";
-+    hash = "sha256-dU5rgaRCqJ9W1kOzJnop3ga/Q40/F+N8ZAYQ+unSi+w=";
-   };
- 
-   nativeBuildInputs = [
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Dissect module implementing parsers for the Windows EVT, EVTX and WEVT log file formats";
-     homepage = "https://github.com/fox-it/dissect.eventlog";
--    changelog = "https://github.com/fox-it/dissect.eventlog/releases/tag/${version}";
-+    changelog = "https://github.com/fox-it/dissect.eventlog/releases/tag/${src.tag}";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ fab ];
-   };
+```diff
+++ optional-dependencies.git
+```
+
+Could you try adding more optional dependencies to the `nativeCheckInputs` so more tests are run?

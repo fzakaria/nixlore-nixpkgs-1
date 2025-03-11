@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install-tools: enable flakes when using nixos-generate-config --flake
-Date: Tue, 11 Mar 2025 20:18:32 +0000
-Message-ID: <387594.c2715612642@nixpkgs.nixlore.dev>
-In-Reply-To: <387594@nixpkgs.nixlore.dev>
-References: <387594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] countryfetch: init at 0.1.9
+Date: Tue, 11 Mar 2025 20:38:18 +0000
+Message-ID: <387620.r2676068147@nixpkgs.nixlore.dev>
+In-Reply-To: <387620@nixpkgs.nixlore.dev>
+References: <387620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387594#issuecomment-2715612642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387620#pullrequestreview-2676068147
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/197
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

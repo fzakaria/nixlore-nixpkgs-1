@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] {cosmic-randr,cosmic-bg,cosmic-launcher}: use mold linker
-Date: Mon, 10 Mar 2025 20:11:30 +0000
-Message-ID: <386496.merged.1741637490@nixpkgs.nixlore.dev>
-In-Reply-To: <386496@nixpkgs.nixlore.dev>
-References: <386496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab-unstable: init at 2023.12-unstable-2025-02-21
+Date: Tue, 11 Mar 2025 00:02:49 +0000
+Message-ID: <386161.c2712116726@nixpkgs.nixlore.dev>
+In-Reply-To: <386161@nixpkgs.nixlore.dev>
+References: <386161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386496
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386161#issuecomment-2712116726
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7f73db2b5de1b189f968d63c8fe9efc1d49a598.
+`diff pkgs/applications/graphics/meshlab/default.nix pkgs/applications/graphics/meshlab-unstable/default.nix`: https://gist.github.com/pbsds/7ec7e96e480f3cc44682bb28bda50b8e

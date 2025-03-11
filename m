@@ -1,15 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OWNERS: add @phip1611 and @programmerlexi to limine module files
-Date: Tue, 11 Mar 2025 15:12:39 +0000
-Message-ID: <388997.merged.1741705959@nixpkgs.nixlore.dev>
-In-Reply-To: <388997@nixpkgs.nixlore.dev>
-References: <388997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] apple-sdk: add multiple URLs for fetching SDK
+Date: Tue, 11 Mar 2025 15:13:02 +0000
+Message-ID: <389000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388997
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaad2a7c879462ad9ade2fbba446537230e6ac60.
+Bot-based backport to `release-24.11`, triggered by a label in #385650.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389000
+base-commit: e1361b38d11a95b86a3663a32201dcd3d6392b7e

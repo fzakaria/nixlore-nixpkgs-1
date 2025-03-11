@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] vscode-extensions.graphql.vscode-graphql: 0.8.7 -> 0.13.0
-Date: Tue, 11 Mar 2025 00:11:31 +0000
-Message-ID: <388854.patch.7020a49a9688@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] vscode-extensions.haskell.haskell: 2.4.4 -> 2.5.3
+Date: Tue, 11 Mar 2025 00:11:32 +0000
+Message-ID: <388854.patch.3f1e1e5956d1@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/7020a49a9688c423d9fce224439a930b4f10e78d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/3f1e1e5956d1ef21985ca680f72ededad0bd99f0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index dcb09448e8d2..2f9722561631 100644
+index 2f9722561631..fa7df14f81bf 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2252,8 +2252,8 @@ let
+@@ -2346,8 +2346,8 @@ let
          mktplcRef = {
-           name = "vscode-graphql";
-           publisher = "GraphQL";
--          version = "0.8.7";
--          hash = "sha256-u3VcpgLKiEeUr1I6w71wleKyaO6v0gmHiw5Ama6fv88=";
-+          version = "0.13.0";
-+          hash = "sha256-GeyA1HQ0izmJJ7UkKPv+J++8AF4p80ymbefj8jq1ssU=";
+           name = "haskell";
+           publisher = "haskell";
+-          version = "2.4.4";
+-          hash = "sha256-O7tfZ1bQmlMgZGoWuECjSno6DLCO0+CCteRhT6PjZBY=";
++          version = "2.5.3";
++          hash = "sha256-3HbUH5+YCPqypGlsaSDwwyN/PoG9KO0YnZ1Ps7ZLQ48=";
          };
          meta = {
-           description = "GraphQL extension for VSCode built with the aim to tightly integrate the GraphQL Ecosystem with VSCode for an awesome developer experience";
+           license = lib.licenses.mit;

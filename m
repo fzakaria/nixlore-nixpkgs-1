@@ -1,51 +1,76 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=BA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
-Date: Tue, 11 Mar 2025 10:59:35 +0000
-Message-ID: <388953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/h2o: reduce variable name noise
+Date: Tue, 11 Mar 2025 10:59:36 +0000
+Message-ID: <388953.patch.454411d33e80@nixpkgs.nixlore.dev>
+In-Reply-To: <388953@nixpkgs.nixlore.dev>
+References: <388953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953/commits/454411d33e8058062e0ebf37ecd3202b75adf903
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bit tricky to configure otherwise. These option allow a users to easily enable [HTTP/3](https://httpwg.org/specs/rfc9114.html) support for an existing virtual host thru a boolean that duplicates the listen port + certs as the TLS which is almost certainly the behavior the user wants.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/web-servers/h2o/basic.nix | 13 ++++---------
+ nixos/tests/web-servers/h2o/mruby.nix |  6 ++----
+ 2 files changed, 6 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388953
-base-commit: f68ad5cc5ff24efb3dedc5a5b1e70ee9bff4e294
+diff --git a/nixos/tests/web-servers/h2o/basic.nix b/nixos/tests/web-servers/h2o/basic.nix
+index 7e854b5a1c58..82d2f339ed41 100644
+--- a/nixos/tests/web-servers/h2o/basic.nix
++++ b/nixos/tests/web-servers/h2o/basic.nix
+@@ -110,7 +110,6 @@ in
+         };
+       };
+   };
+-
+   testScript =
+     let
+       portStrHTTP = builtins.toString port.HTTP;
+@@ -122,23 +121,19 @@ in
+       server.wait_for_open_port(${portStrHTTP})
+       server.wait_for_open_port(${portStrTLS})
+ 
+-      http_hello_world_body = server.succeed("curl --fail-with-body 'http://${domain.HTTP}:${portStrHTTP}/hello_world.txt'")
+-      assert "${sawatdi_chao_lok}" in http_hello_world_body
++      assert "${sawatdi_chao_lok}" in server.succeed("curl --fail-with-body 'http://${domain.HTTP}:${portStrHTTP}/hello_world.txt'")
+ 
+       tls_hello_world_head = server.succeed("curl -v --head --compressed --http2 --tlsv1.3 --fail-with-body 'https://${domain.TLS}:${portStrTLS}/hello_world.rst'").lower()
+       assert "http/2 200" in tls_hello_world_head
+       assert "server: h2o" in tls_hello_world_head
+       assert "content-type: text/x-rst" in tls_hello_world_head
+ 
+-      tls_hello_world_body = server.succeed("curl -v --http2 --tlsv1.3 --compressed --fail-with-body 'https://${domain.TLS}:${portStrTLS}/hello_world.rst'")
+-      assert "${sawatdi_chao_lok}" in tls_hello_world_body
++      assert "${sawatdi_chao_lok}" in server.succeed("curl -v --http2 --tlsv1.3 --compressed --fail-with-body 'https://${domain.TLS}:${portStrTLS}/hello_world.rst'")
+ 
+-      tls_hello_world_head_redirected = server.succeed("curl -v --head --fail-with-body 'http://${domain.TLS}:${builtins.toString port.HTTP}/hello_world.rst'").lower()
+-      assert "redirected" in tls_hello_world_head_redirected
++      assert "redirected" in server.succeed("curl -v --head --fail-with-body 'http://${domain.TLS}:${portStrHTTP}/hello_world.rst'").lower()
+ 
+       server.fail("curl --location --max-redirs 0 'http://${domain.TLS}:${portStrHTTP}/hello_world.rst'")
+ 
+-      tls_hello_world_body_redirected = server.succeed("curl -v --location --fail-with-body 'http://${domain.TLS}:${portStrHTTP}/hello_world.rst'")
+-      assert "${sawatdi_chao_lok}" in tls_hello_world_body_redirected
++      assert "${sawatdi_chao_lok}" in server.succeed("curl -v --location --fail-with-body 'http://${domain.TLS}:${portStrHTTP}/hello_world.rst'")
+     '';
+ }
+diff --git a/nixos/tests/web-servers/h2o/mruby.nix b/nixos/tests/web-servers/h2o/mruby.nix
+index 20c2e2231007..b99a4c840b15 100644
+--- a/nixos/tests/web-servers/h2o/mruby.nix
++++ b/nixos/tests/web-servers/h2o/mruby.nix
+@@ -58,10 +58,8 @@ in
+       server.wait_for_unit("h2o.service")
+       server.wait_for_open_port(${portStr})
+ 
+-      hello_world = server.succeed("curl --fail-with-body http://${domain}:${portStr}/hello_world")
+-      assert "${sawatdi_chao_lok}" in hello_world
++      assert "${sawatdi_chao_lok}" in server.succeed("curl --fail-with-body http://${domain}:${portStr}/hello_world")
+ 
+-      file_handler = server.succeed("curl --fail-with-body http://${domain}:${portStr}/file_handler")
+-      assert "FILE_HANDLER" in file_handler
++      assert "FILE_HANDLER" in server.succeed("curl --fail-with-body http://${domain}:${portStr}/file_handler")
+     '';
+ }

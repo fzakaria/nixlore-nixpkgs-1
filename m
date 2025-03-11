@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frink: 2024-05-09 -> 2025-01-07
-Date: Mon, 10 Mar 2025 22:16:39 +0000
-Message-ID: <375024.merged.1741644999@nixpkgs.nixlore.dev>
-In-Reply-To: <375024@nixpkgs.nixlore.dev>
-References: <375024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
+Date: Tue, 11 Mar 2025 11:22:29 +0000
+Message-ID: <374694.r2674031582@nixpkgs.nixlore.dev>
+In-Reply-To: <374694@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375024
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#pullrequestreview-2674031582
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdc149a61925daf5c7f0431ce370a734ed80760a.
+Approved.
+
+Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>

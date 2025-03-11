@@ -1,16 +1,28 @@
-From: "PhoqueEberlue" <PhoqueEberlue@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starpu: init at 1.4.7
-Date: Tue, 11 Mar 2025 15:28:31 +0000
-Message-ID: <384975.c2714766034@nixpkgs.nixlore.dev>
-In-Reply-To: <384975@nixpkgs.nixlore.dev>
-References: <384975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-color-output: init at 2.5.1
+Date: Tue, 11 Mar 2025 16:54:37 +0000
+Message-ID: <384824.rc1989748398@nixpkgs.nixlore.dev>
+In-Reply-To: <384824.rc1989302041@nixpkgs.nixlore.dev>
+References: <384824@nixpkgs.nixlore.dev> <384824.rc1989302041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384975#issuecomment-2714766034
-X-GitHub-Login: PhoqueEberlue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384824#discussion_r1989748398
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that using `propagatedBuildInputs` and `propagatedNativeBuildInputs` is a bad practice?
-So I removed them just in case.
+> diff --git a/pkgs/by-name/do/docker-color-output/package.nix b/pkgs/by-name/do/docker-color-output/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    owner = "devemio";
+> +    repo = pname;
+> +    rev = "${version}";
+> +    hash = "sha256-rnCZ+6t6iOiLBynp1EPshO+/otAdtu8yy1FqFkYB07w=";
+> +  };
+> +
+> +  vendorHash = null;
+> +
+
+I know that this is the case for `buildPython{Application,Package}` ones.
+Maybe ask on the Go matrix room.

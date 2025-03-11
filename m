@@ -1,33 +1,30 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] vscode-extensions.serayuzgur.crates: 0.6.6 -> 0.6.7
+Subject: [PATCH 7/9] otf2: split doc output
 Date: Tue, 11 Mar 2025 00:12:16 +0000
-Message-ID: <388854.patch.e273e339e9d4@nixpkgs.nixlore.dev>
-In-Reply-To: <388854@nixpkgs.nixlore.dev>
-References: <388854@nixpkgs.nixlore.dev>
+Message-ID: <388855.patch.a7230f64b370@nixpkgs.nixlore.dev>
+In-Reply-To: <388855@nixpkgs.nixlore.dev>
+References: <388855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/e273e339e9d442aae6572dffe8efb12e7f11ac85
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388855/commits/a7230f64b370d91fa972e9c8c41a5acca37c9167
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ot/otf2/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index ba4a5bbf420e..b3898b2b0208 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4384,8 +4384,8 @@ let
-         mktplcRef = {
-           name = "crates";
-           publisher = "serayuzgur";
--          version = "0.6.6";
--          hash = "sha256-HXoH1IgMLniq0kxHs2snym4rerScu9qCqUaqwEC+O/E=";
-+          version = "0.6.7";
-+          hash = "sha256-FVZxMZ0QpCKLD0vX7LPvBywZgQ4kptjnCW9jCefwgJo=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+diff --git a/pkgs/by-name/ot/otf2/package.nix b/pkgs/by-name/ot/otf2/package.nix
+index ce73099f4015..12593de5b110 100644
+--- a/pkgs/by-name/ot/otf2/package.nix
++++ b/pkgs/by-name/ot/otf2/package.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [
+     "out"
+     "lib"
++    "doc"
+   ];
+ 
+   src = fetchurl {

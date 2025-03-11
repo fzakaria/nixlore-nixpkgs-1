@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/gdm: add xorg option
-Date: Tue, 11 Mar 2025 09:21:10 +0000
-Message-ID: <388902.rc1988776213@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 09:21:28 +0000
+Message-ID: <388902.rc1988776732@nixpkgs.nixlore.dev>
 In-Reply-To: <388902.r2673441776@nixpkgs.nixlore.dev>
 References: <388902@nixpkgs.nixlore.dev> <388902.r2673441776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388902#discussion_r1988776213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388902#discussion_r1988776732
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      services.displayManager.sessionPackages = [
 > +        (pkgs.gnome-session.override { x11Support = !cfg.waylandOnly; }).sessions
 
-Lower, we use `gnome-session` for portal configs. Same in the `gdm` module. I wonder if we should use the overridden packages there as well.
-
-Probably not necessary, since we only take the `sessions` output here.
+Also not sure if inclusion in a module is enough for Hydra to put it into cache. But maybe NixOS tests are enough?

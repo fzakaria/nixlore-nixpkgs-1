@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
-Date: Tue, 11 Mar 2025 07:55:19 +0000
-Message-ID: <387642.rc1988617869@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 08:02:37 +0000
+Message-ID: <387642.rc1988631484@nixpkgs.nixlore.dev>
 In-Reply-To: <387642.rc1988570953@nixpkgs.nixlore.dev>
 References: <387642@nixpkgs.nixlore.dev> <387642.rc1988570953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1988617869
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1988631484
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-#define CONFIG_MODULE_DIR MODULEDIR"/settings"
 > ++#define CONFIG_MODULE_DIR "/run/current-system/sw/lib/dovecot/modules/settings"
 
-Mmh mmh... I hope it's for a greater good then.
+Tested it on my server, didn't notice any obvious errors.

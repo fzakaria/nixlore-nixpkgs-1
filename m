@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rafaelsgirao" <rafaelsgirao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.mingwW64.pkgsStatic.stdenv
-Date: Sat, 08 Feb 2025 10:28:09 +0000
-Message-ID: <281596.reopened.1739010489@nixpkgs.nixlore.dev>
-In-Reply-To: <281596@nixpkgs.nixlore.dev>
-References: <281596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unFTP: init at 0.14.5
+Date: Tue, 11 Mar 2025 13:23:53 +0000
+Message-ID: <281588.c2714226443@nixpkgs.nixlore.dev>
+In-Reply-To: <281588@nixpkgs.nixlore.dev>
+References: <281588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281596
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281588#issuecomment-2714226443
+X-GitHub-Login: rafaelsgirao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closing as no longer interested and out of date.

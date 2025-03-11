@@ -1,22 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 4.3.4 -> 4.3.6
-Date: Tue, 11 Mar 2025 11:12:46 +0000
-Message-ID: <388668.c2713729497@nixpkgs.nixlore.dev>
-In-Reply-To: <388668@nixpkgs.nixlore.dev>
-References: <388668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
+Date: Tue, 11 Mar 2025 11:13:50 +0000
+Message-ID: <388941.rc1989005674@nixpkgs.nixlore.dev>
+In-Reply-To: <388941.rc1988881979@nixpkgs.nixlore.dev>
+References: <388941@nixpkgs.nixlore.dev> <388941.rc1988881979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388668#issuecomment-2713729497
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#discussion_r1989005674
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we need the bundler update. It builds without it. Also splitting and reorganising the PRs is not really worth it.
+> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+> @@ -21,19 +26,34 @@ buildPythonPackage rec {
+> [...]
+> +  postInstall = ''
+> +    mkdir -p $out/include
+> +    cp -r ${src}/src/ducc0 $out/include
+> +  '';
+> +
+>    DUCC0_OPTIMIZATION = "portable-strip";
+>  
+>    meta = with lib; {
 
-```
-mastodon-init-dirs[911]: Activating bundler (~> 2.6) failed:
-mastodon-init-dirs[911]: Could not find 'bundler' (~> 2.6) - did find: [bundler-2.5.22,bundler-2.5.22]
-mastodon-init-dirs[911]: Checked in 'GEM_PATH=/nix/store/qbm02cn7h4jqb8788ynx61i2j13fq19y-mastodon-gems-4.3.5/lib/ruby/gems/3.3.0' , execute `gem env` for more information
-mastodon-init-dirs[911]: To install the version of bundler this project requires, run `gem install bundler -v '~> 2.6'`
-```
+Okay, sure. Then I delete it. I hope that `with lib.maintainers` is still okay. I think it makes the maintainers list more readable. But please let me know if I should change that as well.

@@ -1,29 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Irods fix
-Date: Tue, 11 Mar 2025 10:59:07 +0000
-Message-ID: <373470.c2713686049@nixpkgs.nixlore.dev>
-In-Reply-To: <373470@nixpkgs.nixlore.dev>
-References: <373470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: deactivate the upstream updater
+Date: Tue, 11 Mar 2025 21:28:25 +0000
+Message-ID: <373198.c2715747785@nixpkgs.nixlore.dev>
+In-Reply-To: <373198@nixpkgs.nixlore.dev>
+References: <373198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373470#issuecomment-2713686049
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373198#issuecomment-2715747785
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ofborg Darwin build is non-blocking.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373470`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- irods
-- irods-icommands
+https://discourse.nixos.org/t/rust-packaging-problems-no-such-file-cargo-lock/61481/7

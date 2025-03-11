@@ -1,27 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: remove hard coding path to module dir
-Date: Tue, 11 Mar 2025 08:15:04 +0000
-Message-ID: <387642.rc1988653999@nixpkgs.nixlore.dev>
-In-Reply-To: <387642.rc1988570953@nixpkgs.nixlore.dev>
-References: <387642@nixpkgs.nixlore.dev> <387642.rc1988570953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
+Date: Tue, 11 Mar 2025 09:18:34 +0000
+Message-ID: <387888.c2713281858@nixpkgs.nixlore.dev>
+In-Reply-To: <387888@nixpkgs.nixlore.dev>
+References: <387888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387642#discussion_r1988653999
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#issuecomment-2713281858
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/dovecot/load-extended-modules.patch b/pkgs/servers/mail/dovecot/load-extended-modules.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +--- a/src/config/config-parser.h
-> ++++ b/src/config/config-parser.h
-> +@@ -1,7 +1,7 @@
-> + #ifndef CONFIG_PARSER_H
-> + #define CONFIG_PARSER_H
-> + 
-> +-#define CONFIG_MODULE_DIR MODULEDIR"/settings"
-> ++#define CONFIG_MODULE_DIR "/run/current-system/sw/lib/dovecot/modules/settings"
+## `nixpkgs-review` result
 
-It's fine, as long as we can keep track of what's going on upstream around this patch and post, it's fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387888`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitbox-bridge
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitbox-bridge

@@ -1,33 +1,30 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] vscode-extensions.scalameta.metals: 1.22.3 -> 1.47.7
+Subject: [PATCH 5/9] eztrace: add meta.homepage
 Date: Tue, 11 Mar 2025 00:12:14 +0000
-Message-ID: <388854.patch.ea54431d1eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <388854@nixpkgs.nixlore.dev>
-References: <388854@nixpkgs.nixlore.dev>
+Message-ID: <388855.patch.66a1d99b3faa@nixpkgs.nixlore.dev>
+In-Reply-To: <388855@nixpkgs.nixlore.dev>
+References: <388855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/ea54431d1eb7f300eb8ffce9334afdc40f701f69
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388855/commits/66a1d99b3faa64459a9de4461ebd539ac6a6965e
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ez/eztrace/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 69fe3201d84c..c0509b832fd3 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4330,8 +4330,8 @@ let
-         mktplcRef = {
-           name = "metals";
-           publisher = "scalameta";
--          version = "1.22.3";
--          hash = "sha256-iLLWobQv5CEjJwCdDNdWYQ1ehOiYyNi940b4QmNZFoQ=";
-+          version = "1.47.7";
-+          hash = "sha256-K1Er+0phNlWJhoQ1RtWt0/i2GzXcCdSFCy/JcgEukrQ=";
-         };
-         meta = {
-           license = lib.licenses.asl20;
+diff --git a/pkgs/by-name/ez/eztrace/package.nix b/pkgs/by-name/ez/eztrace/package.nix
+index a541c3b85792..8ccebfc8396c 100644
+--- a/pkgs/by-name/ez/eztrace/package.nix
++++ b/pkgs/by-name/ez/eztrace/package.nix
+@@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Tool that aims at generating automatically execution trace from HPC programs";
++    homepage = "https://eztrace.gitlab.io/eztrace/index.html";
+     license = lib.licenses.cecill-b;
+     maintainers = [ lib.maintainers.xokdvium ];
+     mainProgram = "eztrace";

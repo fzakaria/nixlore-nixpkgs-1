@@ -1,55 +1,34 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] vrcadvert: use nix-update-script
-Date: Tue, 11 Mar 2025 14:37:46 +0000
-Message-ID: <388989.patch.b13efc58669c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] avalonia: don't run dotnet fetch-deps script twice
+Date: Tue, 11 Mar 2025 14:37:47 +0000
+Message-ID: <388989.patch.303b868e24b2@nixpkgs.nixlore.dev>
 In-Reply-To: <388989@nixpkgs.nixlore.dev>
 References: <388989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388989/commits/b13efc58669c366a13620b44d80541d94da35514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388989/commits/303b868e24b2184caff178de15110d31aff01460
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/Mic92/nix-update/pull/324
 ---
- pkgs/by-name/vr/vrcadvert/package.nix | 3 ++-
- pkgs/by-name/vr/vrcadvert/update.sh   | 8 --------
- 2 files changed, 2 insertions(+), 9 deletions(-)
- delete mode 100755 pkgs/by-name/vr/vrcadvert/update.sh
+ pkgs/by-name/av/avalonia/update.bash | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/vr/vrcadvert/package.nix b/pkgs/by-name/vr/vrcadvert/package.nix
-index 95b9ac8b99d6..90d9f0bf2ba4 100644
---- a/pkgs/by-name/vr/vrcadvert/package.nix
-+++ b/pkgs/by-name/vr/vrcadvert/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   lib,
-   versionCheckHook,
-+  nix-update-script,
- }:
+diff --git a/pkgs/by-name/av/avalonia/update.bash b/pkgs/by-name/av/avalonia/update.bash
+index b0ceaaa03eec..85b6600de5a9 100755
+--- a/pkgs/by-name/av/avalonia/update.bash
++++ b/pkgs/by-name/av/avalonia/update.bash
+@@ -4,8 +4,9 @@
  
- buildDotnetModule rec {
-@@ -38,7 +39,7 @@ buildDotnetModule rec {
-   ];
-   versionCheckProgram = "${placeholder "out"}/bin/VrcAdvert";
+ set -euo pipefail
  
--  passthru.updateScript = ./update.sh;
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Advertise your OSC app through OSCQuery";
-diff --git a/pkgs/by-name/vr/vrcadvert/update.sh b/pkgs/by-name/vr/vrcadvert/update.sh
-deleted file mode 100755
-index 874b5bb8e525..000000000000
---- a/pkgs/by-name/vr/vrcadvert/update.sh
-+++ /dev/null
-@@ -1,8 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell --pure -i bash -p bash nix nix-update git cacert
--set -eo pipefail
--
--prev_version=$(nix eval --raw -f. vrcadvert.version)
--nix-update vrcadvert
--[[ $(nix eval --raw -f. vrcadvert.version) == "$prev_version" ]] ||
--  $(nix-build . -A vrcadvert.fetch-deps --no-out-link)
++export NIXPKGS_ALLOW_INSECURE=1 # uses EOL dotnet-sdk-7
+ package="$UPDATE_NIX_ATTR_PATH"
+-nix-update "$package"
++nix-update "$package" --src-only
+ src=$(nix-build -A "$package".src --no-out-link)
+ npmDepsFile=$(nix-instantiate --eval -A "$package".npmDepsFile)
+ (

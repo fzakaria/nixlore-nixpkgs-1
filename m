@@ -1,22 +1,30 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add `buildArch` flag to translateLocally for controlling AVX512
-Date: Tue, 11 Mar 2025 21:22:59 +0000
-Message-ID: <385549.c2715737982@nixpkgs.nixlore.dev>
-In-Reply-To: <385549@nixpkgs.nixlore.dev>
-References: <385549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: 2.2.0-unstable-2025-01-23 -> 2.3.0-rc
+Date: Tue, 11 Mar 2025 23:58:00 +0000
+Message-ID: <385289.rc1990320942@nixpkgs.nixlore.dev>
+In-Reply-To: <385289.patch.2eb815ad3ed8@nixpkgs.nixlore.dev>
+References: <385289@nixpkgs.nixlore.dev> <385289.patch.2eb815ad3ed8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385549#issuecomment-2715737982
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385289#discussion_r1990320942
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that's interesting.  Thank you for the explanation!
+> diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+> @@ -174,23 +176,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (lib.cmakeBool "SLIC3R_STATIC" false)
+> +    (lib.cmakeBool "SLIC3R_FHS" true)
+> +    (lib.cmakeFeature "SLIC3R_GTK" "3")
+> +    (lib.cmakeBool "BBL_RELEASE_TO_PUBLIC" true)
+> +    (lib.cmakeBool "BBL_INTERNAL_TESTING" false)
+> +    (lib.cmakeBool "SLIC3R_BUILD_TESTS" false)
+>      "-DCMAKE_CXX_FLAGS=-DGL_SILENCE_DEPRECATION"
+>      "-DCMAKE_EXE_LINKER_FLAGS=-Wl,--no-as-needed"
 
-I see why we can't use `enableAvx512 ? stdenv.hostPlatform.avx512Support` without changing the status quo, but maybe we can do the next best thing.  How about the following?
-
-1. We make a new `translateLocallyGen` package that has the flag configurable in the above way.  In practice, this would get built by hydra without avx512.
-2. We change the current `translateLocally` package to just invoke the above one while hardcoding the flag to `true`.
-
-At some later date when the hydra builders specify all their parameters fully, we remove the override from `translateLocally` and make the two packages identical.
+```suggestion
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGL_SILENCE_DEPRECATION")
+    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-Wl,--no-as-needed")
+```

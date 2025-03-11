@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mir: 2.19.3 -> 2.20.0
-Date: Tue, 11 Mar 2025 10:15:22 +0000
-Message-ID: <388832.merged.1741688122@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 10:15:52 +0000
+Message-ID: <388832.c2713520286@nixpkgs.nixlore.dev>
 In-Reply-To: <388832@nixpkgs.nixlore.dev>
 References: <388832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388832
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388832#issuecomment-2713520286
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20350dc18f1069663069ecbef6c068aaaf89606e.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-388832-to-release-24.11 origin/release-24.11
+cd .worktree/backport-388832-to-release-24.11
+git switch --create backport-388832-to-release-24.11
+git cherry-pick -x aa6d72c89a24827719068651bdafa638c43fa674
+```

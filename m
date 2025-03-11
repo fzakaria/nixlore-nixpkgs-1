@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svd2rust: 0.35.0 -> 0.36.0
-Date: Tue, 11 Mar 2025 01:55:47 +0000
-Message-ID: <388863.c2712290939@nixpkgs.nixlore.dev>
-In-Reply-To: <388863@nixpkgs.nixlore.dev>
-References: <388863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 5.0.6 -> 5.2.0
+Date: Tue, 11 Mar 2025 02:13:50 +0000
+Message-ID: <388592.c2712320275@nixpkgs.nixlore.dev>
+In-Reply-To: <388592@nixpkgs.nixlore.dev>
+References: <388592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388863#issuecomment-2712290939
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388592#issuecomment-2712320275
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+They are making ollama optional. Does that affect us? I'm more inclined to bundle an ollama instance since that will improve availability, but I don't know if it still works out of box

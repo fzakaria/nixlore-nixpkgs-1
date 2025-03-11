@@ -1,18 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui: 4.8.2 -> 4.9.5
-Date: Mon, 10 Mar 2025 20:35:40 +0000
-Message-ID: <384058.c2711763578@nixpkgs.nixlore.dev>
-In-Reply-To: <384058@nixpkgs.nixlore.dev>
-References: <384058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2025-01-25 -> nightly-2025-03-28
+Date: Tue, 11 Mar 2025 04:43:40 +0000
+Message-ID: <384323.c2712606516@nixpkgs.nixlore.dev>
+In-Reply-To: <384323@nixpkgs.nixlore.dev>
+References: <384323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384058#issuecomment-2711763578
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384323#issuecomment-2712606516
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any chance to bump this to 4.9.4?
+## `nixpkgs-review` result
 
-Apparently, 4.9.4 resolves an issue where the VPN won't connect if IPv6 is disabled.
-https://github.com/ProtonVPN/proton-vpn-gtk-app/issues/57#issuecomment-2707686822
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384323`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ruffle

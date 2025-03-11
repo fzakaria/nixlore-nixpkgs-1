@@ -1,71 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "QuantamHD" <QuantamHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cosmic-settings: 1.0.0-alpha.1 -> 1.0.0-alpha.6
-Date: Tue, 11 Mar 2025 18:50:20 +0000
-Message-ID: <386420.c2715397890@nixpkgs.nixlore.dev>
-In-Reply-To: <386420@nixpkgs.nixlore.dev>
-References: <386420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openroad: 2.0-unstable-2024-12-31 -> 2.0-unstable-2025-03-01
+Date: Tue, 11 Mar 2025 19:05:51 +0000
+Message-ID: <386307.r2675823876@nixpkgs.nixlore.dev>
+In-Reply-To: <386307@nixpkgs.nixlore.dev>
+References: <386307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386420#issuecomment-2715397890
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386307#pullrequestreview-2675823876
+X-GitHub-Login: QuantamHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386420`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-design-demo
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-idle
-- cosmic-launcher
-- cosmic-osd
-- cosmic-player
-- cosmic-session
-- cosmic-settings
-- cosmic-store
-- cosmic-term
-- forecast
-- libcosmicAppHook
-- oboete
-- tasks
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-design-demo
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-idle
-- cosmic-launcher
-- cosmic-osd
-- cosmic-player
-- cosmic-session
-- cosmic-settings
-- cosmic-store
-- cosmic-term
-- forecast
-- libcosmicAppHook
-- oboete
-- tasks
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
+Reviewed-by: QuantamHD <QuantamHD@users.noreply.github.com>

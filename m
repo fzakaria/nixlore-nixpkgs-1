@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] debos: init at 1.1.5
-Date: Tue, 11 Mar 2025 13:07:11 +0000
-Message-ID: <376345.rc1989234714@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 13:10:25 +0000
+Message-ID: <376345.rc1989240406@nixpkgs.nixlore.dev>
 In-Reply-To: <376345.rc1989221685@nixpkgs.nixlore.dev>
 References: <376345@nixpkgs.nixlore.dev> <376345.rc1989221685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376345#discussion_r1989234714
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376345#discussion_r1989240406
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-WK0C5Qned3z5AbRFfk4RuM8ZrUAmCRstBtgNbZeY3/Y=";
 > +  };
 
-Because we use upstream fix for nixos : https://github.com/go-debos/debos/pull/529
+In this case why not using `fetchpatch`?

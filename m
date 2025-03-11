@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] vscode-extensions.vscjava.vscode-java-dependency: 0.23.2024010506 -> 0.24.1
-Date: Tue, 11 Mar 2025 00:12:29 +0000
-Message-ID: <388854.patch.6551bc11c949@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] vscode-extensions.vscjava.vscode-java-test: 0.40.2024011806 -> 0.43.0
+Date: Tue, 11 Mar 2025 00:12:30 +0000
+Message-ID: <388854.patch.b2f8ffafea82@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/6551bc11c949cf57bf489cf1108cd978f29794d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/b2f8ffafea827e24251483c68dd65a8a35652ca7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index ce42e1ec6c24..536cbf9c4349 100644
+index 536cbf9c4349..5a39e691d635 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5277,8 +5277,8 @@ let
+@@ -5289,8 +5289,8 @@ let
          mktplcRef = {
-           name = "vscode-java-dependency";
+           name = "vscode-java-test";
            publisher = "vscjava";
--          version = "0.23.2024010506";
--          hash = "sha256-kP5NTj1gGSNRiiT6cgBLsgUhBmBEULQGm7bqebRH+/w=";
-+          version = "0.24.1";
-+          hash = "sha256-M0y6/9EPkcXTMxArqLpfSeVKpVF2SvjLtTWvLMIvauY=";
+-          version = "0.40.2024011806";
+-          hash = "sha256-ynl+94g34UdVFpl+q1XOFOLfNsz/HMOWeudL8VNG2bo=";
++          version = "0.43.0";
++          hash = "sha256-EM0S1Y4cRMBCRbAZgl9m6fIhANPrvdGVZXOLlDLnVWo=";
          };
          meta = {
            license = lib.licenses.mit;

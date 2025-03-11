@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] signal-desktop-source: init at 7.46.0
-Date: Tue, 11 Mar 2025 17:07:13 +0000
-Message-ID: <388586.c2715102902@nixpkgs.nixlore.dev>
-In-Reply-To: <388586@nixpkgs.nixlore.dev>
-References: <388586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.2.4 -> 1.2.5
+Date: Tue, 11 Mar 2025 17:08:51 +0000
+Message-ID: <389001.c2715106949@nixpkgs.nixlore.dev>
+In-Reply-To: <389001@nixpkgs.nixlore.dev>
+References: <389001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388586#issuecomment-2715102902
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389001#issuecomment-2715106949
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's interesting but not really useful for nixpkgs due to licensing.
+Looks like cachix is being rate limited by cloudflare for the Codeowners? :shrug: 
 
-Could you elaborate which license in that link is problematic?
+Doing a nixpkgs-review, just waiting on a long windmill build (to probably fail as I only ever see it failing these days :P )

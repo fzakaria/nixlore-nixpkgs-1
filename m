@@ -1,49 +1,82 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "akotro" <mail@akotro.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spacetimedb: init at 1.0.0
-Date: Tue, 11 Mar 2025 17:38:52 +0000
-Message-ID: <389030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spacetimedb: init at 1.0.0
+Date: Tue, 11 Mar 2025 17:38:53 +0000
+Message-ID: <389030.patch.c39f334e8682@nixpkgs.nixlore.dev>
+In-Reply-To: <389030@nixpkgs.nixlore.dev>
+References: <389030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389030/commits/c39f334e868287fa5a8bef77f1ea97beb49b0180
 X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB?rgh-link-date=2025-03-11T14%3A43%3A31.000Z).
-
-Resolves #388994.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spacetimedb/package.nix | 57 +++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spacetimedb/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389030
-base-commit: 5d9b5431f967007b3952c057fc92af49a4c5f3b2
+diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
+new file mode 100644
+index 000000000000..b3e5a69fe68d
+--- /dev/null
++++ b/pkgs/by-name/sp/spacetimedb/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  perl,
++  git,
++  versionCheckHook,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "spacetimedb";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "clockworklabs";
++    repo = "spacetimedb";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-L3D7DfMQNuoZ/twAsrK20royIGp6PXCAFZKnb0PgSu0=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-eOZRp3LRbQzHfT+evKY55ifevX+ki9oT5B7vZs3ym+c=";
++
++  nativeBuildInputs = [
++    pkg-config
++    perl
++  ];
++
++  # Replace hardcoded git binary
++  postPatch = ''
++    substituteInPlace crates/cli/build.rs --replace-fail 'Command::new("git")' 'Command::new("${lib.getExe git}")'
++  '';
++
++  cargoBuildFlags = [ "-p spacetimedb-standalone -p spacetimedb-cli" ];
++
++  checkFlags = [
++    # requires wasm32-unknown-unknown target
++    "--skip=codegen"
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/spacetime";
++  versionCheckProgramArg = "--version";
++
++  postInstall = ''
++    mv $out/bin/spacetimedb-cli $out/bin/spacetime
++  '';
++
++  meta = {
++    description = "Full-featured relational database system that lets you run your application logic inside the database";
++    homepage = "https://github.com/clockworklabs/SpacetimeDB";
++    license = lib.licenses.bsl11;
++    mainProgram = "spacetime";
++    maintainers = with lib.maintainers; [ akotro ];
++  };
++})

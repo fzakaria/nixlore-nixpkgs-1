@@ -1,27 +1,47 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.simplekv: fix dependencies
-Date: Tue, 11 Mar 2025 12:06:25 +0000
-Message-ID: <388796.c2713934920@nixpkgs.nixlore.dev>
-In-Reply-To: <388796@nixpkgs.nixlore.dev>
-References: <388796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [release-24.11] Firefox 136.0.1
+Date: Tue, 11 Mar 2025 12:11:28 +0000
+Message-ID: <388963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796#issuecomment-2713934920
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388963
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bbenne10 Thanks for picking this up! Do you think it's worth adding `withRedis ? true` / `withMongoDb ? true` to the parameter attribute set, and using these values to conditionally append to `dependencies`?
+Backport #367034, #318937, #388936
 
-I don't think that it is really worth it. I have made noise about this package here and on the associated issue, but the truth is that this package is either "dead" or "done" depending on your viewpoint. It isn't some cornerstone of the community and I would be surprised to find more than a dozen-ish dependents. This makes me disinclined to "rock the boat" more.
+## Things done
 
-If I *were* going to move down the module parameter path, I think those values would best default to `false`, as the chances of a caller requiring both are pretty slim. Simplekv is effectively an interface and a bunch of classes that adhere to it, which means you don't need most of its dependencies for most projects.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> Could you try adding more optional dependencies to the nativeCheckInputs so more tests are run?
+---
 
-I could, but I know the outcome: They won't work. `boto3`, `azure-storage-blob`, and `google-cloud-storage` are not mocked in their tests and thus require access to their respective upstream services. `pymongo` requires a running mongodb and `redis` requires a running redis server. (This becomes pretty clear once you start reading the test code and seeing how it reactively skips tests when connection errors start getting thrown around. Check `tests/test_mongo.py` or `tests/test_redis.py` for easy examples. The rest rely on `pytest.importorskip` and will start failing if we add those dependencies to nativeCheckInputs.)
+Add a :+1: [reaction] to [pull requests you find important].
 
-My initial assertion that "dulwich is not special" was actually somewhat incorrect. It is true that it is an independent backend for simplekv and should not be required at runtime if the user does not require it. However, it *is* special in that it is the only 3rd party dependent test suite that I think we can reliably run without an external service to be running.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I'll address the nits above and push. Thanks for a thorough and thoughtful review.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388963
+base-commit: 5daec392741fe783adc6d95331bc7cd56e13e188

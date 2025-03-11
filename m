@@ -1,15 +1,29 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manga-tui: cannot update to 0.6.0 due to tests failing in Nix sandbox
-Date: Tue, 11 Mar 2025 10:25:58 +0000
-Message-ID: <388897.c2713555090@nixpkgs.nixlore.dev>
-In-Reply-To: <388897@nixpkgs.nixlore.dev>
-References: <388897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.locust: 2.32.6 -> 2.33.1, fix build
+Date: Tue, 11 Mar 2025 10:26:20 +0000
+Message-ID: <388942.c2713556115@nixpkgs.nixlore.dev>
+In-Reply-To: <388942@nixpkgs.nixlore.dev>
+References: <388942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388897#issuecomment-2713555090
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388942#issuecomment-2713556115
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please ignore my previous comment, with some more research I managed to get a successful build 🎉
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388942`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.locust
+- python312Packages.locust.dist
+- python313Packages.locust
+- python313Packages.locust.dist

@@ -1,23 +1,27 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
-Date: Tue, 11 Mar 2025 11:15:32 +0000
-Message-ID: <388953.rc1989008738@nixpkgs.nixlore.dev>
-In-Reply-To: <388953.patch.75545814743d@nixpkgs.nixlore.dev>
-References: <388953@nixpkgs.nixlore.dev> <388953.patch.75545814743d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
+Date: Tue, 11 Mar 2025 11:18:49 +0000
+Message-ID: <388941.rc1989015610@nixpkgs.nixlore.dev>
+In-Reply-To: <388941.patch.e8483e5d2f04@nixpkgs.nixlore.dev>
+References: <388941@nixpkgs.nixlore.dev> <388941.patch.e8483e5d2f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#discussion_r1989008738
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#discussion_r1989015610
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-servers/h2o/basic.nix b/nixos/tests/web-servers/h2o/basic.nix
-> @@ -102,6 +109,9 @@ import ../../make-test-python.nix (
->                HTTP
->                TLS
->              ];
-> +            firewall.allowedUDPPorts = with port; [
-> +              TLS
+> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+> @@ -1,45 +1,66 @@
+> [...]
+>    numpy,
+> -  pybind11,
+>    pytestCheckHook,
+>    pythonOlder,
+> +  scikit-build-core,
+> +  scipy,
+>    setuptools,
+> +  pytest-xdist,
 
-remove the with and use `port.TLS`
+Last nit: sort inputs in the order of apparition in the derivation (except `lib` which should remain at the top).

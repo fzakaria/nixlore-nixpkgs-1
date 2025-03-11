@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffi: 3.4.6 -> 3.4.7
-Date: Mon, 10 Mar 2025 21:50:26 +0000
-Message-ID: <381887.c2711927449@nixpkgs.nixlore.dev>
-In-Reply-To: <381887@nixpkgs.nixlore.dev>
-References: <381887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: 8.1.7 -> 8.1.8
+Date: Tue, 11 Mar 2025 07:04:29 +0000
+Message-ID: <381664.c2712896791@nixpkgs.nixlore.dev>
+In-Reply-To: <381664@nixpkgs.nixlore.dev>
+References: <381664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381887#issuecomment-2711927449
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381664#issuecomment-2712896791
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5274
+FYI, this causes a breakage:
+  https://github.com/click-contrib/click-option-group/issues/65
+  https://hydra.nixos.org/build/291681568

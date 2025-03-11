@@ -1,12 +1,12 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rebels-in-the-sky: init at 1.0.29
-Date: Tue, 11 Mar 2025 16:39:55 +0000
-Message-ID: <385836.rc1989712745@nixpkgs.nixlore.dev>
-In-Reply-To: <385836.rc1988779987@nixpkgs.nixlore.dev>
-References: <385836@nixpkgs.nixlore.dev> <385836.rc1988779987@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 16:40:11 +0000
+Message-ID: <385836.rc1989713243@nixpkgs.nixlore.dev>
+In-Reply-To: <385836.rc1988790397@nixpkgs.nixlore.dev>
+References: <385836@nixpkgs.nixlore.dev> <385836.rc1988790397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385836#discussion_r1989712745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385836#discussion_r1989713243
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/re/rebels-in-the-sky/package.nix b/pkgs/by-name/re/rebels-in-the-sky/package.nix
 > @@ -0,0 +1,81 @@
 > [...]
-> +      (fetchpatch {
-> +        url = "https://github.com/ricott1/rebels-in-the-sky/commit/31778fee783637fe8af09f71754f35c5d15b800a.patch";
-> +        hash = "sha256-PO/aY+fB72gQpxE5eaIP/s4xevfQ/Ac1TH5ZEKwpw1I=";
-> +      })
-> +    ];
+> +  };
 > +
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-ZRxq6/mgXZ33o1AEHnSOt4HJAI1y+F+ysVNvvbb9M28=";
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +    # Some tests write to home dir
+> +    writableTmpDirAsHomeHook
+> +  ];
 
-Done
+Thank you for looking into this, done.

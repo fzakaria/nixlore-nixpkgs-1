@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aigyminsper: init at 0.2.3
-Date: Tue, 11 Mar 2025 10:56:49 +0000
-Message-ID: <388726.closed.1741690609@nixpkgs.nixlore.dev>
-In-Reply-To: <388726@nixpkgs.nixlore.dev>
-References: <388726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pflotran: fix parmetis support
+Date: Tue, 11 Mar 2025 10:57:16 +0000
+Message-ID: <388707.rc1988974983@nixpkgs.nixlore.dev>
+In-Reply-To: <388707.patch.40bc904f5e99@nixpkgs.nixlore.dev>
+References: <388707@nixpkgs.nixlore.dev> <388707.patch.40bc904f5e99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388707#discussion_r1988974983
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/pf/pflotran/package.nix b/pkgs/by-name/pf/pflotran/package.nix
+> @@ -14,6 +14,25 @@
+> [...]
+>  
+> +let
+> +  /*
+> +    Upstream petsc has lots of fortran api change since 3.22.0
+> +    We will keep using older version until pflotran supports the latest petsc.
+> +    Pflotran also requires Parmetis support in Petsc to have actual parmetis support.
+> +  */
+> +  petsc_ =
+
+```suggestion
+  petsc' =
+```

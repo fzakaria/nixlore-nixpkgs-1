@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] vscode-extensions.mshr-h.veriloghdl: 1.13.2 -> 1.16.0
-Date: Tue, 11 Mar 2025 00:12:05 +0000
-Message-ID: <388854.patch.ab16e28e95b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] vscode-extensions.phind.phind: 0.25.3 -> 0.25.4
+Date: Tue, 11 Mar 2025 00:12:06 +0000
+Message-ID: <388854.patch.d022596180b8@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/ab16e28e95b74ba84dd5ea0e80e589769cf86680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/d022596180b8f872807ae00244de5903678c3fbb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8d357143554e..3f7fb1308983 100644
+index 3f7fb1308983..3c5726ab7d4f 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3702,8 +3702,8 @@ let
+@@ -3906,8 +3906,8 @@ let
          mktplcRef = {
-           name = "veriloghdl";
-           publisher = "mshr-h";
--          version = "1.13.2";
--          hash = "sha256-MOU8zf2qS7P2pQ29w3mvhDc2OvZiH4HNe530BjIiRAA=";
-+          version = "1.16.0";
-+          hash = "sha256-5C9SggdZ3gtYdQhpPFG4wme98b3VgKicXUpPn84gYb4=";
+           name = "phind";
+           publisher = "phind";
+-          version = "0.25.3";
+-          hash = "sha256-GPFeI7tVLfzlGyal2LbsyTgPkWY/nPWnXtS38S9pvxo=";
++          version = "0.25.4";
++          hash = "sha256-qiUjDPJ35RZA4JYwFpQ//zwh9TKJ4RMtZmIzm3uThC0=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/mshr-h.VerilogHDL/changelog";
+           description = "Using Phind AI service to provide answers based on the code context";

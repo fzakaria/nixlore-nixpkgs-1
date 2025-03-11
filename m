@@ -1,23 +1,19 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Mon, 10 Mar 2025 21:32:33 +0000
-Message-ID: <287923.c2711894842@nixpkgs.nixlore.dev>
+Date: Tue, 11 Mar 2025 08:36:06 +0000
+Message-ID: <287923.c2713154353@nixpkgs.nixlore.dev>
 In-Reply-To: <287923@nixpkgs.nixlore.dev>
 References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2711894842
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2713154353
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could swear i added that atlernative webui method to the PR description but ig not.
-I'm not sure about adding it to the example in the module itself though since its not really typical usage.
-do wish there was a more appropreate way to add in little tidbits like that to module options.. but afaict there isnt so prob best to add it anyway with a comment or something
+The PR description still gives an example of the alternative webui 🙂. Only difference is that MayRedwood uses the packaged vuetorrent instead of the zip.
 
-as for the download directory access, personally id say to either 
-1. change it from the default to something that makes sense for your use case
-2. create a media group and add urself and qbittorrent to it
+I personally also created a media group for my downloads folder. Other applications and my personal user are also part of this group.
 
-no real "proper" recommendation to be made there on our part unless qbittorrent itself has some recommendation.
+However, my download folder is outside of `/var/lib/qBittorrent`. If someone wants to use the default download location within `/var/lib/qBittorrent` they will not be able to access it with their user, even if they're part of the group. Reason for this is that `/var/lib/qBittorrent` has 700 permissions. Wouldn't it make more sense to use the [default 755 StateDirectory permission](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RuntimeDirectoryMode=)?

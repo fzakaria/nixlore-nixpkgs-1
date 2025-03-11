@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-embassy: init at 0.3.4
-Date: Tue, 11 Mar 2025 06:50:13 +0000
-Message-ID: <386666.r2673044694@nixpkgs.nixlore.dev>
-In-Reply-To: <386666@nixpkgs.nixlore.dev>
-References: <386666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] major updates 2025-03-03
+Date: Tue, 11 Mar 2025 12:42:59 +0000
+Message-ID: <386892.merged.1741696979@nixpkgs.nixlore.dev>
+In-Reply-To: <386892@nixpkgs.nixlore.dev>
+References: <386892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386666#pullrequestreview-2673044694
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into staging as db4017b542c39eb48e561eb7dd734d06d8c3a22a.

@@ -1,51 +1,87 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.locust: 2.32.6 -> 2.33.1, fix build
-Date: Tue, 11 Mar 2025 09:57:43 +0000
-Message-ID: <388942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.locust: 2.32.6 -> 2.33.1, fix build
+Date: Tue, 11 Mar 2025 09:57:44 +0000
+Message-ID: <388942.patch.339cd6b8a804@nixpkgs.nixlore.dev>
+In-Reply-To: <388942@nixpkgs.nixlore.dev>
+References: <388942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388942/commits/339cd6b8a8044a534686d924060151eec404c407
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone opened an issue about packaging it, but it was already present:
-- #388660
-
-I noticed it was broken, so I updated it in order to make it build again.
-The build system has changed from `poetry` -> `uv`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/locust/default.nix         | 20 ++++++-------------
+ .../python-modules/locust/webui.nix           |  2 +-
+ 2 files changed, 7 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388942
-base-commit: 7252fbc580d9c93d1e708648d268169751e4af9d
+diff --git a/pkgs/development/python-modules/locust/default.nix b/pkgs/development/python-modules/locust/default.nix
+index 29d5961a3c64..1d7056d38a80 100644
+--- a/pkgs/development/python-modules/locust/default.nix
++++ b/pkgs/development/python-modules/locust/default.nix
+@@ -4,8 +4,8 @@
+   python,
+   callPackage,
+   fetchFromGitHub,
+-  poetry-core,
+-  poetry-dynamic-versioning,
++  hatchling,
++  hatch-vcs,
+   pytestCheckHook,
+   configargparse,
+   cryptography,
+@@ -26,20 +26,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "locust";
+-  version = "2.32.6";
++  version = "2.33.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "locustio";
+     repo = "locust";
+     tag = version;
+-    hash = "sha256-KWPIZLdOx09iMlnczjmlzPmy32ozw0xEBZI9li+fJ24=";
++    hash = "sha256-cOYdf3F1OF1P4xFEG3isuiePIl1tHnjL7UVoFIpb40A=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'script = "pre_build.py"' ""
+-
+     substituteInPlace locust/test/test_main.py \
+       --replace-fail '"locust"' '"${placeholder "out"}/bin/locust"'
+ 
+@@ -52,14 +49,9 @@ buildPythonPackage rec {
+     src = "${src}/locust/webui";
+   };
+ 
+-  preBuild = ''
+-    mkdir -p $out/${python.sitePackages}/${pname}
+-    ln -sf ${webui} $out/${python.sitePackages}/${pname}/webui
+-  '';
+-
+   build-system = [
+-    poetry-core
+-    poetry-dynamic-versioning
++    hatchling
++    hatch-vcs
+   ];
+ 
+   pythonRelaxDeps = [
+diff --git a/pkgs/development/python-modules/locust/webui.nix b/pkgs/development/python-modules/locust/webui.nix
+index c0a2a4f772c3..234dee29e2c1 100644
+--- a/pkgs/development/python-modules/locust/webui.nix
++++ b/pkgs/development/python-modules/locust/webui.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-ek02mjB8DsBUOR28WSuqj6oVvxTq8EKTNXWFFI3OhuU=";
++    hash = "sha256-OTGTpAAxr8rmCi5oEWIWzwZqiP3Cx3vyc3r2kbcLyUg=";
+   };
+ 
+   nativeBuildInputs = [

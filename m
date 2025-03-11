@@ -1,74 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.textual-autocomplete: 3.0.0a13 -> 4.0.0a0
-Date: Tue, 11 Mar 2025 07:23:32 +0000
-Message-ID: <388904.patch.dcb099a3c6a1@nixpkgs.nixlore.dev>
-In-Reply-To: <388904@nixpkgs.nixlore.dev>
-References: <388904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.9+tod1
+Date: Tue, 11 Mar 2025 07:35:50 +0000
+Message-ID: <388905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388904/commits/dcb099a3c6a1060cb161feec16c061c1b5f74e22
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388905
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../textual-autocomplete/default.nix          | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/textual-autocomplete/default.nix b/pkgs/development/python-modules/textual-autocomplete/default.nix
-index c609a33b77b0..63e066c3999d 100644
---- a/pkgs/development/python-modules/textual-autocomplete/default.nix
-+++ b/pkgs/development/python-modules/textual-autocomplete/default.nix
-@@ -1,30 +1,29 @@
- {
-   lib,
--  python3,
--  fetchFromGitHub,
-+  buildPythonPackage,
-+  fetchPypi,
-   poetry-core,
-   textual,
-   typing-extensions,
-   hatchling,
- }:
--python3.pkgs.buildPythonPackage rec {
--  pname = "textual_autocomplete";
--  version = "3.0.0a13";
-+buildPythonPackage rec {
-+  pname = "textual-autocomplete";
-+  version = "4.0.0a0";
-   pyproject = true;
- 
--  src = fetchFromGitHub {
--    owner = "darrenburns";
--    repo = "textual-autocomplete";
--    rev = "2cb572bf5b1ea0554b396d0833dfb398cb45dc9b";
--    hash = "sha256-jfGYC3xDspwEr+KGApGB05VFuzluDe5S9a/Sjg5HtdI=";
-+  src = fetchPypi {
-+    pname = "textual_autocomplete";
-+    inherit version;
-+    hash = "sha256-wsjmgODvFgfbyqxW3jsH88JC8z0TZQOChLgics7wAHY=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-     hatchling
-   ];
- 
--  pythonRelaxDeps = true;
-+  # pythonRelaxDeps = true;
- 
-   dependencies = [
-     textual
-@@ -36,6 +35,9 @@ python3.pkgs.buildPythonPackage rec {
-     "typing_extensions"
-   ];
- 
-+  # No tests in the Pypi archive
-+  doCheck = false;
-+
-   meta = {
-     description = "Python library that provides autocomplete capabilities to textual";
-     homepage = "https://pypi.org/project/textual-autocomplete";
+This also fixes the build issue introduced by #388631.
+
+Checked to work on a ThinkPad T14 Gen 5 AMD with a goodix fingerprint scanner.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/388905
+base-commit: 0ad191ebd6fe4e202f366653717e83b22a3d59ea

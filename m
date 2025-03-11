@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] vscode-extensions.gitlab.gitlab-workflow: 5.13.0 -> 6.2.2
-Date: Tue, 11 Mar 2025 00:11:28 +0000
-Message-ID: <388854.patch.e26ceed2ac88@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] vscode-extensions.golang.go: 0.41.4 -> 0.47.1
+Date: Tue, 11 Mar 2025 00:11:29 +0000
+Message-ID: <388854.patch.4eb2cf4217b0@nixpkgs.nixlore.dev>
 In-Reply-To: <388854@nixpkgs.nixlore.dev>
 References: <388854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/e26ceed2ac88e3f53d7cc9fa41c0f16f29a0cba3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/4eb2cf4217b0e99f18607d70c0ffa43ed344b3e7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index afdc4a44ec1c..d152ff3f0950 100644
+index d152ff3f0950..c3f2b99770d2 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2188,8 +2188,8 @@ let
+@@ -2220,8 +2220,8 @@ let
          mktplcRef = {
-           name = "gitlab-workflow";
-           publisher = "gitlab";
--          version = "5.13.0";
--          hash = "sha256-A9QFW6Vk+g0pJfpXmZdUWJ/+WJBFXG79NXpCBuTjjok=";
-+          version = "6.2.2";
-+          hash = "sha256-vGzDDCykxO3gbAPnD6p+j7uZoMQzXt13xfQOpQ6s43k=";
+           name = "Go";
+           publisher = "golang";
+-          version = "0.41.4";
+-          hash = "sha256-ntrEI/l+UjzqGJmtyfVf/+sZJstZy3fm/PSWKTd7/Q0=";
++          version = "0.47.1";
++          hash = "sha256-FKbPvXIO7SGt9C2lD7+0Q6yD0QNzrdef1ltsYXPmAi0=";
          };
          meta = {
-           description = "GitLab extension for Visual Studio Code";
+           changelog = "https://marketplace.visualstudio.com/items/golang.Go/changelog";

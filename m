@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mir: 2.19.3 -> 2.20.0
-Date: Tue, 11 Mar 2025 10:16:02 +0000
-Message-ID: <388832.c2713520911@nixpkgs.nixlore.dev>
-In-Reply-To: <388832@nixpkgs.nixlore.dev>
-References: <388832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django_5: fix django-import-export and indirectly glitchtip
+Date: Tue, 11 Mar 2025 10:16:44 +0000
+Message-ID: <388847.merged.1741688204@nixpkgs.nixlore.dev>
+In-Reply-To: <388847@nixpkgs.nixlore.dev>
+References: <388847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388832#issuecomment-2713520911
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388847
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-388832-to-release-24.11 origin/release-24.11
-cd .worktree/backport-388832-to-release-24.11
-git switch --create backport-388832-to-release-24.11
-git cherry-pick -x aa6d72c89a24827719068651bdafa638c43fa674
-```
+Merged into master as c64ae4350ba889c219648062f3294d7da3babde9.

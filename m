@@ -1,81 +1,27 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqld: 0.24.18 -> 0.24.32
-Date: Tue, 11 Mar 2025 23:26:11 +0000
-Message-ID: <389119.patch.dd9d5aace118@nixpkgs.nixlore.dev>
-In-Reply-To: <389119@nixpkgs.nixlore.dev>
-References: <389119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smpmgr: init at 0.11.0, python312Packages.smpclient: init at 4.4.2, python312Packages.smp: init at 3.3.1
+Date: Tue, 11 Mar 2025 23:26:17 +0000
+Message-ID: <389115.rc1990285000@nixpkgs.nixlore.dev>
+In-Reply-To: <389115.patch.c4f3b5762e18@nixpkgs.nixlore.dev>
+References: <389115@nixpkgs.nixlore.dev> <389115.patch.c4f3b5762e18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389119/commits/dd9d5aace118a38e1a081e790f608c20edf77174
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389115#discussion_r1990285000
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqld/package.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/sm/smpmgr/package.nix b/pkgs/by-name/sm/smpmgr/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  build-system = [
+> +    python3.pkgs.poetry-core
+> +    python3.pkgs.setuptools
+> +    python3.pkgs.wheel
+> +  ];
+> +
+> +  dependencies = with python3.pkgs; [
 
-diff --git a/pkgs/by-name/sq/sqld/package.nix b/pkgs/by-name/sq/sqld/package.nix
-index e46732e52268..f7934b44ebf8 100644
---- a/pkgs/by-name/sq/sqld/package.nix
-+++ b/pkgs/by-name/sq/sqld/package.nix
-@@ -11,17 +11,20 @@
-   stdenv,
-   darwin,
-   cmake,
-+
-+  nix-update-script,
-+  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sqld";
--  version = "0.24.18";
-+  version = "0.24.32";
- 
-   src = fetchFromGitHub {
-     owner = "tursodatabase";
-     repo = "libsql";
--    rev = "libsql-server-v${version}";
--    hash = "sha256-/0Sk55GBjUk/FeIoq/hGVaNGB0EM8CxygAXZ+ufvWKg=";
-+    tag = "libsql-server-v${version}";
-+    hash = "sha256-CiTJ9jLANBrncz/O/0k2/UI/qGCTGWLZuLQdncunlX8";
-   };
- 
-   patches = [
-@@ -39,7 +42,7 @@ rustPlatform.buildRustPackage rec {
-     "sqld"
-   ];
- 
--  cargoHash = "sha256-hjU1Sbs68qX+Vv01Lku063OT1Sp7EMVxLyUkzcriRc0=";
-+  cargoHash = "sha256-4Ma/17t+EmmjiYICBLhJifQez0dnwtjhlkmoQrAIG+s";
-   useFetchCargoVendor = true;
- 
-   nativeBuildInputs = [
-@@ -57,13 +60,25 @@ rustPlatform.buildRustPackage rec {
- 
-   env.ZSTD_SYS_USE_PKG_CONFIG = true;
- 
-+  # error[E0425]: cannot find function `consume_budget` in module `tokio::task`
-+  env.RUSTFLAGS = "--cfg tokio_unstable";
-+
-   # requires a complex setup with podman for the end-to-end tests
-   doCheck = false;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--version";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     description = "LibSQL with extended capabilities like HTTP protocol, replication, and more";
-     homepage = "https://github.com/tursodatabase/libsql";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dit7ya ];
-+    mainProgram = "sqld";
-   };
- }
+same as above, please

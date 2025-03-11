@@ -1,33 +1,35 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] vscode-extensions.pythagoratechnologies.gpt-pilot-vs-code: 0.1.7 -> 0.2.32
+Subject: [PATCH 1/9] otf2: enableParallelBuilding and enableParallelChecking
 Date: Tue, 11 Mar 2025 00:12:10 +0000
-Message-ID: <388854.patch.e5187b684fd4@nixpkgs.nixlore.dev>
-In-Reply-To: <388854@nixpkgs.nixlore.dev>
-References: <388854@nixpkgs.nixlore.dev>
+Message-ID: <388855.patch.d3ac34722160@nixpkgs.nixlore.dev>
+In-Reply-To: <388855@nixpkgs.nixlore.dev>
+References: <388855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388854/commits/e5187b684fd46579e17829aeb12f1ab497f91d5d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388855/commits/d3ac34722160d09d22a1d8c97b94b5da8de5eee0
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ot/otf2/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8c83a9f28170..8fade78cd47c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4015,8 +4015,8 @@ let
-         mktplcRef = {
-           name = "gpt-pilot-vs-code";
-           publisher = "PythagoraTechnologies";
--          version = "0.1.7";
--          hash = "sha256-EUddanrB6h5cn3pK2JTkEPffVb06ZMI2qDPh0kFfJjA=";
-+          version = "0.2.32";
-+          hash = "sha256-7wwvx1uvx2sJymCR/VYppyjDTmcF1eGJSvXTiND2fQs=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/PythagoraTechnologies.gpt-pilot-vs-code/changelog";
+diff --git a/pkgs/by-name/ot/otf2/package.nix b/pkgs/by-name/ot/otf2/package.nix
+index 385501c529f5..7477a1c5f49d 100644
+--- a/pkgs/by-name/ot/otf2/package.nix
++++ b/pkgs/by-name/ot/otf2/package.nix
+@@ -18,9 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-backend-test-runs"
+   ];
+ 
++  enableParallelBuilding = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   doCheck = true;
++  enableParallelChecking = true;
+   doInstallCheck = true;
+ 
+   versionCheckProgram = [ "${placeholder "out"}/bin/otf2-config" ];

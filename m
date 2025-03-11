@@ -1,68 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] python313Packages.bleak-esphome: 2.9.0 -> 2.11.0
-Date: Tue, 11 Mar 2025 17:24:13 +0000
-Message-ID: <389025.patch.f30e5085499a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] python313Packages.evohome-async: 1.0.3 -> 1.0.4
+Date: Tue, 11 Mar 2025 17:24:14 +0000
+Message-ID: <389025.patch.1f2c028176ec@nixpkgs.nixlore.dev>
 In-Reply-To: <389025@nixpkgs.nixlore.dev>
 References: <389025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389025/commits/f30e5085499a3bcc6f2afbfc3eeecd9a1b3e43b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389025/commits/1f2c028176ec0bcde4451f1b93d90147990ca0e2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bluetooth-devices/bleak-esphome/compare/refs/tags/v2.9.0...v2.11.0
+Diff: https://github.com/zxdavb/evohome-async/compare/refs/tags/1.0.3...1.0.4
 
-Changelog: https://github.com/bluetooth-devices/bleak-esphome/blob/v2.11.0/CHANGELOG.md
+Changelog: https://github.com/zxdavb/evohome-async/releases/tag/1.0.4
 ---
- .../python-modules/bleak-esphome/default.nix    | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/evohome-async/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-esphome/default.nix b/pkgs/development/python-modules/bleak-esphome/default.nix
-index 3bac922334ff..88f21c0273b6 100644
---- a/pkgs/development/python-modules/bleak-esphome/default.nix
-+++ b/pkgs/development/python-modules/bleak-esphome/default.nix
-@@ -5,6 +5,7 @@
-   bleak-retry-connector,
-   bluetooth-data-tools,
-   buildPythonPackage,
-+  cython,
-   fetchFromGitHub,
-   habluetooth,
-   lru-dict,
-@@ -13,21 +14,31 @@
-   pytest-codspeed,
-   pytest-cov-stub,
-   pytestCheckHook,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/evohome-async/default.nix b/pkgs/development/python-modules/evohome-async/default.nix
+index f842eb7c653a..36af6b8f3239 100644
+--- a/pkgs/development/python-modules/evohome-async/default.nix
++++ b/pkgs/development/python-modules/evohome-async/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak-esphome";
--  version = "2.9.0";
-+  version = "2.11.0";
+   pname = "evohome-async";
+-  version = "1.0.3";
++  version = "1.0.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "bluetooth-devices";
-     repo = "bleak-esphome";
-     tag = "v${version}";
--    hash = "sha256-KuaaZXABR/jbC9ZNbVOyrezUZzb6w7Tn7s3VuVuAtfI=";
-+    hash = "sha256-5APHpb2h//krpgVJs6pOPLapGZFzbFKNjFxDqpNyApQ=";
+   disabled = pythonOlder "3.12";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "zxdavb";
+     repo = "evohome-async";
+     tag = version;
+-    hash = "sha256-VjUndmthuKGlvFX6sTWWxeGWFWDwN+UEtS9J/8nKQ9s=";
++    hash = "sha256-nQEnhm70BseurCX3SR6jZvgq2TRI1DtmY6ygyalsZKY=";
    };
  
--  build-system = [ poetry-core ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=75.8.2" setuptools
-+  '';
-+
-+  build-system = [
-+    cython
-+    poetry-core
-+    setuptools
-+  ];
- 
-   dependencies = [
-     aioesphomeapi
+   build-system = [ hatchling ];

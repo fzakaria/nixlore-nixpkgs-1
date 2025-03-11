@@ -1,45 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.fontbakery: fix build
-Date: Tue, 11 Mar 2025 03:20:39 +0000
-Message-ID: <388876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.fontbakery: fix build
+Date: Tue, 11 Mar 2025 03:20:40 +0000
+Message-ID: <388876.patch.0564740236d6@nixpkgs.nixlore.dev>
+In-Reply-To: <388876@nixpkgs.nixlore.dev>
+References: <388876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388876/commits/0564740236d6c494321ee8d7f3a488454cfa7d17
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/fontbakery/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388876
-base-commit: e92e18417c9561fefd61192fee2d2f30869020a7
+diff --git a/pkgs/development/python-modules/fontbakery/default.nix b/pkgs/development/python-modules/fontbakery/default.nix
+index 6a1e9dd3a281..e61584b68d81 100644
+--- a/pkgs/development/python-modules/fontbakery/default.nix
++++ b/pkgs/development/python-modules/fontbakery/default.nix
+@@ -29,7 +29,6 @@
+   protobuf,
+   pytest-xdist,
+   pytestCheckHook,
+-  pythonOlder,
+   pyyaml,
+   requests-mock,
+   requests,
+@@ -51,8 +50,6 @@ buildPythonPackage rec {
+   version = "0.13.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-NoUqR+u2GgjE+nj05AXvtprdWieT6XbGGcmOnEMolC4=";
+@@ -62,6 +59,7 @@ buildPythonPackage rec {
+ 
+   pythonRelaxDeps = [
+     "collidoscope"
++    "freetype-py"
+     "protobuf"
+     "vharfbuzz"
+   ];
+@@ -132,6 +130,7 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # These require network access
++    "test_check_axes_match"
+     "test_check_description_broken_links"
+     "test_check_description_family_update"
+     "test_check_metadata_designer_profiles"

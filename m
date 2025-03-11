@@ -1,47 +1,91 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging 24.11]: libical: 3.0.18 -> 3.0.20
-Date: Tue, 11 Mar 2025 15:23:48 +0000
-Message-ID: <389004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libical: 3.0.19 -> 3.0.20
+Date: Tue, 11 Mar 2025 15:23:49 +0000
+Message-ID: <389004.patch.a9e1dde9dfec@nixpkgs.nixlore.dev>
+In-Reply-To: <389004@nixpkgs.nixlore.dev>
+References: <389004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389004/commits/a9e1dde9dfec179d2ce98d932002ca534a65cb99
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure whether this is the right branch to target... :eyes:
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/by-name/li/libical/fix-cmake.patch | 30 -------------------------
+ pkgs/by-name/li/libical/package.nix     |  9 ++------
+ 2 files changed, 2 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libical/fix-cmake.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389004
-base-commit: 017303ab3b6f85a3b8ed927c5b1c1b396b8de2f9
+diff --git a/pkgs/by-name/li/libical/fix-cmake.patch b/pkgs/by-name/li/libical/fix-cmake.patch
+deleted file mode 100644
+index f0e3d002feb7..000000000000
+--- a/pkgs/by-name/li/libical/fix-cmake.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+-diff --git a/src/test/libical-glib/CMakeLists.txt b/src/test/libical-glib/CMakeLists.txt
+-index 01a0894a1..d7d2af5bb 100644
+---- a/src/test/libical-glib/CMakeLists.txt
+-+++ b/src/test/libical-glib/CMakeLists.txt
+-@@ -36,19 +36,19 @@ list(
+- 
+- if(PYTHON3)
+-   set(GI_TYPELIB_PATH_STR "${PROJECT_BINARY_DIR}/src/libical-glib")
+--  if(DEFINED GI_TYPELIB_PATH)
+--    if($ENV{GI_TYPELIB_PATH})
+-+  if(DEFINED ENV{GI_TYPELIB_PATH})
+-+    if(NOT ENV{GI_TYPELIB_PATH} STREQUAL "")
+-       set(GI_TYPELIB_PATH_STR "${GI_TYPELIB_PATH_STR}:$ENV{GI_TYPELIB_PATH}")
+-     endif()
+-   endif()
+-   set(LIBRARY_PATH_STR "${LIBRARY_OUTPUT_PATH}")
+--  if(DEFINED LD_LIBRARY_PATH)
+--    if($ENV{LD_LIBRARY_PATH})
+-+  if(DEFINED ENV{LD_LIBRARY_PATH})
+-+    if(NOT ENV{LD_LIBRARY_PATH} STREQUAL "")
+-       set(LIBRARY_PATH_STR "${LIBRARY_PATH_STR}:$ENV{LD_LIBRARY_PATH}")
+-     endif()
+-   endif()
+--  if(DEFINED DYLD_LIBRARY_PATH)
+--    if($ENV{DYLD_LIBRARY_PATH})
+-+  if(DEFINED ENV{DYLD_LIBRARY_PATH})
+-+    if(NOT ENV{DYLD_LIBRARY_PATH} STREQUAL "")
+-       set(LIBRARY_PATH_STR "${LIBRARY_PATH_STR}:$ENV{DYLD_LIBRARY_PATH}")
+-     endif()
+-   endif()
+diff --git a/pkgs/by-name/li/libical/package.nix b/pkgs/by-name/li/libical/package.nix
+index b3f5a63ab6f1..840a62670c93 100644
+--- a/pkgs/by-name/li/libical/package.nix
++++ b/pkgs/by-name/li/libical/package.nix
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libical";
+-  version = "3.0.19";
++  version = "3.0.20";
+ 
+   outputs = [
+     "out"
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     owner = "libical";
+     repo = "libical";
+     rev = "v${version}";
+-    sha256 = "sha256-ZJXxi1LOZyEpgdcmoK0pe5IA3+l9WY0zLu6Ttzy1QSc=";
++    sha256 = "sha256-KIMqZ6QAh+fTcKEYrcLlxgip91CLAwL9rwjUdKzBsQk=";
+   };
+ 
+   strictDeps = true;
+@@ -91,11 +91,6 @@ stdenv.mkDerivation rec {
+     # Will appear in 3.1.0
+     # https://github.com/libical/libical/issues/350
+     ./respect-env-tzdir.patch
+-
+-    # CMake setup fix for tests
+-    # Submitted upstream: https://github.com/libical/libical/pull/885
+-    # FIXME: remove when merged
+-    ./fix-cmake.patch
+   ];
+ 
+   # Using install check so we do not have to manually set GI_TYPELIB_PATH

@@ -1,19 +1,15 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-public-proxy: 1.7.3 -> 1.8.0
-Date: Tue, 11 Mar 2025 02:49:46 +0000
-Message-ID: <388365.r2672601219@nixpkgs.nixlore.dev>
-In-Reply-To: <388365@nixpkgs.nixlore.dev>
-References: <388365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.syrupy: 4.8.2 -> 4.9.0
+Date: Tue, 11 Mar 2025 03:21:13 +0000
+Message-ID: <388334.merged.1741663273@nixpkgs.nixlore.dev>
+In-Reply-To: <388334@nixpkgs.nixlore.dev>
+References: <388334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388365#pullrequestreview-2672601219
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388334
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Jaculabilis <Jaculabilis@users.noreply.github.com>
+Merged into master as 62f73643c5ea6ab71af55365e5b86c5e56c9bb67.

@@ -1,81 +1,17 @@
-From: "bubblepipe" <bubblepipe42@gmail.com>
+From: "larsr" <larsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] longcat: init at 0.0.12
-Date: Tue, 11 Mar 2025 13:14:10 +0000
-Message-ID: <388973.patch.b087a23ccb24@nixpkgs.nixlore.dev>
-In-Reply-To: <388973@nixpkgs.nixlore.dev>
-References: <388973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.paco:_4.2.2_=E2=86=92_4.2.3;_coqPac?= =?utf-8?q?kages.ITree:_5.2.0_=E2=86=92_5.2.1?=
+Date: Tue, 11 Mar 2025 13:16:52 +0000
+Message-ID: <388739.r2674486601@nixpkgs.nixlore.dev>
+In-Reply-To: <388739@nixpkgs.nixlore.dev>
+References: <388739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388973/commits/b087a23ccb24b55abf6be09381ebc30d6e4ff909
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388739#pullrequestreview-2674486601
+X-GitHub-Login: larsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mattn/longcat
-(cherry picked from commit 6b6f42746b5ca36fd9b123145450766c0f715cfb)
----
- maintainers/maintainer-list.nix     |  6 +++++
- pkgs/by-name/lo/longcat/package.nix | 36 +++++++++++++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/lo/longcat/package.nix
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 306c6563e064..9ca4de305fa2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3322,6 +3322,12 @@
-     githubId = 32319131;
-     name = "Brett L";
-   };
-+  bubblepipe = {
-+    email = "bubblepipe42@gmail.com";
-+    github = "bubblepipe";
-+    githubId = 30717258;
-+    name = "bubblepipe";
-+  };
-   buckley310 = {
-     email = "sean.bck@gmail.com";
-     matrix = "@buckley310:matrix.org";
-diff --git a/pkgs/by-name/lo/longcat/package.nix b/pkgs/by-name/lo/longcat/package.nix
-new file mode 100644
-index 000000000000..47d819594717
---- /dev/null
-+++ b/pkgs/by-name/lo/longcat/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+let
-+  version = "0.0.12";
-+in
-+buildGoModule {
-+  pname = "longcat";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "mattn";
-+    repo = "longcat";
-+    tag = "v${version}";
-+    hash = "sha256-MiUkI7qCN/rDJUkBCyET19CH4iYnl1HwKjRZD2dCTVM=";
-+  };
-+
-+  vendorHash = "sha256-ka58YOoyBKLX8Z9ak2+rERXsY3rPUaOanfIFErCJCdE=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/mattn/longcat";
-+    description = "Renders a picture of a long cat on the terminal.";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    mainProgram = "longcat";
-+    maintainers = with lib.maintainers; [
-+      bubblepipe
-+    ];
-+  };
-+}
+Reviewed-by: larsr <larsr@users.noreply.github.com>

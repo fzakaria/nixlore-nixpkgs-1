@@ -1,39 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-firmware: 20250211 -> 20250311, fetch from cdn.kernel.org
-Date: Tue, 11 Mar 2025 19:34:35 +0000
-Message-ID: <389060.patch.4e8bf8d9d399@nixpkgs.nixlore.dev>
-In-Reply-To: <389060@nixpkgs.nixlore.dev>
-References: <389060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpcurl: 1.9.2 -> 1.9.3
+Date: Tue, 11 Mar 2025 19:46:31 +0000
+Message-ID: <389056.r2675921022@nixpkgs.nixlore.dev>
+In-Reply-To: <389056@nixpkgs.nixlore.dev>
+References: <389056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389060/commits/4e8bf8d9d3990eeb41be80b51a7200bce3fbe83d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389056#pullrequestreview-2675921022
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git snapshot export is down and slow and we don't need it
-because we fake git anyway.
----
- pkgs/os-specific/linux/firmware/linux-firmware/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-index 7845b828b5a0..1fea63f1e5fb 100644
---- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-@@ -20,11 +20,11 @@ let
-   '';
- in stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20250211";
-+  version = "20250311";
- 
-   src = fetchzip {
--    url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${version}.tar.gz";
--    hash = "sha256-ZEXCMz789MtJLBjf4PjUJygURbZVV1XNZoG+5QHpHCQ=";
-+    url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz ";
-+    hash = "sha256-ZM7j+kUpmWJUQdAGbsfwOqsNV8oE0U2t6qnw0b7pT4g=";
-   };
- 
-   postUnpack = ''
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

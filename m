@@ -1,51 +1,57 @@
-From: "maeve-oake" <maeve-oake@users.noreply.github.com>
+From: "maeve" <maeve@oa.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: fix aad sync
-Date: Tue, 11 Mar 2025 14:00:20 +0000
-Message-ID: <388981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: fix aad sync adds additional deps and SSL cert file required for AAD accounts to sync properly
+Date: Tue, 11 Mar 2025 14:00:21 +0000
+Message-ID: <388981.patch.be650c205bc4@nixpkgs.nixlore.dev>
+In-Reply-To: <388981@nixpkgs.nixlore.dev>
+References: <388981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388981/commits/be650c205bc493374dd2ca083c21e35565478cb6
 X-GitHub-Login: maeve-oake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds additional dependencies and links the SSL cert file required for AAD accounts to sync properly.
-
-Fixes #343401
-
-The overlay mentioned in #343401 by @nta includes more deps, but in my testing only `libsecret` and `cacert` are required to fix this functionality
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/microsoft-edge/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388981
-base-commit: de166a3fcd59b7a8c5a4cd710489455856f6a93c
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index f0d71f019167..719b3ad7f5b4 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -92,6 +92,10 @@
+   # For Vulkan support (--enable-features=Vulkan)
+   addDriverRunpath,
+ 
++  # Edge AAD sync
++  cacert,
++  libsecret,
++
+   # Edge Specific
+   libuuid,
+ }:
+@@ -107,6 +111,7 @@ let
+       at-spi2-core
+       atk
+       bzip2
++      cacert
+       cairo
+       coreutils
+       cups
+@@ -156,6 +161,7 @@ let
+       vulkan-loader
+       wayland
+       wget
++      libsecret
+       libuuid
+     ]
+     ++ lib.optional pulseSupport libpulseaudio
+@@ -249,6 +255,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --prefix PATH            : "$binpath" \
+       --suffix PATH            : "${lib.makeBinPath [ xdg-utils ]}" \
+       --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addDriverRunpath.driverLink}/share" \
++      --set SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt" \
+       --set CHROME_WRAPPER  "microsoft-edge-$dist" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --add-flags "--simulate-outdated-no-au='Tue, 31 Dec 2099 23:59:59 GMT'" \

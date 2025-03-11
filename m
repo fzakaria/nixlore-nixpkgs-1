@@ -1,56 +1,31 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: llm-openrouter
-Date: Tue, 11 Mar 2025 10:09:36 +0000
-Message-ID: <388943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
+Date: Tue, 11 Mar 2025 10:10:03 +0000
+Message-ID: <388941.rc1988880166@nixpkgs.nixlore.dev>
+In-Reply-To: <388941.patch.e8483e5d2f04@nixpkgs.nixlore.dev>
+References: <388941@nixpkgs.nixlore.dev> <388941.patch.e8483e5d2f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388943
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#discussion_r1988880166
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+> @@ -21,19 +26,34 @@ buildPythonPackage rec {
+>      owner = "mtr";
+>      repo = "ducc";
+>      rev = "ducc0_${lib.replaceStrings [ "." ] [ "_" ] version}";
+> -    hash = "sha256-S/H3+EykNxqbs8Tca3T95SK3Hzst49hOPkO0ocs80t0=";
+> +    hash = "sha256-rEuaEXSQt67i228+loqHcbcx4PQE6+p/0WrY+Rd7NVQ=";
+>    };
+> +  patches = [ ./remove_pybind_dependency.patch ];
 
-[LLM](https://llm.datasette.io/) plugin for models hosted by [OpenRouter](https://openrouter.ai/).
-
-### Upstream homepage
-
-https://github.com/simonw/llm-openrouter
-
-### Source URL
-
-https://github.com/simonw/llm-openrouter
-
-### License
-
-Apache-2.0
-
-### Platforms
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/388943
+```suggestion
+  
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"pybind11>=2.6.0", ' ""
+  '';
+```

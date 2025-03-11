@@ -1,47 +1,91 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] smpmgr: init at 0.11.0, python312Packages.smpclient: init at 4.4.2, python312Packages.smp: init at 3.3.1
-Date: Tue, 11 Mar 2025 23:12:08 +0000
-Message-ID: <389115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.smp: init at 3.3.1
+Date: Tue, 11 Mar 2025 23:12:09 +0000
+Message-ID: <389115.patch.81c4342563fe@nixpkgs.nixlore.dev>
+In-Reply-To: <389115@nixpkgs.nixlore.dev>
+References: <389115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389115/commits/81c4342563fe3e9b686d3919be5038db83b4f3bf
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request adds three new recipes because they are a dependency of the SMPMGR application. So I am sending them together because one depends on another.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
+ .../python-modules/smp/default.nix            | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/smp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389115
-base-commit: 733d556553305489748e1cea8c89b4f98638741a
+diff --git a/pkgs/development/python-modules/smp/default.nix b/pkgs/development/python-modules/smp/default.nix
+new file mode 100644
+index 000000000000..8f4ec2f8fe41
+--- /dev/null
++++ b/pkgs/development/python-modules/smp/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  cbor2,
++  crcmod,
++  eval-type-backport,
++  pydantic,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "smp";
++  version = "3.3.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "JPHutchins";
++    repo = "smp";
++    tag = version;
++    hash = "sha256-TjucQm07nbfuFrVOHGOVA/f1rQRQfU8ws8VVC+U/kp8=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    cbor2
++    crcmod
++    eval-type-backport
++    pydantic
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "smp"
++  ];
++
++  meta = {
++    description = "Simple Management Protocol (SMP) for remotely managing MCU firmware";
++    homepage = "https://github.com/JPHutchins/smp";
++    changelog = "https://github.com/JPHutchins/smp/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ otavio ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 323fb7e029e9..607e0ec1757a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15852,6 +15852,8 @@ self: super: with self; {
+ 
+   smolagents = callPackage ../development/python-modules/smolagents { };
+ 
++  smp = callPackage ../development/python-modules/smp { };
++
+   smpp-pdu = callPackage ../development/python-modules/smpp-pdu { };
+ 
+   smpplib = callPackage ../development/python-modules/smpplib { };

@@ -1,15 +1,47 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.harlequin-postgres: 1.1.1 -> 1.2.0
-Date: Tue, 11 Mar 2025 04:52:22 +0000
-Message-ID: <388666.c2712621980@nixpkgs.nixlore.dev>
-In-Reply-To: <388666@nixpkgs.nixlore.dev>
-References: <388666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.226.0 -> 1.227.1
+Date: Tue, 11 Mar 2025 05:05:21 +0000
+Message-ID: <388768.c2712643438@nixpkgs.nixlore.dev>
+In-Reply-To: <388768@nixpkgs.nixlore.dev>
+References: <388768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388666#issuecomment-2712621980
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388768#issuecomment-2712643438
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working fine on my side. :+1:
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388768`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wasm-tools
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wasm-tools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wasm-tools

@@ -1,28 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacemaker: 2.1.9 -> 3.0.0
-Date: Tue, 11 Mar 2025 09:39:40 +0000
-Message-ID: <372272.c2713361146@nixpkgs.nixlore.dev>
-In-Reply-To: <372272@nixpkgs.nixlore.dev>
-References: <372272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-skyline: init at 0.1.3
+Date: Tue, 11 Mar 2025 19:37:37 +0000
+Message-ID: <372227.merged.1741721857@nixpkgs.nixlore.dev>
+In-Reply-To: <372227@nixpkgs.nixlore.dev>
+References: <372227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372272#issuecomment-2713361146
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372227
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 372272`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- drbd
-- ocf-resource-agents
-- pacemaker
+Merged into master as 81fd4c649bfd5b3bc8c50bdafc5b8329199e8dd0.

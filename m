@@ -1,15 +1,15 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.vadimcn.vscode-lldb: MacOS doesn't see debugserver
-Date: Tue, 11 Mar 2025 14:29:08 +0000
-Message-ID: <387776.c2714529750@nixpkgs.nixlore.dev>
-In-Reply-To: <387776@nixpkgs.nixlore.dev>
-References: <387776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 1.2.7 -> 1.4.0
+Date: Tue, 11 Mar 2025 14:41:50 +0000
+Message-ID: <387599.c2714587588@nixpkgs.nixlore.dev>
+In-Reply-To: <387599@nixpkgs.nixlore.dev>
+References: <387599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387776#issuecomment-2714529750
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387599#issuecomment-2714587588
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I can be the maintainer just for a while. Seems like there are no complexities in the code I will suffer from.
+Sorry if it this is not the right place for this type of comment, but it seems that Pipewire 1.4 [now includes system services for pipewire-pulse](https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/dea6fa7f4c3053050d2819afa80265e5ffb39730). Unless I am mistaken, this PR does not deal with them.

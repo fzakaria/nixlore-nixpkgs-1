@@ -1,53 +1,53 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_Revert_"emacs:_enable_=5F=5FstructuredAttrs_by_defa?= =?utf-8?q?ult_in_elisp_build_hel=E2=80=A6?=
-Date: Tue, 11 Mar 2025 07:54:25 +0000
-Message-ID: <388912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "emacs: enable __structuredAttrs by default in elisp build helpers"
+Date: Tue, 11 Mar 2025 07:54:26 +0000
+Message-ID: <388912.patch.e9dab0cc2009@nixpkgs.nixlore.dev>
+In-Reply-To: <388912@nixpkgs.nixlore.dev>
+References: <388912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388912/commits/e9dab0cc20091a200b3d73309d7a9758fb284565
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…pers"
-
 This reverts commit d64a233e4cfbffffab25b05bfa51487e718be260.
 
-A stdenv bug breaks emacs.pkgs.withPackages wrapper.  A fix PR[1] will take a few weeks to reach users because it has to go through a staging cycle.  Revert this for now to unbreak emacs.pkgs.withPackages wrapper.
+A stdenv bug breaks emacs.pkgs.withPackages wrapper.  A fix PR[1] will
+take a few weeks to reach users because it has to go through a staging
+cycle.  Revert this for now to unbreak emacs.pkgs.withPackages
+wrapper.
 
 [1]: https://github.com/NixOS/nixpkgs/pull/388908
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md         | 3 ---
+ pkgs/applications/editors/emacs/build-support/generic.nix | 1 -
+ 2 files changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/388912
-base-commit: 0ad191ebd6fe4e202f366653717e83b22a3d59ea
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index a4eaebdcbba0..5e58d1c084c5 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -206,9 +206,6 @@
+ 
+ - `pkgs.nextcloud28` has been removed since it's out of support upstream.
+ 
+-- Emacs lisp build helpers, such as `emacs.pkgs.melpaBuild`, now enables `__structuredAttrs` by default.
+-  Environment variables have to be passed via the `env` attribute.
+-
+ - `buildGoModule` now passes environment variables via the `env` attribute. `CGO_ENABLED` should now be specified with `env.CGO_ENABLED` when passing to buildGoModule. Direct specification of `CGO_ENABLED` is now redirected by a compatibility layer with a warning, but will become an error in future releases.
+ 
+   Go-related environment variables previously shadowed by `buildGoModule` now results in errors when specified directly. Such variables include `GOOS` and `GOARCH`.
+diff --git a/pkgs/applications/editors/emacs/build-support/generic.nix b/pkgs/applications/editors/emacs/build-support/generic.nix
+index b4e96f6490fb..ddab4bc70a00 100644
+--- a/pkgs/applications/editors/emacs/build-support/generic.nix
++++ b/pkgs/applications/editors/emacs/build-support/generic.nix
+@@ -61,7 +61,6 @@ lib.extendMkDerivation {
+       propagatedUserEnvPkgs = finalAttrs.packageRequires ++ propagatedUserEnvPkgs;
+ 
+       strictDeps = args.strictDeps or true;
+-      __structuredAttrs = args.__structuredAttrs or true;
+ 
+       inherit turnCompilationWarningToError ignoreCompilationError;
+ 

@@ -1,17 +1,26 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
-Date: Tue, 11 Mar 2025 13:07:45 +0000
-Message-ID: <388941.c2714170810@nixpkgs.nixlore.dev>
-In-Reply-To: <388941@nixpkgs.nixlore.dev>
-References: <388941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: 0.6.0-unstable-2025-03-07 -> 0.6.0-unstable-2025-03-10
+Date: Tue, 11 Mar 2025 13:08:19 +0000
+Message-ID: <388797.c2714172351@nixpkgs.nixlore.dev>
+In-Reply-To: <388797@nixpkgs.nixlore.dev>
+References: <388797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#issuecomment-2714170810
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388797#issuecomment-2714172351
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for letting the build/tests run also on darwin. I personally do not have a darwin machine available. In a second, I will mark the merge request as "draft" and push a potential fix from ducc upstream. Would be awesome if you could test this on darwin as well. If it works, we will create a new release upstream including the fix.
+## `nixpkgs-review` result
 
-The nifty regressions will also be fixed. I propose that we do everything together here in this merge request. Should be rather simple to fix everything.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388797`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shadps4

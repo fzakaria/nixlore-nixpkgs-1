@@ -1,23 +1,16 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/code-server: recommend libargon2 over `npx argon2-cli`
-Date: Tue, 11 Mar 2025 07:51:48 +0000
-Message-ID: <388640.rc1988611740@nixpkgs.nixlore.dev>
-In-Reply-To: <388640.rc1986901277@nixpkgs.nixlore.dev>
-References: <388640@nixpkgs.nixlore.dev> <388640.rc1986901277@nixpkgs.nixlore.dev>
+Subject: Binary packages that should be built from source
+Date: Tue, 11 Mar 2025 07:52:33 +0000
+Message-ID: <388911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388640#discussion_r1988611740
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388911
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
-> @@ -86,7 +86,7 @@ in
->        hashedPassword = lib.mkOption {
->          default = "";
->          description = ''
-> -          Create the password with: `echo -n 'thisismypassword' | npx argon2-cli -e`.
-> +          Create the password with: {command}`echo -n 'thisismypassword' | nix run nixpkgs#libargon2 -- "$(pwgen 20 -n1)" -e`
+(Obviously there are more than just the few attached here—`meta.sourceProvenance` should let you track all of them—but these are the few high-profile packages which [were in a Project](https://web.archive.org/web/20220905145310/https://github.com/NixOS/nixpkgs/projects/6) before GitHub rewrote that system.)
 
-oh, you're right. sorry
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/388911

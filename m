@@ -1,12 +1,12 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.smpclient: init at 4.4.2
-Date: Tue, 11 Mar 2025 23:12:10 +0000
-Message-ID: <389115.patch.38fb09df8032@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] smpmgr: init at 0.12.0
+Date: Tue, 11 Mar 2025 23:12:11 +0000
+Message-ID: <389115.patch.c4f3b5762e18@nixpkgs.nixlore.dev>
 In-Reply-To: <389115@nixpkgs.nixlore.dev>
 References: <389115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389115/commits/38fb09df80322c6e0bffc45d71df3e072f64a321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389115/commits/c4f3b5762e18add70c11d8db0a9a2673e75d896a
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,86 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
- .../python-modules/smpclient/default.nix      | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/smpclient/default.nix
+ pkgs/by-name/sm/smpmgr/package.nix | 56 ++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smpmgr/package.nix
 
-diff --git a/pkgs/development/python-modules/smpclient/default.nix b/pkgs/development/python-modules/smpclient/default.nix
+diff --git a/pkgs/by-name/sm/smpmgr/package.nix b/pkgs/by-name/sm/smpmgr/package.nix
 new file mode 100644
-index 000000000000..7b51f0955b9d
+index 000000000000..a7c6be3a41f7
 --- /dev/null
-+++ b/pkgs/development/python-modules/smpclient/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/sm/smpmgr/package.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
-+  async-timeout,
-+  bleak,
-+  intelhex,
-+  pyserial,
-+  smp,
-+  pytest-asyncio,
-+  pytestCheckHook,
++  python3Packages,
++  versionCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "smpclient";
-+  version = "4.4.2";
++python3Packages.buildPythonApplication rec {
++  pname = "smpmgr";
++  version = "0.12.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "intercreate";
-+    repo = "smpclient";
++    repo = "smpmgr";
 +    tag = version;
-+    hash = "sha256-qbf0xGK1RYaeEIAsbkZ2cWj/MQrmVwm2IKmOkihxBDE=";
++    hash = "sha256-HNL9e3D/uZwJI0d4escbhe51zKH7hBFAnCGZZuZdla4=";
 +  };
 +
-+  build-system = [
++  build-system = with python3Packages; [
 +    poetry-core
++    poetry-dynamic-versioning
++    setuptools
 +  ];
 +
-+  dependencies = [
-+    async-timeout
-+    bleak
-+    intelhex
-+    pyserial
-+    smp
++  dependencies = with python3Packages; [
++    readchar
++    smpclient
++    typer
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytest-asyncio
++  nativeCheckInputs = with python3Packages; [
 +    pytestCheckHook
++    versionCheckHook
 +  ];
 +
 +  pythonRelaxDeps = [
-+    "smp"
-+  ];
-+
-+  pythonImportsCheck = [
++    "typer"
 +    "smpclient"
 +  ];
 +
++  versionCheckProgramArg = [ "--version" ];
++
++  pythonImportsCheck = [
++    "smpmgr"
++  ];
++
 +  meta = {
-+    description = "Simple Management Protocol (SMP) Client for remotely managing MCU firmware";
-+    homepage = "https://github.com/intercreate/smpclient";
-+    changelog = "https://github.com/intercreate/smpclient/releases/tag/${version}";
++    description = "Simple Management Protocol (SMP) Manager for remotely managing MCU firmware";
++    homepage = "https://github.com/intercreate/smpmgr";
++    changelog = "https://github.com/intercreate/smpmgr/releases/tag/${version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ otavio ];
++    mainProgram = "smpmgr";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 607e0ec1757a..a72bd71169e8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15854,6 +15854,8 @@ self: super: with self; {
- 
-   smp = callPackage ../development/python-modules/smp { };
- 
-+  smpclient = callPackage ../development/python-modules/smpclient { };
-+
-   smpp-pdu = callPackage ../development/python-modules/smpp-pdu { };
- 
-   smpplib = callPackage ../development/python-modules/smpplib { };

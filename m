@@ -1,30 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 3.3.0 -> 3.4.0
-Date: Wed, 12 Mar 2025 16:53:06 +0000
-Message-ID: <389164.c2718521366@nixpkgs.nixlore.dev>
-In-Reply-To: <389164@nixpkgs.nixlore.dev>
-References: <389164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gum: 0.15.2 -> 0.16.0
+Date: Wed, 12 Mar 2025 16:53:47 +0000
+Message-ID: <389134.r2679224844@nixpkgs.nixlore.dev>
+In-Reply-To: <389134@nixpkgs.nixlore.dev>
+References: <389134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389164#issuecomment-2718521366
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389134#pullrequestreview-2679224844
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389164`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- htop-vim
-
-  :white_check_mark: 1 package built:
-
-- htop
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

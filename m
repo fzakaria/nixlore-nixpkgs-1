@@ -1,26 +1,17 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.45 -> 0.4.47
-Date: Wed, 12 Mar 2025 23:39:13 +0000
-Message-ID: <389360.c2719357635@nixpkgs.nixlore.dev>
-In-Reply-To: <389360@nixpkgs.nixlore.dev>
-References: <389360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.19.17 -> 0.19.19
+Date: Wed, 12 Mar 2025 23:40:03 +0000
+Message-ID: <389303.r2680091938@nixpkgs.nixlore.dev>
+In-Reply-To: <389303@nixpkgs.nixlore.dev>
+References: <389303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389360#issuecomment-2719357635
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389303#pullrequestreview-2680091938
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389360 --package mdbook`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- mdbook
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

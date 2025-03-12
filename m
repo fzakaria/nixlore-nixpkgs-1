@@ -1,41 +1,29 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnf-plugins-core: 4.10.0 -> 4.10.1
-Date: Wed, 12 Mar 2025 13:13:09 +0000
-Message-ID: <389217.patch.a3860b09b339@nixpkgs.nixlore.dev>
-In-Reply-To: <389217@nixpkgs.nixlore.dev>
-References: <389217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fg-virgil: 0.17.3 -> 0.18.0, excalifont: init at 0.18.0
+Date: Wed, 12 Mar 2025 13:13:14 +0000
+Message-ID: <389202.rc1991475139@nixpkgs.nixlore.dev>
+In-Reply-To: <389202.patch.f46564fdea61@nixpkgs.nixlore.dev>
+References: <389202@nixpkgs.nixlore.dev> <389202.patch.f46564fdea61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389217/commits/a3860b09b33972ae20b97859fe11accbdab332fb
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389202#discussion_r1991475139
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
----
- pkgs/development/python-modules/dnf-plugins-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ex/excalifont/package.nix b/pkgs/by-name/ex/excalifont/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "excalifont";
+> +  version = "0.18.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "excalidraw";
+> +    repo = "excalidraw";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/development/python-modules/dnf-plugins-core/default.nix b/pkgs/development/python-modules/dnf-plugins-core/default.nix
-index dfcf0b746f73..bc213157ed00 100644
---- a/pkgs/development/python-modules/dnf-plugins-core/default.nix
-+++ b/pkgs/development/python-modules/dnf-plugins-core/default.nix
-@@ -23,7 +23,7 @@ in
- 
- buildPythonPackage rec {
-   pname = "dnf-plugins-core";
--  version = "4.10.0";
-+  version = "4.10.1";
-   format = "other";
- 
-   outputs = [
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "rpm-software-management";
-     repo = "dnf-plugins-core";
-     tag = version;
--    hash = "sha256-7MPCLnclRT07m6CrGguDxSB+sIybp4tMcExU9+Sz9EM=";
-+    hash = "sha256-nZyM61bQ9L4t3/fa9cP+xo9ke00e6w2Obt80OpqOG8A=";
-   };
- 
-   postPatch = ''
+```suggestion
+    tag = "v${finalAttrs.version}";
+```

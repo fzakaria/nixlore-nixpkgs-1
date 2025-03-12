@@ -1,31 +1,17 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.astro-build.astro-vscode: fix hash
-Date: Wed, 12 Mar 2025 14:26:33 +0000
-Message-ID: <389242.patch.7452000c6f01@nixpkgs.nixlore.dev>
-In-Reply-To: <389242@nixpkgs.nixlore.dev>
-References: <389242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svdtools: 0.4.4 -> 0.4.5
+Date: Wed, 12 Mar 2025 14:28:00 +0000
+Message-ID: <389083.r2678724685@nixpkgs.nixlore.dev>
+In-Reply-To: <389083@nixpkgs.nixlore.dev>
+References: <389083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389242/commits/7452000c6f01ca711c73161608474138fba6d2a0
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389083#pullrequestreview-2678724685
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c3ce6c6d7bfe..4d858dd45bd4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -392,7 +392,7 @@ let
-           name = "astro-vscode";
-           publisher = "astro-build";
-           version = "2.15.4";
--          hash = "sha256-gpDbEasdrpY9Djd6g9lUYXcMFZRBMn7P4wW0/iU+qz8=";
-+          hash = "sha256-dyv7GTscj57Uc+HgImXETKW8olGcWpL+FyAHoS36rmk=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/astro-build.astro-vscode/changelog";
+Reviewed-by: newAM <newAM@users.noreply.github.com>

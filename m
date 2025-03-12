@@ -1,17 +1,17 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package readd request: Logseq
-Date: Wed, 12 Mar 2025 23:17:48 +0000
-Message-ID: <389011.c2719331284@nixpkgs.nixlore.dev>
-In-Reply-To: <389011@nixpkgs.nixlore.dev>
-References: <389011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.latex2pydata: 0.4.1 -> 0.5.0
+Date: Wed, 12 Mar 2025 23:43:06 +0000
+Message-ID: <388877.r2680095799@nixpkgs.nixlore.dev>
+In-Reply-To: <388877@nixpkgs.nixlore.dev>
+References: <388877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389011#issuecomment-2719331284
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388877#pullrequestreview-2680095799
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can just use an older revision of nixpkgs until then (only for this package).
+Approved.
 
-That's what I ended up doing. It works, but it added a few GB to my system's closure size.
+Reviewed-by: romildo <romildo@users.noreply.github.com>

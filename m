@@ -1,16 +1,17 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Wed, 12 Mar 2025 20:59:07 +0000
-Message-ID: <388463.c2719114494@nixpkgs.nixlore.dev>
-In-Reply-To: <388463@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] zarf: 0.41.0 -> 0.50.0
+Date: Wed, 12 Mar 2025 21:11:13 +0000
+Message-ID: <388272.c2719140645@nixpkgs.nixlore.dev>
+In-Reply-To: <388272@nixpkgs.nixlore.dev>
+References: <388272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2719114494
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388272#issuecomment-2719140645
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-uhhh is it preferable to have no broken commits? i.e. stuff that wouldn't eval?
-cuz to do so I have to add all the plugin packages together with dovecot_2_4 in a single commit
+I suppose the first sentence of the nixpkgs manual states: https://nixos.org/manual/nixpkgs/stable/#overview-of-nixpkgs
+
+> Nix expressions describe how to build packages from source and are collected in the [nixpkgs repository](https://github.com/NixOS/nixpkgs).

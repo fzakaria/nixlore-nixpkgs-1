@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
-Date: Wed, 12 Mar 2025 21:55:15 +0000
-Message-ID: <388679.c2719219608@nixpkgs.nixlore.dev>
-In-Reply-To: <388679@nixpkgs.nixlore.dev>
-References: <388679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/firefox: migrate to runTest
+Date: Wed, 12 Mar 2025 22:06:03 +0000
+Message-ID: <388774.c2719236161@nixpkgs.nixlore.dev>
+In-Reply-To: <388774@nixpkgs.nixlore.dev>
+References: <388774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#issuecomment-2719219608
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388774#issuecomment-2719236161
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You never ship old browser versions, every other release is a security update.
+Looks like 8ed2c5f96192addbf8e83dff1080df7ba2c15ca9 caused a minor eval failures for test. Proposed the fix as:
+- https://github.com/NixOS/nixpkgs/pull/389369

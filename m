@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wifi-qr: 0.3-unstable-2023-09-30 -> 0.4
-Date: Wed, 12 Mar 2025 21:27:30 +0000
-Message-ID: <389324.merged.1741814850@nixpkgs.nixlore.dev>
-In-Reply-To: <389324@nixpkgs.nixlore.dev>
-References: <389324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse: use fetchCargoVendor
+Date: Wed, 12 Mar 2025 21:31:48 +0000
+Message-ID: <389327.c2719178465@nixpkgs.nixlore.dev>
+In-Reply-To: <389327@nixpkgs.nixlore.dev>
+References: <389327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389324
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389327#issuecomment-2719178465
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46fcc3948f44ee4d10c84e56e29223626917fbb6.
+It's fine with just removing lock file. It can be a rabbit hole :slightly_smiling_face:

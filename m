@@ -1,17 +1,59 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.odc-geo: 0.4.9 -> 0.4.10
-Date: Wed, 12 Mar 2025 10:36:23 +0000
-Message-ID: <388991.r2677913618@nixpkgs.nixlore.dev>
-In-Reply-To: <388991@nixpkgs.nixlore.dev>
-References: <388991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
+Date: Wed, 12 Mar 2025 10:36:36 +0000
+Message-ID: <388941.c2717421245@nixpkgs.nixlore.dev>
+In-Reply-To: <388941@nixpkgs.nixlore.dev>
+References: <388941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388991#pullrequestreview-2677913618
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#issuecomment-2717421245
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388941`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python313Packages.ducc0
+- python313Packages.ducc0.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist

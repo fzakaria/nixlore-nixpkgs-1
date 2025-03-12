@@ -1,47 +1,181 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-24.11] tandoor-recipes: fix build, 1.5.19 -> 1.5.31
-Date: Wed, 12 Mar 2025 16:01:00 +0000
-Message-ID: <389268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tandoor-recipes: fix build
+Date: Wed, 12 Mar 2025 16:01:01 +0000
+Message-ID: <389268.patch.a9d8c09317ca@nixpkgs.nixlore.dev>
+In-Reply-To: <389268@nixpkgs.nixlore.dev>
+References: <389268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389268/commits/a9d8c09317ca272904fbb511f174ed4df2363c4b
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ISSUES FIXED: #388769
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/tandoor-recipes/default.nix          | 96 ++++++-------------
+ .../misc/tandoor-recipes/frontend.nix         |  6 +-
+ 2 files changed, 33 insertions(+), 69 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389268
-base-commit: a9edb749120a0000c7af2cbf078f4ef09fac5c72
+diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
+index 6eacd3758f65..be9e72dd8a57 100644
+--- a/pkgs/applications/misc/tandoor-recipes/default.nix
++++ b/pkgs/applications/misc/tandoor-recipes/default.nix
+@@ -1,52 +1,15 @@
+ { callPackage
+ , nixosTests
+-, python311
+-, fetchFromGitHub
++, python3
+ }:
+ let
+-  # python-ldap-3.4.4 does not work with python3(12)
+-  python = python311.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      validators = super.validators.overridePythonAttrs (_: rec {
+-        version = "0.20.0";
+-        src = fetchFromGitHub {
+-          owner = "python-validators";
+-          repo = "validators";
+-          tag = version;
+-          hash = "sha256-ZnLyTHlsrXthGnaPzlV2ga/UTm5SSEHLTwC/tobiPak=";
+-        };
+-        propagatedBuildInputs = [ super.decorator super.six ];
+-      });
+-
+-      djangorestframework = super.djangorestframework.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.14.0";
+-        src = oldAttrs.src.override {
+-          rev = version;
+-          hash = "sha256-Fnj0n3NS3SetOlwSmGkLE979vNJnYE6i6xwVBslpNz4=";
+-        };
+-        nativeCheckInputs = with super; [
+-          pytest7CheckHook
+-          pytest-django
+-        ];
+-      });
+-
+-      # python3.11-extruct-0.16.0 doesn't work with lxml-5.2.2
+-      lxml = super.lxml.overridePythonAttrs (oldAttrs: rec {
+-        version = "5.1.0";
+-        src = oldAttrs.src.override {
+-          tag = version;
+-          hash = "sha256-eWLYzZWatYDmhuBTZynsdytlNFKKmtWQ1XIyzVD8sDY=";
+-        };
+-      });
+-    };
+-  };
++  python = python3;
+ 
+   common = callPackage ./common.nix { };
+ 
+   frontend = callPackage ./frontend.nix { };
+ in
+-python.pkgs.pythonPackages.buildPythonPackage rec {
++python.pkgs.pythonPackages.buildPythonPackage {
+   pname = "tandoor-recipes";
+ 
+   inherit (common) version src;
+@@ -62,50 +25,51 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = with python.pkgs; [
+-    aiohttp
+-    beautifulsoup4
+-    bleach
+-    bleach-allowlist
+-    boto3
+-    cryptography
+     django
+-    django-allauth
++    cryptography
+     django-annoying
+-    django-auth-ldap
+     django-cleanup
+-    django-cors-headers
+     django-crispy-forms
+     django-crispy-bootstrap4
+-    django-hcaptcha
+-    django-js-reverse
+-    django-oauth-toolkit
+-    django-prometheus
+-    django-scopes
+-    django-storages
+     django-tables2
+-    django-webpack-loader
+-    django-treebeard
+     djangorestframework
+     drf-writable-nested
++    django-oauth-toolkit
++    bleach
+     gunicorn
+-    icalendar
+-    jinja2
+     lxml
+     markdown
+-    microdata
+     pillow
+     psycopg2
+-    pyppeteer
+     python-dotenv
+-    pytube
+-    pyyaml
+-    recipe-scrapers
+     requests
+     six
+-    uritemplate
+-    validators
+     webdavclient3
+     whitenoise
++    icalendar
++    pyyaml
++    uritemplate
++    beautifulsoup4
++    microdata
++    jinja2
++    django-webpack-loader
++    django-js-reverse
++    django-allauth
++    recipe-scrapers
++    django-scopes
++    django-treebeard
++    django-cors-headers
++    django-storages
++    boto3
++    django-prometheus
++    django-hcaptcha
++    python-ldap
++    django-auth-ldap
++    pyppeteer
++    pytubefix
++    aiohttp
++    inflection
++    redis
+   ];
+ 
+   configurePhase = ''
+diff --git a/pkgs/applications/misc/tandoor-recipes/frontend.nix b/pkgs/applications/misc/tandoor-recipes/frontend.nix
+index 0248e5ffbae0..1e0735d15fe7 100644
+--- a/pkgs/applications/misc/tandoor-recipes/frontend.nix
++++ b/pkgs/applications/misc/tandoor-recipes/frontend.nix
+@@ -3,7 +3,7 @@
+   fetchYarnDeps,
+   fixup-yarn-lock,
+   callPackage,
+-  nodejs,
++  nodejs_20,
+   yarn,
+ }:
+ let
+@@ -22,8 +22,8 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [
+     fixup-yarn-lock
+-    nodejs
+-    yarn
++    nodejs_20
++    (yarn.override { nodejs = nodejs_20; })
+   ];
+ 
+   configurePhase = ''

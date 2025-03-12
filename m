@@ -1,17 +1,19 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] databricks-cli: 0.237 -> 0.243
-Date: Wed, 12 Mar 2025 14:53:09 +0000
-Message-ID: <388951.c2718165229@nixpkgs.nixlore.dev>
-In-Reply-To: <388951@nixpkgs.nixlore.dev>
-References: <388951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/heimdal: extend nixos test, fix multitarget principals in acls
+Date: Wed, 12 Mar 2025 14:58:51 +0000
+Message-ID: <389033.r2678848663@nixpkgs.nixlore.dev>
+In-Reply-To: <389033@nixpkgs.nixlore.dev>
+References: <389033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388951#issuecomment-2718165229
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389033#pullrequestreview-2678848663
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taranarmo thanks for updating and want to join as maintainer :-)
+Approved.
 
-I can see the build is failing (see above). Looks like test `TestVenvSuccess` fails with missing `uv`. Maybe it helps to add `uv` to check inputs?
+NixOS tests are so good tbh
+
+Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>

@@ -1,159 +1,46 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quirc: drop SDL dependency
-Date: Wed, 12 Mar 2025 07:45:35 +0000
-Message-ID: <389124.c2716935019@nixpkgs.nixlore.dev>
-In-Reply-To: <389124@nixpkgs.nixlore.dev>
-References: <389124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] castget: 2.0.1 -> 2.0.1-unstable-2025-01-25; unbreak
+Date: Wed, 12 Mar 2025 07:51:09 +0000
+Message-ID: <389161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389124#issuecomment-2716935019
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389161
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 389124`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 18 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- manim
-- manim-slides
-- manim-slides.dist
-- manim.dist
-- python312Packages.manim
-- python312Packages.manim-slides
-- python312Packages.manim-slides.dist
-- python312Packages.manim.dist
-- python312Packages.shazamio
-- python312Packages.shazamio.dist
-- python313Packages.manim
-- python313Packages.manim-slides
-- python313Packages.manim-slides.dist
-- python313Packages.manim.dist
-- python313Packages.shazamio
-- python313Packages.shazamio.dist
-- shaq
-- shaq.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 113 packages built:
-
-- aider-chat (python312Packages.aider-chat)
-- aider-chat.dist (python312Packages.aider-chat.dist)
-- audiobookshelf
-- deltatouch
-- escrotum
-- escrotum.dist
-- escrotum.man
-- ffcast
-- ffmpeg-full (ffmpeg_7-full)
-- ffmpeg-full.bin (ffmpeg_7-full.bin)
-- ffmpeg-full.data (ffmpeg_7-full.data)
-- ffmpeg-full.dev (ffmpeg_7-full.dev)
-- ffmpeg-full.doc (ffmpeg_7-full.doc)
-- ffmpeg-full.lib (ffmpeg_7-full.lib)
-- ffmpeg-full.man (ffmpeg_7-full.man)
-- ffsubsync
-- ffsubsync.dist
-- git-sim
-- git-sim.dist
-- gruut (python312Packages.gruut)
-- gruut.dist (python312Packages.gruut.dist)
-- handbrake
-- imagination
-- immich
-- jellyfin
-- jellyfin-ffmpeg
-- jellyfin-ffmpeg.bin
-- jellyfin-ffmpeg.data
-- jellyfin-ffmpeg.dev
-- jellyfin-ffmpeg.doc
-- jellyfin-ffmpeg.lib
-- jellyfin-ffmpeg.man
-- kdePackages.kdenlive
-- kdePackages.kdenlive.debug
-- kdePackages.kdenlive.dev
-- kdePackages.kdenlive.devtools
-- lacus
-- lacus.dist
-- libsForQt5.kdenlive (plasma5Packages.kdenlive)
-- soundkonverter (libsForQt5.soundkonverter)
-- midivisualizer
-- monero-gui
-- mpvScripts.autosubsync-mpv
-- open-webui
-- open-webui.dist
-- peek
-- printrun
-- printrun.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.aigpy
-- python312Packages.aigpy.dist
-- python312Packages.auditok
-- python312Packages.auditok.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python312Packages.moderngl-window
-- python312Packages.moderngl-window.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python312Packages.pydub
-- python312Packages.pydub.dist
-- python312Packages.pyglet
-- python312Packages.pyglet.dist
-- python312Packages.pyrender
-- python312Packages.pyrender.dist
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python313Packages.aigpy
-- python313Packages.aigpy.dist
-- python313Packages.auditok
-- python313Packages.auditok.dist
-- python313Packages.gradio
-- python313Packages.gradio-client
-- python313Packages.gradio-client.dist
-- python313Packages.gradio-pdf
-- python313Packages.gradio-pdf.dist
-- python313Packages.gradio.dist
-- python313Packages.gruut
-- python313Packages.gruut.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.moderngl-window
-- python313Packages.moderngl-window.dist
-- python313Packages.pydub
-- python313Packages.pydub.dist
-- python313Packages.pyglet
-- python313Packages.pyglet.dist
-- python313Packages.pyrender
-- python313Packages.pyrender.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- quirc
-- restream
-- rofi-screenshot
-- tidal-dl
-- tidal-dl.dist
-- tone
-- tts
-- tts.dist
-- vokoscreen
-- wlr-layout-ui
-- wlr-layout-ui.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389161
+base-commit: d7d18819bb70a1efe951dfa1eac9eebc01748c25

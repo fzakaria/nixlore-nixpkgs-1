@@ -1,48 +1,73 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "Nishimara" <me@nishimara.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zapret: set cflags
-Date: Wed, 12 Mar 2025 17:22:19 +0000
-Message-ID: <389287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zapret: add information about commit and version
+Date: Wed, 12 Mar 2025 17:22:20 +0000
+Message-ID: <389287.patch.b58ef718f995@nixpkgs.nixlore.dev>
+In-Reply-To: <389287@nixpkgs.nixlore.dev>
+References: <389287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389287/commits/b58ef718f995e33f61211a866a43134cc00d17e1
 X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add NIX_CFLAGS_COMPILE to let zapret know it's own version and git commit.
-Set `platforms` instead of using `broken` to clearly set supported platforms.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/za/zapret/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389287
-base-commit: 1938d26acf251a542721b4469bdb5c9b8fd0ceb7
+diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
+index 534effaa4ef2..9f44fc65c395 100644
+--- a/pkgs/by-name/za/zapret/package.nix
++++ b/pkgs/by-name/za/zapret/package.nix
+@@ -21,8 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "bol-van";
+     repo = "zapret";
++
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse --short HEAD > $out/COMMIT
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OeOnzqYyRAQNRtjtPHwzDL/csuTAUgIRJKsPVr3iBac=";
++    hash = "sha256-cwwj0xGEiR3sg2WheurtQo6Hy5JAARcZJNHEHMfAoOE=";
+   };
+ 
+   buildInputs = [
+@@ -31,12 +39,17 @@ stdenv.mkDerivation (finalAttrs: {
+     libnetfilter_queue
+     libnfnetlink
+   ];
++
+   nativeBuildInputs = [
+     iptables
+     nftables
+     gawk
+   ];
+ 
++  preBuild = ''
++    makeFlagsArray+=("CFLAGS=-DZAPRET_GH_VER=${finalAttrs.src.tag} -DZAPRET_GH_HASH=`cat $src/COMMIT`")
++  '';
++
+   makeFlags = [ "TGT=${placeholder "out"}/bin" ];
+ 
+   installPhase = ''
+@@ -88,12 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "DPI bypass multi platform";
+     homepage = "https://github.com/bol-van/zapret";
+-    changelog = "https://github.com/bol-van/zapret/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/bol-van/zapret/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ nishimara ];
+     mainProgram = "zapret";
+-
+-    # probably gonna work on darwin, but untested
+-    broken = stdenv.hostPlatform.isDarwin;
++    platforms = lib.platforms.linux;
+   };
+ })

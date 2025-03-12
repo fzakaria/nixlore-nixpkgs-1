@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bbenne10" <bbenne10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tcxreader: 0.4.10 -> 0.4.11
-Date: Wed, 12 Mar 2025 13:27:14 +0000
-Message-ID: <388840.r2678485555@nixpkgs.nixlore.dev>
-In-Reply-To: <388840@nixpkgs.nixlore.dev>
-References: <388840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.simplekv: fix dependencies
+Date: Wed, 12 Mar 2025 13:28:13 +0000
+Message-ID: <388796.c2717888705@nixpkgs.nixlore.dev>
+In-Reply-To: <388796@nixpkgs.nixlore.dev>
+References: <388796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388840#pullrequestreview-2678485555
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796#issuecomment-2717888705
+X-GitHub-Login: bbenne10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Updated. Thanks for the hand holding :P

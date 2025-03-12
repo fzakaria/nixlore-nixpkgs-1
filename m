@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay: 1.29.2 -> 1.29.3
-Date: Wed, 12 Mar 2025 16:53:03 +0000
-Message-ID: <389246.c2718521260@nixpkgs.nixlore.dev>
-In-Reply-To: <389246@nixpkgs.nixlore.dev>
-References: <389246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-discovery: 1.29.2 -> 1.29.3
+Date: Wed, 12 Mar 2025 16:53:04 +0000
+Message-ID: <389245.c2718521297@nixpkgs.nixlore.dev>
+In-Reply-To: <389245@nixpkgs.nixlore.dev>
+References: <389245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389246#issuecomment-2718521260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389245#issuecomment-2718521297
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 389246`
+Command: `nixpkgs-review pr 389245`
 
 ---
 ### `x86_64-linux`

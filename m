@@ -1,47 +1,108 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xaos: 4.2.1 -> 4.3.3
-Date: Wed, 12 Mar 2025 21:26:51 +0000
-Message-ID: <389362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xaos: 4.2.1 -> 4.3.3
+Date: Wed, 12 Mar 2025 21:26:52 +0000
+Message-ID: <389362.patch.40906aced931@nixpkgs.nixlore.dev>
+In-Reply-To: <389362@nixpkgs.nixlore.dev>
+References: <389362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389362/commits/40906aced9312285add8eb15ea1e3ca6f89e2d67
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xaos-project/XaoS/releases/tag/release-4.3.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/xaos/default.nix | 28 ++++++++++-----------
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 15 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389362
-base-commit: 2a3c023c3eeff725345725396f002383ee96a907
+diff --git a/pkgs/applications/graphics/xaos/default.nix b/pkgs/applications/graphics/xaos/default.nix
+index a337447eaeb5..6dd1c768b85b 100644
+--- a/pkgs/applications/graphics/xaos/default.nix
++++ b/pkgs/applications/graphics/xaos/default.nix
+@@ -2,10 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  qmake,
+-  qtbase,
+-  qttools,
+-  wrapQtAppsHook,
++  qt6,
+   copyDesktopItems,
+ }:
+ 
+@@ -14,7 +11,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "xaos";
+-  version = "4.2.1";
++  version = "4.3.3";
+   outputs = [
+     "out"
+     "man"
+@@ -22,20 +19,22 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchFromGitHub {
+     owner = "xaos-project";
+-    repo = pname;
+-    rev = "release-${version}";
+-    hash = "sha256-JLF8Mz/OHZEEJG/aryKQuJ6B5R8hPJdvln7mbKoqXFU=";
++    repo = "XaoS";
++    tag = "release-${version}";
++    hash = "sha256-EUhh1j0OVpCggpKcUJTRJOMKKy3ZF5Fdrk9yuXc2uEY=";
+   };
+ 
+   nativeBuildInputs = [
+-    qmake
+-    qttools
+-    wrapQtAppsHook
++    qt6.qmake
++    qt6.qttools
++    qt6.wrapQtAppsHook
+     copyDesktopItems
+   ];
+-  buildInputs = [ qtbase ];
++
++  buildInputs = [ qt6.qtbase ];
+ 
+   QMAKE_LRELEASE = "lrelease";
++
+   DEFINES = [
+     "USE_OPENGL"
+     "USE_FLOAT128"
+@@ -43,7 +42,7 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace src/include/config.h \
+-      --replace "/usr/share/XaoS" "${datapath}"
++      --replace-fail "/usr/share/XaoS" "${datapath}"
+   '';
+ 
+   desktopItems = [ "xdg/xaos.desktop" ];
+@@ -56,9 +55,10 @@ stdenv.mkDerivation rec {
+     mkdir -p "${datapath}"
+     cp -r tutorial examples catalogs "${datapath}"
+ 
+-    install -D "xdg/${pname}.png" "$out/share/icons/${pname}.png"
++    install -D "xdg/xaos.png" "$out/share/icons/xaos.png"
+ 
+     install -D doc/xaos.6 "$man/man6/xaos.6"
++
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5e2a2b94421..50eb768eff09 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15622,7 +15622,7 @@ with pkgs;
+ 
+   x32edit = callPackage ../applications/audio/midas/x32edit.nix { };
+ 
+-  xaos = libsForQt5.callPackage ../applications/graphics/xaos { };
++  xaos = callPackage ../applications/graphics/xaos { };
+ 
+   xbindkeys-config = callPackage ../tools/X11/xbindkeys-config {
+     gtk = gtk2;

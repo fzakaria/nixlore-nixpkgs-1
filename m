@@ -1,52 +1,43 @@
-From: "lovelymono" <lovelymono@users.noreply.github.com>
+From: "Nona" <bloodstainedqueen@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-deny: 0.17.0 -> 0.18.2
-Date: Wed, 12 Mar 2025 10:47:20 +0000
-Message-ID: <389186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-deny: 0.17.0 -> 0.18.2
+Date: Wed, 12 Mar 2025 10:47:21 +0000
+Message-ID: <389186.patch.63fba9c6d657@nixpkgs.nixlore.dev>
+In-Reply-To: <389186@nixpkgs.nixlore.dev>
+References: <389186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389186/commits/63fba9c6d6570672b1fbc5db6ab524f50a55a6a4
 X-GitHub-Login: lovelymono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `cargo-deny` to `0.18.2`.
-
-Changelog for `cargo-deny-0.18.2` is <https://github.com/EmbarkStudios/cargo-deny/blob/0.18.2/CHANGELOG.md>.
-
-[GitHub release](https://github.com/EmbarkStudios/cargo-deny/releases/tag/0.18.2).
-[Compare changes on GitHub](https://github.com/EmbarkStudios/cargo-deny/compare/0.17.0...0.18.2).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-deny/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389186
-base-commit: 4fc61bc72cf7fd30ab2d171ce07cee2df5a70550
+diff --git a/pkgs/by-name/ca/cargo-deny/package.nix b/pkgs/by-name/ca/cargo-deny/package.nix
+index f9980ee6eb76..44ac63b9ae51 100644
+--- a/pkgs/by-name/ca/cargo-deny/package.nix
++++ b/pkgs/by-name/ca/cargo-deny/package.nix
+@@ -10,17 +10,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-deny";
+-  version = "0.17.0";
++  version = "0.18.2";
+ 
+   src = fetchFromGitHub {
+     owner = "EmbarkStudios";
+     repo = "cargo-deny";
+     rev = version;
+-    hash = "sha256-SEcs6iYVreZXbZl29CY6orjaN440T4oIh95H93RUUxo=";
++    hash = "sha256-u93x0w6gSPxDCrp9bNJDCxLBZfh8EhXU4qvhklI4GKY=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-egVM6ESB2CzAe4tw+4LRw1A+a/j7CSI1bUIr1EpurIM=";
++  cargoHash = "sha256-3fCACetvO9KRjoTh3V41+vhWFjwaNtoHZ/Zh+Zxmxlc=";
+ 
+   nativeBuildInputs = [
+     pkg-config

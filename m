@@ -1,15 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.2.2 -> 2.2.3
-Date: Wed, 12 Mar 2025 08:41:15 +0000
-Message-ID: <387198.c2717068407@nixpkgs.nixlore.dev>
-In-Reply-To: <387198@nixpkgs.nixlore.dev>
-References: <387198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] electron-{bin,source,chromedriver}_35: init at 35.0.3
+Date: Wed, 12 Mar 2025 09:00:16 +0000
+Message-ID: <387294.c2717132611@nixpkgs.nixlore.dev>
+In-Reply-To: <387294@nixpkgs.nixlore.dev>
+References: <387294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387198#issuecomment-2717068407
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294#issuecomment-2717132611
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind, it was an OOM issue.
+I built `electron_35` successfully from the last commit of this PR.

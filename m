@@ -1,27 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openmpi: fix wrapperData on darwin platform
-Date: Wed, 12 Mar 2025 08:14:08 +0000
-Message-ID: <389036.rc1990915216@nixpkgs.nixlore.dev>
-In-Reply-To: <389036.rc1990898813@nixpkgs.nixlore.dev>
-References: <389036@nixpkgs.nixlore.dev> <389036.rc1990898813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.rtree: 1.3.0 -> 1.4.0
+Date: Wed, 12 Mar 2025 08:27:25 +0000
+Message-ID: <388949.merged.1741768045@nixpkgs.nixlore.dev>
+In-Reply-To: <388949@nixpkgs.nixlore.dev>
+References: <388949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389036#discussion_r1990915216
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388949
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openmpi/package.nix b/pkgs/by-name/op/openmpi/package.nix
-> @@ -176,12 +179,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -            "gcc"
-> -            "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}cc"
-> +            "$CC"
-> +            "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}$CC"
->            ];
->            "c++" = [
-> -            "g++"
-> -            "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}c++"
-
-here $CC will evaluate to clang if stdenv.hostPlatform.isDarwin and gcc if stdenv.hostPlatform.isLinux
+Merged into master as 76f2ce132c041bef17bc4fec3b59d1adf9686b52.

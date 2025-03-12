@@ -1,17 +1,23 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdevil: move to openexr_3
-Date: Tue, 11 Mar 2025 22:51:31 +0000
-Message-ID: <375386.c2715876711@nixpkgs.nixlore.dev>
-In-Reply-To: <375386@nixpkgs.nixlore.dev>
-References: <375386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: standardize JDKs on darwin
+Date: Wed, 12 Mar 2025 16:17:00 +0000
+Message-ID: <375212.rc1991850712@nixpkgs.nixlore.dev>
+In-Reply-To: <375212.patch.fb14d786b378@nixpkgs.nixlore.dev>
+References: <375212@nixpkgs.nixlore.dev> <375212.patch.fb14d786b378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375386#issuecomment-2715876711
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375212#discussion_r1991850712
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I went ahead and just merged this as the other PR seems to be a bit stalled 😅
+> diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
+> @@ -19,7 +19,7 @@ let
+>    providedCpuTypes = builtins.filter (arch: builtins.elem arch validCpuTypes) (
+>      builtins.attrNames sourcePerArch
+>    );
+> -  result = stdenv.mkDerivation {
+> +  result = stdenv.mkDerivation rec {
 
-yeah no problem, I got slow these days 😅
+Be careful with `rec` here. If a user overrides a version on this derivation it won't properly update throughout the derivation, as far as I am aware.

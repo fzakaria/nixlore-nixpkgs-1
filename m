@@ -1,31 +1,15 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update factorio to 2.0.39 (stable) / 2.0.40 (experimental)
-Date: Wed, 12 Mar 2025 22:01:25 +0000
-Message-ID: <389365.c2719228928@nixpkgs.nixlore.dev>
-In-Reply-To: <389365@nixpkgs.nixlore.dev>
-References: <389365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gcsfs: fix hash
+Date: Wed, 12 Mar 2025 22:01:58 +0000
+Message-ID: <389275.merged.1741816918@nixpkgs.nixlore.dev>
+In-Reply-To: <389275@nixpkgs.nixlore.dev>
+References: <389275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389365#issuecomment-2719228928
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389275
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389365`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- factorio
-- factorio-experimental
-- factorio-headless
-- factorio-headless-experimental
-- factorio-space-age
-- factorio-space-age-experimental
+Merged into master as 11dab2057fc67732e3f5dcf8da6e857267934c02.

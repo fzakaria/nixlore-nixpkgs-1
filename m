@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 2.7 -> 2.8
-Date: Wed, 12 Mar 2025 17:17:26 +0000
-Message-ID: <388139.merged.1741799846@nixpkgs.nixlore.dev>
-In-Reply-To: <388139@nixpkgs.nixlore.dev>
-References: <388139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpvScripts.youtube-chat: refactor
+Date: Wed, 12 Mar 2025 17:34:15 +0000
+Message-ID: <388473.rc1991984021@nixpkgs.nixlore.dev>
+In-Reply-To: <388473.rc1987744964@nixpkgs.nixlore.dev>
+References: <388473@nixpkgs.nixlore.dev> <388473.rc1987744964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388139
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388473#discussion_r1991984021
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 984f1d20602ac62a32ef1d50bd7b2ca125ba4f6f.
+> diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
+> @@ -75,9 +76,20 @@ lib.makeOverridable (
+> [...]
+> +          // lib.optionalAttrs (runtime-dependencies != [ ]) {
+> +            extraWrapperArgs =
+> +              [
+> +                "--prefix"
+> +                "PATH"
+> +                ":"
+> +              ]
+> +              ++ (map lib.makeBinPath runtime-dependencies)
+
+Yes sorry, I had noticed and fixed that locally, but failed to push it to various branches

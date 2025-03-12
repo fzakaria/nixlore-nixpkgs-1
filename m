@@ -1,17 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "szkiba" <szkiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libjaylink: Rework package and init module
-Date: Wed, 12 Mar 2025 12:56:35 +0000
-Message-ID: <383510.c2717800230@nixpkgs.nixlore.dev>
-In-Reply-To: <383510@nixpkgs.nixlore.dev>
-References: <383510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xk6: init at 0.14.3
+Date: Wed, 12 Mar 2025 13:07:09 +0000
+Message-ID: <383434.rc1991464393@nixpkgs.nixlore.dev>
+In-Reply-To: <383434.rc1991017969@nixpkgs.nixlore.dev>
+References: <383434@nixpkgs.nixlore.dev> <383434.rc1991017969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510#issuecomment-2717800230
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383434#discussion_r1991464393
+X-GitHub-Login: szkiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you plan to follow up with release notes entries for the previously changed modules?
+> diff --git a/pkgs/by-name/xk/xk6/package.nix b/pkgs/by-name/xk/xk6/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  subPackages = [ "./" ];
+> +
+> +  sourceRoot = "${src.name}/cmd/xk6";
+> +
+> +  vendorHash = null;
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
 
-Sure. I can do that later.
+Thank you, I deleted it.

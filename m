@@ -1,27 +1,45 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromaprint: add checks
-Date: Wed, 12 Mar 2025 12:20:37 +0000
-Message-ID: <389190.rc1991376250@nixpkgs.nixlore.dev>
-In-Reply-To: <389190.rc1991281252@nixpkgs.nixlore.dev>
-References: <389190@nixpkgs.nixlore.dev> <389190.rc1991281252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fg-virgil: 0.17.3 -> 0.18.0, excalifont: init at 0.18.0
+Date: Wed, 12 Mar 2025 12:21:31 +0000
+Message-ID: <389202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389190#discussion_r1991376250
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389202
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chromaprint/package.nix b/pkgs/by-name/ch/chromaprint/package.nix
-> @@ -47,6 +48,30 @@ stdenv.mkDerivation rec {
-> [...]
-> +      url = "https://freemusicarchive.org/file/music/ccCommunity/Blue_Wave_Theory/Surf_Music_Month_Challenge/Blue_Wave_Theory_-_04_-_Skyhawk_Beach.mp3";
-> +      hash = "sha256-91VDWwrcP6Cw4rk72VHvZ8RGfRBrpRE8xo/02dcJhHc=";
-> +      meta.license = lib.licenses.cc-by-sa-40;
-> +    };
-> +
-> +    fingerprint = writeText "chromaprint-fingerprint-compare" ''
-> +      DURATION=155
-> +      FINGERPRINT=AQADtEkSUWEkJUvgERcuHqLEjEGhD7XWFo1D6Ds-TDbRuDHwEv7CYrWN_9BR74Kvo0eXZodDG3kuGCcDdzu2o3xi_EUyajvCOAzO444ew6qO44qG_2h4hLyON1vwB_sLHaXSCDn-HLcNTz0qDT9uhBn5QJOzPDh-XGik46MK7cyD03hQ_Wg4hnj2BNfxzGho9MefHZ-PMw8enIFH5nj24DiTBVWiEQ1XaCdxKeuCnslxPIaTkCHUVVxwPUMfOA2P4y94ZSvkLHuMmhZ-aOGIXoqHVw9-Ej1cgm9QSjyeM7j44OnxLINDKvih91Jw-uikwJGO_pB2DVf24PlEPDo-iLSQNyNxPjiuo3FBR5FQkheO67j2I9zEIFk46thTKvjxD6jqYuOio09wpciJz0dDJw7CX8HxHcxGHUeYfNZxPdATGfkPtjp8KciXTZFw8Qzk6ciLpjpK4sNl4VOyJcQFcpI2mD9OPBeCpodIDt0u9MeZoxce8Dv0DL1w6MfLGA6h_ceXganwIeRz3LjRPg9iaXuK3jiVH9rhE-Fj5DyOSzn60MK_Q8-PH8cJj8WP9EF_PLhy_AjZg8p2wofaMBSeiXCPPrvxcrjxXGiqLOh7MM8GC5qGcyilHNuPdPMRnnjwUUc3sRlcJTv8B32OXYG2o3kyxJ6KVxyOmzfuIA8JrZqC9McFq4nQ1HnwPPjxH36Qd_h03EIfHtfhajfeBD76Dh9fPEcvNGoOucePkjzUL4a-4gvOYGIX4yoN9ej6oKl4_PA0PNXxXWieozJ2XPhRVQ_KG_qCdrDyQT-uH_ahPYKOU9rw4w_RX2g4suBzNApxZhT-oHmO58ONNwdj8YFf7NlxXMeP7_DRy7gYfEdsdkLXHq7y4Au2H9_hUD_yQPt4_AzyG3_Ay0Tto3HwEZ-Hso6EH2FVC5r4I8yO_9hjFt-D2im8RRPqzfiF-IY8FZ9wHc1_1A30F1GzXUG1n_DI47gmUB2P8Hg-6ByqHf_x4-Gha9zx4Rd69qiTEk2dFydeQUOzH-9xoZSCVJWsoG-E3zgT0vgnMBmJdkF0Q_-EmD2eo1GkHL3w4wqPHx9C2kfKkVJRaRemj_hhg9_hH72w48lx6UQY8Rp05BJrnEeP3nDFocyDL8GuBhfyoP6h8_hxZjF0I9NX3CZwpD70ExkV4twLb0F9_MFBZcsqIX-I_3C2SriWHT9-tNKPrgw4emNR-EItBj8aM0F7Qv014g_eoX3wafCNWgm6C3-g_eh9PLNwnRzOPDgPKzTyw-_R48UjLbhCvEL8EGUHi_ngHadB5cZ9_OjxVCkO_WC0XbiOH46147iOH4rlGN6C-jiu5RgdPfgVnEmEWjhhDsxHvDviB19y5MelhIFmClZOhBe4vfiDB48kwjdY5rh0JP-RX7hyXJpI4TqqLPrgypj4Hb-FXimeBY92XDecXPCFPjgjOogpWRP0ozvR_MF34znOQ7_QiMu0oZ8i6By6Hlp-fB-qp2h6nBe-yQjz6ER4KcUNscqHnB7e5viPRtTRo-k1hHoO7VKIMKOOL8qFX-g8OFSF_jil4foRcsnRZNlS5Hoj5JzgSTz0qEK-Bu1JoulmBU_j4wgPLXuGPJmF48e0D814Iamj43GFnIeP6GKOLzuS6uhYwz9c4UT6kNCZfMif40syEqVEB0-FMBcqJjwuZUFPNCz2PLgXLsFFBTweUYdeNA9q6sGV40yMQzxjfFFI_EGpwPUhKgbzB2EYZXnQ8fhM5DF8Df-EK4rKQM-NP2guhN1xJSITnDme46DOG1dG4b5iPJEQpkLpFdDY5cFvlEqDs8N9WI_xxcX148mWNBkkNTy0w3lClDou5kGzRXoQ-kb16Gi6eeD0HAyjGs-PT8iVHN6DzjFxBsezXGDCHdoRkomi4cuLmriOXo_QMA-e4xJ1hPmSsdBkPci140k-ozlO3Ay6KTs-4Tp6IczxSMPlI1vEI6QGO9B9wg8C_0No5TgzHI8P7bTgc8WTB4JK4VeEHBWFRyOu7Mg33PlwitCq-DhyfciJs_APzRSRLxGOJ-qCJq5jvMcnwUdWtvChXT7xCl9xHU_oBpXPwGR0MP_xE83R53hF9DK05DiH-7i6oMl-nIdfg3nRH813PJuQE99yPB-qag98HS8ORwdpPD-cXkIOfTyOyvgNPXrQMVIRiseNg8l5lF2OHx_CNA0ubTvEg9ShZX2Oe0ygMjl-nAH1IOeeEGdL8KiLMNLxh7iiB3wu4zt6Hc1I_AsuXXgOLfOKIt6iDqeV4HGFD5-NMOiJ68ShH0fVBJeh1ujEofyQadqFi8fn5KB-hD9UOkeucRyaqOizHDeaLRb2JcoRpg2OSw-uH_WIyoZ-1D-mPER-HCeaUPkI60e5WCp-FH7xI9cOH98P7cYZfBJ-Qh1KCc8egXdx-XBsaOV6fCp-_EUX8dDCnfhFFJ56cDpOOLkOfYN_aD8ucWi5B488oRTi6sMfdEGYL4RkpgR-5A-eBeFGOA-0JwvCC-zRMxXeZMeDMA_6VIW6o7nAlodDQXtxPbjwXfiGi4emHc1xziD1o4mF5wCPFCfKCEEEkMIwK5Qg0AoDAFJACFOQEIwgAbABzAADBEHEAICUIgABgRgQDCCFlAEACAIUM4AJBgQBADHiBIAIAMKkIAQ4ISADhACjmAIAAGUUQUIBwSggChAOQHKAEGSARYZoZRwhBBEELABIESYMAgQIhIyDSAnFGGBAQWMwJQQJB6EQwDgIDEEAAACIYEooBYkAQAgkiKDWMCOgkkpggQhmThCGlBBIMAksUw4QAAhAAgJDAEHASAQUIg4ZgoQQVAiGgFDMAEYYMogxYJwyQglnlBEIEEiRRQITZZggQCBinDKEMEEMAFYBKCAASFkBAEAGGaeEMEA4Ig1gQhFCBJEECIggUIIhgZhhTBHkiCASCEEAWEg5A6QAAjkFgHCOCCG4EBAx45gBCEgmiFIEM4OAghIpBgaAghnGDBDKDKeUBUQwhYgBCBIilFVKAMaIYMAgB5QAwlkCoDNECCKJIMhQZqQgjACBjAEQOMIUkIBQZ5gwgCgIlUFIEGWscgAZJghCAhKBrDHMAEQMcsoowiBQxDhjAISEAAMoQwQpBxAQkAgCAAUAKgKgEcwA5AyAQAgKFADECcMEEEgAQxwhDBmBBAACOYAAGAKZaJgxyBAqgCGSEGeAIEAJqgVxxgAihEFAEEYcMEwBgQBBCjAgCAKGIwQYMw4ACIwBBiIghANCEKAMEwYAAQRgBiimHJMNGMAMUcA4ARoARlgDLAgEEAMJA8IQhAAAQAogBEJGMIWQEgIQZ4RwDgnQhABACMCcA0AggQQxUBBmFBEECkAgIMIQxwQgAgBAuBUEAKCIoMQJA6gIkDDFATDAACScJIgAIAQDiAADAFNOIIEIQwISAUiBLCKDIEDCGASAUAg4xwQgwCgFgAKWCUIcEkYI4gVRRgliGBCEGEGEIkIBIAQyhgABFBLMIAAckoIRIKAARAAFiBNOEAcAIkIxCKgC
+## Things done
 
-hash is a good call
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389202
+base-commit: f4fe19b22362b1244795ffaf6f719862bb7e27a2

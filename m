@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talosctl: 1.9.4 -> 1.9.5
-Date: Wed, 12 Mar 2025 20:25:27 +0000
-Message-ID: <389349.patch.3bfac80d11f2@nixpkgs.nixlore.dev>
-In-Reply-To: <389349@nixpkgs.nixlore.dev>
-References: <389349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-manager: 5.5.1 -> 5.6.1
+Date: Wed, 12 Mar 2025 20:33:42 +0000
+Message-ID: <389257.c2719063934@nixpkgs.nixlore.dev>
+In-Reply-To: <389257@nixpkgs.nixlore.dev>
+References: <389257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389349/commits/3bfac80d11f26dda94648ec755c3c1f1a665c601
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389257#issuecomment-2719063934
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talosctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
-index 041faa531b8c..82b2756839c5 100644
---- a/pkgs/by-name/ta/talosctl/package.nix
-+++ b/pkgs/by-name/ta/talosctl/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "talosctl";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     tag = "v${version}";
--    hash = "sha256-gD9fIBILqSFExTIziNx6Hy6TpsBC90yHSfSDB9fhKwA=";
-+    hash = "sha256-2YKZfW62yOA8uV3bn6at/9YV3OHjiMuqA1SUupyAAx4=";
-   };
- 
--  vendorHash = "sha256-ECTR1U2RlatLK3c3UP/aHzYMkN6WxPsHuwoXUzIYsAA=";
-+  vendorHash = "sha256-f2hOAF746nMAZe1KEopdpFHfRMEZQdy4VoVUi49CBJo=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389257`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager-qt
+- yubikey-manager.dist
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache

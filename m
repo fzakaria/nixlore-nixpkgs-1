@@ -1,24 +1,35 @@
-From: "Nindouja" <Nindouja@users.noreply.github.com>
+From: "Nindouja" <nindouja@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] managarr: add DarkAlex and Nindouja as maintainers
-Date: Wed, 12 Mar 2025 22:55:59 +0000
-Message-ID: <389382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Nindouja
+Date: Wed, 12 Mar 2025 22:56:00 +0000
+Message-ID: <389382.patch.db87448540a5@nixpkgs.nixlore.dev>
+In-Reply-To: <389382@nixpkgs.nixlore.dev>
+References: <389382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389382/commits/db87448540a528c51e145ab5287c7bb46e34028e
 X-GitHub-Login: Nindouja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The idea is to add maintainers specifically for the managarr package. So we would be adopting the package I guess.
-
-    * @Dark-Alex-17 is the owner of the package but does not use nixos daily
-    * I am myself planing to contribute to that package and try to maintain it up to date on nixpkgs
-
-The package is already in nixpkgs, @Dark-Alex-17 published a new version recently, and before it was auto merged, I was looking into ways to make the bot merge the auto-PR. Adding ourselves to the maintainers list should unlock the power to invoke the auto merge command next time if I'm correct.
-
-*Previously opened as #387723*
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/389382
-base-commit: efd9d3c1e8ef427cc61eb6a69f6cb80091065edc
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2bb3153b1296..af58538bfd1e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17100,6 +17100,12 @@
+     name = "Guilhem Saurel";
+     keys = [ { fingerprint = "9B1A 7906 5D2F 2B80 6C8A  5A1C 7D2A CDAF 4653 CF28"; } ];
+   };
++  nindouja = {
++    email = "nindouja@proton.me";
++    github = "Nindouja";
++    githubId = 5629639;
++    name = "Nindouja";
++  };
+   ninjafb = {
+     email = "oscar@oronberg.com";
+     github = "NinjaFB";

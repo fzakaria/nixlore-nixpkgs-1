@@ -1,19 +1,27 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docker: use new completions
-Date: Wed, 12 Mar 2025 13:35:41 +0000
-Message-ID: <388788.r2678512982@nixpkgs.nixlore.dev>
-In-Reply-To: <388788@nixpkgs.nixlore.dev>
-References: <388788@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 13:42:20 +0000
+Message-ID: <388788.rc1991532846@nixpkgs.nixlore.dev>
+In-Reply-To: <388788.rc1990374578@nixpkgs.nixlore.dev>
+References: <388788@nixpkgs.nixlore.dev> <388788.rc1990374578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388788#pullrequestreview-2678512982
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388788#discussion_r1991532846
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -239,9 +239,9 @@ rec {
+> [...]
+>        # completion (cli)
+> -      installShellCompletion --bash ./contrib/completion/bash/docker
+> -      installShellCompletion --fish ./contrib/completion/fish/docker.fish
+> -      installShellCompletion --zsh  ./contrib/completion/zsh/_docker
+> +      installShellCompletion --bash --name docker <($out/bin/docker completion bash)
+> +      installShellCompletion --fish --name docker.fish <($out/bin/docker completion fish)
+> +      installShellCompletion --zsh --name _docker <($out/bin/docker completion zsh)
+>      '';
 
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Indeed, thanks for reminding me that too !

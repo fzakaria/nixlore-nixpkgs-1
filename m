@@ -1,17 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package readd request: Logseq
-Date: Wed, 12 Mar 2025 11:23:54 +0000
-Message-ID: <389011.c2717548578@nixpkgs.nixlore.dev>
-In-Reply-To: <389011@nixpkgs.nixlore.dev>
-References: <389011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haiti: init at 3.0.0
+Date: Wed, 12 Mar 2025 11:28:00 +0000
+Message-ID: <389008.r2678077053@nixpkgs.nixlore.dev>
+In-Reply-To: <389008@nixpkgs.nixlore.dev>
+References: <389008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389011#issuecomment-2717548578
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389008#pullrequestreview-2678077053
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've looked into it as well. It looks fairly simple at first glance: just clone, `yarn install`, `cd static`, `yarn install`, `cd ..`, `yarn release-electron`.
+Approved.
 
-But as usual the build script downloads stuff of their own. I am new to nixpkgs so I don't know how to work around this...
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

@@ -1,59 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
-Date: Wed, 12 Mar 2025 10:36:36 +0000
-Message-ID: <388941.c2717421245@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 10:36:58 +0000
+Message-ID: <388941.r2677915068@nixpkgs.nixlore.dev>
 In-Reply-To: <388941@nixpkgs.nixlore.dev>
 References: <388941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#issuecomment-2717421245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#pullrequestreview-2677915068
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you @phiadaarr @mreineck!
 
-Command: `nixpkgs-review pr 388941`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python313Packages.ducc0
-- python313Packages.ducc0.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ducc0
-- python312Packages.ducc0.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

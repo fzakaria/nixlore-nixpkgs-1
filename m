@@ -1,81 +1,19 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Wed, 12 Mar 2025 00:18:50 +0000
-Message-ID: <367406.c2716022765@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 05:56:45 +0000
+Message-ID: <367406.c2716607132@nixpkgs.nixlore.dev>
 In-Reply-To: <367406@nixpkgs.nixlore.dev>
 References: <367406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2716022765
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2716607132
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Actually, in order to move forward, I've changed my strategy. I'll focus here to change the default version and mark openexr v2 as insecure, without necessarily fixing all the packages. The rest can wait other merge requests.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Please if you're going to switch major versions of a library, test to make sure it actually works. Someone tried to do this several months ago, and a bunch of stuff didn't work. 
 
-Command: `nixpkgs-review pr 367406`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- gimpPlugins.exposureBlend
-- gimpPlugins.resynthesizer
-
-  :x: 3 packages failed to build:
-
-- libsForQt5.kimageformats
-- nomacs
-- nomacs.man
-
-  :white_check_mark: 45 packages built:
-
-- ansel
-- cinelerra
-- darktable
-- djv
-- exrtools
-- gegl
-- gegl.dev
-- gegl.devdoc
-- gimp
-- gimp-with-plugins
-- gimp.dev
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gimplensfun
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- gmic
-- gmic-qt
-- gmic.dev
-- gmic.lib
-- gmic.man
-- gnome-photos
-- gnome-photos.installedTests
-- gwyddion
-- hikounomizu
-- libyafaray
-- nzportable
-- openexr
-- openexr.bin
-- openexr.dev
-- openexr.doc
-- openexr_2
-- openexr_2.bin
-- openexr_2.dev
-- openexr_2.doc
-- openexrid-unstable
-- openexrid-unstable.dev
-- openexrid-unstable.lib
-- photoprism
-- synfigstudio
-- toppler
+Seems better to mark v2 as broken, let the apps break, and let the maintainer fix it.

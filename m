@@ -1,27 +1,27 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
-Date: Wed, 12 Mar 2025 14:27:37 +0000
-Message-ID: <386513.rc1991625870@nixpkgs.nixlore.dev>
-In-Reply-To: <386513.rc1991410310@nixpkgs.nixlore.dev>
-References: <386513@nixpkgs.nixlore.dev> <386513.rc1991410310@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 14:28:27 +0000
+Message-ID: <386513.rc1991627604@nixpkgs.nixlore.dev>
+In-Reply-To: <386513.rc1991352139@nixpkgs.nixlore.dev>
+References: <386513@nixpkgs.nixlore.dev> <386513.rc1991352139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r1991625870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r1991627604
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1272,54 +1250,43 @@ when a package may need many items disabled to run the test suite.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -439,13 +443,29 @@ let
 > [...]
-> -    "update"
-> -  ] ++ lib.optionals (pythonAtLeast "3.8") [
-> -    # broken due to python3.8 async changes
-> -    "async"
-> -  ] ++ lib.optionals stdenv.buildPlatform.isDarwin [
-> -    # can fail when building with other packages
-> -    "socket"
-> +    "Foo and bar"
+>          "unittestFlagsArray"
+>        ] attrs
+> +      //
+> +        lib.mapAttrs
+> +          (
+> +            name: value:
+> +            lib.throwIf (finalAttrs.doInstallCheck && attrs.${name} == [ ])
+> +              "${lib.getName finalAttrs}: ${name} must be unspecified, null or a non-empty list when doInstallCheck is true."
 
-I added it back.
+Addressed.

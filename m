@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Wed, 12 Mar 2025 17:16:11 +0000
-Message-ID: <382551.rc1991953861@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 17:20:25 +0000
+Message-ID: <382551.rc1991960317@nixpkgs.nixlore.dev>
 In-Reply-To: <382551.rc1991904053@nixpkgs.nixlore.dev>
 References: <382551@nixpkgs.nixlore.dev> <382551.rc1991904053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#discussion_r1991953861
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382551#discussion_r1991960317
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,16 +21,10 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    cp -r resources $out/${python.sitePackages}/
 
-I agree, this is really bad, but I think that it's the only choice. (Maybe we could patch).
-Basically, the script looks for `../resources/snapshot_report_template.jinja2`.
-See: https://github.com/Textualize/pytest-textual-snapshot/blob/a561f7f5440dd7d75442d9a88c337fa0ca404ec1/pytest_textual_snapshot.py#L348
+I'm not sure about the disadvantages of installing that `resources` folder, can you please explain it?
 
-And, as `pytest-textual-snapshot` is not really a package but a single-script, it ends up as:
-```
-lib/python3.12/site-packages/pytest_textual_snapshot.py
-```
-So, the _correct_ path for the `resources` folder is...
-```
-lib/python3.12/site-packages/resources/snapshot_report_template.jinja2
-```
-Maybe we should patch it and put it as a standalone derivation.
+Dependant packages (eg. `memray`) use this package to run snapshot tests, and when those tests fail, this throws some python error instead of showing which tests failed previously. By copying `resources`, failing tests are visible and it also generates an html report of the mismatched snapshots (that can be obtained with `breakpointHook` for example).
+
+This demonstrates the output with this patch (top) and without (bottom):
+
+![Untitled](https://github.com/user-attachments/assets/8ceeaaec-345b-4077-8ecb-65a90dedb061)

@@ -1,27 +1,17 @@
-From: "hilaolu" <hilaolu@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minbrowser: init at 1.34.1
-Date: Wed, 12 Mar 2025 10:49:45 +0000
-Message-ID: <387603.rc1991204536@nixpkgs.nixlore.dev>
-In-Reply-To: <387603.rc1991102079@nixpkgs.nixlore.dev>
-References: <387603@nixpkgs.nixlore.dev> <387603.rc1991102079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] element-{web,desktop}: use yarnConfigHook
+Date: Wed, 12 Mar 2025 11:09:17 +0000
+Message-ID: <387585.r2678007976@nixpkgs.nixlore.dev>
+In-Reply-To: <387585@nixpkgs.nixlore.dev>
+References: <387585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387603#discussion_r1991204536
-X-GitHub-Login: hilaolu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387585#pullrequestreview-2678007976
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minbrowser/package.nix b/pkgs/by-name/mi/minbrowser/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  ];
-> +
-> +  unpackPhase = "dpkg-deb -x $src $out";
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A fast, minimal browser that protects your privacy";
+Approved.
 
-Thanks for reviewing. Resolved.
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

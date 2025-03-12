@@ -1,29 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-se: init at 0.1.4
-Date: Wed, 12 Mar 2025 15:55:19 +0000
-Message-ID: <382902.rc1991810865@nixpkgs.nixlore.dev>
-In-Reply-To: <382902.patch.0012df53404c@nixpkgs.nixlore.dev>
-References: <382902@nixpkgs.nixlore.dev> <382902.patch.0012df53404c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnxruntime: buildInputs dep on onnxruntime
+Date: Wed, 12 Mar 2025 16:17:26 +0000
+Message-ID: <382903.rc1991851468@nixpkgs.nixlore.dev>
+In-Reply-To: <382903.rc1989645783@nixpkgs.nixlore.dev>
+References: <382903@nixpkgs.nixlore.dev> <382903.rc1989645783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382902#discussion_r1991810865
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382903#discussion_r1991851468
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/age-plugin-se/package.nix b/pkgs/by-name/ag/age-plugin-se/package.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
+> @@ -50,6 +50,13 @@ buildPythonPackage {
 > [...]
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
-> +      onnimonni
-> +      remko
-> +    ];
-> +    mainProgram = "age-plugin-se";
-> +    platforms = lib.platforms.darwin;
-> +    inherit (swift.meta);
+>        onnxruntime.protobuf
+> +
+> +      # https://github.com/NixOS/nixpkgs/pull/357656 patches the onnx lib to ${pkgs.onnxruntime}/lib
+> +      # but these files are copied into this package too. If the origional non-python onnxruntime
+> +      # package is GC-ed, cuda support in this python package will break.
+> +      # Two options, rebuild onnxruntime twice with the different paths hard-coded, or just hold a runtime
+> +      # dependency between the two. Option 2, because onnxruntime takes forever to build with cuda support.
+> +      onnxruntime
 
-```suggestion
-```
-Other change to `meta.platforms` looks good, thank you.
+Is the GC issue still present? If it is, it's a bug

@@ -1,15 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper-sws-extension: init at 2.14.0.3
-Date: Wed, 12 Mar 2025 21:59:33 +0000
-Message-ID: <388529.c2719225866@nixpkgs.nixlore.dev>
-In-Reply-To: <388529@nixpkgs.nixlore.dev>
-References: <388529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uv-build: init at 0.6.6
+Date: Wed, 12 Mar 2025 22:20:05 +0000
+Message-ID: <388519.rc1992374924@nixpkgs.nixlore.dev>
+In-Reply-To: <388519.patch.8c5e9cdbf0eb@nixpkgs.nixlore.dev>
+References: <388519@nixpkgs.nixlore.dev> <388519.patch.8c5e9cdbf0eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388529#issuecomment-2719225866
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388519#discussion_r1992374924
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! I'll poke at this a bit with other sdks, otherwise I'll probably have Darwin fetch prebuilt ones for now like I do in https://github.com/NixOS/nixpkgs/pull/383221
+> diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  buildAndTestSubdir = "crates/uv-build";
+> +
+> +  # $src/.github/workflows/build-binaries.yml#L139
+> +  maturinBuildFlags = [ "--profile=minimal-size" ];
+> +
+> +  pythonImportsCheck = [ "uv_build" ];
+> +
+
+Have you tried adding `pytestCheckHook`?

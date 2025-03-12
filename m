@@ -1,17 +1,63 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] macos-instantview: init
-Date: Wed, 12 Mar 2025 02:52:34 +0000
-Message-ID: <388312.c2716269166@nixpkgs.nixlore.dev>
-In-Reply-To: <388312@nixpkgs.nixlore.dev>
-References: <388312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kitty: 0.39.1->0.40.0
+Date: Wed, 12 Mar 2025 03:46:11 +0000
+Message-ID: <388182.c2716349600@nixpkgs.nixlore.dev>
+In-Reply-To: <388182@nixpkgs.nixlore.dev>
+References: <388182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388312#issuecomment-2716269166
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388182#issuecomment-2716349600
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey @sarahec looks like my changes were closed by a force push
+## `nixpkgs-review` result
 
-Let's ignore the PR for the moment. When I look at your branch, I see [one commit](https://github.com/aspauldingcode/nixpkgs/commit/01cfb7d6744173002b026b612ab35def487dd9a3). Is this correct?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388182`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+```bash
+test_fallback_font_not_last_resort (kitty_tests.fonts.Rendering.test_fallback_font_not_last_resort) ... FAIL
+test_font_rendering (kitty_tests.fonts.Rendering.test_font_rendering) ... make: *** [Makefile:16: test] Segmentation fault: 11
+```

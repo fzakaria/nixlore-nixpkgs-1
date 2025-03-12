@@ -1,69 +1,20 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: 2.22.0 -> 2.23.0
-Date: Wed, 12 Mar 2025 17:37:44 +0000
-Message-ID: <389282.c2718635830@nixpkgs.nixlore.dev>
-In-Reply-To: <389282@nixpkgs.nixlore.dev>
-References: <389282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] whatsie: Add desktop entry and install icons
+Date: Wed, 12 Mar 2025 17:38:31 +0000
+Message-ID: <389293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389282#issuecomment-2718635830
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389293
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# [nixpkgs-reviewd](https://github.com/nixosbrasil/nixpkgs-reviewd) workflow finished
+Bot-based backport to `release-24.11`, triggered by a label in #363929.
 
-**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/13817330278
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389282`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vuetorrent
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389282`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vuetorrent
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389282`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vuetorrent
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389282`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vuetorrent
+GitHub: https://github.com/NixOS/nixpkgs/pull/389293
+base-commit: 9a573453f9a99f3b78bfdbe6c29104304cbd4bc1

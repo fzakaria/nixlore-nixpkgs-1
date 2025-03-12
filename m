@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pwntools: update shell completions
-Date: Wed, 12 Mar 2025 15:50:18 +0000
-Message-ID: <388920.merged.1741794618@nixpkgs.nixlore.dev>
-In-Reply-To: <388920@nixpkgs.nixlore.dev>
-References: <388920@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tandoor-recipes
+Date: Wed, 12 Mar 2025 16:01:52 +0000
+Message-ID: <388769.c2718376259@nixpkgs.nixlore.dev>
+In-Reply-To: <388769@nixpkgs.nixlore.dev>
+References: <388769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388920
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388769#issuecomment-2718376259
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c10433544c9fd9d52847ceb7a9a488ed951721.
+Updating the version to the same as in unstable works and there were no breaking changes. I opened a backport PR for that: [#389268](https://github.com/NixOS/nixpkgs/pull/389268)

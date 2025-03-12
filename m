@@ -1,48 +1,69 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] htop: 3.3.0 -> 3.4.0
-Date: Wed, 12 Mar 2025 08:32:28 +0000
-Message-ID: <389164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htop: 3.3.0 -> 3.4.0
+Date: Wed, 12 Mar 2025 08:32:29 +0000
+Message-ID: <389164.patch.1ab8d18f0fec@nixpkgs.nixlore.dev>
+In-Reply-To: <389164@nixpkgs.nixlore.dev>
+References: <389164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389164/commits/1ab8d18f0fec8ff8f38de4aa9d0f19fceb2c2ae3
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/htop-dev/htop/releases/tag/3.4.0
-https://github.com/htop-dev/htop/blob/3.4.0/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/htop/default.nix | 26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389164
-base-commit: 76f2ce132c041bef17bc4fec3b59d1adf9686b52
+diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+index f962fb9f9eb6..2fe34e2e5511 100644
+--- a/pkgs/tools/system/htop/default.nix
++++ b/pkgs/tools/system/htop/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   stdenv,
+   autoreconfHook,
+   pkg-config,
+@@ -19,24 +18,27 @@ assert systemdSupport -> stdenv.hostPlatform.isLinux;
+ 
+ stdenv.mkDerivation rec {
+   pname = "htop";
+-  version = "3.3.0";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "htop-dev";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-qDhQkzY2zj2yxbgFUXwE0MGEgAFOsAhnapUuetO9WTw=";
++    hash = "sha256-4M2Kzy/tTpIZzpyubnXWywQh7Np5InT4sYkVG2v6wWs=";
+   };
+ 
+-  patches = [
+-    # See https://github.com/htop-dev/htop/pull/1412
+-    # Remove when updating to 3.4.0
+-    (fetchpatch2 {
+-      name = "htop-resolve-configuration-path.patch";
+-      url = "https://github.com/htop-dev/htop/commit/0dac8e7d38ec3aeae901a987717b5177986197e4.patch";
+-      hash = "sha256-Er1d/yV1fioYfEmXNlLO5ayAyXkyy+IaGSx1KWXvlv0=";
+-    })
+-  ];
++  # upstream removed pkg-config support and uses dlopen now
++  postPatch =
++    let
++      libnlPath = lib.getLib libnl;
++    in
++    ''
++      substituteInPlace configure.ac \
++        --replace-fail /usr/include/libnl3 ${lib.getDev libnl}/include/libnl3
++      substituteInPlace linux/LibNl.c \
++        --replace-fail libnl-3.so ${libnlPath}/lib/libnl-3.so \
++        --replace-fail libnl-genl-3.so ${libnlPath}/lib/libnl-genl-3.so
++    '';
+ 
+   nativeBuildInputs = [ autoreconfHook ] ++ lib.optional stdenv.hostPlatform.isLinux pkg-config;
+ 

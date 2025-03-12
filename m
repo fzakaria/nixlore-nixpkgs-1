@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pop-wallpapers: init at 1.0.5
-Date: Mon, 10 Mar 2025 08:17:37 +0000
-Message-ID: <357710.c2709756395@nixpkgs.nixlore.dev>
-In-Reply-To: <357710@nixpkgs.nixlore.dev>
-References: <357710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] u-config: wrap with pkg-config-wrapper and update to 0.33.3
+Date: Wed, 12 Mar 2025 21:19:40 +0000
+Message-ID: <357648.c2719157160@nixpkgs.nixlore.dev>
+In-Reply-To: <357648@nixpkgs.nixlore.dev>
+References: <357648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357710#issuecomment-2709756395
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357648#issuecomment-2719157160
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #388624
+@Sigmanificient could you re-review after updates?

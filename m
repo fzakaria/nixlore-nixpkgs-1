@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] cryptomator: 1.15.0 -> 1.15.1
-Date: Wed, 12 Mar 2025 13:56:01 +0000
-Message-ID: <389232.patch.37943a97a616@nixpkgs.nixlore.dev>
-In-Reply-To: <389232@nixpkgs.nixlore.dev>
-References: <389232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: 7.9.3 -> 7.9.4
+Date: Wed, 12 Mar 2025 13:57:16 +0000
+Message-ID: <389227.c2717973068@nixpkgs.nixlore.dev>
+In-Reply-To: <389227@nixpkgs.nixlore.dev>
+References: <389227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389232/commits/37943a97a616a936e88460d256d82a313e03113e
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389227#issuecomment-2717973068
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a748ed16f7176518ef685c2802f3b41bc5dde003)
----
- pkgs/by-name/cr/cryptomator/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
-index 1badd7aee2ff..bee6f77e3291 100644
---- a/pkgs/by-name/cr/cryptomator/package.nix
-+++ b/pkgs/by-name/cr/cryptomator/package.nix
-@@ -17,13 +17,13 @@ let
- in
- maven.buildMavenPackage rec {
-   pname = "cryptomator";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "cryptomator";
-     repo = "cryptomator";
-     tag = version;
--    hash = "sha256-fGn8jsPHwGHSiXgIfkMtSYut6pVg8p9+N/uDUlj2Wwc=";
-+    hash = "sha256-yNCVSaA2GtTFUYoN7IZxEYMxkkQwMiNnfnmSXaruFjM=";
-   };
- 
-   mvnJdk = jdk;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389227`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bosh-cli

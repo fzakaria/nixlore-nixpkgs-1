@@ -1,42 +1,47 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python2Packages.hypothesis: remove enum34
-Date: Wed, 12 Mar 2025 15:26:33 +0000
-Message-ID: <389263.patch.79ea09f21feb@nixpkgs.nixlore.dev>
-In-Reply-To: <389263@nixpkgs.nixlore.dev>
-References: <389263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.YankRing-vim: remove sourceRoot to fix build
+Date: Wed, 12 Mar 2025 15:29:05 +0000
+Message-ID: <389256.c2718274969@nixpkgs.nixlore.dev>
+In-Reply-To: <389256@nixpkgs.nixlore.dev>
+References: <389256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389263/commits/79ea09f21feb440ac22cd03753e07e18c674b153
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389256#issuecomment-2718274969
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python2-modules/hypothesis/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python2-modules/hypothesis/default.nix b/pkgs/development/python2-modules/hypothesis/default.nix
-index ed9e049bc955..955cb63aee19 100644
---- a/pkgs/development/python2-modules/hypothesis/default.nix
-+++ b/pkgs/development/python2-modules/hypothesis/default.nix
-@@ -2,10 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  isPy3k,
-   attrs,
-   coverage,
--  enum34,
-   pexpect,
-   doCheck ? true,
-   pytest,
-@@ -38,7 +36,7 @@ buildPythonPackage rec {
-     attrs
-     coverage
-     sortedcontainers
--  ] ++ lib.optional (!isPy3k) enum34;
-+  ];
- 
-   nativeCheckInputs = [
-     pytest
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389256`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater

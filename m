@@ -1,15 +1,15 @@
-From: "Th1nkK1D" <Th1nkK1D@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ollama_0.5.12_=E2=86=92_0.6.0?=
-Date: Wed, 12 Mar 2025 09:27:24 +0000
-Message-ID: <389173.c2717210764@nixpkgs.nixlore.dev>
-In-Reply-To: <389173@nixpkgs.nixlore.dev>
-References: <389173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.craft-grammar: 2.0.1 -> 2.0.2
+Date: Wed, 12 Mar 2025 09:31:24 +0000
+Message-ID: <389113.merged.1741771884@nixpkgs.nixlore.dev>
+In-Reply-To: <389113@nixpkgs.nixlore.dev>
+References: <389113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389173#issuecomment-2717210764
-X-GitHub-Login: Th1nkK1D
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389113
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be resolved by #389172
+Merged into master as 98ed26fd966797ca3c709f526a251b591befdc9a.

@@ -1,56 +1,22 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tree-sitter-grammars.tree-sitter-crystal
-Date: Wed, 12 Mar 2025 21:56:40 +0000
-Message-ID: <389367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.kanagawa: init at 1.0.0
+Date: Wed, 12 Mar 2025 21:58:05 +0000
+Message-ID: <389296.rc1992355080@nixpkgs.nixlore.dev>
+In-Reply-To: <389296.patch.aaba589863f4@nixpkgs.nixlore.dev>
+References: <389296@nixpkgs.nixlore.dev> <389296.patch.aaba589863f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389367
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389296#discussion_r1992355080
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -957,6 +957,24 @@ in rec {
+>        maintainers = with maintainers; [ o0th ];
+>      };
+>    };
+> +  kanagawa = mkTmuxPlugin rec {
 
-tree sitter parser for crystal lang
-
-### Upstream homepage
-
-https://github.com/crystal-lang-tools/tree-sitter-crystal
-
-### Source URL
-
-https://github.com/crystal-lang-tools/tree-sitter-crystal
-
-### License
-
-mit
-
-### Platforms
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/389367
+this list is in alphabetical order. Please move it upwards with the k's.

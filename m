@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uv-build: init at 0.6.6
-Date: Wed, 12 Mar 2025 23:30:09 +0000
-Message-ID: <388519.c2719346370@nixpkgs.nixlore.dev>
-In-Reply-To: <388519@nixpkgs.nixlore.dev>
-References: <388519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-desktop: add podman to PATH
+Date: Wed, 12 Mar 2025 23:41:35 +0000
+Message-ID: <388478.c2719360369@nixpkgs.nixlore.dev>
+In-Reply-To: <388478@nixpkgs.nixlore.dev>
+References: <388478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388519#issuecomment-2719346370
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388478#issuecomment-2719360369
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 388519`
+Command: `nixpkgs-review pr 388478`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.uv-build
-- python312Packages.uv-build.dist
-- python313Packages.uv-build
-- python313Packages.uv-build.dist
+- podman-desktop
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.uv-build
-- python312Packages.uv-build.dist
-- python313Packages.uv-build
-- python313Packages.uv-build.dist
+- podman-desktop
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.uv-build
-- python312Packages.uv-build.dist
-- python313Packages.uv-build
-- python313Packages.uv-build.dist
+- podman-desktop
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.uv-build
-- python312Packages.uv-build.dist
-- python313Packages.uv-build
-- python313Packages.uv-build.dist
+- podman-desktop

@@ -1,49 +1,226 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 1.176.3 -> 1.177.7
-Date: Wed, 12 Mar 2025 19:59:30 +0000
-Message-ID: <389344.patch.93c8fa157539@nixpkgs.nixlore.dev>
-In-Reply-To: <389344@nixpkgs.nixlore.dev>
-References: <389344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.50 -> 0.51
+Date: Wed, 12 Mar 2025 20:04:42 +0000
+Message-ID: <389176.c2718973875@nixpkgs.nixlore.dev>
+In-Reply-To: <389176@nixpkgs.nixlore.dev>
+References: <389176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389344/commits/93c8fa15753922a5f2612d8c524b6e8e0aa610f5
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389176#issuecomment-2718973875
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 6c7e292c4b51..c8a2f2e297d5 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -98,7 +98,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.176.3";
-+  version = "0.177.7";
- 
-   outputs =
-     [ "out" ]
-@@ -110,7 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5bn70R5phHZmAf/71IK8o2laHcCo92cCiaKQ7xo0Uag=";
-+    hash = "sha256-STMDbUMsQAPJCDJMFFpb18fBtzOjxvhvsqx94MpCTac=";
-   };
- 
-   patches = [
-@@ -136,7 +136,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-IaAY1u5xLomvUtb4FjE4uE0w01rMmyR/DH0QD9cOK5Y=";
-+  cargoHash = "sha256-NbjoaHZpqjWz6AnuE9EXAMuyeXldlm4QB765fp6QVlI=";
- 
-   nativeBuildInputs =
-     [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 389176`
+
+Logs: https://github.com/lzcunt/nixpkgs-review-gha/actions/runs/13817349990
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+- python312Packages.luna-soc
+- python312Packages.luna-soc.dist
+- python312Packages.luna-usb
+- python312Packages.luna-usb.dist
+- python313Packages.luna-soc
+- python313Packages.luna-soc.dist
+- python313Packages.luna-usb
+- python313Packages.luna-usb.dist
+
+  :x: 1 package failed to build:
+
+- openroad
+
+  :white_check_mark: 30 packages built:
+
+- cynthion
+- cynthion.dist
+- fusesoc
+- fusesoc.dist
+- glasgow
+- glasgow.dist
+- mcy
+- python312Packages.amaranth
+- python312Packages.amaranth-boards
+- python312Packages.amaranth-boards.dist
+- python312Packages.amaranth-soc
+- python312Packages.amaranth-soc.dist
+- python312Packages.amaranth.dist
+- python312Packages.edalize
+- python312Packages.edalize.dist
+- yosys (python312Packages.yosys)
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-boards.dist
+- python313Packages.amaranth-soc
+- python313Packages.amaranth-soc.dist
+- python313Packages.amaranth.dist
+- python313Packages.edalize
+- python313Packages.edalize.dist
+- python313Packages.yosys
+- sby
+- silice
+- yosys-bluespec
+- yosys-ghdl
+- yosys-synlig
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+- python312Packages.luna-soc
+- python312Packages.luna-soc.dist
+- python312Packages.luna-usb
+- python312Packages.luna-usb.dist
+- python313Packages.luna-soc
+- python313Packages.luna-soc.dist
+- python313Packages.luna-usb
+- python313Packages.luna-usb.dist
+
+  :x: 1 package failed to build:
+
+- openroad
+
+  :white_check_mark: 28 packages built:
+
+- cynthion
+- cynthion.dist
+- fusesoc
+- fusesoc.dist
+- glasgow
+- glasgow.dist
+- mcy
+- python312Packages.amaranth
+- python312Packages.amaranth-boards
+- python312Packages.amaranth-boards.dist
+- python312Packages.amaranth-soc
+- python312Packages.amaranth-soc.dist
+- python312Packages.amaranth.dist
+- python312Packages.edalize
+- python312Packages.edalize.dist
+- yosys (python312Packages.yosys)
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-boards.dist
+- python313Packages.amaranth-soc
+- python313Packages.amaranth-soc.dist
+- python313Packages.amaranth.dist
+- python313Packages.edalize
+- python313Packages.edalize.dist
+- python313Packages.yosys
+- sby
+- silice
+- yosys-synlig
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+- python312Packages.luna-soc
+- python312Packages.luna-soc.dist
+- python312Packages.luna-usb
+- python312Packages.luna-usb.dist
+- python313Packages.luna-soc
+- python313Packages.luna-soc.dist
+- python313Packages.luna-usb
+- python313Packages.luna-usb.dist
+
+  :x: 4 packages failed to build:
+
+- fusesoc
+- fusesoc.dist
+- glasgow
+- glasgow.dist
+
+  :white_check_mark: 25 packages built:
+
+- cynthion
+- cynthion.dist
+- mcy
+- python312Packages.amaranth
+- python312Packages.amaranth-boards
+- python312Packages.amaranth-boards.dist
+- python312Packages.amaranth-soc
+- python312Packages.amaranth-soc.dist
+- python312Packages.amaranth.dist
+- python312Packages.edalize
+- python312Packages.edalize.dist
+- yosys (python312Packages.yosys)
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-boards.dist
+- python313Packages.amaranth-soc
+- python313Packages.amaranth-soc.dist
+- python313Packages.amaranth.dist
+- python313Packages.edalize
+- python313Packages.edalize.dist
+- python313Packages.yosys
+- sby
+- silice
+- yosys-ghdl
+- yosys-synlig
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- python312Packages.cynthion
+- python312Packages.cynthion.dist
+- python312Packages.luna-soc
+- python312Packages.luna-soc.dist
+- python312Packages.luna-usb
+- python312Packages.luna-usb.dist
+- python313Packages.luna-soc
+- python313Packages.luna-soc.dist
+- python313Packages.luna-usb
+- python313Packages.luna-usb.dist
+
+  :x: 4 packages failed to build:
+
+- fusesoc
+- fusesoc.dist
+- glasgow
+- glasgow.dist
+
+  :white_check_mark: 24 packages built:
+
+- cynthion
+- cynthion.dist
+- mcy
+- python312Packages.amaranth
+- python312Packages.amaranth-boards
+- python312Packages.amaranth-boards.dist
+- python312Packages.amaranth-soc
+- python312Packages.amaranth-soc.dist
+- python312Packages.amaranth.dist
+- python312Packages.edalize
+- python312Packages.edalize.dist
+- yosys (python312Packages.yosys)
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-boards.dist
+- python313Packages.amaranth-soc
+- python313Packages.amaranth-soc.dist
+- python313Packages.amaranth.dist
+- python313Packages.edalize
+- python313Packages.edalize.dist
+- python313Packages.yosys
+- sby
+- silice
+- yosys-synlig

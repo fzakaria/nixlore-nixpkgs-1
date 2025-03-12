@@ -1,52 +1,34 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zig: misc Darwin fixes
-Date: Wed, 12 Mar 2025 01:42:58 +0000
-Message-ID: <389137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zig: unconditionally enable strictDeps
+Date: Wed, 12 Mar 2025 01:42:59 +0000
+Message-ID: <389137.patch.88ef9cf99404@nixpkgs.nixlore.dev>
+In-Reply-To: <389137@nixpkgs.nixlore.dev>
+References: <389137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389137/commits/88ef9cf9940497d28bf392e4e497eea7eb090e9d
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- unconditionally enable strictDeps
-  - strictDeps works with Clang after https://github.com/NixOS/nixpkgs/pull/318226.
-- remove SystemVersion.plist from Darwin `__impureHostDeps`
-  - [The default Nix sandbox profile already allows access to SystemVersion.plist][1].
-
-[1]: https://github.com/NixOS/nix/blob/cacab33f0df21c2ea54d553d75872bcf50717269/src/libstore/unix/build/sandbox-defaults.sb#L39-L42
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+strictDeps works with Clang after #318226.
 ---
+ pkgs/development/compilers/zig/generic.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389137
-base-commit: 0f9e4976e15f6908e18dc538fd74de9e4e930ffd
+diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+index 0dba4983ea98..ddef3c1ef5b2 100644
+--- a/pkgs/development/compilers/zig/generic.nix
++++ b/pkgs/development/compilers/zig/generic.nix
+@@ -66,9 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "doc"
+   ];
+ 
+-  # strictDeps breaks zig when clang is being used.
+-  # https://github.com/NixOS/nixpkgs/issues/317055#issuecomment-2148438395
+-  strictDeps = !stdenv.cc.isClang;
++  strictDeps = true;
+ 
+   # On Darwin, Zig calls std.zig.system.darwin.macos.detect during the build,
+   # which parses /System/Library/CoreServices/SystemVersion.plist and

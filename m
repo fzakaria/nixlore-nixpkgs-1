@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixForLinking: init
-Date: Wed, 12 Mar 2025 17:03:20 +0000
-Message-ID: <384099.c2718548691@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 17:13:54 +0000
+Message-ID: <384099.merged.1741799634@nixpkgs.nixlore.dev>
 In-Reply-To: <384099@nixpkgs.nixlore.dev>
 References: <384099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384099#issuecomment-2718548691
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384099
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 If you want to change the implementation here, you’re welcome to submit a PR. In the meantime, we plan to merge this PR as we believe it is an improvement on the status quo.
+Merged into master as 31f7f3fc9ecc38f40bc4e123de379b67b1f9944f.

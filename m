@@ -1,28 +1,52 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_ham: init
-Date: Wed, 12 Mar 2025 21:46:51 +0000
-Message-ID: <389291.r2679947842@nixpkgs.nixlore.dev>
-In-Reply-To: <389291@nixpkgs.nixlore.dev>
-References: <389291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update factorio to 2.0.39 (stable) / 2.0.40 (experimental)
+Date: Wed, 12 Mar 2025 21:47:53 +0000
+Message-ID: <389365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389291#pullrequestreview-2679947842
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389365
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+* stable: https://wiki.factorio.com/Version_history/2.0.0#2.0.39 and earlier
+* experimental: https://wiki.factorio.com/Version_history/2.0.0#2.0.41 and earlier
 
-Confirming `ax25` module is present:
+I also fixed the update script, updated the stable demo and added the experimental demo to all-packages.nix.
 
-```
-$ nix build .#linuxPackages_ham.kernel
-$ ls -lah result/lib/modules/6.13.6/kernel/net/ax25/
-total 41K
-dr-xr-xr-x  2 root root   3 Jan  1  1970 .
-dr-xr-xr-x 58 root root  58 Jan  1  1970 ..
--r--r--r--  1 root root 38K Jan  1  1970 ax25.ko.xz
-```
+Let me know if I did too much there or anything should be in a separate PR. My goal s to get the headless updates in asap, the rest is optional and can be delayed.
 
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389365
+base-commit: 7099a61ed0d46787315eef3ffc0ee1147b62b89d

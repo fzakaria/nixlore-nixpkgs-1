@@ -1,35 +1,27 @@
-From: "Nindouja" <nindouja@proton.me>
+From: "Uncorrupt3318" <Uncorrupt3318@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] managarr: add darkalex and nindouja to maintainers
-Date: Wed, 12 Mar 2025 22:56:02 +0000
-Message-ID: <389382.patch.cf1dc580d1ef@nixpkgs.nixlore.dev>
-In-Reply-To: <389382@nixpkgs.nixlore.dev>
-References: <389382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-tauri.hook: disable bundle updater; remove redundant patches
+Date: Wed, 12 Mar 2025 22:58:30 +0000
+Message-ID: <389107.rc1992406292@nixpkgs.nixlore.dev>
+In-Reply-To: <389107.rc1990234985@nixpkgs.nixlore.dev>
+References: <389107@nixpkgs.nixlore.dev> <389107.rc1990234985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389382/commits/cf1dc580d1ef0d884482e3032eb58d8e07b97043
-X-GitHub-Login: Nindouja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389107#discussion_r1992406292
+X-GitHub-Login: Uncorrupt3318
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/managarr/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ca/cargo-tauri/hook.sh b/pkgs/by-name/ca/cargo-tauri/hook.sh
+> @@ -4,6 +4,18 @@
+> [...]
+>  export dontCargoInstall=true
+>  
+> +tauriDisableUpdaterHook() {
+> +    echo "tauriDisableUpdaterHook"
+> +
+> +    @jq@ '.plugins.updater = {"active": false, "pubkey": "", "endpoints": []} |
+> +        .bundle.createUpdaterArtifacts = false' \
+> +        "${cargoRoot}/tauri.conf.json" | @sponge@ "${cargoRoot}/tauri.conf.json"
 
-diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-index e90f4aa1c34e..32c11e7a7f54 100644
---- a/pkgs/by-name/ma/managarr/package.nix
-+++ b/pkgs/by-name/ma/managarr/package.nix
-@@ -25,7 +25,11 @@ rustPlatform.buildRustPackage rec {
-     description = "TUI and CLI to manage your Servarrs";
-     homepage = "https://github.com/Dark-Alex-17/managarr";
-     license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.IncredibleLaser ];
-+    maintainers = [
-+      lib.maintainers.IncredibleLaser
-+      lib.maintainers.darkalex
-+      lib.maintainers.nindouja
-+    ];
-     mainProgram = "managarr";
-   };
- }
+Would it be a good idea to set a variable? If you need the hook, you set the variable to `tauri.conf.json` path. If the variable is not set, it ignores the hook, and you can use whatever other workaround you need for applications using the API.

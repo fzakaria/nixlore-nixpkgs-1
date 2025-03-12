@@ -1,56 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: hoolamike
-Date: Wed, 12 Mar 2025 00:54:54 +0000
-Message-ID: <389127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quirc: drop SDL dependency
+Date: Wed, 12 Mar 2025 00:57:28 +0000
+Message-ID: <389124.c2716100250@nixpkgs.nixlore.dev>
+In-Reply-To: <389124@nixpkgs.nixlore.dev>
+References: <389124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389127
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389124#issuecomment-2716100250
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+> Yeah this is fine. But also maybe let’s just unconditionally skip the demos? I’m really sceptical anyone cares about them and it bloats FFmpeg’s closure and it really does not seem worth it to do split outputs here.
+> 
+> I don’t think we need to patch `SDL_CFLAGS` etc.; we can just override them in `makeFlags`. Just patching `install` should suffice.
 
-Wabbajack Modlist Installer for Linux. Hoolamike is here to ease the process of installing Wabbajack modlists on Linux without the hassle of virtual machines or Wine. This project ports the functionality on a per-modlist basis, enabling seamless integration with your favorite games.
-
-### Upstream homepage
-
-https://github.com/Niedzwiedzw/hoolamike
-
-### Source URL
-
-https://github.com/Niedzwiedzw/hoolamike
-
-### License
-
-MIT
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/389127
+not offering the demos is valid. however, we need to patch away the SDL_CFLAGS because otherwise `pkg-config` crashes and the build fails.

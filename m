@@ -1,303 +1,37 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] metis: 5.1.0->5.2.1
-Date: Wed, 12 Mar 2025 00:58:25 +0000
-Message-ID: <388704.c2716101351@nixpkgs.nixlore.dev>
-In-Reply-To: <388704@nixpkgs.nixlore.dev>
-References: <388704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: use new completions
+Date: Wed, 12 Mar 2025 01:08:04 +0000
+Message-ID: <388788.rc1990374578@nixpkgs.nixlore.dev>
+In-Reply-To: <388788.patch.d6e444b75e5d@nixpkgs.nixlore.dev>
+References: <388788@nixpkgs.nixlore.dev> <388788.patch.d6e444b75e5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388704#issuecomment-2716101351
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388788#discussion_r1990374578
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -239,9 +239,9 @@ rec {
+> [...]
+>        # completion (cli)
+> -      installShellCompletion --bash ./contrib/completion/bash/docker
+> -      installShellCompletion --fish ./contrib/completion/fish/docker.fish
+> -      installShellCompletion --zsh  ./contrib/completion/zsh/_docker
+> +      installShellCompletion --bash --name docker <($out/bin/docker completion bash)
+> +      installShellCompletion --fish --name docker.fish <($out/bin/docker completion fish)
+> +      installShellCompletion --zsh --name _docker <($out/bin/docker completion zsh)
+>      '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388704`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- colmap
-- colmapWithCuda
-- gimpPlugins.exposureBlend
-- gimpPlugins.resynthesizer
-- octavePackages.fem-fenics
-- octavePackages.level-set
-- octavePackages.parallel
-- octavePackages.sparsersb
-- octavePackages.tisean
-- octavePackages.vibes
-- octavePackages.vrml
-- rtabmap
-
-  :x: 26 packages failed to build:
-
-- cantor (libsForQt5.cantor, plasma5Packages.cantor)
-- ieda
-- labplot
-- librsb
-- natron
-- octavePackages.fits
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.opensfm
-- python312Packages.opensfm.dist
-- python312Packages.scikit-survival
-- python312Packages.scikit-survival.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.opensfm
-- python313Packages.opensfm.dist
-- python313Packages.scikit-survival
-- python313Packages.scikit-survival.dist
-- sage
-- sageWithDoc
-
-  :white_check_mark: 234 packages built:
-
-- LPCNet
-- aligator
-- aligator.doc
-- apbs
-- bonmin
-- casadi
-- ceres-solver
-- ceres-solver.dev
-- cholmod-extra
-- crocoddyl
-- crocoddyl.doc
-- g2o
-- g2o.debug
-- g2o.dev
-- gama
-- gegl
-- gegl.dev
-- gegl.devdoc
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimp.dev (gimpPlugins.gimp.dev)
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gimplensfun
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- gklib
-- gnome-photos
-- gnome-photos.installedTests
-- ipopt
-- jupyter-all
-- metis
-- mim-solvers
-- minc_widgets
-- mumps
-- mumps_par
-- naev
-- ndcurves
-- ndcurves.doc
-- netgen (python312Packages.netgen-mesher)
-- octave
-- octaveFull
-- octavePackages.arduino
-- octavePackages.audio
-- octavePackages.bim
-- octavePackages.bsltl
-- octavePackages.cgi
-- octavePackages.communications
-- octavePackages.control
-- octavePackages.data-smoothing
-- octavePackages.database
-- octavePackages.dataframe
-- octavePackages.dicom
-- octavePackages.divand
-- octavePackages.doctest
-- octavePackages.econometrics
-- octavePackages.financial
-- octavePackages.fpl
-- octavePackages.fuzzy-logic-toolkit
-- octavePackages.ga
-- octavePackages.general
-- octavePackages.generate_html
-- octavePackages.geometry
-- octavePackages.gsl
-- octavePackages.image
-- octavePackages.image-acquisition
-- octavePackages.instrument-control
-- octavePackages.interval
-- octavePackages.io
-- octavePackages.linear-algebra
-- octavePackages.lssa
-- octavePackages.ltfat
-- octavePackages.mapping
-- octavePackages.matgeom
-- octavePackages.miscellaneous
-- octavePackages.msh
-- octavePackages.mvn
-- octavePackages.nan
-- octavePackages.ncarray
-- octavePackages.netcdf
-- octavePackages.nurbs
-- octavePackages.ocl
-- octavePackages.octclip
-- octavePackages.octproj
-- octavePackages.optics
-- octavePackages.optim
-- octavePackages.optiminterp
-- octavePackages.quaternion
-- octavePackages.queueing
-- octavePackages.signal
-- octavePackages.sockets
-- octavePackages.splines
-- octavePackages.statistics
-- octavePackages.stk
-- octavePackages.strings
-- octavePackages.struct
-- octavePackages.symbolic
-- octavePackages.tsa
-- octavePackages.video
-- octavePackages.windows
-- octavePackages.zeromq
-- octopus
-- openems
-- openmvg
-- openmvs
-- openturns
-- p4est
-- p4est-dbg
-- pagmo2
-- parmetis
-- parmmg
-- pflotran
-- photonvision
-- pinocchio
-- pinocchio.doc
-- proxsuite-nlp
-- proxsuite-nlp.doc
-- python312Packages.aerosandbox
-- python312Packages.aerosandbox.dist
-- python312Packages.aligator
-- python312Packages.aligator.doc
-- python312Packages.casadi
-- python312Packages.crocoddyl
-- python312Packages.crocoddyl.doc
-- python312Packages.cvxopt
-- python312Packages.cvxopt.dist
-- python312Packages.cvxpy
-- python312Packages.cvxpy.dist
-- python312Packages.cyipopt
-- python312Packages.cyipopt.dist
-- python312Packages.example-robot-data
-- python312Packages.example-robot-data.doc
-- python312Packages.fenics
-- python312Packages.fenics.dist
-- python312Packages.mim-solvers
-- python312Packages.ndcurves
-- python312Packages.ndcurves.doc
-- python312Packages.neuralfoil
-- python312Packages.neuralfoil.dist
-- python312Packages.openturns
-- python312Packages.osqp
-- python312Packages.osqp.dist
-- python312Packages.pepit
-- python312Packages.pepit.dist
-- python312Packages.petsc4py
-- python312Packages.picos
-- python312Packages.picos.dist
-- python312Packages.pinocchio
-- python312Packages.pinocchio.doc
-- python312Packages.proxsuite-nlp
-- python312Packages.proxsuite-nlp.doc
-- python312Packages.pygmo
-- python312Packages.python-csxcad
-- python312Packages.python-csxcad.dist
-- python312Packages.python-openems
-- python312Packages.python-openems.dist
-- python312Packages.qpsolvers
-- python312Packages.qpsolvers.dist
-- python312Packages.qutip
-- python312Packages.qutip.dist
-- python312Packages.scikits-odes
-- python312Packages.scikits-odes-sundials
-- python312Packages.scikits-odes-sundials.dist
-- python312Packages.scikits-odes.dist
-- python312Packages.sleqp
-- python312Packages.tsid
-- python312Packages.tsid.doc
-- python313Packages.aerosandbox
-- python313Packages.aerosandbox.dist
-- python313Packages.aligator
-- python313Packages.aligator.doc
-- python313Packages.casadi
-- python313Packages.crocoddyl
-- python313Packages.crocoddyl.doc
-- python313Packages.cvxopt
-- python313Packages.cvxopt.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.cyipopt
-- python313Packages.cyipopt.dist
-- python313Packages.example-robot-data
-- python313Packages.example-robot-data.doc
-- python313Packages.fenics
-- python313Packages.fenics.dist
-- python313Packages.mim-solvers
-- python313Packages.ndcurves
-- python313Packages.ndcurves.doc
-- python313Packages.netgen-mesher
-- python313Packages.neuralfoil
-- python313Packages.neuralfoil.dist
-- python313Packages.openturns
-- python313Packages.osqp
-- python313Packages.osqp.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python313Packages.petsc4py
-- python313Packages.picos
-- python313Packages.picos.dist
-- python313Packages.pinocchio
-- python313Packages.pinocchio.doc
-- python313Packages.proxsuite-nlp
-- python313Packages.proxsuite-nlp.doc
-- python313Packages.pygmo
-- python313Packages.python-csxcad
-- python313Packages.python-csxcad.dist
-- python313Packages.scikits-odes
-- python313Packages.scikits-odes-sundials
-- python313Packages.scikits-odes-sundials.dist
-- python313Packages.scikits-odes.dist
-- python313Packages.sleqp
-- python313Packages.tsid
-- python313Packages.tsid.doc
-- sleqp
-- spral
-- suitesparse (suitesparse_5_3)
-- suitesparse.dev (suitesparse_5_3.dev)
-- suitesparse.doc (suitesparse_5_3.doc)
-- sundials
-- sundials.examples
-- toppler
-- trilinos
-- trilinos-mpi
-- tsid
-- tsid.doc
-- vpv
-- xfitter
-- xyce
-- xyce-parallel
-- xyce-parallel.doc
-- xyce.doc
+I believe this would break cross builds. I've seen this pattern around, maybe it would fit here?
+```nix
+    let
+      emulator = stdenv.hostPlatform.emulator buildPackages;
+    in
+      ''
+        installShellCompletion --bash --name docker <("${emulator}" "$out/bin/docker" completion bash)
+        installShellCompletion --fish --name docker.fish <("${emulator}" "$out/bin/docker" completion fish)
+        installShellCompletion --zsh --name _docker <("${emulator}" "$out/bin/docker" completion zsh)
+      '';
+```

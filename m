@@ -1,25 +1,31 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Clean up C compilers and stdenv
-Date: Wed, 12 Mar 2025 06:39:46 +0000
-Message-ID: <295038.c2716701172@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 06:46:55 +0000
+Message-ID: <295038.c2716712384@nixpkgs.nixlore.dev>
 In-Reply-To: <295038@nixpkgs.nixlore.dev>
 References: <295038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295038#issuecomment-2716701172
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295038#issuecomment-2716712384
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll also link https://github.com/NixOS/nixpkgs/issues/242336#issuecomment-1627631216 here. It's Tl;DR is that split derivation of `gcc` will likely break even more things, and the breakages will be `nixpkgs`-specific, hard to diagnose and hard to impossible to fix. No other distribution will have a similar set of problems.
+@trofi I know you've long been worried about this, but check out https://github.com/philiptaron/nixpkgs/tree/gcc-ng-14. It looks just like LLVM packaging (minus being an older style, which will be fixed during code review), and very different from what Adam Joseph did. The LLVM packaging is not causing huge problems, and I don't expect this to either.
 
-A few random recent examples of `nixpkgs`-specific breakage:
+> For example I'm not convinced there is a way to cleanly build a compiler written in C++ that builds a C++ runtime library in a separate derivation.
 
-`gcc-15` will introduce two `stdatomic.h` headers: one for `C` and one for `C++`. It will break `nixpkgs`'s `rust-bindgen` because `cc-wrapper` pulls in both header locations for both `C` and `C++` (pulling in `C++` ones first) preferring `C++` version of `stdatomic.h`. The problem is that `rust-bindget` does not support `std::*` wrapping by default and generated broken `mesa` bindings (they fail to build). It does not happen for others because the compiler driver does not pull in `c++` locations for files with `.c` extension.
+The compiler itself is built with a C++ standard library built by the previous compiler. This is how it has to work, regardless of whether it is within one big derivation or across multiple.
 
-Another example is our factored out `libgcc` derivation` that breaks on every major release in a platform-dependent way. `loongarch64` example: https://github.com/NixOS/nixpkgs/pull/381016
+> An example problematic dependency: g++ -> libstdc++ (produced by a compiler) -> g++ (via runtime dependency) -> libstdc++ (produced by a compiler). How do you build libstdc++ separately just once (or twice) to make sure there are no two libstdc++ present?
 
-Yet another example is that `nixpkgs` until recently did not get required compiler versions right to build `gcc`: https://github.com/NixOS/nixpkgs/pull/352821
+We `cd` into the dir for `libstdc++` and build just it. We're not stripping things out or hacking up the top-level configure script (only `libgcc` needs those hacks). There is no risk of accidentally building the runtime libs twice.
 
-I anticipate more problems like that to appear. For example I'm not convinced there is a way to cleanly build a compiler written in C++ that builds a C++ runtime library in a separate derivation. An example problematic dependency: `g++ -> libstdc++ (produced by a compiler) -> g++ (via runtime dependency) -> libstdc++ (produced by a compiler)`. How do you build `libstdc++` separately just once (or twice) to make sure there are no two `libstdc++` present? Note that it's not a `gcc`-specific problem. `clang` has exactly the same problem. Splitting up a compiler you produce a few more problems like that, We already have this problem in `nixpkgs` on a smaller scale: `binutils-ld <-> gcc`, `libidn <-> glibc`. Their solutions are very awkward (manual `patchelf` wiping of dependencies) and manual. And the result does not quite work: `lto` plugin is impossible to install into `binutils` wrapper today (https://github.com/NixOS/nixpkgs/pull/188544), `gdb` plugin is broken as it requires early `libstdc++` (https://github.com/NixOS/nixpkgs/issues/342904). `gfortran` today re-enables `gcc` bootstrap to pull in local `libstdc++`.
+> Note that it's not a gcc-specific problem. clang has exactly the same problem. 
+
+No one told me about any clang problems. The Darwin and FreeBSD native bootstraps (both using Clang) are working fine.
+
+> Their solutions are very awkward (manual patchelf wiping of dependencies)
+
+There will be no patchelf hacks needed.

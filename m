@@ -1,23 +1,28 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfreeaptx: 0.1.1 -> 0.2.2
-Date: Wed, 12 Mar 2025 20:58:22 +0000
-Message-ID: <387160.r2679851573@nixpkgs.nixlore.dev>
-In-Reply-To: <387160@nixpkgs.nixlore.dev>
-References: <387160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] electron-{bin,source,chromedriver}_35: init at 35.0.3
+Date: Wed, 12 Mar 2025 22:21:16 +0000
+Message-ID: <387294.c2719258005@nixpkgs.nixlore.dev>
+In-Reply-To: <387294@nixpkgs.nixlore.dev>
+References: <387294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387160#pullrequestreview-2679851573
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294#issuecomment-2719258005
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Got a hash mismatch:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-likely URL: https://github.com/iamthehorker/libfreeaptx/archive/0.2.2.tar.gz
-specified: sha256-wx9ndhJH9IiJfCbBoRVqrgvxO4E4qYvKe3AWHfp5fpQ=
-got:    sha256-ntbF0jz/ilOk45xMQxx00WJtJq4Wb7VyKE0eKvghYnY=
-```
+Command: `nixpkgs-review pr 387294`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- electron-chromedriver_35
+- electron_35
+- electron_35-bin

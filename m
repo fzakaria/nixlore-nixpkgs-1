@@ -1,52 +1,132 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "Philipp Riegger" <philipp@riegger.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update factorio to 2.0.39 (stable) / 2.0.40 (experimental)
-Date: Wed, 12 Mar 2025 21:47:53 +0000
-Message-ID: <389365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] factorio, factorio-experimental: 2.0.32 -> 2.0.41
+Date: Wed, 12 Mar 2025 21:47:54 +0000
+Message-ID: <389365.patch.27008ddbb2ee@nixpkgs.nixlore.dev>
+In-Reply-To: <389365@nixpkgs.nixlore.dev>
+References: <389365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389365/commits/27008ddbb2eee8369187b3c101aa3867bae53ae4
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* stable: https://wiki.factorio.com/Version_history/2.0.0#2.0.39 and earlier
-* experimental: https://wiki.factorio.com/Version_history/2.0.0#2.0.41 and earlier
-
-I also fixed the update script, updated the stable demo and added the experimental demo to all-packages.nix.
-
-Let me know if I did too much there or anything should be in a separate PR. My goal s to get the headless updates in asap, the rest is optional and can be delayed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/factorio/versions.json | 64 +++++++++++++-------------
+ 1 file changed, 32 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389365
-base-commit: 7099a61ed0d46787315eef3ffc0ee1147b62b89d
+diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
+index 7e1681792dd1..cc0e85adde33 100644
+--- a/pkgs/by-name/fa/factorio/versions.json
++++ b/pkgs/by-name/fa/factorio/versions.json
+@@ -3,25 +3,25 @@
+     "alpha": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio_linux_2.0.32.tar.xz"
++          "factorio_linux_2.0.41.tar.xz"
+         ],
+-        "name": "factorio_alpha_x64-2.0.32.tar.xz",
++        "name": "factorio_alpha_x64-2.0.41.tar.xz",
+         "needsAuth": true,
+-        "sha256": "4c3434986bbe7d10e02b742d36ecad36f13b7c125204bf2ad34f17b804cf611f",
++        "sha256": "d6f632845056b94601f16ee6a9b818991e492a8dc687213ab49d555b7cad2069",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.32/alpha/linux64",
+-        "version": "2.0.32"
++        "url": "https://factorio.com/get-download/2.0.41/alpha/linux64",
++        "version": "2.0.41"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio_linux_2.0.32.tar.xz"
++          "factorio_linux_2.0.41.tar.xz"
+         ],
+-        "name": "factorio_alpha_x64-2.0.32.tar.xz",
++        "name": "factorio_alpha_x64-2.0.41.tar.xz",
+         "needsAuth": true,
+-        "sha256": "4c3434986bbe7d10e02b742d36ecad36f13b7c125204bf2ad34f17b804cf611f",
++        "sha256": "d6f632845056b94601f16ee6a9b818991e492a8dc687213ab49d555b7cad2069",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.32/alpha/linux64",
+-        "version": "2.0.32"
++        "url": "https://factorio.com/get-download/2.0.41/alpha/linux64",
++        "version": "2.0.41"
+       }
+     },
+     "demo": {
+@@ -50,51 +50,51 @@
+     "expansion": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-space-age_linux_2.0.32.tar.xz"
++          "factorio-space-age_linux_2.0.41.tar.xz"
+         ],
+-        "name": "factorio_expansion_x64-2.0.32.tar.xz",
++        "name": "factorio_expansion_x64-2.0.41.tar.xz",
+         "needsAuth": true,
+-        "sha256": "51b1cad9d665015e200ea0f69619454ebf0f60557d1f78c857c4526dad2e3d77",
++        "sha256": "b1a085cb98b5d8800cb296578ca8f38df233b036f5c99c82e33f3eb868bb783f",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.32/expansion/linux64",
+-        "version": "2.0.32"
++        "url": "https://factorio.com/get-download/2.0.41/expansion/linux64",
++        "version": "2.0.41"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio-space-age_linux_2.0.32.tar.xz"
++          "factorio-space-age_linux_2.0.41.tar.xz"
+         ],
+-        "name": "factorio_expansion_x64-2.0.32.tar.xz",
++        "name": "factorio_expansion_x64-2.0.41.tar.xz",
+         "needsAuth": true,
+-        "sha256": "51b1cad9d665015e200ea0f69619454ebf0f60557d1f78c857c4526dad2e3d77",
++        "sha256": "b1a085cb98b5d8800cb296578ca8f38df233b036f5c99c82e33f3eb868bb783f",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.32/expansion/linux64",
+-        "version": "2.0.32"
++        "url": "https://factorio.com/get-download/2.0.41/expansion/linux64",
++        "version": "2.0.41"
+       }
+     },
+     "headless": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-headless_linux_2.0.32.tar.xz",
+-          "factorio_headless_x64_2.0.32.tar.xz"
++          "factorio-headless_linux_2.0.41.tar.xz",
++          "factorio_headless_x64_2.0.41.tar.xz"
+         ],
+-        "name": "factorio_headless_x64-2.0.32.tar.xz",
++        "name": "factorio_headless_x64-2.0.41.tar.xz",
+         "needsAuth": false,
+-        "sha256": "2a6102ae42dcc5e8fe923bd68bcd326a569e35912acde121301e5d4d2d856417",
++        "sha256": "77ebccae8167fc1a9fc4da8c11e8410f6017b92b1a0913eb58ac5285c9eec399",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.32/headless/linux64",
+-        "version": "2.0.32"
++        "url": "https://factorio.com/get-download/2.0.41/headless/linux64",
++        "version": "2.0.41"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+-          "factorio-headless_linux_2.0.32.tar.xz",
+-          "factorio_headless_x64_2.0.32.tar.xz"
++          "factorio-headless_linux_2.0.41.tar.xz",
++          "factorio_headless_x64_2.0.41.tar.xz"
+         ],
+-        "name": "factorio_headless_x64-2.0.32.tar.xz",
++        "name": "factorio_headless_x64-2.0.41.tar.xz",
+         "needsAuth": false,
+-        "sha256": "2a6102ae42dcc5e8fe923bd68bcd326a569e35912acde121301e5d4d2d856417",
++        "sha256": "77ebccae8167fc1a9fc4da8c11e8410f6017b92b1a0913eb58ac5285c9eec399",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.32/headless/linux64",
+-        "version": "2.0.32"
++        "url": "https://factorio.com/get-download/2.0.41/headless/linux64",
++        "version": "2.0.41"
+       }
+     }
+   }

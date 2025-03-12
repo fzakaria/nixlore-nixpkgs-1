@@ -1,147 +1,45 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vesta-viewer: init at 3.5.8
-Date: Wed, 12 Mar 2025 20:05:43 +0000
-Message-ID: <389345.patch.3e1f6d207f76@nixpkgs.nixlore.dev>
-In-Reply-To: <389345@nixpkgs.nixlore.dev>
-References: <389345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/flashprog: Enable depending NixOS modules
+Date: Wed, 12 Mar 2025 20:13:28 +0000
+Message-ID: <389346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389345/commits/3e1f6d207f76f223a69259ab903d564b65c8a759
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389346
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vesta-viewer/package.nix | 122 +++++++++++++++++++++++
- 1 file changed, 122 insertions(+)
- create mode 100644 pkgs/by-name/ve/vesta-viewer/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ve/vesta-viewer/package.nix b/pkgs/by-name/ve/vesta-viewer/package.nix
-new file mode 100644
-index 000000000000..6ee005925662
---- /dev/null
-+++ b/pkgs/by-name/ve/vesta-viewer/package.nix
-@@ -0,0 +1,122 @@
-+{
-+  lib,
-+  fetchzip,
-+  fetchurl,
-+  stdenvNoCC,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  autoPatchelfHook,
-+  _7zz,
-+
-+  glib,
-+  libGL,
-+  libGLU,
-+  libgcc,
-+  gtk3,
-+  gtk2,
-+  xorg,
-+  temurin-jre-bin,
-+}:
-+
-+let
-+  pname = "vesta-viewer";
-+  version = "3.5.8";
-+  meta = {
-+    description = "3D visualization program for structural models, volumetric data such as electron/nuclear densities, and crystal morphologies";
-+    homepage = "https://jp-minerals.org/vesta/";
-+    license = lib.licenses.unfree;
-+    downloadPage = "https://jp-minerals.org/vesta/en/download.html";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = [
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+    ];
-+    maintainers = with lib.maintainers; [ ulysseszhan ];
-+    mainProgram = "VESTA";
-+  };
-+
-+  linuxArgs = {
-+    nativeBuildInputs = [
-+      copyDesktopItems
-+      autoPatchelfHook
-+    ];
-+    buildInputs = [
-+      glib
-+      libGL
-+      libGLU
-+      libgcc
-+      gtk3
-+      gtk2
-+      temurin-jre-bin
-+    ]
-+    ++ (with xorg; [
-+      libXxf86vm
-+      libXtst
-+    ]);
-+
-+    src = fetchzip {
-+      url = "https://jp-minerals.org/vesta/archives/${version}/VESTA-gtk3.tar.bz2";
-+      hash = "sha256-Dm4exMUgNZ6Sh8dVhsvLZGS38UXxe9t+9s3ttBQajGg=";
-+    };
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/lib/VESTA
-+      cp -r * $out/lib/VESTA
-+
-+      mkdir -p $out/bin
-+      ln -s $out/lib/VESTA/VESTA{,-core,-gui} -t $out/bin
-+
-+      mkdir -p $out/share/icons/hicolor/{128x128,256x256}/apps
-+      ln -s $out/lib/VESTA/img/logo.png $out/share/icons/hicolor/128x128/apps/VESTA.png
-+      ln -s $out/lib/VESTA/img/logo@2x.png $out/share/icons/hicolor/256x256/apps/VESTA.png
-+
-+      runHook postInstall
-+    '';
-+
-+    desktopItems = [
-+      (makeDesktopItem {
-+        name = "vesta";
-+        comment = meta.description;
-+        desktopName = "VESTA";
-+        genericName = "VESTA";
-+        exec = "VESTA %u";
-+        icon = "VESTA";
-+        categories = [ "Science" ];
-+        mimeTypes = [ "application/x-vesta" ];
-+      })
-+    ];
-+  };
-+
-+  darwinArgs = {
-+    nativeBuildInputs = [
-+      _7zz # instead of undmg because of APFS
-+    ];
-+    src = fetchurl {
-+      url = "https://jp-minerals.org/vesta/archives/${version}/VESTA.dmg";
-+      hash = "sha256-L8vj3MNwHo3m5wP1lByNjHZ4VTVOWSm0Aiw1ItosbSw=";
-+    };
-+    sourceRoot = "VESTA/VESTA";
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/Applications
-+      cp -r *.app $out/Applications
-+
-+      runHook postInstall
-+    '';
-+  };
-+in
-+stdenvNoCC.mkDerivation (
-+  {
-+    inherit pname version meta;
-+    # I could've written an update script here,
-+    # but I didn't bother because the stable version hasn't been updated for years.
-+  }
-+  // {
-+    "x86_64-linux" = linuxArgs;
-+    "x86_64-darwin" = darwinArgs;
-+  }
-+  .${stdenvNoCC.hostPlatform.system} or { }
-+)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389346
+base-commit: d02f81e678f39ba2231b07af22529a0c3279d2eb

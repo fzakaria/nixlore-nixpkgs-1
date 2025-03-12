@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-embassy: init at 0.3.4
-Date: Wed, 12 Mar 2025 15:48:55 +0000
-Message-ID: <386666.rc1991797801@nixpkgs.nixlore.dev>
-In-Reply-To: <386666.patch.5e3c7b0bfb2c@nixpkgs.nixlore.dev>
-References: <386666@nixpkgs.nixlore.dev> <386666.patch.5e3c7b0bfb2c@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 16:46:20 +0000
+Message-ID: <386666.rc1991903733@nixpkgs.nixlore.dev>
+In-Reply-To: <386666.rc1991797801@nixpkgs.nixlore.dev>
+References: <386666@nixpkgs.nixlore.dev> <386666.rc1991797801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386666#discussion_r1991797801
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386666#discussion_r1991903733
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # Upstream doesn't commit Cargo.lock
 
-Please ask upstream to include Cargo.lock. We try to avoid storing lockfiles in nixpkgs.
+Did this here: https://github.com/AdinAck/cargo-embassy/issues/31

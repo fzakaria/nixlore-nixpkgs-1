@@ -1,17 +1,19 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: jdk for darwin/aarch64
-Date: Wed, 12 Mar 2025 16:23:30 +0000
-Message-ID: <387516.c2718439766@nixpkgs.nixlore.dev>
-In-Reply-To: <387516@nixpkgs.nixlore.dev>
-References: <387516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: make notmuch optional
+Date: Wed, 12 Mar 2025 16:44:09 +0000
+Message-ID: <387060.r2679197817@nixpkgs.nixlore.dev>
+In-Reply-To: <387060@nixpkgs.nixlore.dev>
+References: <387060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387516#issuecomment-2718439766
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387060#pullrequestreview-2679197817
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Why must Apple depend on a proprietary IDE in order to just compile things...~~
+Approved.
 
-If we can figure out how to package this without any dependency on XCode, then it would be golden. But as it stands, if it *requires* XCode, this isn't possible to my knowledge. At the very minimum, it couldn't be cached, and every user would have to compile it themselves.
+Looks good IMO, we should merge it.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

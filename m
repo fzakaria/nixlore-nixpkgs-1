@@ -1,15 +1,26 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.simplekv: fix dependencies
-Date: Wed, 12 Mar 2025 13:28:13 +0000
-Message-ID: <388796.c2717888705@nixpkgs.nixlore.dev>
-In-Reply-To: <388796@nixpkgs.nixlore.dev>
-References: <388796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudfoundry-cli: 8.10.0 -> 8.10.2
+Date: Wed, 12 Mar 2025 13:28:30 +0000
+Message-ID: <388833.c2717889457@nixpkgs.nixlore.dev>
+In-Reply-To: <388833@nixpkgs.nixlore.dev>
+References: <388833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388796#issuecomment-2717888705
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388833#issuecomment-2717889457
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated. Thanks for the hand holding :P
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388833`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cloudfoundry-cli

@@ -1,53 +1,159 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mirrord: 3.134.0 -> 3.134.2
-Date: Wed, 12 Mar 2025 07:39:27 +0000
-Message-ID: <389160.patch.2bb9c5ab0771@nixpkgs.nixlore.dev>
-In-Reply-To: <389160@nixpkgs.nixlore.dev>
-References: <389160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quirc: drop SDL dependency
+Date: Wed, 12 Mar 2025 07:45:35 +0000
+Message-ID: <389124.c2716935019@nixpkgs.nixlore.dev>
+In-Reply-To: <389124@nixpkgs.nixlore.dev>
+References: <389124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389160/commits/2bb9c5ab07715065d0cf2c697f6d2eb49361761c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389124#issuecomment-2716935019
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mirrord/manifest.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
-index 28c423dd07e0..7e78f1dc6442 100644
---- a/pkgs/by-name/mi/mirrord/manifest.json
-+++ b/pkgs/by-name/mi/mirrord/manifest.json
-@@ -1,21 +1,21 @@
- {
--  "version": "3.134.0",
-+  "version": "3.134.2",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.134.0/mirrord_linux_x86_64",
--      "hash": "sha256-ni15tK8quUrCC3+zVC0XE1CG+3T05TP9rU6/JZAjIwk="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.134.2/mirrord_linux_x86_64",
-+      "hash": "sha256-RrHB4/FLcIK1C0U0d6Vs2UxNTKCmcZT1ubBhqL1+rCQ="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.134.0/mirrord_linux_aarch64",
--      "hash": "sha256-nytTCC0DxksEhmbQiwayCvFPm7/AwL6Hm5D+ky/MJSg="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.134.2/mirrord_linux_aarch64",
-+      "hash": "sha256-pohyE3VHFvkJ1YR1VkDrkrbqS4V10feFPNFfSpGZ2Ro="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.134.0/mirrord_mac_universal",
--      "hash": "sha256-AnTFiZQVAZpgUTiBN9lYJ2iqfxwT1Dg80Uv7/FcPagY="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.134.2/mirrord_mac_universal",
-+      "hash": "sha256-BFCQ/QrzMGhB0y422by9L7/nmLv4mDzxMkhtQGSQBwg="
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.134.0/mirrord_mac_universal",
--      "hash": "sha256-AnTFiZQVAZpgUTiBN9lYJ2iqfxwT1Dg80Uv7/FcPagY="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.134.2/mirrord_mac_universal",
-+      "hash": "sha256-BFCQ/QrzMGhB0y422by9L7/nmLv4mDzxMkhtQGSQBwg="
-     }
-   }
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389124`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 18 packages marked as broken and skipped:
+
+- manim
+- manim-slides
+- manim-slides.dist
+- manim.dist
+- python312Packages.manim
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.manim.dist
+- python312Packages.shazamio
+- python312Packages.shazamio.dist
+- python313Packages.manim
+- python313Packages.manim-slides
+- python313Packages.manim-slides.dist
+- python313Packages.manim.dist
+- python313Packages.shazamio
+- python313Packages.shazamio.dist
+- shaq
+- shaq.dist
+
+  :white_check_mark: 113 packages built:
+
+- aider-chat (python312Packages.aider-chat)
+- aider-chat.dist (python312Packages.aider-chat.dist)
+- audiobookshelf
+- deltatouch
+- escrotum
+- escrotum.dist
+- escrotum.man
+- ffcast
+- ffmpeg-full (ffmpeg_7-full)
+- ffmpeg-full.bin (ffmpeg_7-full.bin)
+- ffmpeg-full.data (ffmpeg_7-full.data)
+- ffmpeg-full.dev (ffmpeg_7-full.dev)
+- ffmpeg-full.doc (ffmpeg_7-full.doc)
+- ffmpeg-full.lib (ffmpeg_7-full.lib)
+- ffmpeg-full.man (ffmpeg_7-full.man)
+- ffsubsync
+- ffsubsync.dist
+- git-sim
+- git-sim.dist
+- gruut (python312Packages.gruut)
+- gruut.dist (python312Packages.gruut.dist)
+- handbrake
+- imagination
+- immich
+- jellyfin
+- jellyfin-ffmpeg
+- jellyfin-ffmpeg.bin
+- jellyfin-ffmpeg.data
+- jellyfin-ffmpeg.dev
+- jellyfin-ffmpeg.doc
+- jellyfin-ffmpeg.lib
+- jellyfin-ffmpeg.man
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.kdenlive.devtools
+- lacus
+- lacus.dist
+- libsForQt5.kdenlive (plasma5Packages.kdenlive)
+- soundkonverter (libsForQt5.soundkonverter)
+- midivisualizer
+- monero-gui
+- mpvScripts.autosubsync-mpv
+- open-webui
+- open-webui.dist
+- peek
+- printrun
+- printrun.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.auditok
+- python312Packages.auditok.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pydub
+- python312Packages.pydub.dist
+- python312Packages.pyglet
+- python312Packages.pyglet.dist
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python313Packages.aigpy
+- python313Packages.aigpy.dist
+- python313Packages.auditok
+- python313Packages.auditok.dist
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python313Packages.gradio.dist
+- python313Packages.gruut
+- python313Packages.gruut.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.moderngl-window
+- python313Packages.moderngl-window.dist
+- python313Packages.pydub
+- python313Packages.pydub.dist
+- python313Packages.pyglet
+- python313Packages.pyglet.dist
+- python313Packages.pyrender
+- python313Packages.pyrender.dist
+- python313Packages.pytmx
+- python313Packages.pytmx.dist
+- quirc
+- restream
+- rofi-screenshot
+- tidal-dl
+- tidal-dl.dist
+- tone
+- tts
+- tts.dist
+- vokoscreen
+- wlr-layout-ui
+- wlr-layout-ui.dist

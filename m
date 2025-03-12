@@ -1,45 +1,124 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] telegraf: 1.33.2 -> 1.34.0
-Date: Wed, 12 Mar 2025 02:24:49 +0000
-Message-ID: <389141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.telegraf: switch to runTest
+Date: Wed, 12 Mar 2025 02:24:50 +0000
+Message-ID: <389141.patch.adb5aac35f8f@nixpkgs.nixlore.dev>
+In-Reply-To: <389141@nixpkgs.nixlore.dev>
+References: <389141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389141/commits/adb5aac35f8fb16a1e43605ace15959cebd72700
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/telegraf.nix  | 82 +++++++++++++++++++--------------------
+ 2 files changed, 41 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389141
-base-commit: abe85c85988eaf11e26f986c54ed741dac8312c4
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index bec1dc19d8e6..e54ee04ed561 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1163,7 +1163,7 @@ in {
+   tayga = handleTest ./tayga.nix {};
+   technitium-dns-server = handleTest ./technitium-dns-server.nix {};
+   teeworlds = handleTest ./teeworlds.nix {};
+-  telegraf = handleTest ./telegraf.nix {};
++  telegraf = runTest ./telegraf.nix;
+   teleport = handleTest ./teleport.nix {};
+   teleports = runTest ./teleports.nix;
+   thelounge = handleTest ./thelounge.nix {};
+diff --git a/nixos/tests/telegraf.nix b/nixos/tests/telegraf.nix
+index 93d4c85b3e8d..e09b1848882f 100644
+--- a/nixos/tests/telegraf.nix
++++ b/nixos/tests/telegraf.nix
+@@ -1,47 +1,45 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "telegraf";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ mic92 ];
+-    };
++{ pkgs, ... }:
++{
++  name = "telegraf";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ mic92 ];
++  };
+ 
+-    nodes.machine =
+-      { ... }:
+-      {
+-        services.telegraf.enable = true;
+-        services.telegraf.environmentFiles = [
+-          (pkgs.writeText "secrets" ''
+-            SECRET=example
+-          '')
+-        ];
+-        services.telegraf.extraConfig = {
+-          agent.interval = "1s";
+-          agent.flush_interval = "1s";
+-          inputs.exec = {
+-            commands = [
+-              "${pkgs.runtimeShell} -c 'echo $SECRET,tag=a i=42i'"
+-            ];
+-            timeout = "5s";
+-            data_format = "influx";
+-          };
+-          inputs.ping = {
+-            urls = [ "127.0.0.1" ];
+-            count = 4;
+-            interval = "10s";
+-            timeout = 1.0;
+-          };
+-          outputs.file.files = [ "/tmp/metrics.out" ];
+-          outputs.file.data_format = "influx";
++  nodes.machine =
++    { ... }:
++    {
++      services.telegraf.enable = true;
++      services.telegraf.environmentFiles = [
++        (pkgs.writeText "secrets" ''
++          SECRET=example
++        '')
++      ];
++      services.telegraf.extraConfig = {
++        agent.interval = "1s";
++        agent.flush_interval = "1s";
++        inputs.exec = {
++          commands = [
++            "${pkgs.runtimeShell} -c 'echo $SECRET,tag=a i=42i'"
++          ];
++          timeout = "5s";
++          data_format = "influx";
++        };
++        inputs.ping = {
++          urls = [ "127.0.0.1" ];
++          count = 4;
++          interval = "10s";
++          timeout = 1.0;
+         };
++        outputs.file.files = [ "/tmp/metrics.out" ];
++        outputs.file.data_format = "influx";
+       };
++    };
+ 
+-    testScript = ''
+-      start_all()
++  testScript = ''
++    start_all()
+ 
+-      machine.wait_for_unit("telegraf.service")
+-      machine.wait_until_succeeds("grep -q example /tmp/metrics.out")
+-      machine.wait_until_succeeds("grep -q ping /tmp/metrics.out")
+-    '';
+-  }
+-)
++    machine.wait_for_unit("telegraf.service")
++    machine.wait_until_succeeds("grep -q example /tmp/metrics.out")
++    machine.wait_until_succeeds("grep -q ping /tmp/metrics.out")
++  '';
++}

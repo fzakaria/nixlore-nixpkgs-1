@@ -1,23 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
-Date: Wed, 12 Mar 2025 12:22:35 +0000
-Message-ID: <386513.rc1991379407@nixpkgs.nixlore.dev>
-In-Reply-To: <386513.rc1991354896@nixpkgs.nixlore.dev>
-References: <386513@nixpkgs.nixlore.dev> <386513.rc1991354896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: re add setEnv to cargo build hooks
+Date: Wed, 12 Mar 2025 12:27:16 +0000
+Message-ID: <386191.c2717724240@nixpkgs.nixlore.dev>
+In-Reply-To: <386191@nixpkgs.nixlore.dev>
+References: <386191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r1991379407
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386191#issuecomment-2717724240
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1272,54 +1250,43 @@ when a package may need many items disabled to run the test suite.
->  Most packages use `pytest` or `unittest`, which is compatible with `pytest`,
->  so you will most likely use `pytestCheckHook`.
->  
-> -Using the example above, the analogous `pytestCheckHook` usage would be:
-> +To use `pytstCheckHook`, add it into the `nativeBuildInputs`. (You don't have to add `pytest` explicitly for `pytestCheckHook` to work.)
-
-Should be `nativeCheckInputs` instead of `nativeBuildInputs`, right?
+I opened https://github.com/NixOS/nixpkgs/pull/389204, please have a look.

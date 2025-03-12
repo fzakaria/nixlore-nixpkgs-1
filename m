@@ -1,12 +1,12 @@
 From: "Nindouja" <nindouja@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add Nindouja
-Date: Wed, 12 Mar 2025 22:56:00 +0000
-Message-ID: <389382.patch.db87448540a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add Darkalex
+Date: Wed, 12 Mar 2025 22:56:01 +0000
+Message-ID: <389382.patch.4457f52f679f@nixpkgs.nixlore.dev>
 In-Reply-To: <389382@nixpkgs.nixlore.dev>
 References: <389382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389382/commits/db87448540a528c51e145ab5287c7bb46e34028e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389382/commits/4457f52f679f8f6b24ee675ffdc07d29d6393e17
 X-GitHub-Login: Nindouja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2bb3153b1296..af58538bfd1e 100644
+index af58538bfd1e..88121d80b3f9 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -17100,6 +17100,12 @@
-     name = "Guilhem Saurel";
-     keys = [ { fingerprint = "9B1A 7906 5D2F 2B80 6C8A  5A1C 7D2A CDAF 4653 CF28"; } ];
+@@ -5384,6 +5384,12 @@
+     github = "dariof4";
+     githubId = 9992814;
    };
-+  nindouja = {
-+    email = "nindouja@proton.me";
-+    github = "Nindouja";
-+    githubId = 5629639;
-+    name = "Nindouja";
++  darkalex = {
++    email = "alex.j.tusa@gmail.com";
++    github = "Dark-Alex-17";
++    githubId = 39523942;
++    name = "Alex Clarke";
 +  };
-   ninjafb = {
-     email = "oscar@oronberg.com";
-     github = "NinjaFB";
+   darkonion0 = {
+     name = "Alexandre Peruggia";
+     email = "darkgenius1@protonmail.com";

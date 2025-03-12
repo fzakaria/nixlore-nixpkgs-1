@@ -1,15 +1,30 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: re add setEnv to cargo build hooks
-Date: Wed, 12 Mar 2025 12:27:16 +0000
-Message-ID: <386191.c2717724240@nixpkgs.nixlore.dev>
-In-Reply-To: <386191@nixpkgs.nixlore.dev>
-References: <386191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
+Date: Wed, 12 Mar 2025 12:33:33 +0000
+Message-ID: <386513.rc1991403186@nixpkgs.nixlore.dev>
+In-Reply-To: <386513.patch.bb76d746322a@nixpkgs.nixlore.dev>
+References: <386513@nixpkgs.nixlore.dev> <386513.patch.bb76d746322a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386191#issuecomment-2717724240
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r1991403186
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened https://github.com/NixOS/nixpkgs/pull/389204, please have a look.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1272,54 +1250,43 @@ when a package may need many items disabled to run the test suite.
+> [...]
+> -    "tests/test_failing.py"
+> -  ];
+>  }
+>  ```
+>  
+> -This is especially useful when tests need to be conditionally disabled,
+> -for example:
+> +`pytestCheckHook` recognizes the following attributes/variables to include/whitelist tests and to exclude/blacklist tests:
+
+Simplified wording:
+```suggestion
+`pytestCheckHook` recognizes the following attributes for whitelisting and/or blacklisting tests:
+```

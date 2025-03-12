@@ -1,46 +1,55 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.blink-cmp-avante: init at 2025-02-19
-Date: Wed, 12 Mar 2025 17:32:51 +0000
-Message-ID: <389290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.blink-cmp-avante: init at 2025-02-19
+Date: Wed, 12 Mar 2025 17:32:52 +0000
+Message-ID: <389290.patch.ae7ad1546d92@nixpkgs.nixlore.dev>
+In-Reply-To: <389290@nixpkgs.nixlore.dev>
+References: <389290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389290/commits/ae7ad1546d921a43d19e8b1d5ba6250ea093432d
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://github.com/Kaiser-Yang/blink-cmp-avante
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389290
-base-commit: eb7943930b19b034844f595844a35996c637c9be
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 4636ea0e2ca1..b26b9494c902 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1423,6 +1423,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  blink-cmp-avante = buildVimPlugin {
++    pname = "blink-cmp-avante";
++    version = "2025-02-19";
++    src = fetchFromGitHub {
++      owner = "Kaiser-Yang";
++      repo = "blink-cmp-avante";
++      rev = "e5a1be4c818520385f95fe2663c04e48f5f0c36a";
++      sha256 = "13rkypddzpgz6a36s38a30qfx0n3jspd788yvgjdb7dkn0zrvqdg";
++    };
++    meta.homepage = "https://github.com/Kaiser-Yang/blink-cmp-avante/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   blink-cmp-conventional-commits = buildVimPlugin {
+     pname = "blink-cmp-conventional-commits";
+     version = "2025-02-18";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 7714d02d7bf9..5addb6efd581 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -108,6 +108,7 @@ https://github.com/rbgrouleff/bclose.vim/,,
+ https://github.com/max397574/better-escape.nvim/,,
+ https://github.com/LunarVim/bigfile.nvim/,,
+ https://github.com/APZelos/blamer.nvim/,HEAD,
++https://github.com/Kaiser-Yang/blink-cmp-avante/,HEAD,
+ https://github.com/disrupted/blink-cmp-conventional-commits/,HEAD,
+ https://github.com/giuxtaposition/blink-cmp-copilot/,HEAD,
+ https://github.com/Kaiser-Yang/blink-cmp-dictionary/,HEAD,

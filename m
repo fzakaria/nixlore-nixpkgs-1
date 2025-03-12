@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL_compat: use SDL3 through sdl2-compat
-Date: Wed, 12 Mar 2025 11:58:08 +0000
-Message-ID: <386495.c2717648245@nixpkgs.nixlore.dev>
-In-Reply-To: <386495@nixpkgs.nixlore.dev>
-References: <386495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
+Date: Wed, 12 Mar 2025 12:06:52 +0000
+Message-ID: <386513.rc1991352139@nixpkgs.nixlore.dev>
+In-Reply-To: <386513.patch.e1e072bf0395@nixpkgs.nixlore.dev>
+References: <386513@nixpkgs.nixlore.dev> <386513.patch.e1e072bf0395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386495#issuecomment-2717648245
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r1991352139
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now set my main system to use SDL_compat through sdl12-compat, and everything still builds and works perfectly. Including bottles, which sometimes can be fragile to dosbox changes. From a functionality perspective, i call this ready.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -439,13 +443,29 @@ let
+> [...]
+>          "unittestFlagsArray"
+>        ] attrs
+> +      //
+> +        lib.mapAttrs
+> +          (
+> +            name: value:
+> +            lib.throwIf (finalAttrs.doInstallCheck && attrs.${name} == [ ])
+> +              "${lib.getName finalAttrs}: ${name} must be unspecified, null or a non-empty list when doInstallCheck is true."
+
+It should also be that when doInstallCheck is false

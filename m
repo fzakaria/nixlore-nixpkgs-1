@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jjuel" <jjuel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kind-lang: init at 0.1.0.0-unstable-2024-12-09
-Date: Tue, 11 Mar 2025 22:33:28 +0000
-Message-ID: <371934.rc1990210833@nixpkgs.nixlore.dev>
-In-Reply-To: <371934.patch.0d9c02cd8892@nixpkgs.nixlore.dev>
-References: <371934@nixpkgs.nixlore.dev> <371934.patch.0d9c02cd8892@nixpkgs.nixlore.dev>
+Subject: Re: `programs.sway.enable` and `programs.niri.enable` conflict
+Date: Wed, 12 Mar 2025 16:51:11 +0000
+Message-ID: <372034.c2718516385@nixpkgs.nixlore.dev>
+In-Reply-To: <372034@nixpkgs.nixlore.dev>
+References: <372034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371934#discussion_r1990210833
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372034#issuecomment-2718516385
+X-GitHub-Login: jjuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kind-lang/derivation.nix b/pkgs/by-name/ki/kind-lang/derivation.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  lib,
-> +  mtl,
-> +  parsec,
-> +}:
-> +mkDerivation {
-> +  pname = "kind-lang";
-> +  version = "0.1.0.0";
-> +  src = fetchgit {
-
-fetchFromGitHub also has a fetchSubmodules parameter, and is generally preferred.
+Is there any way to get around this for now or will we need to wait until this gets a PR and is merged?

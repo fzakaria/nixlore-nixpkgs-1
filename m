@@ -1,15 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nielstholenaar" <nielstholenaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_jacktrip_2.4.1_=E2=86=92_2.5.0?=
-Date: Tue, 11 Mar 2025 19:43:00 +0000
-Message-ID: <377868.closed.1741722180@nixpkgs.nixlore.dev>
-In-Reply-To: <377868@nixpkgs.nixlore.dev>
-References: <377868@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tabby
+Date: Wed, 12 Mar 2025 17:55:33 +0000
+Message-ID: <377950.c2718677533@nixpkgs.nixlore.dev>
+In-Reply-To: <377950@nixpkgs.nixlore.dev>
+References: <377950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377868
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377950#issuecomment-2718677533
+X-GitHub-Login: nielstholenaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm currently using the version from unstable, because of this issue.
+
+```
+{ config, pkgs-unstable, ... }:
+
+{
+  disabledModules = [ "services/misc/tabby.nix" ];
+
+  imports = [
+    "${pkgs-unstable.path}/nixos/modules/services/misc/tabby.nix"
+  ];
+
+  services.tabby = {
+    enable = true;
+    usageCollection = false;
+    acceleration = "cuda";
+    package = pkgs-unstable.tabby;
+  };
+}
+```
+
+It seems that the package file in unstable includes cmake within the nativeBuildInputs and at the top of the file in the arguments (i'm new to nix and not sure if this is the correct naming?).

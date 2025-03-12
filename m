@@ -1,47 +1,43 @@
-From: "joninvski" <joninvski@users.noreply.github.com>
+From: "Joao Trindade" <trindade.joao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hunspellDictsChromium: add pt_PT and pt_BR dictionaries
-Date: Wed, 12 Mar 2025 23:58:44 +0000
-Message-ID: <389395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hunspellDictsChromium: add pt_PT and pt_BR
+Date: Wed, 12 Mar 2025 23:58:45 +0000
+Message-ID: <389395.patch.57c5e9c6b95c@nixpkgs.nixlore.dev>
+In-Reply-To: <389395@nixpkgs.nixlore.dev>
+References: <389395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389395/commits/57c5e9c6b95c257be13bb1951362f2828f9a9479
 X-GitHub-Login: joninvski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds both Portuguese_Portugal and Portuguese_Brazil dictionaries to chromium dictionaries.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/hunspell/dictionaries-chromium.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389395
-base-commit: 8a87c344602110b7c7289f10af0853d4c0815e45
+diff --git a/pkgs/development/libraries/hunspell/dictionaries-chromium.nix b/pkgs/development/libraries/hunspell/dictionaries-chromium.nix
+index 6e2bac906eee..07287f5098fa 100644
+--- a/pkgs/development/libraries/hunspell/dictionaries-chromium.nix
++++ b/pkgs/development/libraries/hunspell/dictionaries-chromium.nix
+@@ -90,4 +90,20 @@ rec {
+     dictFileName = "fr-FR-3-0.bdic";
+     shortDescription = "French (France)";
+   };
++
++  # PORTUGUESE
++
++  pt_PT = pt-pt;
++  pt-pt = mkDictFromChromium {
++    shortName = "pt-pt";
++    dictFileName = "pt-PT-3-0.bdic";
++    shortDescription = "Portuguese (Portugal)";
++  };
++
++  pt_BR = pt-br;
++  pt-br = mkDictFromChromium {
++    shortName = "pt-br";
++    dictFileName = "pt-BR-3-0.bdic";
++    shortDescription = "Portuguese (Brazil)";
++  };
+ }

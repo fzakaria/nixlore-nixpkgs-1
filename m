@@ -1,47 +1,102 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wluma: 4.6.1 -> 4.9.0
-Date: Wed, 12 Mar 2025 19:55:36 +0000
-Message-ID: <389340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wluma: 4.6.1 -> 4.9.0
+Date: Wed, 12 Mar 2025 19:55:37 +0000
+Message-ID: <389340.patch.634ea3f27d51@nixpkgs.nixlore.dev>
+In-Reply-To: <389340@nixpkgs.nixlore.dev>
+References: <389340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389340/commits/634ea3f27d51af273f46a81c26d8f4df9eef5640
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maximbaz/wluma/releases/tag/4.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wl/wluma/package.nix | 31 ++++++++++---------------------
+ 1 file changed, 10 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389340
-base-commit: 6632cbd14564a602362cf8b6823de5754c15ca7c
+diff --git a/pkgs/by-name/wl/wluma/package.nix b/pkgs/by-name/wl/wluma/package.nix
+index e8cba7a25bcd..7de4756258e2 100644
+--- a/pkgs/by-name/wl/wluma/package.nix
++++ b/pkgs/by-name/wl/wluma/package.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   fetchFromGitHub,
+   makeWrapper,
+   rustPlatform,
+@@ -17,30 +16,26 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wluma";
+-  version = "4.6.1";
++  version = "4.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "maximbaz";
+     repo = "wluma";
+-    rev = version;
+-    sha256 = "sha256-ds/qBaQNyZ/HdetI1QdJOZcjVotz4xHgoIIuWI9xOEg=";
++    tag = version;
++    hash = "sha256-K/AJP+2J+u83sCCbyXvCLh51Ip979nSnb0bjT22Y2+0=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace Makefile --replace \
+-      'target/release/$(BIN)' \
+-      'target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/$(BIN)'
+-
+     # Needs chmod and chgrp
+-    substituteInPlace 90-wluma-backlight.rules --replace \
++    substituteInPlace 90-wluma-backlight.rules --replace-fail \
+       'RUN+="/bin/' 'RUN+="${coreutils}/bin/'
+ 
+-    substituteInPlace wluma.service --replace \
++    substituteInPlace wluma.service --replace-fail \
+       'ExecStart=/usr/bin/wluma' 'ExecStart=${placeholder "out"}/bin/wluma'
+   '';
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-1zBp6eTkIDSMzNN5jKKu6lZVzzBJY+oB6y5UESlm/yA=";
++  cargoHash = "sha256-+uJ9SytwucYiuzTwdKTAfHb81LyV9NZmGOlzm6Qjftw=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -56,12 +51,6 @@ rustPlatform.buildRustPackage rec {
+     dbus
+   ];
+ 
+-  postBuild = ''
+-    make docs
+-  '';
+-
+-  dontCargoInstall = true;
+-  installFlags = [ "PREFIX=${placeholder "out"}" ];
+   postInstall = ''
+     wrapProgram $out/bin/wluma \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland ]}"
+@@ -69,18 +58,18 @@ rustPlatform.buildRustPackage rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Automatic brightness adjustment based on screen contents and ALS";
+     homepage = "https://github.com/maximbaz/wluma";
+     changelog = "https://github.com/maximbaz/wluma/releases/tag/${version}";
+-    license = licenses.isc;
+-    maintainers = with maintainers; [
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [
+       yshym
+       jmc-figueira
+       atemu
+       Rishik-Y
+     ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+     mainProgram = "wluma";
+   };
+ }

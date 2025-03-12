@@ -1,47 +1,47 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.neotest-mocha: plugin updater changes
-Date: Wed, 12 Mar 2025 17:32:53 +0000
-Message-ID: <389290.patch.ae56074717c9@nixpkgs.nixlore.dev>
-In-Reply-To: <389290@nixpkgs.nixlore.dev>
-References: <389290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_ham: init
+Date: Wed, 12 Mar 2025 17:35:54 +0000
+Message-ID: <389291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389290/commits/ae56074717c9cc4d628cb1d418837847a9027671
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389291
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sort and append url.
----
- pkgs/applications/editors/vim/plugins/generated.nix    | 2 +-
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+This creates a kernel that can be used and cached by hydra for AX25/HAMRADIO functionality in the Linux kernel.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index b26b9494c902..0b37aac8a3c8 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -8988,7 +8988,7 @@ final: prev:
-       rev = "8239023d299a692784176f202f6a4a5e0a698ad2";
-       sha256 = "sha256-Fbe7xuu5Qy6GXKsvQbVcE5oG7dgKjghuX470V7sjmqA=";
-     };
--    meta.homepage = "https://github.com/adrigzr/neotest-mocha";
-+    meta.homepage = "https://github.com/adrigzr/neotest-mocha/";
-     meta.hydraPlatforms = [ ];
-   };
- 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 5addb6efd581..8c9f26d974eb 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -687,8 +687,8 @@ https://github.com/alfaix/neotest-gtest/,HEAD,
- https://github.com/MrcJkb/neotest-haskell/,HEAD,
- https://github.com/rcasia/neotest-java/,HEAD,
- https://github.com/nvim-neotest/neotest-jest/,HEAD,
--https://github.com/adrigzr/neotest-mocha/,HEAD,
- https://github.com/zidhuss/neotest-minitest/,HEAD,
-+https://github.com/adrigzr/neotest-mocha/,HEAD,
- https://github.com/theutz/neotest-pest/,HEAD,
- https://github.com/olimorris/neotest-phpunit/,HEAD,
- https://github.com/thenbe/neotest-playwright/,HEAD,
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389291
+base-commit: 46fcc3948f44ee4d10c84e56e29223626917fbb6

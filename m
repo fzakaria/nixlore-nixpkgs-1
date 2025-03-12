@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smpmgr: init at 0.11.0, python312Packages.smpclient: init at 4.4.2, python312Packages.smp: init at 3.3.1
-Date: Wed, 12 Mar 2025 12:50:38 +0000
-Message-ID: <389115.r2678367614@nixpkgs.nixlore.dev>
-In-Reply-To: <389115@nixpkgs.nixlore.dev>
-References: <389115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqt6: fix support for dbus-python
+Date: Wed, 12 Mar 2025 12:52:40 +0000
+Message-ID: <389179.c2717790182@nixpkgs.nixlore.dev>
+In-Reply-To: <389179@nixpkgs.nixlore.dev>
+References: <389179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389115#pullrequestreview-2678367614
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389179#issuecomment-2717790182
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+How do we know the patch works?

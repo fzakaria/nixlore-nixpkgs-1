@@ -1,15 +1,15 @@
-From: "ZeroEcks" <ZeroEcks@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: switch to openexr_3
-Date: Mon, 10 Mar 2025 13:38:00 +0000
-Message-ID: <375774.c2710627478@nixpkgs.nixlore.dev>
-In-Reply-To: <375774@nixpkgs.nixlore.dev>
-References: <375774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] pre-commit: 4.0.1 -> 4.1.0
+Date: Wed, 12 Mar 2025 21:19:24 +0000
+Message-ID: <375685.closed.1741814364@nixpkgs.nixlore.dev>
+In-Reply-To: <375685@nixpkgs.nixlore.dev>
+References: <375685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375774#issuecomment-2710627478
-X-GitHub-Login: ZeroEcks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375685
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, I confused `WITH_PROTOBUF` for `BUILD_PROTOBUF`. It should be `ON` by default so no harm turning it on if you saw weirdness.
+Closed without merging.

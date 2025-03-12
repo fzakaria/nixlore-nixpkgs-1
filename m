@@ -1,37 +1,181 @@
-From: "purpole" <purpole@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sccmhunter: 1.0.6-unstable-2024-10-30 -> 1.0.8
-Date: Wed, 12 Mar 2025 18:01:16 +0000
-Message-ID: <389297.c2718690548@nixpkgs.nixlore.dev>
-In-Reply-To: <389297@nixpkgs.nixlore.dev>
-References: <389297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gcsfs: fix hash
+Date: Wed, 12 Mar 2025 18:02:18 +0000
+Message-ID: <389275.c2718692999@nixpkgs.nixlore.dev>
+In-Reply-To: <389275@nixpkgs.nixlore.dev>
+References: <389275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389297#issuecomment-2718690548
-X-GitHub-Login: purpole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389275#issuecomment-2718692999
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 389297"`:
+## `nixpkgs-review` result
 
-```
-[david@nixos:~/nixpkgs]$ nix-shell -p nixpkgs-review --run "nixpkgs-review pr 389297"
-...
---------- Impacted packages on 'x86_64-linux' ---------
-1 package updated:
-sccmhunter (1.0.6-unstable-2024-11-07 → 1.0.8)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-$ nix build --file /nix/store/qmwhvwkihb10wm18j0z3lx4pn4q3lccz-nixpkgs-review-3.1.0/lib/python3.12/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/david/.cache/nixpkgs-review/pr-389297/nixpkgs nixpkgs-overlays=/tmp/nix-shell-14778-0/tmpg76i5tga' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/david/.cache/nixpkgs-review/pr-389297/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-14778-0/tmps7rsvkzx.nix --argstr attrs-path /home/david/.cache/nixpkgs-review/pr-389297/attrs.nix
-warning: ignoring the client-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
+Command: `nixpkgs-review pr 389275`
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/389297
+Logs: https://github.com/lzcunt/nixpkgs-review-gha/actions/runs/13817328967
 
---------- Report for 'x86_64-linux' ---------
-2 packages built:
-sccmhunter sccmhunter.dist
+---
+### `x86_64-linux`
 
+  :white_check_mark: 31 packages built:
 
-$ /nix/store/xxh7mivp64xmzyw5wir2c2xbhy6cjzjd-nix-2.24.12/bin/nix-shell --argstr local-system x86_64-linux --argstr nixpkgs-path /home/david/.cache/nixpkgs-review/pr-389297/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-14778-0/tmps7rsvkzx.nix --argstr attrs-path /home/david/.cache/nixpkgs-review/pr-389297/attrs.nix --nix-path 'nixpkgs=/home/david/.cache/nixpkgs-review/pr-389297/nixpkgs nixpkgs-overlays=/tmp/nix-shell-14778-0/tmpg76i5tga' /nix/store/qmwhvwkihb10wm18j0z3lx4pn4q3lccz-nixpkgs-review-3.1.0/lib/python3.12/site-packages/nixpkgs_review/nix/review-shell.nix
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dvc-gs
+- python312Packages.dvc-gs.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.gcsfs
+- python312Packages.gcsfs.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.dvc-gs
+- python313Packages.dvc-gs.dist
+- python313Packages.gcsfs
+- python313Packages.gcsfs.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- xeus-cling
 
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dvc-gs
+- python312Packages.dvc-gs.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.gcsfs
+- python312Packages.gcsfs.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.dvc-gs
+- python313Packages.dvc-gs.dist
+- python313Packages.gcsfs
+- python313Packages.gcsfs.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- xeus-cling
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- xeus-cling
+
+  :white_check_mark: 36 packages built:
+
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dvc-gs
+- python312Packages.dvc-gs.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.gcsfs
+- python312Packages.gcsfs.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.dvc-gs
+- python313Packages.dvc-gs.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.gcsfs
+- python313Packages.gcsfs.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- xeus-cling
+
+  :white_check_mark: 30 packages built:
+
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dvc-gs
+- python312Packages.dvc-gs.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.gcsfs
+- python312Packages.gcsfs.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.dvc-gs
+- python313Packages.dvc-gs.dist
+- python313Packages.gcsfs
+- python313Packages.gcsfs.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.pins
+- python313Packages.pins.dist

@@ -1,33 +1,41 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrw: 0-unstable-2024-04-20 -> 0-unstable-2025-01-09, cleanup, move to by-name
-Date: Wed, 12 Mar 2025 22:55:20 +0000
-Message-ID: <389379.c2719303725@nixpkgs.nixlore.dev>
-In-Reply-To: <389379@nixpkgs.nixlore.dev>
-References: <389379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_ham: init
+Date: Wed, 12 Mar 2025 22:55:31 +0000
+Message-ID: <389291.c2719304002@nixpkgs.nixlore.dev>
+In-Reply-To: <389291@nixpkgs.nixlore.dev>
+References: <389291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389379#issuecomment-2719303725
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389291#issuecomment-2719304002
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`nixos-rebuild switch` against this branch and connecting a winlink gateway over ax25 VHF is working as expected:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+~ # uname -a
+Linux nixos 6.13.6 #1-NixOS SMP PREEMPT_DYNAMIC Fri Mar  7 17:27:16 UTC 2025 x86_64 GNU/Linux
+~ # pat connect ax25:///WA6BGS-10
+2025/03/12 22:51:46 Connecting to WA6BGS-10 (ax25+linux)...
+2025/03/12 22:51:47 Connected to WA6BGS-10 (AX.25)
+WA6BGS-10 - Linux RMS Gateway 2.5.1 Feb 16 2024 (DM12mr)
 
-Command: `nixpkgs-review pr 389379`
+WA6BGS-10 Linux RMS Gateway 2.5.1, El Cajon, CA
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openrw
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openrw
+INFO: Host Name cms.winlink.org, Port 8772
+Connected
+[WL2K-5.0-B2FWIHJM$]
+;PQ: 91123694
+CMS via WA6BGS-10 >
+>FC EM 27QO2MWJPZWS 652 464 0
+Sending checksum 50
+FS Y
+Remote accepted 27QO2MWJPZWS
+Transmitting [Hello from Winlink] [offset 0]
+Hello from Winlink: 100%
+FF
+>FQ
+2025/03/12 22:52:35 Disconnected.
+```

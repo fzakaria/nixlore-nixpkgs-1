@@ -1,26 +1,29 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "joyfulcat" <joyfulcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package readd request: Logseq
-Date: Wed, 12 Mar 2025 12:40:16 +0000
-Message-ID: <389011.c2717757142@nixpkgs.nixlore.dev>
-In-Reply-To: <389011@nixpkgs.nixlore.dev>
-References: <389011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
+Date: Wed, 12 Mar 2025 13:09:16 +0000
+Message-ID: <388679.rc1991468394@nixpkgs.nixlore.dev>
+In-Reply-To: <388679.rc1989417631@nixpkgs.nixlore.dev>
+References: <388679@nixpkgs.nixlore.dev> <388679.rc1989417631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389011#issuecomment-2717757142
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#discussion_r1991468394
+X-GitHub-Login: joyfulcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fwiw, this seems to work:
-> 
->     1. Download and extract the Linux zip file from the Logseq Github
-> 
->     2. `nix-shell -p electron`
-> 
->     3. `electron Logseq-linux-x64/resources/app`
-> 
-> 
-> It seems to me a Nix package could do that.
+> diff --git a/pkgs/by-name/wa/waterfox/package.nix b/pkgs/by-name/wa/waterfox/package.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +    pref("app.update.enabled", false);
+> +    pref("browser.crashReports.unsubmittedCheck.enabled", false);
+> +  '';
+> +
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "waterfox";
+> +  version = version;
 
-This is what was done. Only with `electron_27` instead of `electron`. Maybe it would have been as simple as using the later `electron` versions. But maybe there are ABI differences that would cause it to break. I haven't checked.
+You are right it was not necessarily needed before, but I also added `changelog = "https://github.com/BrowserWorks/Waterfox/releases/tag/${version}";` that now depends on it. 
+
+I will keep it this way.

@@ -1,24 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/movim: improve systemd dependency directives
-Date: Wed, 12 Mar 2025 06:36:06 +0000
-Message-ID: <388750.rc1990704898@nixpkgs.nixlore.dev>
-In-Reply-To: <388750.rc1990586246@nixpkgs.nixlore.dev>
-References: <388750@nixpkgs.nixlore.dev> <388750.rc1990586246@nixpkgs.nixlore.dev>
+Subject: Re: Package readd request: Logseq
+Date: Wed, 12 Mar 2025 06:50:56 +0000
+Message-ID: <389011.c2716719036@nixpkgs.nixlore.dev>
+In-Reply-To: <389011@nixpkgs.nixlore.dev>
+References: <389011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388750#discussion_r1990704898
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389011#issuecomment-2716719036
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-> @@ -716,8 +716,12 @@ in
->          wantedBy = [ "multi-user.target" ];
->          requiredBy = [ "${phpExecutionUnit}.service" ];
->          before = [ "${phpExecutionUnit}.service" ];
-> -        after = lib.optional cfg.database.createLocally dbService;
-> +        wants = [
-> +          "network.target"
+> nixpkgs doesn't package beta software
 
-tru
+there's plenty of other ones in the repo, shouldn't be a blocker to readd the package especially since it doesn't depend on an outdated electron anymore
+
+i just want my notes back :(

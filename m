@@ -1,241 +1,47 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] electron: bump default version from 33 to 34
-Date: Wed, 12 Mar 2025 19:34:33 +0000
-Message-ID: <389203.c2718907304@nixpkgs.nixlore.dev>
-In-Reply-To: <389203@nixpkgs.nixlore.dev>
-References: <389203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlopm: 0.1.0 -> 1.0.0
+Date: Wed, 12 Mar 2025 19:37:08 +0000
+Message-ID: <389330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389203#issuecomment-2718907304
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389330
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://git.sr.ht/~leon_plickat/wlopm/refs/v1.0.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 389203`
-
-Logs: https://github.com/lzcunt/nixpkgs-review-gha/actions/runs/13819406590
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- open-stage-control
-- podman-desktop
-
-  :white_check_mark: 64 packages built:
-
-- affine
-- antares
-- antimatter-dimensions
-- bilibili
-- bitwarden-directory-connector
-- blockbench
-- bruno
-- bs-manager
-- camunda-modeler
-- caprine
-- chatd
-- drawio
-- drawio-headless
-- electron (electron-bin)
-- electron-chromedriver
-- equibop
-- fcast-receiver
-- follow
-- freetube
-- gfn-electron
-- goofcord
-- headset
-- httptoolkit
-- itch
-- jitsi-meet-electron
-- kando
-- koodo-reader
-- kuro
-- mattermost-desktop
-- mqtt-explorer
-- nix-tour
-- obsidian
-- pandoc-drawio-filter
-- pandoc-drawio-filter.dist
-- pritunl-client
-- proton-pass
-- protonmail-desktop
-- python311Packages.mkdocs-drawio-exporter
-- python311Packages.mkdocs-drawio-exporter.dist
-- python312Packages.mkdocs-drawio-exporter
-- python312Packages.mkdocs-drawio-exporter.dist
-- r2modman
-- redisinsight
-- revolt-desktop
-- ride
-- sharedown
-- sieve-editor-gui
-- siyuan
-- standardnotes
-- stretchly
-- super-productivity
-- terra-station
-- tetrio-desktop
-- thedesk
-- threema-desktop
-- uhk-agent
-- uhk-udev-rules
-- uivonim
-- vesktop
-- vieb
-- webtorrent_desktop
-- yandex-music
-- youtube-music
-- ytdownloader
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- uhk-udev-rules
-
-  :x: 2 packages failed to build:
-
-- open-stage-control
-- podman-desktop
-
-  :white_check_mark: 50 packages built:
-
-- antares
-- antimatter-dimensions
-- bilibili
-- bitwarden-directory-connector
-- blockbench
-- bruno
-- camunda-modeler
-- caprine
-- chatd
-- drawio
-- drawio-headless
-- electron (electron-bin)
-- electron-chromedriver
-- equibop
-- fcast-receiver
-- freetube
-- gfn-electron
-- goofcord
-- httptoolkit
-- jitsi-meet-electron
-- kando
-- koodo-reader
-- kuro
-- mattermost-desktop
-- mqtt-explorer
-- nix-tour
-- obsidian
-- pandoc-drawio-filter
-- pandoc-drawio-filter.dist
-- pritunl-client
-- python311Packages.mkdocs-drawio-exporter
-- python311Packages.mkdocs-drawio-exporter.dist
-- python312Packages.mkdocs-drawio-exporter
-- python312Packages.mkdocs-drawio-exporter.dist
-- r2modman
-- redisinsight
-- revolt-desktop
-- ride
-- sharedown
-- sieve-editor-gui
-- siyuan
-- standardnotes
-- stretchly
-- uivonim
-- vesktop
-- vieb
-- webtorrent_desktop
-- yandex-music
-- youtube-music
-- ytdownloader
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- uhk-udev-rules
-
-  :x: 2 packages failed to build:
-
-- antares
-- kuro
-
-  :white_check_mark: 25 packages built:
-
-- antimatter-dimensions
-- blockbench
-- bruno
-- camunda-modeler
-- caprine
-- chatd
-- drawio
-- electron (electron-bin)
-- electron-chromedriver
-- httptoolkit
-- jitsi-meet-electron
-- kando
-- koodo-reader
-- mqtt-explorer
-- nix-tour
-- podman-desktop
-- pritunl-client
-- r2modman
-- ride
-- uivonim
-- vesktop
-- vieb
-- webtorrent_desktop
-- youtube-music
-- ytdownloader
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- uhk-udev-rules
-
-  :x: 2 packages failed to build:
-
-- kuro
-- mqtt-explorer
-
-  :white_check_mark: 25 packages built:
-
-- antares
-- antimatter-dimensions
-- blockbench
-- bruno
-- camunda-modeler
-- caprine
-- chatd
-- drawio
-- electron (electron-bin)
-- electron-chromedriver
-- httptoolkit
-- jitsi-meet-electron
-- kando
-- koodo-reader
-- nix-tour
-- podman-desktop
-- pritunl-client
-- r2modman
-- ride
-- uivonim
-- vesktop
-- vieb
-- webtorrent_desktop
-- youtube-music
-- ytdownloader
+GitHub: https://github.com/NixOS/nixpkgs/pull/389330
+base-commit: 877ebad7fa5d483eeba4cf74142531e44ec8f9fc

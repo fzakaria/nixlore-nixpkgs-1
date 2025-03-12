@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silver-platter: 0.5.20 -> 0.5.46
-Date: Wed, 12 Mar 2025 12:50:37 +0000
-Message-ID: <385957.closed.1741783837@nixpkgs.nixlore.dev>
-In-Reply-To: <385957@nixpkgs.nixlore.dev>
-References: <385957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
+Date: Wed, 12 Mar 2025 13:36:03 +0000
+Message-ID: <385706.rc1991520449@nixpkgs.nixlore.dev>
+In-Reply-To: <385706.rc1988894493@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev> <385706.rc1988894493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385957
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r1991520449
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+> @@ -65,10 +66,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      # CMake runs a check to see if the compiler works.
+> +      # This includes including headers which requires a libc.
+> +      # Skip these checks because a libc cannot be used when one doesn't exist.
+> +      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
+> +      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
+> +    ];
+> +
+> +  NIX_CFLAGS_COMPILE = lib.optionalString isFullBuild "-Wno-unused-command-line-argument";
+
+Well it doesn't exactly work, because we're having to hack around it here.  So we need to discuss what the right solution is.

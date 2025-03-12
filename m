@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsend: init at 1.4.9
+Subject: Re: [PATCH 0/1] alisthelper: init at 0.2.0-unstable-2025-01-04
 Date: Wed, 12 Mar 2025 02:38:57 +0000
-Message-ID: <388278.c2716248551@nixpkgs.nixlore.dev>
-In-Reply-To: <388278@nixpkgs.nixlore.dev>
-References: <388278@nixpkgs.nixlore.dev>
+Message-ID: <388279.c2716248511@nixpkgs.nixlore.dev>
+In-Reply-To: <388279@nixpkgs.nixlore.dev>
+References: <388279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388278#issuecomment-2716248551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388279#issuecomment-2716248511
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

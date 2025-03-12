@@ -1,24 +1,46 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] metis: 5.1.0->5.2.1
-Date: Wed, 12 Mar 2025 03:36:29 +0000
-Message-ID: <388704.c2716333622@nixpkgs.nixlore.dev>
-In-Reply-To: <388704@nixpkgs.nixlore.dev>
-References: <388704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komac: 2.10.1 -> 2.11.0
+Date: Wed, 12 Mar 2025 03:36:52 +0000
+Message-ID: <388758.r2676789374@nixpkgs.nixlore.dev>
+In-Reply-To: <388758@nixpkgs.nixlore.dev>
+References: <388758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388704#issuecomment-2716333622
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388758#pullrequestreview-2676789374
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-only labplot, jaxopt, blackjax, bambi has cache on cache.nixos.org
+Approved.
 
-while I can build labplot on this metis branch.
+LGTM 👍
 
-jaxopt and downstream blackjax bambi failed due to some numerical assertion failure.
-while nix `build nixpkgs#python313Packages.jaxopt --rebuild` still failed on my machine,
-possibly caused by unsupported "AVX2" "AVX512" architecture
+## `nixpkgs-review` result
 
-In summary, this commit will not broke the build of any packages on x86_64-linux system.
-Still, the functionality need to be tested.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388758`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- komac
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- komac
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- komac
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

@@ -1,50 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.kwin: 6.3.3 -> 6.3.3.1
-Date: Wed, 12 Mar 2025 13:33:19 +0000
-Message-ID: <389224.patch.a1bbcd6dd575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kwin: 6.3.3 -> 6.3.3.1
+Date: Wed, 12 Mar 2025 13:33:59 +0000
+Message-ID: <389224.merged.1741786439@nixpkgs.nixlore.dev>
 In-Reply-To: <389224@nixpkgs.nixlore.dev>
 References: <389224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389224/commits/a1bbcd6dd57575080540fea6317070726e75f623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389224
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/generated/sources/plasma.json | 6 +++---
- pkgs/kde/plasma/kwin/default.nix       | 3 ---
- 2 files changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/kde/generated/sources/plasma.json b/pkgs/kde/generated/sources/plasma.json
-index 438f8c144d3c..9fc859c3d4d1 100644
---- a/pkgs/kde/generated/sources/plasma.json
-+++ b/pkgs/kde/generated/sources/plasma.json
-@@ -130,9 +130,9 @@
-     "hash": "sha256-CWnPuFAIe5Y6+5WqDoqBzix6LgMl9AjFdydSWf6t5sw="
-   },
-   "kwin": {
--    "version": "6.3.3",
--    "url": "mirror://kde/stable/plasma/6.3.3/kwin-6.3.3.tar.xz",
--    "hash": "sha256-tyf7kWRrLrukNK+D0F4EESe4ruTeMerMHKz5BAXIti8="
-+    "version": "6.3.3.1",
-+    "url": "mirror://kde/stable/plasma/6.3.3/kwin-6.3.3.1.tar.xz",
-+    "hash": "sha256-ExkWnEQp/4QzuqKJkaWG/Nqlf3h/kGrnqDSGKTMi17g="
-   },
-   "kwrited": {
-     "version": "6.3.3",
-diff --git a/pkgs/kde/plasma/kwin/default.nix b/pkgs/kde/plasma/kwin/default.nix
-index 752c32ea4d87..0d78ac721cf2 100644
---- a/pkgs/kde/plasma/kwin/default.nix
-+++ b/pkgs/kde/plasma/kwin/default.nix
-@@ -33,9 +33,6 @@ mkKdeDerivation {
- 
-   postPatch = ''
-     patchShebangs src/plugins/strip-effect-metadata.py
--
--    # FIXME: remove this when fixed upstream
--    substituteInPlace CMakeLists.txt --replace-fail 'set(PROJECT_VERSION "6.3.2")' 'set(PROJECT_VERSION "6.3.3")'
-   '';
- 
-   # TZDIR may be unset when running through the kwin_wayland wrapper,
+Merged into master as b89ae25f83ccb2c9ed78bf3f505dd8b803588eed.

@@ -1,47 +1,45 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik@strid.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdotool: 0.2.1 -> 0.2.2-pre
-Date: Wed, 12 Mar 2025 16:09:26 +0000
-Message-ID: <389273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdotool: 0.2.1 -> 0.2.2-pre
+Date: Wed, 12 Mar 2025 16:09:27 +0000
+Message-ID: <389273.patch.f082f2ad17b1@nixpkgs.nixlore.dev>
+In-Reply-To: <389273@nixpkgs.nixlore.dev>
+References: <389273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389273/commits/f082f2ad17b1865633174c912afc56e6ed6de14e
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is needed to have integration working in streamcontroller
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/kd/kdotool/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389273
-base-commit: d0a22818e6771d6c2e35340df96877d139772a9b
+diff --git a/pkgs/by-name/kd/kdotool/package.nix b/pkgs/by-name/kd/kdotool/package.nix
+index af34ec89ce41..f63b96ef0898 100644
+--- a/pkgs/by-name/kd/kdotool/package.nix
++++ b/pkgs/by-name/kd/kdotool/package.nix
+@@ -7,18 +7,18 @@
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  version = "0.2.1";
++  version = "0.2.2-pre";
+   pname = "kdotool";
+ 
+   src = fetchFromGitHub {
+     owner = "jinliu";
+     repo = "kdotool";
+     rev = "v${version}";
+-    hash = "sha256-ogdZziNV4b3h9LiEyWFrD/I/I4k8Z5rNFTNjQpWBQtg=";
++    hash = "sha256-qx4bWAFQcoLM/r4aNzmoZdjclw8ccAW8lKLda6ON1aQ=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-eA74jvXVPtiE6K+OMJg99wM2q0DwxSHVJ5YZ9h37b/A=";
++  cargoHash = "sha256-ASR2zMwVCKeEZPYQNoO54J00eZyTn1i6FE0NBCJWSCs=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ dbus ];

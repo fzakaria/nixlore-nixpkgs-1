@@ -1,35 +1,35 @@
 From: "Nindouja" <nindouja@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add Darkalex
-Date: Wed, 12 Mar 2025 22:56:01 +0000
-Message-ID: <389382.patch.4457f52f679f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] managarr: add darkalex and nindouja to maintainers
+Date: Wed, 12 Mar 2025 22:56:02 +0000
+Message-ID: <389382.patch.cf1dc580d1ef@nixpkgs.nixlore.dev>
 In-Reply-To: <389382@nixpkgs.nixlore.dev>
 References: <389382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389382/commits/4457f52f679f8f6b24ee675ffdc07d29d6393e17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389382/commits/cf1dc580d1ef0d884482e3032eb58d8e07b97043
 X-GitHub-Login: Nindouja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ma/managarr/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index af58538bfd1e..88121d80b3f9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5384,6 +5384,12 @@
-     github = "dariof4";
-     githubId = 9992814;
+diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
+index e90f4aa1c34e..32c11e7a7f54 100644
+--- a/pkgs/by-name/ma/managarr/package.nix
++++ b/pkgs/by-name/ma/managarr/package.nix
+@@ -25,7 +25,11 @@ rustPlatform.buildRustPackage rec {
+     description = "TUI and CLI to manage your Servarrs";
+     homepage = "https://github.com/Dark-Alex-17/managarr";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.IncredibleLaser ];
++    maintainers = [
++      lib.maintainers.IncredibleLaser
++      lib.maintainers.darkalex
++      lib.maintainers.nindouja
++    ];
+     mainProgram = "managarr";
    };
-+  darkalex = {
-+    email = "alex.j.tusa@gmail.com";
-+    github = "Dark-Alex-17";
-+    githubId = 39523942;
-+    name = "Alex Clarke";
-+  };
-   darkonion0 = {
-     name = "Alexandre Peruggia";
-     email = "darkgenius1@protonmail.com";
+ }

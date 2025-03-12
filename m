@@ -1,17 +1,20 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] SDL_compat: use SDL3 through sdl2-compat
-Date: Wed, 12 Mar 2025 20:56:43 +0000
-Message-ID: <386495.c2719110216@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 21:00:55 +0000
+Message-ID: <386495.r2679856262@nixpkgs.nixlore.dev>
 In-Reply-To: <386495@nixpkgs.nixlore.dev>
 References: <386495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386495#issuecomment-2719110216
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386495#pullrequestreview-2679856262
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if this is as easy as an export in preCheck then i am in favor of that change. And that can be a separate commit with its own explanation too, will make the git blame more helpful.
+Approved.
 
-Done
+Alright. This looks good to me. Running one last nixpkgs-review, but env vars in check phase really do not break stuff. No blockers from me anymore.
+The ninja or no ninja is a consideration i am unqualified to make.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>

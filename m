@@ -1,45 +1,40 @@
-From: "purpole" <purpole@users.noreply.github.com>
+From: "purpole" <101905225+purpole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sccmhunter: 1.0.6-unstable-2024-10-30 -> 1.0.8
-Date: Wed, 12 Mar 2025 17:48:41 +0000
-Message-ID: <389297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sccmhunter: 1.0.6-unstable-2024-10-30 -> 1.0.8
+Date: Wed, 12 Mar 2025 17:48:42 +0000
+Message-ID: <389297.patch.e53bd85882bd@nixpkgs.nixlore.dev>
+In-Reply-To: <389297@nixpkgs.nixlore.dev>
+References: <389297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389297/commits/e53bd85882bd385ce705c60f1d4d8aa24d252d61
 X-GitHub-Login: purpole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/sccmhunter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389297
-base-commit: 74f0c2d4a0d4976c273904aa0957c133ad09346b
+diff --git a/pkgs/by-name/sc/sccmhunter/package.nix b/pkgs/by-name/sc/sccmhunter/package.nix
+index 62ced9ce2af8..fd2fefbae28e 100644
+--- a/pkgs/by-name/sc/sccmhunter/package.nix
++++ b/pkgs/by-name/sc/sccmhunter/package.nix
+@@ -5,14 +5,14 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "sccmhunter";
+-  version = "1.0.6-unstable-2024-11-07";
++  version = "1.0.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "garrettfoster13";
+     repo = "sccmhunter";
+-    rev = "33c23f0d71e48127a0b03b06a019148df71049ef";
+-    hash = "sha256-mU3GKgX8gcuJ+YT3xL0/dDds34uhFD+Rc3m15W7zoKc=";
++    rev = "v.1.0.8";
++    hash = "sha256-WCrC9YdiTx1qwsnylFK/6pjdwErimjcsJ0gSHegvkzo=";
+   };
+ 
+   build-system = with python3Packages; [

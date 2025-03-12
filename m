@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "BlueskyFR" <BlueskyFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
-Date: Tue, 11 Mar 2025 23:59:54 +0000
-Message-ID: <386513.c2715994615@nixpkgs.nixlore.dev>
-In-Reply-To: <386513@nixpkgs.nixlore.dev>
-References: <386513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/light: add minBrightness option
+Date: Wed, 12 Mar 2025 02:15:09 +0000
+Message-ID: <386182.c2716215496@nixpkgs.nixlore.dev>
+In-Reply-To: <386182@nixpkgs.nixlore.dev>
+References: <386182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#issuecomment-2715994615
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386182#issuecomment-2716215496
+X-GitHub-Login: BlueskyFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.pytestCheckHook.tests
+Anyone I should mention to make this move forward?

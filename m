@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: claws-mail
-Date: Wed, 12 Mar 2025 17:44:26 +0000
-Message-ID: <389267.c2718651894@nixpkgs.nixlore.dev>
-In-Reply-To: <389267@nixpkgs.nixlore.dev>
-References: <389267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] exegol: 4.3.9 -> 4.3.10
+Date: Wed, 12 Mar 2025 17:44:47 +0000
+Message-ID: <389092.r2679370591@nixpkgs.nixlore.dev>
+In-Reply-To: <389092@nixpkgs.nixlore.dev>
+References: <389092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389267#issuecomment-2718651894
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389092#pullrequestreview-2679370591
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that in libetpan's output `lib/libetpan.la` the wrong reference to `libstdc++.la` is present: `/nix/store/6kbrc4ca98srlfpgyaayl2q9zpg1gys6-gcc-14-20241116-lib/lib/../lib64/libstdc++.la`. Not sure what caused this.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

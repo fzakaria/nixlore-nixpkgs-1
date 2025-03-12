@@ -1,48 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cf-xarray: 0.10.1 -> 0.10.2
-Date: Wed, 12 Mar 2025 21:59:34 +0000
-Message-ID: <389368.patch.d16af290cc6f@nixpkgs.nixlore.dev>
-In-Reply-To: <389368@nixpkgs.nixlore.dev>
-References: <389368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.mypy-boto3-*: updates
+Date: Wed, 12 Mar 2025 21:59:37 +0000
+Message-ID: <389065.c2719225991@nixpkgs.nixlore.dev>
+In-Reply-To: <389065@nixpkgs.nixlore.dev>
+References: <389065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389368/commits/d16af290cc6f161f6cc45f906b91f713ab2c41ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389065#issuecomment-2719225991
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cf-xarray/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cf-xarray/default.nix b/pkgs/development/python-modules/cf-xarray/default.nix
-index e1fe2594845c..cb1b6ea46bb3 100644
---- a/pkgs/development/python-modules/cf-xarray/default.nix
-+++ b/pkgs/development/python-modules/cf-xarray/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "cf-xarray";
--  version = "0.10.1";
-+  version = "0.10.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "xarray-contrib";
-     repo = "cf-xarray";
-     tag = "v${version}";
--    hash = "sha256-rWTaVhRqmTwogqYQ+mesZY6ET9YnSiAqDItoZfVgpYg=";
-+    hash = "sha256-uhlJOOxmyW7WxiWUOwj2T1wSdvUlpRVE2gWz6rLO9VY=";
-   };
- 
-   build-system = [
-@@ -71,7 +71,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Accessor for xarray objects that interprets CF attributes";
-     homepage = "https://github.com/xarray-contrib/cf-xarray";
--    changelog = "https://github.com/xarray-contrib/cf-xarray/releases/tag/v${version}";
-+    changelog = "https://github.com/xarray-contrib/cf-xarray/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389065`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 34 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-ce
+- python312Packages.mypy-boto3-ce.dist
+- python312Packages.mypy-boto3-connect
+- python312Packages.mypy-boto3-connect.dist
+- python312Packages.mypy-boto3-medialive
+- python312Packages.mypy-boto3-medialive.dist
+- python312Packages.mypy-boto3-pca-connector-ad
+- python312Packages.mypy-boto3-pca-connector-ad.dist
+- python312Packages.mypy-boto3-securityhub
+- python312Packages.mypy-boto3-securityhub.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-ce
+- python313Packages.mypy-boto3-ce.dist
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-connect.dist
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-medialive.dist
+- python313Packages.mypy-boto3-pca-connector-ad
+- python313Packages.mypy-boto3-pca-connector-ad.dist
+- python313Packages.mypy-boto3-securityhub
+- python313Packages.mypy-boto3-securityhub.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

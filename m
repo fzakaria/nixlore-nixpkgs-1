@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "MicroBlueee" <MicroBlueee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] budgie-desktop: Backport fix for Vala 0.56.18
-Date: Wed, 12 Mar 2025 04:13:34 +0000
-Message-ID: <388241.merged.1741752814@nixpkgs.nixlore.dev>
-In-Reply-To: <388241@nixpkgs.nixlore.dev>
-References: <388241@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kitty
+Date: Wed, 12 Mar 2025 05:55:11 +0000
+Message-ID: <388238.c2716602218@nixpkgs.nixlore.dev>
+In-Reply-To: <388238@nixpkgs.nixlore.dev>
+References: <388238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388241
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388238#issuecomment-2716602218
+X-GitHub-Login: MicroBlueee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a946fb875cbaf309836ee4bdf351004a7995036.
+same problem

@@ -1,15 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: fix starting a multiplayer game
-Date: Wed, 12 Mar 2025 07:55:02 +0000
-Message-ID: <389068.c2716961084@nixpkgs.nixlore.dev>
-In-Reply-To: <389068@nixpkgs.nixlore.dev>
-References: <389068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gum: 0.15.2 -> 0.16.0
+Date: Wed, 12 Mar 2025 07:56:19 +0000
+Message-ID: <389134.r2677446397@nixpkgs.nixlore.dev>
+In-Reply-To: <389134@nixpkgs.nixlore.dev>
+References: <389134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389068#issuecomment-2716961084
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389134#pullrequestreview-2677446397
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would welcome a review from @philiptaron @afh @XenGi
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

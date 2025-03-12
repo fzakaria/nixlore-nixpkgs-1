@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libjaylink: Rework package and init module
-Date: Wed, 12 Mar 2025 17:42:28 +0000
-Message-ID: <383510.merged.1741801348@nixpkgs.nixlore.dev>
-In-Reply-To: <383510@nixpkgs.nixlore.dev>
-References: <383510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: add xonsh integration
+Date: Wed, 12 Mar 2025 17:53:08 +0000
+Message-ID: <383435.merged.1741801988@nixpkgs.nixlore.dev>
+In-Reply-To: <383435@nixpkgs.nixlore.dev>
+References: <383435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383435
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11e9d68659da946c7e33d9a576fc722c87106fdf.
+Merged into master as ce52fcd4eb29e270e70d25d9fa78dd8711406a75.

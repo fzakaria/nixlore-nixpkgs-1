@@ -1,27 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
-Date: Wed, 12 Mar 2025 12:18:29 +0000
-Message-ID: <388679.rc1991373188@nixpkgs.nixlore.dev>
-In-Reply-To: <388679.rc1989417631@nixpkgs.nixlore.dev>
-References: <388679@nixpkgs.nixlore.dev> <388679.rc1989417631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] treewide: avoid running dotnet fetch-deps script twice
+Date: Wed, 12 Mar 2025 12:36:16 +0000
+Message-ID: <388989.merged.1741782976@nixpkgs.nixlore.dev>
+In-Reply-To: <388989@nixpkgs.nixlore.dev>
+References: <388989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#discussion_r1991373188
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388989
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waterfox/package.nix b/pkgs/by-name/wa/waterfox/package.nix
-> @@ -0,0 +1,210 @@
-> [...]
-> +    pref("app.update.enabled", false);
-> +    pref("browser.crashReports.unsubmittedCheck.enabled", false);
-> +  '';
-> +
-> +in
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "waterfox";
-> +  version = version;
-
-Clarifying that "the other version" refers to the one in`let-in`
+Merged into master as c0bb0690bcf35ddda0bd2206747e340d7e264edc.

@@ -1,44 +1,51 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix up PR #388789
-Date: Wed, 12 Mar 2025 13:02:30 +0000
-Message-ID: <389213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/doc: fixup startx chapter
+Date: Wed, 12 Mar 2025 13:02:31 +0000
+Message-ID: <389213.patch.9fa435368533@nixpkgs.nixlore.dev>
+In-Reply-To: <389213@nixpkgs.nixlore.dev>
+References: <389213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389213/commits/9fa43536853356878a8428c2f8697c48960326e8
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix some issues with https://github.com/NixOS/nixpkgs/pull/388789.
-Most importantly, the eval error when `generateScript == false` (https://github.com/NixOS/nixpkgs/pull/388789#issuecomment-2715808787).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested via 
-  - [x] `nixosTests.startx.imperative`
-  - [x] `nixosTests.startx.declarative`
-
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/configuration/x-windows.chapter.md | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc: @gravndal
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389213
-base-commit: b06b1fac90a170f285b25169a1d238b124e9e06c
+diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+index 7adf321f2b06..da8f59d140e0 100644
+--- a/nixos/doc/manual/configuration/x-windows.chapter.md
++++ b/nixos/doc/manual/configuration/x-windows.chapter.md
+@@ -117,7 +117,7 @@ using lightdm for a user `alice`:
+ ## Running X without a display manager  {#sec-x11-startx}
+ 
+ It is possible to avoid a display manager entirely and starting the X server
+-manually from a virtual terminal. Add to your configuration
++manually from a virtual terminal. Add to your configuration:
+ ```nix
+ {
+   services.xserver.displayManager.startx = {
+@@ -130,7 +130,9 @@ then you can start the X server with the `startx` command.
+ 
+ The second option will generate a base `xinitrc` script that will run your
+ window manager and set up the systemd user session.
+-You can extend the script using the [extraCommands](#opt-services.xserver.displayManager.startx.extraCommands) for example:
++You can extend the script using the
++[extraCommands](#opt-services.xserver.displayManager.startx.extraCommands)
++option, for example:
+ ```nix
+ {
+   services.xserver.displayManager.startx = {
+@@ -146,7 +148,7 @@ You can extend the script using the [extraCommands](#opt-services.xserver.displa
+ or, alternatively, you can write your own from scratch in `~/.xinitrc`.
+ 
+ In this case, remember you're responsible for starting the window manager, for
+-example
++example:
+ ```shell
+ sxhkd &
+ bspwm &

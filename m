@@ -1,32 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.uv-build: init at 0.6.6
-Date: Wed, 12 Mar 2025 23:07:45 +0000
-Message-ID: <388519.rc1992412958@nixpkgs.nixlore.dev>
-In-Reply-To: <388519.patch.8c5e9cdbf0eb@nixpkgs.nixlore.dev>
-References: <388519@nixpkgs.nixlore.dev> <388519.patch.8c5e9cdbf0eb@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 23:08:02 +0000
+Message-ID: <388519.rc1992413136@nixpkgs.nixlore.dev>
+In-Reply-To: <388519.rc1992374924@nixpkgs.nixlore.dev>
+References: <388519@nixpkgs.nixlore.dev> <388519.rc1992374924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388519#discussion_r1992412958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388519#discussion_r1992413136
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uv-build/built-by-uv.nix b/pkgs/development/python-modules/uv-build/built-by-uv.nix
-> @@ -0,0 +1,24 @@
-> +{
-> +  buildPythonPackage,
+> diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
 > +
-> +  anyio,
-> +  uv,
-> +  uv-build,
+> +  buildAndTestSubdir = "crates/uv-build";
 > +
-> +  pytestCheckHook,
+> +  # $src/.github/workflows/build-binaries.yml#L139
+> +  maturinBuildFlags = [ "--profile=minimal-size" ];
+> +
+> +  pythonImportsCheck = [ "uv_build" ];
+> +
 
-```suggestion
-  buildPythonPackage,
-  uv,
-  uv-build,
-  anyio,
-  pytestCheckHook,
-```
+> This is better suited to a passthru, right? Because I need to build a package with `uv_build`?
+
+Yes, this is good!

@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/heimdal: extend nixos test, fix multitarget principals in acls
-Date: Wed, 12 Mar 2025 00:22:12 +0000
-Message-ID: <389033.c2716028888@nixpkgs.nixlore.dev>
-In-Reply-To: <389033@nixpkgs.nixlore.dev>
-References: <389033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.2.4 -> 1.2.5
+Date: Wed, 12 Mar 2025 00:28:31 +0000
+Message-ID: <389001.r2676503516@nixpkgs.nixlore.dev>
+In-Reply-To: <389001@nixpkgs.nixlore.dev>
+References: <389001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389033#issuecomment-2716028888
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389001#pullrequestreview-2676503516
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think so
+Approved.
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

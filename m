@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RoGryza" <RoGryza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Capabilities and executables
-Date: Thu, 27 Feb 2025 01:11:55 +0000
-Message-ID: <289640.closed.1740618715@nixpkgs.nixlore.dev>
-In-Reply-To: <289640@nixpkgs.nixlore.dev>
-References: <289640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add linkding package and module
+Date: Wed, 12 Mar 2025 15:35:49 +0000
+Message-ID: <289760.closed.1741793749@nixpkgs.nixlore.dev>
+In-Reply-To: <289760@nixpkgs.nixlore.dev>
+References: <289760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289760
+X-GitHub-Login: RoGryza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

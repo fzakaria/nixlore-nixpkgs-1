@@ -1,27 +1,78 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Wed, 12 Mar 2025 09:46:45 +0000
-Message-ID: <367406.c2717278675@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 10:22:37 +0000
+Message-ID: <367406.c2717378373@nixpkgs.nixlore.dev>
 In-Reply-To: <367406@nixpkgs.nixlore.dev>
 References: <367406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2717278675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2717378373
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please if you're going to switch major versions of a library, test to make sure it actually works. Someone tried to do this several months ago, and a bunch of stuff didn't work.
+## `nixpkgs-review` result
 
-I understand your point and I have tested already (and will test more before marking this as ready). That being said, I think we should be proactive concerning security issues, even at the cost of the possibility of breakage.  In my opinion, security vulnerabilities is more critical than breakage in general (in practice, it depends of many things of course). Let's not discourage ourselves to move forward, especially when next release is still 2 months away.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also, as for any other package upgrades, I won't be exhaustive unfortunately.
+Command: `nixpkgs-review pr 367406`
 
-> Seems better to mark v2 as broken, let the apps break, and let the maintainer fix it.
+---
+### `x86_64-linux`
 
-You mean "insecure" right? It is not broken per se. 
+  :fast_forward: 2 packages marked as broken and skipped:
 
-Anyway, I think we agree : by "not fixing", I meant "not switching to v3 yet". That's what I did there : make v3 the default, mark v2 as insecure, switch packages that were easy to switch, and defer the rest.
+- gimpPlugins.exposureBlend
+- gimpPlugins.resynthesizer
 
-I'll mark this as ready when testing will be sufficient.
+  :white_check_mark: 48 packages built:
+
+- ansel
+- cinelerra
+- darktable
+- djv
+- exrtools
+- gegl
+- gegl.dev
+- gegl.devdoc
+- gimp
+- gimp-with-plugins
+- gimp.dev
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- gmic
+- gmic-qt
+- gmic.dev
+- gmic.lib
+- gmic.man
+- gnome-photos
+- gnome-photos.installedTests
+- gwyddion
+- hikounomizu
+- libsForQt5.kimageformats
+- libyafaray
+- nomacs
+- nomacs.man
+- nzportable
+- openexr
+- openexr.bin
+- openexr.dev
+- openexr.doc
+- openexr_2
+- openexr_2.bin
+- openexr_2.dev
+- openexr_2.doc
+- openexrid-unstable
+- openexrid-unstable.dev
+- openexrid-unstable.lib
+- photoprism
+- synfigstudio
+- toppler

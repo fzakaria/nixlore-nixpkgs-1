@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.6.5 -> 0.6.6
-Date: Wed, 12 Mar 2025 22:18:16 +0000
-Message-ID: <389285.c2719253893@nixpkgs.nixlore.dev>
-In-Reply-To: <389285@nixpkgs.nixlore.dev>
-References: <389285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: march 2025 updates
+Date: Wed, 12 Mar 2025 22:18:17 +0000
+Message-ID: <389338.c2719253926@nixpkgs.nixlore.dev>
+In-Reply-To: <389338@nixpkgs.nixlore.dev>
+References: <389338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389285#issuecomment-2719253893
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389338#issuecomment-2719253926
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,95 +16,201 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 389285 --skip-package-regex home-assistant.*`
+Command: `nixpkgs-review pr 389338`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
+- eddie
+- naps2
+- python312Packages.pythonnet
+- python312Packages.pythonnet.dist
+- python313Packages.pythonnet
+- python313Packages.pythonnet.dist
 
-  :white_check_mark: 13 packages built:
+  :x: 1 package failed to build:
 
-- hatch
-- hatch.dist
-- heroic
-- python312Packages.uv
-- python312Packages.uv.dist
-- python313Packages.homeassistant-stubs
-- python313Packages.homeassistant-stubs.dist
-- python313Packages.uv
-- python313Packages.uv.dist
-- umu-launcher
-- umu-launcher-unwrapped
-- uv
+- github-runner
+
+  :white_check_mark: 178 packages built:
+
+- ArchiSteamFarm
+- alcom
+- alttpr-opentracker
+- am2rlauncher
+- audiothekar
+- avalonia-ilspy
+- avdump3
+- azure-artifacts-credprovider
+- azure-functions-core-tools
+- bicep
+- bililiverecorder
+- blendfarm
+- bms-to-osu
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- clps2c-compiler
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- discordchatexporter-desktop
+- dotnet-aspnetcore (dotnet-aspnetcore_8, dotnetCorePackages.aspnetcore_8_0, dotnetCorePackages.dotnet_8.aspnetcore)
+- dotnet-aspnetcore.man (dotnet-aspnetcore_8.man, dotnetCorePackages.aspnetcore_8_0.man, dotnetCorePackages.dotnet_8.aspnetcore.man)
+- dotnet-aspnetcore_9 (dotnetCorePackages.aspnetcore_9_0, dotnetCorePackages.dotnet_9.aspnetcore)
+- dotnet-aspnetcore_9.man (dotnetCorePackages.aspnetcore_9_0.man, dotnetCorePackages.dotnet_9.aspnetcore.man)
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime (dotnet-runtime_8, dotnetCorePackages.dotnet_8.runtime, dotnetCorePackages.runtime_8_0)
+- dotnet-runtime.man (dotnet-runtime_8.man, dotnetCorePackages.dotnet_8.runtime.man, dotnetCorePackages.runtime_8_0.man)
+- dotnet-runtime_9 (dotnetCorePackages.dotnet_9.runtime, dotnetCorePackages.runtime_9_0)
+- dotnet-runtime_9.man (dotnetCorePackages.dotnet_9.runtime.man, dotnetCorePackages.runtime_9_0.man)
+- dotnet-sdk (dotnet-sdk_8, dotnetCorePackages.sdk_8_0, dotnetCorePackages.sdk_8_0_4xx)
+- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_2xx)
+- dotnetCorePackages.aspnetcore_8_0-bin
+- dotnetCorePackages.aspnetcore_9_0-bin
+- dotnetCorePackages.sdk_8_0_1xx (dotnetCorePackages.dotnet_8.sdk)
+- dotnetCorePackages.sdk_8_0_1xx.man (dotnetCorePackages.dotnet_8.sdk.man)
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.sdk_9_0_1xx (dotnetCorePackages.dotnet_9.sdk)
+- dotnetCorePackages.sdk_9_0_1xx.man (dotnetCorePackages.dotnet_9.sdk.man)
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.runtime_8_0-bin
+- dotnetCorePackages.runtime_9_0-bin
+- dotnetCorePackages.sdk_8_0-bin (dotnetCorePackages.sdk_8_0_4xx-bin)
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_8_0_3xx
+- dotnetCorePackages.sdk_8_0_3xx-bin
+- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_2xx-bin)
+- dotnetCorePackages.sdk_9_0_1xx-bin
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- gitversion
+- godot-mono (godot_4-mono, godot_4_4-mono)
+- godot-mono.debug (godot_4-mono.debug, godot_4_4-mono.debug)
+- godot-mono.man (godot_4-mono.man, godot_4_4-mono.man)
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godot_4_3-mono
+- godot_4_3-mono.debug
+- godot_4_3-mono.man
+- ilspycmd
+- imewlconverter
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.clion
+- jetbrains.rider
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mesen
+- mqttmultimeter
+- msbuild-structured-log-viewer
+- msgraph-cli
+- n-m3u8dl-re
+- nbxplorer
+- netcoredbg
+- nexusmods-app
+- nexusmods-app-unfree
+- nuget-to-json
+- nuget-to-nix
+- obj2tiles
+- omnisharp-roslyn
+- opentabletdriver
+- openutau
+- osu-lazer
+- pbm
+- pinta
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- pupdate
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python313Packages.clr-loader
+- python313Packages.clr-loader.dist
+- qbittorrent-cli
+- radarr
+- readarr
+- recyclarr
+- renode
+- renode-unstable
+- retrospy
+- roslyn-ls
+- ryubing
+- ryujinx
+- rzls
+- scarab
+- seq-cli
+- skeditor
+- slskd
+- smtp4dev
+- sonarr
+- sourcegit
+- space-station-14-launcher
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.nuget-deps.derivation
+- tests.dotnet.nuget-deps.json-file
+- tests.dotnet.nuget-deps.list
+- tests.dotnet.nuget-deps.nix-file
+- tests.dotnet.nuget-deps.null
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tests.writers.simple.fsharpNoNugetDeps
+- tone
+- torrentstream
+- upgrade-assistant
+- v2rayn
+- vrcadvert
+- vrcx
+- whisparr
 - windmill
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-
-  :white_check_mark: 12 packages built:
-
-- hatch
-- hatch.dist
-- python312Packages.uv
-- python312Packages.uv.dist
-- python313Packages.homeassistant-stubs
-- python313Packages.homeassistant-stubs.dist
-- python313Packages.uv
-- python313Packages.uv.dist
-- umu-launcher
-- umu-launcher-unwrapped
-- uv
-- windmill
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-
-  :white_check_mark: 7 packages built:
-
-- hatch
-- hatch.dist
-- python312Packages.uv
-- python312Packages.uv.dist
-- python313Packages.uv
-- python313Packages.uv.dist
-- uv
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-
-  :white_check_mark: 7 packages built:
-
-- hatch
-- hatch.dist
-- python312Packages.uv
-- python312Packages.uv.dist
-- python313Packages.uv
-- python313Packages.uv.dist
-- uv
+- wiseunpacker
+- xivlauncher
+- yafc-ce

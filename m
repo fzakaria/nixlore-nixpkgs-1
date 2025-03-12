@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.meminfo: unstable-2022-03-25 -> 1.1.1
-Date: Wed, 12 Mar 2025 15:37:58 +0000
-Message-ID: <389265.patch.e2935c407ecf@nixpkgs.nixlore.dev>
-In-Reply-To: <389265@nixpkgs.nixlore.dev>
-References: <389265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "mate.eom: Apply hack for GCC symlink changes"
+Date: Wed, 12 Mar 2025 15:38:12 +0000
+Message-ID: <389262.merged.1741793892@nixpkgs.nixlore.dev>
+In-Reply-To: <389262@nixpkgs.nixlore.dev>
+References: <389262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389265/commits/e2935c407ecf0e9ff75244e36df5924e95aaff08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389262
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/meminfo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/php-packages/meminfo/default.nix b/pkgs/development/php-packages/meminfo/default.nix
-index d7cca10ba328..d6e4495df45e 100644
---- a/pkgs/development/php-packages/meminfo/default.nix
-+++ b/pkgs/development/php-packages/meminfo/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- buildPecl rec {
--  version = "unstable-2022-03-25";
-+  version = "1.1.1";
-   pname = "meminfo";
- 
-   src = fetchFromGitHub {
+Merged into staging as dc7f4708905dc31b0b85aa31943fe41fe6e4bcab.

@@ -1,38 +1,47 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "mate.eom: Apply hack for GCC symlink changes"
-Date: Wed, 12 Mar 2025 15:25:26 +0000
-Message-ID: <389262.patch.53915255096e@nixpkgs.nixlore.dev>
-In-Reply-To: <389262@nixpkgs.nixlore.dev>
-References: <389262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.hypothesis: remove enum34
+Date: Wed, 12 Mar 2025 15:26:32 +0000
+Message-ID: <389263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389262/commits/53915255096ecfc60f8f6381c4eac603d92e01c9
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389263
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 165e81ebf7df4031627e9efd0a1343cf8dd1d91e.
+Part of efforts to finish #349607.
 
-The proper fix is 2b21c29f9a5520c5989204374c43c25be90fecc7.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/mate/eom/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
-index 6f680692aa97..01566f483a6b 100644
---- a/pkgs/desktops/mate/eom/default.nix
-+++ b/pkgs/desktops/mate/eom/default.nix
-@@ -50,12 +50,6 @@ stdenv.mkDerivation rec {
-     hicolor-icon-theme
-   ];
- 
--  # FIXME: ugly hack for https://github.com/NixOS/nixpkgs/pull/389009
--  postConfigure = ''
--    substituteInPlace libtool \
--      --replace-warn 'for search_ext in .la $std_shrext .so .a' 'for search_ext in $std_shrext .so .a'
--  '';
--
-   enableParallelBuilding = true;
- 
-   passthru.updateScript = mateUpdateScript { inherit pname; };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389263
+base-commit: e082a011fd5f22082c04439a058f8b3dde767f2d

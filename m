@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] SDL_compat: use SDL3 through sdl2-compat
-Date: Wed, 12 Mar 2025 06:49:22 +0000
-Message-ID: <386495.rc1990718679@nixpkgs.nixlore.dev>
-In-Reply-To: <386495.patch.7aeac03f4002@nixpkgs.nixlore.dev>
-References: <386495@nixpkgs.nixlore.dev> <386495.patch.7aeac03f4002@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 06:59:59 +0000
+Message-ID: <386495.rc1990730188@nixpkgs.nixlore.dev>
+In-Reply-To: <386495.rc1990718679@nixpkgs.nixlore.dev>
+References: <386495@nixpkgs.nixlore.dev> <386495.rc1990718679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386495#discussion_r1990718679
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386495#discussion_r1990730188
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    openglSupport ? libGLSupported,
 > +  useSDL3 ? true,
 
-Do we actually need this option?
+i believe not; `.override { sdl2-compat = SDL2; }` is simple enough if needed occasionally, and could always be an alias in `all-packages.nix` if it ever becomes a recurring pattern.

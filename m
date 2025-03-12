@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bash: Make it possible to set alternative LS_COLORS
-Date: Wed, 12 Mar 2025 20:46:33 +0000
-Message-ID: <389316.rc1992265639@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 20:46:44 +0000
+Message-ID: <389316.rc1992265862@nixpkgs.nixlore.dev>
 In-Reply-To: <389316.patch.da526877b6fd@nixpkgs.nixlore.dev>
 References: <389316@nixpkgs.nixlore.dev> <389316.patch.da526877b6fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#discussion_r1992265639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#discussion_r1992265862
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/di/dircolors-solarized/package.nix b/pkgs/by-name/di/dircolors-solarized/package.nix
 > @@ -0,0 +1,34 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "dircolors-solarized";
-> +  version = "52bfa164e4388ee232f6a9235f62e8482e1f1767";
-> +
 > +  src = fetchFromGitHub {
 > +    owner = "seebi";
 > +    repo = pname;
 > +    rev = version;
+> +    hash = "sha256-+2t9OsyD9QkamsFbgmgehBrfszBQmv1Y0C94T4g16GI=";
+> +  };
+> +
+> +  buildPhase = ":";
 
-(you'll need to setup `finalAttrs`)
 ```suggestion
-    rev = finalAttrs.version;
+  dontBuild = true;
 ```

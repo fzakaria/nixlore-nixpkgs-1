@@ -1,84 +1,49 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keen4: drop
-Date: Wed, 12 Mar 2025 21:15:21 +0000
-Message-ID: <389359.patch.ca7828f24260@nixpkgs.nixlore.dev>
-In-Reply-To: <389359@nixpkgs.nixlore.dev>
-References: <389359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook: 0.4.45 -> 0.4.47
+Date: Wed, 12 Mar 2025 21:16:40 +0000
+Message-ID: <389360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389359/commits/ca7828f242604db801415cdedb4ac19267162693
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389360
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source URL is dead, the derivation only builds thanks to cache. It
-is also low quality by today standards and had no maintainer for a long
-time.
----
- pkgs/by-name/ke/keen4/package.nix | 56 -------------------------------
- 1 file changed, 56 deletions(-)
- delete mode 100644 pkgs/by-name/ke/keen4/package.nix
+Changes:
+- https://github.com/rust-lang/mdBook/blob/master/CHANGELOG.md#mdbook-0447
+- https://github.com/rust-lang/mdBook/blob/master/CHANGELOG.md#mdbook-0446
 
-diff --git a/pkgs/by-name/ke/keen4/package.nix b/pkgs/by-name/ke/keen4/package.nix
-deleted file mode 100644
-index bd425205ee7a..000000000000
---- a/pkgs/by-name/ke/keen4/package.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  dosbox,
--  unzip,
--}:
--
--stdenv.mkDerivation {
--  name = "keen4";
--
--  src = fetchurl {
--    url = "http://tarballs.nixos.org/keen4.zip";
--    sha256 = "12rnc9ksl7v6l8wsxvr26ylkafzq80dbsa7yafzw9pqc8pafkhx1";
--  };
--
--  nativeBuildInputs = [ unzip ];
--
--  installPhase = ''
--    mkdir -p $out/share/keen4
--    mv * $out/share/keen4
--
--    mkdir -p $out/bin
--    cat > $out/bin/keen4 <<EOF
--    #! $SHELL -e
--    if test -z "\$HOME"; then
--        echo "HOME directory not set"
--        exit 1
--    fi
--
--    # Game wants to write in the current directory, but of course we can't
--    # let it write in the Nix store.  So create symlinks to the game files
--    # in ~/.keen4 and execute game from there.
--    mkdir -p \$HOME/.keen4
--    cd \$HOME/.keen4
--
--    ln -sf $out/share/keen4/* .
--
--    ${dosbox}/bin/dosbox ./KEEN4E.EXE -fullscreen -exit || true
--
--    # Cleanup the symlinks.
--    for i in *; do
--        if test -L "\$i"; then
--            rm "\$i"
--        fi
--    done
--    EOF
--    chmod +x $out/bin/keen4
--  '';
--
--  meta = {
--    description = "Commander Keen Episode 4: Secret of the Oracle";
--    license = lib.licenses.unfree;
--    maintainers = [ ];
--  };
--}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389360
+base-commit: 79cf6580b4d27559b34042bf85afce6c3f713fee

@@ -1,21 +1,30 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vfkit: fix race condition in test suite
-Date: Wed, 12 Mar 2025 09:23:08 +0000
-Message-ID: <388542.r2677682233@nixpkgs.nixlore.dev>
-In-Reply-To: <388542@nixpkgs.nixlore.dev>
-References: <388542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitHub: use of the API endpoint only when fetching tarball
+Date: Wed, 12 Mar 2025 09:31:47 +0000
+Message-ID: <388166.rc1991046619@nixpkgs.nixlore.dev>
+In-Reply-To: <388166.patch.f19cf904b182@nixpkgs.nixlore.dev>
+References: <388166@nixpkgs.nixlore.dev> <388166.patch.f19cf904b182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388542#pullrequestreview-2677682233
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388166#discussion_r1991046619
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+> @@ -44,7 +44,10 @@ let
+>      else fetchzip;
+>    privateAttrs = lib.optionalAttrs private {
+>      netrcPhase =
+> -      let machineName = if githubBase == "github.com" then "api.github.com" else githubBase;
+> +      # When using private repos:
+> +      # - Fetching with git works using https://github.com but not with the GitHub API endpoint
+> +      # - Fetching a tarball from a private repo requires to use the GitHub API endpoint
+> +      let machineName = if githubBase == "github.com" && !forceFetchGit then "api.github.com" else githubBase;
 
-Ah right, the merge bot still only works for automatically generated updates.
+```suggestion
+      let machineName = if githubBase == "github.com" && !useFetchGit then "api.github.com" else githubBase;
+```
 
-So LGTM - but i am still no committer yet. Patch has been reviewd and merged upstream in https://github.com/crc-org/vfkit/pull/276 but a release might take a while, so lets unblock this here.
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+The issue here is going to be that, when we're using `fetchgit`, we're setting credentials for `api.github.com` rather than `github.com`; whether we're using `fetchgit` is determined by the value of `useFetchGit`, and `forceFetchGit` is only one of the reasons we might do that.

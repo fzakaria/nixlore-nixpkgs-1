@@ -1,156 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ajour: drop
-Date: Wed, 12 Mar 2025 11:18:06 +0000
-Message-ID: <389191.patch.48b9e2839541@nixpkgs.nixlore.dev>
-In-Reply-To: <389191@nixpkgs.nixlore.dev>
-References: <389191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proton-ge-bin: GE-Proton9-25 -> GE-Proton9-26
+Date: Wed, 12 Mar 2025 11:19:17 +0000
+Message-ID: <389192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389191/commits/48b9e283954116759e0d5f918c54f76edeabe699
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389192
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been archived upstream and I cannot determine whether it still works.
----
- pkgs/tools/games/ajour/default.nix | 101 -----------------------------
- pkgs/top-level/aliases.nix         |   1 +
- pkgs/top-level/all-packages.nix    |   4 --
- 3 files changed, 1 insertion(+), 105 deletions(-)
- delete mode 100644 pkgs/tools/games/ajour/default.nix
+## Things done
 
-diff --git a/pkgs/tools/games/ajour/default.nix b/pkgs/tools/games/ajour/default.nix
-deleted file mode 100644
-index 99787bac02ec..000000000000
---- a/pkgs/tools/games/ajour/default.nix
-+++ /dev/null
-@@ -1,101 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--  autoPatchelfHook,
--  cmake,
--  makeWrapper,
--  pkg-config,
--  python3,
--  expat,
--  freetype,
--  kdialog,
--  zenity,
--  openssl,
--  libglvnd,
--  libX11,
--  libxcb,
--  libXcursor,
--  libXi,
--  libxkbcommon,
--  libXrandr,
--  vulkan-loader,
--  wayland,
--}:
--
--let
--  rpathLibs = [
--    libglvnd
--    libXcursor
--    libXi
--    libxkbcommon
--    libXrandr
--    libX11
--    vulkan-loader
--    wayland
--  ];
--
--in
--rustPlatform.buildRustPackage rec {
--  pname = "ajour";
--  version = "1.3.2";
--
--  src = fetchFromGitHub {
--    owner = "casperstorm";
--    repo = "ajour";
--    rev = version;
--    sha256 = "sha256-oVaNLclU0EVNtxAASE8plXcC+clkwhBeb9pz1vXufV0=";
--  };
--
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-/bmPqKxhPt9AGHRPGPE8JzaZKcTAWIRzvR3FiTCVMho=";
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--    cmake
--    makeWrapper
--    pkg-config
--    python3
--  ];
--
--  buildInputs = [
--    expat
--    freetype
--    openssl
--    libxcb
--    libX11
--    libxkbcommon
--  ];
--
--  postInstall = ''
--    mkdir -p $out/share
--    cp -r resources/logo $out/share/icons
--    install -Dm444 resources/linux/ajour.desktop -t $out/share/applications
--  '';
--
--  fixupPhase = ''
--    patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $out/bin/ajour)" $out/bin/ajour
--    wrapProgram $out/bin/ajour --prefix PATH ":" ${
--      lib.makeBinPath [
--        zenity
--        kdialog
--      ]
--    }
--  '';
--
--  meta = with lib; {
--    description = "World of Warcraft addon manager written in Rust";
--    mainProgram = "ajour";
--    longDescription = ''
--      Ajour is a World of Warcraft addon manager written in Rust with a
--      strong focus on performance and simplicity. The project is
--      completely advertisement free, privacy respecting and open source.
--    '';
--    homepage = "https://github.com/casperstorm/ajour";
--    changelog = "https://github.com/casperstorm/ajour/blob/master/CHANGELOG.md";
--    license = licenses.mit;
--    broken = stdenv.hostPlatform.isDarwin;
--    maintainers = with maintainers; [ hexa ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4382ef41d745..6f89982d48f2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -147,6 +147,7 @@ mapAliases {
-   aeon = throw "aeon has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-07-15
-   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
-   agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"
-+  ajour = throw "ajour has been removed, the project was archived upstream on 2024-09-17."; # Added 2025-03-12
-   alass = throw "'alass' has been removed due to being unmaintained upstream"; # Added 2025-01-25
-   alsaLib = throw "'alsaLib' has been renamed to/replaced by 'alsa-lib'"; # Converted to throw 2024-10-17
-   alsaOss = throw "'alsaOss' has been renamed to/replaced by 'alsa-oss'"; # Converted to throw 2024-10-17
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b410d8b9b3b..693cbaff7a7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -956,10 +956,6 @@ with pkgs;
- 
-   aioblescan = with python3Packages; toPythonApplication aioblescan;
- 
--  ajour = callPackage ../tools/games/ajour {
--    inherit (plasma5Packages) kdialog;
--  };
--
-   inherit (recurseIntoAttrs (callPackage ../tools/package-management/akku { }))
-     akku akkuPackages;
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389192
+base-commit: 48f6c520757ccd72d2f0c448d45599c621cef9c4

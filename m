@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zizmor: 1.4.1 -> 1.5.1
-Date: Wed, 12 Mar 2025 16:03:44 +0000
-Message-ID: <389266.r2679067866@nixpkgs.nixlore.dev>
-In-Reply-To: <389266@nixpkgs.nixlore.dev>
-References: <389266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.xdebug: 3.4.1 -> 3.4.2
+Date: Wed, 12 Mar 2025 16:03:54 +0000
+Message-ID: <389264.merged.1741795434@nixpkgs.nixlore.dev>
+In-Reply-To: <389264@nixpkgs.nixlore.dev>
+References: <389264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389266#pullrequestreview-2679067866
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389264
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as e73d160a5a5f31484ec2677798087ddc84673b76.

@@ -1,26 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] databricks-cli: 0.237 -> 0.243
-Date: Wed, 12 Mar 2025 17:43:32 +0000
-Message-ID: <388951.c2718649761@nixpkgs.nixlore.dev>
-In-Reply-To: <388951@nixpkgs.nixlore.dev>
-References: <388951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbps: fix build with gcc 14
+Date: Wed, 12 Mar 2025 17:45:15 +0000
+Message-ID: <388558.merged.1741801515@nixpkgs.nixlore.dev>
+In-Reply-To: <388558@nixpkgs.nixlore.dev>
+References: <388558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388951#issuecomment-2718649761
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388558
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388951`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
+Merged into master as 74f0c2d4a0d4976c273904aa0957c133ad09346b.

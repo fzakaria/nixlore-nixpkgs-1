@@ -1,15 +1,17 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: --start-minimized flag still spawning a window
-Date: Wed, 12 Mar 2025 20:14:27 +0000
-Message-ID: <386653.c2719004430@nixpkgs.nixlore.dev>
-In-Reply-To: <386653@nixpkgs.nixlore.dev>
-References: <386653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faad2: 2.11.1 -> 2.11.2
+Date: Wed, 12 Mar 2025 21:36:12 +0000
+Message-ID: <387001.r2679928345@nixpkgs.nixlore.dev>
+In-Reply-To: <387001@nixpkgs.nixlore.dev>
+References: <387001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386653#issuecomment-2719004430
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387001#pullrequestreview-2679928345
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfectly reasonable. Just wanted to provide extra information and a potential short-term solution.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashspace: init at 2.3.29
-Date: Wed, 12 Mar 2025 12:15:57 +0000
-Message-ID: <382081.rc1991366044@nixpkgs.nixlore.dev>
-In-Reply-To: <382081.patch.c26bf39dfb47@nixpkgs.nixlore.dev>
-References: <382081@nixpkgs.nixlore.dev> <382081.patch.c26bf39dfb47@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages: update boto and fsspec ecosystem
+Date: Wed, 12 Mar 2025 16:22:54 +0000
+Message-ID: <382202.c2718438029@nixpkgs.nixlore.dev>
+In-Reply-To: <382202@nixpkgs.nixlore.dev>
+References: <382202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382081#discussion_r1991366044
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382202#issuecomment-2718438029
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashspace/package.nix b/pkgs/by-name/fl/flashspace/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    hash = "sha256-aBqlxIPPhx5GwNowf172Ko10g8RXnN7nIJaD3Zh4TPg=";
-> +  };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/Applications/${appName}
-> +    mkdir $out/bin
-> +    cp Contents/Resources/flashspace $out/bin
+> I noticed on Hydra that gcsfs source won't fetch:
+> 
+> ```
+> $ nix build -f. python3.pkgs.gcsfs.src
+> error: hash mismatch in fixed-output derivation '/nix/store/rmcz6gdd49vpzwk7l8g4nffwpv7kp2lv-source.drv':
+>          specified: sha256-1nPhttEmGI8jreMe5hwOZRALJa5QTNOw2McisV+cR54=
+>             got:    sha256-CXv0SbwOaEjD5HkJgPRfGk+VfciDjpvwomM5oCi6VIw=
+> ```
+> 
+> I'm not sure if they've moved the tag or what's happened.
 
-Why cp and not symlink or mv? Do we have the files then duplicated?
+See https://github.com/NixOS/nixpkgs/pull/389275

@@ -1,49 +1,110 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.globus-sdk: 3.50.0 -> 3.51.0
-Date: Wed, 12 Mar 2025 22:14:54 +0000
-Message-ID: <389373.patch.35d0667c068c@nixpkgs.nixlore.dev>
-In-Reply-To: <389373@nixpkgs.nixlore.dev>
-References: <389373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.6.5 -> 0.6.6
+Date: Wed, 12 Mar 2025 22:18:16 +0000
+Message-ID: <389285.c2719253893@nixpkgs.nixlore.dev>
+In-Reply-To: <389285@nixpkgs.nixlore.dev>
+References: <389285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389373/commits/35d0667c068cb2eb83532c2d1104a9acb23b1cb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389285#issuecomment-2719253893
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/globus-sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index a485d3015f6d..18e1d1c9b4e1 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "3.50.0";
-+  version = "3.51.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "globus";
-     repo = "globus-sdk-python";
-     tag = version;
--    hash = "sha256-gjctcpaV9L8x4ubS4Ox6kyNG7/kl7tZt9c9/7SWVXkg=";
-+    hash = "sha256-u33weBn4WEKI7MpafJGlTnRGRusDIZ6RFoqEbknRtMM=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Interface to Globus REST APIs, including the Transfer API and the Globus Auth API";
-     homepage = "https://github.com/globus/globus-sdk-python";
--    changelog = "https://github.com/globus/globus-sdk-python/releases/tag/${version}";
-+    changelog = "https://github.com/globus/globus-sdk-python/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ bot-wxt1221 ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389285 --skip-package-regex home-assistant.*`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 13 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 12 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 7 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 7 packages built:
+
+- hatch
+- hatch.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome-wm-widgets: init at 0-unstable-2024-02-15
-Date: Wed, 12 Mar 2025 22:23:35 +0000
-Message-ID: <383413.merged.1741818215@nixpkgs.nixlore.dev>
-In-Reply-To: <383413@nixpkgs.nixlore.dev>
-References: <383413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] treewide: cleanup Python packages' setuptoolsCheckHook-relade attributes
+Date: Wed, 12 Mar 2025 22:49:32 +0000
+Message-ID: <383487.c2719294939@nixpkgs.nixlore.dev>
+In-Reply-To: <383487@nixpkgs.nixlore.dev>
+References: <383487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383487#issuecomment-2719294939
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 372ae49a3ef1c03d709fd6e08a3b4970c43c2ad3.
+I corrected a typo in the documentation: `"requires"` -> `"request"`

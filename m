@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
-Date: Wed, 12 Mar 2025 10:00:57 +0000
-Message-ID: <387888.rc1991102472@nixpkgs.nixlore.dev>
-In-Reply-To: <387888.patch.cc4e46284299@nixpkgs.nixlore.dev>
-References: <387888@nixpkgs.nixlore.dev> <387888.patch.cc4e46284299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minbrowser: init at 1.34.1
+Date: Wed, 12 Mar 2025 10:01:47 +0000
+Message-ID: <387603.r2677796855@nixpkgs.nixlore.dev>
+In-Reply-To: <387603@nixpkgs.nixlore.dev>
+References: <387603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#discussion_r1991102472
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387603#pullrequestreview-2677796855
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  pname = "bitbox-bridge";
-> +  version = "1.6.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "BitBoxSwiss";
-> +    repo = "bitbox-bridge";
-> +    tag = "v${version}";
-> +    fetchSubmodules = true;
-
-The repo has no submodules
+Output looks odd
+```
+└── usr
+    └── share
+        ├── applications
+        │   └── min.desktop
+        ├── doc
+        │   └── min
+        │       └── changelog.gz
+        └── icons
+            └── hicolor
+                └── 256x256
+                    └── apps
+                        └── min.png
+```
+Please move $out/usr/share to $out/share.
+And make sure $out/bin/min is a symlink to $out/opt/Min/min

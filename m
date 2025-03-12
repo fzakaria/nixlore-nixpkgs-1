@@ -1,70 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.recurring-ical-events: 3.4.1 -> 3.6.0
-Date: Wed, 12 Mar 2025 19:18:38 +0000
-Message-ID: <389323.patch.593a1d334cc8@nixpkgs.nixlore.dev>
-In-Reply-To: <389323@nixpkgs.nixlore.dev>
-References: <389323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wifi-qr: 0.3-unstable-2023-09-30 -> 0.4
+Date: Wed, 12 Mar 2025 19:19:00 +0000
+Message-ID: <389324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389323/commits/593a1d334cc8ef022d8bfd80dfe1cbf688885bff
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389324
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/niccokunzmann/python-recurring-ical-events/compare/refs/tags/v3.4.1...v3.6.0
+https://github.com/kokoye2007/wifi-qr/releases/tag/v0.4
 
-Changelog: https://github.com/niccokunzmann/python-recurring-ical-events/blob/v3.6.0/README.rst#changelog
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../recurring-ical-events/default.nix         | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/recurring-ical-events/default.nix b/pkgs/development/python-modules/recurring-ical-events/default.nix
-index 6f6df628d0fb..04d83dff0966 100644
---- a/pkgs/development/python-modules/recurring-ical-events/default.nix
-+++ b/pkgs/development/python-modules/recurring-ical-events/default.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonOlder,
-   fetchFromGitHub,
--  setuptools,
-+  git,
-+  hatch-vcs,
-+  hatchling,
-   icalendar,
-   python-dateutil,
-   tzdata,
-@@ -16,20 +17,25 @@
- 
- buildPythonPackage rec {
-   pname = "recurring-ical-events";
--  version = "3.4.1";
--
--  disabled = pythonOlder "3.8";
--
-+  version = "3.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "niccokunzmann";
-     repo = "python-recurring-ical-events";
-     tag = "v${version}";
--    hash = "sha256-JhGKowFtRJwLj/5J1lNpgMTl1d+oWsmV4wI3hfOW5io=";
-+    hash = "sha256-wfp/ubFZv54z2d44hvG56xcCjGedYqW/zeNvaoPPJYE=";
-   };
- 
--  build-system = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'dynamic = ["urls", "version"]' 'version = "${version}"'
-+  '';
-+
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
- 
-   dependencies = [
-     icalendar
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389324
+base-commit: 7d01bf791e935de2eb59ebdbf54ee436571cf861

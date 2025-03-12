@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqt6: build PyQT6.QtTextToSpeech
-Date: Fri, 07 Mar 2025 01:02:49 +0000
-Message-ID: <365415.r2665952834@nixpkgs.nixlore.dev>
-In-Reply-To: <365415@nixpkgs.nixlore.dev>
-References: <365415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recon-ng: init at 5.1.2
+Date: Wed, 12 Mar 2025 15:31:11 +0000
+Message-ID: <365416.r2678960916@nixpkgs.nixlore.dev>
+In-Reply-To: <365416@nixpkgs.nixlore.dev>
+References: <365416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365415#pullrequestreview-2665952834
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365416#pullrequestreview-2678960916
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

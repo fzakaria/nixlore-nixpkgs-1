@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-03-07
-Date: Wed, 12 Mar 2025 14:28:32 +0000
-Message-ID: <388171.c2718087052@nixpkgs.nixlore.dev>
-In-Reply-To: <388171@nixpkgs.nixlore.dev>
-References: <388171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Re-add xf86videointel driver
+Date: Wed, 12 Mar 2025 15:32:35 +0000
+Message-ID: <388224.r2678965402@nixpkgs.nixlore.dev>
+In-Reply-To: <388224@nixpkgs.nixlore.dev>
+References: <388224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388171#issuecomment-2718087052
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388224#pullrequestreview-2678965402
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #389243
+Approved.
+
+Looks all good, thank you again!
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

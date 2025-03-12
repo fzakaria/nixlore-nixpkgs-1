@@ -1,19 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitHub: use of the API endpoint only when fetching tarball
-Date: Wed, 12 Mar 2025 14:07:36 +0000
-Message-ID: <388166.r2678652534@nixpkgs.nixlore.dev>
-In-Reply-To: <388166@nixpkgs.nixlore.dev>
-References: <388166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-03-07
+Date: Wed, 12 Mar 2025 14:23:50 +0000
+Message-ID: <388171.c2718071950@nixpkgs.nixlore.dev>
+In-Reply-To: <388171@nixpkgs.nixlore.dev>
+References: <388171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388166#pullrequestreview-2678652534
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388171#issuecomment-2718071950
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Those are just upstream prebuilts. We build the kernel ourselves.
 
-Looks good to me. Thank you for spotting and fixing my error!
-
-Reviewed-by: me-and <me-and@users.noreply.github.com>
+Applying arch-specific compiler optimisations has been shown to *decrease* performance slightly, so there isn't a point in doing this but if you really wanted to, you could just override the derivation to "optimise" for your preferred arch.

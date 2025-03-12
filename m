@@ -1,45 +1,68 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fg-virgil: 0.17.3 -> 0.18.0, excalifont: init at 0.18.0
-Date: Wed, 12 Mar 2025 12:21:31 +0000
-Message-ID: <389202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fg-virgil: 0.17.3 -> 0.18.0
+Date: Wed, 12 Mar 2025 12:21:32 +0000
+Message-ID: <389202.patch.8ede9a628189@nixpkgs.nixlore.dev>
+In-Reply-To: <389202@nixpkgs.nixlore.dev>
+References: <389202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389202/commits/8ede9a628189fccc8db5e2efc8ae49e523146226
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fg/fg-virgil/package.nix | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389202
-base-commit: f4fe19b22362b1244795ffaf6f719862bb7e27a2
+diff --git a/pkgs/by-name/fg/fg-virgil/package.nix b/pkgs/by-name/fg/fg-virgil/package.nix
+index 9f3e4b5fb107..793ade9d99f6 100644
+--- a/pkgs/by-name/fg/fg-virgil/package.nix
++++ b/pkgs/by-name/fg/fg-virgil/package.nix
+@@ -2,25 +2,39 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  woff2,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "fg-virgil";
+-  version = "0.17.3";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "excalidraw";
+     repo = "excalidraw";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-j8fT17RkgMQAAS4KsC2+uItT8Z300SZWnLkyo4XI1WY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Nfzh5rNvHP7R418PP44FXD7xNenzmzMHu7RLAdJsE/c=";
+   };
+ 
++  nativeBuildInputs = [
++    woff2
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    for file in packages/excalidraw/fonts/Virgil/*.woff2; do
++      woff2_decompress $file
++    done
++
++    runHook postBuild
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -D -m 444 public/Virgil.woff2 -t $out/share/fonts/woff2
+-    install -D -m 444 public/FG_Virgil.woff2 -t $out/share/fonts/woff2
+-    install -D -m 444 public/FG_Virgil.ttf -t $out/share/fonts/ttf
++    install -D -m 444 packages/excalidraw/fonts/Virgil/*.ttf -t $out/share/fonts/ttf
++    install -D -m 444 packages/excalidraw/fonts/Virgil/*.woff2 -t $out/share/fonts/woff2
+ 
+     runHook postInstall
+   '';

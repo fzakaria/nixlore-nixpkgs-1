@@ -1,27 +1,15 @@
-From: "podocarp" <podocarp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscad-unstable: add darwin specific tweaks
-Date: Wed, 12 Mar 2025 10:14:10 +0000
-Message-ID: <387525.rc1991128792@nixpkgs.nixlore.dev>
-In-Reply-To: <387525.rc1983093484@nixpkgs.nixlore.dev>
-References: <387525@nixpkgs.nixlore.dev> <387525.rc1983093484@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.sail:_0.16_=E2=86=92_0.18?=
+Date: Wed, 12 Mar 2025 10:44:45 +0000
+Message-ID: <387197.merged.1741776285@nixpkgs.nixlore.dev>
+In-Reply-To: <387197@nixpkgs.nixlore.dev>
+References: <387197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387525#discussion_r1991128792
-X-GitHub-Login: podocarp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387197
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-> @@ -124,9 +125,20 @@ clangStdenv.mkDerivation rec {
-> [...]
-> -  doCheck = true;
-> +  # tests rely on sysprof which is not available on darwin
-> +  doCheck = !stdenv.hostPlatform.isDarwin;
-> +
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    mkdir $out/Applications
-> +    mv $out/bin/*.app $out/Applications
-> +    rmdir $out/bin || true
-
-@7c6f434c can confirm that it doesn't work without the `|| true` ....
+Merged into master as 4fc61bc72cf7fd30ab2d171ce07cee2df5a70550.

@@ -1,19 +1,23 @@
-From: "brandtkeller" <brandtkeller@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] zarf: 0.41.0 -> 0.50.0
-Date: Wed, 12 Mar 2025 12:27:21 +0000
-Message-ID: <388272.c2717724461@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 12:46:17 +0000
+Message-ID: <388272.c2717772608@nixpkgs.nixlore.dev>
 In-Reply-To: <388272@nixpkgs.nixlore.dev>
 References: <388272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388272#issuecomment-2717724461
-X-GitHub-Login: brandtkeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388272#issuecomment-2717772608
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Source builds are generally preferred.
+I could not find a reference to cite, however there are many "build from source"-type issues tracked here.
 
-Interesting! I am willing to revert back to source builds. Is there a good reference for why source builds are preferred? 
+Building from source has several benefits:
 
-My intuition as a maintainer of the project was that building from source here was potentially extending the room for error within the supply chain - versus the provenance of the officially published artifacts.
+- could run tests (disabled for this package, not sure why)
+- consistency in used toolchain across all packages (though not as relevant for leaf packages)
+- linking against our (potentially newer) versions of system libraries
+
+Perhaps most important is that you could run the source build on your own infrastructure, instead of trusting all upstream build infrastructure.

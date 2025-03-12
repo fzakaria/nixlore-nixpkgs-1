@@ -1,32 +1,23 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.5.1 -> 5.6.1
-Date: Wed, 12 Mar 2025 20:33:42 +0000
-Message-ID: <389257.c2719063934@nixpkgs.nixlore.dev>
-In-Reply-To: <389257@nixpkgs.nixlore.dev>
-References: <389257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.176.3 -> 1.177.7
+Date: Wed, 12 Mar 2025 20:34:40 +0000
+Message-ID: <389344.rc1992251737@nixpkgs.nixlore.dev>
+In-Reply-To: <389344.patch.93c8fa157539@nixpkgs.nixlore.dev>
+References: <389344@nixpkgs.nixlore.dev> <389344.patch.93c8fa157539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389257#issuecomment-2719063934
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389344#discussion_r1992251737
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -110,7 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      owner = "zed-industries";
+>      repo = "zed";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-5bn70R5phHZmAf/71IK8o2laHcCo92cCiaKQ7xo0Uag=";
+> +    hash = "sha256-STMDbUMsQAPJCDJMFFpb18fBtzOjxvhvsqx94MpCTac=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389257`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- gen-oath-safe
-- yubikey-manager
-- yubikey-manager-qt
-- yubikey-manager.dist
-- yubioath-flutter
-- yubioath-flutter.debug
-- yubioath-flutter.pubcache
+you should also update `cargoHash = "sha256-NbjoaHZpqjWz6AnuE9EXAMuyeXldlm4QB765fp6QVlI=";` :see_no_evil:

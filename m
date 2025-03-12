@@ -1,19 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libjaylink: Rework package and init module
-Date: Wed, 12 Mar 2025 02:05:19 +0000
-Message-ID: <383510.c2716201357@nixpkgs.nixlore.dev>
+Date: Wed, 12 Mar 2025 06:54:46 +0000
+Message-ID: <383510.r2677158199@nixpkgs.nixlore.dev>
 In-Reply-To: <383510@nixpkgs.nixlore.dev>
 References: <383510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510#issuecomment-2716201357
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383510#pullrequestreview-2677158199
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @bjornfor Do you want me to do anything else?
-> 
-> I guess I was waiting for a response to [#383510 (comment)](https://github.com/NixOS/nixpkgs/pull/383510#issuecomment-2673768408)?
+Approved.
 
-I've added a release notes entry and also mentioned the jlink group in the module description.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

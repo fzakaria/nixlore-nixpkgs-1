@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-findutils: init at 0.7.0
-Date: Thu, 13 Mar 2025 09:06:55 +0000
-Message-ID: <389352.merged.1741856815@nixpkgs.nixlore.dev>
-In-Reply-To: <389352@nixpkgs.nixlore.dev>
-References: <389352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.13.4 -> 0.13.8
+Date: Thu, 13 Mar 2025 09:07:30 +0000
+Message-ID: <389459.merged.1741856850@nixpkgs.nixlore.dev>
+In-Reply-To: <389459@nixpkgs.nixlore.dev>
+References: <389459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389352
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389459
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a232e24788a3f76edd607131df09bd35e8b1df9.
+Merged into master as 4323f57281c172d9fdbcfa9ae3b3852f627826e3.

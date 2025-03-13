@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubuntu-themes: 20.10 -> 24.04
-Date: Thu, 13 Mar 2025 10:47:37 +0000
-Message-ID: <388418.merged.1741862857@nixpkgs.nixlore.dev>
-In-Reply-To: <388418@nixpkgs.nixlore.dev>
-References: <388418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rlama: init at 0.1.29
+Date: Thu, 13 Mar 2025 10:57:55 +0000
+Message-ID: <388501.c2720835829@nixpkgs.nixlore.dev>
+In-Reply-To: <388501@nixpkgs.nixlore.dev>
+References: <388501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388418
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388501#issuecomment-2720835829
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5344a072838c29c5f8c2646ebe239b464b4f8759.
+It would be nice to add also the other platforms in #388501 ( darwin and arm64 ). Would that be possible?

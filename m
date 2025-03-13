@@ -1,43 +1,49 @@
-From: "Yvan da Silva" <yvan@yakika.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bento: 1.5.1 -> 1.5.2
-Date: Thu, 13 Mar 2025 17:01:19 +0000
-Message-ID: <389557.patch.6eed320b06c6@nixpkgs.nixlore.dev>
-In-Reply-To: <389557@nixpkgs.nixlore.dev>
-References: <389557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asusctl: 6.1.4 -> 6.1.10
+Date: Thu, 13 Mar 2025 17:01:34 +0000
+Message-ID: <389558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389557/commits/6eed320b06c6c80dd1a3f3f7756972ecdb8a6dbb
-X-GitHub-Login: YvanDaSilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389558
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/bento/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes are to keep up with bugfixes, changelog below:
 
-diff --git a/pkgs/by-name/be/bento/package.nix b/pkgs/by-name/be/bento/package.nix
-index 190992f8963f..722e4a5a8188 100644
---- a/pkgs/by-name/be/bento/package.nix
-+++ b/pkgs/by-name/be/bento/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule rec {
-   pname = "bento";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "warpstreamlabs";
-     repo = "bento";
-     tag = "v${version}";
--    hash = "sha256-l+XQAcLIL37UBvV++0U3vlPZaz53K+/grRBOZqCcbPM=";
-+    hash = "sha256-ufRC/xVuSnoN+dHeiQZ2k2T8mYxz576l1n+y3Y3TMEY=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-lWg3wX+iS+RXH00kngNGGb7/93iAHiFzGjuyp+KSfco=";
-+  vendorHash = "sha256-FRaT+TeH6+0RzvCwPd0e+2a6i85GTPARS2H49zYVwk4=";
- 
-   subPackages = [
-     "cmd/bento"
+[Changelog](https://gitlab.com/asus-linux/asusctl/-/releases)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389558
+base-commit: 0b12b393678915cdcd04e56ad18b6ffb6f06da11

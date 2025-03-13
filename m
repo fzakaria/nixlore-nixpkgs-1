@@ -1,19 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Thu, 13 Mar 2025 18:01:55 +0000
-Message-ID: <388463.c2722267767@nixpkgs.nixlore.dev>
-In-Reply-To: <388463@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soundalike: init at 0.1.2
+Date: Thu, 13 Mar 2025 18:02:10 +0000
+Message-ID: <388332.rc1994066963@nixpkgs.nixlore.dev>
+In-Reply-To: <388332.patch.bd9ebda4bf20@nixpkgs.nixlore.dev>
+References: <388332@nixpkgs.nixlore.dev> <388332.patch.bd9ebda4bf20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2722267767
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388332#discussion_r1994066963
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Had a typo in `all-packages.nix` which pointed `dovecot_2_4` to `2_3.nix`, woops 😅
+> diff --git a/pkgs/by-name/so/soundalike/package.nix b/pkgs/by-name/so/soundalike/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  vendorHash = "sha256-7hRezOBcjB2wsx/SwV519wg3Azh+0kHMcAoc9aYPM3A=";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ chromaprint ];
+> +
+> +  doCheck = true;
+> +  checkFlags = [
+> +    "-skip=TestMain_Scan|TestMain_Compare"
 
-Oh, oops. I saw that, didn't say anything because I didn't want to be annoying reviewing every commit you make 2 seconds after you push them if there's something wrong with one, then forgot about it when I replied.
-
-(speaking of, please squash that format commit into the parent, I just forgot to format it. my pretty alejandra-style formatting vs evil nixfmt 😔)
+It can be helpful to add a comment on why these tests need to be disabled, for example because they require network connectivity or have some dependency that is not (yet) packaged.

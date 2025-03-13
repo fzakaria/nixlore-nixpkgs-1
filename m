@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] ptyxis: 47.6 -> 47.10
-Date: Thu, 13 Mar 2025 03:20:03 +0000
-Message-ID: <389421.patch.98148e158097@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] nixos/hostapd: fix hostapd_cli
+Date: Thu, 13 Mar 2025 03:20:04 +0000
+Message-ID: <389421.patch.e7b31f0140df@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/98148e158097f10de4061518cf46f42fc13bf5e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/e7b31f0140df1c416989f7ee2405b2ea6f888f8f
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pt/ptyxis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/hostapd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pt/ptyxis/package.nix b/pkgs/by-name/pt/ptyxis/package.nix
-index 41ef7d512198..366a186d99ed 100644
---- a/pkgs/by-name/pt/ptyxis/package.nix
-+++ b/pkgs/by-name/pt/ptyxis/package.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ptyxis";
--  version = "47.6";
-+  version = "47.10";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "chergert";
-     repo = "ptyxis";
-     rev = finalAttrs.version;
--    hash = "sha256-q8JDQfTRKNnfSXtM26ezgjo6OHReOYrjf2aCMBTgbyc=";
-+    hash = "sha256-ZZwrqX7GkqMVtLhyzJvThzqmxg/PRwBxSshSv/Z7uKo=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+index 28dd6db874bc..9bf9f1a4c3a0 100644
+--- a/nixos/modules/services/networking/hostapd.nix
++++ b/nixos/modules/services/networking/hostapd.nix
+@@ -1447,7 +1447,7 @@ in
+         DeviceAllow = "/dev/rfkill rw";
+         NoNewPrivileges = true;
+         PrivateUsers = false; # hostapd requires true root access.
+-        PrivateTmp = true;
++        PrivateTmp = false; # hostapd_cli opens a socket in /tmp
+         ProtectClock = true;
+         ProtectControlGroups = true;
+         ProtectHome = true;

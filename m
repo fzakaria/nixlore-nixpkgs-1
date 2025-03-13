@@ -1,39 +1,15 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: 136.0-2 -> 136.0.1-1
-Date: Thu, 13 Mar 2025 08:51:57 +0000
-Message-ID: <389460.patch.1f668e98831d@nixpkgs.nixlore.dev>
-In-Reply-To: <389460@nixpkgs.nixlore.dev>
-References: <389460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: Backport graphical corruption fix
+Date: Thu, 13 Mar 2025 08:52:17 +0000
+Message-ID: <389451.c2720455066@nixpkgs.nixlore.dev>
+In-Reply-To: <389451@nixpkgs.nixlore.dev>
+References: <389451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389460/commits/1f668e98831dcbf3afe1a27bce8be1ac865d1998
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389451#issuecomment-2720455066
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 9b43b41e95b1..ec5a9854a4de 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "136.0-2",
-+  "packageVersion": "136.0.1-1",
-   "source": {
--    "rev": "136.0-2",
--    "hash": "sha256-X5DkaqqwZF4piRg/KPoV/SS1DtDG6AqR89UeWqFxZX0="
-+    "rev": "136.0.1-1",
-+    "hash": "sha256-IGvqZmrr5q7Q5ikrDFgFiQucD0eColka702LjADGngU="
-   },
-   "firefox": {
--    "version": "136.0",
--    "hash": "sha512-orfnToQEE4spT3s8Xx6urrjOhMmq0lN56Ox4WpaG9C3vn4wRnUvCdt03HRPXvrvksbCSr0FQCqjCssgnlxRFtA=="
-+    "version": "136.0.1",
-+    "hash": "sha512-5YM8z5d5bBW1FWNXQnYh0fLR1+5VtTJi85NerbmCKcdKNVu+L3KkFo7E4p3T+D9OrKmcUhXWG9CHR1Mx01IqvQ=="
-   }
- }
+In draft status there shouldn't be any automatic pings.

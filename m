@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] bundler: 2.5.22 -> 2.6.2
-Date: Wed, 12 Mar 2025 22:52:18 +0000
-Message-ID: <377415.r2680040877@nixpkgs.nixlore.dev>
-In-Reply-To: <377415@nixpkgs.nixlore.dev>
-References: <377415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.28 -> 9.20.6
+Date: Thu, 13 Mar 2025 03:50:45 +0000
+Message-ID: <377339.c2719777333@nixpkgs.nixlore.dev>
+In-Reply-To: <377339@nixpkgs.nixlore.dev>
+References: <377339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415#pullrequestreview-2680040877
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377339#issuecomment-2719777333
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You could probably make this the latest verison, 9.20.6, and rebase onto master
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+cc @globin

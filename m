@@ -1,31 +1,47 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib/sources: use isStorePathPrefix in pathHasContext
-Date: Thu, 13 Mar 2025 17:24:17 +0000
-Message-ID: <389561.patch.3637beb1ae4e@nixpkgs.nixlore.dev>
-In-Reply-To: <389561@nixpkgs.nixlore.dev>
-References: <389561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] isabelle: 2024 -> 2025
+Date: Thu, 13 Mar 2025 17:24:36 +0000
+Message-ID: <389562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389561/commits/3637beb1ae4e84539593f9f5745a0d27d0b09f2a
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389562
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/sources.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://isabelle.in.tum.de/dist/Isabelle2025/doc/NEWS.html
 
-diff --git a/lib/sources.nix b/lib/sources.nix
-index e165439998a1..69e54aa750f4 100644
---- a/lib/sources.nix
-+++ b/lib/sources.nix
-@@ -358,7 +358,7 @@ let
-     in
-     readCommitFromFile "HEAD";
- 
--  pathHasContext = builtins.hasContext or (lib.hasPrefix storeDir);
-+  pathHasContext = builtins.hasContext or lib.isStorePathPrefix;
- 
-   canCleanSource = src: src ? _isLibCleanSourceWith || !(pathHasContext (toString src));
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389562
+base-commit: fb8cc8c444a10490770a6b88b173d494a0cd9679

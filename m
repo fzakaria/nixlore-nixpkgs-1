@@ -1,40 +1,50 @@
 From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] autoformatting
-Date: Thu, 13 Mar 2025 18:17:39 +0000
-Message-ID: <389581.patch.d38e281e926c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] autoformatting
+Date: Thu, 13 Mar 2025 18:17:40 +0000
+Message-ID: <389581.patch.ebf212d8a018@nixpkgs.nixlore.dev>
 In-Reply-To: <389581@nixpkgs.nixlore.dev>
 References: <389581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389581/commits/d38e281e926c59cbcb9a65a49309dac24d741751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389581/commits/ebf212d8a018bad2ed84a03ed289da949423f408
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/mkdocs-simple-blog/default.nix         | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99c83287646f..7861ef52d2d9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5351,6 +5351,8 @@ self: super: with self; {
-     }
-   );
+diff --git a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
+index bd8dcbb38872..a2ef5d83c6e6 100644
+--- a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
++++ b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   pythonOlder,
+   mkdocs,
+-  # Add any other dependencies listed in the project's requirements
++# Add any other dependencies listed in the project's requirements
+ }:
+ buildPythonPackage rec {
+   pname = "mkdocs-simple-blog";
+@@ -33,16 +33,14 @@ buildPythonPackage rec {
+   # Disable tests if they're not included or need special setup
+   doCheck = false;
  
-+  geeknote = callPackage ../development/python-modules/geeknote { };
-+
-   gehomesdk = callPackage ../development/python-modules/gehomesdk { };
+-  pythonImportsCheck = ["mkdocs_simple_blog"];
++  pythonImportsCheck = [ "mkdocs_simple_blog" ];
  
-   gekitchen = callPackage ../development/python-modules/gekitchen { };
-@@ -8812,6 +8814,8 @@ self: super: with self; {
- 
-   mkdocs-rss-plugin = callPackage ../development/python-modules/mkdocs-rss-plugin { };
- 
-+  mkdocs-simple-blog = callPackage ../development/python-modules/mkdocs-simple-blog { };
-+
-   mkdocs-swagger-ui-tag = callPackage ../development/python-modules/mkdocs-swagger-ui-tag { };
- 
-   mkdocstrings = callPackage ../development/python-modules/mkdocstrings { };
+   meta = with lib; {
+     description = "A simple blog generator plugin for MkDocs";
+     homepage = "https://github.com/FernandoCelmer/mkdocs-simple-blog";
+     license = licenses.mit; # Verify the correct license from the project
+     maintainers = with maintainers; [
+-      /*
+-      Add your name/identifier here
+-      */
++      # Add your name/identifier here
+     ];
+   };
+ }

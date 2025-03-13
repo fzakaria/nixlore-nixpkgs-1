@@ -1,25 +1,38 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash: Make it possible to set alternative LS_COLORS
-Date: Thu, 13 Mar 2025 10:18:35 +0000
-Message-ID: <389316.rc1993202741@nixpkgs.nixlore.dev>
-In-Reply-To: <389316.rc1993085134@nixpkgs.nixlore.dev>
-References: <389316@nixpkgs.nixlore.dev> <389316.rc1993085134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.buildLua: fix `runtime-dependencies` option
+Date: Thu, 13 Mar 2025 10:18:37 +0000
+Message-ID: <389475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#discussion_r1993202741
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389475
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/bash/ls-colors.nix b/nixos/modules/programs/bash/ls-colors.nix
-> @@ -13,11 +13,17 @@ in
->      programs.bash.enableLsColors = lib.mkEnableOption "extra colors in directory listings" // {
->        default = true;
->      };
-> +    programs.bash.lsColorsFile = lib.mkOption {
-> +      type = lib.types.str;
-> +      default = "";
-> +      example = lib.literalExpression "\${pkgs.dircolors-solarized}/ansi-dark";
+Fix bugs introduced by e2596ac22d4211b3c070f9e518d7b4dc087edc9b in `mpvScripts.buildLua`:
+- type error noticed by @FliegendeWurst;
+- logic error in the interaction between `passthru.extraWrapperArgs` and `runtime-dependencies`.
 
-Ahh you might be right. I had to search for more example. Sorry ;o;
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389475
+base-commit: 74b648bf5c7997f371847e8755d586b03d72ec68

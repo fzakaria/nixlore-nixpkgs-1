@@ -1,15 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.paco:_4.2.2_=E2=86=92_4.2.3;_coqPac?= =?utf-8?q?kages.ITree:_5.2.0_=E2=86=92_5.2.1?=
-Date: Thu, 13 Mar 2025 08:35:40 +0000
-Message-ID: <388739.merged.1741854940@nixpkgs.nixlore.dev>
-In-Reply-To: <388739@nixpkgs.nixlore.dev>
-References: <388739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] litemdview: unbreak on GCC 14
+Date: Thu, 13 Mar 2025 08:53:17 +0000
+Message-ID: <388843.rc1993050463@nixpkgs.nixlore.dev>
+In-Reply-To: <388843.patch.49fd5ff33d54@nixpkgs.nixlore.dev>
+References: <388843@nixpkgs.nixlore.dev> <388843.patch.49fd5ff33d54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388739
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388843#discussion_r1993050463
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a9c756f083874445dd088620173bf662b5ca0e4.
+> diff --git a/pkgs/by-name/li/litemdview/package.nix b/pkgs/by-name/li/litemdview/package.nix
+> @@ -29,7 +29,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  doInstallCheck = true;
+> +
+> +  meta = {
+>      homepage = "https://notabug.org/g0tsu/litemdview";
+
+```suggestion
+    homepage = "https://codeberg.org/g0tsu/litemdview";
+```
+To reflect the `src` change

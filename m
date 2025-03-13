@@ -1,15 +1,17 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cannelloni: 1.1.0 -> 1.2.1
-Date: Thu, 13 Mar 2025 17:45:43 +0000
-Message-ID: <389457.closed.1741887943@nixpkgs.nixlore.dev>
-In-Reply-To: <389457@nixpkgs.nixlore.dev>
-References: <389457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.strawberry-django: 0.56.0 -> 0.57.0
+Date: Thu, 13 Mar 2025 17:46:00 +0000
+Message-ID: <389477.r2682915326@nixpkgs.nixlore.dev>
+In-Reply-To: <389477@nixpkgs.nixlore.dev>
+References: <389477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389457
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389477#pullrequestreview-2682915326
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

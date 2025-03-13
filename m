@@ -1,26 +1,23 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.17.1 -> 3.17.2
-Date: Thu, 13 Mar 2025 18:37:23 +0000
-Message-ID: <389573.c2722359721@nixpkgs.nixlore.dev>
-In-Reply-To: <389573@nixpkgs.nixlore.dev>
-References: <389573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: add option withLDAP
+Date: Thu, 13 Mar 2025 18:41:46 +0000
+Message-ID: <389588.rc1994122355@nixpkgs.nixlore.dev>
+In-Reply-To: <389588.patch.6b213e13bf29@nixpkgs.nixlore.dev>
+References: <389588@nixpkgs.nixlore.dev> <389588.patch.6b213e13bf29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389573#issuecomment-2722359721
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389588#discussion_r1994122355
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+> @@ -142,12 +143,11 @@ stdenv.mkDerivation rec {
+>        # We need this so utilities default to reading /etc/dovecot/dovecot.conf file.
+>        "--sysconfdir=/etc"
+>        "--with-moduledir=${placeholder "out"}/lib/dovecot/modules"
+> -      "--with-ldap"
+> +      "--with-ldap=${if withLDAP then "yes" else "no"}"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389573 --package kubernetes-helm`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kubernetes-helm
+I would use `lib.optionals` instead of using `yes` or `no`.

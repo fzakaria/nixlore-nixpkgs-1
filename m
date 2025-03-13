@@ -1,39 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python313Packages.types-requests: 2.32.0.20241016 -> 2.32.0.20250306
-Date: Thu, 13 Mar 2025 18:13:21 +0000
-Message-ID: <389579.patch.853193d3d061@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python313Packages.pyelftools: 0.31 -> 0.32
+Date: Thu, 13 Mar 2025 18:13:22 +0000
+Message-ID: <389579.patch.bb597aa10a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/853193d3d0614f29e750abceb9a274f80320616a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/bb597aa10a6c206f385a4bbb2a0a0e6e9778aeff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-requests/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Diff: https://github.com/eliben/pyelftools/compare/refs/tags/v0.31...v0.32
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index 124bcfe8874f..dfc2d80fdefd 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -9,12 +9,13 @@
+Changelog: https://github.com/eliben/pyelftools/blob/v0.32/CHANGES
+---
+ pkgs/development/python-modules/pyelftools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
+index 783951abde8b..e4ec7a9b55d0 100644
+--- a/pkgs/development/python-modules/pyelftools/default.nix
++++ b/pkgs/development/python-modules/pyelftools/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.32.0.20241016";
-+  version = "2.32.0.20250306";
+   pname = "pyelftools";
+-  version = "0.31";
++  version = "0.32";
    pyproject = true;
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-DZytLydRXQ4+PacTShtvKPuXEp2GuGfyTZxyZFJjTZU=";
-+    pname = "types_requests";
-+    inherit version;
-+    hash = "sha256-CWI1JpTsWy+V/ah37mChWavfhKD8b9rOWZ8grLQaA9E=";
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "eliben";
+     repo = "pyelftools";
+     tag = "v${version}";
+-    hash = "sha256-kX89fMXqrEvhMAAjqKHzHmrYizKBt1uCWMOJtFNNhy4=";
++    hash = "sha256-58Twjf7ECOPynQ5KPCTDQWdD3nb7ADJZISozWGRGoXM=";
    };
  
    build-system = [ setuptools ];

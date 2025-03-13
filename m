@@ -1,17 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlopm: 0.1.0 -> 1.0.0
-Date: Thu, 13 Mar 2025 16:22:14 +0000
-Message-ID: <389330.c2721870391@nixpkgs.nixlore.dev>
-In-Reply-To: <389330@nixpkgs.nixlore.dev>
-References: <389330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: Make it possible to set alternative LS_COLORS
+Date: Thu, 13 Mar 2025 16:23:13 +0000
+Message-ID: <389316.c2721873178@nixpkgs.nixlore.dev>
+In-Reply-To: <389316@nixpkgs.nixlore.dev>
+References: <389316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389330#issuecomment-2721870391
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#issuecomment-2721873178
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arjan-s merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+This seems to break on the default value if the user doesn't set it themselves:
+```
+       … while evaluating the option `programs.bash.lsColorsFile':
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: A definition for option `programs.bash.lsColorsFile' is not of type `absolute path'. Definition values:
+       - In `/nix/store/qqj96w11yl7hb3drm6xy1nqlx2hkkj4k-source/nixos/modules/programs/bash/ls-colors.nix': ""
+```

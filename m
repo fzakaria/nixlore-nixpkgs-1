@@ -1,27 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: enable tests
-Date: Thu, 13 Mar 2025 00:34:56 +0000
-Message-ID: <384838.rc1992478435@nixpkgs.nixlore.dev>
-In-Reply-To: <384838.rc1992192963@nixpkgs.nixlore.dev>
-References: <384838@nixpkgs.nixlore.dev> <384838.rc1992192963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] melonloader-installer: init at 4.3.0
+Date: Thu, 13 Mar 2025 01:14:52 +0000
+Message-ID: <384656.c2719491798@nixpkgs.nixlore.dev>
+In-Reply-To: <384656@nixpkgs.nixlore.dev>
+References: <384656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#discussion_r1992478435
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384656#issuecomment-2719491798
+X-GitHub-Login: WillemToorenburgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-> @@ -57,28 +77,88 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
-> -  # Tests have some inconsistencies between runs with output integration tests
-> -  # Skipping until resolved
-> -  doCheck = false;
-> +  preCheck =
-> +    ''
-> +      # Integration tests need a writable home dir
-> +      export HOME=$(mktemp -d)
-
-On the same note it maybe preferable to add `writableTmpDirAsHomeHook` as a `nativeBuildInput` instead
+Realized users will have a hard time running the program if there's no `.desktop` file, so I made an attempt at creating one. I was able to verify it works on my local system :)

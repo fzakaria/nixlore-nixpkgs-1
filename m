@@ -1,19 +1,15 @@
-From: "mfossen" <mfossen@users.noreply.github.com>
+From: "Tombert" <Tombert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moosefs: 4.56.6 -> 4.57.5
-Date: Thu, 13 Mar 2025 01:32:48 +0000
-Message-ID: <389228.r2680221697@nixpkgs.nixlore.dev>
-In-Reply-To: <389228@nixpkgs.nixlore.dev>
-References: <389228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: 8.3.0 -> 8.3.1
+Date: Thu, 13 Mar 2025 01:33:31 +0000
+Message-ID: <389110.c2719515810@nixpkgs.nixlore.dev>
+In-Reply-To: <389110@nixpkgs.nixlore.dev>
+References: <389110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389228#pullrequestreview-2680221697
-X-GitHub-Login: mfossen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389110#issuecomment-2719515810
+X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: mfossen <mfossen@users.noreply.github.com>
+Worked fine for me, i was able to open up the word processor and spreadsheet without any issue.

@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python313Packages.google-cloud-testutils: 1.5.0 -> 1.6.0
-Date: Thu, 13 Mar 2025 18:13:13 +0000
-Message-ID: <389579.patch.c51326e684ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python313Packages.types-decorator: 5.1.8.20240310 -> 5.2.0.20250224
+Date: Thu, 13 Mar 2025 18:13:14 +0000
+Message-ID: <389579.patch.e079830d67bd@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/c51326e684eaffd8fcd6913537a084615012ab46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/e079830d67bd5e5a12c46e16cfccd445e3d8f963
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-test-utils/blob/v1.6.0/CHANGELOG.md
 ---
- .../python-modules/google-cloud-testutils/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/types-decorator/default.nix           | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-testutils/default.nix b/pkgs/development/python-modules/google-cloud-testutils/default.nix
-index 5d191bfc25ee..c5b6f750cbb3 100644
---- a/pkgs/development/python-modules/google-cloud-testutils/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-testutils/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/types-decorator/default.nix b/pkgs/development/python-modules/types-decorator/default.nix
+index 88874e3be565..6f3cdd6c4a13 100644
+--- a/pkgs/development/python-modules/types-decorator/default.nix
++++ b/pkgs/development/python-modules/types-decorator/default.nix
+@@ -7,15 +7,16 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-testutils";
--  version = "1.5.0";
-+  version = "1.6.0";
-   format = "setuptools";
+   pname = "types-decorator";
+-  version = "5.1.8.20240310";
++  version = "5.2.0.20250224";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "google_cloud_testutils";
-     inherit version;
--    hash = "sha256-ds2JgVD7rbW1A6ce41hJEodqJdtWT2wiPIuvswp3kag=";
-+    hash = "sha256-wuCpUpc5Iny6MFoh7u9d175wL9DWHz4ZLM1f+DE+V6U=";
+-    inherit pname version;
+-    hash = "sha256-UuMWsDeDiGqKKr3CKPcHFoC6ZYlFRc0ghevjz4hoSg4=";
++    pname = "types_decorator";
++    inherit version;
++    hash = "sha256-1oqi9Vz1BFEN19AbSeaN0yw6IA0LwMu4RZXboaEZVP8=";
    };
  
-   propagatedBuildInputs = [
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+   # Modules doesn't have tests
+   doCheck = false;

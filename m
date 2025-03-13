@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] nixosTests.amazon-cloudwatch-agent: migrate to runTest
-Date: Thu, 13 Mar 2025 22:58:57 +0000
-Message-ID: <389675.patch.430ea8553b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] nixosTests.amazon-init-shell: migrate to runTest
+Date: Thu, 13 Mar 2025 22:58:58 +0000
+Message-ID: <389675.patch.abb345f6caff@nixpkgs.nixlore.dev>
 In-Reply-To: <389675@nixpkgs.nixlore.dev>
 References: <389675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/430ea8553b307c0287574e31948d575e88ba339b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/abb345f6caff2d986b6c8d9afa55f3be02379608
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,191 +14,87 @@ Content-Transfer-Encoding: 8bit
 
 Part Of #386873
 ---
- nixos/tests/all-tests.nix               |   2 +-
- nixos/tests/amazon-cloudwatch-agent.nix | 150 ++++++++++++------------
- 2 files changed, 75 insertions(+), 77 deletions(-)
+ nixos/tests/all-tests.nix         |  2 +-
+ nixos/tests/amazon-init-shell.nix | 48 ++++++++++++++-----------------
+ 2 files changed, 22 insertions(+), 28 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 644f0af36037..3dc4798e7303 100644
+index 3dc4798e7303..5316fdd7cb76 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -162,7 +162,7 @@ in {
-   alloy = runTest ./alloy.nix;
+@@ -163,7 +163,7 @@ in {
    allTerminfo = runTest ./all-terminfo.nix;
    alps = runTest ./alps.nix;
--  amazon-cloudwatch-agent = handleTest ./amazon-cloudwatch-agent.nix {};
-+  amazon-cloudwatch-agent = runTest ./amazon-cloudwatch-agent.nix;
-   amazon-init-shell = handleTest ./amazon-init-shell.nix {};
+   amazon-cloudwatch-agent = runTest ./amazon-cloudwatch-agent.nix;
+-  amazon-init-shell = handleTest ./amazon-init-shell.nix {};
++  amazon-init-shell = runTest ./amazon-init-shell.nix;
    amazon-ssm-agent = handleTest ./amazon-ssm-agent.nix {};
    amd-sev = runTest ./amd-sev.nix;
-diff --git a/nixos/tests/amazon-cloudwatch-agent.nix b/nixos/tests/amazon-cloudwatch-agent.nix
-index 199f74c9b2a6..ecb4e7c8c8d1 100644
---- a/nixos/tests/amazon-cloudwatch-agent.nix
-+++ b/nixos/tests/amazon-cloudwatch-agent.nix
-@@ -1,92 +1,90 @@
--import ./make-test-python.nix (
--  { lib, pkgs, ... }:
--  let
--    # See https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html.
--    iniFormat = pkgs.formats.ini { };
-+{ pkgs, ... }:
-+let
-+  # See https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html.
-+  iniFormat = pkgs.formats.ini { };
+   angie-api = handleTest ./angie-api.nix {};
+diff --git a/nixos/tests/amazon-init-shell.nix b/nixos/tests/amazon-init-shell.nix
+index f79cd0364684..e051faa4e2f1 100644
+--- a/nixos/tests/amazon-init-shell.nix
++++ b/nixos/tests/amazon-init-shell.nix
+@@ -6,41 +6,35 @@
+ # configuration expression.
  
--    region = "ap-northeast-1";
--    sharedConfigurationDefaultProfile = "default";
--    sharedConfigurationFile = iniFormat.generate "config" {
--      "${sharedConfigurationDefaultProfile}" = {
--        region = region;
--      };
-+  region = "ap-northeast-1";
-+  sharedConfigurationDefaultProfile = "default";
-+  sharedConfigurationFile = iniFormat.generate "config" {
-+    "${sharedConfigurationDefaultProfile}" = {
-+      region = region;
-     };
--    sharedCredentialsFile = iniFormat.generate "credentials" {
--      "${sharedConfigurationDefaultProfile}" = {
--        aws_access_key_id = "placeholder";
--        aws_secret_access_key = "placeholder";
--        aws_session_token = "placeholder";
--      };
-+  };
-+  sharedCredentialsFile = iniFormat.generate "credentials" {
-+    "${sharedConfigurationDefaultProfile}" = {
-+      aws_access_key_id = "placeholder";
-+      aws_secret_access_key = "placeholder";
-+      aws_session_token = "placeholder";
-     };
--    sharedConfigurationDirectory = pkgs.runCommand ".aws" { } ''
--      mkdir $out
-+  };
-+  sharedConfigurationDirectory = pkgs.runCommand ".aws" { } ''
-+    mkdir $out
+ {
+-  system ? builtins.currentSystem,
+-  config ? { },
+-  pkgs ? import ../.. { inherit system config; },
++  lib,
++  ...
+ }:
  
--      cp ${sharedConfigurationFile} $out/config
--      cp ${sharedCredentialsFile} $out/credentials
--    '';
--  in
--  {
--    name = "amazon-cloudwatch-agent";
-+    cp ${sharedConfigurationFile} $out/config
-+    cp ${sharedCredentialsFile} $out/credentials
-+  '';
-+in
-+{
-+  name = "amazon-cloudwatch-agent";
- 
--    nodes.machine =
--      { config, pkgs, ... }:
--      {
--        services.amazon-cloudwatch-agent = {
--          enable = true;
--          commonConfiguration = {
--            credentials = {
--              shared_credential_profile = sharedConfigurationDefaultProfile;
--              shared_credential_file = "${sharedConfigurationDirectory}/credentials";
--            };
-+  nodes.machine =
-+    { config, pkgs, ... }:
-+    {
-+      services.amazon-cloudwatch-agent = {
-+        enable = true;
-+        commonConfiguration = {
-+          credentials = {
-+            shared_credential_profile = sharedConfigurationDefaultProfile;
-+            shared_credential_file = "${sharedConfigurationDirectory}/credentials";
-           };
--          configuration = {
--            agent = {
--              # Required despite documentation saying the agent ignores it in "onPremise" mode.
--              region = region;
-+        };
-+        configuration = {
-+          agent = {
-+            # Required despite documentation saying the agent ignores it in "onPremise" mode.
-+            region = region;
- 
--              # Show debug logs and write to a file for interactive debugging.
--              debug = true;
--              logfile = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
--            };
--            logs = {
--              logs_collected = {
--                files = {
--                  collect_list = [
--                    {
--                      file_path = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
--                      log_group_name = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
--                      log_stream_name = "{local_hostname}";
--                    }
--                  ];
--                };
-+            # Show debug logs and write to a file for interactive debugging.
-+            debug = true;
-+            logfile = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
-+          };
-+          logs = {
-+            logs_collected = {
-+              files = {
-+                collect_list = [
-+                  {
-+                    file_path = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
-+                    log_group_name = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
-+                    log_stream_name = "{local_hostname}";
-+                  }
-+                ];
-               };
-             };
--            traces = {
--              local_mode = true;
--              traces_collected = {
--                xray = { };
--              };
-+          };
-+          traces = {
-+            local_mode = true;
-+            traces_collected = {
-+              xray = { };
-             };
-           };
--          mode = "onPremise";
-         };
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-with pkgs.lib;
 -
--        # Keep the runtime directory for interactive debugging.
--        systemd.services.amazon-cloudwatch-agent.serviceConfig.RuntimeDirectoryPreserve = true;
-+        mode = "onPremise";
-       };
+-makeTest {
++{
+   name = "amazon-init";
+-  meta = with maintainers; {
++  meta = with lib.maintainers; {
+     maintainers = [ urbas ];
+   };
+-  nodes.machine =
+-    { lib, pkgs, ... }:
+-    {
+-      imports = [
+-        ../modules/profiles/headless.nix
+-        ../modules/virtualisation/amazon-init.nix
+-      ];
+-      services.openssh.enable = true;
+-      system.switch.enable = true;
+-      networking.hostName = "";
+-      environment.etc."ec2-metadata/user-data" = {
+-        text = ''
+-          #!/usr/bin/bash
++  nodes.machine = {
++    imports = [
++      ../modules/profiles/headless.nix
++      ../modules/virtualisation/amazon-init.nix
++    ];
++    services.openssh.enable = true;
++    system.switch.enable = true;
++    networking.hostName = "";
++    environment.etc."ec2-metadata/user-data" = {
++      text = ''
++        #!/usr/bin/bash
  
--    testScript = ''
--      start_all()
-+      # Keep the runtime directory for interactive debugging.
-+      systemd.services.amazon-cloudwatch-agent.serviceConfig.RuntimeDirectoryPreserve = true;
-+    };
-+
-+  testScript = ''
-+    start_all()
+-          echo successful > /tmp/evidence
++        echo successful > /tmp/evidence
  
--      machine.wait_for_unit("amazon-cloudwatch-agent.service")
-+    machine.wait_for_unit("amazon-cloudwatch-agent.service")
- 
--      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.pid")
--      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.toml")
--      # "config-translator" omits this file if no trace configurations are specified.
--      #
--      # See https://github.com/aws/amazon-cloudwatch-agent/issues/1320.
--      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.yaml")
--      machine.wait_for_file("/run/amazon-cloudwatch-agent/env-config.json")
--    '';
--  }
--)
-+    machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.pid")
-+    machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.toml")
-+    # "config-translator" omits this file if no trace configurations are specified.
-+    #
-+    # See https://github.com/aws/amazon-cloudwatch-agent/issues/1320.
-+    machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.yaml")
-+    machine.wait_for_file("/run/amazon-cloudwatch-agent/env-config.json")
-+  '';
-+}
+-          # Emulate running nixos-rebuild switch, just without any building.
+-          # https://github.com/nixos/nixpkgs/blob/4c62505847d88f16df11eff3c81bf9a453a4979e/nixos/modules/virtualisation/amazon-init.nix#L55
+-          /run/current-system/bin/switch-to-configuration test
+-        '';
+-      };
++        # Emulate running nixos-rebuild switch, just without any building.
++        # https://github.com/nixos/nixpkgs/blob/4c62505847d88f16df11eff3c81bf9a453a4979e/nixos/modules/virtualisation/amazon-init.nix#L55
++        /run/current-system/bin/switch-to-configuration test
++      '';
+     };
++  };
+   testScript = ''
+     # To wait until amazon-init terminates its run
+     unnamed.wait_for_unit("amazon-init.service")

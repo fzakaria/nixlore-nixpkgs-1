@@ -1,54 +1,36 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] mpvScripts.buildLua: add a `runtime-dependencies` option
-Date: Thu, 13 Mar 2025 03:19:08 +0000
-Message-ID: <389421.patch.b50733f1ada0@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] mpvScripts.twitch-chat: refactor using buildLua's `runtime-dependencies`
+Date: Thu, 13 Mar 2025 03:19:09 +0000
+Message-ID: <389421.patch.2dbe1334c88b@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/b50733f1ada02b4671240525d0c163932374c146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/2dbe1334c88b0c9597f7d41b2526f533d50b87f0
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/mpv/scripts/buildLua.nix             | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/applications/video/mpv/scripts/twitch-chat.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
-index 6d6831c1621b..822950ffc9b7 100644
---- a/pkgs/applications/video/mpv/scripts/buildLua.nix
-+++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
-@@ -24,6 +24,7 @@ lib.makeOverridable (
-       {
-         pname,
-         extraScripts ? [ ],
-+        runtime-dependencies ? [ ],
-         ...
-       }@args:
-       let
-@@ -75,9 +76,20 @@ lib.makeOverridable (
-           runHook postInstall
-         '';
+diff --git a/pkgs/applications/video/mpv/scripts/twitch-chat.nix b/pkgs/applications/video/mpv/scripts/twitch-chat.nix
+index 2bce83b95bcf..35f369cf54a2 100644
+--- a/pkgs/applications/video/mpv/scripts/twitch-chat.nix
++++ b/pkgs/applications/video/mpv/scripts/twitch-chat.nix
+@@ -22,12 +22,7 @@ buildLua (finalAttrs: {
+     runHook postInstall
+   '';
  
--        passthru = {
--          inherit scriptName;
--        };
-+        passthru =
-+          {
-+            inherit scriptName;
-+          }
-+          // lib.optionalAttrs (runtime-dependencies != [ ]) {
-+            extraWrapperArgs =
-+              [
-+                "--prefix"
-+                "PATH"
-+                ":"
-+              ]
-+              ++ (map lib.makeBinPath runtime-dependencies)
-+              ++ args.passthru.extraWrapperArgs or [ ];
-+          };
-         meta =
-           {
-             platforms = lib.platforms.all;
+-  passthru.extraWrapperArgs = [
+-    "--prefix"
+-    "PATH"
+-    ":"
+-    (lib.makeBinPath [ curl ])
+-  ];
++  runtime-dependencies = [ curl ];
+ 
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--version=branch" ];

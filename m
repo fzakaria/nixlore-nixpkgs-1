@@ -1,48 +1,124 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.webgui-jupyter-widgets: init at 0.2.31
-Date: Thu, 13 Mar 2025 08:13:02 +0000
-Message-ID: <389452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.webgui-jupyter-widgets: init at 0.2.31
+Date: Thu, 13 Mar 2025 08:13:03 +0000
+Message-ID: <389452.patch.41809dcb0b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <389452@nixpkgs.nixlore.dev>
+References: <389452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389452/commits/41809dcb0b9c38a145591c65685e98de557cf32c
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be tested after ngsolve is merged
-https://github.com/NixOS/nixpkgs/pull/355449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../webgui-jupyter-widgets/default.nix        | 85 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/webgui-jupyter-widgets/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389452
-base-commit: d8b971f757f31f378e7983e35944f438cc34ea57
+diff --git a/pkgs/development/python-modules/webgui-jupyter-widgets/default.nix b/pkgs/development/python-modules/webgui-jupyter-widgets/default.nix
+new file mode 100644
+index 000000000000..d27068664587
+--- /dev/null
++++ b/pkgs/development/python-modules/webgui-jupyter-widgets/default.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  jupyter-packaging,
++  jupyterlab,
++  notebook,
++  setuptools,
++  packaging,
++  yarnConfigHook,
++  fetchYarnDeps,
++  nodejs,
++  numpy,
++  jupyterlab-widgets,
++  ipywidgets,
++}:
++
++buildPythonPackage rec {
++  pname = "webgui-jupyter-widgets";
++  version = "0.2.31";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "CERBSim";
++    repo = "webgui_jupyter_widgets";
++    rev = "4d5b097a69c3a629a09871de340a853cd499bd30";
++    hash = "sha256-KcKDIfPGVyaByTMuOqXOCVIGfQpT5HHiJY+CAZpKwKU=";
++    fetchSubmodules = true;
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "jupyterlab==3.*" "jupyterlab>=3.0" \
++      --replace-fail "jupyter_packaging==0.7.9" "jupyter_packaging>=0.7.9"
++    substituteInPlace setup.py \
++      --replace-fail "install_npm" "#install_npm"
++  '';
++
++  webguiYarnOfflineCache = fetchYarnDeps {
++    yarnLock = src + "/webgui/yarn.lock";
++    hash = "sha256-dW5zbNOpawF64LAaHly02Xgsa8C4seFIXBJLwd8BTVo=";
++  };
++
++  preConfigure = ''
++    echo "building submodule webgui"
++    cd webgui
++    yarnOfflineCache=$webguiYarnOfflineCache runHook yarnConfigHook
++    yarn --offline run build
++    cd -
++  '';
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = src + "/yarn.lock";
++    hash = "sha256-d6s8U7seUO1HWttxJV+1SosnAI6D4xlS5XSObOk3ezo=";
++  };
++
++  preBuild = ''
++    yarn --offline run build:prod
++  '';
++
++  build-system = [
++    nodejs
++    setuptools
++    notebook
++    jupyter-packaging
++    yarnConfigHook
++  ];
++
++  dependencies = [
++    numpy
++    jupyterlab
++    packaging
++    jupyterlab-widgets
++    ipywidgets
++  ];
++
++  pythonImportsCheck = [ "webgui_jupyter_widgets" ];
++
++  meta = {
++    description = "Jupyter widgetds library for webgui js visualization library";
++    homepage = "https://github.com/CERBSim/webgui_jupyter_widgets";
++    license = lib.licenses.lgpl2Only;
++    maintainers = with lib.maintainers; [ qbisi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f9e04abda169..dafd4af3d0f9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18471,6 +18471,8 @@ self: super: with self; {
+ 
+   webexteamssdk = callPackage ../development/python-modules/webexteamssdk { };
+ 
++  webgui-jupyter-widgets = callPackage ../development/python-modules/webgui-jupyter-widgets { };
++
+   webmin-xmlrpc = callPackage ../development/python-modules/webmin-xmlrpc { };
+ 
+   weblate-language-data = callPackage ../development/python-modules/weblate-language-data { };

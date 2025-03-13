@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mesa: more cleanups
-Date: Thu, 13 Mar 2025 13:55:55 +0000
-Message-ID: <387292.merged.1741874155@nixpkgs.nixlore.dev>
-In-Reply-To: <387292@nixpkgs.nixlore.dev>
-References: <387292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow-editor: rename to flow-control
+Date: Thu, 13 Mar 2025 14:29:01 +0000
+Message-ID: <387474.r2682163724@nixpkgs.nixlore.dev>
+In-Reply-To: <387474@nixpkgs.nixlore.dev>
+References: <387474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387292
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387474#pullrequestreview-2682163724
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 656e50abce8442d296d30dd16b9d50b5d70d204c.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

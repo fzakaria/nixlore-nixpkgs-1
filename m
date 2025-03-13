@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.{qtile,ragnarwm}: migrate to runTestOn
-Date: Thu, 13 Mar 2025 21:54:15 +0000
-Message-ID: <389073.c2722772921@nixpkgs.nixlore.dev>
-In-Reply-To: <389073@nixpkgs.nixlore.dev>
-References: <389073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebase-tools: 13.32.0 -> 13.34.0
+Date: Thu, 13 Mar 2025 21:57:01 +0000
+Message-ID: <389077.c2722777162@nixpkgs.nixlore.dev>
+In-Reply-To: <389077@nixpkgs.nixlore.dev>
+References: <389077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389073#issuecomment-2722772921
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389077#issuecomment-2722777162
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5280
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389077`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- firebase-tools

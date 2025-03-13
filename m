@@ -1,49 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinymist: 0.13.4 -> 0.13.8
-Date: Thu, 13 Mar 2025 08:37:47 +0000
-Message-ID: <389459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinymist: 0.13.4 -> 0.13.8
+Date: Thu, 13 Mar 2025 08:37:48 +0000
+Message-ID: <389459.patch.c1334f8146d9@nixpkgs.nixlore.dev>
+In-Reply-To: <389459@nixpkgs.nixlore.dev>
+References: <389459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389459/commits/c1334f8146d99618ed150c72c4e4d6006219cfa7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/Myriad-Dreamin/tinymist/compare/refs/tags/v0.13.4...v0.13.8
 
 Changelog: https://github.com/Myriad-Dreamin/tinymist/blob/v0.13.8/editors/vscode/CHANGELOG.md
-
-cc @LamprosPitsillos
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../vscode/extensions/myriad-dreamin.tinymist/default.nix | 2 +-
+ pkgs/by-name/ti/tinymist/package.nix                      | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389459
-base-commit: 2a9c756f083874445dd088620173bf662b5ca0e4
+diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+index 4db3a3870fe9..2b2b8b8264b0 100644
+--- a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
+@@ -11,7 +11,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     name = "tinymist";
+     publisher = "myriad-dreamin";
+     inherit (tinymist) version;
+-    hash = "sha256-yFEj55nbvPmkaOxU/wcCQtTkUfXNeEZmTGOFblfMDfc=";
++    hash = "sha256-OB+e4lerPONs7QDqHJO3pqU1yQ3BvM2k+Tz998ibmHo=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
+index 2f9a3bb904cf..b2a642628d9c 100644
+--- a/pkgs/by-name/ti/tinymist/package.nix
++++ b/pkgs/by-name/ti/tinymist/package.nix
+@@ -18,17 +18,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tinymist";
+   # Please update the corresponding vscode extension when updating
+   # this derivation.
+-  version = "0.13.4";
++  version = "0.13.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Myriad-Dreamin";
+     repo = "tinymist";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vNkHaEKKixTCOxwCtg1ZWAGLqEoGZ8o4ElX0YXdGfsQ=";
++    hash = "sha256-dKLHZyFkTo6iCw/s73asJqXoNBpYx7UC/r2qVp5dLjs=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-P237gym5SG5wWW1EqUzOvuS20A2Z31oA+kJ8pC3Tsk8=";
++  cargoHash = "sha256-XbPqddmVv5zubnbT5IewAcvPJWQMIumWgGI+q/r1Ip4=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -79,7 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+-  versionCheckProgramArg = [ "-V" ];
++  versionCheckProgramArg = "-V";
+   doInstallCheck = true;
+ 
+   passthru = {

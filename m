@@ -1,51 +1,41 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/90] cinny-desktop: 4.3.2 -> 4.5.0
-Date: Thu, 13 Mar 2025 03:11:07 +0000
-Message-ID: <389419.patch.1f7fa63ff05b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/90] rcu: 2025.001r -> 2025.001s
+Date: Thu, 13 Mar 2025 03:11:08 +0000
+Message-ID: <389419.patch.fe8be7372516@nixpkgs.nixlore.dev>
 In-Reply-To: <389419@nixpkgs.nixlore.dev>
 References: <389419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/1f7fa63ff05bfc6c8b378a6f16cdeded948b4a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/fe8be73725161b4719a56cad0cf1c5781999636f
 X-GitHub-Login: 0xTheFr34k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-- https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.4.0
-- https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.5.0
-Full changelog: https://github.com/cinnyapp/cinny-desktop/compare/v4.3.2...v4.5.0
-
-(cherry picked from commit cc3b4b394ce84bcdcc5b40a430dfe4884ab9eba0)
+(cherry picked from commit aca6eaec1087a2f61a01d65dbc855501fa9e90f2)
 ---
- pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/rc/rcu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index 39b03424d322..c274d415311a 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -19,19 +19,19 @@
- rustPlatform.buildRustPackage rec {
-   pname = "cinny-desktop";
-   # We have to be using the same version as cinny-web or this isn't going to work.
--  version = "4.3.2";
-+  version = "4.5.0";
+diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
+index 7722b1c8344f..a34559c31e47 100644
+--- a/pkgs/by-name/rc/rcu/package.nix
++++ b/pkgs/by-name/rc/rcu/package.nix
+@@ -20,7 +20,7 @@
  
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny-desktop";
-     tag = "v${version}";
--    hash = "sha256-GwLfeQG19s35sEfeZmWa+PkJtAcSUHcbe05KnJ+jttY=";
-+    hash = "sha256-FXGziCGd3537VcO4dzO8ZvsFSK/k6QSyQlcEC4RyQto=";
-   };
+ python3Packages.buildPythonApplication rec {
+   pname = "rcu";
+-  version = "2025.001r";
++  version = "2025.001s";
  
-   sourceRoot = "${src.name}/src-tauri";
+   format = "other";
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-cX6nVNdSpy1Kbccuiv0XG+MysCjrLem42osTvhn2aMA=";
-+  cargoHash = "sha256-NESiUh8ylGna2uasyyo59TpViRorE7Cxo0ivmIKkUdU=";
- 
-   postPatch =
+@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
      let
+       src-tarball = requireFile {
+         name = "rcu-d${version}-source.tar.gz";
+-        hash = "sha256-3pTfe0ytcvLnO65S0Uqrv/IBoidpEIQXqkcIG354hUU=";
++        hash = "sha256-QC9ieulYAmE9pwt1/eZmyI5MZfRV0f24Pe5oKtuXNok=";
+         url = "https://www.davisr.me/projects/rcu/";
+       };
+     in

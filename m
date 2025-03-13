@@ -1,53 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python313Packages.asdf: 4.0.0 -> 4.1.0
-Date: Thu, 13 Mar 2025 18:13:56 +0000
-Message-ID: <389579.patch.f942c0b5319d@nixpkgs.nixlore.dev>
-In-Reply-To: <389579@nixpkgs.nixlore.dev>
-References: <389579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20250305-2 -> 20250313-1
+Date: Thu, 13 Mar 2025 18:16:54 +0000
+Message-ID: <389580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/f942c0b5319d7cacb6bbb8d03822fb2b6e12fabd
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389580
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/asdf-format/asdf/compare/refs/tags/4.0.0...4.1.0
----
- pkgs/development/python-modules/asdf/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Update to latest version. No changes that effect build.
 
-diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
-index 382f7a5827c8..847b9eca0a38 100644
---- a/pkgs/development/python-modules/asdf/default.nix
-+++ b/pkgs/development/python-modules/asdf/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "asdf";
--  version = "4.0.0";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "asdf-format";
-     repo = "asdf";
-     tag = version;
--    hash = "sha256-4fR9hc6Ez6uwi/QwOQwRyRfpbHsmGsJEtWZIj4k+9FY=";
-+    hash = "sha256-h7OkLq9+sW507Va22cF0eez6xrI7iIaLV5D7EZFWxJQ=";
-   };
- 
-   build-system = [
-@@ -60,6 +60,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # AssertionError: assert 527033 >= 1048801
-+    "test_update_add_array_at_end"
-+  ];
-+
-   pythonImportsCheck = [ "asdf" ];
- 
-   meta = with lib; {
+Diff: https://github.com/bepaald/signalbackup-tools/compare/20250305-2...20250313-1
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389580
+base-commit: 179281edd732072ef17b1743e26632d8d20426da

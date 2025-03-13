@@ -1,58 +1,17 @@
-From: "gfauredev" <gfauredev@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Wox Launcher
-Date: Thu, 13 Mar 2025 08:03:04 +0000
-Message-ID: <389450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.symspellpy: 6.7.8 -> 6.9.0
+Date: Thu, 13 Mar 2025 08:03:32 +0000
+Message-ID: <389132.r2680879988@nixpkgs.nixlore.dev>
+In-Reply-To: <389132@nixpkgs.nixlore.dev>
+References: <389132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389450
-X-GitHub-Login: gfauredev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389132#pullrequestreview-2680879988
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+Approved.
 
-A user-friendly general launcher for apps, folders, files, searches…
-
-Alternative to [Alfred](https://www.alfredapp.com/) and [Launchy](http://www.launchy.net/).
-
-### Upstream homepage
-
-https://wox-launcher.github.io/Wox
-
-### Source URL
-
-https://github.com/Wox-launcher/Wox
-
-### License
-
-GPL-3.0
-
-### Platforms
-
-x86_64-linux, x86_64-darwin, aarch64-darwin
-
-### Additional context
-
-The launcher has [plugins](https://wox-launcher.github.io/Wox/#/plugin_store), perhaps they should be separately packaged under something like `woxPlugins`.
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/389450
+Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>

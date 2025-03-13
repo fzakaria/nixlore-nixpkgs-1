@@ -1,26 +1,15 @@
-From: "bstanderline" <bstanderline@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cartero: 0.1.2 -> 0.1.5
-Date: Thu, 13 Mar 2025 12:54:05 +0000
-Message-ID: <389226.c2721159048@nixpkgs.nixlore.dev>
-In-Reply-To: <389226@nixpkgs.nixlore.dev>
-References: <389226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_ham: init
+Date: Thu, 13 Mar 2025 12:54:12 +0000
+Message-ID: <389291.merged.1741870452@nixpkgs.nixlore.dev>
+In-Reply-To: <389291@nixpkgs.nixlore.dev>
+References: <389291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389226#issuecomment-2721159048
-X-GitHub-Login: bstanderline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389291
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389226`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cartero
+Merged into master as 61533f365cb9dc1a7691418d02c084cb1d9dc913.

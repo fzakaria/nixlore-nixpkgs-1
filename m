@@ -1,40 +1,15 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: 136.0-2 -> 136.0.1-1
-Date: Thu, 13 Mar 2025 14:42:09 +0000
-Message-ID: <389521.patch.f710992c14c7@nixpkgs.nixlore.dev>
-In-Reply-To: <389521@nixpkgs.nixlore.dev>
-References: <389521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lesspass-client: init at 0.9.0
+Date: Thu, 13 Mar 2025 14:42:19 +0000
+Message-ID: <389505.r2682215580@nixpkgs.nixlore.dev>
+In-Reply-To: <389505@nixpkgs.nixlore.dev>
+References: <389505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389521/commits/f710992c14c7c86624c50081264b802e67a022c4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389505#pullrequestreview-2682215580
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1f668e98831dcbf3afe1a27bce8be1ac865d1998)
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 9b43b41e95b1..ec5a9854a4de 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "136.0-2",
-+  "packageVersion": "136.0.1-1",
-   "source": {
--    "rev": "136.0-2",
--    "hash": "sha256-X5DkaqqwZF4piRg/KPoV/SS1DtDG6AqR89UeWqFxZX0="
-+    "rev": "136.0.1-1",
-+    "hash": "sha256-IGvqZmrr5q7Q5ikrDFgFiQucD0eColka702LjADGngU="
-   },
-   "firefox": {
--    "version": "136.0",
--    "hash": "sha512-orfnToQEE4spT3s8Xx6urrjOhMmq0lN56Ox4WpaG9C3vn4wRnUvCdt03HRPXvrvksbCSr0FQCqjCssgnlxRFtA=="
-+    "version": "136.0.1",
-+    "hash": "sha512-5YM8z5d5bBW1FWNXQnYh0fLR1+5VtTJi85NerbmCKcdKNVu+L3KkFo7E4p3T+D9OrKmcUhXWG9CHR1Mx01IqvQ=="
-   }
- }
+Changes requested.

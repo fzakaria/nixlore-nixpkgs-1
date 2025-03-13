@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebeat8: 8.17.2 -> 8.17.3
-Date: Thu, 13 Mar 2025 05:09:05 +0000
-Message-ID: <389207.merged.1741842545@nixpkgs.nixlore.dev>
-In-Reply-To: <389207@nixpkgs.nixlore.dev>
-References: <389207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-gyp: 11.0.0 -> 11.1.0
+Date: Thu, 13 Mar 2025 05:10:15 +0000
+Message-ID: <389387.c2719964878@nixpkgs.nixlore.dev>
+In-Reply-To: <389387@nixpkgs.nixlore.dev>
+References: <389387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389207
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389387#issuecomment-2719964878
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8128a40d55a4c60dcf53e1746483b984497f97b9.
+duplicate of https://github.com/NixOS/nixpkgs/pull/381139

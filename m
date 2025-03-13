@@ -1,78 +1,47 @@
 From: "Taha YASSINE" <yassinetaha1997@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openapi-pydantic: init at 0.5.1
-Date: Thu, 13 Mar 2025 22:33:29 +0000
-Message-ID: <389665.patch.a5f5355f5e26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] posting: 2.3.0 -> 2.5.4
+Date: Thu, 13 Mar 2025 22:33:30 +0000
+Message-ID: <389665.patch.2fd066f3f1a5@nixpkgs.nixlore.dev>
 In-Reply-To: <389665@nixpkgs.nixlore.dev>
 References: <389665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389665/commits/a5f5355f5e265ed2e579af1c43ffc29b84a16b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389665/commits/2fd066f3f1a5c4324037a5d9640fde1c60a4ff23
 X-GitHub-Login: taha-yassine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openapi-pydantic/default.nix              | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/openapi-pydantic/default.nix
+ pkgs/by-name/po/posting/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-pydantic/default.nix b/pkgs/development/python-modules/openapi-pydantic/default.nix
-new file mode 100644
-index 000000000000..da4053638982
---- /dev/null
-+++ b/pkgs/development/python-modules/openapi-pydantic/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  pydantic,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "openapi-pydantic";
-+  version = "0.5.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mike-oakley";
-+    repo = "openapi-pydantic";
-+    rev = "v${version}";
-+    hash = "sha256-SMAjzHGuu+QVWe/y8jQ4UWJI9f+pLR2BxgjvE6vOT0Q=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  dependencies = [
-+    pydantic
-+  ];
-+
-+  pythonImportsCheck = [
-+    "openapi_pydantic"
-+  ];
-+
-+  meta = {
-+    description = "Pydantic OpenAPI schema implementation";
-+    homepage = "https://github.com/mike-oakley/openapi-pydantic";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ taha-yassine ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e5045f385ab..691b1992138a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10151,6 +10151,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/po/posting/package.nix b/pkgs/by-name/po/posting/package.nix
+index 4550df713fd3..a46a63d7044e 100644
+--- a/pkgs/by-name/po/posting/package.nix
++++ b/pkgs/by-name/po/posting/package.nix
+@@ -6,14 +6,14 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "posting";
+-  version = "2.3.0";
++  version = "2.5.4";
+   pyproject = true;
  
-   openapi-core = callPackage ../development/python-modules/openapi-core { };
+   src = fetchFromGitHub {
+     owner = "darrenburns";
+     repo = "posting";
+     tag = version;
+-    hash = "sha256-lL85gJxFw8/e8Js+UCE9VxBMcmWRUkHh8Cq5wTC93KA=";
++    hash = "sha256-6nFQSGCdmR4qZuleiY0xh76WgBIjs9OZtfpc16b4iws=";
+   };
  
-+  openapi-pydantic = callPackage ../development/python-modules/openapi-pydantic { };
-+
-   openapi-schema-validator = callPackage ../development/python-modules/openapi-schema-validator { };
- 
-   openapi-spec-validator = callPackage ../development/python-modules/openapi-spec-validator { };
+   pythonRelaxDeps = true;
+@@ -40,6 +40,7 @@ python3Packages.buildPythonApplication rec {
+       httpx
+       textual-autocomplete
+       textual
++      openapi-pydantic
+     ]
+     ++ httpx.optional-dependencies.brotli
+     ++ textual.optional-dependencies.syntax;

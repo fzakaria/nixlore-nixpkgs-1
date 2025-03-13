@@ -1,47 +1,24 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: use hash instead of sha256 attrbute for sri hashes
-Date: Thu, 13 Mar 2025 08:57:04 +0000
-Message-ID: <389461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: use hash instead of sha256 attrbute for sri hashes
+Date: Thu, 13 Mar 2025 08:57:05 +0000
+Message-ID: <389461.patch.29d421a3c01f@nixpkgs.nixlore.dev>
+In-Reply-To: <389461@nixpkgs.nixlore.dev>
+References: <389461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389461/commits/29d421a3c01ff60d9377e8d3395cdd338cd5c870
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following command pipe was used to make the changes: `nix run nixpkgs#silver-searcher -- -0G '\.nix$' -l ' sha256 *= *"sha256-' pkgs/by-name | xargs -0 nix run nixpkgs#gnused -- -i -e 's/ sha256 *=/ *"sha256-/ hash = "sha256-/'`
+The changes were made with the following command pipe:
 
-## Things done
+nix run nixpkgs#silver-searcher -- -0G '\.nix$' -l ' sha256 *= *"sha256-' pkgs/by-name \
+| xargs -0 nix run nixpkgs#gnused -- -i -e 's/ sha256 *= *"sha256-/ hash = "sha256-/'
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+and then manually fixing packages that use inherit sha256
 ---
+[nixlore: this commit changes 2776 files, too many to show as a patch.]
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389461
-base-commit: 573c650e8a14b2faa0041645ab18aed7e60f0c9a
+The whole patch: https://github.com/NixOS/nixpkgs/commit/29d421a3c01ff60d9377e8d3395cdd338cd5c870.patch

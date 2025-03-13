@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python313Packages.tokenize-rt: 5.2.0 -> 6.1.0
-Date: Thu, 13 Mar 2025 18:13:32 +0000
-Message-ID: <389579.patch.060903872203@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python313Packages.pyupgrade: 3.15.0 -> 3.19.1
+Date: Thu, 13 Mar 2025 18:13:33 +0000
+Message-ID: <389579.patch.a78fdd9828f7@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/0609038722039c76ca5f53c2583923eeed69d577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/a78fdd9828f758123a0b1822fd4ad12b33536a8a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/asottile/tokenize-rt/compare/v5.2.0...v6.1.0
+Diff: https://github.com/asottile/pyupgrade/compare/v3.15.0...v3.19.1
 ---
- pkgs/development/python-modules/tokenize-rt/default.nix | 4 ++--
+ pkgs/development/python-modules/pyupgrade/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tokenize-rt/default.nix b/pkgs/development/python-modules/tokenize-rt/default.nix
-index 1634f7681363..b3e994e26020 100644
---- a/pkgs/development/python-modules/tokenize-rt/default.nix
-+++ b/pkgs/development/python-modules/tokenize-rt/default.nix
+diff --git a/pkgs/development/python-modules/pyupgrade/default.nix b/pkgs/development/python-modules/pyupgrade/default.nix
+index f5a4ad76af47..a2e0af522d83 100644
+--- a/pkgs/development/python-modules/pyupgrade/default.nix
++++ b/pkgs/development/python-modules/pyupgrade/default.nix
 @@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "tokenize-rt";
--  version = "5.2.0";
-+  version = "6.1.0";
-   pyproject = true;
+   pname = "pyupgrade";
+-  version = "3.15.0";
++  version = "3.19.1";
+   format = "setuptools";
  
-   disabled = isPy27;
+   disabled = pythonOlder "3.7";
 @@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "asottile";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-G4Dn6iZLVOovzfEt9eMzp93mTX+bo0tHI5cCbaJLxBQ=";
-+    hash = "sha256-7ykczY73KkqR99tYLL/5bgr9bqU444qHs2ONz+ldVyg=";
+-    hash = "sha256-n6WlJc7Hh7SArJ8Z0fikxidtpXaPQvKTDGn6HukL2q8=";
++    hash = "sha256-bijW1uxoaVKLO0Psv3JeAG6rKeTwGa9ZW06VU1qFrrU=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   propagatedBuildInputs = [ tokenize-rt ];

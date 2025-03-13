@@ -1,22 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.eventlet: fix build on darwin
-Date: Thu, 13 Mar 2025 17:23:03 +0000
-Message-ID: <387665.rc1993998189@nixpkgs.nixlore.dev>
-In-Reply-To: <387665.rc1986244908@nixpkgs.nixlore.dev>
-References: <387665@nixpkgs.nixlore.dev> <387665.rc1986244908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbx: 0.8.18 -> 0.8.19, fix
+Date: Thu, 13 Mar 2025 17:42:04 +0000
+Message-ID: <387872.c2722165312@nixpkgs.nixlore.dev>
+In-Reply-To: <387872@nixpkgs.nixlore.dev>
+References: <387872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387665#discussion_r1993998189
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387872#issuecomment-2722165312
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slicedimage/default.nix b/pkgs/development/python-modules/slicedimage/default.nix
-> @@ -38,7 +38,7 @@ buildPythonPackage rec {
->  
->    nativeCheckInputs = [ pytestCheckHook ];
->  
-> -  # Ignore tests which require setup, check again if disabledTestFiles can be used
+## `nixpkgs-review` result
 
-It still fixes a typo I noticed while doing this PR
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387872`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dbx
+- dbx.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dbx
+- dbx.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dbx
+- dbx.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dbx
+- dbx.dist

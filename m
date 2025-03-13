@@ -1,20 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] misskey: apply patch for CVE-2025-24896
-Date: Thu, 13 Mar 2025 23:11:36 +0000
-Message-ID: <389677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] misskey: apply patch for CVE-2025-24896
+Date: Thu, 13 Mar 2025 23:11:37 +0000
+Message-ID: <389677.patch.3954c520c9b8@nixpkgs.nixlore.dev>
+In-Reply-To: <389677@nixpkgs.nixlore.dev>
+References: <389677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389677/commits/3954c520c9b8a63d00851412c96240181473859b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #388822.
+Upgrade does not appear to be straightforward.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://github.com/misskey-dev/misskey/security/advisories/GHSA-w98m-j6hq-cwjm
+(cherry picked from commit 901f7eecd67aaed05611814218432dc9dfc22d98)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/389677
-base-commit: beae1dc1d4f92220b23aa1815341077d87a2f0f4
+ pkgs/by-name/mi/misskey/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/mi/misskey/package.nix b/pkgs/by-name/mi/misskey/package.nix
+index 05f8ba5e33a4..45d489579ed2 100644
+--- a/pkgs/by-name/mi/misskey/package.nix
++++ b/pkgs/by-name/mi/misskey/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   nixosTests,
+   fetchFromGitHub,
++  fetchpatch,
+   nodejs,
+   pnpm_9,
+   makeWrapper,
+@@ -28,6 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # https://github.com/misskey-dev/misskey/security/advisories/GHSA-w98m-j6hq-cwjm
++      name = "CVE-2025-24896.patch";
++      url = "https://github.com/misskey-dev/misskey/commit/ba9f295ef2bf31cc90fa587e20b9a7655b7a1824.patch";
++      hash = "sha256-jNl2AdLaG3v8QB5g/UPTupdyP1yGR0WcWull7EA7ogs=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     nodejs
+     pnpm_9.configHook

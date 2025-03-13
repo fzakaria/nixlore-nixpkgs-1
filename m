@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan-exporter: init at 0.0.6
-Date: Thu, 13 Mar 2025 13:26:40 +0000
-Message-ID: <388935.c2721257631@nixpkgs.nixlore.dev>
-In-Reply-To: <388935@nixpkgs.nixlore.dev>
-References: <388935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 4.3.4 -> 4.3.5, some polishing for the module
+Date: Thu, 13 Mar 2025 13:49:27 +0000
+Message-ID: <388690.c2721330488@nixpkgs.nixlore.dev>
+In-Reply-To: <388690@nixpkgs.nixlore.dev>
+References: <388690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388935#issuecomment-2721257631
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388690#issuecomment-2721330488
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 thanks for your suggestion, I've updated the PR and added an update script (apparently go derivation don't automatically get them)
+I think it makes sense to close this in favor of #388668 and propose the remaining changes later in another PR.

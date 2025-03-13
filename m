@@ -1,33 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soundalike: init at 0.1.2
-Date: Thu, 13 Mar 2025 19:51:47 +0000
-Message-ID: <388332.rc1994215716@nixpkgs.nixlore.dev>
-In-Reply-To: <388332.rc1994066963@nixpkgs.nixlore.dev>
-References: <388332@nixpkgs.nixlore.dev> <388332.rc1994066963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.rtslib: fix build
+Date: Thu, 13 Mar 2025 19:56:29 +0000
+Message-ID: <388358.merged.1741895789@nixpkgs.nixlore.dev>
+In-Reply-To: <388358@nixpkgs.nixlore.dev>
+References: <388358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388332#discussion_r1994215716
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388358
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/soundalike/package.nix b/pkgs/by-name/so/soundalike/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  vendorHash = "sha256-7hRezOBcjB2wsx/SwV519wg3Azh+0kHMcAoc9aYPM3A=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  buildInputs = [ chromaprint ];
-> +
-> +  doCheck = true;
-> +  checkFlags = [
-> +    "-skip=TestMain_Scan|TestMain_Compare"
-
-Why not provide in PATH?
-
-This might do it:
-
-```
-  preCheck = ''export PATH="$GOPATH/bin:$PATH"'';
-```
+Merged into master as 741d589099ce81c73a750071a7f110ba9a4ef3dc.

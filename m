@@ -1,29 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stratisd: 3.7.3 -> 3.8.0
-Date: Thu, 13 Mar 2025 04:40:00 +0000
-Message-ID: <389415.rc1992778212@nixpkgs.nixlore.dev>
-In-Reply-To: <389415.patch.227cc6ec7328@nixpkgs.nixlore.dev>
-References: <389415@nixpkgs.nixlore.dev> <389415.patch.227cc6ec7328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.localstack-ext: 4.1.1 -> 4.2.0
+Date: Thu, 13 Mar 2025 04:42:20 +0000
+Message-ID: <389394.merged.1741840940@nixpkgs.nixlore.dev>
+In-Reply-To: <389394@nixpkgs.nixlore.dev>
+References: <389394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389415#discussion_r1992778212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389394
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stratis-cli/package.nix b/pkgs/by-name/st/stratis-cli/package.nix
-> @@ -7,14 +7,14 @@
-> [...]
->    pname = "stratis-cli";
-> -  version = "3.7.0";
-> +  version = "3.8.0";
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "stratis-storage";
->      repo = pname;
-
-```suggestion
-    repo = "stratis-cli";
-```
+Merged into master as 53bb6269709f004c98140a77cdef577a1578554a.

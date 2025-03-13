@@ -1,36 +1,581 @@
-From: "Twingate Build Bot" <build-bot@twingate.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twingate: 2024.263.131851 -> 2025.72.142681
-Date: Thu, 13 Mar 2025 10:55:16 +0000
-Message-ID: <389482.patch.5b12598ac383@nixpkgs.nixlore.dev>
-In-Reply-To: <389482@nixpkgs.nixlore.dev>
-References: <389482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: Backport graphical corruption fix
+Date: Thu, 13 Mar 2025 11:01:10 +0000
+Message-ID: <389451.c2720845572@nixpkgs.nixlore.dev>
+In-Reply-To: <389451@nixpkgs.nixlore.dev>
+References: <389451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389482/commits/5b12598ac3830c69ec8077afd32e830b79482ebc
-X-GitHub-Login: twingate-build-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389451#issuecomment-2720845572
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twingate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tw/twingate/package.nix b/pkgs/by-name/tw/twingate/package.nix
-index 6525bdf0f0e4..02003ad40937 100644
---- a/pkgs/by-name/tw/twingate/package.nix
-+++ b/pkgs/by-name/tw/twingate/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "twingate";
--  version = "2024.263.131851";
-+  version = "2025.72.142645";
- 
-   src = fetchurl {
-     url = "https://binaries.twingate.com/client/linux/DEB/x86_64/${version}/twingate-amd64.deb";
--    hash = "sha256-8rmTGCHROdq+g+IsuZUMbhXfQEKfiy0riSXjLZ2yDhA=";
-+    hash = "sha256-8NIaPj6q2wPq908ZQt4Dihb0ffcc/pccrQD6lonsehc=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389451`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 17 packages marked as broken and skipped:
+
+- arrayfire
+- hyprlandPlugins.hycov
+- hyprlandPlugins.hyprfocus
+- linuxKernel.packages.linux_5_4_hardened.virtualboxGuestAdditions
+- linuxPackages_5_4_hardened.virtualboxGuestAdditions
+- xmonad_log_applet
+- xorg.xf86videoark
+- xorg.xf86videogeode
+- xorg.xf86videoglide
+- xorg.xf86videoglint
+- xorg.xf86videoi128
+- xorg.xf86videonewport
+- xorg.xf86videos3virge
+- xorg.xf86videotga
+- xorg.xf86videov4l
+- xorg.xf86videovoodoo
+- xorg.xf86videowsfb
+
+  :x: 37 packages failed to build:
+
+- herbstluftwm
+- herbstluftwm.doc
+- herbstluftwm.man
+- kdePackages.sierra-breeze-enhanced (qt6Packages.sierra-breeze-enhanced)
+- ledfx
+- ledfx.dist
+- owocr
+- owocr.dist
+- perl538Packages.PDL
+- perl538Packages.PDL.devdoc
+- perl540Packages.PDL
+- perl540Packages.PDL.devdoc
+- plasticity
+- python312Packages.mss
+- python312Packages.mss.dist
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python312Packages.pyscreenshot
+- python312Packages.pyscreenshot.dist
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- python313Packages.mss
+- python313Packages.mss.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist
+- python313Packages.pyscreenshot
+- python313Packages.pyscreenshot.dist
+- sitespeed-io
+- slic3r
+- x2goserver
+- xf86_input_cmt
+- xorg.xf86videoopenchrome
+- xorg.xf86videorendition
+- xorg.xf86videoxgi
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache
+
+  :white_check_mark: 496 packages built:
+
+- adapta-gtk-theme
+- autotiling
+- autotiling.dist
+- ayatana-indicator-bluetooth
+- ayatana-indicator-datetime
+- ayatana-indicator-display
+- ayatana-indicator-power
+- ayatana-indicator-session
+- ayatana-indicator-sound
+- bamf
+- bamf.dev
+- bamf.devdoc
+- bottles
+- bottles-unwrapped
+- breath-theme
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-user-indicator-redux
+- cage
+- cagebreak
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- colloid-kde
+- colloid-kde.sddm
+- cosmic-comp
+- cosmic-comp.debug
+- crowbar
+- crowbar.dist
+- deltatouch
+- mesa_i686 (driversi686Linux.mesa)
+- mesa_i686.cross_tools (driversi686Linux.mesa.cross_tools)
+- mesa_i686.debug (driversi686Linux.mesa.debug)
+- mesa_i686.dev (driversi686Linux.mesa.dev)
+- mesa_i686.drivers (driversi686Linux.mesa.drivers)
+- mesa_i686.opencl (driversi686Linux.mesa.opencl)
+- mesa_i686.spirv2dxil (driversi686Linux.mesa.spirv2dxil)
+- dwl
+- dwl.man
+- eyewitness
+- flashfocus
+- flashfocus.dist
+- frame
+- gamescope
+- gdm
+- gdm.debug
+- gdm.dev
+- geis
+- gnome-applets
+- gnome-browser-connector
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-flashback
+- gnome-initial-setup
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- grail
+- graphite-kde-theme
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscroller
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- i3
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-layout-manager
+- i3-resurrect
+- i3-resurrect.dist
+- i3-swallow
+- i3-swallow.dist
+- i3-wk-switch
+- i3.debug
+- i3a
+- i3a.dist
+- i3altlayout
+- i3altlayout.dist
+- jibri
+- kde-rounded-corners
+- kdePackages.karousel
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.krohnkite
+- kdePackages.kwin
+- kdePackages.kwin.debug
+- kdePackages.kwin.dev
+- kdePackages.kwin.devtools
+- kdePackages.kzones
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.qwlroots (qt6Packages.qwlroots)
+- kdePackages.wacomtablet
+- kdePackages.wacomtablet.debug
+- kdePackages.wacomtablet.dev
+- kdePackages.wacomtablet.devtools
+- kdePackages.waylib (qt6Packages.waylib)
+- kdePackages.waylib.dev (qt6Packages.waylib.dev)
+- kitti3
+- kitti3.dist
+- labwc
+- labwc.doc
+- labwc.man
+- latte-dock
+- layan-kde
+- libayatana-common
+- libsForQt5.applet-window-appmenu (plasma5Packages.applet-window-appmenu)
+- libsForQt5.bismuth (plasma5Packages.bismuth)
+- libsForQt5.kde-cli-tools (plasma5Packages.kde-cli-tools)
+- libsForQt5.kdeplasma-addons (plasma5Packages.kdeplasma-addons)
+- libsForQt5.kdev-php (plasma5Packages.kdev-php)
+- libsForQt5.kdev-python (plasma5Packages.kdev-python)
+- libsForQt5.kdevelop (plasma5Packages.kdevelop)
+- libsForQt5.kdevelop-unwrapped (plasma5Packages.kdevelop-unwrapped)
+- libsForQt5.khotkeys (plasma5Packages.khotkeys)
+- libsForQt5.khotkeys.bin (plasma5Packages.khotkeys.bin)
+- libsForQt5.khotkeys.dev (plasma5Packages.khotkeys.dev)
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- libsForQt5.kmenuedit (plasma5Packages.kmenuedit)
+- libsForQt5.krohnkite (plasma5Packages.krohnkite)
+- libsForQt5.kwin (plasma5Packages.kwin)
+- libsForQt5.kwin-dynamic-workspaces (plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (plasma5Packages.kwin-tiling)
+- libsForQt5.kwin.dev (plasma5Packages.kwin.dev)
+- libsForQt5.kzones (plasma5Packages.kzones)
+- libsForQt5.parachute (plasma5Packages.parachute)
+- libsForQt5.plasma-bigscreen (plasma5Packages.plasma-bigscreen)
+- libsForQt5.plasma-browser-integration (plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-desktop (plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-disks (plasma5Packages.plasma-disks)
+- libsForQt5.plasma-disks.bin (plasma5Packages.plasma-disks.bin)
+- libsForQt5.plasma-disks.dev (plasma5Packages.plasma-disks.dev)
+- libsForQt5.plasma-mobile (plasma5Packages.plasma-mobile)
+- libsForQt5.plasma-remotecontrollers (plasma5Packages.plasma-remotecontrollers)
+- libsForQt5.plasma-workspace (plasma5Packages.plasma-workspace)
+- libsForQt5.plasma-workspace.dev (plasma5Packages.plasma-workspace.dev)
+- libsForQt5.powerdevil (plasma5Packages.powerdevil)
+- sierra-breeze-enhanced (libsForQt5.sierra-breeze-enhanced)
+- libsForQt5.systemsettings (plasma5Packages.systemsettings)
+- libsForQt5.systemsettings.bin (plasma5Packages.systemsettings.bin)
+- libsForQt5.systemsettings.dev (plasma5Packages.systemsettings.dev)
+- libsForQt5.xdg-desktop-portal-kde (plasma5Packages.xdg-desktop-portal-kde)
+- lightly-boehs
+- lightly-qt
+- linuxKernel.packages.linux_5_10.virtualboxGuestAdditions
+- linuxPackages_5_10_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_5_10_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_5_15.virtualboxGuestAdditions
+- linuxPackages_5_15_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_5_15_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_5_4.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_11.virtualboxGuestAdditions
+- linuxPackages_6_11_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_11_hardened.virtualboxGuestAdditions)
+- linuxPackages.virtualboxGuestAdditions (linuxKernel.packages.linux_6_12.virtualboxGuestAdditions)
+- linuxPackages_hardened.virtualboxGuestAdditions (linuxPackages_6_12_hardened.virtualboxGuestAdditions)
+- linuxPackages_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_6_13.virtualboxGuestAdditions)
+- linuxPackages_6_13_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_13_hardened.virtualboxGuestAdditions)
+- linuxPackages_6_1_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_1_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
+- linuxPackages_6_6_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_6_hardened.virtualboxGuestAdditions)
+- linuxPackages_latest-libre.virtualboxGuestAdditions (linuxKernel.packages.linux_latest_libre.virtualboxGuestAdditions)
+- linuxPackages-libre.virtualboxGuestAdditions (linuxKernel.packages.linux_libre.virtualboxGuestAdditions)
+- linuxPackages_lqx.virtualboxGuestAdditions (linuxKernel.packages.linux_lqx.virtualboxGuestAdditions)
+- linuxPackages_xanmod.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions)
+- linuxPackages_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions, linuxPackages_xanmod_stable.virtualboxGuestAdditions)
+- linuxPackages_zen.virtualboxGuestAdditions (linuxKernel.packages.linux_zen.virtualboxGuestAdditions)
+- lomiri.lomiri
+- lomiri.lomiri-calculator-app
+- lomiri.lomiri-calendar-app
+- lomiri.lomiri-camera-app
+- lomiri.lomiri-clock-app
+- lomiri.lomiri-content-hub
+- lomiri.lomiri-content-hub.dev
+- lomiri.lomiri-content-hub.doc
+- lomiri.lomiri-content-hub.examples
+- lomiri.lomiri-docviewer-app
+- lomiri.lomiri-filemanager-app
+- lomiri.lomiri-gallery-app
+- lomiri.lomiri-indicator-network
+- lomiri.lomiri-indicator-network.dev
+- lomiri.lomiri-indicator-network.doc
+- lomiri.lomiri-mediaplayer-app
+- lomiri.lomiri-music-app
+- lomiri.lomiri-push-qml
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.lomiri-telephony-service
+- lomiri.lomiri-terminal-app
+- lomiri.lomiri-ui-extras
+- lomiri.lomiri-ui-toolkit
+- lomiri.lomiri-ui-toolkit.dev
+- lomiri.lomiri-ui-toolkit.doc
+- lomiri.lomiri-url-dispatcher
+- lomiri.lomiri-url-dispatcher.dev
+- lomiri.lomiri-url-dispatcher.lib
+- lomiri.morph-browser
+- lomiri.morph-browser.doc
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- lomiri.teleports
+- lutris
+- lutris-free
+- lutris-unwrapped
+- lutris-unwrapped.dist
+- lxqt.lxqt-config
+- magpie
+- magpie.debug
+- magpie.dev
+- magpie.devdoc
+- mate.mate-gsettings-overrides
+- mate.mate-wayland-session
+- matrix-gtk-theme
+- mesa
+- mesa.cross_tools
+- mesa.debug
+- mesa.dev
+- mesa.drivers
+- mesa.opencl
+- mesa.spirv2dxil
+- mir
+- mir.dev
+- mir_2_15
+- mir_2_15.dev
+- miracle-wm
+- miriway
+- mojave-gtk-theme
+- monitor
+- muffin
+- muffin.dev
+- muffin.man
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter46 (pantheon.mutter)
+- mutter46.debug (pantheon.mutter.debug)
+- mutter46.dev (pantheon.mutter.dev)
+- mutter46.devdoc (pantheon.mutter.devdoc)
+- mutter46.man (pantheon.mutter.man)
+- nemu
+- nordic
+- nordic.sddm
+- normcap
+- normcap.dist
+- nwg-displays
+- nwg-displays.dist
+- nwg-panel
+- nwg-panel.dist
+- nwg-wrapper
+- nwg-wrapper.dist
+- opengamepadui
+- openscad-unstable
+- pa_applet
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.gala
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- perl538Packages.OpenGL
+- perl538Packages.OpenGL.devdoc
+- perl540Packages.OpenGL
+- perl540Packages.OpenGL.devdoc
+- phoc
+- phosh
+- phosh-mobile-settings
+- plank
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- polybarFull
+- powerline (python312Packages.powerline)
+- powerline.dist (python312Packages.powerline.dist)
+- python312Packages.i3ipc
+- python312Packages.i3ipc.dist
+- python312Packages.nocturne
+- python312Packages.nocturne.dist
+- python312Packages.py3status
+- python312Packages.py3status.dist
+- python312Packages.pytest-xvfb
+- python312Packages.pytest-xvfb.dist
+- python312Packages.pyvirtualdisplay
+- python312Packages.pyvirtualdisplay.dist
+- python312Packages.pywlroots
+- python312Packages.pywlroots.dist
+- python312Packages.qtile
+- python312Packages.qtile-bonsai
+- python312Packages.qtile-bonsai.dist
+- python312Packages.qtile.dist
+- vncdo (python312Packages.vncdo)
+- vncdo.dist (python312Packages.vncdo.dist)
+- python313Packages.i3ipc
+- python313Packages.i3ipc.dist
+- python313Packages.nocturne
+- python313Packages.nocturne.dist
+- python313Packages.powerline
+- python313Packages.powerline.dist
+- python313Packages.py3status
+- python313Packages.py3status.dist
+- python313Packages.pytest-xvfb
+- python313Packages.pytest-xvfb.dist
+- python313Packages.pyvirtualdisplay
+- python313Packages.pyvirtualdisplay.dist
+- python313Packages.pywlroots
+- python313Packages.pywlroots.dist
+- python313Packages.qtile
+- python313Packages.qtile-bonsai
+- python313Packages.qtile-bonsai.dist
+- python313Packages.qtile-extras
+- python313Packages.qtile-extras.dist
+- python313Packages.qtile.dist
+- python313Packages.vncdo
+- python313Packages.vncdo.dist
+- raiseorlaunch
+- raiseorlaunch.dist
+- river
+- river.man
+- rivercarro
+- run-scaled
+- scenefx
+- selinux-sandbox
+- sway
+- sway-assign-cgroups
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-contrib.inactive-windows-transparency
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- sx
+- themechanger
+- tigervnc
+- tinywl
+- tokyonight-gtk-theme
+- turbovnc
+- utterly-nord-plasma
+- vdrPlugins.softhddevice
+- vimix-gtk-themes
+- wacomtablet
+- waybar
+- waybox
+- wayfire
+- wayfirePlugins.firedecor
+- wayfirePlugins.focus-request
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wayfire-shadows
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- wayfirePlugins.wwp-switcher
+- waywall
+- weston
+- wingpanel-indicator-ayatana
+- wingpanel-indicator-namarupa
+- wio
+- wlprop
+- wlroots_0_17
+- wlroots_0_17.examples
+- wlroots_0_18
+- wlroots_0_18.examples
+- x11docker
+- xarcan
+- xdg-desktop-portal-hyprland
+- xdummy
+- xf86_input_wacom
+- xf86_video_nested
+- xfce.xfce4-settings
+- xfce.xfce4-settings.dev
+- xkb-switch-i3
+- xorg.xf86inputevdev
+- xorg.xf86inputevdev.dev
+- xorg.xf86inputjoystick
+- xorg.xf86inputlibinput
+- xorg.xf86inputlibinput.dev
+- xorg.xf86inputmouse
+- xorg.xf86inputsynaptics
+- xorg.xf86inputsynaptics.dev
+- xorg.xf86inputvmmouse
+- xorg.xf86inputvoid
+- xorg.xf86videoamdgpu
+- xorg.xf86videoapm
+- xorg.xf86videoast
+- xorg.xf86videoati
+- xorg.xf86videochips
+- xorg.xf86videocirrus
+- xorg.xf86videodummy
+- xorg.xf86videofbdev
+- xorg.xf86videoi740
+- xorg.xf86videointel
+- xorg.xf86videomga
+- xorg.xf86videoneomagic
+- xorg.xf86videonouveau
+- xorg.xf86videonv
+- xorg.xf86videoomap
+- xorg.xf86videoqxl
+- xorg.xf86videor128
+- xorg.xf86videosavage
+- xorg.xf86videosiliconmotion
+- xorg.xf86videosis
+- xorg.xf86videosisusb
+- xorg.xf86videosuncg6
+- xorg.xf86videosunffb
+- xorg.xf86videosunleo
+- xorg.xf86videotdfx
+- xorg.xf86videotrident
+- xorg.xf86videovboxvideo
+- xorg.xf86videovesa
+- xorg.xf86videovmware
+- xorg.xinit
+- xorg.xorgserver
+- xorg.xorgserver.dev
+- xpra
+- xpra.dist
+- xpraWithNvenc
+- xpraWithNvenc.dist
+- xrdp
+- xwayland
+- xwayland-run
+- xwayland-run.man
+- xwayland-satellite

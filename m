@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman-desktop: add podman to PATH
-Date: Thu, 13 Mar 2025 00:15:01 +0000
-Message-ID: <388478.r2680133350@nixpkgs.nixlore.dev>
-In-Reply-To: <388478@nixpkgs.nixlore.dev>
-References: <388478@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-manual: in document html links broken when reading local
+Date: Thu, 13 Mar 2025 00:21:35 +0000
+Message-ID: <388528.c2719426635@nixpkgs.nixlore.dev>
+In-Reply-To: <388528@nixpkgs.nixlore.dev>
+References: <388528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388478#pullrequestreview-2680133350
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388528#issuecomment-2719426635
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+This is very weird, what even changed in that commit that could be relevant?

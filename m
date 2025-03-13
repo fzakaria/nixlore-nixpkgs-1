@@ -1,51 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-language-server: init at 0.3.5
-Date: Thu, 13 Mar 2025 11:25:47 +0000
-Message-ID: <389483.c2720918490@nixpkgs.nixlore.dev>
-In-Reply-To: <389483@nixpkgs.nixlore.dev>
-References: <389483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/update: Capture stdout in failure logs
+Date: Thu, 13 Mar 2025 11:25:55 +0000
+Message-ID: <389336.c2720918967@nixpkgs.nixlore.dev>
+In-Reply-To: <389336@nixpkgs.nixlore.dev>
+References: <389336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389483#issuecomment-2720918490
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389336#issuecomment-2720918967
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Piping stderr into stdout would break the `commit` feature, where update scripts are expected to output JSON to stdout.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389483`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- systemd-language-server
-- systemd-language-server.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- systemd-language-server
-- systemd-language-server.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- systemd-language-server
-- systemd-language-server.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- systemd-language-server
-- systemd-language-server.dist
+I would suggest redirecting stdout to stderr in the update script if the script is abusing stdout, rather than doing that in `update.nix`.

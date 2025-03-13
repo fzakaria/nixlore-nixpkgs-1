@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.144 -> 9.2.146
-Date: Thu, 13 Mar 2025 20:18:45 +0000
-Message-ID: <389622.c2722600877@nixpkgs.nixlore.dev>
-In-Reply-To: <389622@nixpkgs.nixlore.dev>
-References: <389622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.88.15 -> 3.88.17
+Date: Thu, 13 Mar 2025 20:19:25 +0000
+Message-ID: <389629.c2722602035@nixpkgs.nixlore.dev>
+In-Reply-To: <389629@nixpkgs.nixlore.dev>
+References: <389629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389622#issuecomment-2722600877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389629#issuecomment-2722602035
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 389622`
+Command: `nixpkgs-review pr 389629`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 26 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.ailment
-- python312Packages.ailment.dist
-- python312Packages.angr
-- python312Packages.angr.dist
-- python312Packages.angrcli
-- python312Packages.angrcli.dist
-- python312Packages.angrop
-- python312Packages.angrop.dist
-- python312Packages.archinfo
-- python312Packages.archinfo.dist
-- python312Packages.claripy
-- python312Packages.claripy.dist
-- python312Packages.cle
-- python312Packages.cle.dist
-- python312Packages.pyvex
-- python312Packages.pyvex.dist
-- python313Packages.ailment
-- python313Packages.ailment.dist
-- python313Packages.archinfo
-- python313Packages.archinfo.dist
-- python313Packages.claripy
-- python313Packages.claripy.dist
-- python313Packages.cle
-- python313Packages.cle.dist
-- python313Packages.pyvex
-- python313Packages.pyvex.dist
+- trufflehog

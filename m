@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.djangorestframework-stubs: 3.15.2 -> 3.15.3
-Date: Thu, 13 Mar 2025 00:14:37 +0000
-Message-ID: <389034.merged.1741824877@nixpkgs.nixlore.dev>
-In-Reply-To: <389034@nixpkgs.nixlore.dev>
-References: <389034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnu-efi: 3.0.18 -> 4.0.0, adopt, modernise; gnu-efi_3: init at 3.0.19
+Date: Thu, 13 Mar 2025 03:39:00 +0000
+Message-ID: <388761.c2719758742@nixpkgs.nixlore.dev>
+In-Reply-To: <388761@nixpkgs.nixlore.dev>
+References: <388761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389034
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761#issuecomment-2719758742
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 090ed929853fee76fe006fbb2fbc1388f26eb6e6.
+Failing builds should be investigated. 
+
+Aarch64 tests seem to fail? https://logs.ofborg.org/?key=nixos/nixpkgs.388761&attempt_id=36972dc9-0a96-4b3d-a89a-f76886c4b386
+
+@ofborg build lanzaboote-tool

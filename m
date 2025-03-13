@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] nixosTests.amazon-init-shell: migrate to runTest
-Date: Thu, 13 Mar 2025 22:58:58 +0000
-Message-ID: <389675.patch.abb345f6caff@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] nixosTests.amazon-ssm-agent: migrate to runTest
+Date: Thu, 13 Mar 2025 22:58:59 +0000
+Message-ID: <389675.patch.769a073a37eb@nixpkgs.nixlore.dev>
 In-Reply-To: <389675@nixpkgs.nixlore.dev>
 References: <389675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/abb345f6caff2d986b6c8d9afa55f3be02379608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/769a073a37ebce8898fdc19a1c0ee58b104ca871
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,87 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Part Of #386873
 ---
- nixos/tests/all-tests.nix         |  2 +-
- nixos/tests/amazon-init-shell.nix | 48 ++++++++++++++-----------------
- 2 files changed, 22 insertions(+), 28 deletions(-)
+ nixos/tests/all-tests.nix        |  2 +-
+ nixos/tests/amazon-ssm-agent.nix | 32 ++++++++++++++------------------
+ 2 files changed, 15 insertions(+), 19 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3dc4798e7303..5316fdd7cb76 100644
+index 5316fdd7cb76..f175aaa48cb1 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -163,7 +163,7 @@ in {
-   allTerminfo = runTest ./all-terminfo.nix;
+@@ -164,7 +164,7 @@ in {
    alps = runTest ./alps.nix;
    amazon-cloudwatch-agent = runTest ./amazon-cloudwatch-agent.nix;
--  amazon-init-shell = handleTest ./amazon-init-shell.nix {};
-+  amazon-init-shell = runTest ./amazon-init-shell.nix;
-   amazon-ssm-agent = handleTest ./amazon-ssm-agent.nix {};
+   amazon-init-shell = runTest ./amazon-init-shell.nix;
+-  amazon-ssm-agent = handleTest ./amazon-ssm-agent.nix {};
++  amazon-ssm-agent = runTest ./amazon-ssm-agent.nix;
    amd-sev = runTest ./amd-sev.nix;
    angie-api = handleTest ./angie-api.nix {};
-diff --git a/nixos/tests/amazon-init-shell.nix b/nixos/tests/amazon-init-shell.nix
-index f79cd0364684..e051faa4e2f1 100644
---- a/nixos/tests/amazon-init-shell.nix
-+++ b/nixos/tests/amazon-init-shell.nix
-@@ -6,41 +6,35 @@
- # configuration expression.
- 
- {
--  system ? builtins.currentSystem,
--  config ? { },
--  pkgs ? import ../.. { inherit system config; },
-+  lib,
-+  ...
- }:
- 
--with import ../lib/testing-python.nix { inherit system pkgs; };
--with pkgs.lib;
--
--makeTest {
+   anki-sync-server = handleTest ./anki-sync-server.nix {};
+diff --git a/nixos/tests/amazon-ssm-agent.nix b/nixos/tests/amazon-ssm-agent.nix
+index 4c55fc1c4faf..1c8034ff0ee4 100644
+--- a/nixos/tests/amazon-ssm-agent.nix
++++ b/nixos/tests/amazon-ssm-agent.nix
+@@ -1,22 +1,18 @@
+-import ./make-test-python.nix (
+-  { lib, pkgs, ... }:
+-  {
+-    name = "amazon-ssm-agent";
+-    meta.maintainers = [ lib.maintainers.anthonyroussel ];
++{ lib, ... }:
 +{
-   name = "amazon-init";
--  meta = with maintainers; {
-+  meta = with lib.maintainers; {
-     maintainers = [ urbas ];
-   };
--  nodes.machine =
--    { lib, pkgs, ... }:
--    {
--      imports = [
--        ../modules/profiles/headless.nix
--        ../modules/virtualisation/amazon-init.nix
--      ];
--      services.openssh.enable = true;
--      system.switch.enable = true;
--      networking.hostName = "";
--      environment.etc."ec2-metadata/user-data" = {
--        text = ''
--          #!/usr/bin/bash
-+  nodes.machine = {
-+    imports = [
-+      ../modules/profiles/headless.nix
-+      ../modules/virtualisation/amazon-init.nix
-+    ];
-+    services.openssh.enable = true;
-+    system.switch.enable = true;
-+    networking.hostName = "";
-+    environment.etc."ec2-metadata/user-data" = {
-+      text = ''
-+        #!/usr/bin/bash
++  name = "amazon-ssm-agent";
++  meta.maintainers = [ lib.maintainers.anthonyroussel ];
  
--          echo successful > /tmp/evidence
-+        echo successful > /tmp/evidence
- 
--          # Emulate running nixos-rebuild switch, just without any building.
--          # https://github.com/nixos/nixpkgs/blob/4c62505847d88f16df11eff3c81bf9a453a4979e/nixos/modules/virtualisation/amazon-init.nix#L55
--          /run/current-system/bin/switch-to-configuration test
--        '';
+-    nodes.machine =
+-      { config, pkgs, ... }:
+-      {
+-        services.amazon-ssm-agent.enable = true;
 -      };
-+        # Emulate running nixos-rebuild switch, just without any building.
-+        # https://github.com/nixos/nixpkgs/blob/4c62505847d88f16df11eff3c81bf9a453a4979e/nixos/modules/virtualisation/amazon-init.nix#L55
-+        /run/current-system/bin/switch-to-configuration test
-+      '';
-     };
++  nodes.machine = {
++    services.amazon-ssm-agent.enable = true;
 +  };
-   testScript = ''
-     # To wait until amazon-init terminates its run
-     unnamed.wait_for_unit("amazon-init.service")
+ 
+-    testScript = ''
+-      start_all()
++  testScript = ''
++    start_all()
+ 
+-      machine.wait_for_file("/etc/amazon/ssm/seelog.xml")
+-      machine.wait_for_file("/etc/amazon/ssm/amazon-ssm-agent.json")
++    machine.wait_for_file("/etc/amazon/ssm/seelog.xml")
++    machine.wait_for_file("/etc/amazon/ssm/amazon-ssm-agent.json")
+ 
+-      machine.wait_for_unit("amazon-ssm-agent.service")
+-    '';
+-  }
+-)
++    machine.wait_for_unit("amazon-ssm-agent.service")
++  '';
++}

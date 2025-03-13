@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.tencentcloud-sdk-python: 3.0.1336 -> 3.0.1337
-Date: Thu, 13 Mar 2025 19:20:29 +0000
-Message-ID: <389608.patch.dbda4dfc17cc@nixpkgs.nixlore.dev>
-In-Reply-To: <389608@nixpkgs.nixlore.dev>
-References: <389608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alvr: 20.12.1 -> 20.13.0
+Date: Thu, 13 Mar 2025 19:21:32 +0000
+Message-ID: <389564.c2722464365@nixpkgs.nixlore.dev>
+In-Reply-To: <389564@nixpkgs.nixlore.dev>
+References: <389564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389608/commits/dbda4dfc17ccaad2fe144cdde56e1ed2a2aced1f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389564#issuecomment-2722464365
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1336...3.0.1337
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1337/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index d237bec00d2d..1c49f6c3aa32 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1336";
-+  version = "3.0.1337";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-WZrpqABa99OUtM5FjPkrPrxjmbgVe+lEXOlInzq7JYo=";
-+    hash = "sha256-CCxjZ4IlfyocBgQGkiO9T+291+SFDue8BI3DzMy8sIM=";
-   };
- 
-   build-system = [ setuptools ];
+I can do that, but I'm also currently not really using, so it would be best if some that more actively uses it would also maintain it, maybe @LuNeder, @NovaViper or @justinas would be interested in maintaining alvr as I have seen them active in previous PRS related to alvr.

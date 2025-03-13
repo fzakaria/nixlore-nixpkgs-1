@@ -1,58 +1,33 @@
-From: "Joshua Peek" <josh@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/90] tailscale: add lsof dependency on darwin
-Date: Thu, 13 Mar 2025 03:11:09 +0000
-Message-ID: <389419.patch.aed656d7f9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/90] beam26Packages.elixir: 1.18.1 -> 1.18.2
+Date: Thu, 13 Mar 2025 03:11:10 +0000
+Message-ID: <389419.patch.46c01529bc26@nixpkgs.nixlore.dev>
 In-Reply-To: <389419@nixpkgs.nixlore.dev>
 References: <389419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/aed656d7f9e96e260fa3a5eb9c4f7aac44f71091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/46c01529bc26772d4bb6a0d5dbbc3dbacd9a55fa
 X-GitHub-Login: 0xTheFr34k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b2abf40c55821bada2664aff7474a77812a9bce)
+(cherry picked from commit c0deb503a2a13da646ebac0f276fe16500064892)
 ---
- pkgs/by-name/ta/tailscale/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/elixir/1.18.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index a09dfaa77c41..7a388ee19e9a 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -12,6 +12,7 @@
-   getent,
-   iproute2,
-   iptables,
-+  lsof,
-   shadow,
-   procps,
-   # runtime tooling - darwin
-@@ -51,7 +52,8 @@ buildGoModule {
- 
-   vendorHash = "sha256-81UOjoC5GJqhNs4vWcQ2/B9FMaDWtl0rbuFXmxbu5dI=";
- 
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ] ++ [
-+  nativeBuildInputs = [
-+    makeWrapper
-     installShellFiles
-   ];
- 
-@@ -138,6 +140,16 @@ buildGoModule {
-       ln -s $out/bin/tailscaled $out/bin/tailscale
-       moveToOutput "bin/derper" "$derper"
-     ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      wrapProgram $out/bin/tailscaled \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            # Uses lsof only on macOS to detect socket location
-+            # See tailscale safesocket_darwin.go
-+            lsof
-+          ]
-+        }
-+    ''
-     + lib.optionalString stdenv.hostPlatform.isLinux ''
-       wrapProgram $out/bin/tailscaled \
-         --prefix PATH : ${
+diff --git a/pkgs/development/interpreters/elixir/1.18.nix b/pkgs/development/interpreters/elixir/1.18.nix
+index 640181a6a2af..059d7fe05d85 100644
+--- a/pkgs/development/interpreters/elixir/1.18.nix
++++ b/pkgs/development/interpreters/elixir/1.18.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation }:
+ mkDerivation {
+-  version = "1.18.1";
+-  sha256 = "sha256-zJNAoyqSj/KdJ1Cqau90QCJihjwHA+HO7nnD1Ugd768=";
++  version = "1.18.2";
++  sha256 = "sha256-8FhUKAaEjBBcF0etVPdkxMfrnR5niU40U8cxDRJdEok=";
+   # https://hexdocs.pm/elixir/1.18.0/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
+   minimumOTPVersion = "25";
+   escriptPath = "lib/elixir/scripts/generate_app.escript";

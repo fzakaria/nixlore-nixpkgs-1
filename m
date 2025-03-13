@@ -1,45 +1,113 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cobalt: move to by-name and modernize
-Date: Thu, 13 Mar 2025 00:25:58 +0000
-Message-ID: <389398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cobalt: move to by-name
+Date: Thu, 13 Mar 2025 00:25:59 +0000
+Message-ID: <389398.patch.44b095831b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <389398@nixpkgs.nixlore.dev>
+References: <389398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389398/commits/44b095831b2a5af365570a36b51532701897ab15
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/applications/misc/cobalt/default.nix | 33 -----------------------
+ pkgs/by-name/co/cobalt/package.nix        | 30 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  4 ---
+ 3 files changed, 30 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/applications/misc/cobalt/default.nix
+ create mode 100644 pkgs/by-name/co/cobalt/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389398
-base-commit: d5eec618cdb393753883d78266cdc7e7bf202524
+diff --git a/pkgs/applications/misc/cobalt/default.nix b/pkgs/applications/misc/cobalt/default.nix
+deleted file mode 100644
+index c90745de5fe0..000000000000
+--- a/pkgs/applications/misc/cobalt/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  CoreServices,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cobalt";
+-  version = "0.19.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "cobalt-org";
+-    repo = "cobalt.rs";
+-    rev = "v${version}";
+-    sha256 = "sha256-neOJ3UqRisCcyarRIXfHyl9nAe2Wl9IXVDNwIYEQYys=";
+-  };
+-
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-j2xmEoMV7lVhqj4lKWA3QdEDEGUpRlZc4ikZoDQJlB8=";
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ];
+-
+-  meta = with lib; {
+-    description = "Static site generator written in Rust";
+-    homepage = "https://github.com/cobalt-org/cobalt.rs/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ethancedwards8 ];
+-    platforms = platforms.unix;
+-    mainProgram = "cobalt";
+-  };
+-}
+diff --git a/pkgs/by-name/co/cobalt/package.nix b/pkgs/by-name/co/cobalt/package.nix
+new file mode 100644
+index 000000000000..95f82d87d229
+--- /dev/null
++++ b/pkgs/by-name/co/cobalt/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cobalt";
++  version = "0.19.8";
++
++  src = fetchFromGitHub {
++    owner = "cobalt-org";
++    repo = "cobalt.rs";
++    rev = "v${version}";
++    sha256 = "sha256-neOJ3UqRisCcyarRIXfHyl9nAe2Wl9IXVDNwIYEQYys=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-j2xmEoMV7lVhqj4lKWA3QdEDEGUpRlZc4ikZoDQJlB8=";
++
++  meta = with lib; {
++    description = "Static site generator written in Rust";
++    homepage = "https://github.com/cobalt-org/cobalt.rs/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ethancedwards8 ];
++    platforms = platforms.unix;
++    mainProgram = "cobalt";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5e2a2b94421..c9df1c074ca7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2928,10 +2928,6 @@ with pkgs;
+ 
+   cmdpack = callPackages ../tools/misc/cmdpack { };
+ 
+-  cobalt = callPackage ../applications/misc/cobalt {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  };
+-
+   cocoapods = callPackage ../development/tools/cocoapods { };
+ 
+   cocoapods-beta = lowPrio (callPackage ../development/tools/cocoapods { beta = true; });

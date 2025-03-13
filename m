@@ -1,45 +1,156 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] electron-chromedriver_34: 34.3.1 -> 34.3.2
-Date: Thu, 13 Mar 2025 03:18:48 +0000
-Message-ID: <389421.patch.8d647ab25444@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] ajour: drop
+Date: Thu, 13 Mar 2025 03:18:49 +0000
+Message-ID: <389421.patch.6db9a5e91315@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/8d647ab25444d5f1a82db277b820b7f13ac06b23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/6db9a5e913155b34e808c88b5c9d2894a9747329
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v34.3.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v34.3.1...v34.3.2
+Has been archived upstream and I cannot determine whether it still works.
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/tools/games/ajour/default.nix | 101 -----------------------------
+ pkgs/top-level/aliases.nix         |   1 +
+ pkgs/top-level/all-packages.nix    |   4 --
+ 3 files changed, 1 insertion(+), 105 deletions(-)
+ delete mode 100644 pkgs/tools/games/ajour/default.nix
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index fb55f14fcdf6..193256bbcd82 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -23,13 +23,13 @@
-     },
-     "34": {
-         "hashes": {
--            "aarch64-darwin": "78c620463e1e0fb459339afbcb8f11dcb93cb0b34c3140dd8207a8c3cefc18ba",
--            "aarch64-linux": "8061bf64c59499c0c48c373a1cdb85e42131bde1937e7bde9589739019f1c177",
--            "armv7l-linux": "5a4532e959abd0c2d14db22b3d47c34f5a7d6f354fdf4b91df25d9d877d9be16",
--            "headers": "0jhxh21hpz4g0mkfsxx9fr9qmc5nwaqrw1afqh76fnhdsz12fxsj",
--            "x86_64-darwin": "0c7a0f4f9216737847c71e02c6bf32d1cbe23a7b8c4eaed72d377709e5105691",
--            "x86_64-linux": "905f8e56da9586a76084368b61cc1eef45526034ffa2e5400a05355b4b7d631f"
-+            "aarch64-darwin": "c9b82c9f381742e839fea00aeb14f24519bcaf38a0f4eed25532191701f9535b",
-+            "aarch64-linux": "1cabad4f3303ac2ff172a9f22185f64944dbaa6fc68271609077158eaefdee35",
-+            "armv7l-linux": "4213ce52c72ef414179b5c5c22ae8423847ff030d438296bd6c2aac763930a7b",
-+            "headers": "0qzvyqr3jy5bkfv9rwngqjad0gbq1f399d077y4vad5i0mrpqn61",
-+            "x86_64-darwin": "d556c1e2b06f1bf131e83c2fb981de755c28e1083a884d257eb964815be16b0c",
-+            "x86_64-linux": "3c64c08221fdfc0f4be60ea8b1b126f2ecca45f60001b63778522f711022c6ea"
-         },
--        "version": "34.3.1"
-+        "version": "34.3.2"
-     }
- }
+diff --git a/pkgs/tools/games/ajour/default.nix b/pkgs/tools/games/ajour/default.nix
+deleted file mode 100644
+index 99787bac02ec..000000000000
+--- a/pkgs/tools/games/ajour/default.nix
++++ /dev/null
+@@ -1,101 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  autoPatchelfHook,
+-  cmake,
+-  makeWrapper,
+-  pkg-config,
+-  python3,
+-  expat,
+-  freetype,
+-  kdialog,
+-  zenity,
+-  openssl,
+-  libglvnd,
+-  libX11,
+-  libxcb,
+-  libXcursor,
+-  libXi,
+-  libxkbcommon,
+-  libXrandr,
+-  vulkan-loader,
+-  wayland,
+-}:
+-
+-let
+-  rpathLibs = [
+-    libglvnd
+-    libXcursor
+-    libXi
+-    libxkbcommon
+-    libXrandr
+-    libX11
+-    vulkan-loader
+-    wayland
+-  ];
+-
+-in
+-rustPlatform.buildRustPackage rec {
+-  pname = "ajour";
+-  version = "1.3.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "casperstorm";
+-    repo = "ajour";
+-    rev = version;
+-    sha256 = "sha256-oVaNLclU0EVNtxAASE8plXcC+clkwhBeb9pz1vXufV0=";
+-  };
+-
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-/bmPqKxhPt9AGHRPGPE8JzaZKcTAWIRzvR3FiTCVMho=";
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    cmake
+-    makeWrapper
+-    pkg-config
+-    python3
+-  ];
+-
+-  buildInputs = [
+-    expat
+-    freetype
+-    openssl
+-    libxcb
+-    libX11
+-    libxkbcommon
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $out/share
+-    cp -r resources/logo $out/share/icons
+-    install -Dm444 resources/linux/ajour.desktop -t $out/share/applications
+-  '';
+-
+-  fixupPhase = ''
+-    patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $out/bin/ajour)" $out/bin/ajour
+-    wrapProgram $out/bin/ajour --prefix PATH ":" ${
+-      lib.makeBinPath [
+-        zenity
+-        kdialog
+-      ]
+-    }
+-  '';
+-
+-  meta = with lib; {
+-    description = "World of Warcraft addon manager written in Rust";
+-    mainProgram = "ajour";
+-    longDescription = ''
+-      Ajour is a World of Warcraft addon manager written in Rust with a
+-      strong focus on performance and simplicity. The project is
+-      completely advertisement free, privacy respecting and open source.
+-    '';
+-    homepage = "https://github.com/casperstorm/ajour";
+-    changelog = "https://github.com/casperstorm/ajour/blob/master/CHANGELOG.md";
+-    license = licenses.mit;
+-    broken = stdenv.hostPlatform.isDarwin;
+-    maintainers = with maintainers; [ hexa ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4382ef41d745..6f89982d48f2 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -147,6 +147,7 @@ mapAliases {
+   aeon = throw "aeon has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-07-15
+   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
+   agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"
++  ajour = throw "ajour has been removed, the project was archived upstream on 2024-09-17."; # Added 2025-03-12
+   alass = throw "'alass' has been removed due to being unmaintained upstream"; # Added 2025-01-25
+   alsaLib = throw "'alsaLib' has been renamed to/replaced by 'alsa-lib'"; # Converted to throw 2024-10-17
+   alsaOss = throw "'alsaOss' has been renamed to/replaced by 'alsa-oss'"; # Converted to throw 2024-10-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b410d8b9b3b..693cbaff7a7a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -956,10 +956,6 @@ with pkgs;
+ 
+   aioblescan = with python3Packages; toPythonApplication aioblescan;
+ 
+-  ajour = callPackage ../tools/games/ajour {
+-    inherit (plasma5Packages) kdialog;
+-  };
+-
+   inherit (recurseIntoAttrs (callPackage ../tools/package-management/akku { }))
+     akku akkuPackages;
+ 

@@ -1,19 +1,26 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rclone-ui
-Date: Thu, 13 Mar 2025 05:37:27 +0000
-Message-ID: <387478.c2720040504@nixpkgs.nixlore.dev>
-In-Reply-To: <387478@nixpkgs.nixlore.dev>
-References: <387478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] electron-{bin,source,chromedriver}_35: init at 35.0.3
+Date: Thu, 13 Mar 2025 07:37:20 +0000
+Message-ID: <387294.c2720244513@nixpkgs.nixlore.dev>
+In-Reply-To: <387294@nixpkgs.nixlore.dev>
+References: <387294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387478#issuecomment-2720040504
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387294#issuecomment-2720244513
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I have a working derivation, it seems there are some issues with the app on linux, an [issue](https://github.com/rclone-ui/rclone-ui/issues/4) has been created upstream. Here is the [code](https://github.com/genga898/nixpkgs/commit/adf1edd3b7aec7f751c3a5f97c1eec76735f3055).
-> 
-> Happy to leave this to you then [@genga898](https://github.com/genga898) since you've put in the work already, thanks! Just waiting for an upstream fix then?
+## `nixpkgs-review` result
 
-Yes
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387294`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- electron_34

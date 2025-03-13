@@ -1,46 +1,50 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] stratisd: 3.7.3 -> 3.8.0
-Date: Thu, 13 Mar 2025 02:15:23 +0000
-Message-ID: <389415.patch.01839ab67e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] stratis-cli: 3.7.0 -> 3.8.0
+Date: Thu, 13 Mar 2025 02:15:24 +0000
+Message-ID: <389415.patch.bd4266a607c0@nixpkgs.nixlore.dev>
 In-Reply-To: <389415@nixpkgs.nixlore.dev>
 References: <389415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389415/commits/01839ab67e532db7c7d5fad044d944698c297f37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389415/commits/bd4266a607c027fdfd520d2da06628e0ebe2d8e4
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stratis-storage/stratisd/compare/refs/tags/stratisd-v3.7.3...stratisd-v3.8.0
+Diff: https://github.com/stratis-storage/stratis-cli/compare/refs/tags/v3.7.0...v3.8.0
 ---
- pkgs/by-name/st/stratisd/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/st/stratis-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/st/stratisd/package.nix b/pkgs/by-name/st/stratisd/package.nix
-index 1b8259928646..03a8079215c5 100644
---- a/pkgs/by-name/st/stratisd/package.nix
-+++ b/pkgs/by-name/st/stratisd/package.nix
-@@ -29,18 +29,18 @@
+diff --git a/pkgs/by-name/st/stratis-cli/package.nix b/pkgs/by-name/st/stratis-cli/package.nix
+index d38088428f79..9f31590abc0d 100644
+--- a/pkgs/by-name/st/stratis-cli/package.nix
++++ b/pkgs/by-name/st/stratis-cli/package.nix
+@@ -7,21 +7,21 @@
  
- stdenv.mkDerivation rec {
-   pname = "stratisd";
--  version = "3.7.3";
+ python3Packages.buildPythonApplication rec {
+   pname = "stratis-cli";
+-  version = "3.7.0";
 +  version = "3.8.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "stratis-storage";
 -    repo = pname;
-+    repo = "stratisd";
-     tag = "stratisd-v${version}";
--    hash = "sha256-W8ssLTFU36t6iLrt9S9V8qcN7EP4IsL7VbhNPLpftio=";
-+    hash = "sha256-58Lh5W0ZDb5ST7kFeEYnblZu1pRJyVBfCVJi9y62q3U=";
++    repo = "stratis-cli";
+     tag = "v${version}";
+-    hash = "sha256-F/RP/bWf2fV1IvNbrkYX3d94om1kACNe+oJI8pXM5P4=";
++    hash = "sha256-hbkklUX8QHGl9O+0Bcem6nbwyp6jbzFz5YtArh0W0oE=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-blhB+UfvG22Xe2O0csZ00/jgnVcLTUIkDJG5P22mffQ=";
-+    hash = "sha256-LeYZyjxImbNHOT1fffBeHnhEs+ZeFnLmBv/96nqg92c=";
-   };
+-  nativeBuildInputs = with python3Packages; [
++  build-system = with python3Packages; [
+     setuptools
+   ];
  
-   postPatch = ''
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     dbus-client-gen
+     dbus-python-client-gen
+     justbytes

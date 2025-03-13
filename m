@@ -1,31 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python312Packages.geometric: fix src hash
-Date: Thu, 13 Mar 2025 18:13:54 +0000
-Message-ID: <389579.patch.92d16faa4f1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python313Packages.glyphsets: relax setuptools-scm constraint
+Date: Thu, 13 Mar 2025 18:13:55 +0000
+Message-ID: <389579.patch.3a99418a8699@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/92d16faa4f1fc5ad03a667f14fb29910d0f0513a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/3a99418a8699797ad7194fab8b6a1657d0fccc9f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/geometric/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/glyphsets/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/geometric/default.nix b/pkgs/development/python-modules/geometric/default.nix
-index 696e4d19feec..f773239c6118 100644
---- a/pkgs/development/python-modules/geometric/default.nix
-+++ b/pkgs/development/python-modules/geometric/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "leeping";
-     repo = "geomeTRIC";
-     tag = version;
--    hash = "sha256-8kM6zaQPxtFiJGT8ZW0ivg7bJc/8sdfoTv7NGW2wwR8=";
-+    hash = "sha256-hxNzyuupktUWDzZXXJNsVoC6m/kyE1fbfY5K6LiO+x0=";
+diff --git a/pkgs/development/python-modules/glyphsets/default.nix b/pkgs/development/python-modules/glyphsets/default.nix
+index 8643b21c0416..d2a33b40cb12 100644
+--- a/pkgs/development/python-modules/glyphsets/default.nix
++++ b/pkgs/development/python-modules/glyphsets/default.nix
+@@ -29,6 +29,11 @@ buildPythonPackage rec {
+     hash = "sha256-jza6VQ3PZAQPku2hyo0KeO59r64Q9TpqLCI0dIX/URU=";
    };
  
-   propagatedBuildInputs = [
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "setuptools_scm>=8.1.0,<8.2" setuptools_scm
++  '';
++
+   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
+ 
+   build-system = [

@@ -1,22 +1,16 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.fyta-cli: 0.7.0 -> 0.7.2
-Date: Thu, 13 Mar 2025 19:30:49 +0000
-Message-ID: <389613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python313Packages.garth: 0.5.2 -> 0.5.3
+Date: Thu, 13 Mar 2025 19:31:14 +0000
+Message-ID: <389614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389614
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dontinelli/fyta_cli/compare/refs/tags/v0.7.0...v0.7.1
-
-Changelog: https://github.com/dontinelli/fyta_cli/releases/tag/v0.7.1
-
-Diff: https://github.com/dontinelli/fyta_cli/compare/refs/tags/v0.7.1...v0.7.2
-
-Changelog: https://github.com/dontinelli/fyta_cli/releases/tag/v0.7.2
+Changelog: https://github.com/matin/garth/releases/tag/0.5.3
 
 ## Things done
 
@@ -49,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/389613
-base-commit: 1ca896dbddf20e6d9204e96acfc6b90640cab786
+GitHub: https://github.com/NixOS/nixpkgs/pull/389614
+base-commit: 268a579707267c04858f3e12cdd4630f3a44b992

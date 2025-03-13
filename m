@@ -1,17 +1,30 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twingate: 2024.263.131851 -> 2025.29.139384
-Date: Thu, 13 Mar 2025 09:55:27 +0000
-Message-ID: <377730.rc1993160852@nixpkgs.nixlore.dev>
-In-Reply-To: <377730.patch.cdad6b8d09ad@nixpkgs.nixlore.dev>
-References: <377730@nixpkgs.nixlore.dev> <377730.patch.cdad6b8d09ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-workforce-635-nx625-series: fix GCC 14 build
+Date: Thu, 13 Mar 2025 10:01:13 +0000
+Message-ID: <378049.r2681252620@nixpkgs.nixlore.dev>
+In-Reply-To: <378049@nixpkgs.nixlore.dev>
+References: <378049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377730#discussion_r1993160852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378049#pullrequestreview-2681252620
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/twingate.nix b/nixos/modules/services/networking/twingate.nix
+Approved.
 
-Revert this change, please
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378049`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- epson-workforce-635-nx625-series
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.rtslib: fix build
-Date: Thu, 13 Mar 2025 19:56:29 +0000
-Message-ID: <388358.merged.1741895789@nixpkgs.nixlore.dev>
-In-Reply-To: <388358@nixpkgs.nixlore.dev>
-References: <388358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdl2-compat: add setup hook and minor fixes
+Date: Thu, 13 Mar 2025 20:12:02 +0000
+Message-ID: <388079.rc1994241292@nixpkgs.nixlore.dev>
+In-Reply-To: <388079.rc1986172999@nixpkgs.nixlore.dev>
+References: <388079@nixpkgs.nixlore.dev> <388079.rc1986172999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388358
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388079#discussion_r1994241292
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 741d589099ce81c73a750071a7f110ba9a4ef3dc.
+> diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
+> @@ -30,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    nativeBuildInputs = [
+>      cmake
+> -    ninja
+
+Reverted

@@ -1,15 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ethercalc: configure ethercalc to use the state directory
-Date: Thu, 13 Mar 2025 19:23:14 +0000
-Message-ID: <389571.closed.1741893794@nixpkgs.nixlore.dev>
-In-Reply-To: <389571@nixpkgs.nixlore.dev>
-References: <389571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk21: 21.0.5+11 -> 21.0.6+7
+Date: Thu, 13 Mar 2025 19:23:33 +0000
+Message-ID: <389576.c2722468647@nixpkgs.nixlore.dev>
+In-Reply-To: <389576@nixpkgs.nixlore.dev>
+References: <389576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389571
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389576#issuecomment-2722468647
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+nixpkgs-review in progress, it will automatically upload as a comment.

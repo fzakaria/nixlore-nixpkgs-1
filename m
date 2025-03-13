@@ -1,15 +1,33 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.9.1 -> 0.10.1
-Date: Thu, 13 Mar 2025 19:49:59 +0000
-Message-ID: <388231.c2722526455@nixpkgs.nixlore.dev>
-In-Reply-To: <388231@nixpkgs.nixlore.dev>
-References: <388231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soundalike: init at 0.1.2
+Date: Thu, 13 Mar 2025 19:51:47 +0000
+Message-ID: <388332.rc1994215716@nixpkgs.nixlore.dev>
+In-Reply-To: <388332.rc1994066963@nixpkgs.nixlore.dev>
+References: <388332@nixpkgs.nixlore.dev> <388332.rc1994066963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388231#issuecomment-2722526455
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388332#discussion_r1994215716
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is available on unstable! And it works with the newest features 😄
+> diff --git a/pkgs/by-name/so/soundalike/package.nix b/pkgs/by-name/so/soundalike/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  vendorHash = "sha256-7hRezOBcjB2wsx/SwV519wg3Azh+0kHMcAoc9aYPM3A=";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ chromaprint ];
+> +
+> +  doCheck = true;
+> +  checkFlags = [
+> +    "-skip=TestMain_Scan|TestMain_Compare"
+
+Why not provide in PATH?
+
+This might do it:
+
+```
+  preCheck = ''export PATH="$GOPATH/bin:$PATH"'';
+```

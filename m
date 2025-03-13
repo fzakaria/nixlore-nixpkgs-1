@@ -1,32 +1,36 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] signal-desktop: 7.44.0 -> 7.46.0
-Date: Thu, 13 Mar 2025 13:28:08 +0000
-Message-ID: <389507.patch.2519ea3470af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] signal-desktop(darwin): 7.44.0 -> 7.46.0
+Date: Thu, 13 Mar 2025 13:28:09 +0000
+Message-ID: <389507.patch.bfd299adcf4d@nixpkgs.nixlore.dev>
 In-Reply-To: <389507@nixpkgs.nixlore.dev>
 References: <389507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389507/commits/2519ea3470aff76c08bfbec8049a57ae33a3ce71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389507/commits/bfd299adcf4d3abd27952d0446f9a4a033e90733
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/signal-desktop/signal-desktop.nix | 4 ++--
+ pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop.nix b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
-index 2cf676c6fcb8..e4d12ceed09a 100644
---- a/pkgs/by-name/si/signal-desktop/signal-desktop.nix
-+++ b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
+diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix b/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
+index c32203c89ea4..a947ba0bdc12 100644
+--- a/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
++++ b/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
+@@ -6,11 +6,11 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
    pname = "signal-desktop";
-   dir = "Signal";
 -  version = "7.44.0";
 +  version = "7.46.0";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-x7JK2HiaEXplBqJnrbgq7XkrdVGt+gGu4tlv6lNZ1Ok=";
-+  hash = "sha256-HbmyivfhvZfXdtcL/Cjzl4v0Ck/fJCD517iTjIeidgc=";
- }
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/signal-desktop-mac-universal-${finalAttrs.version}.dmg";
+-    hash = "sha256-SQWQDVxHPAf4tVorIcqTWfZVYRF3wgwfHWG8VhZubyA=";
++    hash = "sha256-3ELg9mEa/CZd4ih42/Zo2phEkCekzUortKrxloBKhXc=";
+   };
+   sourceRoot = ".";
+ 

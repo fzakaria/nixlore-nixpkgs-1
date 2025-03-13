@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gfauredev" <gfauredev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-judge: 1.9.0 -> 1.9.2
-Date: Thu, 13 Mar 2025 08:02:53 +0000
-Message-ID: <389449.patch.d9633480cf68@nixpkgs.nixlore.dev>
-In-Reply-To: <389449@nixpkgs.nixlore.dev>
-References: <389449@nixpkgs.nixlore.dev>
+Subject: Package request: Wox Launcher
+Date: Thu, 13 Mar 2025 08:03:04 +0000
+Message-ID: <389450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389449/commits/d9633480cf681fda0e8a298233d83dccc8206540
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389450
+X-GitHub-Login: gfauredev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-judge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/go/go-judge/package.nix b/pkgs/by-name/go/go-judge/package.nix
-index 3e1091a0ac84..9b6a4cc299ba 100644
---- a/pkgs/by-name/go/go-judge/package.nix
-+++ b/pkgs/by-name/go/go-judge/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "go-judge";
--  version = "1.9.0";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "criyle";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Dq3gs5iDpunI4NKuIJL3132jrJpyeuqnD/Z+WKTBLHg=";
-+    hash = "sha256-4KBMDqHw8EJGSDK9+jCZvaxkQymhw4RRGByrFngiIug=";
-   };
- 
--  vendorHash = "sha256-phX5H1ImnBhcWWFnzoIsf/xgxw4HtTKFBvjtymKS7O0=";
-+  vendorHash = "sha256-FnX3u6DLB9qPE4+Hy/+00mD4U/6Pa+CsZoEroi7cNO0=";
- 
-   tags = [
-     "nomsgpack"
+A user-friendly general launcher for apps, folders, files, searches…
+
+Alternative to [Alfred](https://www.alfredapp.com/) and [Launchy](http://www.launchy.net/).
+
+### Upstream homepage
+
+https://wox-launcher.github.io/Wox
+
+### Source URL
+
+https://github.com/Wox-launcher/Wox
+
+### License
+
+GPL-3.0
+
+### Platforms
+
+x86_64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+The launcher has [plugins](https://wox-launcher.github.io/Wox/#/plugin_store), perhaps they should be separately packaged under something like `woxPlugins`.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/389450

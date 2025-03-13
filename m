@@ -1,30 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2025-03-13
-Date: Thu, 13 Mar 2025 18:12:16 +0000
-Message-ID: <389579@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python313Packages.lz4: 4.4.1 -> 4.4.3
+Date: Thu, 13 Mar 2025 18:12:17 +0000
+Message-ID: <389579.patch.bf660617308e@nixpkgs.nixlore.dev>
+In-Reply-To: <389579@nixpkgs.nixlore.dev>
+References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/bf660617308eafa7ddac54300edff7deaa4af121
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/386822
-- next staging-next: #395862
-##### Important breakages
-_nothing notable so far_
-
+https://github.com/python-lz4/python-lz4/releases/tag/v4.4.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/389579
-base-commit: 89bf2a143a865589d0faef0d43767ead4a771189
+ pkgs/development/python-modules/lz4/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lz4/default.nix b/pkgs/development/python-modules/lz4/default.nix
+index 3e3a0438a60b..048cc8e163f7 100644
+--- a/pkgs/development/python-modules/lz4/default.nix
++++ b/pkgs/development/python-modules/lz4/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "lz4";
+-  version = "4.4.1";
++  version = "4.4.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.5";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "python-lz4";
+     repo = "python-lz4";
+     tag = "v${version}";
+-    hash = "sha256-dqu1sRqvtb1eyjxrCFu1vom9//qDGhgCMnPhKnIktjw=";
++    hash = "sha256-Jnmi2eyTGbPuqw0llQ5xpUWlj+8QvRHMwkak/GsypU0=";
+   };
+ 
+   postPatch = ''

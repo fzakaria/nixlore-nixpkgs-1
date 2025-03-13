@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-language-server: init at 0.3.5
-Date: Thu, 13 Mar 2025 11:17:08 +0000
-Message-ID: <389483.c2720895851@nixpkgs.nixlore.dev>
-In-Reply-To: <389483@nixpkgs.nixlore.dev>
-References: <389483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update factorio to 2.0.39 (stable) / 2.0.40 (experimental)
+Date: Thu, 13 Mar 2025 11:23:17 +0000
+Message-ID: <389365.c2720911833@nixpkgs.nixlore.dev>
+In-Reply-To: <389365@nixpkgs.nixlore.dev>
+References: <389365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389483#issuecomment-2720895851
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389365#issuecomment-2720911833
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 389483`
+Command: `nixpkgs-review pr 389365`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 8 packages built:
 
-- systemd-language-server
-- systemd-language-server.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- systemd-language-server
-- systemd-language-server.dist
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- systemd-language-server
-- systemd-language-server.dist
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- systemd-language-server
-- systemd-language-server.dist
+- factorio
+- factorio-demo
+- factorio-demo-experimental
+- factorio-experimental
+- factorio-headless
+- factorio-headless-experimental
+- factorio-space-age
+- factorio-space-age-experimental

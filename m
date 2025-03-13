@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] phpExtensions.mongodb: 1.20.1 -> 1.21.0
-Date: Thu, 13 Mar 2025 03:20:13 +0000
-Message-ID: <389421.patch.a854f68a9983@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nixos/doc: fixup startx chapter
+Date: Thu, 13 Mar 2025 03:20:14 +0000
+Message-ID: <389421.patch.3aa1a0695cf2@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/a854f68a99832527a1f6b56c30548b2fc704445a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/3aa1a0695cf240a12a63ed1b6ea5d3493eeeb320
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/configuration/x-windows.chapter.md | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index 35b722e03fac..0f44ca36c387 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+index 7adf321f2b06..da8f59d140e0 100644
+--- a/nixos/doc/manual/configuration/x-windows.chapter.md
++++ b/nixos/doc/manual/configuration/x-windows.chapter.md
+@@ -117,7 +117,7 @@ using lightdm for a user `alice`:
+ ## Running X without a display manager  {#sec-x11-startx}
  
- buildPecl rec {
-   pname = "mongodb";
--  version = "1.20.1";
-+  version = "1.21.0";
+ It is possible to avoid a display manager entirely and starting the X server
+-manually from a virtual terminal. Add to your configuration
++manually from a virtual terminal. Add to your configuration:
+ ```nix
+ {
+   services.xserver.displayManager.startx = {
+@@ -130,7 +130,9 @@ then you can start the X server with the `startx` command.
  
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-php-driver";
-     rev = version;
--    hash = "sha256-lldANJ4J1DrV6o9cwEmUPdbVx6edDp9GdyxdwRIS6Bs=";
-+    hash = "sha256-BMa0JOhk3jMiuhKX9AcGC2cpL1K0mocOs5wH8F43F0U=";
-     fetchSubmodules = true;
-   };
+ The second option will generate a base `xinitrc` script that will run your
+ window manager and set up the systemd user session.
+-You can extend the script using the [extraCommands](#opt-services.xserver.displayManager.startx.extraCommands) for example:
++You can extend the script using the
++[extraCommands](#opt-services.xserver.displayManager.startx.extraCommands)
++option, for example:
+ ```nix
+ {
+   services.xserver.displayManager.startx = {
+@@ -146,7 +148,7 @@ You can extend the script using the [extraCommands](#opt-services.xserver.displa
+ or, alternatively, you can write your own from scratch in `~/.xinitrc`.
  
+ In this case, remember you're responsible for starting the window manager, for
+-example
++example:
+ ```shell
+ sxhkd &
+ bspwm &

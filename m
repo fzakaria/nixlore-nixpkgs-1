@@ -1,38 +1,54 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.buildLua: fix `runtime-dependencies` option
-Date: Thu, 13 Mar 2025 10:18:37 +0000
-Message-ID: <389475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.buildLua: fix `runtime-dependencies` option
+Date: Thu, 13 Mar 2025 10:18:38 +0000
+Message-ID: <389475.patch.8b08a56f0e94@nixpkgs.nixlore.dev>
+In-Reply-To: <389475@nixpkgs.nixlore.dev>
+References: <389475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389475/commits/8b08a56f0e940fe45dcef4f8b36871ca26167cad
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix bugs introduced by e2596ac22d4211b3c070f9e518d7b4dc087edc9b in `mpvScripts.buildLua`:
-- type error noticed by @FliegendeWurst;
-- logic error in the interaction between `passthru.extraWrapperArgs` and `runtime-dependencies`.
-
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/mpv/scripts/buildLua.nix            | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389475
-base-commit: 74b648bf5c7997f371847e8755d586b03d72ec68
+diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
+index 822950ffc9b7..3844a49bcc2d 100644
+--- a/pkgs/applications/video/mpv/scripts/buildLua.nix
++++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
+@@ -76,20 +76,17 @@ lib.makeOverridable (
+           runHook postInstall
+         '';
+ 
+-        passthru =
+-          {
+-            inherit scriptName;
+-          }
+-          // lib.optionalAttrs (runtime-dependencies != [ ]) {
+-            extraWrapperArgs =
+-              [
+-                "--prefix"
+-                "PATH"
+-                ":"
+-              ]
+-              ++ (map lib.makeBinPath runtime-dependencies)
+-              ++ args.passthru.extraWrapperArgs or [ ];
+-          };
++        passthru = {
++          inherit scriptName;
++          extraWrapperArgs =
++            lib.optionals (runtime-dependencies != [ ]) [
++              "--prefix"
++              "PATH"
++              ":"
++              (lib.makeBinPath runtime-dependencies)
++            ] ++ args.passthru.extraWrapperArgs or [ ];
++        };
++
+         meta =
+           {
+             platforms = lib.platforms.all;

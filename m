@@ -1,34 +1,19 @@
-From: "Florian Agbuya" <fa@m-labs.ph>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/flarum: restart on package update
-Date: Thu, 13 Mar 2025 08:18:05 +0000
-Message-ID: <389453.patch.8125e281fd09@nixpkgs.nixlore.dev>
-In-Reply-To: <389453@nixpkgs.nixlore.dev>
-References: <389453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-findutils: init at 0.7.0
+Date: Thu, 13 Mar 2025 08:18:19 +0000
+Message-ID: <389352.r2680917844@nixpkgs.nixlore.dev>
+In-Reply-To: <389352@nixpkgs.nixlore.dev>
+References: <389352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389453/commits/8125e281fd095e1d3c7448683ad2de6fc5c1dbd6
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389352#pullrequestreview-2680917844
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensures the Flarum service automatically restarts when its package is updated, preventing stale instances from running after upgrades.
----
- nixos/modules/services/web-apps/flarum.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
-index c60416970a27..ace42173cb56 100644
---- a/nixos/modules/services/web-apps/flarum.nix
-+++ b/nixos/modules/services/web-apps/flarum.nix
-@@ -196,6 +196,10 @@ in
-       }
-     ];
- 
-+    systemd.services."phpfpm-flarum" = {
-+      restartTriggers = [ cfg.package ];
-+    };
-+
-     systemd.services.flarum-install = {
-       description = "Flarum installation";
-       requiredBy = [ "phpfpm-flarum.service" ];
+Tested on x86_64-linux
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

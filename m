@@ -1,46 +1,126 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Sophie Taylor" <sophie@spacekitteh.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.bind: run named-checkconf on config file
-Date: Thu, 13 Mar 2025 00:47:20 +0000
-Message-ID: <389403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.bind: run named-checkconf on config file
+Date: Thu, 13 Mar 2025 00:47:21 +0000
+Message-ID: <389403.patch.262885a541d7@nixpkgs.nixlore.dev>
+In-Reply-To: <389403@nixpkgs.nixlore.dev>
+References: <389403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389403/commits/262885a541d702c9c4e23b1a463f1c366e01be16
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Runs `named-checkconf` on the generated configuration file.
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/bind.nix | 96 +++++++++++-----------
+ 1 file changed, 49 insertions(+), 47 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389403
-base-commit: f15b0251c0522e2f3232f3b58dc9bfbc1e4e568b
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index 39829eaa77ef..9815152a3790 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -49,54 +49,56 @@ let
+     };
+   };
+ 
+-  confFile = pkgs.writeText "named.conf"
+-    ''
+-      include "/etc/bind/rndc.key";
+-      controls {
+-        inet 127.0.0.1 allow {localhost;} keys {"rndc-key";};
+-      };
+-
+-      acl cachenetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.cacheNetworks} };
+-      acl badnetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.blockedNetworks} };
+-
+-      options {
+-        listen-on { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOn} };
+-        listen-on-v6 { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOnIpv6} };
+-        allow-query-cache { cachenetworks; };
+-        blackhole { badnetworks; };
+-        forward ${cfg.forward};
+-        forwarders { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.forwarders} };
+-        directory "${cfg.directory}";
+-        pid-file "/run/named/named.pid";
+-        ${cfg.extraOptions}
+-      };
++  confFile = pkgs.writeTextFile { 
++      name = "named.conf";
++      checkPhase = ''${bindPkg}/bin/named-checkconf -z $target'';
++      text = ''
++        include "/etc/bind/rndc.key";
++        controls {
++          inet 127.0.0.1 allow {localhost;} keys {"rndc-key";};
++        };
+ 
+-      ${cfg.extraConfig}
+-
+-      ${ lib.concatMapStrings
+-          ({ name, file, master ? true, slaves ? [], masters ? [], allowQuery ? [], extraConfig ? "" }:
+-            ''
+-              zone "${name}" {
+-                type ${if master then "master" else "slave"};
+-                file "${file}";
+-                ${ if master then
+-                   ''
+-                     allow-transfer {
+-                       ${lib.concatMapStrings (ip: "${ip};\n") slaves}
+-                     };
+-                   ''
+-                   else
+-                   ''
+-                     masters {
+-                       ${lib.concatMapStrings (ip: "${ip};\n") masters}
+-                     };
+-                   ''
+-                }
+-                allow-query { ${lib.concatMapStrings (ip: "${ip}; ") allowQuery}};
+-                ${extraConfig}
+-              };
+-            '')
+-          (lib.attrValues cfg.zones) }
++        acl cachenetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.cacheNetworks} };
++        acl badnetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.blockedNetworks} };
++  
++        options {
++          listen-on { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOn} };
++          listen-on-v6 { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOnIpv6} };
++          allow-query-cache { cachenetworks; };
++          blackhole { badnetworks; };
++          forward ${cfg.forward};
++          forwarders { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.forwarders} };
++          directory "${cfg.directory}";
++          pid-file "/run/named/named.pid";
++          ${cfg.extraOptions}
++        };
++  
++        ${cfg.extraConfig}
++  
++        ${ lib.concatMapStrings
++            ({ name, file, master ? true, slaves ? [], masters ? [], allowQuery ? [], extraConfig ? "" }:
++              ''
++                zone "${name}" {
++                  type ${if master then "master" else "slave"};
++                  file "${file}";
++                  ${ if master then
++                     ''
++                       allow-transfer {
++                         ${lib.concatMapStrings (ip: "${ip};\n") slaves}
++                       };
++                     ''
++                     else
++                     ''
++                       masters {
++                         ${lib.concatMapStrings (ip: "${ip};\n") masters}
++                       };
++                     ''
++                  }
++                  allow-query { ${lib.concatMapStrings (ip: "${ip}; ") allowQuery}};
++                  ${extraConfig}
++                };
++              '')
++            (lib.attrValues cfg.zones) }
+     '';
+ 
+ in

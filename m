@@ -1,27 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "gcleroux" <gcleroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] slepc: init at 3.22.2
-Date: Thu, 13 Mar 2025 23:31:28 +0000
-Message-ID: <389678.rc1994428738@nixpkgs.nixlore.dev>
-In-Reply-To: <389678.rc1994427420@nixpkgs.nixlore.dev>
-References: <389678@nixpkgs.nixlore.dev> <389678.rc1994427420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazecor: 1.6.4 -> 1.6.5
+Date: Thu, 13 Mar 2025 23:40:00 +0000
+Message-ID: <389593.r2683595012@nixpkgs.nixlore.dev>
+In-Reply-To: <389593@nixpkgs.nixlore.dev>
+References: <389593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678#discussion_r1994428738
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389593#pullrequestreview-2683595012
+X-GitHub-Login: gcleroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slepc/package.nix b/pkgs/by-name/sl/slepc/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  nativeInstallCheckInputs = [
-> +    mpiCheckPhaseHook
-> +  ] ++ lib.optional pythonSupport python3Packages.pythonImportsCheckHook;
-> +
-> +  doInstallCheck = true;
-> +
-> +  preInstallCheck = ''
-> +    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$out/lib
+Approved.
 
-I forgot to delete it. sorrry.
+Reviewed-by: gcleroux <gcleroux@users.noreply.github.com>

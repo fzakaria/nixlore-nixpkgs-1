@@ -1,47 +1,49 @@
-From: "Charlie Egan" <charlieegan3@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/navidrome: Add environmentFile config option
-Date: Thu, 13 Mar 2025 10:03:17 +0000
-Message-ID: <389471.patch.20c9782e2fc4@nixpkgs.nixlore.dev>
-In-Reply-To: <389471@nixpkgs.nixlore.dev>
-References: <389471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.tensorboard: 2.18.0 -> 2.19.0
+Date: Thu, 13 Mar 2025 10:07:37 +0000
+Message-ID: <389472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389471/commits/20c9782e2fc4f0b24b6c1b364eb46cbfe9ebc160
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389472
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is intended to be used to set secret environment variables for
-navidrome, such as ListenBrainz/LastFM API keys.
+## Things done
 
-Signed-off-by: Charlie Egan <charlieegan3@users.noreply.github.com>
+Changelog: https://github.com/tensorflow/tensorboard/releases/tag/2.19.0
+
+cc @abbradar
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/audio/navidrome.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
-index 41d3da158bca..c3540196c7a3 100644
---- a/nixos/modules/services/audio/navidrome.nix
-+++ b/nixos/modules/services/audio/navidrome.nix
-@@ -77,6 +77,12 @@ in
-         default = false;
-         description = "Whether to open the TCP port in the firewall";
-       };
-+
-+      environmentFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-+        default = null;
-+        description = "Environment file, used to set any secret ND_* environment variables.";
-+      };
-     };
-   };
- 
-@@ -105,6 +111,7 @@ in
-             ExecStart = ''
-               ${getExe cfg.package} --configfile ${settingsFormat.generate "navidrome.json" cfg.settings}
-             '';
-+            EnvironmentFile = lib.mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
-             User = cfg.user;
-             Group = cfg.group;
-             StateDirectory = "navidrome";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389472
+base-commit: 298793e609a4197cbbd0e6231aeca0672023e801

@@ -1,45 +1,48 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvmm: 0-unstable-2024-10-19 -> 0-unstable-2025-03-13
-Date: Thu, 13 Mar 2025 16:35:09 +0000
-Message-ID: <389546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvmm: 0-unstable-2024-10-19 -> 0-unstable-2025-03-13
+Date: Thu, 13 Mar 2025 16:35:10 +0000
+Message-ID: <389546.patch.e12058c533e9@nixpkgs.nixlore.dev>
+In-Reply-To: <389546@nixpkgs.nixlore.dev>
+References: <389546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389546/commits/e12058c533e905d899254b09f4b9bad7842317f4
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openvmm/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389546
-base-commit: a33afb9b3f7d5106874c3d1913dca835ace9d566
+diff --git a/pkgs/by-name/op/openvmm/package.nix b/pkgs/by-name/op/openvmm/package.nix
+index 2f63584b0f1c..3cc2e402a036 100644
+--- a/pkgs/by-name/op/openvmm/package.nix
++++ b/pkgs/by-name/op/openvmm/package.nix
+@@ -9,13 +9,13 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "openvmm";
+-  version = "0-unstable-2024-10-19";
++  version = "0-unstable-2025-03-13";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "openvmm";
+-    rev = "2e5acb8ab89b75d6ff59d537e9f21445d830386d";
+-    hash = "sha256-Fi5hDFV2SfpqJjXSc7YwlNDnoL5TTgiqmFMt+ls2Uu4=";
++    rev = "047fde8a2b3eec17a46203fbc54ce7f3aa9b4dfd";
++    hash = "sha256-w6MxJVm5/ABU04MZUCSjzHVZLXQIsOVCIJZkHOfxQC0=";
+   };
+ 
+   separateDebugInfo = true;
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage {
+     openssl
+   ];
+ 
+-  cargoHash = "sha256-6ciIbLc/L54Rhhf/IOnv63vUlqoXPi087taw6MY80HA=";
++  cargoHash = "sha256-u0E09yFssd71wUS1BD766ztDImauu90T/jIWOb2v0mE=";
+   useFetchCargoVendor = true;
+ 
+   meta = with lib; {

@@ -1,42 +1,144 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/90] kanidm_1_4: mark EOL
-Date: Thu, 13 Mar 2025 03:11:12 +0000
-Message-ID: <389419.patch.9444026eb289@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/90] tailscale: fix darwin build
+Date: Thu, 13 Mar 2025 03:11:13 +0000
+Message-ID: <389419.patch.37ed8c671f5b@nixpkgs.nixlore.dev>
 In-Reply-To: <389419@nixpkgs.nixlore.dev>
 References: <389419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/9444026eb289ecac3c463b358bdcec89d1274110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/37ed8c671f5b428f0b7f4d6ca7e73dc943a3487d
 X-GitHub-Login: 0xTheFr34k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e327fbca45ce29410df3a87fb1a15512307fcdd)
+Fixes #387340
 ---
- pkgs/by-name/ka/kanidm/1_4.nix | 1 +
- pkgs/top-level/release.nix     | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/by-name/ta/tailscale/package.nix | 89 +++++++++++++++++----------
+ 1 file changed, 55 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/by-name/ka/kanidm/1_4.nix b/pkgs/by-name/ka/kanidm/1_4.nix
-index a87b8eb4f11e..da046ce65626 100644
---- a/pkgs/by-name/ka/kanidm/1_4.nix
-+++ b/pkgs/by-name/ka/kanidm/1_4.nix
-@@ -3,4 +3,5 @@ import ./generic.nix {
-   hash = "sha256-pjJyq52wO5p34LN2Jmt0npgWBDcWin8gIX4skZ7Ff8E=";
-   cargoHash = "sha256-33HRoH/vWPe/wOZJtQLWV9eBocbj0iR/XUu4zMehu8M=";
-   patchDir = ./patches/1_4;
-+  unsupported = true;
- }
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 252789e63392..938bb47cf890 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -37,6 +37,7 @@
-       permittedInsecurePackages = [
-         "olm-3.2.16" # see PR #347899
-         "kanidm_1_3-1.3.3"
-+        "kanidm_1_4-1.4.6"
-       ];
-     };
+diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
+index 7a388ee19e9a..bf36b06e180a 100644
+--- a/pkgs/by-name/ta/tailscale/package.nix
++++ b/pkgs/by-name/ta/tailscale/package.nix
+@@ -12,11 +12,12 @@
+   getent,
+   iproute2,
+   iptables,
+-  lsof,
+   shadow,
+   procps,
+   # runtime tooling - darwin
+   lsof,
++  # check phase tooling - darwin
++  unixtools,
+ 
+   nixosTests,
+   tailscale-nginx-auth,
+@@ -57,6 +58,10 @@ buildGoModule {
+     installShellFiles
+   ];
+ 
++  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    unixtools.netstat
++  ];
++
+   CGO_ENABLED = 0;
+ 
+   subPackages = [
+@@ -87,6 +92,10 @@ buildGoModule {
+     rm -rf ./tool
+   '';
+ 
++  # Tests start http servers which need to bind to local addresses:
++  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
++  __darwinAllowLocalNetworking = true;
++
+   preCheck = ''
+     # feed in all tests for testing
+     # subPackages above limits what is built to just what we
+@@ -99,39 +108,51 @@ buildGoModule {
+ 
+   checkFlags =
+     let
+-      skippedTests = [
+-        # dislikes vendoring
+-        "TestPackageDocs" # .
+-        # tries to start tailscaled
+-        "TestContainerBoot" # cmd/containerboot
+-
+-        # just part of a tool which generates yaml for k8s CRDs
+-        # requires helm
+-        "Test_generate" # cmd/k8s-operator/generate
+-        # self reported potentially flakey test
+-        "TestConnMemoryOverhead" # control/controlbase
+-
+-        # interacts with `/proc/net/route` and need a default route
+-        "TestDefaultRouteInterface" # net/netmon
+-        "TestRouteLinuxNetlink" # net/netmon
+-        "TestGetRouteTable" # net/routetable
+-
+-        # remote udp call to 8.8.8.8
+-        "TestDefaultInterfacePortable" # net/netutil
+-
+-        # launches an ssh server which works when provided openssh
+-        # also requires executing commands but nixbld user has /noshell
+-        "TestSSH" # ssh/tailssh
+-        # wants users alice & ubuntu
+-        "TestMultipleRecorders" # ssh/tailssh
+-        "TestSSHAuthFlow" # ssh/tailssh
+-        "TestSSHRecordingCancelsSessionsOnUploadFailure" # ssh/tailssh
+-        "TestSSHRecordingNonInteractive" # ssh/tailssh
+-
+-        # test for a dev util which helps to fork golang.org/x/crypto/acme
+-        # not necessary and fails to match
+-        "TestSyncedToUpstream" # tempfork/acme
+-      ];
++      skippedTests =
++        [
++          # dislikes vendoring
++          "TestPackageDocs" # .
++          # tries to start tailscaled
++          "TestContainerBoot" # cmd/containerboot
++
++          # just part of a tool which generates yaml for k8s CRDs
++          # requires helm
++          "Test_generate" # cmd/k8s-operator/generate
++          # self reported potentially flakey test
++          "TestConnMemoryOverhead" # control/controlbase
++
++          # interacts with `/proc/net/route` and need a default route
++          "TestDefaultRouteInterface" # net/netmon
++          "TestRouteLinuxNetlink" # net/netmon
++          "TestGetRouteTable" # net/routetable
++
++          # remote udp call to 8.8.8.8
++          "TestDefaultInterfacePortable" # net/netutil
++
++          # launches an ssh server which works when provided openssh
++          # also requires executing commands but nixbld user has /noshell
++          "TestSSH" # ssh/tailssh
++          # wants users alice & ubuntu
++          "TestMultipleRecorders" # ssh/tailssh
++          "TestSSHAuthFlow" # ssh/tailssh
++          "TestSSHRecordingCancelsSessionsOnUploadFailure" # ssh/tailssh
++          "TestSSHRecordingNonInteractive" # ssh/tailssh
++
++          # test for a dev util which helps to fork golang.org/x/crypto/acme
++          # not necessary and fails to match
++          "TestSyncedToUpstream" # tempfork/acme
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          # syscall default route interface en0 differs from netstat
++          "TestLikelyHomeRouterIPSyscallExec" # net/netmon
++
++          # Even with __darwinAllowLocalNetworking this doesn't work.
++          # panic: write udp [::]:59507->127.0.0.1:50830: sendto: operation not permitted
++          "TestUDP" # net/socks5
++
++          # portlist_test.go:81: didn't find ephemeral port in p2 53643
++          "TestPoller" # portlist
++        ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
  

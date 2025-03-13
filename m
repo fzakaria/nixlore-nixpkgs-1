@@ -1,38 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] podman: 5.4.0 -> 5.4.1
-Date: Thu, 13 Mar 2025 03:20:06 +0000
-Message-ID: <389421.patch.c0addeb98d62@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] go-ethereum: 1.15.3 -> 1.15.5
+Date: Thu, 13 Mar 2025 03:20:07 +0000
+Message-ID: <389421.patch.0ca5190a2973@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/c0addeb98d62d1de1f58c8d6cac6a93659ffd6f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/0ca5190a2973ed37f0f153e7c687a863efaf0fa3
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/podman/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/go-ethereum/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index f21b7ff4b861..2ef03c82f7ba 100644
---- a/pkgs/by-name/po/podman/package.nix
-+++ b/pkgs/by-name/po/podman/package.nix
-@@ -75,13 +75,13 @@ let
+diff --git a/pkgs/by-name/go/go-ethereum/package.nix b/pkgs/by-name/go/go-ethereum/package.nix
+index f3cba110e3b6..9d893b8d53c6 100644
+--- a/pkgs/by-name/go/go-ethereum/package.nix
++++ b/pkgs/by-name/go/go-ethereum/package.nix
+@@ -18,17 +18,17 @@ let
  in
  buildGoModule rec {
-   pname = "podman";
--  version = "5.4.0";
-+  version = "5.4.1";
+   pname = "go-ethereum";
+-  version = "1.15.3";
++  version = "1.15.5";
  
    src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
+     owner = "ethereum";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-iEO4njjNByLkhXFLgZ8tO8M8RkwT+Lb0zyfedQDHcNc=";
-+    hash = "sha256-RirMBb45KeBLdBJrRa86WxI4FiXdBar+RnVQ2ezEEYc=";
+-    hash = "sha256-G1xnIF9cF8xrEam/N3Y65odJS0yAf2F0vhtAwHQSfsQ=";
++    hash = "sha256-kOgsjvkEi5acv53qnbyxMrPIXkz08SqjIO0A/mj/y90=";
    };
  
-   patches = [
+   proxyVendor = true;
+-  vendorHash = "sha256-psICCT8FNye/i76RDcCAr+mCt27qzO/qzG+PBjvbs88=";
++  vendorHash = "sha256-byp1FzB4cSk9TayjaamsVfgzX0H531kzSXVHxDgWTes=";
+ 
+   doCheck = false;
+ 

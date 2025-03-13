@@ -1,49 +1,74 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "Ivy Fan-Chiang" <dev@ivyfanchiang.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.yara-x: init at 0.13.0
-Date: Thu, 13 Mar 2025 04:48:15 +0000
-Message-ID: <389432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.yara-x: init at 0.13.0
+Date: Thu, 13 Mar 2025 04:48:16 +0000
+Message-ID: <389432.patch.fbfcaf8c6d1c@nixpkgs.nixlore.dev>
+In-Reply-To: <389432@nixpkgs.nixlore.dev>
+References: <389432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389432/commits/fbfcaf8c6d1ca5c8c98c795f6439afd5c214252b
 X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provides a Python API for the YARA-X malware research pattern matching tool.  A package for YARA-X exists in nixpkgs, but the Python API is not packaged.
-
-See https://virustotal.github.io/yara-x/docs/api/python/ for information
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/yara-x/default.nix         | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yara-x/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389432
-base-commit: b1f2198021490b51fb92b8b09db97b9ba2a7b4ce
+diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
+new file mode 100644
+index 000000000000..ce7b079d00f2
+--- /dev/null
++++ b/pkgs/development/python-modules/yara-x/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  rustPlatform,
++  fetchFromGitHub,
++  pythonOlder,
++  pytestCheckHook,
++  yara-x,
++}:
++buildPythonPackage rec {
++  pname = "yara-x";
++  version = "0.13.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "VirusTotal";
++    repo = "yara-x";
++    tag = "v${version}";
++    hash = "sha256-ZSJHvpRZO6Tbw7Ct4oD6QmuV4mJ4RGW5gnT6PTX+nC8=";
++  };
++
++  buildAndTestSubdir = "py";
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit pname src version;
++    hash = "sha256-8s8IUblGJGob/y8x8BoPcXJe83zRmqIZHMxs0iQD7R0=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  buildInputs = [ yara-x ];
++
++  pythonImportsCheck = [ "yara_x" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    description = "The official Python library for YARA-X";
++    homepage = "https://github.com/VirusTotal/yara-x/tree/main/py";
++    changelog = "https://github.com/VirusTotal/yara-x/tree/v${version}/py";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ ivyfanchiang ];
++  };
++}

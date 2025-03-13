@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epson-workforce-635-nx625-series: fix GCC 14 build
-Date: Thu, 13 Mar 2025 10:01:42 +0000
-Message-ID: <378049.merged.1741860102@nixpkgs.nixlore.dev>
-In-Reply-To: <378049@nixpkgs.nixlore.dev>
-References: <378049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-hall: fix cross build
+Date: Thu, 13 Mar 2025 20:01:42 +0000
+Message-ID: <377762.merged.1741896102@nixpkgs.nixlore.dev>
+In-Reply-To: <377762@nixpkgs.nixlore.dev>
+References: <377762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378049
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377762
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b4960c70798ca4aeb620e09d97ef6c611e0fca7.
+Merged into master as 6c3a72a71553ea6d841c29a0480418dca9b21908.

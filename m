@@ -1,39 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] spirv-tools: 1.4.304.0 -> 1.4.309.0
-Date: Thu, 13 Mar 2025 17:56:16 +0000
-Message-ID: <389572.patch.d3538c6deda9@nixpkgs.nixlore.dev>
-In-Reply-To: <389572@nixpkgs.nixlore.dev>
-References: <389572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.35 -> 0.2.39
+Date: Thu, 13 Mar 2025 17:58:48 +0000
+Message-ID: <389569.c2722259374@nixpkgs.nixlore.dev>
+In-Reply-To: <389569@nixpkgs.nixlore.dev>
+References: <389569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389572/commits/d3538c6deda9826500991647b8f0745036ee1dde
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389569#issuecomment-2722259374
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/SPIRV-Tools/compare/vulkan-sdk-1.4.304.0...vulkan-sdk-1.4.309.0
----
- pkgs/by-name/sp/spirv-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
-index 6ebbbb6cbb09..8fd082b2843e 100644
---- a/pkgs/by-name/sp/spirv-tools/package.nix
-+++ b/pkgs/by-name/sp/spirv-tools/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spirv-tools";
--  version = "1.4.304.0";
-+  version = "1.4.309.0";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
-     rev = "vulkan-sdk-${version}";
--    hash = "sha256-alJ4X7qbTzsRTqRFdpjdsj0wERVb17czui2muEaKNyI=";
-+    hash = "sha256-2Wv0dxVQ8NvuDRTcsXkH1GKmuA6lsIuwTl0j6kbTefo=";
-   };
- 
-   # The cmake options are sufficient for turning on static building, but not
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389569`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code

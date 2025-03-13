@@ -1,54 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python313Packages.click-option-group: refactor
-Date: Thu, 13 Mar 2025 18:13:46 +0000
-Message-ID: <389579.patch.5562267baef7@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python313Packages.sanic: fix websockets 14.2 compat
+Date: Thu, 13 Mar 2025 18:13:47 +0000
+Message-ID: <389579.patch.07e527366622@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/5562267baef7d190be1cb6523917dd293e630fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/07e5273666223add8ca5a3231bce6075be183b31
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/click-option-group/default.nix      | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sanic/default.nix   |  3 +++
+ .../sanic/websockets-14.2-compat.patch              | 13 +++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sanic/websockets-14.2-compat.patch
 
-diff --git a/pkgs/development/python-modules/click-option-group/default.nix b/pkgs/development/python-modules/click-option-group/default.nix
-index 0acc8f69db31..5d51836c69ff 100644
---- a/pkgs/development/python-modules/click-option-group/default.nix
-+++ b/pkgs/development/python-modules/click-option-group/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+  setuptools,
-   click,
-   pytestCheckHook,
- }:
-@@ -10,17 +11,20 @@
- buildPythonPackage rec {
-   pname = "click-option-group";
-   version = "0.5.6";
--  format = "setuptools";
-+  pyproject = true;
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "click-contrib";
--    repo = pname;
-+    repo = "click-option-group";
-     tag = "v${version}";
-     hash = "sha256-uR5rIZPPT6pRk/jJEy2rZciOXrHWVWN6BfGroQ3znas=";
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index 0a9d5f4ccc9c..e2373ad00b69 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -39,6 +39,9 @@ buildPythonPackage rec {
+     hash = "sha256-17Nr0iNeZC1sHm0JETIufdMVqrhORts1WxCh8cukCKg=";
    };
  
--  propagatedBuildInputs = [ click ];
-+  build-system = [ setuptools ];
++  # https://github.com/sanic-org/sanic/issues/3031
++  patches = [ ./websockets-14.2-compat.patch ];
 +
-+  dependencies = [ click ];
+   build-system = [ setuptools ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+   dependencies = [
+diff --git a/pkgs/development/python-modules/sanic/websockets-14.2-compat.patch b/pkgs/development/python-modules/sanic/websockets-14.2-compat.patch
+new file mode 100644
+index 000000000000..9acf47757335
+--- /dev/null
++++ b/pkgs/development/python-modules/sanic/websockets-14.2-compat.patch
+@@ -0,0 +1,13 @@
++diff --git a/sanic/server/protocols/websocket_protocol.py b/sanic/server/protocols/websocket_protocol.py
++index beee1d26..5a3e70f2 100644
++--- a/sanic/server/protocols/websocket_protocol.py
+++++ b/sanic/server/protocols/websocket_protocol.py
++@@ -147,7 +147,7 @@ class WebSocketProtocol(HttpProtocol):
++                 "".join([f"{k}: {v}\r\n" for k, v in resp.headers.items()])
++             ).encode()
++             rbody += b"\r\n"
++-            if resp.body is not None:
+++            if resp.body:
++                 rbody += resp.body
++                 rbody += b"\r\n\r\n"
++             await super().send(rbody)

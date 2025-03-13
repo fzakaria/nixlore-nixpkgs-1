@@ -1,26 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: init at 0.10.9-unstable-2025-03-11
-Date: Thu, 13 Mar 2025 11:41:12 +0000
-Message-ID: <389363.c2720968699@nixpkgs.nixlore.dev>
-In-Reply-To: <389363@nixpkgs.nixlore.dev>
-References: <389363@nixpkgs.nixlore.dev>
+Subject: Re: `steam`: Steam doesn't work with gamemode
+Date: Thu, 13 Mar 2025 11:41:56 +0000
+Message-ID: <389142.c2720970466@nixpkgs.nixlore.dev>
+In-Reply-To: <389142@nixpkgs.nixlore.dev>
+References: <389142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389363#issuecomment-2720968699
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389142#issuecomment-2720970466
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389363`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- logseq
+I think there is some value for gamemode. I use it mostly for the 'special' functions like parking cores and disabling splitlock mitigation. It's just a nice 'standard' way to ensure the changes are made on a game launch.

@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-docviewer-app: 3.1.0 -> 3.1.1
-Date: Thu, 13 Mar 2025 19:54:25 +0000
-Message-ID: <387395.merged.1741895665@nixpkgs.nixlore.dev>
-In-Reply-To: <387395@nixpkgs.nixlore.dev>
-References: <387395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcompare: 4.4.6.27483 -> 4.4.7.28397
+Date: Thu, 13 Mar 2025 20:03:36 +0000
+Message-ID: <387421.merged.1741896216@nixpkgs.nixlore.dev>
+In-Reply-To: <387421@nixpkgs.nixlore.dev>
+References: <387421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387395
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387421
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7de2bc034297109017eff915cb194b3c6b22121f.
+Merged into master as 2ae8d6022bd6ca5fcff73389ff03b0ef662b11a1.

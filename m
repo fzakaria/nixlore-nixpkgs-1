@@ -1,29 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash: Make it possible to set alternative LS_COLORS
-Date: Thu, 13 Mar 2025 11:39:43 +0000
-Message-ID: <389316.rc1993340532@nixpkgs.nixlore.dev>
-In-Reply-To: <389316.patch.da526877b6fd@nixpkgs.nixlore.dev>
-References: <389316@nixpkgs.nixlore.dev> <389316.patch.da526877b6fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cobalt: move to by-name and modernize
+Date: Thu, 13 Mar 2025 11:40:28 +0000
+Message-ID: <389398.rc1993341757@nixpkgs.nixlore.dev>
+In-Reply-To: <389398.rc1992768214@nixpkgs.nixlore.dev>
+References: <389398@nixpkgs.nixlore.dev> <389398.rc1992768214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#discussion_r1993340532
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389398#discussion_r1993341757
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dircolors-solarized/package.nix b/pkgs/by-name/di/dircolors-solarized/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/by-name/co/cobalt/package.nix b/pkgs/by-name/co/cobalt/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "dircolors-solarized";
-> +  version = "52bfa164e4388ee232f6a9235f62e8482e1f1767";
+> +  };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "seebi";
-> +    repo = "dircolors-solarized";
-> +    rev = finalAttrs.version;
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-j2xmEoMV7lVhqj4lKWA3QdEDEGUpRlZc4ikZoDQJlB8=";
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = [ "--version" ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/cobalt";
 
-```suggestion
-    rev = "52bfa164e4388ee232f6a9235f62e8482e1f1767";
-```
+Why would anyone override pname? Let them deal with the versionCheckProgram if they do so.

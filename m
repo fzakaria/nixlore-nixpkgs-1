@@ -1,32 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash: Make it possible to set alternative LS_COLORS
-Date: Thu, 13 Mar 2025 11:43:30 +0000
-Message-ID: <389316.rc1993346216@nixpkgs.nixlore.dev>
-In-Reply-To: <389316.patch.da526877b6fd@nixpkgs.nixlore.dev>
-References: <389316@nixpkgs.nixlore.dev> <389316.patch.da526877b6fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: init at 0.10.9-unstable-2025-03-11
+Date: Thu, 13 Mar 2025 11:44:37 +0000
+Message-ID: <389363.c2720976891@nixpkgs.nixlore.dev>
+In-Reply-To: <389363@nixpkgs.nixlore.dev>
+References: <389363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#discussion_r1993346216
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389363#issuecomment-2720976891
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dircolors-solarized/package.nix b/pkgs/by-name/di/dircolors-solarized/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      install -Dm644 $f $out/''${f#dircolors.}
-> +    done
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.updateScript = unstableGitUpdater { };
-> +  meta = {
-
-```suggestion
-
-  meta = {
+Whoops, that's not very helpful. Maven deps seem to be broken:
+```
+Error building classpath. Failed to read artifact descriptor for org.clojure:clojure:jar:1.11.1
+org.eclipse.aether.resolution.ArtifactDescriptorException: Failed to read artifact descriptor for org.clojure:clojure:jar:1.11.1
+        at org.apache.maven.repository.internal.DefaultArtifactDescriptorReader.loadPom(DefaultArtifactDescriptorReader.java:255)
+        at org.apache.maven.repository.internal.DefaultArtifactDescriptorReader.readArtifactDescriptor(DefaultArtifactDescriptorReader.java:171)
+        at org.eclipse.aether.internal.impl.DefaultRepositorySystem.readArtifactDescriptor(DefaultRepositorySystem.java:263)
+        at clojure.tools.deps.extensions.maven$read_descriptor.invokeStatic(maven.clj:115)
+        at clojure.tools.deps.extensions.maven$fn__1322.invokeStatic(maven.clj:143)
+        at clojure.tools.deps.extensions.maven$fn__1322.invoke(maven.clj:143)
+        at clojure.lang.MultiFn.invoke(MultiFn.java:244)
+        at clojure.tools.deps$expand_deps$children_task__929$fn__931$fn__932.invoke(deps.clj:416)
 ```
 
-just a newline here.
+But you might've already figured that out 😆 ...

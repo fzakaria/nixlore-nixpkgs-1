@@ -1,15 +1,51 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats: fix infinite recursion when validating config
-Date: Thu, 13 Mar 2025 11:17:06 +0000
-Message-ID: <389440.merged.1741864626@nixpkgs.nixlore.dev>
-In-Reply-To: <389440@nixpkgs.nixlore.dev>
-References: <389440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-language-server: init at 0.3.5
+Date: Thu, 13 Mar 2025 11:17:08 +0000
+Message-ID: <389483.c2720895851@nixpkgs.nixlore.dev>
+In-Reply-To: <389483@nixpkgs.nixlore.dev>
+References: <389483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389440
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389483#issuecomment-2720895851
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fb937aabc3321e28d8bfe444d781afad09e0951.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389483`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- systemd-language-server
+- systemd-language-server.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- systemd-language-server
+- systemd-language-server.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- systemd-language-server
+- systemd-language-server.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- systemd-language-server
+- systemd-language-server.dist

@@ -1,70 +1,48 @@
-From: "Oops418" <93655215+Oops418@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.oops418.nix-env-picker: init at 0.0.4
-Date: Thu, 13 Mar 2025 16:44:02 +0000
-Message-ID: <389548.patch.f13def33bf6a@nixpkgs.nixlore.dev>
-In-Reply-To: <389548@nixpkgs.nixlore.dev>
-References: <389548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash: allow setting lsColorsFile to null
+Date: Thu, 13 Mar 2025 16:44:41 +0000
+Message-ID: <389549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389548/commits/f13def33bf6a4c1261fb0375dcc382242da289fb
-X-GitHub-Login: Oops418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389549
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                 |  2 +-
- .../editors/vscode/extensions/default.nix       |  2 ++
- .../oops418.nix-env-picker/default.nix          | 17 +++++++++++++++++
- 3 files changed, 20 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/oops418.nix-env-picker/default.nix
+quick fix for https://github.com/NixOS/nixpkgs/pull/389316#issuecomment-2721873178
+It fixed evaluation, but I didn't test.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3e46f844eba8..4b2e74750d18 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17711,7 +17711,7 @@
-     github = "Oops418";
-     name = "Oops418";
-     githubId = 93655215;
--  }
-+  };
-   oosquare = {
-     name = "Justin Chen";
-     email = "oosquare@outlook.com";
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 4d858dd45bd4..9fe8ebebfa3a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3902,6 +3902,8 @@ let
-         };
-       };
- 
-+      oops418.nix-env-picker = callPackage ./oops418.nix-env-picker { };
-+
-       phind.phind = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "phind";
-diff --git a/pkgs/applications/editors/vscode/extensions/oops418.nix-env-picker/default.nix b/pkgs/applications/editors/vscode/extensions/oops418.nix-env-picker/default.nix
-new file mode 100644
-index 000000000000..a9557af16a9d
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/oops418.nix-env-picker/default.nix
-@@ -0,0 +1,17 @@
-+{ lib, vscode-utils }:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "nix-env-picker";
-+    publisher = "io-github-oops418";
-+    version = "0.0.4";
-+    hash = "sha256-LGw7Pd72oVgMqhKPX1dV2EgluX0/4rvKVb7Fx2H6hOI=";
-+  };
-+  meta = {
-+    description = "A Visual Studio Code extension for seamless switching between Nix shells and flakes.";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=io-github-oops418.nix-env-picker";
-+    homepage = "https://github.com/Oops418/nix-env-picker";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.Oops418 ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389549
+base-commit: 0b12b393678915cdcd04e56ad18b6ffb6f06da11

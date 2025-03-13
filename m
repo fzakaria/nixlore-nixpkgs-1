@@ -1,40 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.coinmetrics-api-client: 2025.3.3.16 -> 2025.3.12.17
-Date: Thu, 13 Mar 2025 20:51:48 +0000
-Message-ID: <389644.patch.b786de9445d1@nixpkgs.nixlore.dev>
-In-Reply-To: <389644@nixpkgs.nixlore.dev>
-References: <389644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiolifx-themes: 0.6.9 -> 0.6.10
+Date: Thu, 13 Mar 2025 20:54:53 +0000
+Message-ID: <389634.c2722670346@nixpkgs.nixlore.dev>
+In-Reply-To: <389634@nixpkgs.nixlore.dev>
+References: <389634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389644/commits/b786de9445d1de8406eea0149801ce9b02b91f79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389634#issuecomment-2722670346
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/coinmetrics-api-client/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/coinmetrics-api-client/default.nix b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-index a82e825890b3..905543a5bbbe 100644
---- a/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-+++ b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "coinmetrics-api-client";
--  version = "2025.3.3.16";
-+  version = "2025.3.12.17";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "coinmetrics_api_client";
--    hash = "sha256-HQoP9HkNZmNJWKfMNfnIQpQygRpBQPmRUkV/nyp/dUw=";
-+    hash = "sha256-vmmsslR+4fhNqkzvXB87ilc6vQ+b9PdMlj6LEV7ms7A=";
-   };
- 
-   pythonRelaxDeps = [ "typer" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389634`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.lifx
+- python312Packages.aiolifx-themes
+- python312Packages.aiolifx-themes.dist
+- python313Packages.aiolifx-themes
+- python313Packages.aiolifx-themes.dist

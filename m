@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devspace: 6.3.14 -> 6.3.15
-Date: Thu, 13 Mar 2025 08:29:29 +0000
-Message-ID: <389456.patch.b1996995d1b3@nixpkgs.nixlore.dev>
-In-Reply-To: <389456@nixpkgs.nixlore.dev>
-References: <389456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/update: Capture stdout in failure logs
+Date: Thu, 13 Mar 2025 08:29:47 +0000
+Message-ID: <389336.rc1993011916@nixpkgs.nixlore.dev>
+In-Reply-To: <389336.patch.e677a7cebe48@nixpkgs.nixlore.dev>
+References: <389336@nixpkgs.nixlore.dev> <389336.patch.e677a7cebe48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389456/commits/b1996995d1b39aa8cc142051c9f549e88e40e5f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389336#discussion_r1993011916
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devspace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+> @@ -228,24 +230,23 @@ async def run_update_script(
+>              f"UPDATE_NIX_ATTR_PATH={package['attrPath']}",
+>              *update_script_command,
+>              stdout=asyncio.subprocess.PIPE,
 
-diff --git a/pkgs/by-name/de/devspace/package.nix b/pkgs/by-name/de/devspace/package.nix
-index 8df467210862..6b14032d6476 100644
---- a/pkgs/by-name/de/devspace/package.nix
-+++ b/pkgs/by-name/de/devspace/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "devspace";
--  version = "6.3.14";
-+  version = "6.3.15";
- 
-   src = fetchFromGitHub {
-     owner = "devspace-sh";
-     repo = "devspace";
-     rev = "v${version}";
--    hash = "sha256-Qdx7x42QKfyEu2PB350mek2MwYO/ClFAwKC9UHftaKE=";
-+    hash = "sha256-aD7A9GGFnX1w5MehmhqYE+wEREASyKFxusE5GFFgwbs=";
-   };
- 
-   vendorHash = null;
+Basically this:
+
+```suggestion
+            stdout=logfile,
+```

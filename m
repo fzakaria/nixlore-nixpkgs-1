@@ -1,17 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] pyfa: 2.60.2 -> 2.61.3
-Date: Thu, 13 Mar 2025 17:01:27 +0000
-Message-ID: <385471.r2682771913@nixpkgs.nixlore.dev>
-In-Reply-To: <385471@nixpkgs.nixlore.dev>
-References: <385471@nixpkgs.nixlore.dev>
+Subject: Re: lintspec: fetch-cargo-vendor-util fails during build
+Date: Thu, 13 Mar 2025 22:04:39 +0000
+Message-ID: <385366.c2722788349@nixpkgs.nixlore.dev>
+In-Reply-To: <385366@nixpkgs.nixlore.dev>
+References: <385366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385471#pullrequestreview-2682771913
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385366#issuecomment-2722788349
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+Sandbox relaxed does not seem to help here. I'll try with the re-install but it will take me some time on the very slow intel mac and I don't have a lot of time these days.

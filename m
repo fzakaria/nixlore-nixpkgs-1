@@ -1,58 +1,54 @@
 From: "Sam Willcocks" <sam@wlcx.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cannelloni: 1.1.0 -> 1.2.0
-Date: Thu, 13 Mar 2025 17:44:20 +0000
-Message-ID: <389567.patch.a035b2244312@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cannelloni: 1.2.0 -> 1.2.1
+Date: Thu, 13 Mar 2025 17:44:21 +0000
+Message-ID: <389567.patch.79c054fa294f@nixpkgs.nixlore.dev>
 In-Reply-To: <389567@nixpkgs.nixlore.dev>
 References: <389567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389567/commits/a035b224431261f45b12092aa3124778c645c428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389567/commits/79c054fa294fc8dcbd2fc31a8952d91ffd01463e
 X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cannelloni/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cannelloni/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cannelloni/package.nix b/pkgs/by-name/ca/cannelloni/package.nix
-index d86ea862d935..b0e5a9395a8e 100644
+index b0e5a9395a8e..ad67a463313a 100644
 --- a/pkgs/by-name/ca/cannelloni/package.nix
 +++ b/pkgs/by-name/ca/cannelloni/package.nix
-@@ -5,16 +5,18 @@
-   cmake,
-   lksctp-tools,
-   sctpSupport ? true,
-+  versionCheckHook,
-+  nix-update-script,
- }:
+@@ -11,12 +11,12 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "cannelloni";
--  version = "1.1.0";
-+  version = "1.2.0";
+-  version = "1.2.0";
++  version = "1.2.1";
    src = fetchFromGitHub {
      owner = "mguentner";
      repo = "cannelloni";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-pAXHo9NCXMFKYcIJogytBiPkQE0nK6chU5TKiDNCKA8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Qvmb3w0yv5BQqS/taV7BbZxjvcmWlHsdnzk00a6G1ZU=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Qvmb3w0yv5BQqS/taV7BbZxjvcmWlHsdnzk00a6G1ZU=";
++    hash = "sha256-dhrB3qg/ljAP7nX+WpX+g7HaUEGj5pTPdDhY2Mi7pUo=";
    };
  
    nativeBuildInputs = [
-@@ -27,6 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DSCTP_SUPPORT=${lib.boolToString sctpSupport}"
-   ];
+@@ -36,12 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  nativeInstallInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
      description = "SocketCAN over Ethernet tunnel";
      mainProgram = "cannelloni";
+     homepage = "https://github.com/mguentner/cannelloni";
+-    platforms = platforms.linux;
+-    license = licenses.gpl2Only;
+-    maintainers = [ maintainers.samw ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.samw ];
+   };
+ })

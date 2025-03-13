@@ -1,55 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python313Packages.python-fsutil: 0.14.1 -> 0.15.0
-Date: Thu, 13 Mar 2025 18:13:23 +0000
-Message-ID: <389579.patch.7d8ac0b40d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python313Packages.cached-ipaddress: 0.9.2 -> 0.10.0
+Date: Thu, 13 Mar 2025 18:13:24 +0000
+Message-ID: <389579.patch.053fa6b69cbb@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/7d8ac0b40d722ecbb1990ef59858c14f84a521ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/053fa6b69cbbfb49f3b270e92464cffc55dcf21d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fabiocaccamo/python-fsutil/blob/0.15.0/CHANGELOG.md
----
- .../python-modules/python-fsutil/default.nix         | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Diff: https://github.com/bdraco/cached-ipaddress/compare/refs/tags/v0.9.2...v0.10.0
 
-diff --git a/pkgs/development/python-modules/python-fsutil/default.nix b/pkgs/development/python-modules/python-fsutil/default.nix
-index ecc7cbd02df8..f88377959251 100644
---- a/pkgs/development/python-modules/python-fsutil/default.nix
-+++ b/pkgs/development/python-modules/python-fsutil/default.nix
-@@ -10,26 +10,24 @@
+Changelog: https://github.com/bdraco/cached-ipaddress/blob/refs/tags/v0.10.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/cached-ipaddress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cached-ipaddress/default.nix b/pkgs/development/python-modules/cached-ipaddress/default.nix
+index 4ef791086c42..8843d82df51b 100644
+--- a/pkgs/development/python-modules/cached-ipaddress/default.nix
++++ b/pkgs/development/python-modules/cached-ipaddress/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "python-fsutil";
--  version = "0.14.1";
-+  version = "0.15.0";
+   pname = "cached-ipaddress";
+-  version = "0.9.2";
++  version = "0.10.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "fabiocaccamo";
-     repo = "python-fsutil";
-     tag = version;
--    hash = "sha256-Cs78zpf3W5UZJkkUBEP6l6fi2J4OtJXGvqqQ8PWKx+8=";
-+    hash = "sha256-hzPNj6hqNCnMx1iRK1c6Y70dUU/H4u6o+waEgOhyhuA=";
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "bdraco";
+     repo = "cached-ipaddress";
+     tag = "v${version}";
+-    hash = "sha256-ojPza3DeeAJgUO0OS1J5YXTtzNWqLUf6YiOG9hohc+A=";
++    hash = "sha256-g6ffp08SXckCJthGICeuEqZ71XeLklKmz6Ziz/AHBOg=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ requests ];
-+  dependencies = [ requests ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  pytestFlagsArray = [ "tests/test.py" ];
--
-   disabledTests = [
-     # Tests require network access
-     "test_download_file"
+   build-system = [

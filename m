@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.pop-shell: 1.2.0-unstable-2025-02-20 -> 1.2.0-unstable-2025-03-10
-Date: Thu, 13 Mar 2025 14:50:37 +0000
-Message-ID: <389522.patch.5db3f8fa4faf@nixpkgs.nixlore.dev>
-In-Reply-To: <389522@nixpkgs.nixlore.dev>
-References: <389522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: use hash instead of sha256 attribute for fetchHex and buildHex
+Date: Thu, 13 Mar 2025 14:52:22 +0000
+Message-ID: <389523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389522/commits/5db3f8fa4fafd6f21c2e36afceac78719f319a9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389523
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/pop-shell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The changes to the pkgs/servers/mobilizon/mix.nix and pkgs/servers/pleroma/mix.nix files were done with the help of:
+```
+  awk -F '"' '/sha256 =/{\
+    gsub("sha256", "hash", $1);  \
+    sprintf("nix-hash --to-sri --type ⣀ sha256 %s", $2)|getline hash; \
+    print $1 "\"" hash "\"" $3; next \
+    } \
+    {print $0}'
+```
+## Things done
 
-diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-index aa932eb719b8..e3e43002f35c 100644
---- a/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-+++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-pop-shell";
--  version = "1.2.0-unstable-2025-02-20";
-+  version = "1.2.0-unstable-2025-03-10";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "shell";
--    rev = "29869118d1b89e5fa2ee97d11f36f20343ecba4c";
--    hash = "sha256-I1DegY+vG/Yt6jE0cjH3lrzeLsS5Ce43p/zWE+5yYJo=";
-+    rev = "b3fc4253dc29b30fb52ac5eef5d3af643a46d18c";
-+    hash = "sha256-EMX1AREpOO3DgxV/EbF2hP5JLggzlgFu1gsbhF3W1os=";
-   };
- 
-   nativeBuildInputs = [
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389523
+base-commit: b6eaf97c6960d97350c584de1b6dcff03c9daf42

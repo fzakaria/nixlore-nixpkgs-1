@@ -1,17 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse: use fetchCargoVendor
-Date: Thu, 13 Mar 2025 08:46:44 +0000
-Message-ID: <389327.r2681005271@nixpkgs.nixlore.dev>
-In-Reply-To: <389327@nixpkgs.nixlore.dev>
-References: <389327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lint-staged: 15.4.3 -> 15.5.0
+Date: Thu, 13 Mar 2025 08:47:46 +0000
+Message-ID: <389342.merged.1741855666@nixpkgs.nixlore.dev>
+In-Reply-To: <389342@nixpkgs.nixlore.dev>
+References: <389342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389327#pullrequestreview-2681005271
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389342
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Merged into master as 15be75362c33459ef78b81520379150eecbd6e48.

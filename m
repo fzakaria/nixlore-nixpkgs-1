@@ -1,90 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] Revert "python313Packages.beautifulsoup4: 4.12.3 -> 4.13.3"
-Date: Thu, 13 Mar 2025 18:13:41 +0000
-Message-ID: <389579.patch.a2797cf31193@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python313Packages.aioguardian: relax poetry-core constraint
+Date: Thu, 13 Mar 2025 18:13:42 +0000
+Message-ID: <389579.patch.34a6177766d7@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/a2797cf311935ff521e5661822a71f278abf19cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/34a6177766d7fd4b1e7dca622a83aa3c74bf7f93
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c1075e3e4b8f332815873ebaadedc22664babd9d.
-
-API breakage that is visible in django-compressor.
 ---
- .../python-modules/beautifulsoup4/default.nix | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/aioguardian/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/beautifulsoup4/default.nix b/pkgs/development/python-modules/beautifulsoup4/default.nix
-index c04050c54d81..a0fbb4ade834 100644
---- a/pkgs/development/python-modules/beautifulsoup4/default.nix
-+++ b/pkgs/development/python-modules/beautifulsoup4/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  fetchpatch,
-   chardet,
-   hatchling,
-   html5lib,
-@@ -10,7 +11,6 @@
-   pythonOlder,
-   soupsieve,
-   sphinxHook,
--  typing-extensions,
- 
-   # for passthru.tests
-   html-sanitizer,
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "beautifulsoup4";
--  version = "4.13.3";
-+  version = "4.12.3";
-   pyproject = true;
- 
-   outputs = [
-@@ -35,17 +35,25 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-G9MkBdrMkgtCuDugFkR0ftd0VqZXYOKF+8R2M87dr4s=";
-+    hash = "sha256-dOPRko7cBw0hdIGFxG4/szSQ8i9So63e6a7g9Pd4EFE=";
+diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
+index 6b20a14f4043..115b5e4e632d 100644
+--- a/pkgs/development/python-modules/aioguardian/default.nix
++++ b/pkgs/development/python-modules/aioguardian/default.nix
+@@ -30,6 +30,11 @@ buildPythonPackage rec {
+     hash = "sha256-RoVD2O/OAk4l96kYEq7ZM/2QuckcPxDluf1MT4HdKc4=";
    };
  
--  build-system = [ hatchling ];
-+  patches = [
-+    (fetchpatch {
-+      name = "tests.patch";
-+      url = "https://git.launchpad.net/beautifulsoup/patch/?id=9786a62726de5a8caba10021c4d4a58c8a3e9e3f";
-+      hash = "sha256-FOMoJjT0RgqKjbTLN/qCuc0HjhKeenMcgwb9Fp8atAY=";
-+    })
-+  ];
- 
--  nativeBuildInputs = [ sphinxHook ];
-+  nativeBuildInputs = [
-+    hatchling
-+    sphinxHook
-+  ];
- 
--  dependencies = [
-+  propagatedBuildInputs = [
-     chardet
-     soupsieve
--    typing-extensions
-   ];
- 
-   optional-dependencies = {
-@@ -55,7 +63,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--  ] ++ lib.flatten (lib.attrValues optional-dependencies);
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   pythonImportsCheck = [ "bs4" ];
- 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "poetry-core==" "poetry-core>="
++  '';
++
+   pythonRelaxDeps = [
+     "asyncio_dgram"
+     "typing-extensions"

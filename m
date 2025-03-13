@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord: 2.0.33 -> 2.0.33-unstable-2024-01-04; fix for go 1.24
-Date: Thu, 13 Mar 2025 20:10:27 +0000
-Message-ID: <389630.closed.1741896627@nixpkgs.nixlore.dev>
-In-Reply-To: <389630@nixpkgs.nixlore.dev>
-References: <389630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang17: fix aarch64-linux build
+Date: Thu, 13 Mar 2025 20:10:42 +0000
+Message-ID: <389619.r2683255931@nixpkgs.nixlore.dev>
+In-Reply-To: <389619@nixpkgs.nixlore.dev>
+References: <389619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389630
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389619#pullrequestreview-2683255931
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This looks like the same as #381163

@@ -1,76 +1,36 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] akkoma: remove unused rec
-Date: Thu, 13 Mar 2025 03:18:55 +0000
-Message-ID: <389421.patch.09e5265f411c@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] akkoma-emoji.blobs_gg: remove use of with lib;
+Date: Thu, 13 Mar 2025 03:18:56 +0000
+Message-ID: <389421.patch.9cc0d12e562b@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/09e5265f411c44a2a88be2d7e1e784a7a8edd8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/9cc0d12e562b6314665f2c602b334cc4ca3c60bd
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/akkoma/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/servers/akkoma/emoji/blobs_gg.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/akkoma/default.nix b/pkgs/servers/akkoma/default.nix
-index c4ac00fdd951..a3847bb9a746 100644
---- a/pkgs/servers/akkoma/default.nix
-+++ b/pkgs/servers/akkoma/default.nix
-@@ -89,7 +89,7 @@ beamPackages.mixRelease rec {
-           postInstall = "mv priv/* $out/lib/erlang/lib/${name}-${version}/priv/";
-         };
+diff --git a/pkgs/servers/akkoma/emoji/blobs_gg.nix b/pkgs/servers/akkoma/emoji/blobs_gg.nix
+index 39522f22b1e8..19e429ebf54f 100644
+--- a/pkgs/servers/akkoma/emoji/blobs_gg.nix
++++ b/pkgs/servers/akkoma/emoji/blobs_gg.nix
+@@ -30,10 +30,10 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
  
--        concurrent_limiter = beamPackages.buildMix rec {
-+        concurrent_limiter = beamPackages.buildMix {
-           name = "concurrent_limiter";
-           version = "0.1.1";
- 
-@@ -102,7 +102,7 @@ beamPackages.mixRelease rec {
-           };
-         };
- 
--        elasticsearch = beamPackages.buildMix rec {
-+        elasticsearch = beamPackages.buildMix {
-           name = "elasticsearch";
-           version = "1.0.1";
- 
-@@ -115,7 +115,7 @@ beamPackages.mixRelease rec {
-           };
-         };
- 
--        mfm_parser = beamPackages.buildMix rec {
-+        mfm_parser = beamPackages.buildMix {
-           name = "mfm_parser";
-           version = "0.1.0";
- 
-@@ -135,7 +135,7 @@ beamPackages.mixRelease rec {
-           patchPhase = mimeTypePatchPhase;
-         };
- 
--        search_parser = beamPackages.buildMix rec {
-+        search_parser = beamPackages.buildMix {
-           name = "search_parser";
-           version = "0.1.0";
- 
-@@ -149,7 +149,7 @@ beamPackages.mixRelease rec {
-           beamDeps = with final; [ nimble_parsec ];
-         };
- 
--        temple = beamPackages.buildMix rec {
-+        temple = beamPackages.buildMix {
-           name = "temple";
-           version = "0.9.0-rc.0";
- 
-@@ -180,7 +180,7 @@ beamPackages.mixRelease rec {
-           dontUseCmakeConfigure = true;
-         };
- 
--        http_signatures = beamPackages.buildMix rec {
-+        http_signatures = beamPackages.buildMix {
-           name = "http_signatures";
-           version = "0.1.3";
- 
+-  meta = with lib; {
++  meta = {
+     description = "Blob emoji from blobs.gg repacked as APNG";
+     homepage = "https://blobs.gg";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ mvs ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ mvs ];
+   };
+ }

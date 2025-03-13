@@ -1,37 +1,60 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyqt5-sip: 12.16.1 -> 12.17.0
-Date: Thu, 13 Mar 2025 16:06:35 +0000
-Message-ID: <389540.patch.371b90da15dc@nixpkgs.nixlore.dev>
-In-Reply-To: <389540@nixpkgs.nixlore.dev>
-References: <389540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verapdf: add meta.platforms
+Date: Thu, 13 Mar 2025 16:08:16 +0000
+Message-ID: <389261.c2721810633@nixpkgs.nixlore.dev>
+In-Reply-To: <389261@nixpkgs.nixlore.dev>
+References: <389261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389540/commits/371b90da15dcf283f731433915d4d9db5a6a791c
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389261#issuecomment-2721810633
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqt/sip.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I would go with a change to https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ma/maven/package.nix#L78 which replaces it with a literal list.
 
-diff --git a/pkgs/development/python-modules/pyqt/sip.nix b/pkgs/development/python-modules/pyqt/sip.nix
-index 44d859526556..d5195eac8466 100644
---- a/pkgs/development/python-modules/pyqt/sip.nix
-+++ b/pkgs/development/python-modules/pyqt/sip.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyqt5-sip";
--  version = "12.16.1";
-+  version = "12.17.0";
- 
-   src = fetchPypi {
-     pname = "pyqt5_sip";
-     inherit version;
--    hash = "sha256-jIMfi2GYEaMjadcjOfqlCuU6lj9f36TXH4RcY+lnMSU=";
-+    hash = "sha256-aC2tzb0iOa+f3AwGKOJ3a4IOEovsiLSbjWkv5oL5C08=";
-   };
- 
-   # There is no test code and the check phase fails with:
+I am sure this should fix the inconsistency on mavel-level, but then I don't really understand why `inherit (jdk_headless.meta) platforms;` in maven was wrong in the first place. 
+
+```
+nix-repl> :lf nixpkgs
+Added 16 variables.
+
+nix-repl> legacyPackages.x86_64-linux.maven.meta.platforms
+[
+  "i686-linux"
+  "x86_64-linux"
+  "aarch64-linux"
+  "armv7l-linux"
+  "armv6l-linux"
+  "powerpc64le-linux"
+  "riscv64-linux"
+]
+
+nix-repl> legacyPackages.x86_64-darwin.maven.meta.platforms
+[
+  "aarch64-darwin"
+  "aarch64-linux"
+  "x86_64-darwin"
+  "x86_64-linux"
+]
+
+nix-repl> legacyPackages.x86_64-linux.jdk_headless.meta.platforms
+[
+  "i686-linux"
+  "x86_64-linux"
+  "aarch64-linux"
+  "armv7l-linux"
+  "armv6l-linux"
+  "powerpc64le-linux"
+  "riscv64-linux"
+]
+
+nix-repl> legacyPackages.x86_64-darwin.jdk_headless.meta.platforms
+[
+  "aarch64-darwin"
+  "aarch64-linux"
+  "x86_64-darwin"
+  "x86_64-linux"
+]
+```

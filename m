@@ -1,20 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] signal-desktop: 7.44.0 -> 7.46.0; signal-desktop(darwin): 7.44.0 -> 7.46.0
-Date: Thu, 13 Mar 2025 19:02:15 +0000
-Message-ID: <389601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] signal-desktop: 7.44.0 -> 7.46.0
+Date: Thu, 13 Mar 2025 19:02:16 +0000
+Message-ID: <389601.patch.b57dcbc9199c@nixpkgs.nixlore.dev>
+In-Reply-To: <389601@nixpkgs.nixlore.dev>
+References: <389601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389601/commits/b57dcbc9199cacf335a2f89efcf6226b12132d2a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #389507.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2519ea3470aff76c08bfbec8049a57ae33a3ce71)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/389601
-base-commit: ed218927a5be8252112adf70905f2a282e2f6692
+ pkgs/by-name/si/signal-desktop/signal-desktop.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop.nix b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
+index 2cf676c6fcb8..e4d12ceed09a 100644
+--- a/pkgs/by-name/si/signal-desktop/signal-desktop.nix
++++ b/pkgs/by-name/si/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.44.0";
++  version = "7.46.0";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-x7JK2HiaEXplBqJnrbgq7XkrdVGt+gGu4tlv6lNZ1Ok=";
++  hash = "sha256-HbmyivfhvZfXdtcL/Cjzl4v0Ck/fJCD517iTjIeidgc=";
+ }

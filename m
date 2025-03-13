@@ -1,45 +1,218 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Sophie Taylor" <sophie@spacekitteh.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.bind: Run named-checkconf on config file
-Date: Thu, 13 Mar 2025 01:03:02 +0000
-Message-ID: <389406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bind: run named-checkconf on config file
+Date: Thu, 13 Mar 2025 01:03:03 +0000
+Message-ID: <389406.patch.1020145d49af@nixpkgs.nixlore.dev>
+In-Reply-To: <389406@nixpkgs.nixlore.dev>
+References: <389406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389406/commits/1020145d49afaccb4fc2ab99d3486503e1c97883
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/bind.nix | 159 ++++++++++++---------
+ 1 file changed, 95 insertions(+), 64 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389406
-base-commit: 8fdbbdabbb0fa3d03149e031691b7b93f2707f0c
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index bc8934eb8fa1..899ee1914078 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -21,6 +21,14 @@ let
+       })
+     );
+ 
++  bindRndcMacType = "hmac-sha256";
++
++  bindRndcKeyFile = "/etc/bind/rndc.key";
++
++  bindNamedExe = lib.getExe' bindPkg "named";
++
++  bindRndcExe = lib.getExe' bindPkg "rndc";
++
+   bindZoneOptions =
+     { name, config, ... }:
+     {
+@@ -63,68 +71,90 @@ let
+       };
+     };
+ 
+-  confFile = pkgs.writeText "named.conf" ''
+-    include "/etc/bind/rndc.key";
+-    controls {
+-      inet 127.0.0.1 allow {localhost;} keys {"rndc-key";};
+-    };
++  testRndcKey = pkgs.writeTextFile {
++    name = "testrndc.key";
++    text = ''
++      key "rndc-key" {
++        algorithm ${bindRndcMacType};
++        secret "0123456789abcdefghijklmnopqrstuvw=";
++      };
++    '';
++  };
+ 
+-    acl cachenetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.cacheNetworks} };
+-    acl badnetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.blockedNetworks} };
+-
+-    options {
+-      listen-on port ${toString cfg.listenOnPort} { ${
+-        lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOn
+-      } };
+-      listen-on-v6 port ${toString cfg.listenOnIpv6Port} { ${
+-        lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOnIpv6
+-      } };
+-      allow-query-cache { cachenetworks; };
+-      blackhole { badnetworks; };
+-      forward ${cfg.forward};
+-      forwarders { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.forwarders} };
+-      directory "${cfg.directory}";
+-      pid-file "/run/named/named.pid";
+-      ${cfg.extraOptions}
++  confFile = pkgs.writeTextFile {
++    name = "named.conf";
++    checkPhase = ''
++      runHook preCheck
++      echo "Checking named configuration file...";
++      ${lib.getExe' bindPkg "named-checkconf"} -z $target -t ${cfg.directory}
++      runHook postCheck
++    '';
++    derivationArgs = {
++      doCheck = true;
++      postCheck = ''
++        substituteInPlace $target --replace-fail ${testRndcKey} ${bindRndcKeyFile}
++      '';
+     };
+ 
+-    ${cfg.extraConfig}
+-
+-    ${lib.concatMapStrings (
+-      {
+-        name,
+-        file,
+-        master ? true,
+-        slaves ? [ ],
+-        masters ? [ ],
+-        allowQuery ? [ ],
+-        extraConfig ? "",
+-      }:
+-      ''
+-        zone "${name}" {
+-          type ${if master then "master" else "slave"};
+-          file "${file}";
+-          ${
+-            if master then
+-              ''
+-                allow-transfer {
+-                  ${lib.concatMapStrings (ip: "${ip};\n") slaves}
+-                };
+-              ''
+-            else
+-              ''
+-                masters {
+-                  ${lib.concatMapStrings (ip: "${ip};\n") masters}
+-                };
+-              ''
+-          }
+-          allow-query { ${lib.concatMapStrings (ip: "${ip}; ") allowQuery}};
+-          ${extraConfig}
+-        };
+-      ''
+-    ) (lib.attrValues cfg.zones)}
+-  '';
++    # The include path in the first line will be replaced in the postCheck hook.
++    text = ''
++      include "${testRndcKey}";
++      controls {
++        inet 127.0.0.1 allow {localhost;} keys {"rndc-key";};
++      };
+ 
++      acl cachenetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.cacheNetworks} };
++      acl badnetworks { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.blockedNetworks} };
++
++      options {
++        listen-on { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOn} };
++        listen-on-v6 { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.listenOnIpv6} };
++        allow-query-cache { cachenetworks; };
++        blackhole { badnetworks; };
++        forward ${cfg.forward};
++        forwarders { ${lib.concatMapStrings (entry: " ${entry}; ") cfg.forwarders} };
++        directory "${cfg.directory}";
++        pid-file "/run/named/named.pid";
++        ${cfg.extraOptions}
++      };
++
++      ${cfg.extraConfig}
++
++      ${lib.concatMapStrings (
++        {
++          name,
++          file,
++          master ? true,
++          slaves ? [ ],
++          masters ? [ ],
++          allowQuery ? [ ],
++          extraConfig ? "",
++        }:
++        ''
++          zone "${name}" {
++            type ${if master then "master" else "slave"};
++            file "${file}";
++            ${
++              if master then
++                ''
++                  allow-transfer {
++                    ${lib.concatMapStrings (ip: "${ip};\n") slaves}
++                  };
++                ''
++              else
++                ''
++                  masters {
++                    ${lib.concatMapStrings (ip: "${ip};\n") masters}
++                  };
++                ''
++            }
++            allow-query { ${lib.concatMapStrings (ip: "${ip}; ") allowQuery}};
++            ${extraConfig}
++          };
++        ''
++      ) (lib.attrValues cfg.zones)}
++    '';
++  };
+ in
+ 
+ {
+@@ -284,7 +314,8 @@ in
+         defaultText = lib.literalExpression "confFile";
+         description = ''
+           Overridable config file to use for named. By default, that
+-          generated by nixos.
++          generated by nixos. If overriden, it will not be checked by
++          named-checkconf.
+         '';
+       };
+ 
+@@ -320,16 +351,16 @@ in
+       wantedBy = [ "multi-user.target" ];
+ 
+       preStart = ''
+-        if ! [ -f "/etc/bind/rndc.key" ]; then
+-          ${bindPkg.out}/sbin/rndc-confgen -c /etc/bind/rndc.key -a -A hmac-sha256 2>/dev/null
++        if ! [ -f ${bindRndcKeyFile} ]; then
++          ${lib.getExe' bindPkg "rndc-confgen"} -c ${bindRndcKeyFile} -a -A ${bindRndcMacType} 2>/dev/null
+         fi
+       '';
+ 
+       serviceConfig = {
+         Type = "forking"; # Set type to forking, see https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=900788
+-        ExecStart = "${bindPkg.out}/sbin/named ${lib.optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile} ${lib.concatStringsSep " " cfg.extraArgs}";
+-        ExecReload = "${bindPkg.out}/sbin/rndc -k '/etc/bind/rndc.key' reload";
+-        ExecStop = "${bindPkg.out}/sbin/rndc -k '/etc/bind/rndc.key' stop";
++        ExecStart = "${bindNamedExe} ${lib.optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile} ${lib.concatStringsSep " " cfg.extraArgs}";
++        ExecReload = "${bindRndcExe} -k '${bindRndcKeyFile}' reload";
++        ExecStop = "${bindRndcExe} -k '${bindRndcKeyFile}' stop";
+         User = bindUser;
+         RuntimeDirectory = "named";
+         RuntimeDirectoryPreserve = "yes";

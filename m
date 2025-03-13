@@ -1,27 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: enable `nix-experimental` feature flag
-Date: Wed, 12 Mar 2025 20:05:46 +0000
-Message-ID: <384215.rc1992216331@nixpkgs.nixlore.dev>
-In-Reply-To: <384215.rc1990009876@nixpkgs.nixlore.dev>
-References: <384215@nixpkgs.nixlore.dev> <384215.rc1990009876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: pyopenssl, revert removal of deprecated api
+Date: Thu, 13 Mar 2025 06:41:22 +0000
+Message-ID: <384452.c2720134886@nixpkgs.nixlore.dev>
+In-Reply-To: <384452@nixpkgs.nixlore.dev>
+References: <384452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384215#discussion_r1992216331
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384452#issuecomment-2720134886
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
-> @@ -25,10 +29,21 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      pkg-config
-> +    ];
-> +
-> +  buildFeatures = lib.optionals enableNixImport [ "nix-experimental" ];
-> +
->    outputs = [
->      "out"
->      "nls"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-thanks, i adjusted it now
+https://discourse.nixos.org/t/prs-ready-for-review/1016/201

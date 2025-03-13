@@ -1,31 +1,28 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mlir: missing `libMLIR.so`
-Date: Thu, 13 Mar 2025 04:27:47 +0000
-Message-ID: <389430.c2719890561@nixpkgs.nixlore.dev>
-In-Reply-To: <389430@nixpkgs.nixlore.dev>
-References: <389430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pulsemeeter: init at 1.2.14
+Date: Thu, 13 Mar 2025 04:29:27 +0000
+Message-ID: <389421.rc1992757163@nixpkgs.nixlore.dev>
+In-Reply-To: <389421.r2680512301@nixpkgs.nixlore.dev>
+References: <389421@nixpkgs.nixlore.dev> <389421.r2680512301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389430#issuecomment-2719890561
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421#discussion_r1992757163
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    repo = "pulsemeeter";
+> +    rev = "v${version}";
+> +    hash = "sha256-QTXVE5WvunsjLS8I1rgX34BW1mT1UY+cRxURwXiQp5A=";
+> +  };
+> +
+> +  build-system = [
+> +    python3.pkgs.setuptools
+> +    python3.pkgs.wheel
+
+```suggestion
 ```
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAffineAnalysis.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAffineDialect.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAffineToStandard.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAffineTransformOps.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAffineTransforms.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAffineUtils.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAMDGPUDialect.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAMDGPUToROCDL.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAMDGPUTransforms.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAMDGPUUtils.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAMXDialect.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAMXToLLVMIRTranslation.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAMXTransforms.a
-/nix/store/4pww2wqpaby9w48gv3s84c5zqcbx3ncz-mlir-19.1.7/lib/libMLIRAnalysis.a
-```
-We've got a bunch of `libMLIR` components. Does `libMLIR.so` exist when you build upstream LLVM?

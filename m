@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustypaste-cli: 0.9.2 -> 0.9.3
-Date: Thu, 13 Mar 2025 12:09:35 +0000
-Message-ID: <389489.patch.351b2874dc04@nixpkgs.nixlore.dev>
-In-Reply-To: <389489@nixpkgs.nixlore.dev>
-References: <389489@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fish
+Date: Thu, 13 Mar 2025 12:11:07 +0000
+Message-ID: <389377.c2721042457@nixpkgs.nixlore.dev>
+In-Reply-To: <389377@nixpkgs.nixlore.dev>
+References: <389377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389489/commits/351b2874dc04b16db6cd6b80f1eb1d20e4a872ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389377#issuecomment-2721042457
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustypaste-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I re-ran the latest trunk-combined last night and it passed. Possibly a flaky test or a one-time issue with hydra. binfmt is unfortunately an unreliable way of testing package builds.
 
-diff --git a/pkgs/by-name/ru/rustypaste-cli/package.nix b/pkgs/by-name/ru/rustypaste-cli/package.nix
-index 721fecb594a3..a19879a1d41c 100644
---- a/pkgs/by-name/ru/rustypaste-cli/package.nix
-+++ b/pkgs/by-name/ru/rustypaste-cli/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustypaste-cli";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "rustypaste-cli";
-     rev = "v${version}";
--    hash = "sha256-NqY3Lp1PNnl8Vf+zJZVrcp+VHe2gZbsoEQKAhpdZzT8=";
-+    hash = "sha256-ziIY/dz/2nwv0S6gUbVsrTXTNkGLh9MRNXnhhVOnCvA=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-vvK9BTDuNwN4/uZEk9AYBN/Hs6dungKz3RNl/lLm8wU=";
-+  cargoHash = "sha256-R6mdHoARtnIRpN18KF1TVIgBzEtCinb0xfCM3nz2sxk=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+https://hydra.nixos.org/build/292291276
+
+4.0.1 is released and submitted in #389486 so we'll get another look at this shortly.

@@ -1,48 +1,41 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] slepc: init at 3.22.2
-Date: Thu, 13 Mar 2025 23:11:53 +0000
-Message-ID: <389678@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] petsc: do not install examples by default
+Date: Thu, 13 Mar 2025 23:11:54 +0000
+Message-ID: <389678.patch.0cbe02b3385d@nixpkgs.nixlore.dev>
+In-Reply-To: <389678@nixpkgs.nixlore.dev>
+References: <389678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678/commits/0cbe02b3385dbcbbf5c16942ee6d2d1391f65d80
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scalable Library for Eigenvalue Problem Computations
-Sci-lib depends on petsc and used by many math softwares.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Petsc examples take up 58M and can be found in source code.
+Thus we do not ship petsc with examples by default.
 ---
+ pkgs/by-name/pe/petsc/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389678
-base-commit: 52b8f92c8b1344e33315e5a900ad7f1a81b93fdb
+diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
+index c3a642e0656c..70a0e5e76970 100644
+--- a/pkgs/by-name/pe/petsc/package.nix
++++ b/pkgs/by-name/pe/petsc/package.nix
+@@ -19,6 +19,7 @@
+   petsc-precision ? "double",
+   mpiSupport ? true,
+   withPetsc4py ? false, # petsc python binding
++  withExamples ? false,
+   withFullDeps ? false, # full External libraries support
+ 
+   # External libraries options
+@@ -165,6 +166,8 @@ stdenv.mkDerivation rec {
+ 
+   configureScript = "python ./configure";
+ 
++  installTargets = [ (if withExamples then "install" else "install-lib") ];
++
+   enableParallelBuilding = true;
+ 
+   # This is needed as the checks need to compile and link the test cases with

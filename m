@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hblock: 3.5.0 -> 3.5.1
-Date: Thu, 13 Mar 2025 07:52:03 +0000
-Message-ID: <389447.patch.5809d44dc47b@nixpkgs.nixlore.dev>
-In-Reply-To: <389447@nixpkgs.nixlore.dev>
-References: <389447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-diffutils: init at 0.4.2
+Date: Thu, 13 Mar 2025 07:52:04 +0000
+Message-ID: <389354.rc1992959902@nixpkgs.nixlore.dev>
+In-Reply-To: <389354.rc1992338697@nixpkgs.nixlore.dev>
+References: <389354@nixpkgs.nixlore.dev> <389354.rc1992338697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389447/commits/5809d44dc47b84b3164756fa99ff348f02927fed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389354#discussion_r1992959902
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hb/hblock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/uu/uutils-diffutils/package.nix b/pkgs/by-name/uu/uutils-diffutils/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    rustPlatform.cargoSetupHook
+> +  ];
+> +
+> +  checkFlags = [
+> +    # called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+> +    "--skip=ed_diff::tests::test_permutations"
+> +    "--skip=ed_diff::tests::test_permutations_reverse"
+> +    "--skip=ed_diff::tests::test_permutations_empty_lines"
 
-diff --git a/pkgs/by-name/hb/hblock/package.nix b/pkgs/by-name/hb/hblock/package.nix
-index 67294d37ff9d..44cb953f09c2 100644
---- a/pkgs/by-name/hb/hblock/package.nix
-+++ b/pkgs/by-name/hb/hblock/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hblock";
--  version = "3.5.0";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "hectorm";
-     repo = "hblock";
-     rev = "v${version}";
--    hash = "sha256-XnBmKOZBHWyjNlv+L24LYns05oGTOJnNNzM0jCwZMuI=";
-+    hash = "sha256-cke3MppQm8p8B9+5IcvCplw6CtyRbgq46wHqli7U77I=";
-   };
- 
-   buildInputs = [
+No, that's not fixing the tests.

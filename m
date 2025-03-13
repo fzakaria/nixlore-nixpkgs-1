@@ -1,41 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] spirv-cross: 1.4.304.0 -> 1.4.309.0
-Date: Thu, 13 Mar 2025 17:56:15 +0000
-Message-ID: <389572.patch.724cd0022e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] spirv-tools: 1.4.304.0 -> 1.4.309.0
+Date: Thu, 13 Mar 2025 17:56:16 +0000
+Message-ID: <389572.patch.d3538c6deda9@nixpkgs.nixlore.dev>
 In-Reply-To: <389572@nixpkgs.nixlore.dev>
 References: <389572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389572/commits/724cd0022e7a01f572ec605af18b15a6a6e2b28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389572/commits/d3538c6deda9826500991647b8f0745036ee1dde
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/SPIRV-Cross/compare/vulkan-sdk-1.4.304.0...vulkan-sdk-1.4.309.0
-
-Changelog: https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/1.4.309.0
+Diff: https://github.com/KhronosGroup/SPIRV-Tools/compare/vulkan-sdk-1.4.304.0...vulkan-sdk-1.4.309.0
 ---
- pkgs/by-name/sp/spirv-cross/package.nix | 4 ++--
+ pkgs/by-name/sp/spirv-tools/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spirv-cross/package.nix b/pkgs/by-name/sp/spirv-cross/package.nix
-index 616d48c74177..b700c8a243c6 100644
---- a/pkgs/by-name/sp/spirv-cross/package.nix
-+++ b/pkgs/by-name/sp/spirv-cross/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
+index 6ebbbb6cbb09..8fd082b2843e 100644
+--- a/pkgs/by-name/sp/spirv-tools/package.nix
++++ b/pkgs/by-name/sp/spirv-tools/package.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-cross";
+ stdenv.mkDerivation rec {
+   pname = "spirv-tools";
 -  version = "1.4.304.0";
 +  version = "1.4.309.0";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "SPIRV-Cross";
-     rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-cpWvGCXS6VaS0YehnGYTaXydL6S4FU9HLPh0JZ+jfd8=";
-+    hash = "sha256-ctSMpvw9Wx/IiF0jOGkLmNUAQk855Hf9RwTWYz7mk+k=";
+     repo = "SPIRV-Tools";
+     rev = "vulkan-sdk-${version}";
+-    hash = "sha256-alJ4X7qbTzsRTqRFdpjdsj0wERVb17czui2muEaKNyI=";
++    hash = "sha256-2Wv0dxVQ8NvuDRTcsXkH1GKmuA6lsIuwTl0j6kbTefo=";
    };
  
-   nativeBuildInputs = [
+   # The cmake options are sufficient for turning on static building, but not

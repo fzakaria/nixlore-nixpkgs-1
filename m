@@ -1,46 +1,35 @@
-From: "Oops418" <Oops418@users.noreply.github.com>
+From: "Oops418" <93655215+Oops418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.oops418.nix-env-picker: init at 0.0.4
-Date: Thu, 13 Mar 2025 16:44:00 +0000
-Message-ID: <389548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Oops418
+Date: Thu, 13 Mar 2025 16:44:01 +0000
+Message-ID: <389548.patch.ec67eaf1996a@nixpkgs.nixlore.dev>
+In-Reply-To: <389548@nixpkgs.nixlore.dev>
+References: <389548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389548/commits/ec67eaf1996a5b55550007c64d53cd7cefd7b7d6
 X-GitHub-Login: Oops418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-nix-env-picker is a development environment switcher for Nix shells and flakes, enabling seamless transitions between different Nix configurations.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389548
-base-commit: bec0a0519b3e8b164f94b17172f29126ea6a8697
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 45bd2de0e157..3e46f844eba8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17706,6 +17706,12 @@
+     githubId = 34910574;
+     keys = [ { fingerprint = "D055 8A23 3947 B7A0 F966  B07F 0B41 0348 9833 7273"; } ];
+   };
++  Oops418 = {
++    email = "oooopsxxx@gmail.com";
++    github = "Oops418";
++    name = "Oops418";
++    githubId = 93655215;
++  }
+   oosquare = {
+     name = "Justin Chen";
+     email = "oosquare@outlook.com";

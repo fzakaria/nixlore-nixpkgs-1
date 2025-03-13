@@ -1,78 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python313Packages.pkg-about: 1.1.8 -> 1.2.9
-Date: Thu, 13 Mar 2025 18:13:27 +0000
-Message-ID: <389579.patch.2ea47e5b736c@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python313Packages.types-mock: 5.1.0.20240425 -> 5.2.0.20250306
+Date: Thu, 13 Mar 2025 18:13:28 +0000
+Message-ID: <389579.patch.c12963b600a5@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/2ea47e5b736c6dd18712ff35cae4da7fc596e52b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/c12963b600a525af42117277e4dce55e671f52f2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/karpierz/pkg_about/blob/1.2.9/CHANGES.rst
 ---
- .../python-modules/pkg-about/default.nix        | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/types-mock/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pkg-about/default.nix b/pkgs/development/python-modules/pkg-about/default.nix
-index e99565720026..0ad54bbd83fb 100644
---- a/pkgs/development/python-modules/pkg-about/default.nix
-+++ b/pkgs/development/python-modules/pkg-about/default.nix
-@@ -1,28 +1,27 @@
- {
-   lib,
-   buildPythonPackage,
-+  docutils,
-   fetchPypi,
-   pythonOlder,
-   importlib-metadata,
-   importlib-resources,
-   setuptools,
-   packaging,
--  tomli,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/types-mock/default.nix b/pkgs/development/python-modules/types-mock/default.nix
+index 37b313bc59e9..0f9dac90ddd8 100644
+--- a/pkgs/development/python-modules/types-mock/default.nix
++++ b/pkgs/development/python-modules/types-mock/default.nix
+@@ -7,15 +7,16 @@
  
  buildPythonPackage rec {
-   pname = "pkg-about";
--  version = "1.1.8";
--  format = "pyproject";
-+  version = "1.2.9";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.11";
+   pname = "types-mock";
+-  version = "5.1.0.20240425";
++  version = "5.2.0.20250306";
+   pyproject = true;
  
    src = fetchPypi {
-     pname = "pkg_about";
-     inherit version;
--    extension = "zip";
--    hash = "sha256-GVV3l0rU8gkxedOiMVVAt0bEqCtyO+1LSHxIKjBlbPk=";
-+    hash = "sha256-NXty1yFvBLSpN5e3/KNCMOU+owkCTBaX0KINzVrUgzM=";
+-    inherit pname version;
+-    hash = "sha256-UoGmRdcugn1wBD48wUT+M7HAA9sIT3idwgOqkOgSpaQ=";
++    pname = "types_mock";
++    inherit version;
++    hash = "sha256-FYgstc+ZgFh6dgfjGJCAEiOAHXmX9VloaAXOCbZTYIc=";
    };
  
-   # tox is listed in build requirements but not actually used to build
-@@ -31,17 +30,17 @@ buildPythonPackage rec {
-     sed -i "/requires/s/, 'tox>=[^']*'//" pyproject.toml
-   '';
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
--  nativeBuildInputs = [
-+  build-system = [
-     packaging
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-+    docutils
-     importlib-metadata
-     importlib-resources
-     packaging
-     setuptools
--    tomli
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+   # Module has no tests
+   doCheck = false;

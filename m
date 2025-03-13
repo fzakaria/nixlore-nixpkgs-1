@@ -1,15 +1,30 @@
-From: "0xTheFr34k" <0xTheFr34k@users.noreply.github.com>
+From: "Matthieu Barthel" <matthieu@imatt.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_26/90]_[Backport_release-24.11]_firefox-{beta,devedition?= =?utf-8?q?}-unwrapped:_135.0b9=E2=80=A6?=
-Date: Thu, 13 Mar 2025 03:11:25 +0000
-Message-ID: <389419.patch.48d1247167a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/90] nixos/gitlab: Fix registry port fix #350428
+Date: Thu, 13 Mar 2025 03:11:26 +0000
+Message-ID: <389419.patch.07ab6ae874ba@nixpkgs.nixlore.dev>
 In-Reply-To: <389419@nixpkgs.nixlore.dev>
 References: <389419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/48d1247167a01bb6ee476f409435c85e9d48d1d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/07ab6ae874ba6937e3c714602f15a8c3d38c3111
 X-GitHub-Login: 0xTheFr34k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 48d1247167a01bb6ee476f409435c85e9d48d1d6 is a merge and has no patch of its own.]
+---
+ nixos/modules/services/misc/gitlab.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 17de22550f71..bccf853c7096 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -1246,6 +1246,7 @@ in {
+       enable = true;
+       enableDelete = true; # This must be true, otherwise GitLab won't manage it correctly
+       package = cfg.registry.package;
++      port = cfg.registry.port;
+       extraConfig = {
+         auth.token = {
+           realm = "http${optionalString (cfg.https == true) "s"}://${cfg.host}/jwt/auth";

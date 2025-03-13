@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jockee" <jockee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libid3tag: 0.15.1b -> 0.16.3
-Date: Thu, 06 Mar 2025 18:09:54 +0000
-Message-ID: <278780.closed.1741284594@nixpkgs.nixlore.dev>
-In-Reply-To: <278780@nixpkgs.nixlore.dev>
-References: <278780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
+Date: Thu, 13 Mar 2025 14:23:26 +0000
+Message-ID: <278704.c2721448105@nixpkgs.nixlore.dev>
+In-Reply-To: <278704@nixpkgs.nixlore.dev>
+References: <278704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278780
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#issuecomment-2721448105
+X-GitHub-Login: jockee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this going to be merged?

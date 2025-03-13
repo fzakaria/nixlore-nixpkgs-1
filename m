@@ -1,75 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stackstac
-Date: Thu, 13 Mar 2025 12:52:30 +0000
-Message-ID: <389435.c2721154957@nixpkgs.nixlore.dev>
-In-Reply-To: <389435@nixpkgs.nixlore.dev>
-References: <389435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocq-core: 9.0+rc1 -> 9.0.0
+Date: Thu, 13 Mar 2025 12:52:34 +0000
+Message-ID: <389454.rc1993458403@nixpkgs.nixlore.dev>
+In-Reply-To: <389454.rc1993441040@nixpkgs.nixlore.dev>
+References: <389454@nixpkgs.nixlore.dev> <389454.rc1993441040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389435#issuecomment-2721154957
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389454#discussion_r1993458403
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial draft, but a test is failing
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5668,7 +5668,8 @@ with pkgs;
+>      ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+>    };
+>  
+> -  inherit (coqPackages) compcert;
+> +  compcert = if lib.versionAtLeast coqPackages.coq.version "9.0" then null
+> +    else coqPackages.compcert;
 
-```nix
-{
-  lib,
-  buildPythonPackage,
-  fetchFromGitHub,
-  pdm-pep517,
-  dask,
-  numpy,
-  pandas,
-  pyproj,
-  rasterio,
-  xarray,
-  pytestCheckHook,
-  hypothesis,
-}:
-
-buildPythonPackage rec {
-  pname = "stackstac";
-  version = "0.5.1";
-  pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "gjoseph92";
-    repo = "stackstac";
-    tag = "v${version}";
-    hash = "sha256-7mll2jiZEx0xPDATWCBgqle4I68pkL6BeTLHKRmXEss=";
-  };
-
-  build-system = [ pdm-pep517 ];
-
-  dependencies = [
-    dask
-    numpy
-    pandas
-    pyproj
-    rasterio
-    xarray
-  ];
-
-  pythonImportsCheck = [ "stackstac" ];
-
-  nativeCheckInputs = [
-    pytestCheckHook
-    hypothesis
-  ];
-
-  preCheck = ''
-    rm stackstac/tests/test_stac_types.py # not packaged yet
-  '';
-
-  meta = {
-    description = "Turn a STAC catalog into a dask-based xarray ";
-    homepage = "https://stackstac.readthedocs.io";
-    changelog = "https://github.com/gjoseph92/stackstac/blob/${version}/CHANGELOG.md";
-    license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ sigmanificient ];
-  };
-}
-```
+Please just use `inherit (coqPackages_8_20) compcert;`

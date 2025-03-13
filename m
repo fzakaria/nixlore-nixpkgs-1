@@ -1,15 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] fetchFromGitHub: use of the API endpoint only when fetching tarball
-Date: Thu, 13 Mar 2025 10:18:09 +0000
-Message-ID: <389463.merged.1741861089@nixpkgs.nixlore.dev>
-In-Reply-To: <389463@nixpkgs.nixlore.dev>
-References: <389463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: Make it possible to set alternative LS_COLORS
+Date: Thu, 13 Mar 2025 10:18:35 +0000
+Message-ID: <389316.rc1993202741@nixpkgs.nixlore.dev>
+In-Reply-To: <389316.rc1993085134@nixpkgs.nixlore.dev>
+References: <389316@nixpkgs.nixlore.dev> <389316.rc1993085134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389463
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#discussion_r1993202741
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 151c7b884a0f502fbf68cd9fba58490483232596.
+> diff --git a/nixos/modules/programs/bash/ls-colors.nix b/nixos/modules/programs/bash/ls-colors.nix
+> @@ -13,11 +13,17 @@ in
+>      programs.bash.enableLsColors = lib.mkEnableOption "extra colors in directory listings" // {
+>        default = true;
+>      };
+> +    programs.bash.lsColorsFile = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "";
+> +      example = lib.literalExpression "\${pkgs.dircolors-solarized}/ansi-dark";
+
+Ahh you might be right. I had to search for more example. Sorry ;o;

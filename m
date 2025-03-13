@@ -1,57 +1,54 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "Stephen Huan" <stephen.huan@cgdct.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.wandb: 0.19.6 -> 0.19.8; update dependencies
-Date: Thu, 13 Mar 2025 19:32:02 +0000
-Message-ID: <389616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.wandb: move pydantic to dependencies
+Date: Thu, 13 Mar 2025 19:32:03 +0000
+Message-ID: <389616.patch.0261bc8f135b@nixpkgs.nixlore.dev>
+In-Reply-To: <389616@nixpkgs.nixlore.dev>
+References: <389616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389616/commits/0261bc8f135bde924578fc7b46c8c5afd052859a
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pydantic` is now a [dependency](https://github.com/wandb/wandb/blob/d85536576997c476ed048a640e4cfd118feb0b26/pyproject.toml#L32), which causes errors if built with `doCheck = false`. While I was looking at `pyproject.toml`, I also noticed [`eval_type_backport`](https://github.com/wandb/wandb/blob/d85536576997c476ed048a640e4cfd118feb0b26/pyproject.toml#L33) was added for `python_version < '3.10'`.
-
-Changelogs:
-- https://github.com/wandb/wandb/releases/tag/v0.19.7
-- https://github.com/wandb/wandb/releases/tag/v0.19.8
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/386522, https://github.com/NixOS/nixpkgs/pull/387449.
-
-Hard for me to run `nixpkgs-review`, sorry.
-
-cc @samuela @GaetanLepage
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/wandb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389616
-base-commit: 268a579707267c04858f3e12cdd4630f3a44b992
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index d724cc4afd6b..32fd5a5b7549 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -25,6 +25,7 @@
+   platformdirs,
+   protobuf,
+   psutil,
++  pydantic,
+   pyyaml,
+   requests,
+   sentry-sdk_2,
+@@ -56,7 +57,6 @@
+   parameterized,
+   pillow,
+   plotly,
+-  pydantic,
+   pyfakefs,
+   pyte,
+   pytest-asyncio,
+@@ -184,6 +184,7 @@ buildPythonPackage rec {
+       platformdirs
+       protobuf
+       psutil
++      pydantic
+       pyyaml
+       requests
+       sentry-sdk_2
+@@ -220,7 +221,6 @@ buildPythonPackage rec {
+     parameterized
+     pillow
+     plotly
+-    pydantic
+     pyfakefs
+     pyte
+     pytest-asyncio

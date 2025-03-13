@@ -1,110 +1,38 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] bpfilter: init at 0.2.1
-Date: Thu, 13 Mar 2025 03:19:16 +0000
-Message-ID: <389421.patch.b4704730840b@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] sby: 0.49 -> 0.50
+Date: Thu, 13 Mar 2025 03:19:17 +0000
+Message-ID: <389421.patch.c247b46e9214@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/b4704730840bf3236317cb01d1b3cfd18161afeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/c247b46e92143be1e5c972b2afae0bca56b68489
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bp/bpfilter/package.nix | 85 ++++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/bp/bpfilter/package.nix
+ pkgs/by-name/sb/sby/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bp/bpfilter/package.nix b/pkgs/by-name/bp/bpfilter/package.nix
-new file mode 100644
-index 000000000000..f6a30719e8a4
---- /dev/null
-+++ b/pkgs/by-name/bp/bpfilter/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  bison,
-+  cmake,
-+  cmocka,
-+  doxygen,
-+  fetchFromGitHub,
-+  flex,
-+  gitMinimal,
-+  lcov,
-+  lib,
-+  libbpf,
-+  libelf,
-+  libnl,
-+  nix-update-script,
-+  pkg-config,
-+  sphinx,
-+  stdenv,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bpfilter";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "facebook";
-+    repo = "bpfilter";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8oF4YuVlxWwl0JgAAe3JRz0Sy5xe77Ayhvour9K3zeY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    bison
-+    cmake
-+    cmocka
-+    doxygen
-+    flex
-+    lcov
-+    pkg-config
-+    sphinx
-+
-+    # bpfilter's cmake files requires this, even if we specify the version
-+    # we're using without needing to detect the version during the build.
-+    gitMinimal
-+  ];
-+
-+  buildInputs = [
-+    libbpf
-+    libelf
-+    libnl
-+    zlib
-+  ];
-+
-+  cmakeFlags = [
-+    "-DDEFAULT_PROJECT_VERSION=${finalAttrs.version}"
-+    "-DNO_TESTS=1" # tries to clone nftables
-+    "-DNO_CHECKS=1"
-+    "-DNO_BENCHMARKS=1"
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "lib"
-+    "dev"
-+  ];
-+
-+  preFixup = ''
-+    substituteInPlace $out/lib/systemd/system/bpfilter.service --replace-fail /usr/sbin/bpfilter $out/bin/bpfilter
-+
-+    # workaround for https://github.com/NixOS/nixpkgs/issues/144170
-+    substituteInPlace $lib/lib/pkgconfig/bpfilter.pc --replace-fail \''${prefix}/ ""
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "BPF-based packet filtering framework";
-+    homepage = "https://bpfilter.io";
-+    changelog = "https://github.com/facebook/bpfilter/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ lib.maintainers.jmbaur ];
-+    mainProgram = "bpfilter";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
+index 4f28c1fd09ce..4fa432b7a7dd 100644
+--- a/pkgs/by-name/sb/sby/package.nix
++++ b/pkgs/by-name/sb/sby/package.nix
+@@ -19,13 +19,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sby";
+-  version = "0.49";
++  version = "0.50";
+ 
+   src = fetchFromGitHub {
+     owner = "YosysHQ";
+     repo = "sby";
+     tag = "v${version}";
+-    hash = "sha256-vQYBezo6O1MNo82RYOXOrMPHCEM/Opyqd5gR3Rn7pig=";
++    hash = "sha256-srLziLdTjKd8NC5YBbAR1iD1EcJAL3HUp6O7Z2drdsI=";
+   };
+ 
+   nativeCheckInputs = [

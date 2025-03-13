@@ -1,50 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python313Packages.jinja2: 3.1.5 -> 3.1.6
-Date: Thu, 13 Mar 2025 18:13:02 +0000
-Message-ID: <389579.patch.d7836cdfe539@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python313Packages.trove-classifiers: 2025.2.18.16 -> 2025.3.3.18
+Date: Thu, 13 Mar 2025 18:13:03 +0000
+Message-ID: <389579.patch.781d80a3b7e1@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/d7836cdfe539981933363fe3fc661929d4570a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/781d80a3b7e10f1b814faecda437c34cd7d6e80a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pallets/jinja/blob/3.1.6/CHANGES.rst
-
-Fixes: CVE-2025-27516
+Changelog: https://github.com/pypa/trove-classifiers/releases/tag/2025.3.3.18
 ---
- pkgs/development/python-modules/jinja2/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/trove-classifiers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
-index d9c5c674eb9e..ccd2577b09af 100644
---- a/pkgs/development/python-modules/jinja2/default.nix
-+++ b/pkgs/development/python-modules/jinja2/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   python,
--  pythonAtLeast,
-   buildPythonPackage,
-   pythonOlder,
-   fetchPypi,
-@@ -21,14 +20,14 @@
+diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
+index 731a34a513b9..c6c33f37ac57 100644
+--- a/pkgs/development/python-modules/trove-classifiers/default.nix
++++ b/pkgs/development/python-modules/trove-classifiers/default.nix
+@@ -11,7 +11,7 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "trove-classifiers";
+-    version = "2025.2.18.16";
++    version = "2025.3.3.18";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "jinja2";
--  version = "3.1.5";
-+  version = "3.1.6";
-   pyproject = true;
+     disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ let
+     src = fetchPypi {
+       pname = "trove_classifiers";
+       inherit version;
+-      hash = "sha256-se4uFmhYkhfU7fUGdD4osYNNoSj4oSK61SLALYNwBuE=";
++      hash = "sha256-P/z6kKQorf3hpdkOOqG4f+R0xdvb9cy8p07Wm6g8XKc=";
+     };
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-j+//jcMDTie7gNZ8Zx64qbxCTA70wIJu2/8wTM7/Q7s=";
-+    hash = "sha256-ATf7BZkNNfEnWlh+mu5tVtqCH8g0kaD7g4GDvkP2bW0=";
-   };
- 
-   postPatch = ''
+     build-system = [

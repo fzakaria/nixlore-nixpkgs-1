@@ -1,57 +1,39 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] firewalld: repackage
-Date: Thu, 13 Mar 2025 06:08:04 +0000
-Message-ID: <389437@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] firewalld: update meta attributes
+Date: Thu, 13 Mar 2025 06:08:05 +0000
+Message-ID: <389437.patch.f301f1ca2bb3@nixpkgs.nixlore.dev>
+In-Reply-To: <389437@nixpkgs.nixlore.dev>
+References: <389437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389437/commits/f301f1ca2bb3fcc70d7c0c7e2a0c002208a4833d
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes the firewalld package, which will pave the way for my upcoming PR adding nixos modules.
-It now works as expected.
-
-Related: https://git.sr.ht/~prince213/firewalld-nix
-Related: #165882.
-
-Closes #293778.
-Closes #369440.
-Closes #371129.
-
-To test the changes, build firewalld and firewalld-gui locally and run executables in bin, observe that they run without errors in aforementioned issues/PRs.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/firewalld/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389437
-base-commit: e744dc44b941bb5f3b37a942dff8ad0299bc8e34
+diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
+index 5fe266ea17e3..bd112bbda6be 100644
+--- a/pkgs/by-name/fi/firewalld/package.nix
++++ b/pkgs/by-name/fi/firewalld/package.nix
+@@ -107,10 +107,12 @@ stdenv.mkDerivation rec {
+     wrapPythonProgramsIn "$out/share/firewalld/testsuite/python" "$out ${pythonPath}"
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Firewall daemon with D-Bus interface";
+-    homepage = "https://github.com/firewalld/firewalld";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ ];
++    homepage = "https://firewalld.org";
++    downloadPage = "https://github.com/firewalld/firewalld/releases";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ prince213 ];
++    platforms = lib.platforms.linux;
+   };
+ }

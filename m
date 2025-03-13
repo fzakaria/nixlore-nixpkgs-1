@@ -1,47 +1,82 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot: add option withLDAP
-Date: Thu, 13 Mar 2025 18:31:52 +0000
-Message-ID: <389588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: add option withLDAP
+Date: Thu, 13 Mar 2025 18:31:53 +0000
+Message-ID: <389588.patch.6b213e13bf29@nixpkgs.nixlore.dev>
+In-Reply-To: <389588@nixpkgs.nixlore.dev>
+References: <389588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389588/commits/6b213e13bf29dcc76d4b1bf6d40d4312f94bd68b
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add option `withLDAP`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/dovecot/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389588
-base-commit: 7cdc21c93760104b8ab1ee926b69469c6c4e1d32
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 0d5aeb1bde91..516b777b836b 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -20,7 +20,6 @@
+   clucene_core_2,
+   icu75,
+   libexttextcat,
+-  openldap,
+   libsodium,
+   libstemmer,
+   cyrus_sasl,
+@@ -30,6 +29,8 @@
+   libtirpc,
+   withApparmor ? false,
+   libapparmor,
++  withLDAP ? true,
++  openldap,
+   withUnwind ? false,
+   libunwind,
+   # Auth modules
+@@ -65,7 +66,6 @@ stdenv.mkDerivation rec {
+       clucene_core_2
+       icu75
+       libexttextcat
+-      openldap
+       libsodium
+       libstemmer
+       cyrus_sasl.dev
+@@ -78,6 +78,7 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isDarwin) libtirpc
+     ++ lib.optional withApparmor libapparmor
++    ++ lib.optional withLDAP openldap
+     ++ lib.optional withUnwind libunwind
+     ++ lib.optional withMySQL libmysqlclient
+     ++ lib.optional withPgSQL libpq
+@@ -142,12 +143,10 @@ stdenv.mkDerivation rec {
+       # We need this so utilities default to reading /etc/dovecot/dovecot.conf file.
+       "--sysconfdir=/etc"
+       "--with-moduledir=${placeholder "out"}/lib/dovecot/modules"
+-      "--with-ldap"
+       "--with-ssl=openssl"
+       "--with-zlib"
+       "--with-bzlib"
+       "--with-lz4"
+-      "--with-ldap"
+       "--with-lucene"
+       "--with-icu"
+       "--with-textcat"
+@@ -170,10 +169,11 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optional stdenv.hostPlatform.isLinux "--with-systemd"
+     ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-static"
++    ++ lib.optional withLDAP "--with-ldap"
++    ++ lib.optional withLua "--with-lua"
+     ++ lib.optional withMySQL "--with-mysql"
+     ++ lib.optional withPgSQL "--with-pgsql"
+-    ++ lib.optional withSQLite "--with-sqlite"
+-    ++ lib.optional withLua "--with-lua";
++    ++ lib.optional withSQLite "--with-sqlite";
+ 
+   doCheck = !stdenv.hostPlatform.isDarwin;
+ 

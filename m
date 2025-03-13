@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] phpPackages.castor: 0.22.1 -> 0.23.0
-Date: Thu, 13 Mar 2025 03:20:19 +0000
-Message-ID: <389421.patch.f74f0b2a1b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] mate.eom: Apply hack for GCC symlink changes
+Date: Thu, 13 Mar 2025 03:20:20 +0000
+Message-ID: <389421.patch.785cf83c1da5@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/f74f0b2a1b93a914a2c8176fdccc955889616e3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/785cf83c1da57be92b322a855a1186076aa300c6
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+... before 2b21c29f9a5520c5 lands master.
 ---
- pkgs/development/php-packages/castor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/mate/eom/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-index 255e1b254935..d468d0a7aa2e 100644
---- a/pkgs/development/php-packages/castor/default.nix
-+++ b/pkgs/development/php-packages/castor/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
+index 01566f483a6b..6f680692aa97 100644
+--- a/pkgs/desktops/mate/eom/default.nix
++++ b/pkgs/desktops/mate/eom/default.nix
+@@ -50,6 +50,12 @@ stdenv.mkDerivation rec {
+     hicolor-icon-theme
+   ];
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "castor";
--  version = "0.22.1";
-+  version = "0.23.0";
++  # FIXME: ugly hack for https://github.com/NixOS/nixpkgs/pull/389009
++  postConfigure = ''
++    substituteInPlace libtool \
++      --replace-warn 'for search_ext in .la $std_shrext .so .a' 'for search_ext in $std_shrext .so .a'
++  '';
++
+   enableParallelBuilding = true;
  
-   src = fetchFromGitHub {
-     owner = "jolicode";
-     repo = "castor";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NzrLxzfw+GjBWIZuBgUg1TCsNjEUqONW60HBZuR9AME=";
-+    hash = "sha256-hmDouN/G8rhPdCtH2nX8iR6hmcjm16ZnwMo9vVWqgN4=";
-   };
- 
--  vendorHash = "sha256-SWauMpiRdxXgCCYNCEMPujOQi1PzUYmYWWhjU6ClWzQ=";
-+  vendorHash = "sha256-0MYHTxdvv26VdnzedDTyK0od8apxEHdgJUQ8hIIzYS0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   passthru.updateScript = mateUpdateScript { inherit pname; };

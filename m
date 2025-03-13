@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] phpPackages.phpstan: 2.1.6 -> 2.1.8
-Date: Thu, 13 Mar 2025 03:20:18 +0000
-Message-ID: <389421.patch.1ddf59f64eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] phpPackages.castor: 0.22.1 -> 0.23.0
+Date: Thu, 13 Mar 2025 03:20:19 +0000
+Message-ID: <389421.patch.f74f0b2a1b93@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/1ddf59f64eb756dff363eb4ac768c1af80b9c333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/f74f0b2a1b93a914a2c8176fdccc955889616e3a
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/phpstan/default.nix | 6 +++---
+ pkgs/development/php-packages/castor/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
-index b2573050508f..edec3e46290b 100644
---- a/pkgs/development/php-packages/phpstan/default.nix
-+++ b/pkgs/development/php-packages/phpstan/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+index 255e1b254935..d468d0a7aa2e 100644
+--- a/pkgs/development/php-packages/castor/default.nix
++++ b/pkgs/development/php-packages/castor/default.nix
+@@ -9,16 +9,16 @@
  
  php.buildComposerProject2 (finalAttrs: {
-   pname = "phpstan";
--  version = "2.1.6";
-+  version = "2.1.8";
+   pname = "castor";
+-  version = "0.22.1";
++  version = "0.23.0";
  
    src = fetchFromGitHub {
-     owner = "phpstan";
-     repo = "phpstan-src";
-     tag = finalAttrs.version;
--    hash = "sha256-kcZeiC92jw9mwmxrni32aPrSDH67UVm6QnT7n5GvG7w=";
-+    hash = "sha256-skJx4kFbVtHaCOhOWM2dds1ext7wuy6YvMaYAI9IxJM=";
+     owner = "jolicode";
+     repo = "castor";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-NzrLxzfw+GjBWIZuBgUg1TCsNjEUqONW60HBZuR9AME=";
++    hash = "sha256-hmDouN/G8rhPdCtH2nX8iR6hmcjm16ZnwMo9vVWqgN4=";
    };
  
--  vendorHash = "sha256-HmD/A4NRkkRj66Q1XAAoKRKnWQFc+iWlvCH9+3CVyFs=";
-+  vendorHash = "sha256-51CB2i4oD4BtXRqzB8U+H/9CwWTKFP2mM2hcUlqRuPw=";
-   composerStrictValidation = false;
+-  vendorHash = "sha256-SWauMpiRdxXgCCYNCEMPujOQi1PzUYmYWWhjU6ClWzQ=";
++  vendorHash = "sha256-0MYHTxdvv26VdnzedDTyK0od8apxEHdgJUQ8hIIzYS0=";
  
-   meta = {
+   nativeBuildInputs = [ installShellFiles ];
+ 

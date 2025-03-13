@@ -1,24 +1,17 @@
-From: "25pwn" <25pwn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mlir: missing `libMLIR.so`
-Date: Thu, 13 Mar 2025 06:19:03 +0000
-Message-ID: <389430.c2720098980@nixpkgs.nixlore.dev>
-In-Reply-To: <389430@nixpkgs.nixlore.dev>
-References: <389430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] firewalld: repackage
+Date: Thu, 13 Mar 2025 06:32:54 +0000
+Message-ID: <389437.c2720121283@nixpkgs.nixlore.dev>
+In-Reply-To: <389437@nixpkgs.nixlore.dev>
+References: <389437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389430#issuecomment-2720098980
-X-GitHub-Login: 25pwn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389437#issuecomment-2720121283
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not an expert in llvm or packaging it so I'm not 100% sure. However, they do exist on fedora builds, and I don't see any MLIR-specific patches in fedora's [sources](https://src.fedoraproject.org/rpms/llvm/tree/rawhide). I'm not sure which exact cmake flags are required.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-From:
-- [D73130](https://reviews.llvm.org/D73130)
-- [D79067](https://reviews.llvm.org/D79067)
-- [fedora's llvm.spec](https://src.fedoraproject.org/rpms/llvm/blob/rawhide/f/llvm.spec)
-
-I think [`LLVM_BUILD_LLVM_DYLIB=ON` and modifying `LLVM_DYLIB_COMPONENTS`](https://github.com/llvm/llvm-project/blob/main/llvm/docs/BuildingADistribution.rst) should fix it(afaict nixpkgs doesn't have either: [`LLVM_BUILD_LLVM_DYLIB`](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+LLVM_BUILD_LLVM_DYLIB&type=code), [`LLVM_DYLIB_COMPONENTS`](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+LLVM_DYLIB_COMPONENTS&type=code))
-
-I'll try to confirm this in an upstream build later.
+https://discourse.nixos.org/t/prs-ready-for-review/1016/200

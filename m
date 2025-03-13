@@ -1,66 +1,86 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos-{rebuild; install}: rework logic; use `system.nix`
-Date: Thu, 13 Mar 2025 11:57:27 +0000
-Message-ID: <389487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos-rebuild: Quote buildFile and attr variables
+Date: Thu, 13 Mar 2025 11:57:28 +0000
+Message-ID: <389487.patch.16f9cd746cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <389487@nixpkgs.nixlore.dev>
+References: <389487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389487/commits/16f9cd746cb282a170c6a30715914e65109f9f92
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-previously flake and buildingFile variables were used to deduce which method to use this originally came to that, because flake variable was used to check if script is building flake or module
-
-after introduction of buildingFile variable, some parts got messy,
-checking if building flake was with -z $flake, checking if building module was with -n $flake, and checking if building by attrset was with -n $buildingFile
-
-using single variable to check which build method to use between two is fine, but when more methods are added, in my opinion it's better to use associative array
-
-resolves issues pointed in https://github.com/NixOS/nixpkgs/pull/333788
-
-> Previously, `nixos-rebuild -A foo` would build the `default.nix` in the current directory, while `nixos-rebuild` without `-A` would not use file-based building at all.
->
-> This difference compared to what `nix-build` would do is confusing. Furthermore, using `default.nix` is not great, because there's many of those files all around, and they're almost never for NixOS.
-
-issue for by-attrset build method quoted above is resolved in the following way:
-
-- use `nixos-system` entry in nix path
-- deprecate `default.nix` and warn about it
-- use `system.nix`
-
-supercedes https://github.com/NixOS/nixpkgs/pull/333788
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Otherwise we'd run into trouble when a filename contained e.g. a space
 ---
+ .../linux/nixos-rebuild/nixos-rebuild.sh           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389487
-base-commit: 184ca6e55f54c1d947dd12dad3d5df14fae4c125
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 7b1e99a2f819..76c4983f68ea 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -486,7 +486,7 @@ fi
+ # Re-execute nixos-rebuild from the Nixpkgs tree.
+ if [[ -z $_NIXOS_REBUILD_REEXEC && -n $canRun && -z $fast ]]; then
+     if [[ -z $buildingAttribute ]]; then
+-        p=$(runCmd nix-build --no-out-link $buildFile -A "${attr:+$attr.}config.system.build.nixos-rebuild" "${extraBuildFlags[@]}")
++        p=$(runCmd nix-build --no-out-link "$buildFile" -A "${attr:+$attr.}config.system.build.nixos-rebuild" "${extraBuildFlags[@]}")
+         SHOULD_REEXEC=1
+     elif [[ -z $flake ]]; then
+         if p=$(runCmd nix-build --no-out-link --expr 'with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild' "${extraBuildFlags[@]}"); then
+@@ -557,7 +557,7 @@ getNixDrv() {
+     nixDrv=
+ 
+     if [[ -z $buildingAttribute ]]; then
+-        if nixDrv="$(runCmd nix-instantiate $buildFile --add-root "$tmpDir/nix.drv" --indirect -A ${attr:+$attr.}config.nix.package.out "${extraBuildFlags[@]}")"; then return; fi
++        if nixDrv="$(runCmd nix-instantiate "$buildFile" --add-root "$tmpDir/nix.drv" --indirect -A ${attr:+$attr.}config.nix.package.out "${extraBuildFlags[@]}")"; then return; fi
+     fi
+     if nixDrv="$(runCmd nix-instantiate '<nixpkgs/nixos>' --add-root "$tmpDir/nix.drv" --indirect -A config.nix.package.out "${extraBuildFlags[@]}")"; then return; fi
+     if nixDrv="$(runCmd nix-instantiate '<nixpkgs>' --add-root "$tmpDir/nix.drv" --indirect -A nix "${extraBuildFlags[@]}")"; then return; fi
+@@ -642,7 +642,7 @@ if [ "$action" = repl ]; then
+     # You should feel free to improve its behavior, as well as resolve tech
+     # debt in "breaking" ways. Humans adapt quite well.
+     if [[ -z $buildingAttribute ]]; then
+-        exec nix repl --file $buildFile $attr "${extraBuildFlags[@]}"
++        exec nix repl --file "$buildFile" "$attr" "${extraBuildFlags[@]}"
+     elif [[ -z $flake ]]; then
+         exec nix repl --file '<nixpkgs/nixos>' "${extraBuildFlags[@]}"
+     else
+@@ -796,7 +796,7 @@ if [ -z "$rollback" ]; then
+     log "building the system configuration..."
+     if [[ "$action" = switch || "$action" = boot ]]; then
+         if [[ -z $buildingAttribute ]]; then
+-            pathToConfig="$(nixBuild $buildFile -A "${attr:+$attr.}config.system.build.toplevel" "${extraBuildFlags[@]}")"
++            pathToConfig="$(nixBuild "$buildFile" -A "${attr:+$attr.}config.system.build.toplevel" "${extraBuildFlags[@]}")"
+         elif [[ -z $flake ]]; then
+             pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
+         else
+@@ -806,7 +806,7 @@ if [ -z "$rollback" ]; then
+         targetHostSudoCmd nix-env -p "$profile" --set "$pathToConfig"
+     elif [[ "$action" = test || "$action" = build || "$action" = dry-build || "$action" = dry-activate ]]; then
+         if [[ -z $buildingAttribute ]]; then
+-            pathToConfig="$(nixBuild $buildFile -A "${attr:+$attr.}config.system.build.toplevel" "${extraBuildFlags[@]}")"
++            pathToConfig="$(nixBuild "$buildFile" -A "${attr:+$attr.}config.system.build.toplevel" "${extraBuildFlags[@]}")"
+         elif [[ -z $flake ]]; then
+             pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A system -k "${extraBuildFlags[@]}")"
+         else
+@@ -814,7 +814,7 @@ if [ -z "$rollback" ]; then
+         fi
+     elif [ "$action" = build-vm ]; then
+         if [[ -z $buildingAttribute ]]; then
+-            pathToConfig="$(nixBuild $buildFile -A "${attr:+$attr.}config.system.build.vm" "${extraBuildFlags[@]}")"
++            pathToConfig="$(nixBuild "$buildFile" -A "${attr:+$attr.}config.system.build.vm" "${extraBuildFlags[@]}")"
+         elif [[ -z $flake ]]; then
+             pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A vm -k "${extraBuildFlags[@]}")"
+         else
+@@ -822,7 +822,7 @@ if [ -z "$rollback" ]; then
+         fi
+     elif [ "$action" = build-vm-with-bootloader ]; then
+         if [[ -z $buildingAttribute ]]; then
+-            pathToConfig="$(nixBuild $buildFile -A "${attr:+$attr.}config.system.build.vmWithBootLoader" "${extraBuildFlags[@]}")"
++            pathToConfig="$(nixBuild "$buildFile" -A "${attr:+$attr.}config.system.build.vmWithBootLoader" "${extraBuildFlags[@]}")"
+         elif [[ -z $flake ]]; then
+             pathToConfig="$(nixBuild '<nixpkgs/nixos>' -A vmWithBootLoader -k "${extraBuildFlags[@]}")"
+         else

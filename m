@@ -1,49 +1,155 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.tensorboard: 2.18.0 -> 2.19.0
-Date: Thu, 13 Mar 2025 10:07:37 +0000
-Message-ID: <389472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.tensorboard: 2.18.0 -> 2.19.0
+Date: Thu, 13 Mar 2025 10:07:38 +0000
+Message-ID: <389472.patch.256db2e5b7e9@nixpkgs.nixlore.dev>
+In-Reply-To: <389472@nixpkgs.nixlore.dev>
+References: <389472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389472/commits/256db2e5b7e925e2b388a8a14ea7bd972e7ee95d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/tensorflow/tensorboard/compare/2.18.0...2.19.0
 
 Changelog: https://github.com/tensorflow/tensorboard/releases/tag/2.19.0
-
-cc @abbradar
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tensorboard/default.nix    | 64 +++++++++----------
+ pkgs/top-level/python-packages.nix            |  4 --
+ 2 files changed, 31 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389472
-base-commit: 298793e609a4197cbbd0e6231aeca0672023e801
+diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+index 685aba22686b..2a7be3be31b1 100644
+--- a/pkgs/development/python-modules/tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorboard/default.nix
+@@ -2,37 +2,35 @@
+   lib,
+   fetchPypi,
+   buildPythonPackage,
+-  pythonOlder,
+-  numpy,
+-  wheel,
+-  werkzeug,
+-  protobuf,
++
++  # dependencies
++  absl-py,
+   grpcio,
+   markdown,
+-  absl-py,
+-  google-auth-oauthlib,
++  numpy,
++  packaging,
++  protobuf,
+   setuptools,
+-  standard-imghdr,
++  six,
+   tensorboard-data-server,
+-  tensorboard-plugin-wit,
+-  tensorboard-plugin-profile,
+-}:
++  werkzeug,
++  standard-imghdr,
+ 
+-# tensorflow/tensorboard is built from a downloaded wheel, because
+-# https://github.com/tensorflow/tensorboard/issues/719 blocks
+-# buildBazelPackage.
++  versionCheckHook,
++}:
+ 
+ buildPythonPackage rec {
+   pname = "tensorboard";
+-  version = "2.18.0";
++  version = "2.19.0";
+   format = "wheel";
+-  disabled = pythonOlder "3.9";
+ 
++  # tensorflow/tensorboard is built from a downloaded wheel, because
++  # https://github.com/tensorflow/tensorboard/issues/719 blocks buildBazelPackage.
+   src = fetchPypi {
+     inherit pname version format;
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-EHykghdF9z4q76AsUP9wqbaU8595CxHm9oL30yZ0Xqs=";
++    hash = "sha256-XnG5hmOmQafOim5wsL6OGkwMRdSHYLB2ODrEdVw1uaA=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -40,28 +38,23 @@ buildPythonPackage rec {
+     "protobuf"
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     absl-py
+     grpcio
+-    google-auth-oauthlib
+     markdown
+     numpy
++    packaging
+     protobuf
+     setuptools
+-    standard-imghdr
++    six
+     tensorboard-data-server
+-    tensorboard-plugin-profile
+-    tensorboard-plugin-wit
+     werkzeug
+-    # not declared in install_requires, but used at runtime
+-    # https://github.com/NixOS/nixpkgs/issues/73840
+-    wheel
+-  ];
+ 
+-  # in the absence of a real test suite, run cli and imports
+-  checkPhase = ''
+-    $out/bin/tensorboard --help > /dev/null
+-  '';
++    # Requires 'imghdr' which has been removed from python in 3.13
++    # ModuleNotFoundError: No module named 'imghdr'
++    # https://github.com/tensorflow/tensorboard/issues/6964
++    standard-imghdr
++  ];
+ 
+   pythonImportsCheck = [
+     "tensorboard"
+@@ -73,12 +66,17 @@ buildPythonPackage rec {
+     "tensorboard.util"
+   ];
+ 
+-  meta = with lib; {
++  nativeCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++
++  meta = {
+     changelog = "https://github.com/tensorflow/tensorboard/blob/${version}/RELEASE.md";
+     description = "TensorFlow's Visualization Toolkit";
+     homepage = "https://www.tensorflow.org/";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     mainProgram = "tensorboard";
+-    maintainers = with maintainers; [ abbradar ];
++    maintainers = with lib.maintainers; [ abbradar ];
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 26581cde0bc4..790204436ce7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16445,13 +16445,9 @@ self: super: with self; {
+       grpcioTF = self.grpcio.override {
+         protobuf = protobufTF;
+       };
+-      tensorboard-plugin-profileTF = self.tensorboard-plugin-profile.override {
+-        protobuf = protobuf-pythonTF;
+-      };
+       tensorboardTF = self.tensorboard.override {
+         grpcio = grpcioTF;
+         protobuf = protobuf-pythonTF;
+-        tensorboard-plugin-profile = tensorboard-plugin-profileTF;
+       };
+     };
+   in

@@ -1,29 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cobalt: move to by-name and modernize
-Date: Thu, 13 Mar 2025 04:34:59 +0000
-Message-ID: <389398.rc1992768214@nixpkgs.nixlore.dev>
-In-Reply-To: <389398.patch.e8102bc46fc1@nixpkgs.nixlore.dev>
-References: <389398@nixpkgs.nixlore.dev> <389398.patch.e8102bc46fc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stratisd: 3.7.3 -> 3.8.0
+Date: Thu, 13 Mar 2025 04:39:31 +0000
+Message-ID: <389415.rc1992777921@nixpkgs.nixlore.dev>
+In-Reply-To: <389415.patch.227cc6ec7328@nixpkgs.nixlore.dev>
+References: <389415@nixpkgs.nixlore.dev> <389415.patch.227cc6ec7328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389398#discussion_r1992768214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389415#discussion_r1992777921
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cobalt/package.nix b/pkgs/by-name/co/cobalt/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/st/stratis-cli/package.nix b/pkgs/by-name/st/stratis-cli/package.nix
+> @@ -7,14 +7,14 @@
 > [...]
-> +  };
-> +
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-j2xmEoMV7lVhqj4lKWA3QdEDEGUpRlZc4ikZoDQJlB8=";
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = [ "--version" ];
-> +  versionCheckProgram = "${placeholder "out"}/bin/cobalt";
+>      owner = "stratis-storage";
+>      repo = pname;
+>      tag = "v${version}";
+> -    hash = "sha256-F/RP/bWf2fV1IvNbrkYX3d94om1kACNe+oJI8pXM5P4=";
+> +    hash = "sha256-hbkklUX8QHGl9O+0Bcem6nbwyp6jbzFz5YtArh0W0oE=";
+>    };
+>  
+>    nativeBuildInputs = with python3Packages; [
 
 ```suggestion
+  build-system = with python3Packages; [
 ```
-Shouldn't be necessary.
+and `dependencies`

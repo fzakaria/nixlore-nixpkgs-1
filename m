@@ -1,32 +1,25 @@
-From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: Update pinned Nixpkgs
-Date: Thu, 13 Mar 2025 23:22:15 +0000
-Message-ID: <389680.patch.19bd6527aeeb@nixpkgs.nixlore.dev>
-In-Reply-To: <389680@nixpkgs.nixlore.dev>
-References: <389680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] slepc: init at 3.22.2
+Date: Thu, 13 Mar 2025 23:24:47 +0000
+Message-ID: <389678.rc1994423469@nixpkgs.nixlore.dev>
+In-Reply-To: <389678.patch.1cde35aa8fd6@nixpkgs.nixlore.dev>
+References: <389678@nixpkgs.nixlore.dev> <389678.patch.1cde35aa8fd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389680/commits/19bd6527aeebaac2447b5552654c9f02d3ea0ed3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678#discussion_r1994423469
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the nixpkgs-unstable channel: https://hydra.nixos.org/eval/1813168#tabs-inputs
+> diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
+> @@ -174,10 +174,14 @@ stdenv.mkDerivation rec {
+>    # the library is installed and available.
+>    doInstallCheck = true;
+>    installCheckTarget = "check_install";
+> -  nativeInstallCheckInputs = [ mpiCheckPhaseHook ];
+> +  nativeInstallCheckInputs = [
+> +    mpiCheckPhaseHook
+> +  ] ++ lib.optional pythonSupport python3Packages.pythonImportsCheckHook;
 
-(cherry picked from commit 1d6ee7d8eef7a862fae395231567b5dd2075a935)
----
- ci/pinned-nixpkgs.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/ci/pinned-nixpkgs.json b/ci/pinned-nixpkgs.json
-index 83a1e733ff05..c5c558dc61bc 100644
---- a/ci/pinned-nixpkgs.json
-+++ b/ci/pinned-nixpkgs.json
-@@ -1,4 +1,4 @@
- {
--  "rev": "5757bbb8bd7c0630a0cc4bb19c47e588db30b97c",
--  "sha256": "0px0lr7ad2zrws400507c9w5nnaffz9mp9hqssm64icdm6f6h0fz"
-+  "rev": "573c650e8a14b2faa0041645ab18aed7e60f0c9a",
-+  "sha256": "0qg99zj0gb0pc6sjlkmwhk1c1xz14qxmk6gamgfmcxpsfdp5vn72"
- }
+Use `lib.optionals`

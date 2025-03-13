@@ -1,15 +1,15 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/programs/bash: nixpkgs/master build failed after 682a80b
-Date: Thu, 13 Mar 2025 16:59:54 +0000
-Message-ID: <389551.c2722006360@nixpkgs.nixlore.dev>
-In-Reply-To: <389551@nixpkgs.nixlore.dev>
-References: <389551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: allow setting lsColorsFile to null
+Date: Thu, 13 Mar 2025 17:02:34 +0000
+Message-ID: <389549.c2722013860@nixpkgs.nixlore.dev>
+In-Reply-To: <389549@nixpkgs.nixlore.dev>
+References: <389549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389551#issuecomment-2722006360
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389549#issuecomment-2722013860
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#389549
+This is the fix I had in mind, looks good by inspection (haven't tested it).

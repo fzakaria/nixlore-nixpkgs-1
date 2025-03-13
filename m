@@ -1,30 +1,21 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Thu, 13 Mar 2025 23:06:09 +0000
-Message-ID: <388735.rc1994407976@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misskey: apply patch for CVE-2025-24896
+Date: Thu, 13 Mar 2025 23:10:50 +0000
+Message-ID: <388822.r2683558644@nixpkgs.nixlore.dev>
+In-Reply-To: <388822@nixpkgs.nixlore.dev>
+References: <388822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r1994407976
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388822#pullrequestreview-2683558644
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  version = "0-unstable-2024-03-10";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "apple";
-> +    repo = "ml-cross-entropy";
-> +    rev = "24fbe4b5dab9a6c250a014573613c1890190536c"; # no tags
-> +    sha256 = "sha256-BVPon+T7chkpozX/IZU3KZMw1zRzlYVvF/22JWKjT2Y=";
+Approved.
 
-it must be
-```
-hash = "sha256-BVPon+T......
-```
+Patch appears to be the correct one, target file hasn't been touched since our release.
+
+`nixpkgs-review` happy, nixos x86_64 & aarch64-linux. `passthru.tests` successful, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

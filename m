@@ -1,15 +1,15 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] strongswan: 5.9.14 -> 6.0.2
-Date: Wed, 12 Mar 2025 23:00:35 +0000
-Message-ID: <362302.c2719309836@nixpkgs.nixlore.dev>
-In-Reply-To: <362302@nixpkgs.nixlore.dev>
-References: <362302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: add `suppressNvidiaDriverAssertion` option
+Date: Thu, 13 Mar 2025 00:54:20 +0000
+Message-ID: <362197.c2719468416@nixpkgs.nixlore.dev>
+In-Reply-To: <362197@nixpkgs.nixlore.dev>
+References: <362197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362302#issuecomment-2719309836
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362197#issuecomment-2719468416
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably, yeah. I think merge it then, if nobody has had any objections.
+@SomeoneSerge Is there any issue preventing this PR?

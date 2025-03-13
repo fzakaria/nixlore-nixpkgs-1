@@ -1,39 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kas: pass TERMINFO environment variable
-Date: Thu, 13 Mar 2025 14:14:27 +0000
-Message-ID: <387602.r2682107425@nixpkgs.nixlore.dev>
-In-Reply-To: <387602@nixpkgs.nixlore.dev>
-References: <387602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantata: 2.5.0 -> 3.3.1
+Date: Thu, 13 Mar 2025 15:00:00 +0000
+Message-ID: <387720.c2721573633@nixpkgs.nixlore.dev>
+In-Reply-To: <387720@nixpkgs.nixlore.dev>
+References: <387720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387602#pullrequestreview-2682107425
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387720#issuecomment-2721573633
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387602`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- kas
-- kas.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- kas
-- kas.dist
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+taglib 2.x was merged to `staging` since it's a mass-rebuild. It's on `master` as of the latest `staging-next` merge a few days ago.

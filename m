@@ -1,37 +1,38 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/90] firefox-beta-unwrapped: 135.0b9 -> 137.0b2
-Date: Thu, 13 Mar 2025 03:11:18 +0000
-Message-ID: <389419.patch.1a8b93ecace6@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/90] mopidy-jellyfin: 1.0.5 -> 1.0.6 (#385274)
+Date: Thu, 13 Mar 2025 03:11:19 +0000
+Message-ID: <389419.patch.bdd6a8c6ee4d@nixpkgs.nixlore.dev>
 In-Reply-To: <389419@nixpkgs.nixlore.dev>
 References: <389419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/1a8b93ecace62e7d26b2981fa1bde69dda052541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389419/commits/bdd6a8c6ee4d4e91715d90b90955913ab500ae44
 X-GitHub-Login: 0xTheFr34k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2e2cc5afe9fd96c55225ce64876efad73b5cf7a)
 ---
- .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/mopidy/jellyfin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-index 72c63727cf2c..6ed995b70a90 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/applications/audio/mopidy/jellyfin.nix b/pkgs/applications/audio/mopidy/jellyfin.nix
+index 9a2e7fe34c7b..2fa97278fc96 100644
+--- a/pkgs/applications/audio/mopidy/jellyfin.nix
++++ b/pkgs/applications/audio/mopidy/jellyfin.nix
+@@ -7,12 +7,12 @@
  
- buildMozillaMach rec {
-   pname = "firefox-beta";
--  version = "135.0b9";
-+  version = "137.0b2";
-   applicationName = "Mozilla Firefox Beta";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "3007c2a8743e4444226e66f0c11f53f01255c09702deda7de83bbe134a19c324b8b49de78d3211b20bb82c7b2040127145d2e39ed8aa81c653ac4397c46476f6";
-+    sha512 = "ac9d9635ede14506bf579735768cc643843c658122be89bb223f1c08702ee570757fbf091cf8191ad614688fff2330964ce728e51ea2519a801b838df94cc5d2";
+ python3Packages.buildPythonApplication rec {
+   pname = "mopidy-jellyfin";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src = fetchPypi {
+     inherit version;
+-    pname = "Mopidy-Jellyfin";
+-    hash = "sha256-cZliraTxTAJ2dXaxttWI3x4wCkmEhEo33GTNtAYwgTc=";
++    pname = "mopidy_jellyfin";
++    hash = "sha256-IKCPypMuluR0+mMALp8lB1oB1pSw4rN4rOl/eKn+Qvo=";
    };
  
-   meta = {
+   propagatedBuildInputs = [

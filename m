@@ -1,26 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yetris: init at 2.1.0
-Date: Thu, 13 Mar 2025 00:09:06 +0000
-Message-ID: <388319.c2719393688@nixpkgs.nixlore.dev>
-In-Reply-To: <388319@nixpkgs.nixlore.dev>
-References: <388319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-desktop: add podman to PATH
+Date: Thu, 13 Mar 2025 00:15:01 +0000
+Message-ID: <388478.r2680133350@nixpkgs.nixlore.dev>
+In-Reply-To: <388478@nixpkgs.nixlore.dev>
+References: <388478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388319#issuecomment-2719393688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388478#pullrequestreview-2680133350
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388319`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yetris
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

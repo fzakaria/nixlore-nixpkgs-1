@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckbcomp: 1.234 -> 1.235
-Date: Thu, 13 Mar 2025 10:13:56 +0000
-Message-ID: <389473.patch.1f0ca5cff52c@nixpkgs.nixlore.dev>
-In-Reply-To: <389473@nixpkgs.nixlore.dev>
-References: <389473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: Make it possible to set alternative LS_COLORS
+Date: Thu, 13 Mar 2025 10:15:32 +0000
+Message-ID: <389316.rc1993196828@nixpkgs.nixlore.dev>
+In-Reply-To: <389316.rc1992469275@nixpkgs.nixlore.dev>
+References: <389316@nixpkgs.nixlore.dev> <389316.rc1992469275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389473/commits/1f0ca5cff52c6fea3d131217a5e0cacb94926b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#discussion_r1993196828
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ck/ckbcomp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/bash/ls-colors.nix b/nixos/modules/programs/bash/ls-colors.nix
+> @@ -13,11 +13,17 @@ in
+>      programs.bash.enableLsColors = lib.mkEnableOption "extra colors in directory listings" // {
+>        default = true;
+>      };
+> +    programs.bash.lsColorsFile = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "";
+> +      example = ''''${pkgs.dircolors-solarized}/ansi-dark'';
 
-diff --git a/pkgs/by-name/ck/ckbcomp/package.nix b/pkgs/by-name/ck/ckbcomp/package.nix
-index 5a75bb7e570c..4633015eca5a 100644
---- a/pkgs/by-name/ck/ckbcomp/package.nix
-+++ b/pkgs/by-name/ck/ckbcomp/package.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ckbcomp";
--  version = "1.234";
-+  version = "1.235";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "console-setup";
-     rev = version;
--    sha256 = "sha256-Sd2/bSBv7kb7CiPYGdK/3AkZQtIY0bCVSN7pGZzyvfM=";
-+    sha256 = "sha256-EGUPj5MesEhC+W6E+8Cute3HtpurwZk0TlcLBReepvI=";
-   };
- 
-   buildInputs = [ perl ];
+oh that nice!

@@ -1,38 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python313Packages.pkginfo: 1.12.0 -> 1.12.1.2
-Date: Thu, 13 Mar 2025 18:13:31 +0000
-Message-ID: <389579.patch.e495ba108f2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python313Packages.tokenize-rt: 5.2.0 -> 6.1.0
+Date: Thu, 13 Mar 2025 18:13:32 +0000
+Message-ID: <389579.patch.060903872203@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/e495ba108f2c458e155e4bca96383fd8919ead6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/0609038722039c76ca5f53c2583923eeed69d577
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://pypi.org/project/pkginfo/#pkginfo-changelog
+Diff: https://github.com/asottile/tokenize-rt/compare/v5.2.0...v6.1.0
 ---
- pkgs/development/python-modules/pkginfo/default.nix | 4 ++--
+ pkgs/development/python-modules/tokenize-rt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pkginfo/default.nix b/pkgs/development/python-modules/pkginfo/default.nix
-index 0048c0a12607..da9483a54b5d 100644
---- a/pkgs/development/python-modules/pkginfo/default.nix
-+++ b/pkgs/development/python-modules/pkginfo/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/tokenize-rt/default.nix b/pkgs/development/python-modules/tokenize-rt/default.nix
+index 1634f7681363..b3e994e26020 100644
+--- a/pkgs/development/python-modules/tokenize-rt/default.nix
++++ b/pkgs/development/python-modules/tokenize-rt/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pkginfo";
--  version = "1.12.0";
-+  version = "1.12.1.2";
+   pname = "tokenize-rt";
+-  version = "5.2.0";
++  version = "6.1.0";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-itkaBEWgNngrk2bvi4wsUCkfg6VTR4uoWAxz0yFXAM8=";
-+    hash = "sha256-XNlXgkrDbxQCYJZOujxr5kQqg1m4xI9K35AhDzOgS3s=";
+   disabled = isPy27;
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "asottile";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-G4Dn6iZLVOovzfEt9eMzp93mTX+bo0tHI5cCbaJLxBQ=";
++    hash = "sha256-7ykczY73KkqR99tYLL/5bgr9bqU444qHs2ONz+ldVyg=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ setuptools ];

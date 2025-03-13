@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bumpp: 10.0.3 -> 10.1.0
-Date: Thu, 13 Mar 2025 18:12:07 +0000
-Message-ID: <389578.patch.ada5a5680ed5@nixpkgs.nixlore.dev>
-In-Reply-To: <389578@nixpkgs.nixlore.dev>
-References: <389578@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2025-03-13
+Date: Thu, 13 Mar 2025 18:12:16 +0000
+Message-ID: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389578/commits/ada5a5680ed57bb19cf2ac04a06dc340928be291
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bumpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Helpful links
 
-diff --git a/pkgs/by-name/bu/bumpp/package.nix b/pkgs/by-name/bu/bumpp/package.nix
-index 1cb0020961e2..f6adf59a0c90 100644
---- a/pkgs/by-name/bu/bumpp/package.nix
-+++ b/pkgs/by-name/bu/bumpp/package.nix
-@@ -13,18 +13,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bumpp";
--  version = "10.0.3";
-+  version = "10.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "antfu-collective";
-     repo = "bumpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7e0p/mrGtyUO3za02d6fGS3ynF/txjieQ5w48UZooKQ=";
-+    hash = "sha256-m4m4mZFge9S0zP0E6XWfeFitx0t+QOl+nXM0oFtlIgU=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-NztqIE/0FSeFdteCPAPm/KgrD0Ax95HKe0FwWjj9unc=";
-+    hash = "sha256-duxpym1DlJM4q5j0wmrubYiAHQ3cDEFfeD9Gyic6mbI=";
-   };
- 
-   nativeBuildInputs = [
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/386822
+- next staging-next: #395862
+##### Important breakages
+_nothing notable so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389579
+base-commit: 89bf2a143a865589d0faef0d43767ead4a771189

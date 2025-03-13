@@ -1,16 +1,16 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 134.0.6998.35-1 -> 134.0.6998.88-1
-Date: Thu, 13 Mar 2025 15:08:49 +0000
-Message-ID: <389528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 134.0.6998.35-1 -> 134.0.6998.88-1
+Date: Thu, 13 Mar 2025 15:08:50 +0000
+Message-ID: <389528.patch.a86947c7871d@nixpkgs.nixlore.dev>
+In-Reply-To: <389528@nixpkgs.nixlore.dev>
+References: <389528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389528/commits/a86947c7871d5c3589b0578e5d86fd7eda923adb
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Same underlying changes as #388816
 
 https://chromereleases.googleblog.com/2025/03/stable-channel-update-for-desktop_10.html
 
@@ -18,37 +18,63 @@ This update includes 5 security fixes.
 
 CVEs:
 CVE-2025-1920 CVE-2025-2135 CVE-2025-2136 CVE-2025-2137
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/chromium/info.json     | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389528
-base-commit: 7689aae626aa25c0e0c1a011909f74be9d9ad4a8
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index b2c9a76cb670..f0434cc6c658 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -786,7 +786,7 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "134.0.6998.35",
++    "version": "134.0.6998.88",
+     "deps": {
+       "depot_tools": {
+         "rev": "e42fac3e9c1726ab14a61a25e6291d9ccc49e688",
+@@ -797,16 +797,16 @@
+         "hash": "sha256-EqbwCLkseND1v3UqM+49N7GuoXJ3PlJjWOes4OijQ3U="
+       },
+       "ungoogled-patches": {
+-        "rev": "134.0.6998.35-1",
+-        "hash": "sha256-gwU3fNDrBGql5NSzkf+TBsQKxmk6zhQnFJ1Es2sHgl8="
++        "rev": "134.0.6998.88-1",
++        "hash": "sha256-Mn7Cr2jCSh1yMw6racIPAbj0gX44xhonHMQLSz4La/E="
+       },
+       "npmHash": "sha256-oVoTruhxTymYiGkELd2Oa1wOfjGLtChQZozP4GzOO1A="
+     },
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "ea6ef4c2ac15ae95d2cfd65682da62c093415099",
+-        "hash": "sha256-Y/3V1cmna7nSJkS05SYsDxtPTz8bF7Q8fWYxVhVSy/g=",
++        "rev": "7e3d5c978c6d3a6eda25692cfac7f893a2b20dd0",
++        "hash": "sha256-4RRB7uYI3I7c1dSypU2gzF9TCA2MJ7yStKEvm6vfSnE=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -1026,8 +1026,8 @@
+       },
+       "src/third_party/devtools-frontend/src": {
+         "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
+-        "rev": "044764a564924c9aa0897ba8c50149acc7ddf364",
+-        "hash": "sha256-T8BlvYNMF77BubiR4tMvW8iAhqS0ppPAESO48/mNX3w="
++        "rev": "65b3f414b81ffe4df49202af6fc75bc26a3cb109",
++        "hash": "sha256-rdBpJWdQ5VtFnIfbr/Vq1q1euSvkbY8iIqyuTMAS2KM="
+       },
+       "src/third_party/dom_distiller_js/dist": {
+         "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
+@@ -1566,8 +1566,8 @@
+       },
+       "src/v8": {
+         "url": "https://chromium.googlesource.com/v8/v8.git",
+-        "rev": "debba63b78f8791411bff379835982cb2e8cabfa",
+-        "hash": "sha256-iOpnf4jq4bl0CJlHngJ1BV6b0VY1PigJIIjVXk4rqOE="
++        "rev": "a57459aad9ec3ed5f78d9ded700d52e31029efd2",
++        "hash": "sha256-IE1X6lfMyoXsN+7ebJ3RWXAgpR98AjituL3faQbNag0="
+       }
+     }
+   }

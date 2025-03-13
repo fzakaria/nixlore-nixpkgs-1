@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 2412-2 -> 2412-3
-Date: Thu, 13 Mar 2025 10:48:15 +0000
-Message-ID: <389244.merged.1741862895@nixpkgs.nixlore.dev>
-In-Reply-To: <389244@nixpkgs.nixlore.dev>
-References: <389244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats: fix infinite recursion when validating config
+Date: Thu, 13 Mar 2025 10:49:03 +0000
+Message-ID: <389440.r2681404757@nixpkgs.nixlore.dev>
+In-Reply-To: <389440@nixpkgs.nixlore.dev>
+References: <389440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389244
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389440#pullrequestreview-2681404757
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e3ced7773c56a50ae43cc600176a30324fadb0f.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

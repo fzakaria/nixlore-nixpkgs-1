@@ -1,23 +1,23 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: standardize JDKs on darwin
-Date: Wed, 12 Mar 2025 16:19:30 +0000
-Message-ID: <375212.r2679108746@nixpkgs.nixlore.dev>
-In-Reply-To: <375212@nixpkgs.nixlore.dev>
-References: <375212@nixpkgs.nixlore.dev>
+Date: Thu, 13 Mar 2025 00:23:48 +0000
+Message-ID: <375212.rc1992471417@nixpkgs.nixlore.dev>
+In-Reply-To: <375212.rc1991850712@nixpkgs.nixlore.dev>
+References: <375212@nixpkgs.nixlore.dev> <375212.rc1991850712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375212#pullrequestreview-2679108746
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375212#discussion_r1992471417
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
+> @@ -19,7 +19,7 @@ let
+>    providedCpuTypes = builtins.filter (arch: builtins.elem arch validCpuTypes) (
+>      builtins.attrNames sourcePerArch
+>    );
+> -  result = stdenv.mkDerivation {
+> +  result = stdenv.mkDerivation rec {
 
-Code looks good to me. I'm not a darwin user, nor do I have a setup to test darwin (and admittedly, nor do I really want to set one up), so I leave in-practice testing to others.
-
-Minor concern about the scoping of `rec` ~~and a complaint about darwin~~, that's all.
-
-Thank you for the standardization, definitely necessary.
-
-Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
+I always forget that I'm supposed to use `finalAttrs` instead. Updated

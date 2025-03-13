@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.23.0 -> 1.24.0
-Date: Thu, 13 Mar 2025 21:08:39 +0000
-Message-ID: <389641.c2722695749@nixpkgs.nixlore.dev>
-In-Reply-To: <389641@nixpkgs.nixlore.dev>
-References: <389641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.reolink-aio: 0.12.1 -> 0.12.2
+Date: Thu, 13 Mar 2025 21:10:35 +0000
+Message-ID: <389647.c2722699356@nixpkgs.nixlore.dev>
+In-Reply-To: <389647@nixpkgs.nixlore.dev>
+References: <389647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389641#issuecomment-2722695749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389647#issuecomment-2722699356
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 389641`
+Command: `nixpkgs-review pr 389647`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 5 packages built:
 
-- authentik
-- prowler
-- prowler.dist
-- python312Packages.msgraph-sdk
-- python312Packages.msgraph-sdk.dist
-- python313Packages.msgraph-sdk
-- python313Packages.msgraph-sdk.dist
+- home-assistant-component-tests.reolink
+- python312Packages.reolink-aio
+- python312Packages.reolink-aio.dist
+- python313Packages.reolink-aio
+- python313Packages.reolink-aio.dist

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: enable `nix-experimental` feature flag
-Date: Thu, 13 Mar 2025 16:29:47 +0000
-Message-ID: <384215.merged.1741883387@nixpkgs.nixlore.dev>
-In-Reply-To: <384215@nixpkgs.nixlore.dev>
-References: <384215@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvmPackages_17.tblgen on aarch64-linux
+Date: Thu, 13 Mar 2025 17:43:30 +0000
+Message-ID: <384508.c2722174029@nixpkgs.nixlore.dev>
+In-Reply-To: <384508@nixpkgs.nixlore.dev>
+References: <384508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384215
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384508#issuecomment-2722174029
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e28e308a5b86cff3e7bb98435f97c64a1f0d5470.
+This actually affects clang17 as a whole, not only the tblgen thing.

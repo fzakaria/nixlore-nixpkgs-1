@@ -1,43 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] fedimint: 0.5.0 -> 0.5.1
-Date: Thu, 13 Mar 2025 03:19:14 +0000
-Message-ID: <389421.patch.bb33edf2bc7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python312Packages.simplesqlite: 1.5.3 -> 1.5.4
+Date: Thu, 13 Mar 2025 03:19:15 +0000
+Message-ID: <389421.patch.bfd8ab42d8e9@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/bb33edf2bc7fd72a7a7b1e34a8fbe4bbcb0aa794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/bfd8ab42d8e9bca218639670d1ce9fa06bc7e27a
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/fedimint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/simplesqlite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fe/fedimint/package.nix b/pkgs/by-name/fe/fedimint/package.nix
-index 593a79070073..5332b713891e 100644
---- a/pkgs/by-name/fe/fedimint/package.nix
-+++ b/pkgs/by-name/fe/fedimint/package.nix
-@@ -10,17 +10,17 @@
+diff --git a/pkgs/development/python-modules/simplesqlite/default.nix b/pkgs/development/python-modules/simplesqlite/default.nix
+index 7272c8866184..48ba62e46612 100644
+--- a/pkgs/development/python-modules/simplesqlite/default.nix
++++ b/pkgs/development/python-modules/simplesqlite/default.nix
+@@ -14,14 +14,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "fedimint";
--  version = "0.5.0";
-+  version = "0.5.1";
+ buildPythonPackage rec {
+   pname = "SimpleSQLite";
+-  version = "1.5.3";
++  version = "1.5.4";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "fedimint";
-     repo = "fedimint";
-     rev = "v${version}";
--    hash = "sha256-0MM5xpxBam95vSepDvVtpt/997XyC8aOqDiyPykHRRc=";
-+    hash = "sha256-dhZYOfXepOnt1lQEgrM/y++5V58weiiTMAyMKl2t37Q=";
+     owner = "thombashi";
+     repo = "SimpleSQLite";
+     tag = "v${version}";
+-    hash = "sha256-jwty2c8xelLU/m73aodHBj9V9jSw6jjJI7HIzqDTy3A=";
++    hash = "sha256-PObyZmmECxp6keRymYFGi4Uf07yNHu6rUIqSrRx2bPE=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-mSj8B9Ma9Zoz5SYmVj2yW0ZK6dqaMgq+nNPPFG0aIrY=";
-+  cargoHash = "sha256-WElH4AdLlF/BuxRrURUv6xNGUVBZ6hhSFg1p+T3jG54=";
- 
-   nativeBuildInputs = [
-     protobuf
+   nativeBuildInputs = [ setuptools ];

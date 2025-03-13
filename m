@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] nixosTests.auto-cpufreq: migrate to runTest
-Date: Thu, 13 Mar 2025 22:59:12 +0000
-Message-ID: <389675.patch.48dda151d30d@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] nixosTests.autobrr: migrate to runTest
+Date: Thu, 13 Mar 2025 22:59:13 +0000
+Message-ID: <389675.patch.b1d55f037ed1@nixpkgs.nixlore.dev>
 In-Reply-To: <389675@nixpkgs.nixlore.dev>
 References: <389675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/48dda151d30d11086ba0fc25c3c01fffea75f90e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/b1d55f037ed12a831cb9755f8d871320cbe7ea71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,80 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Part Of #386873
 ---
- nixos/tests/all-tests.nix    |  2 +-
- nixos/tests/auto-cpufreq.nix | 50 ++++++++++++++++--------------------
- 2 files changed, 23 insertions(+), 29 deletions(-)
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/autobrr.nix   | 40 +++++++++++++++++++--------------------
+ 2 files changed, 20 insertions(+), 22 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0d933ca6e4f1..8612b97d66ff 100644
+index 8612b97d66ff..1f865782bf9c 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -185,7 +185,7 @@ in {
-   audiobookshelf = runTest ./audiobookshelf.nix;
+@@ -186,7 +186,7 @@ in {
    auth-mysql = runTest ./auth-mysql.nix;
    authelia = runTest ./authelia.nix;
--  auto-cpufreq = handleTest ./auto-cpufreq.nix {};
-+  auto-cpufreq = runTest ./auto-cpufreq.nix;
-   autobrr = handleTest ./autobrr.nix {};
+   auto-cpufreq = runTest ./auto-cpufreq.nix;
+-  autobrr = handleTest ./autobrr.nix {};
++  autobrr = runTest ./autobrr.nix;
    avahi = handleTest ./avahi.nix {};
    avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
-diff --git a/nixos/tests/auto-cpufreq.nix b/nixos/tests/auto-cpufreq.nix
-index 79129cf1ffaf..a86fe02bf098 100644
---- a/nixos/tests/auto-cpufreq.nix
-+++ b/nixos/tests/auto-cpufreq.nix
-@@ -1,33 +1,27 @@
+   ayatana-indicators = runTest ./ayatana-indicators.nix;
+diff --git a/nixos/tests/autobrr.nix b/nixos/tests/autobrr.nix
+index f73f7fbb0d4a..c6b820057272 100644
+--- a/nixos/tests/autobrr.nix
++++ b/nixos/tests/autobrr.nix
+@@ -1,25 +1,23 @@
 -import ./make-test-python.nix (
--  { pkgs, ... }:
-+{
-+  name = "auto-cpufreq-server";
+-  { lib, ... }:
++{ lib, ... }:
  
 -  {
--    name = "auto-cpufreq-server";
--
--    nodes = {
--      machine =
--        { pkgs, ... }:
--        {
--          # service will still start but since vm inside qemu cpufreq adjustments
--          # cannot be made. This will resource in the following error but the service
--          # remains up:
--          #   ERROR:
--          #   Couldn't find any of the necessary scaling governors.
--          services.auto-cpufreq = {
--            enable = true;
--            settings = {
--              charger = {
--                turbo = "auto";
--              };
--            };
-+  nodes = {
-+    machine = {
-+      # service will still start but since vm inside qemu cpufreq adjustments
-+      # cannot be made. This will resource in the following error but the service
-+      # remains up:
-+      #   ERROR:
-+      #   Couldn't find any of the necessary scaling governors.
-+      services.auto-cpufreq = {
+-    name = "autobrr";
+-    meta.maintainers = with lib.maintainers; [ av-gal ];
++{
++  name = "autobrr";
++  meta.maintainers = with lib.maintainers; [ av-gal ];
+ 
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        services.autobrr = {
+-          enable = true;
+-          # We create this secret in the Nix store (making it readable by everyone).
+-          # DO NOT DO THIS OUTSIDE OF TESTS!!
+-          secretFile = pkgs.writeText "session_secret" "not-secret";
+-        };
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.autobrr = {
 +        enable = true;
-+        settings = {
-+          charger = {
-+            turbo = "auto";
-           };
-         };
-+      };
-     };
-+  };
++        # We create this secret in the Nix store (making it readable by everyone).
++        # DO NOT DO THIS OUTSIDE OF TESTS!!
++        secretFile = pkgs.writeText "session_secret" "not-secret";
+       };
++    };
  
 -    testScript = ''
--      machine.start()
--      machine.wait_for_unit("auto-cpufreq.service")
--      machine.succeed("auto-cpufreq --force reset")
+-      machine.wait_for_unit("autobrr.service")
+-      machine.wait_for_open_port(7474)
+-      machine.succeed("curl --fail http://localhost:7474/")
 -    '';
 -  }
 -)
 +  testScript = ''
-+    machine.start()
-+    machine.wait_for_unit("auto-cpufreq.service")
-+    machine.succeed("auto-cpufreq --force reset")
++    machine.wait_for_unit("autobrr.service")
++    machine.wait_for_open_port(7474)
++    machine.succeed("curl --fail http://localhost:7474/")
 +  '';
 +}

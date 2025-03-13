@@ -1,35 +1,26 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: output config on failed gixy check
-Date: Thu, 13 Mar 2025 16:44:51 +0000
-Message-ID: <389550.patch.317689eefb01@nixpkgs.nixlore.dev>
-In-Reply-To: <389550@nixpkgs.nixlore.dev>
-References: <389550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: Make it possible to set alternative LS_COLORS
+Date: Thu, 13 Mar 2025 16:45:27 +0000
+Message-ID: <389316.c2721952475@nixpkgs.nixlore.dev>
+In-Reply-To: <389316@nixpkgs.nixlore.dev>
+References: <389316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389550/commits/317689eefb01c80fd17b295afc96a04faba3157b
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389316#issuecomment-2721952475
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes the gixy output can be hard to trace back to the module
-configurations that were merged into that config. Also provide a
-hint that this can happen due to merging incompatible services on
-the same hostname.
----
- pkgs/build-support/writers/scripts.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> This seems to break on the default value if the user doesn't set it themselves:
+> 
+> ```
+>        … while evaluating the option `programs.bash.lsColorsFile':
+> 
+>        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+> 
+>        error: A definition for option `programs.bash.lsColorsFile' is not of type `absolute path'. Definition values:
+>        - In `/nix/store/qqj96w11yl7hb3drm6xy1nqlx2hkkj4k-source/nixos/modules/programs/bash/ls-colors.nix': ""
+> ```
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 4450b79a8fa8..a1befd9aae6e 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -1107,7 +1107,7 @@ rec {
-       ''
-         # nginx-config-formatter has an error - https://github.com/1connect/nginx-config-formatter/issues/16
-         awk -f ${awkFormatNginx} "$textPath" | sed '/^\s*$/d' > $out
--        gixy $out
-+        gixy $out || (echo "\n\nThis can be caused by combining multiple incompatible services on the same hostname.\n\nFull merged config:\n\n"; cat $out; exit 1)
-       '';
- 
-   /**
+I made quick fix, can you review https://github.com/NixOS/nixpkgs/pull/389549?

@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tris203" <tris203@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexpect: init at 1.0.22
-Date: Thu, 13 Mar 2025 22:27:35 +0000
-Message-ID: <388026.c2722820086@nixpkgs.nixlore.dev>
-In-Reply-To: <388026@nixpkgs.nixlore.dev>
-References: <388026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 4.14.0-1.25074.7 -> 4.14.0-2.25120.5
+Date: Thu, 13 Mar 2025 22:35:58 +0000
+Message-ID: <388037.c2722831495@nixpkgs.nixlore.dev>
+In-Reply-To: <388037@nixpkgs.nixlore.dev>
+References: <388037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388026#issuecomment-2722820086
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388037#issuecomment-2722831495
+X-GitHub-Login: tris203
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #389662
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388037`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- roslyn-ls

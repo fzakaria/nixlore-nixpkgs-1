@@ -1,16 +1,26 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uv-build: init at 0.6.6
-Date: Wed, 12 Mar 2025 23:53:57 +0000
-Message-ID: <388519.c2719374655@nixpkgs.nixlore.dev>
-In-Reply-To: <388519@nixpkgs.nixlore.dev>
-References: <388519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yetris: init at 2.1.0
+Date: Thu, 13 Mar 2025 00:09:06 +0000
+Message-ID: <388319.c2719393688@nixpkgs.nixlore.dev>
+In-Reply-To: <388319@nixpkgs.nixlore.dev>
+References: <388319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388519#issuecomment-2719374655
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388319#issuecomment-2719393688
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One last final tweak to ensure that we continue to depend on `pkgs.uv` instead of `python3Packages.uv`.
-The derivation hash doesn't change, as both share the same `src`, which is the only thing needed for `built-by-uv` (and the change occurs in `passthru`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388319`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yetris

@@ -1,43 +1,49 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] telegram-desktop: 5.12.1 -> 5.12.3
-Date: Thu, 13 Mar 2025 12:28:57 +0000
-Message-ID: <389493.patch.7f3c986467cb@nixpkgs.nixlore.dev>
-In-Reply-To: <389493@nixpkgs.nixlore.dev>
-References: <389493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/update: Capture stdout in failure logs
+Date: Thu, 13 Mar 2025 12:30:22 +0000
+Message-ID: <389336.c2721094283@nixpkgs.nixlore.dev>
+In-Reply-To: <389336@nixpkgs.nixlore.dev>
+References: <389336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389493/commits/7f3c986467cb2ece63f9184dffea9a8cc3ce9a7b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389336#issuecomment-2721094283
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.12.1...v5.12.3
+> I'll take a look at this, but I suspect there are quite a few update scripts with this problem.
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.12.3
-(cherry picked from commit c722c2c454ea75943e327b0d67477c5abb97abb9)
----
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As an example, the update scripts I'm running use a nix shell with stdenv to do things, and stdenv writes a lot of stuff to stdout:
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index cb7d0dc0878a..0fecbe861422 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -46,14 +46,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.12.1";
-+  version = "5.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-lqIRiV8mxsmhoty0sLp7xBKX4essL09ertFSd8rXBS4=";
-+    hash = "sha256-foXIxFAE2a9AsHbqJKnqswW5EYSYu54DATKp//ixcVU=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+```
+structuredAttrs is enabled
+Running phase: unpackPhase
+unpacking source archive /nix/store/n7yzggkqjdj6bmdc1hj9zfiwgsq4y9rd-source-patched
+source root is source-patched
+Running phase: patchPhase
+Running phase: configureNuget
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Executing dotnetConfigureHook
+[...]
+```
+
+Another example, `nix-update lumafly` prints most of its output to stdout:
+
+```
+$ nix eval --json --impure --expr '
+[...]
+}' --extra-experimental-features 'flakes nix-command'
+fetch https://github.com/TheMulhima/lumafly/releases.atom
+Update 3.1.0.0 -> 3.3.0.0 in /home/david/src/nixpkgs/pkgs/by-name/lu/lumafly/package.nix
+$ nix-build --expr 'let src = (import "/home/david/src/nixpkgs" (if (builtins.hasAttr "config" (builtins.functionArgs (import "/home/david/src/nixpkgs"))) then { config.checkMeta = false; overlays = []; } else { }))."lumafly".src; in (src.overrideAttrs or (f: src // f src)) (_: { outputHash = ""; outputHashAlgo = "sha256"; })' --extra-experimental-features 'flakes nix-command'
+$ nix-build /home/david/src/nixpkgs -A lumafly.fetch-deps --no-out-link
+$ /nix/store/1k7qqc7q8ksz0i7la6w1z9k0zi2240w7-lumafly-3.3.0.0-fetch-deps
+Package maintainers:
+  - Rohan Rao (@rohanssrao)
+$ git -C /home/david/src/nixpkgs diff -- /home/david/src/nixpkgs/pkgs/by-name/lu/lumafly/package.nix
+No changes detected, skipping remaining steps
+```
+
+So all packages that use `passthru.updateScript = nix-update-script { };` will presumably be similar.

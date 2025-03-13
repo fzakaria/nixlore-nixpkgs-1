@@ -1,62 +1,41 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] firewalld: fix networkmanager integration
-Date: Thu, 13 Mar 2025 06:08:11 +0000
-Message-ID: <389437.patch.27d754aac6df@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] firewalld: fix paths
+Date: Thu, 13 Mar 2025 06:08:12 +0000
+Message-ID: <389437.patch.3a1c054bb939@nixpkgs.nixlore.dev>
 In-Reply-To: <389437@nixpkgs.nixlore.dev>
 References: <389437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389437/commits/27d754aac6dff811c2a01562a65a5380250ef40f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389437/commits/3a1c054bb9390e158652c1efe20367b2eb8ee252
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firewalld/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/fi/firewalld/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
-index 468d63e0db95..7fab2ce7beb6 100644
+index 7fab2ce7beb6..dae4be7bc773 100644
 --- a/pkgs/by-name/fi/firewalld/package.nix
 +++ b/pkgs/by-name/fi/firewalld/package.nix
-@@ -12,10 +12,12 @@
-   intltool,
-   ipset,
-   iptables,
-+  kdePackages,
-   kmod,
-   libnotify,
-   libxml2,
-   libxslt,
-+  networkmanager,
-   networkmanagerapplet,
-   pkg-config,
-   python3,
-@@ -56,7 +58,7 @@ stdenv.mkDerivation rec {
+@@ -57,12 +57,13 @@ stdenv.mkDerivation rec {
+ 
    postPatch =
      ''
-       substituteInPlace src/firewall/config/__init__.py.in \
--        --replace "/usr/share" "$out/share"
-+        --replace-fail /usr "$out"
+-      substituteInPlace src/firewall/config/__init__.py.in \
+-        --replace-fail /usr "$out"
++      substituteInPlace config/xmlschema/check.sh \
++        --replace-fail /usr/bin/ ""
  
-       for file in config/firewall-{applet,config}.desktop.in; do
-         substituteInPlace $file \
-@@ -65,7 +67,8 @@ stdenv.mkDerivation rec {
+-      for file in config/firewall-{applet,config}.desktop.in; do
+-        substituteInPlace $file \
+-          --replace "/usr/bin/" "$out/bin/"
++      for file in src/{firewall-offline-cmd.in,firewall/config/__init__.py.in} \
++        config/firewall-{applet,config}.desktop.in; do
++          substituteInPlace $file \
++            --replace-fail /usr "$out"
+       done
      ''
      + lib.optionalString withGui ''
-       substituteInPlace src/firewall-applet.in \
--        --replace "/usr/bin/nm-connection-editor" "${networkmanagerapplet}/bin/nm-connection-editor"
-+        --replace-fail "/usr/bin/systemsettings" "${kdePackages.systemsettings}/bin/systemsettings" \
-+        --replace-fail "/usr/bin/nm-connection-editor" "${networkmanagerapplet}/bin/nm-connection-editor"
-     '';
- 
-   nativeBuildInputs = [
-@@ -94,6 +97,7 @@ stdenv.mkDerivation rec {
-       ipset
-       iptables
-       kmod
-+      networkmanager
-       pythonPath
-       sysctl
-     ]

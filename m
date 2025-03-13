@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: zvm
-Date: Thu, 13 Mar 2025 02:43:47 +0000
-Message-ID: <381756.c2719656395@nixpkgs.nixlore.dev>
-In-Reply-To: <381756@nixpkgs.nixlore.dev>
-References: <381756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unicorn: 2.1.1 -> 2.1.3
+Date: Thu, 13 Mar 2025 22:50:12 +0000
+Message-ID: <381926.r2683525883@nixpkgs.nixlore.dev>
+In-Reply-To: <381926@nixpkgs.nixlore.dev>
+References: <381926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381756#issuecomment-2719656395
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381926#pullrequestreview-2683525883
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it. https://github.com/NixOS/nixpkgs/pull/389418
+Approved.
+
+`nixpkgs-review` happy, macos 12 x86_64, nixos x86_64, aarch64-linux. Built `pkgsStatic.unicorn` & `pkgsLLVM.unicorn` on nixos x86_64 & aarch64-linux, `pkgsCross.riscv64.unicorn` on aarch64-linux. `pkgsMusl.unicorn` on nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/26] nixosTests.archi: migrate to runTest
-Date: Thu, 13 Mar 2025 22:59:05 +0000
-Message-ID: <389675.patch.f13c50690f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/26] nixosTests.aria2: migrate to runTest
+Date: Thu, 13 Mar 2025 22:59:06 +0000
+Message-ID: <389675.patch.67d315ebd48c@nixpkgs.nixlore.dev>
 In-Reply-To: <389675@nixpkgs.nixlore.dev>
 References: <389675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/f13c50690f51dd792dbbeccbf9b6634e29270031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/67d315ebd48c5a79d0b3305be9889a38b57bef12
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,98 +15,125 @@ Content-Transfer-Encoding: 8bit
 Part Of #386873
 ---
  nixos/tests/all-tests.nix |  2 +-
- nixos/tests/archi.nix     | 74 +++++++++++++++++++--------------------
- 2 files changed, 37 insertions(+), 39 deletions(-)
+ nixos/tests/aria2.nix     | 96 +++++++++++++++++++--------------------
+ 2 files changed, 48 insertions(+), 50 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e1d0a62997da..345b8f2baeae 100644
+index 345b8f2baeae..44287aadb42c 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -174,7 +174,7 @@ in {
-   appliance-repart-image = runTest ./appliance-repart-image.nix;
+@@ -175,7 +175,7 @@ in {
    appliance-repart-image-verity-store = runTest ./appliance-repart-image-verity-store.nix;
    apparmor = runTest ./apparmor;
--  archi = handleTest ./archi.nix {};
-+  archi = runTest ./archi.nix;
-   aria2 = handleTest ./aria2.nix {};
+   archi = runTest ./archi.nix;
+-  aria2 = handleTest ./aria2.nix {};
++  aria2 = runTest ./aria2.nix;
    armagetronad = handleTest ./armagetronad.nix {};
    artalk = runTest ./artalk.nix;
-diff --git a/nixos/tests/archi.nix b/nixos/tests/archi.nix
-index 387c4093a8bb..74cca03829c5 100644
---- a/nixos/tests/archi.nix
-+++ b/nixos/tests/archi.nix
-@@ -1,38 +1,36 @@
+   atd = handleTest ./atd.nix {};
+diff --git a/nixos/tests/aria2.nix b/nixos/tests/aria2.nix
+index cf8e4da8977c..fbae6598b6c6 100644
+--- a/nixos/tests/aria2.nix
++++ b/nixos/tests/aria2.nix
+@@ -1,54 +1,52 @@
 -import ./make-test-python.nix (
--  { lib, ... }:
--  {
--    name = "archi";
--    meta.maintainers = with lib.maintainers; [ paumr ];
--
--    nodes.machine =
--      { pkgs, ... }:
--      {
--        imports = [
--          ./common/x11.nix
--        ];
--
--        environment.systemPackages = with pkgs; [ archi ];
--      };
--
--    enableOCR = true;
--
+-  { pkgs, ... }:
+-  let
+-    rpcSecret = "supersecret";
+-    rpc-listen-port = 6800;
+-    curlBody = {
+-      jsonrpc = 2.0;
+-      id = 1;
+-      method = "aria2.getVersion";
+-      params = [ "token:${rpcSecret}" ];
+-    };
+-  in
+-  rec {
+-    name = "aria2";
++{ pkgs, ... }:
++let
++  rpcSecret = "supersecret";
++  rpc-listen-port = 6800;
++  curlBody = {
++    jsonrpc = 2.0;
++    id = 1;
++    method = "aria2.getVersion";
++    params = [ "token:${rpcSecret}" ];
++  };
++in
++{
++  name = "aria2";
+ 
+-    nodes.machine = {
+-      environment.etc."aria2Rpc".text = rpcSecret;
+-      services.aria2 = {
+-        enable = true;
+-        rpcSecretFile = "/etc/aria2Rpc";
+-        settings = {
+-          inherit rpc-listen-port;
+-          allow-overwrite = false;
+-          check-integrity = true;
+-          console-log-level = "warn";
+-          listen-port = [
+-            {
+-              from = 20000;
+-              to = 20010;
+-            }
+-            {
+-              from = 22222;
+-              to = 22222;
+-            }
+-          ];
+-          max-concurrent-downloads = 50;
+-          seed-ratio = 1.2;
+-          summary-interval = 0;
+-        };
++  nodes.machine = {
++    environment.etc."aria2Rpc".text = rpcSecret;
++    services.aria2 = {
++      enable = true;
++      rpcSecretFile = "/etc/aria2Rpc";
++      settings = {
++        inherit rpc-listen-port;
++        allow-overwrite = false;
++        check-integrity = true;
++        console-log-level = "warn";
++        listen-port = [
++          {
++            from = 20000;
++            to = 20010;
++          }
++          {
++            from = 22222;
++            to = 22222;
++          }
++        ];
++        max-concurrent-downloads = 50;
++        seed-ratio = 1.2;
++        summary-interval = 0;
+       };
+     };
++  };
+ 
 -    testScript = ''
--      machine.wait_for_x()
--
--      with subtest("createEmptyModel via CLI"):
--           machine.succeed("Archi -application com.archimatetool.commandline.app -consoleLog -nosplash --createEmptyModel --saveModel smoke.archimate")
--           machine.copy_from_vm("smoke.archimate", "")
--
--      with subtest("UI smoketest"):
--           machine.succeed("DISPLAY=:0 Archi --createEmptyModel >&2 &")
--           machine.wait_for_window("Archi")
--
--           # wait till main UI is open
--           # since OCR seems to be buggy wait_for_text was replaced by sleep, issue: #302965
--           # machine.wait_for_text("Welcome to Archi")
--           machine.sleep(20)
--
--           machine.screenshot("welcome-screen")
+-      machine.start()
+-      machine.wait_for_unit("aria2.service")
+-      curl_cmd = 'curl --fail-with-body -X POST -H "Content-Type: application/json" \
+-                  -d \'${builtins.toJSON curlBody}\' http://localhost:${toString rpc-listen-port}/jsonrpc'
+-      print(machine.wait_until_succeeds(curl_cmd, timeout=10))
+-      machine.shutdown()
 -    '';
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("aria2.service")
++    curl_cmd = 'curl --fail-with-body -X POST -H "Content-Type: application/json" \
++                -d \'${builtins.toJSON curlBody}\' http://localhost:${toString rpc-listen-port}/jsonrpc'
++    print(machine.wait_until_succeeds(curl_cmd, timeout=10))
++    machine.shutdown()
++  '';
+ 
+-    meta.maintainers = [ pkgs.lib.maintainers.timhae ];
 -  }
 -)
-+{ lib, ... }:
-+{
-+  name = "archi";
-+  meta.maintainers = with lib.maintainers; [ paumr ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      imports = [
-+        ./common/x11.nix
-+      ];
-+
-+      environment.systemPackages = with pkgs; [ archi ];
-+    };
-+
-+  enableOCR = true;
-+
-+  testScript = ''
-+    machine.wait_for_x()
-+
-+    with subtest("createEmptyModel via CLI"):
-+         machine.succeed("Archi -application com.archimatetool.commandline.app -consoleLog -nosplash --createEmptyModel --saveModel smoke.archimate")
-+         machine.copy_from_vm("smoke.archimate", "")
-+
-+    with subtest("UI smoketest"):
-+         machine.succeed("DISPLAY=:0 Archi --createEmptyModel >&2 &")
-+         machine.wait_for_window("Archi")
-+
-+         # wait till main UI is open
-+         # since OCR seems to be buggy wait_for_text was replaced by sleep, issue: #302965
-+         # machine.wait_for_text("Welcome to Archi")
-+         machine.sleep(20)
-+
-+         machine.screenshot("welcome-screen")
-+  '';
++  meta.maintainers = [ pkgs.lib.maintainers.timhae ];
 +}

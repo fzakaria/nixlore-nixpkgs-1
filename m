@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] qtscrcpy: 3.1.2 -> 3.1.3
-Date: Thu, 13 Mar 2025 03:19:50 +0000
-Message-ID: <389421.patch.59d05e7d1156@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] pantheon.wingpanel: 8.0.2 -> 8.0.3
+Date: Thu, 13 Mar 2025 03:19:51 +0000
+Message-ID: <389421.patch.82b3b649bf53@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/59d05e7d115662e964af78408ede18a951fe0adb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/82b3b649bf5387116d6b610144a09a38ce825b8f
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/elementary/wingpanel/compare/8.0.2...8.0.3
 ---
- pkgs/by-name/qt/qtscrcpy/package.nix | 4 ++--
+ pkgs/desktops/pantheon/desktop/wingpanel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qt/qtscrcpy/package.nix b/pkgs/by-name/qt/qtscrcpy/package.nix
-index 6b46522512b3..d9365efac7c7 100644
---- a/pkgs/by-name/qt/qtscrcpy/package.nix
-+++ b/pkgs/by-name/qt/qtscrcpy/package.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
+index 7a11c2536b49..e33426605966 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "qtscrcpy";
--  version = "3.1.2";
-+  version = "3.1.3";
+   pname = "wingpanel";
+-  version = "8.0.2";
++  version = "8.0.3";
  
-   src =
-     (fetchFromGitHub {
-       owner = "barry-ran";
-       repo = "QtScrcpy";
-       tag = "v${version}";
--      hash = "sha256-Fu6ZYS8B9YyeOLybyLknpbTOrCROshzd1O0Kn3qYYOs=";
-+      hash = "sha256-deJachXKClyJymUSRgqlwZhwr4Hlo4GXynJRlyu6uBU=";
-       fetchSubmodules = true;
-     }).overrideAttrs
-       (_: {
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-WUl6O3Mtw8Blsxe4Gm7NwRQXFurTNyOv+ZO1Fm1SkVg=";
++    sha256 = "sha256-3UNtqfDqgclRE8Pe9N8rOt6i2FG6lKNfJAv5Q2OYXUU=";
+   };
+ 
+   patches = [

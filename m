@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.reolink-aio: 0.12.1 -> 0.12.2
-Date: Thu, 13 Mar 2025 21:00:33 +0000
-Message-ID: <389647.patch.2b127a4be9ab@nixpkgs.nixlore.dev>
-In-Reply-To: <389647@nixpkgs.nixlore.dev>
-References: <389647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alvr: 20.12.1 -> 20.13.0
+Date: Thu, 13 Mar 2025 21:01:18 +0000
+Message-ID: <389564.c2722682442@nixpkgs.nixlore.dev>
+In-Reply-To: <389564@nixpkgs.nixlore.dev>
+References: <389564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389647/commits/2b127a4be9ab119260bf5fdcee52a3250b9aafcb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389564#issuecomment-2722682442
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.12.1...0.12.2
-
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.12.2
----
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 36b1784731dd..0f7f49721228 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.12.1";
-+  version = "0.12.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = version;
--    hash = "sha256-P2h4vVFNs2PChNviFknzGKDhy4aHy/0ptMVaKfzV/9I=";
-+    hash = "sha256-js7+x5Ft3gBsycaUKTz7qDaPOlgOZmnmxmfHSVGy1cw=";
-   };
- 
-   build-system = [ setuptools ];
+I sadly still haven't migrated my VR usage to Linux. Currently having the infamous "black screen" in both SteamVR window and the headset (not necessarily a bug with this PR, just context). So I am unable to meaningfully maintain this. :slightly_frowning_face:

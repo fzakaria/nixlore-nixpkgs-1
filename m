@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/26] nixosTests.alps: migrate to runTest
-Date: Thu, 13 Mar 2025 22:58:56 +0000
-Message-ID: <389675.patch.646a8a33562d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/26] nixosTests.amazon-cloudwatch-agent: migrate to runTest
+Date: Thu, 13 Mar 2025 22:58:57 +0000
+Message-ID: <389675.patch.430ea8553b30@nixpkgs.nixlore.dev>
 In-Reply-To: <389675@nixpkgs.nixlore.dev>
 References: <389675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/646a8a33562d71c461fec76a2349396c5f41131a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/430ea8553b307c0287574e31948d575e88ba339b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,241 +14,191 @@ Content-Transfer-Encoding: 8bit
 
 Part Of #386873
 ---
- nixos/tests/all-tests.nix |   2 +-
- nixos/tests/alps.nix      | 198 +++++++++++++++++++-------------------
- 2 files changed, 99 insertions(+), 101 deletions(-)
+ nixos/tests/all-tests.nix               |   2 +-
+ nixos/tests/amazon-cloudwatch-agent.nix | 150 ++++++++++++------------
+ 2 files changed, 75 insertions(+), 77 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 11502e8163ac..644f0af36037 100644
+index 644f0af36037..3dc4798e7303 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -161,7 +161,7 @@ in {
-   alice-lg = runTest ./alice-lg.nix;
+@@ -162,7 +162,7 @@ in {
    alloy = runTest ./alloy.nix;
    allTerminfo = runTest ./all-terminfo.nix;
--  alps = handleTest ./alps.nix {};
-+  alps = runTest ./alps.nix;
-   amazon-cloudwatch-agent = handleTest ./amazon-cloudwatch-agent.nix {};
+   alps = runTest ./alps.nix;
+-  amazon-cloudwatch-agent = handleTest ./amazon-cloudwatch-agent.nix {};
++  amazon-cloudwatch-agent = runTest ./amazon-cloudwatch-agent.nix;
    amazon-init-shell = handleTest ./amazon-init-shell.nix {};
    amazon-ssm-agent = handleTest ./amazon-ssm-agent.nix {};
-diff --git a/nixos/tests/alps.nix b/nixos/tests/alps.nix
-index 3e990cea8035..fd4ee51e6e20 100644
---- a/nixos/tests/alps.nix
-+++ b/nixos/tests/alps.nix
-@@ -2,118 +2,116 @@ let
-   certs = import ./common/acme/server/snakeoil-certs.nix;
-   domain = certs.domain;
- in
+   amd-sev = runTest ./amd-sev.nix;
+diff --git a/nixos/tests/amazon-cloudwatch-agent.nix b/nixos/tests/amazon-cloudwatch-agent.nix
+index 199f74c9b2a6..ecb4e7c8c8d1 100644
+--- a/nixos/tests/amazon-cloudwatch-agent.nix
++++ b/nixos/tests/amazon-cloudwatch-agent.nix
+@@ -1,92 +1,90 @@
 -import ./make-test-python.nix (
--  { pkgs, ... }:
--  {
--    name = "alps";
--    meta = with pkgs.lib.maintainers; {
--      maintainers = [ hmenke ];
+-  { lib, pkgs, ... }:
+-  let
+-    # See https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html.
+-    iniFormat = pkgs.formats.ini { };
 +{ pkgs, ... }:
-+{
-+  name = "alps";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ hmenke ];
-+  };
-+
-+  nodes = {
-+    server = {
-+      imports = [ ./common/user-account.nix ];
-+      security.pki.certificateFiles = [
-+        certs.ca.cert
-+      ];
-+      networking.extraHosts = ''
-+        127.0.0.1 ${domain}
-+      '';
-+      networking.firewall.allowedTCPPorts = [
-+        25
-+        465
-+        993
-+      ];
-+      services.postfix = {
-+        enable = true;
-+        enableSubmission = true;
-+        enableSubmissions = true;
-+        tlsTrustedAuthorities = "${certs.ca.cert}";
-+        sslCert = "${certs.${domain}.cert}";
-+        sslKey = "${certs.${domain}.key}";
-+      };
-+      services.dovecot2 = {
-+        enable = true;
-+        enableImap = true;
-+        sslCACert = "${certs.ca.cert}";
-+        sslServerCert = "${certs.${domain}.cert}";
-+        sslServerKey = "${certs.${domain}.key}";
-+      };
-     };
++let
++  # See https://docs.aws.amazon.com/sdkref/latest/guide/file-format.html.
++  iniFormat = pkgs.formats.ini { };
  
--    nodes = {
--      server = {
--        imports = [ ./common/user-account.nix ];
-+    client =
-+      { nodes, config, ... }:
-+      {
-         security.pki.certificateFiles = [
-           certs.ca.cert
-         ];
-         networking.extraHosts = ''
--          127.0.0.1 ${domain}
-+          ${nodes.server.config.networking.primaryIPAddress} ${domain}
-         '';
--        networking.firewall.allowedTCPPorts = [
--          25
--          465
--          993
--        ];
--        services.postfix = {
-+        services.alps = {
-           enable = true;
--          enableSubmission = true;
--          enableSubmissions = true;
--          tlsTrustedAuthorities = "${certs.ca.cert}";
--          sslCert = "${certs.${domain}.cert}";
--          sslKey = "${certs.${domain}.key}";
--        };
--        services.dovecot2 = {
--          enable = true;
--          enableImap = true;
--          sslCACert = "${certs.ca.cert}";
--          sslServerCert = "${certs.${domain}.cert}";
--          sslServerKey = "${certs.${domain}.key}";
--        };
+-    region = "ap-northeast-1";
+-    sharedConfigurationDefaultProfile = "default";
+-    sharedConfigurationFile = iniFormat.generate "config" {
+-      "${sharedConfigurationDefaultProfile}" = {
+-        region = region;
 -      };
--
--      client =
--        { nodes, config, ... }:
--        {
--          security.pki.certificateFiles = [
--            certs.ca.cert
--          ];
--          networking.extraHosts = ''
--            ${nodes.server.config.networking.primaryIPAddress} ${domain}
--          '';
--          services.alps = {
--            enable = true;
--            theme = "alps";
--            imaps = {
--              host = domain;
--              port = 993;
--            };
--            smtps = {
--              host = domain;
--              port = 465;
--            };
-+          theme = "alps";
-+          imaps = {
-+            host = domain;
-+            port = 993;
-+          };
-+          smtps = {
-+            host = domain;
-+            port = 465;
-           };
--          environment.systemPackages = [
--            (pkgs.writers.writePython3Bin "test-alps-login" { } ''
--              from urllib.request import build_opener, HTTPCookieProcessor, Request
--              from urllib.parse import urlencode, urljoin
--              from http.cookiejar import CookieJar
-+        };
-+        environment.systemPackages = [
-+          (pkgs.writers.writePython3Bin "test-alps-login" { } ''
-+            from urllib.request import build_opener, HTTPCookieProcessor, Request
-+            from urllib.parse import urlencode, urljoin
-+            from http.cookiejar import CookieJar
- 
--              baseurl = "http://localhost:${toString config.services.alps.port}"
--              username = "alice"
--              password = "${nodes.server.config.users.users.alice.password}"
--              cookiejar = CookieJar()
--              cookieprocessor = HTTPCookieProcessor(cookiejar)
--              opener = build_opener(cookieprocessor)
-+            baseurl = "http://localhost:${toString config.services.alps.port}"
-+            username = "alice"
-+            password = "${nodes.server.config.users.users.alice.password}"
-+            cookiejar = CookieJar()
-+            cookieprocessor = HTTPCookieProcessor(cookiejar)
-+            opener = build_opener(cookieprocessor)
- 
--              data = urlencode({"username": username, "password": password}).encode()
--              req = Request(urljoin(baseurl, "login"), data=data, method="POST")
--              with opener.open(req) as ret:
--                  # Check that the alps_session cookie is set
--                  print(cookiejar)
--                  assert any(cookie.name == "alps_session" for cookie in cookiejar)
-+            data = urlencode({"username": username, "password": password}).encode()
-+            req = Request(urljoin(baseurl, "login"), data=data, method="POST")
-+            with opener.open(req) as ret:
-+                # Check that the alps_session cookie is set
-+                print(cookiejar)
-+                assert any(cookie.name == "alps_session" for cookie in cookiejar)
- 
--              req = Request(baseurl)
--              with opener.open(req) as ret:
--                  # Check that the alps_session cookie is still there...
--                  print(cookiejar)
--                  assert any(cookie.name == "alps_session" for cookie in cookiejar)
--                  # ...and that we have not been redirected back to the login page
--                  print(ret.url)
--                  assert ret.url == urljoin(baseurl, "mailbox/INBOX")
-+            req = Request(baseurl)
-+            with opener.open(req) as ret:
-+                # Check that the alps_session cookie is still there...
-+                print(cookiejar)
-+                assert any(cookie.name == "alps_session" for cookie in cookiejar)
-+                # ...and that we have not been redirected back to the login page
-+                print(ret.url)
-+                assert ret.url == urljoin(baseurl, "mailbox/INBOX")
- 
--              req = Request(urljoin(baseurl, "logout"))
--              with opener.open(req) as ret:
--                  # Check that the alps_session cookie is now gone
--                  print(cookiejar)
--                  assert all(cookie.name != "alps_session" for cookie in cookiejar)
--            '')
--          ];
--        };
--    };
-+            req = Request(urljoin(baseurl, "logout"))
-+            with opener.open(req) as ret:
-+                # Check that the alps_session cookie is now gone
-+                print(cookiejar)
-+                assert all(cookie.name != "alps_session" for cookie in cookiejar)
-+          '')
-+        ];
-+      };
++  region = "ap-northeast-1";
++  sharedConfigurationDefaultProfile = "default";
++  sharedConfigurationFile = iniFormat.generate "config" {
++    "${sharedConfigurationDefaultProfile}" = {
++      region = region;
+     };
+-    sharedCredentialsFile = iniFormat.generate "credentials" {
+-      "${sharedConfigurationDefaultProfile}" = {
+-        aws_access_key_id = "placeholder";
+-        aws_secret_access_key = "placeholder";
+-        aws_session_token = "placeholder";
+-      };
 +  };
++  sharedCredentialsFile = iniFormat.generate "credentials" {
++    "${sharedConfigurationDefaultProfile}" = {
++      aws_access_key_id = "placeholder";
++      aws_secret_access_key = "placeholder";
++      aws_session_token = "placeholder";
+     };
+-    sharedConfigurationDirectory = pkgs.runCommand ".aws" { } ''
+-      mkdir $out
++  };
++  sharedConfigurationDirectory = pkgs.runCommand ".aws" { } ''
++    mkdir $out
  
--    testScript =
--      { nodes, ... }:
--      ''
--        server.start()
--        server.wait_for_unit("postfix.service")
--        server.wait_for_unit("dovecot2.service")
--        server.wait_for_open_port(465)
--        server.wait_for_open_port(993)
-+  testScript =
-+    { nodes, ... }:
-+    ''
-+      server.start()
-+      server.wait_for_unit("postfix.service")
-+      server.wait_for_unit("dovecot2.service")
-+      server.wait_for_open_port(465)
-+      server.wait_for_open_port(993)
+-      cp ${sharedConfigurationFile} $out/config
+-      cp ${sharedCredentialsFile} $out/credentials
+-    '';
+-  in
+-  {
+-    name = "amazon-cloudwatch-agent";
++    cp ${sharedConfigurationFile} $out/config
++    cp ${sharedCredentialsFile} $out/credentials
++  '';
++in
++{
++  name = "amazon-cloudwatch-agent";
  
--        client.start()
--        client.wait_for_unit("alps.service")
--        client.wait_for_open_port(${toString nodes.client.config.services.alps.port})
--        client.succeed("test-alps-login")
--      '';
+-    nodes.machine =
+-      { config, pkgs, ... }:
+-      {
+-        services.amazon-cloudwatch-agent = {
+-          enable = true;
+-          commonConfiguration = {
+-            credentials = {
+-              shared_credential_profile = sharedConfigurationDefaultProfile;
+-              shared_credential_file = "${sharedConfigurationDirectory}/credentials";
+-            };
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      services.amazon-cloudwatch-agent = {
++        enable = true;
++        commonConfiguration = {
++          credentials = {
++            shared_credential_profile = sharedConfigurationDefaultProfile;
++            shared_credential_file = "${sharedConfigurationDirectory}/credentials";
+           };
+-          configuration = {
+-            agent = {
+-              # Required despite documentation saying the agent ignores it in "onPremise" mode.
+-              region = region;
++        };
++        configuration = {
++          agent = {
++            # Required despite documentation saying the agent ignores it in "onPremise" mode.
++            region = region;
+ 
+-              # Show debug logs and write to a file for interactive debugging.
+-              debug = true;
+-              logfile = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
+-            };
+-            logs = {
+-              logs_collected = {
+-                files = {
+-                  collect_list = [
+-                    {
+-                      file_path = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
+-                      log_group_name = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
+-                      log_stream_name = "{local_hostname}";
+-                    }
+-                  ];
+-                };
++            # Show debug logs and write to a file for interactive debugging.
++            debug = true;
++            logfile = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
++          };
++          logs = {
++            logs_collected = {
++              files = {
++                collect_list = [
++                  {
++                    file_path = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
++                    log_group_name = "/var/log/amazon-cloudwatch-agent/amazon-cloudwatch-agent.log";
++                    log_stream_name = "{local_hostname}";
++                  }
++                ];
+               };
+             };
+-            traces = {
+-              local_mode = true;
+-              traces_collected = {
+-                xray = { };
+-              };
++          };
++          traces = {
++            local_mode = true;
++            traces_collected = {
++              xray = { };
+             };
+           };
+-          mode = "onPremise";
+         };
+-
+-        # Keep the runtime directory for interactive debugging.
+-        systemd.services.amazon-cloudwatch-agent.serviceConfig.RuntimeDirectoryPreserve = true;
++        mode = "onPremise";
+       };
+ 
+-    testScript = ''
+-      start_all()
++      # Keep the runtime directory for interactive debugging.
++      systemd.services.amazon-cloudwatch-agent.serviceConfig.RuntimeDirectoryPreserve = true;
++    };
++
++  testScript = ''
++    start_all()
+ 
+-      machine.wait_for_unit("amazon-cloudwatch-agent.service")
++    machine.wait_for_unit("amazon-cloudwatch-agent.service")
+ 
+-      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.pid")
+-      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.toml")
+-      # "config-translator" omits this file if no trace configurations are specified.
+-      #
+-      # See https://github.com/aws/amazon-cloudwatch-agent/issues/1320.
+-      machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.yaml")
+-      machine.wait_for_file("/run/amazon-cloudwatch-agent/env-config.json")
+-    '';
 -  }
 -)
-+      client.start()
-+      client.wait_for_unit("alps.service")
-+      client.wait_for_open_port(${toString nodes.client.config.services.alps.port})
-+      client.succeed("test-alps-login")
-+    '';
++    machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.pid")
++    machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.toml")
++    # "config-translator" omits this file if no trace configurations are specified.
++    #
++    # See https://github.com/aws/amazon-cloudwatch-agent/issues/1320.
++    machine.wait_for_file("/run/amazon-cloudwatch-agent/amazon-cloudwatch-agent.yaml")
++    machine.wait_for_file("/run/amazon-cloudwatch-agent/env-config.json")
++  '';
 +}

@@ -1,41 +1,66 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python313Packages.trove-classifiers: 2025.2.18.16 -> 2025.3.3.18
-Date: Thu, 13 Mar 2025 18:13:03 +0000
-Message-ID: <389579.patch.781d80a3b7e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python313Packages.aiosqlite: 0.20.0 -> 0.21.0
+Date: Thu, 13 Mar 2025 18:13:04 +0000
+Message-ID: <389579.patch.f3490036f8dd@nixpkgs.nixlore.dev>
 In-Reply-To: <389579@nixpkgs.nixlore.dev>
 References: <389579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/781d80a3b7e10f1b814faecda437c34cd7d6e80a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579/commits/f3490036f8dd77274399dc692576c08155e904d8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pypa/trove-classifiers/releases/tag/2025.3.3.18
+https://github.com/omnilib/aiosqlite/blob/v0.21.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/trove-classifiers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiosqlite/default.nix        | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
-index 731a34a513b9..c6c33f37ac57 100644
---- a/pkgs/development/python-modules/trove-classifiers/default.nix
-+++ b/pkgs/development/python-modules/trove-classifiers/default.nix
-@@ -11,7 +11,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "trove-classifiers";
--    version = "2025.2.18.16";
-+    version = "2025.3.3.18";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
+index e96151d4df66..6c9e50a7dd6e 100644
+--- a/pkgs/development/python-modules/aiosqlite/default.nix
++++ b/pkgs/development/python-modules/aiosqlite/default.nix
+@@ -4,27 +4,24 @@
+   fetchFromGitHub,
+   flit-core,
+   pytestCheckHook,
+-  pythonOlder,
+   typing-extensions,
+ }:
  
-     disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ let
-     src = fetchPypi {
-       pname = "trove_classifiers";
-       inherit version;
--      hash = "sha256-se4uFmhYkhfU7fUGdD4osYNNoSj4oSK61SLALYNwBuE=";
-+      hash = "sha256-P/z6kKQorf3hpdkOOqG4f+R0xdvb9cy8p07Wm6g8XKc=";
-     };
+ buildPythonPackage rec {
+   pname = "aiosqlite";
+-  version = "0.20.0";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.8";
++  version = "0.21.0";
++  pyproject = true;
  
-     build-system = [
+   src = fetchFromGitHub {
+     owner = "omnilib";
+-    repo = pname;
++    repo = "aiosqlite";
+     tag = "v${version}";
+-    hash = "sha256-JQ9iNxK7FvBhPyr825d+8P5ZYFztDIX3gOwp4FPfyU4=";
++    hash = "sha256-3l/uR97WuLlkAEdogL9iYoXp89bsAcpH6XEtMELsX9o=";
+   };
+ 
+-  nativeBuildInputs = [ flit-core ];
++  build-system = [ flit-core ];
+ 
+-  propagatedBuildInputs = [ typing-extensions ];
++  dependencies = [ typing-extensions ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -36,7 +33,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Asyncio bridge to the standard sqlite3 module";
+     homepage = "https://github.com/jreese/aiosqlite";
+-    changelog = "https://github.com/omnilib/aiosqlite/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/omnilib/aiosqlite/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = [ ];
+   };

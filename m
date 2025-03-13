@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] nixosTests.auth-mysql: migrate to runTest
-Date: Thu, 13 Mar 2025 22:59:10 +0000
-Message-ID: <389675.patch.3f2541bbb161@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] nixosTests.authelia: migrate to runTest
+Date: Thu, 13 Mar 2025 22:59:11 +0000
+Message-ID: <389675.patch.56558f8c9446@nixpkgs.nixlore.dev>
 In-Reply-To: <389675@nixpkgs.nixlore.dev>
 References: <389675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/3f2541bbb161ed1117cf2c0ee84f2de8046ce180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389675/commits/56558f8c9446de491ff3b06e7b169c22380d6ff0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,379 +14,383 @@ Content-Transfer-Encoding: 8bit
 
 Part Of #386873
 ---
- nixos/tests/all-tests.nix  |   2 +-
- nixos/tests/auth-mysql.nix | 350 ++++++++++++++++++-------------------
- 2 files changed, 175 insertions(+), 177 deletions(-)
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/authelia.nix  | 346 +++++++++++++++++++-------------------
+ 2 files changed, 172 insertions(+), 176 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 34fd7b62d25f..4eccb9f67639 100644
+index 4eccb9f67639..0d933ca6e4f1 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -183,7 +183,7 @@ in {
-   atticd = runTest ./atticd.nix;
+@@ -184,7 +184,7 @@ in {
    atuin = runTest ./atuin.nix;
    audiobookshelf = runTest ./audiobookshelf.nix;
--  auth-mysql = handleTest ./auth-mysql.nix {};
-+  auth-mysql = runTest ./auth-mysql.nix;
-   authelia = handleTest ./authelia.nix {};
+   auth-mysql = runTest ./auth-mysql.nix;
+-  authelia = handleTest ./authelia.nix {};
++  authelia = runTest ./authelia.nix;
    auto-cpufreq = handleTest ./auto-cpufreq.nix {};
    autobrr = handleTest ./autobrr.nix {};
-diff --git a/nixos/tests/auth-mysql.nix b/nixos/tests/auth-mysql.nix
-index 0a4d8f577fc7..7009f063afea 100644
---- a/nixos/tests/auth-mysql.nix
-+++ b/nixos/tests/auth-mysql.nix
-@@ -1,180 +1,178 @@
+   avahi = handleTest ./avahi.nix {};
+diff --git a/nixos/tests/authelia.nix b/nixos/tests/authelia.nix
+index 88e300e4cbe4..98abca0fbc57 100644
+--- a/nixos/tests/authelia.nix
++++ b/nixos/tests/authelia.nix
+@@ -1,187 +1,183 @@
+ # Test Authelia as an auth server for Traefik as a reverse proxy of a local web service
 -import ./make-test-python.nix (
--  { pkgs, lib, ... }:
--
--  let
--    dbUser = "nixos_auth";
--    dbPassword = "topsecret123";
--    dbName = "auth";
--
--    mysqlUsername = "mysqltest";
--    mysqlPassword = "topsecretmysqluserpassword123";
--    mysqlGroup = "mysqlusers";
--
--    localUsername = "localtest";
--    localPassword = "topsecretlocaluserpassword123";
--
--    mysqlInit = pkgs.writeText "mysqlInit" ''
--      CREATE USER '${dbUser}'@'localhost' IDENTIFIED BY '${dbPassword}';
--      CREATE DATABASE ${dbName};
--      GRANT ALL PRIVILEGES ON ${dbName}.* TO '${dbUser}'@'localhost';
--      FLUSH PRIVILEGES;
--
--      USE ${dbName};
--      CREATE TABLE `groups` (
--        rowid int(11) NOT NULL auto_increment,
--        gid int(11) NOT NULL,
--        name char(255) NOT NULL,
--        PRIMARY KEY (rowid)
--      );
--
--      CREATE TABLE `users` (
--        name varchar(255) NOT NULL,
--        uid int(11) NOT NULL auto_increment,
--        gid int(11) NOT NULL,
--        password varchar(255) NOT NULL,
--        PRIMARY KEY (uid),
--        UNIQUE (name)
--      ) AUTO_INCREMENT=5000;
--
--      INSERT INTO `users` (name, uid, gid, password) VALUES
--      ('${mysqlUsername}', 5000, 5000, SHA2('${mysqlPassword}', 256));
--      INSERT INTO `groups` (name, gid) VALUES ('${mysqlGroup}', 5000);
--    '';
--  in
+-  { lib, ... }:
 -  {
--    name = "auth-mysql";
--    meta.maintainers = with lib.maintainers; [ netali ];
+-    name = "authelia";
+-    meta.maintainers = with lib.maintainers; [ jk ];
 -
--    nodes.machine =
--      { ... }:
--      {
--        services.mysql = {
--          enable = true;
--          package = pkgs.mariadb;
--          settings.mysqld.bind-address = "127.0.0.1";
--          initialScript = mysqlInit;
--        };
-+{ pkgs, lib, ... }:
-+
-+let
-+  dbUser = "nixos_auth";
-+  dbPassword = "topsecret123";
-+  dbName = "auth";
-+
-+  mysqlUsername = "mysqltest";
-+  mysqlPassword = "topsecretmysqluserpassword123";
-+  mysqlGroup = "mysqlusers";
-+
-+  localUsername = "localtest";
-+  localPassword = "topsecretlocaluserpassword123";
-+
-+  mysqlInit = pkgs.writeText "mysqlInit" ''
-+    CREATE USER '${dbUser}'@'localhost' IDENTIFIED BY '${dbPassword}';
-+    CREATE DATABASE ${dbName};
-+    GRANT ALL PRIVILEGES ON ${dbName}.* TO '${dbUser}'@'localhost';
-+    FLUSH PRIVILEGES;
-+
-+    USE ${dbName};
-+    CREATE TABLE `groups` (
-+      rowid int(11) NOT NULL auto_increment,
-+      gid int(11) NOT NULL,
-+      name char(255) NOT NULL,
-+      PRIMARY KEY (rowid)
-+    );
-+
-+    CREATE TABLE `users` (
-+      name varchar(255) NOT NULL,
-+      uid int(11) NOT NULL auto_increment,
-+      gid int(11) NOT NULL,
-+      password varchar(255) NOT NULL,
-+      PRIMARY KEY (uid),
-+      UNIQUE (name)
-+    ) AUTO_INCREMENT=5000;
-+
-+    INSERT INTO `users` (name, uid, gid, password) VALUES
-+    ('${mysqlUsername}', 5000, 5000, SHA2('${mysqlPassword}', 256));
-+    INSERT INTO `groups` (name, gid) VALUES ('${mysqlGroup}', 5000);
-+  '';
-+in
+-    nodes = {
+-      authelia =
+-        {
+-          config,
+-          pkgs,
+-          lib,
+-          ...
+-        }:
+-        {
+-          services.authelia.instances.testing = {
+-            enable = true;
+-            secrets.storageEncryptionKeyFile = "/etc/authelia/storageEncryptionKeyFile";
+-            secrets.jwtSecretFile = "/etc/authelia/jwtSecretFile";
+-            settings = {
+-              authentication_backend.file.path = "/etc/authelia/users_database.yml";
+-              access_control.default_policy = "one_factor";
+-              session.domain = "example.com";
+-              storage.local.path = "/tmp/db.sqlite3";
+-              notifier.filesystem.filename = "/tmp/notifications.txt";
+-            };
++{ lib, ... }:
 +{
-+  name = "auth-mysql";
-+  meta.maintainers = with lib.maintainers; [ netali ];
++  name = "authelia";
++  meta.maintainers = with lib.maintainers; [ jk ];
 +
-+  nodes.machine =
-+    { ... }:
-+    {
-+      services.mysql = {
-+        enable = true;
-+        package = pkgs.mariadb;
-+        settings.mysqld.bind-address = "127.0.0.1";
-+        initialScript = mysqlInit;
-+      };
- 
--        users.users.${localUsername} = {
--          isNormalUser = true;
--          password = localPassword;
--        };
-+      users.users.${localUsername} = {
-+        isNormalUser = true;
-+        password = localPassword;
-+      };
- 
--        security.pam.services.login.makeHomeDir = true;
--
--        users.mysql = {
--          enable = true;
--          host = "127.0.0.1";
--          user = dbUser;
--          database = dbName;
--          passwordFile = "${builtins.toFile "dbPassword" dbPassword}";
--          pam = {
--            table = "users";
--            userColumn = "name";
--            passwordColumn = "password";
--            passwordCrypt = "sha256";
--            disconnectEveryOperation = true;
--          };
--          nss = {
--            getpwnam = ''
--              SELECT name, 'x', uid, gid, name, CONCAT('/home/', name), "/run/current-system/sw/bin/bash" \
--              FROM users \
--              WHERE name='%1$s' \
--              LIMIT 1
--            '';
--            getpwuid = ''
--              SELECT name, 'x', uid, gid, name, CONCAT('/home/', name), "/run/current-system/sw/bin/bash" \
--              FROM users \
--              WHERE uid=%1$u \
--              LIMIT 1
--            '';
--            getspnam = ''
--              SELECT name, password, 1, 0, 99999, 7, 0, -1, 0 \
--              FROM users \
--              WHERE name='%1$s' \
--              LIMIT 1
--            '';
--            getpwent = ''
--              SELECT name, 'x', uid, gid, name, CONCAT('/home/', name), "/run/current-system/sw/bin/bash" \
--              FROM users
--            '';
--            getspent = ''
--              SELECT name, password, 1, 0, 99999, 7, 0, -1, 0 \
--              FROM users
--            '';
--            getgrnam = ''
--              SELECT name, 'x', gid FROM groups WHERE name='%1$s' LIMIT 1
--            '';
--            getgrgid = ''
--              SELECT name, 'x', gid FROM groups WHERE gid='%1$u' LIMIT 1
--            '';
--            getgrent = ''
--              SELECT name, 'x', gid FROM groups
--            '';
--            memsbygid = ''
--              SELECT name FROM users WHERE gid=%1$u
--            '';
--            gidsbymem = ''
--              SELECT gid FROM users WHERE name='%1$s'
--            '';
--          };
-+      security.pam.services.login.makeHomeDir = true;
-+
-+      users.mysql = {
-+        enable = true;
-+        host = "127.0.0.1";
-+        user = dbUser;
-+        database = dbName;
-+        passwordFile = "${builtins.toFile "dbPassword" dbPassword}";
-+        pam = {
-+          table = "users";
-+          userColumn = "name";
-+          passwordColumn = "password";
-+          passwordCrypt = "sha256";
-+          disconnectEveryOperation = true;
++  nodes = {
++    authelia =
++      {
++        pkgs,
++        ...
++      }:
++      {
++        services.authelia.instances.testing = {
++          enable = true;
++          secrets.storageEncryptionKeyFile = "/etc/authelia/storageEncryptionKeyFile";
++          secrets.jwtSecretFile = "/etc/authelia/jwtSecretFile";
++          settings = {
++            authentication_backend.file.path = "/etc/authelia/users_database.yml";
++            access_control.default_policy = "one_factor";
++            session.domain = "example.com";
++            storage.local.path = "/tmp/db.sqlite3";
++            notifier.filesystem.filename = "/tmp/notifications.txt";
+           };
 +        };
-+        nss = {
-+          getpwnam = ''
-+            SELECT name, 'x', uid, gid, name, CONCAT('/home/', name), "/run/current-system/sw/bin/bash" \
-+            FROM users \
-+            WHERE name='%1$s' \
-+            LIMIT 1
+ 
+-          # These should not be set from nix but through other means to not leak the secret!
+-          # This is purely for testing purposes!
+-          environment.etc."authelia/storageEncryptionKeyFile" = {
+-            mode = "0400";
+-            user = "authelia-testing";
+-            text = "you_must_generate_a_random_string_of_more_than_twenty_chars_and_configure_this";
+-          };
+-          environment.etc."authelia/jwtSecretFile" = {
+-            mode = "0400";
+-            user = "authelia-testing";
+-            text = "a_very_important_secret";
+-          };
+-          environment.etc."authelia/users_database.yml" = {
+-            mode = "0400";
+-            user = "authelia-testing";
+-            text = ''
+-              users:
+-                bob:
+-                  disabled: false
+-                  displayname: bob
+-                  # password of password
+-                  password: $argon2id$v=19$m=65536,t=3,p=4$2ohUAfh9yetl+utr4tLcCQ$AsXx0VlwjvNnCsa70u4HKZvFkC8Gwajr2pHGKcND/xs
+-                  email: bob@jim.com
+-                  groups:
+-                    - admin
+-                    - dev
+-            '';
+-          };
++        # These should not be set from nix but through other means to not leak the secret!
++        # This is purely for testing purposes!
++        environment.etc."authelia/storageEncryptionKeyFile" = {
++          mode = "0400";
++          user = "authelia-testing";
++          text = "you_must_generate_a_random_string_of_more_than_twenty_chars_and_configure_this";
++        };
++        environment.etc."authelia/jwtSecretFile" = {
++          mode = "0400";
++          user = "authelia-testing";
++          text = "a_very_important_secret";
++        };
++        environment.etc."authelia/users_database.yml" = {
++          mode = "0400";
++          user = "authelia-testing";
++          text = ''
++            users:
++              bob:
++                disabled: false
++                displayname: bob
++                # password of password
++                password: $argon2id$v=19$m=65536,t=3,p=4$2ohUAfh9yetl+utr4tLcCQ$AsXx0VlwjvNnCsa70u4HKZvFkC8Gwajr2pHGKcND/xs
++                email: bob@jim.com
++                groups:
++                  - admin
++                  - dev
 +          '';
-+          getpwuid = ''
-+            SELECT name, 'x', uid, gid, name, CONCAT('/home/', name), "/run/current-system/sw/bin/bash" \
-+            FROM users \
-+            WHERE uid=%1$u \
-+            LIMIT 1
-+          '';
-+          getspnam = ''
-+            SELECT name, password, 1, 0, 99999, 7, 0, -1, 0 \
-+            FROM users \
-+            WHERE name='%1$s' \
-+            LIMIT 1
-+          '';
-+          getpwent = ''
-+            SELECT name, 'x', uid, gid, name, CONCAT('/home/', name), "/run/current-system/sw/bin/bash" \
-+            FROM users
-+          '';
-+          getspent = ''
-+            SELECT name, password, 1, 0, 99999, 7, 0, -1, 0 \
-+            FROM users
-+          '';
-+          getgrnam = ''
-+            SELECT name, 'x', gid FROM groups WHERE name='%1$s' LIMIT 1
-+          '';
-+          getgrgid = ''
-+            SELECT name, 'x', gid FROM groups WHERE gid='%1$u' LIMIT 1
-+          '';
-+          getgrent = ''
-+            SELECT name, 'x', gid FROM groups
-+          '';
-+          memsbygid = ''
-+            SELECT name FROM users WHERE gid=%1$u
-+          '';
-+          gidsbymem = ''
-+            SELECT gid FROM users WHERE name='%1$s'
-+          '';
++        };
+ 
+-          services.traefik = {
+-            enable = true;
+-
+-            dynamicConfigOptions = {
+-              tls.certificates =
+-                let
+-                  certDir = pkgs.runCommand "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
+-                    openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=example.com/CN=auth.example.com/CN=static.example.com' -days 36500
+-                    mkdir -p $out
+-                    cp key.pem cert.pem $out
+-                  '';
+-                in
+-                [
+-                  {
+-                    certFile = "${certDir}/cert.pem";
+-                    keyFile = "${certDir}/key.pem";
+-                  }
+-                ];
+-              http.middlewares.authelia.forwardAuth = {
+-                address = "http://localhost:9091/api/verify?rd=https%3A%2F%2Fauth.example.com%2F";
+-                trustForwardHeader = true;
+-                authResponseHeaders = [
+-                  "Remote-User"
+-                  "Remote-Groups"
+-                  "Remote-Email"
+-                  "Remote-Name"
+-                ];
+-              };
+-              http.middlewares.authelia-basic.forwardAuth = {
+-                address = "http://localhost:9091/api/verify?auth=basic";
+-                trustForwardHeader = true;
+-                authResponseHeaders = [
+-                  "Remote-User"
+-                  "Remote-Groups"
+-                  "Remote-Email"
+-                  "Remote-Name"
+-                ];
+-              };
+-
+-              http.routers.simplehttp = {
+-                rule = "Host(`static.example.com`)";
+-                tls = true;
+-                entryPoints = "web";
+-                service = "simplehttp";
+-              };
+-              http.routers.simplehttp-basic-auth = {
+-                rule = "Host(`static-basic-auth.example.com`)";
+-                tls = true;
+-                entryPoints = "web";
+-                service = "simplehttp";
+-                middlewares = [ "authelia-basic@file" ];
+-              };
+-
+-              http.services.simplehttp = {
+-                loadBalancer.servers = [
+-                  {
+-                    url = "http://localhost:8000";
+-                  }
+-                ];
+-              };
+-
+-              http.routers.authelia = {
+-                rule = "Host(`auth.example.com`)";
+-                tls = true;
+-                entryPoints = "web";
+-                service = "authelia@file";
+-              };
+-
+-              http.services.authelia = {
+-                loadBalancer.servers = [
+-                  {
+-                    url = "http://localhost:9091";
+-                  }
+-                ];
+-              };
++        services.traefik = {
++          enable = true;
++
++          dynamicConfigOptions = {
++            tls.certificates =
++              let
++                certDir = pkgs.runCommand "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
++                  openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=example.com/CN=auth.example.com/CN=static.example.com' -days 36500
++                  mkdir -p $out
++                  cp key.pem cert.pem $out
++                '';
++              in
++              [
++                {
++                  certFile = "${certDir}/cert.pem";
++                  keyFile = "${certDir}/key.pem";
++                }
++              ];
++            http.middlewares.authelia.forwardAuth = {
++              address = "http://localhost:9091/api/verify?rd=https%3A%2F%2Fauth.example.com%2F";
++              trustForwardHeader = true;
++              authResponseHeaders = [
++                "Remote-User"
++                "Remote-Groups"
++                "Remote-Email"
++                "Remote-Name"
++              ];
++            };
++            http.middlewares.authelia-basic.forwardAuth = {
++              address = "http://localhost:9091/api/verify?auth=basic";
++              trustForwardHeader = true;
++              authResponseHeaders = [
++                "Remote-User"
++                "Remote-Groups"
++                "Remote-Email"
++                "Remote-Name"
++              ];
+             };
+ 
+-            staticConfigOptions = {
+-              global = {
+-                checkNewVersion = false;
+-                sendAnonymousUsage = false;
+-              };
++            http.routers.simplehttp = {
++              rule = "Host(`static.example.com`)";
++              tls = true;
++              entryPoints = "web";
++              service = "simplehttp";
++            };
++            http.routers.simplehttp-basic-auth = {
++              rule = "Host(`static-basic-auth.example.com`)";
++              tls = true;
++              entryPoints = "web";
++              service = "simplehttp";
++              middlewares = [ "authelia-basic@file" ];
++            };
++
++            http.services.simplehttp = {
++              loadBalancer.servers = [
++                {
++                  url = "http://localhost:8000";
++                }
++              ];
++            };
++
++            http.routers.authelia = {
++              rule = "Host(`auth.example.com`)";
++              tls = true;
++              entryPoints = "web";
++              service = "authelia@file";
++            };
+ 
+-              entryPoints.web.address = ":443";
++            http.services.authelia = {
++              loadBalancer.servers = [
++                {
++                  url = "http://localhost:9091";
++                }
++              ];
+             };
+           };
+ 
+-          systemd.services.simplehttp =
+-            let
+-              fakeWebPageDir = pkgs.writeTextDir "index.html" "hello";
+-            in
+-            {
+-              script = "${pkgs.python3}/bin/python -m http.server --directory ${fakeWebPageDir} 8000";
+-              serviceConfig.Type = "simple";
+-              wantedBy = [ "multi-user.target" ];
++          staticConfigOptions = {
++            global = {
++              checkNewVersion = false;
++              sendAnonymousUsage = false;
+             };
++
++            entryPoints.web.address = ":443";
++          };
          };
-       };
+-    };
 -
 -    testScript = ''
--      def switch_to_tty(tty_number):
--          machine.fail(f"pgrep -f 'agetty.*tty{tty_number}'")
--          machine.send_key(f"alt-f{tty_number}")
--          machine.wait_until_succeeds(f"[ $(fgconsole) = {tty_number} ]")
--          machine.wait_for_unit(f"getty@tty{tty_number}.service")
--          machine.wait_until_succeeds(f"pgrep -f 'agetty.*tty{tty_number}'")
+-      start_all()
 -
+-      authelia.wait_for_unit("simplehttp.service")
+-      authelia.wait_for_unit("traefik.service")
+-      authelia.wait_for_unit("authelia-testing.service")
+-      authelia.wait_for_open_port(443)
+-      authelia.wait_for_unit("multi-user.target")
 -
--      def try_login(tty_number, username, password):
--          machine.wait_until_tty_matches(tty_number, "login: ")
--          machine.send_chars(f"{username}\n")
--          machine.wait_until_tty_matches(tty_number, f"login: {username}")
--          machine.wait_until_succeeds("pgrep login")
--          machine.wait_until_tty_matches(tty_number, "Password: ")
--          machine.send_chars(f"{password}\n")
+-      with subtest("Check for authelia"):
+-        # expect the login page
+-        assert "Login - Authelia", "could not reach authelia" in \
+-          authelia.succeed("curl --insecure -sSf -H Host:auth.example.com https://authelia:443/")
 -
+-      with subtest("Check contacting basic http server via traefik with https works"):
+-        assert "hello", "could not reach raw static site" in \
+-          authelia.succeed("curl --insecure -sSf -H Host:static.example.com https://authelia:443/")
 -
--      machine.wait_for_unit("multi-user.target")
--      machine.wait_for_unit("mysql.service")
--      machine.wait_until_succeeds("cat /etc/security/pam_mysql.conf | grep users.db_passwd")
--      machine.wait_until_succeeds("pgrep -f 'agetty.*tty1'")
--
--      with subtest("Local login"):
--          switch_to_tty("2")
--          try_login("2", "${localUsername}", "${localPassword}")
--
--          machine.wait_until_succeeds("pgrep -u ${localUsername} bash")
--          machine.send_chars("id > local_id.txt\n")
--          machine.wait_for_file("/home/${localUsername}/local_id.txt")
--          machine.succeed("cat /home/${localUsername}/local_id.txt | grep 'uid=1000(${localUsername}) gid=100(users) groups=100(users)'")
--
--      with subtest("Local incorrect login"):
--          switch_to_tty("3")
--          try_login("3", "${localUsername}", "wrongpassword")
--
--          machine.wait_until_tty_matches("3", "Login incorrect")
--          machine.wait_until_tty_matches("3", "login:")
--
--      with subtest("MySQL login"):
--          switch_to_tty("4")
--          try_login("4", "${mysqlUsername}", "${mysqlPassword}")
--
--          machine.wait_until_succeeds("pgrep -u ${mysqlUsername} bash")
--          machine.send_chars("id > mysql_id.txt\n")
--          machine.wait_for_file("/home/${mysqlUsername}/mysql_id.txt")
--          machine.succeed("cat /home/${mysqlUsername}/mysql_id.txt | grep 'uid=5000(${mysqlUsername}) gid=5000(${mysqlGroup}) groups=5000(${mysqlGroup})'")
--
--      with subtest("MySQL incorrect login"):
--          switch_to_tty("5")
--          try_login("5", "${mysqlUsername}", "wrongpassword")
--
--          machine.wait_until_tty_matches("5", "Login incorrect")
--          machine.wait_until_tty_matches("5", "login:")
+-      with subtest("Test traefik and authelia"):
+-        with subtest("No details fail"):
+-          authelia.fail("curl --insecure -sSf -H Host:static-basic-auth.example.com https://authelia:443/")
+-        with subtest("Incorrect details fail"):
+-          authelia.fail("curl --insecure -sSf -u 'bob:wordpass' -H Host:static-basic-auth.example.com https://authelia:443/")
+-          authelia.fail("curl --insecure -sSf -u 'alice:password' -H Host:static-basic-auth.example.com https://authelia:443/")
+-        with subtest("Correct details pass"):
+-          assert "hello", "could not reach authed static site with valid credentials" in \
+-            authelia.succeed("curl --insecure -sSf -u 'bob:password' -H Host:static-basic-auth.example.com https://authelia:443/")
 -    '';
 -  }
 -)
-+    };
++
++        systemd.services.simplehttp =
++          let
++            fakeWebPageDir = pkgs.writeTextDir "index.html" "hello";
++          in
++          {
++            script = "${pkgs.python3}/bin/python -m http.server --directory ${fakeWebPageDir} 8000";
++            serviceConfig.Type = "simple";
++            wantedBy = [ "multi-user.target" ];
++          };
++      };
++  };
 +
 +  testScript = ''
-+    def switch_to_tty(tty_number):
-+        machine.fail(f"pgrep -f 'agetty.*tty{tty_number}'")
-+        machine.send_key(f"alt-f{tty_number}")
-+        machine.wait_until_succeeds(f"[ $(fgconsole) = {tty_number} ]")
-+        machine.wait_for_unit(f"getty@tty{tty_number}.service")
-+        machine.wait_until_succeeds(f"pgrep -f 'agetty.*tty{tty_number}'")
++    start_all()
 +
++    authelia.wait_for_unit("simplehttp.service")
++    authelia.wait_for_unit("traefik.service")
++    authelia.wait_for_unit("authelia-testing.service")
++    authelia.wait_for_open_port(443)
++    authelia.wait_for_unit("multi-user.target")
 +
-+    def try_login(tty_number, username, password):
-+        machine.wait_until_tty_matches(tty_number, "login: ")
-+        machine.send_chars(f"{username}\n")
-+        machine.wait_until_tty_matches(tty_number, f"login: {username}")
-+        machine.wait_until_succeeds("pgrep login")
-+        machine.wait_until_tty_matches(tty_number, "Password: ")
-+        machine.send_chars(f"{password}\n")
++    with subtest("Check for authelia"):
++      # expect the login page
++      assert "Login - Authelia", "could not reach authelia" in \
++        authelia.succeed("curl --insecure -sSf -H Host:auth.example.com https://authelia:443/")
 +
++    with subtest("Check contacting basic http server via traefik with https works"):
++      assert "hello", "could not reach raw static site" in \
++        authelia.succeed("curl --insecure -sSf -H Host:static.example.com https://authelia:443/")
 +
-+    machine.wait_for_unit("multi-user.target")
-+    machine.wait_for_unit("mysql.service")
-+    machine.wait_until_succeeds("cat /etc/security/pam_mysql.conf | grep users.db_passwd")
-+    machine.wait_until_succeeds("pgrep -f 'agetty.*tty1'")
-+
-+    with subtest("Local login"):
-+        switch_to_tty("2")
-+        try_login("2", "${localUsername}", "${localPassword}")
-+
-+        machine.wait_until_succeeds("pgrep -u ${localUsername} bash")
-+        machine.send_chars("id > local_id.txt\n")
-+        machine.wait_for_file("/home/${localUsername}/local_id.txt")
-+        machine.succeed("cat /home/${localUsername}/local_id.txt | grep 'uid=1000(${localUsername}) gid=100(users) groups=100(users)'")
-+
-+    with subtest("Local incorrect login"):
-+        switch_to_tty("3")
-+        try_login("3", "${localUsername}", "wrongpassword")
-+
-+        machine.wait_until_tty_matches("3", "Login incorrect")
-+        machine.wait_until_tty_matches("3", "login:")
-+
-+    with subtest("MySQL login"):
-+        switch_to_tty("4")
-+        try_login("4", "${mysqlUsername}", "${mysqlPassword}")
-+
-+        machine.wait_until_succeeds("pgrep -u ${mysqlUsername} bash")
-+        machine.send_chars("id > mysql_id.txt\n")
-+        machine.wait_for_file("/home/${mysqlUsername}/mysql_id.txt")
-+        machine.succeed("cat /home/${mysqlUsername}/mysql_id.txt | grep 'uid=5000(${mysqlUsername}) gid=5000(${mysqlGroup}) groups=5000(${mysqlGroup})'")
-+
-+    with subtest("MySQL incorrect login"):
-+        switch_to_tty("5")
-+        try_login("5", "${mysqlUsername}", "wrongpassword")
-+
-+        machine.wait_until_tty_matches("5", "Login incorrect")
-+        machine.wait_until_tty_matches("5", "login:")
++    with subtest("Test traefik and authelia"):
++      with subtest("No details fail"):
++        authelia.fail("curl --insecure -sSf -H Host:static-basic-auth.example.com https://authelia:443/")
++      with subtest("Incorrect details fail"):
++        authelia.fail("curl --insecure -sSf -u 'bob:wordpass' -H Host:static-basic-auth.example.com https://authelia:443/")
++        authelia.fail("curl --insecure -sSf -u 'alice:password' -H Host:static-basic-auth.example.com https://authelia:443/")
++      with subtest("Correct details pass"):
++        assert "hello", "could not reach authed static site with valid credentials" in \
++          authelia.succeed("curl --insecure -sSf -u 'bob:password' -H Host:static-basic-auth.example.com https://authelia:443/")
 +  '';
 +}

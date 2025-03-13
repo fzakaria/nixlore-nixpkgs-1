@@ -1,44 +1,46 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grafana-alloy: 1.7.1 -> 1.7.4
-Date: Thu, 13 Mar 2025 15:50:54 +0000
-Message-ID: <389538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] grafana-alloy: 1.7.1 -> 1.7.2
+Date: Thu, 13 Mar 2025 15:50:55 +0000
+Message-ID: <389538.patch.de25beed0c76@nixpkgs.nixlore.dev>
+In-Reply-To: <389538@nixpkgs.nixlore.dev>
+References: <389538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389538/commits/de25beed0c76fe904f9ea1c8809ab01d4b35bc53
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/grafana/alloy/releases/tag/v1.7.2
-https://github.com/grafana/alloy/releases/tag/v1.7.3
 
 diff: https://github.com/grafana/alloy/compare/v1.7.1...v1.7.2
-diff: https://github.com/grafana/alloy/compare/v1.7.2...v1.7.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/389538
-base-commit: 6353f442c672fd0dc1044fe15d2804378b47ae0b
+ pkgs/by-name/gr/grafana-alloy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
+index 92286c91e699..41528ca82401 100644
+--- a/pkgs/by-name/gr/grafana-alloy/package.nix
++++ b/pkgs/by-name/gr/grafana-alloy/package.nix
+@@ -17,17 +17,17 @@
+ 
+ buildGoModule rec {
+   pname = "grafana-alloy";
+-  version = "1.7.1";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "alloy";
+     tag = "v${version}";
+-    hash = "sha256-t1YDYQ+0RKHYaL/oE9XGjV7/g28rHO9avL6/CTfMHeE=";
++    hash = "sha256-P97kT14oVvi4IZIfzGfC0ZIuX50EOnFeYyq4F9ZEAg4=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-d9uWbZ+5YSnB3yqL/YZ0ld+8soO3oGb8gttzj3Q7MXs=";
++  vendorHash = "sha256-S6U9wVsNTpqeniQ7Nmg6ImLDHBHxZk2hVMkzANVApB8=";
+ 
+   nativeBuildInputs = [
+     fixup-yarn-lock

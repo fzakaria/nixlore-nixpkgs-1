@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] SDL_compat: use SDL3 through sdl2-compat
-Date: Thu, 13 Mar 2025 10:25:49 +0000
-Message-ID: <386495.rc1993214595@nixpkgs.nixlore.dev>
+Date: Thu, 13 Mar 2025 10:25:54 +0000
+Message-ID: <386495.rc1993214746@nixpkgs.nixlore.dev>
 In-Reply-To: <386495.rc1993168469@nixpkgs.nixlore.dev>
 References: <386495@nixpkgs.nixlore.dev> <386495.rc1993168469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386495#discussion_r1993214595
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386495#discussion_r1993214746
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    [
 > +      libX11
 
-sdl3 propagates the graphics libs like libX11. Including the conditionals that propagate overlays to sdl3.
+It should, however, propagate libX11, because `include/SDL2/SDL_syswm.h` refers to xlib includes.

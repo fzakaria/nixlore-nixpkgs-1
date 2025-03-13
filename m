@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] mosquitto: 2.0.20 -> 2.0.21
-Date: Thu, 13 Mar 2025 03:19:20 +0000
-Message-ID: <389421.patch.dee14a842819@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] mosquitto: add sikmir to maintainers
+Date: Thu, 13 Mar 2025 03:19:21 +0000
+Message-ID: <389421.patch.b220b0a0d7ae@nixpkgs.nixlore.dev>
 In-Reply-To: <389421@nixpkgs.nixlore.dev>
 References: <389421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/dee14a842819bf3f43aec126c8795a57449b867d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389421/commits/b220b0a0d7aeabc3869c41d820d26fc47acedf3c
 X-GitHub-Login: sandptel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mosquitto/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mo/mosquitto/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/mo/mosquitto/package.nix b/pkgs/by-name/mo/mosquitto/package.nix
-index 4792b23d1571..71d82023f021 100644
+index 71d82023f021..4a1c2f6a3f17 100644
 --- a/pkgs/by-name/mo/mosquitto/package.nix
 +++ b/pkgs/by-name/mo/mosquitto/package.nix
-@@ -32,13 +32,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mosquitto";
--  version = "2.0.20";
-+  version = "2.0.21";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse";
-     repo = "mosquitto";
-     rev = "v${version}";
--    hash = "sha256-oZo6J6mxMC05jJ8RXIunOMB3kptA6FElchKlg4qmuQ8=";
-+    hash = "sha256-E47NqiaMk67pNgf151DMhQ4DMyLvfzrECEQtk3jASPU=";
+@@ -89,7 +89,10 @@ stdenv.mkDerivation rec {
+     homepage = "https://mosquitto.org/";
+     changelog = "https://github.com/eclipse/mosquitto/blob/v${version}/ChangeLog.txt";
+     license = lib.licenses.epl10;
+-    maintainers = [ lib.maintainers.peterhoeg ];
++    maintainers = with lib.maintainers; [
++      peterhoeg
++      sikmir
++    ];
+     platforms = lib.platforms.unix;
+     mainProgram = "mosquitto";
    };
- 
-   postPatch = ''

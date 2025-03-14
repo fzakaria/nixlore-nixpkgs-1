@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docfx: init at 2.78.3
-Date: Fri, 14 Mar 2025 14:09:13 +0000
-Message-ID: <387018.merged.1741961353@nixpkgs.nixlore.dev>
-In-Reply-To: <387018@nixpkgs.nixlore.dev>
-References: <387018@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.cfn-lint
+Date: Fri, 14 Mar 2025 16:34:31 +0000
+Message-ID: <386855.c2725198267@nixpkgs.nixlore.dev>
+In-Reply-To: <386855@nixpkgs.nixlore.dev>
+References: <386855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387018
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386855#issuecomment-2725198267
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 629e69bcd630e53fd0806c9f175b7b4f911580c9.
+...this seems to be working again in nixpkgs-unstable, so I _think_ this must be a dependency issue...

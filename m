@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.28 -> 9.20.6
-Date: Fri, 14 Mar 2025 14:17:21 +0000
-Message-ID: <377339.merged.1741961841@nixpkgs.nixlore.dev>
-In-Reply-To: <377339@nixpkgs.nixlore.dev>
-References: <377339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdftowrite: init at 2021.05.03
+Date: Fri, 14 Mar 2025 21:30:52 +0000
+Message-ID: <377379.r2686884806@nixpkgs.nixlore.dev>
+In-Reply-To: <377379@nixpkgs.nixlore.dev>
+References: <377379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377339
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377379#pullrequestreview-2686884806
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d670bfbc1f76dcaed2673a719bf826208fde82d.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

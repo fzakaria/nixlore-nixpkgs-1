@@ -1,24 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL_compat: use SDL3 through sdl2-compat
-Date: Fri, 14 Mar 2025 08:55:35 +0000
-Message-ID: <386495.rc1995143530@nixpkgs.nixlore.dev>
-In-Reply-To: <386495.rc1993168469@nixpkgs.nixlore.dev>
-References: <386495@nixpkgs.nixlore.dev> <386495.rc1993168469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tappy: 3.1 -> 3.2.1
+Date: Fri, 14 Mar 2025 09:25:42 +0000
+Message-ID: <386142.c2724138043@nixpkgs.nixlore.dev>
+In-Reply-To: <386142@nixpkgs.nixlore.dev>
+References: <386142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386495#discussion_r1995143530
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386142#issuecomment-2724138043
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/SDL_compat/package.nix b/pkgs/by-name/sd/SDL_compat/package.nix
-> @@ -39,7 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
->      ];
->  
->    propagatedBuildInputs =
-> -    [ SDL2 ]
-> +    [
-> +      libX11
-
-SDL2 propagated libX11. If sdl2-compat is supposed to be a drop-in replacement, it should do the same imo.
+Done.

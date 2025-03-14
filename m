@@ -1,8 +1,8 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/slskd: leaks watches, needs DOTNET_USE_POLLING_FILE_WATCHER
-Date: Fri, 14 Mar 2025 13:11:32 +0000
-Message-ID: <389397.closed.1741957892@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 13:11:33 +0000
+Message-ID: <389397.closed.1741957893@nixpkgs.nixlore.dev>
 In-Reply-To: <389397@nixpkgs.nixlore.dev>
 References: <389397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

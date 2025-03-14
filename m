@@ -1,47 +1,39 @@
-From: "bodby" <bodby@users.noreply.github.com>
+From: "Baraa Homsi" <baraa.homsi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_hyprlandPlugins.hyprscroller:_0-unstable-2025-01-30?= =?utf-8?q?_->_0-unstable-202=E2=80=A6?=
-Date: Fri, 14 Mar 2025 11:41:45 +0000
-Message-ID: <389781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprlandPlugins.hyprscroller: 0-unstable-2025-01-30 -> 0-unstable-2025-03-07
+Date: Fri, 14 Mar 2025 11:41:46 +0000
+Message-ID: <389781.patch.c3a1d9e572a6@nixpkgs.nixlore.dev>
+In-Reply-To: <389781@nixpkgs.nixlore.dev>
+References: <389781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389781/commits/c3a1d9e572a64173101835e8867b76cbcfc73612
 X-GitHub-Login: bodby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…5-03-07
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../hyprwm/hyprland-plugins/hyprscroller.nix                | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389781
-base-commit: ce52a4d87a33258646dde1a1bfcaa88074e9c821
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
+index f782d9df7882..b32093a6dc7b 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
+@@ -9,13 +9,13 @@
+ 
+ mkHyprlandPlugin hyprland {
+   pluginName = "hyprscroller";
+-  version = "0-unstable-2025-01-30";
++  version = "0-unstable-2025-03-07";
+ 
+   src = fetchFromGitHub {
+     owner = "dawsers";
+     repo = "hyprscroller";
+-    rev = "e4b13544ef3cc235eb9ce51e0856ba47eb36e8ac";
+-    hash = "sha256-OYCcIsE25HqVBp8z76Tk1v+SuYR7W1nemk9mDS9GHM8=";
++    rev = "fb3b2ec63c85f22a107bd635890fcb1afc30b01f";
++    hash = "sha256-FErWOeUmyFWPNjE+EYWVvVwXGO7+4lVqZBwiapXa6Yw=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

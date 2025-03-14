@@ -1,77 +1,27 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Wed, 12 Mar 2025 14:33:37 +0000
-Message-ID: <367406.c2718103472@nixpkgs.nixlore.dev>
-In-Reply-To: <367406@nixpkgs.nixlore.dev>
-References: <367406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyuga: init at 1.0.0
+Date: Fri, 14 Mar 2025 01:58:12 +0000
+Message-ID: <367448.rc1994553979@nixpkgs.nixlore.dev>
+In-Reply-To: <367448.patch.83f3850eec61@nixpkgs.nixlore.dev>
+References: <367448@nixpkgs.nixlore.dev> <367448.patch.83f3850eec61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2718103472
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367448#discussion_r1994553979
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/hy/hyuga/package.nix b/pkgs/by-name/hy/hyuga/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "hyuga";
+> +  version = "1.0.0";
+> +  pyproject = true;
+> +
+> +  build-system = [ python3Packages.poetry-core ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367406`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- gimpPlugins.exposureBlend
-- gimpPlugins.resynthesizer
-
-  :white_check_mark: 47 packages built:
-
-- ansel
-- cinelerra
-- darktable
-- exrtools
-- gegl
-- gegl.dev
-- gegl.devdoc
-- gimp
-- gimp-with-plugins
-- gimp.dev
-- gimpPlugins.bimp
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gimplensfun
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.texturize
-- gimpPlugins.waveletSharpen
-- gmic
-- gmic-qt
-- gmic.dev
-- gmic.lib
-- gmic.man
-- gnome-photos
-- gnome-photos.installedTests
-- gwyddion
-- hikounomizu
-- libsForQt5.kimageformats
-- libyafaray
-- nomacs
-- nomacs.man
-- nzportable
-- openexr
-- openexr.bin
-- openexr.dev
-- openexr.doc
-- openexr_2
-- openexr_2.bin
-- openexr_2.dev
-- openexr_2.doc
-- openexrid-unstable
-- openexrid-unstable.dev
-- openexrid-unstable.lib
-- photoprism
-- synfigstudio
-- toppler
+nit: would traditionally be below post patch I think, but not blocking.

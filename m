@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.222 -> 0.13.223
-Date: Fri, 14 Mar 2025 12:33:21 +0000
-Message-ID: <389799.patch.9d1710abf64f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] home-assistant-custom-components.dirigera_platform: 2.6.6 -> 2.6.8
+Date: Fri, 14 Mar 2025 12:33:22 +0000
+Message-ID: <389799.patch.3e43a042a7f8@nixpkgs.nixlore.dev>
 In-Reply-To: <389799@nixpkgs.nixlore.dev>
 References: <389799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389799/commits/9d1710abf64f6e7c87839e6a86451a0e1b773a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389799/commits/3e43a042a7f8f0adca6e0b93ed200d05f57fc1e5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.223/CHANGELOG.md
+https://github.com/sanjoyg/dirigera_platform/compare/2.6.6...2.6.8
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ .../custom-components/dirigera_platform/package.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index a92f6174345b..1830ed38cbd9 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/dirigera_platform/package.nix b/pkgs/servers/home-assistant/custom-components/dirigera_platform/package.nix
+index 095fd4b5cd8c..43fff7a6fde3 100644
+--- a/pkgs/servers/home-assistant/custom-components/dirigera_platform/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/dirigera_platform/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "sanjoyg";
+   domain = "dirigera_platform";
+-  version = "2.6.6";
++  version = "2.6.8";
  
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.222";
-+  version = "0.13.223";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     rev = "refs/tags/${version}";
--    hash = "sha256-a7bRxG2rDfxJ/1kfPQFXLaGxlGS6vuxADbJhs5qytkM=";
-+    hash = "sha256-mt8byu88r76cVkZlu8LSiInm/jwboauo6YblY2aTulA=";
+   src = fetchFromGitHub {
+     owner = "sanjoyg";
+     repo = "dirigera_platform";
+     rev = version;
+-    hash = "sha256-OoTmEVjo6pzFQ5uoZOcmpOhVUoM2DM8HBAvJA58zjAU=";
++    hash = "sha256-FNcGl6INQlVP+P3qmExWLI1ALh9ZacjJAbNKRtgM3ms=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

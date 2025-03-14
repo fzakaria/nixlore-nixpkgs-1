@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: add MacOS aarch64 support
-Date: Thu, 13 Mar 2025 22:30:25 +0000
-Message-ID: <384296.rc1994380814@nixpkgs.nixlore.dev>
-In-Reply-To: <384296.rc1979151840@nixpkgs.nixlore.dev>
-References: <384296@nixpkgs.nixlore.dev> <384296.rc1979151840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: 2024.04.2+764 -> 2024.12.1+563
+Date: Fri, 14 Mar 2025 07:06:28 +0000
+Message-ID: <384339.c2723824403@nixpkgs.nixlore.dev>
+In-Reply-To: <384339@nixpkgs.nixlore.dev>
+References: <384339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384296#discussion_r1994380814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384339#issuecomment-2723824403
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
-> @@ -1,128 +1,44 @@
-> [...]
-> +    inherit pname version metaCommon;
-> +
-> +    hash = "sha256-ZxvuEVx9BmFukPMEPKeqXQNW38ExSpnRcSuHdw6j+CI=";
-> +  };
-> +in
-> +(if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {
-> +  passthru = (oldAttrs.passthru or { }) // {
-> +    inherit x86_64-zip x86_64-dmg;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-But why do we need the packages in passthru here?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2299

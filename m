@@ -1,77 +1,45 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.rtslib-fb: rename from python3Packages.rtslib, 2.2.0 -> 2.2.2, refactor
-Date: Fri, 14 Mar 2025 20:07:29 +0000
-Message-ID: <389906.c2725646513@nixpkgs.nixlore.dev>
-In-Reply-To: <389906@nixpkgs.nixlore.dev>
-References: <389906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitbox: 4.46.3 -> 4.47.2
+Date: Fri, 14 Mar 2025 20:09:48 +0000
+Message-ID: <389926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389906#issuecomment-2725646513
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389926
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 389906`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/13864397116
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-389906-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/m1pvbw7sh14n024alkd9zkrp7sx5pia0-python3.12-rtslib-fb-2.2.2 \
-  /nix/store/f07bxsy2fbdr45vwax57b2d21qfk6ls3-python3.12-rtslib-fb-2.2.2-dist \
-  /nix/store/paq25fz4hn659vzdxpbfq7ngxq1fgh29-python3.13-rtslib-fb-2.2.2 \
-  /nix/store/35khg1qlc7dnfkr28swrspd9gaksbzqv-python3.13-rtslib-fb-2.2.2-dist \
-  /nix/store/jl8si9as8cp3xsrbgfs1k3ibgpivj1k0-targetcli-2.1.58 \
-  /nix/store/xzmd5iwa197msgn6zv2yzdy453c67z70-targetcli-2.1.58-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-389906-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/7bm8cipd6w0vi65dm3aybrvjg7dnzrwy-python3.12-rtslib-fb-2.2.2 \
-  /nix/store/3pyyisdw1p148j4l7kp83aj9pnp0jyjb-python3.12-rtslib-fb-2.2.2-dist \
-  /nix/store/b1fn6r72lqh2rq8flnb3ll1m3qlldz5v-python3.13-rtslib-fb-2.2.2 \
-  /nix/store/bqjxvi20ml3fkydmp8scm9sp6zaw41a5-python3.13-rtslib-fb-2.2.2-dist \
-  /nix/store/wy925mm4qq382743m0gbzggmj6wr6riv-targetcli-2.1.58 \
-  /nix/store/ahnvf2c7gpbq7bnwjc517msgygf4plic-targetcli-2.1.58-dist
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.rtslib-fb
-- python312Packages.rtslib-fb.dist
-- python313Packages.rtslib-fb
-- python313Packages.rtslib-fb.dist
-- targetcli
-- targetcli.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.rtslib-fb
-- python312Packages.rtslib-fb.dist
-- python313Packages.rtslib-fb
-- python313Packages.rtslib-fb.dist
-- targetcli
-- targetcli.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389926
+base-commit: d1983226a05fd11159de5ce947c45223f495ecb1

@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paho-mqtt-cpp: 1.5.1 -> 1.5.2
-Date: Fri, 14 Mar 2025 19:54:54 +0000
-Message-ID: <389922.patch.b78202c27d5e@nixpkgs.nixlore.dev>
-In-Reply-To: <389922@nixpkgs.nixlore.dev>
-References: <389922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-container-registry: fix s3 test
+Date: Fri, 14 Mar 2025 19:55:25 +0000
+Message-ID: <389808.c2725624187@nixpkgs.nixlore.dev>
+In-Reply-To: <389808@nixpkgs.nixlore.dev>
+References: <389808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389922/commits/b78202c27d5edb2fb78c98e8c181e705e452f761
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389808#issuecomment-2725624187
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paho-mqtt-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Can't we use `checkFlags`?
+> 
+> To the best of my knowledge, it's not possible to skip a single test from cli in go (see https://pkg.go.dev/testing#hdr-Skipping). We _could_ change our test run to include all the test suites except those that we don't want, but that seems super error-prone and a lot of work.
 
-diff --git a/pkgs/by-name/pa/paho-mqtt-cpp/package.nix b/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
-index 791acc2bdd0a..6373f3e54164 100644
---- a/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
-+++ b/pkgs/by-name/pa/paho-mqtt-cpp/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "paho.mqtt.cpp";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse";
-     repo = "paho.mqtt.cpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LJ2V+TIVKCNftBk4fK0rCsuNudYg9dSYw/MAL+/raz0=";
-+    hash = "sha256-3fUqtYFerjEmwn68rNvDeqGU+gly6fkWOyBPikhoFNg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Try this:
+```
+  checkFlags = [
+    "-skip TestHTTPChecker|TestS3DriverPathStyle"
+  ];
+```
+
+Ref: https://pkg.go.dev/cmd/go/internal/test

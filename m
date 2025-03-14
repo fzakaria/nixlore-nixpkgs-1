@@ -1,15 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "wr7" <wr7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uwsgi: remove python2
-Date: Fri, 14 Mar 2025 23:14:44 +0000
-Message-ID: <389865.c2725985079@nixpkgs.nixlore.dev>
-In-Reply-To: <389865@nixpkgs.nixlore.dev>
-References: <389865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zulip_5.11.1_=E2=86=92_5.12.0?=
+Date: Fri, 14 Mar 2025 23:15:59 +0000
+Message-ID: <389765.c2725986032@nixpkgs.nixlore.dev>
+In-Reply-To: <389765@nixpkgs.nixlore.dev>
+References: <389765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389865#issuecomment-2725985079
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389765#issuecomment-2725986032
+X-GitHub-Login: wr7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Argh yes of course, thanks for the catch. Do I just add a line to `rl-2505.section.md`, or would that be wrong of me?
+This should also be backported to 24.11 because the 'insecure' issue that this fixes also occurs there.

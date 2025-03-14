@@ -1,24 +1,29 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.bind: Run named-checkconf on config file
-Date: Fri, 14 Mar 2025 17:10:08 +0000
-Message-ID: <389406.r2686239440@nixpkgs.nixlore.dev>
-In-Reply-To: <389406@nixpkgs.nixlore.dev>
-References: <389406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etterna: init at 0.74.3
+Date: Fri, 14 Mar 2025 17:24:58 +0000
+Message-ID: <389089.rc1995980181@nixpkgs.nixlore.dev>
+In-Reply-To: <389089.patch.f41cf2cf30cf@nixpkgs.nixlore.dev>
+References: <389089@nixpkgs.nixlore.dev> <389089.patch.f41cf2cf30cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389406#pullrequestreview-2686239440
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389089#discussion_r1995980181
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `nixosTests.bind` with
-```
-error: builder for '/nix/store/lb1ipvx1hp5vl9pf57x38xh99ma8a13j-named.conf.drv' failed with exit code 1;
-       last 1 log lines:
-       > /nix/store/6hj4827v54xbzm97crw678azj2i34cng-named.conf:1: parsing failed: file not found
-       For full logs, run 'nix log /nix/store/lb1ipvx1hp5vl9pf57x38xh99ma8a13j-named.conf.drv'.
-```
-(probably it can't find the zone file, but not sure)
+> diff --git a/pkgs/by-name/et/etterna/package.nix b/pkgs/by-name/et/etterna/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/{bin,share/etterna}
+> +    mkdir -p $out/share/applications
+> +    # copy select necessary game files into virtual fs
+> +    cp -r /build/source/{Announcers,Assets,BGAnimations,BackgroundEffects,BackgroundTransitions,Data,GameTools,NoteSkins,Scripts,Themes} "$out/share/etterna/$dir"
 
-and also please squash the commits into one `nixos/bind: run named-checkconf on config file`
+```suggestion
+    cp -r /build/source/{Announcers,Assets,BGAnimations,BackgroundEffects,BackgroundTransitions,Data,GameTools,NoteSkins,Scripts,Themes} "$out/share/etterna"
+```

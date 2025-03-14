@@ -1,27 +1,15 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Fri, 14 Mar 2025 14:14:15 +0000
-Message-ID: <380691.rc1995660455@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.r2685663052@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.r2685663052@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 14:23:56 +0000
+Message-ID: <380691.r2685663052@nixpkgs.nixlore.dev>
+In-Reply-To: <380691@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1995660455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#pullrequestreview-2685663052
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/updater.nix b/pkgs/applications/editors/vim/plugins/updater.nix
-> @@ -1,59 +1,8 @@
-> [...]
-> -    ${lib.getExe vimPluginsUpdater} --proc 2 update
-> -  '';
-> -
-> -  meta.mainProgram = "vim-plugins-updater";
-> -}
-> +writers.writePython3Bin "vim-plugins-updater" {
-> +  libraries = [ python3Packages.nixpkgs-updaters-library ];
-> +  doCheck = false;
-
-It'd be nice if there were some tests, but it seems the old package also didn't have a check phase
+IMO this PR would greatly benefit from a description outlining what the overall goal is. Along with design decisions made (and why), features of the old system vs the new system; what is fixed, what is dropped, the state of treesitter updates with/without this PR, etc. Ideally, also a mention of updating by name vs by URL, examples of how usage has changed from the old system...

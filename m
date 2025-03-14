@@ -1,15 +1,19 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.36.0 -> 0.37.1
-Date: Fri, 14 Mar 2025 19:03:55 +0000
-Message-ID: <388941.c2725527900@nixpkgs.nixlore.dev>
-In-Reply-To: <388941@nixpkgs.nixlore.dev>
-References: <388941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-cloud: 0.1.13 -> 0.1.14
+Date: Fri, 14 Mar 2025 19:09:55 +0000
+Message-ID: <388661.r2686579786@nixpkgs.nixlore.dev>
+In-Reply-To: <388661@nixpkgs.nixlore.dev>
+References: <388661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388941#issuecomment-2725527900
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388661#pullrequestreview-2686579786
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, now everything should work again - hopefully :) @GaetanLepage could you please rerun the `nixpkgs-review` please?
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

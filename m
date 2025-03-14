@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.39.0 -> 5.46.0
-Date: Fri, 14 Mar 2025 19:46:57 +0000
-Message-ID: <388179.c2725608856@nixpkgs.nixlore.dev>
-In-Reply-To: <388179@nixpkgs.nixlore.dev>
-References: <388179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron{,-bin}: add direct support for the NIXOS_OZONE_WL env var, remove treewide duplication
+Date: Fri, 14 Mar 2025 21:03:29 +0000
+Message-ID: <388063.c2725758881@nixpkgs.nixlore.dev>
+In-Reply-To: <388063@nixpkgs.nixlore.dev>
+References: <388063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388179#issuecomment-2725608856
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388063#issuecomment-2725758881
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2300
+This regresses `NIXOS_OZONE_WL` support in `vscode`, `vscodium`, `wire-desktop` and `tidal-hifi`. Possibly other packages as well.

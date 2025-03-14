@@ -1,35 +1,57 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.pysls: Fix build
-Date: Fri, 14 Mar 2025 23:48:07 +0000
-Message-ID: <389972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.pysls: Fix build
+Date: Fri, 14 Mar 2025 23:48:08 +0000
+Message-ID: <389972.patch.1dc342857d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <389972@nixpkgs.nixlore.dev>
+References: <389972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389972/commits/1dc342857d9b25aecabce82f72bcca54d90e4ab7
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build of `python3.pkgs.pysls`, which was broken by #375144
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Broken in 1b1147e968f9c6154d54de4d21288c08e813d67b / #375144
 ---
+ pkgs/development/python-modules/pylsl/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389972
-base-commit: 59e342fbc2c3ce974cb111a48a9b4fd5c00a18ae
+diff --git a/pkgs/development/python-modules/pylsl/default.nix b/pkgs/development/python-modules/pylsl/default.nix
+index 249aebd5cda1..ae0fb4a4f48e 100644
+--- a/pkgs/development/python-modules/pylsl/default.nix
++++ b/pkgs/development/python-modules/pylsl/default.nix
+@@ -3,7 +3,9 @@
+   liblsl,
+   fetchFromGitHub,
+   buildPythonPackage,
++  numpy,
+   setuptools,
++  setuptools-scm,
+   wheel,
+ }:
+ 
+@@ -20,16 +22,20 @@ buildPythonPackage rec {
+   };
+ 
+   postPatch = ''
+-    substituteInPlace pylsl/pylsl.py \
++    substituteInPlace src/pylsl/lib/__init__.py \
+       --replace "def find_liblsl_libraries(verbose=False):" "$(echo -e "def find_liblsl_libraries(verbose=False):\n    yield '${liblsl}/lib/liblsl.so'")"
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
++    setuptools-scm
+     wheel
+   ];
+ 
+-  buildImputs = [ liblsl ];
++  dependencies = [
++    liblsl
++    numpy
++  ];
+ 
+   pythonImportsCheck = [ "pylsl" ];
+ 

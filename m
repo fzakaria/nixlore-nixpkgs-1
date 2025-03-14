@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osmo-iuh: 1.6.0 -> 1.8.1
-Date: Fri, 14 Mar 2025 04:20:18 +0000
-Message-ID: <389725.patch.9e6427401d02@nixpkgs.nixlore.dev>
-In-Reply-To: <389725@nixpkgs.nixlore.dev>
-References: <389725@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_svt-av1-psy:_2.3.0_=E2=86=92_2.3.0-B-unstable-2?= =?utf-8?q?025-02-02;_provide_update_script?=
+Date: Fri, 14 Mar 2025 04:24:23 +0000
+Message-ID: <389589.merged.1741926263@nixpkgs.nixlore.dev>
+In-Reply-To: <389589@nixpkgs.nixlore.dev>
+References: <389589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389725/commits/9e6427401d02cef44bb6407c3e361602c3b8da0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389589
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osmo-iuh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/os/osmo-iuh/package.nix b/pkgs/by-name/os/osmo-iuh/package.nix
-index 367d294feb09..68175ad8fe70 100644
---- a/pkgs/by-name/os/osmo-iuh/package.nix
-+++ b/pkgs/by-name/os/osmo-iuh/package.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "osmo-iuh";
--  version = "1.6.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "osmocom";
-     repo = "osmo-iuh";
-     rev = version;
--    hash = "sha256-3ADn0GSoXPXL1gD79JjD2hXNBN/v8aaEKgf5qFNGEJs=";
-+    hash = "sha256-bjO3YFPtKCctudMllq7wyVXHGzSasliAqht5tAqum8c=";
-   };
- 
-   prePatch = ''
+Merged into master as a50209f65dafaf8ba0cea25c80915084c21d4c1e.

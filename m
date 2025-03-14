@@ -1,34 +1,33 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libdovi: split outputs
-Date: Fri, 14 Mar 2025 21:44:49 +0000
-Message-ID: <389952.patch.9d3a65d8fed5@nixpkgs.nixlore.dev>
-In-Reply-To: <389952@nixpkgs.nixlore.dev>
-References: <389952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.faraday-plugins: 1.22.1 -> 1.23.0
+Date: Fri, 14 Mar 2025 21:47:34 +0000
+Message-ID: <389913.c2725838926@nixpkgs.nixlore.dev>
+In-Reply-To: <389913@nixpkgs.nixlore.dev>
+References: <389913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389952/commits/9d3a65d8fed527c7b6df4d6b0ebf85b69b0bd055
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389913#issuecomment-2725838926
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdovi/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libdovi/package.nix b/pkgs/by-name/li/libdovi/package.nix
-index 97935191ef1d..ed215c94e70c 100644
---- a/pkgs/by-name/li/libdovi/package.nix
-+++ b/pkgs/by-name/li/libdovi/package.nix
-@@ -11,6 +11,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "libdovi";
-   version = "3.3.1";
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   src = fetchCrate {
-     pname = "dolby_vision";
-     inherit (finalAttrs) version;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389913`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- faraday-cli
+- faraday-cli.dist
+- python312Packages.faraday-plugins
+- python312Packages.faraday-plugins.dist
+- python313Packages.faraday-plugins
+- python313Packages.faraday-plugins.dist

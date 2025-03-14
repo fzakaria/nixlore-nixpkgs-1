@@ -1,114 +1,336 @@
 From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vscode/extensions/update_installed_exts.sh: add json output format
-Date: Fri, 14 Mar 2025 12:24:32 +0000
-Message-ID: <389795.patch.66939e56e8eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vscode/extensions: add script to write new versions from update_installed_exts.sh
+Date: Fri, 14 Mar 2025 12:24:33 +0000
+Message-ID: <389795.patch.6b63e7558243@nixpkgs.nixlore.dev>
 In-Reply-To: <389795@nixpkgs.nixlore.dev>
 References: <389795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389795/commits/66939e56e8ebc87a1cd99ad9f1e7d89e02897fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389795/commits/6b63e7558243030a5e475f231bd47f4ece74a0b4
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extensions/update_installed_exts.sh       | 49 +++++++++++++++++--
- 1 file changed, 45 insertions(+), 4 deletions(-)
+ .../extensions/get_updates_installed_exts.sh  | 120 +++++++++++++++
+ .../extensions/update_installed_exts.sh       | 139 ------------------
+ .../write_updates_installed_exts.py           |  36 +++++
+ 3 files changed, 156 insertions(+), 139 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/get_updates_installed_exts.sh
+ delete mode 100755 pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
+ create mode 100644 pkgs/applications/editors/vscode/extensions/write_updates_installed_exts.py
 
-diff --git a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh b/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
-index 4ba98dacdcd1..6e7241c40b2d 100755
---- a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
-+++ b/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
-@@ -3,6 +3,8 @@
- # shellcheck shell=bash
- set -eu -o pipefail
- 
-+# pass <vscode exec or -> <format> to specify format as either json or nix (default nix)
+diff --git a/pkgs/applications/editors/vscode/extensions/get_updates_installed_exts.sh b/pkgs/applications/editors/vscode/extensions/get_updates_installed_exts.sh
+new file mode 100644
+index 000000000000..82a7eaa30b95
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/get_updates_installed_exts.sh
+@@ -0,0 +1,120 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash -p cacert curl jq unzip
++# shellcheck shell=bash
++set -eu -o pipefail
 +
- # can be added to your configuration with the following command and snippet:
- # $ ./pkgs/applications/editors/vscode/extensions/update_installed_exts.sh > extensions.nix
- #
-@@ -58,7 +60,9 @@ EOF
-     rm -Rf "$EXTTMP"
-     # I don't like 'rm -Rf' lurking in my scripts but this seems appropriate.
- 
--    cat <<-EOF
++# pass <vscode exec or -> <format> to specify format as either json or nix (default nix)
++# note that json format is NOT a json array, but a sequence of json objects
++
++# can be added to your configuration with the following command and snippet:
++# $ ./pkgs/applications/editors/vscode/extensions/update_installed_exts.sh > extensions.nix
++#
++# packages = with pkgs;
++#   (vscode-with-extensions.override {
++#     vscodeExtensions = map
++#       (extension: vscode-utils.buildVscodeMarketplaceExtension {
++#         mktplcRef = {
++#          inherit (extension) name publisher version sha256;
++#         };
++#       })
++#       (import ./extensions.nix).extensions;
++#   })
++# ]
++
++# Helper to just fail with a message and non-zero exit code.
++function fail() {
++    echo "$1" >&2
++    exit 1
++}
++
++# Helper to clean up after ourselves if we're killed by SIGINT.
++function clean_up() {
++    TDIR="${TMPDIR:-/tmp}"
++    echo "Script killed, cleaning up tmpdirs: $TDIR/vscode_exts_*" >&2
++    rm -Rf "$TDIR/vscode_exts_*"
++}
++
++function get_vsixpkg() {
++    N="$1.$2"
++
++    # Create a tempdir for the extension download.
++    EXTTMP=$(mktemp -d -t vscode_exts_XXXXXXXX)
++
++    URL="https://$1.gallery.vsassets.io/_apis/public/gallery/publisher/$1/extension/$2/latest/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage"
++
++    # Quietly but delicately curl down the file, blowing up at the first sign of trouble.
++    curl --silent --show-error --retry 3 --fail -X GET -o "$EXTTMP/$N.zip" "$URL" || {
++        if (($? > 128))
++        then exit $?
++        fi
++        cat >&2 <<EOF
++unable to download $N
++EOF
++        return
++}
++    # Unpack the file we need to stdout then pull out the version
++    VER=$(jq -r '.version' <(unzip -qc "$EXTTMP/$N.zip" "extension/package.json"))
++    # Calculate the hash
++    HASH=$(nix-hash --flat --sri --type sha256 "$EXTTMP/$N.zip")
++
++    # Clean up.
++    rm -Rf "$EXTTMP"
++    # I don't like 'rm -Rf' lurking in my scripts but this seems appropriate.
++
 +    case $FORMAT in
 +        nix)
 +            cat <<-EOF
-   {
-     name = "$2";
-     publisher = "$1";
-@@ -66,15 +70,34 @@ EOF
-     hash = "$HASH";
-   }
- EOF
++  {
++    name = "$2";
++    publisher = "$1";
++    version = "$VER";
++    hash = "$HASH";
++  }
++EOF
 +            ;;
 +        json)
-+            cat <<EOF
-+$COMMA
-+    {
-+        "name": "$2",
-+        "publisher": "$1",
-+        "version": "$VER",
-+        "hash": "$HASH"
-+EOF
-+            printf '    }'
++            printf '{"name": "%s", "publisher": "%s", "version": "%s", "hash": "%s"}\n' "$2" "$1" "$VER" "$HASH"
 +            ;;
 +    esac
- }
- 
- # See if we can find our `code` binary somewhere.
--if [ $# -ne 0 ]; then
++}
++
++# See if we can find our `code` binary somewhere.
 +if [ $# -ne 0 ] && [ $1 != "-" ]; then
-     CODE=$1
- else
-     CODE=$(command -v code || command -v codium)
- fi
- 
++    CODE=$1
++else
++    CODE=$(command -v code || command -v codium)
++fi
++
 +if [ $# -ge 2 ]; then
 +    FORMAT=$2
 +else
 +    FORMAT=nix
 +fi
 +
- if [ -z "$CODE" ]; then
-     # Not much point continuing.
-     fail "VSCode executable not found"
-@@ -84,15 +107,33 @@ fi
- trap clean_up EXIT
- 
- # Begin the printing of the nix expression that will house the list of extensions.
--printf '{ extensions = [\n'
-+case $FORMAT in
-+    nix)
-+        printf '{ extensions = [\n'
-+        ;;
-+    json)
-+        # in json mode, the newline is printed by each entry, which makes printing correct commas easier
-+        printf '['
-+        ;;
-+esac
- 
- # Note that we are only looking to update extensions that are already installed.
-+# comma is for json output
-+COMMA=
- for i in $($CODE --list-extensions)
- do
-     OWNER=$(echo "$i" | cut -d. -f1)
-     EXT=$(echo "$i" | cut -d. -f2)
- 
-     get_vsixpkg "$OWNER" "$EXT"
-+    COMMA=,
- done
- # Close off the nix expression.
--printf '];\n}'
-+case $FORMAT in
-+    nix)
-+        printf '];\n}'
-+        ;;
-+    json)
-+        printf '\n]\n'
-+        ;;
-+esac
++if [ -z "$CODE" ]; then
++    # Not much point continuing.
++    fail "VSCode executable not found"
++fi
++
++# Try to be a good citizen and clean up after ourselves if we're killed.
++trap clean_up EXIT
++
++# Begin the printing of the nix expression that will house the list of extensions.
++if [ "$FORMAT" = nix ]
++then
++    printf '{ extensions = [\n'
++fi
++
++# Note that we are only looking to update extensions that are already installed.
++for i in $($CODE --list-extensions)
++do
++    OWNER=$(echo "$i" | cut -d. -f1)
++    EXT=$(echo "$i" | cut -d. -f2)
++
++    get_vsixpkg "$OWNER" "$EXT"
++done
++# Close off the nix expression.
++if [ "$FORMAT" = nix ]
++then
++    printf '];\n}'
++fi
+diff --git a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh b/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
+deleted file mode 100755
+index 6e7241c40b2d..000000000000
+--- a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
++++ /dev/null
+@@ -1,139 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p cacert curl jq unzip
+-# shellcheck shell=bash
+-set -eu -o pipefail
+-
+-# pass <vscode exec or -> <format> to specify format as either json or nix (default nix)
+-
+-# can be added to your configuration with the following command and snippet:
+-# $ ./pkgs/applications/editors/vscode/extensions/update_installed_exts.sh > extensions.nix
+-#
+-# packages = with pkgs;
+-#   (vscode-with-extensions.override {
+-#     vscodeExtensions = map
+-#       (extension: vscode-utils.buildVscodeMarketplaceExtension {
+-#         mktplcRef = {
+-#          inherit (extension) name publisher version sha256;
+-#         };
+-#       })
+-#       (import ./extensions.nix).extensions;
+-#   })
+-# ]
+-
+-# Helper to just fail with a message and non-zero exit code.
+-function fail() {
+-    echo "$1" >&2
+-    exit 1
+-}
+-
+-# Helper to clean up after ourselves if we're killed by SIGINT.
+-function clean_up() {
+-    TDIR="${TMPDIR:-/tmp}"
+-    echo "Script killed, cleaning up tmpdirs: $TDIR/vscode_exts_*" >&2
+-    rm -Rf "$TDIR/vscode_exts_*"
+-}
+-
+-function get_vsixpkg() {
+-    N="$1.$2"
+-
+-    # Create a tempdir for the extension download.
+-    EXTTMP=$(mktemp -d -t vscode_exts_XXXXXXXX)
+-
+-    URL="https://$1.gallery.vsassets.io/_apis/public/gallery/publisher/$1/extension/$2/latest/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage"
+-
+-    # Quietly but delicately curl down the file, blowing up at the first sign of trouble.
+-    curl --silent --show-error --retry 3 --fail -X GET -o "$EXTTMP/$N.zip" "$URL" || {
+-        if (($? > 128))
+-        then exit $?
+-        fi
+-        cat >&2 <<EOF
+-unable to download $N
+-EOF
+-        return
+-}
+-    # Unpack the file we need to stdout then pull out the version
+-    VER=$(jq -r '.version' <(unzip -qc "$EXTTMP/$N.zip" "extension/package.json"))
+-    # Calculate the hash
+-    HASH=$(nix-hash --flat --sri --type sha256 "$EXTTMP/$N.zip")
+-
+-    # Clean up.
+-    rm -Rf "$EXTTMP"
+-    # I don't like 'rm -Rf' lurking in my scripts but this seems appropriate.
+-
+-    case $FORMAT in
+-        nix)
+-            cat <<-EOF
+-  {
+-    name = "$2";
+-    publisher = "$1";
+-    version = "$VER";
+-    hash = "$HASH";
+-  }
+-EOF
+-            ;;
+-        json)
+-            cat <<EOF
+-$COMMA
+-    {
+-        "name": "$2",
+-        "publisher": "$1",
+-        "version": "$VER",
+-        "hash": "$HASH"
+-EOF
+-            printf '    }'
+-            ;;
+-    esac
+-}
+-
+-# See if we can find our `code` binary somewhere.
+-if [ $# -ne 0 ] && [ $1 != "-" ]; then
+-    CODE=$1
+-else
+-    CODE=$(command -v code || command -v codium)
+-fi
+-
+-if [ $# -ge 2 ]; then
+-    FORMAT=$2
+-else
+-    FORMAT=nix
+-fi
+-
+-if [ -z "$CODE" ]; then
+-    # Not much point continuing.
+-    fail "VSCode executable not found"
+-fi
+-
+-# Try to be a good citizen and clean up after ourselves if we're killed.
+-trap clean_up EXIT
+-
+-# Begin the printing of the nix expression that will house the list of extensions.
+-case $FORMAT in
+-    nix)
+-        printf '{ extensions = [\n'
+-        ;;
+-    json)
+-        # in json mode, the newline is printed by each entry, which makes printing correct commas easier
+-        printf '['
+-        ;;
+-esac
+-
+-# Note that we are only looking to update extensions that are already installed.
+-# comma is for json output
+-COMMA=
+-for i in $($CODE --list-extensions)
+-do
+-    OWNER=$(echo "$i" | cut -d. -f1)
+-    EXT=$(echo "$i" | cut -d. -f2)
+-
+-    get_vsixpkg "$OWNER" "$EXT"
+-    COMMA=,
+-done
+-# Close off the nix expression.
+-case $FORMAT in
+-    nix)
+-        printf '];\n}'
+-        ;;
+-    json)
+-        printf '\n]\n'
+-        ;;
+-esac
+diff --git a/pkgs/applications/editors/vscode/extensions/write_updates_installed_exts.py b/pkgs/applications/editors/vscode/extensions/write_updates_installed_exts.py
+new file mode 100644
+index 000000000000..d9eee2805f24
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/write_updates_installed_exts.py
+@@ -0,0 +1,36 @@
++# I am not putting a nix-shell shebang here because I can't be bothered to figure out how to put a Python package into it
++
++from json import loads
++from sys import stderr
++from regex import MULTILINE, subn
++import fileinput
++
++if __name__ == "__main__":
++    with open("./default.nix", "r") as file:
++        contents = file.read()
++
++    for line in fileinput.input(encoding="utf-8"):
++        match loads(line):
++            case {"name": name, "publisher": publisher, "version": version, "hash": hash}:
++                pass  # only for assignment
++            case _:
++                raise RuntimeError
++
++        pattern = fr"""(?<="?{publisher}"?\."?{name}"?\s*=\s*buildVscodeMarketplaceExtension\s*{{\s*mktplcRef\s*=\s*){{[^{{}}]*}}(?=;)"""
++
++        replacement = f"""{{
++          publisher = "{publisher}";
++          name = "{name}";
++          version = "{version}";
++          hash = "{hash}";
++        }}"""  # indentation here is somewhat important!
++
++        contents, subcount = subn(pattern, replacement, contents, MULTILINE)
++
++        assert subcount <= 1
++        if subcount == 0:
++            print(f"failed to find match for {line}", file=stderr)
++
++    with open("./default.nix", "w") as file:
++        file.write(contents)
++

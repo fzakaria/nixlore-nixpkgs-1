@@ -1,53 +1,136 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hdr10plus: init at 2.1.3
-Date: Fri, 14 Mar 2025 20:46:05 +0000
-Message-ID: <389935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hdr10plus: init at version 2.1.3
+Date: Fri, 14 Mar 2025 20:46:06 +0000
+Message-ID: <389935.patch.48c0b3340d56@nixpkgs.nixlore.dev>
+In-Reply-To: <389935@nixpkgs.nixlore.dev>
+References: <389935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389935/commits/48c0b3340d56cc3889a6d81f76214a6d0e717c62
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the C bindings of [hdr10plus](https://github.com/quietvoid/hdr10plus_tool/tree/main/hdr10plus).
-
-I considered simply adding new outputs to the existing `hdr10plus_tool` package, the C bindings however require different Cargo features and I fear that building them together would pollute the build environment without any added benefit.
-
-The second commit enables automatic updating of the library version whenever `hdr10plus_tool` is updated.
-
-The third commit enables use of the library in `svt-av1-psy`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hd/hdr10plus/package.nix | 111 ++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/hd/hdr10plus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389935
-base-commit: e44f5a37cff768682b2c9114fdaf9f52c55822b6
+diff --git a/pkgs/by-name/hd/hdr10plus/package.nix b/pkgs/by-name/hd/hdr10plus/package.nix
+new file mode 100644
+index 000000000000..675e5247256b
+--- /dev/null
++++ b/pkgs/by-name/hd/hdr10plus/package.nix
+@@ -0,0 +1,111 @@
++{
++  lib,
++  stdenv,
++  rust,
++  rustPlatform,
++  hdr10plus_tool,
++  cargo-c,
++  fontconfig,
++}:
++
++let
++  inherit (lib) optionals concatStringsSep;
++  inherit (rust.envVars) setEnv;
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "hdr10plus";
++  version = "2.1.3";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  inherit (hdr10plus_tool)
++    src
++    useFetchCargoVendor
++    cargoDeps
++    cargoHash
++    ;
++
++  nativeBuildInputs = [ cargo-c ];
++  buildInputs = [ fontconfig ];
++
++  cargoCFlags = [
++    "--package=hdr10plus"
++    "--frozen"
++    "--prefix=${placeholder "out"}"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfigdir=${placeholder "dev"}/lib/pkgconfig"
++    "--target=${stdenv.hostPlatform.rust.rustcTarget}"
++  ];
++
++  # mirror Cargo flags
++  cargoCBuildFlags =
++    optionals (finalAttrs.cargoBuildType != "debug") [
++      "--profile=${finalAttrs.cargoBuildType}"
++    ]
++    ++ optionals (finalAttrs.cargoBuildNoDefaultFeatures) [
++      "--no-default-features"
++    ]
++    ++ optionals (finalAttrs.cargoBuildFeatures != [ ]) [
++      "--features=${concatStringsSep "," finalAttrs.cargoBuildFeatures}"
++    ];
++
++  cargoCTestFlags =
++    optionals (finalAttrs.cargoCheckType != "debug") [
++      "--profile=${finalAttrs.cargoCheckType}"
++    ]
++    ++ optionals (finalAttrs.cargoCheckNoDefaultFeatures) [
++      "--no-default-features"
++    ]
++    ++ optionals (finalAttrs.cargoCheckFeatures != [ ]) [
++      "--features=${concatStringsSep "," finalAttrs.cargoCheckFeatures}"
++    ];
++
++  configurePhase = ''
++    # let stdenv handle stripping
++    export "CARGO_PROFILE_''${cargoBuildType@U}_STRIP"=false
++
++    prependToVar cargoCFlags -j "$NIX_BUILD_CORES"
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    ${setEnv} cargo cbuild "''${cargoCFlags[@]}" "''${cargoCBuildFlags[@]}"
++
++    runHook postBuild
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    ${setEnv} cargo ctest "''${cargoCFlags[@]}" "''${cargoCTestFlags[@]}"
++
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    ${setEnv} cargo cinstall "''${cargoCFlags[@]}" "''${cargoCBuildFlags[@]}"
++
++    runHook postInstall
++  '';
++
++  passthru.tests = {
++    inherit hdr10plus_tool;
++  };
++
++  meta = {
++    description = "Library to work with HDR10+ in HEVC files";
++    homepage = "https://github.com/quietvoid/hdr10plus_tool";
++    changelog = "https://github.com/quietvoid/hdr10plus_tool/releases/tag/${hdr10plus_tool.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mvs ];
++    pkgConfigModules = [ "hdr10plus-rs" ];
++  };
++})

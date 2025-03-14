@@ -1,49 +1,31 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] glom: bump to latest postgresql dependency
-Date: Fri, 14 Mar 2025 18:59:56 +0000
-Message-ID: <389896.patch.bd3c8343e501@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pkg-config-data: provide libpq via libpq by default, not postgresql
+Date: Fri, 14 Mar 2025 18:59:57 +0000
+Message-ID: <389896.patch.e64f47c5b2c9@nixpkgs.nixlore.dev>
 In-Reply-To: <389896@nixpkgs.nixlore.dev>
 References: <389896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389896/commits/bd3c8343e5014c991ea7bfe46a9d77dff1b7b608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389896/commits/e64f47c5b2c906239a94e37da84fbc9209f04f94
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/pkg-config/pkg-config-data.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gl/glom/package.nix b/pkgs/by-name/gl/glom/package.nix
-index a7e532ea116b..3da677d706ba 100644
---- a/pkgs/by-name/gl/glom/package.nix
-+++ b/pkgs/by-name/gl/glom/package.nix
-@@ -31,7 +31,7 @@
-   isocodes,
-   gtksourceview,
-   gtksourceviewmm,
--  postgresql_15,
-+  postgresql,
-   gobject-introspection,
-   yelp-tools,
-   wrapGAppsHook3,
-@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-     isocodes
-     gtksourceview
-     gtksourceviewmm
--    postgresql_15 # for postgresql utils
-+    postgresql # for postgresql utils
-   ];
- 
-   enableParallelBuilding = true;
-@@ -128,7 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   configureFlags = [
-     "--with-boost-python=boost_python${lib.versions.major python311.version}${lib.versions.minor python311.version}"
--    "--with-postgres-utils=${lib.getBin postgresql_15}/bin"
-+    "--with-postgres-utils=${lib.getBin postgresql}/bin"
-   ];
- 
-   makeFlags = [
+diff --git a/pkgs/top-level/pkg-config/pkg-config-data.json b/pkgs/top-level/pkg-config/pkg-config-data.json
+index 60981baa69cf..5705c8ad4c70 100644
+--- a/pkgs/top-level/pkg-config/pkg-config-data.json
++++ b/pkgs/top-level/pkg-config/pkg-config-data.json
+@@ -525,7 +525,7 @@
+     },
+     "libpq": {
+       "attrPath": [
+-        "postgresql"
++        "libpq"
+       ]
+     },
+     "libpulse": {

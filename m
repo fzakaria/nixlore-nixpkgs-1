@@ -1,31 +1,17 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pkg-config-data: provide libpq via libpq by default, not postgresql
-Date: Fri, 14 Mar 2025 18:59:57 +0000
-Message-ID: <389896.patch.e64f47c5b2c9@nixpkgs.nixlore.dev>
-In-Reply-To: <389896@nixpkgs.nixlore.dev>
-References: <389896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{renovate, libvirtd}: fix typo
+Date: Fri, 14 Mar 2025 19:00:13 +0000
+Message-ID: <389876.r2686557215@nixpkgs.nixlore.dev>
+In-Reply-To: <389876@nixpkgs.nixlore.dev>
+References: <389876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389896/commits/e64f47c5b2c906239a94e37da84fbc9209f04f94
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389876#pullrequestreview-2686557215
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/pkg-config/pkg-config-data.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/pkg-config/pkg-config-data.json b/pkgs/top-level/pkg-config/pkg-config-data.json
-index 60981baa69cf..5705c8ad4c70 100644
---- a/pkgs/top-level/pkg-config/pkg-config-data.json
-+++ b/pkgs/top-level/pkg-config/pkg-config-data.json
-@@ -525,7 +525,7 @@
-     },
-     "libpq": {
-       "attrPath": [
--        "postgresql"
-+        "libpq"
-       ]
-     },
-     "libpulse": {
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

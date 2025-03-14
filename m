@@ -1,46 +1,43 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.10.0 -> 0.11.0
+Subject: [PATCH 1/1] avbroot: 3.4.1 -> 3.13.0
 Date: Fri, 14 Mar 2025 14:04:38 +0000
-Message-ID: <389832.patch.dc83ff814a19@nixpkgs.nixlore.dev>
-In-Reply-To: <389832@nixpkgs.nixlore.dev>
-References: <389832@nixpkgs.nixlore.dev>
+Message-ID: <389833.patch.20c8f6bf33fd@nixpkgs.nixlore.dev>
+In-Reply-To: <389833@nixpkgs.nixlore.dev>
+References: <389833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389832/commits/dc83ff814a19d137ec329629128358be70fd55c3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389833/commits/20c8f6bf33fde3f53e8999f6c835012a01d4c50a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/refs/tags/0.10.0...0.11.0
-
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.11.0
 ---
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ pkgs/by-name/av/avbroot/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index ad204c637885..4f6def011fd7 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -17,17 +17,17 @@
+diff --git a/pkgs/by-name/av/avbroot/package.nix b/pkgs/by-name/av/avbroot/package.nix
+index 75dd87367562..236af3506be2 100644
+--- a/pkgs/by-name/av/avbroot/package.nix
++++ b/pkgs/by-name/av/avbroot/package.nix
+@@ -10,17 +10,17 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.10.0";
-+  version = "0.11.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "avbroot";
+-  version = "3.4.1";
++  version = "3.13.0";
  
    src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-/xeyJCK1E0KJF7f+HBuL8tz2mcNVS3rNf2tm2gTVVys=";
-+    hash = "sha256-/CVpNBOBpvQhz7X80nUHC2x7ZxxCJH8O0WAABJKEriA=";
+     owner = "chenxiaolong";
+     repo = "avbroot";
+     tag = "v${version}";
+-    hash = "sha256-gG8pR/D5oaPPqq0e815J6z+dDVxh4VSoHIm1Yl3x2p4=";
++    hash = "sha256-ncgi/oQAvvNRX8Vf4RKlro6hV+uCCsdBdjdjVyVvTUg=";
    };
  
    useFetchCargoVendor = true;
--  cargoHash = "sha256-o0M2PWnsT3rNnB8R0ImNx4AYhDBVN6TlaN4IPdWQ1gc=";
-+  cargoHash = "sha256-t2VRNmuKdl1kgZ5g2BS79PFKhJsxDHwxxuMRDcjt//k=";
+-  cargoHash = "sha256-9FM6r7+R9aR0lYJdJxnCuGKLXZ71Ia9UVmY4Pk9UAqw=";
++  cargoHash = "sha256-E4CcgUfuttKClqvofOvI2QJVzhsYrAw1yK0VR1miDVk=";
  
-   nativeBuildInputs = [ installShellFiles ];
- 
+   nativeBuildInputs = [
+     pkg-config

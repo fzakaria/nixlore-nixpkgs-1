@@ -1,24 +1,717 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.56.1 -> 1.56.2
-Date: Fri, 14 Mar 2025 20:13:35 +0000
-Message-ID: <389556.c2725656168@nixpkgs.nixlore.dev>
-In-Reply-To: <389556@nixpkgs.nixlore.dev>
-References: <389556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages: update on 2025-03-14
+Date: Fri, 14 Mar 2025 20:17:44 +0000
+Message-ID: <389851.c2725662849@nixpkgs.nixlore.dev>
+In-Reply-To: <389851@nixpkgs.nixlore.dev>
+References: <389851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389556#issuecomment-2725656168
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389851#issuecomment-2725662849
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.11
-git worktree add -d .worktree/backport-389556-to-staging-24.11 origin/staging-24.11
-cd .worktree/backport-389556-to-staging-24.11
-git switch --create backport-389556-to-staging-24.11
-git cherry-pick -x 41e631fb79b8b09eb12e9b21a62c859a013cb1a8
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389851`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.nfd
+- lua53Packages.nfd
+- lua54Packages.neotest
+- lua54Packages.nfd
+- lua54Packages.nvim-cmp
+- luaPackages.nfd
+
+  :white_check_mark: 161 packages built:
+
+- lua51Packages.argparse
+- lua51Packages.busted
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.fzy
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.llscheck
+- lua51Packages.luacheck
+- lua51Packages.lualine-nvim
+- lua51Packages.luaprompt
+- lua51Packages.luasystem
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.moonscript
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nfd
+- lua51Packages.nvim-cmp
+- lua51Packages.nvim-nio
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.tree-sitter-orgmode
+- lua51Packages.vusted
+- luaPackages.argparse (lua52Packages.argparse)
+- luaPackages.busted (lua52Packages.busted)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.fzy (lua52Packages.fzy)
+- luaPackages.llscheck (lua52Packages.llscheck)
+- luaPackages.luacheck (lua52Packages.luacheck)
+- luaPackages.luaprompt (lua52Packages.luaprompt)
+- luaPackages.luasystem (lua52Packages.luasystem)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- luaPackages.vusted (lua52Packages.vusted)
+- lua53Packages.argparse
+- lua53Packages.busted
+- lua53Packages.cyan
+- lua53Packages.fzf-lua
+- lua53Packages.fzy
+- lua53Packages.llscheck
+- lua53Packages.luacheck
+- lua53Packages.luaprompt
+- lua53Packages.luasystem
+- lua53Packages.moonscript
+- lua53Packages.neotest
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-orgmode
+- lua53Packages.vusted
+- lua54Packages.argparse
+- lua54Packages.busted
+- lua54Packages.cyan
+- lua54Packages.fzf-lua
+- lua54Packages.fzy
+- lua54Packages.llscheck
+- lua54Packages.luacheck
+- lua54Packages.luaprompt
+- lua54Packages.luasystem
+- lua54Packages.moonscript
+- lua54Packages.orgmode
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-orgmode
+- lua54Packages.vusted
+- luajitPackages.argparse
+- luajitPackages.busted
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.fzy
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.llscheck
+- luajitPackages.luacheck
+- luajitPackages.lualine-nvim
+- luajitPackages.luaprompt
+- luajitPackages.luasystem
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.moonscript
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nfd
+- luajitPackages.nvim-cmp
+- luajitPackages.nvim-nio
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.tree-sitter-orgmode
+- luajitPackages.vusted
+- mpvScripts.mpv-webm
+- nelua
+- nvimpager
+- rehex
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- tests.writers.simple.luaNoLibs
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-nio
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.nfd
+- lua53Packages.nfd
+- lua54Packages.neotest
+- lua54Packages.nfd
+- lua54Packages.nvim-cmp
+- luaPackages.nfd
+
+  :white_check_mark: 161 packages built:
+
+- lua51Packages.argparse
+- lua51Packages.busted
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.fzy
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.llscheck
+- lua51Packages.luacheck
+- lua51Packages.lualine-nvim
+- lua51Packages.luaprompt
+- lua51Packages.luasystem
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.moonscript
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nfd
+- lua51Packages.nvim-cmp
+- lua51Packages.nvim-nio
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.tree-sitter-orgmode
+- lua51Packages.vusted
+- luaPackages.argparse (lua52Packages.argparse)
+- luaPackages.busted (lua52Packages.busted)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.fzy (lua52Packages.fzy)
+- luaPackages.llscheck (lua52Packages.llscheck)
+- luaPackages.luacheck (lua52Packages.luacheck)
+- luaPackages.luaprompt (lua52Packages.luaprompt)
+- luaPackages.luasystem (lua52Packages.luasystem)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- luaPackages.vusted (lua52Packages.vusted)
+- lua53Packages.argparse
+- lua53Packages.busted
+- lua53Packages.cyan
+- lua53Packages.fzf-lua
+- lua53Packages.fzy
+- lua53Packages.llscheck
+- lua53Packages.luacheck
+- lua53Packages.luaprompt
+- lua53Packages.luasystem
+- lua53Packages.moonscript
+- lua53Packages.neotest
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-orgmode
+- lua53Packages.vusted
+- lua54Packages.argparse
+- lua54Packages.busted
+- lua54Packages.cyan
+- lua54Packages.fzf-lua
+- lua54Packages.fzy
+- lua54Packages.llscheck
+- lua54Packages.luacheck
+- lua54Packages.luaprompt
+- lua54Packages.luasystem
+- lua54Packages.moonscript
+- lua54Packages.orgmode
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-orgmode
+- lua54Packages.vusted
+- luajitPackages.argparse
+- luajitPackages.busted
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.fzy
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.llscheck
+- luajitPackages.luacheck
+- luajitPackages.lualine-nvim
+- luajitPackages.luaprompt
+- luajitPackages.luasystem
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.moonscript
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nfd
+- luajitPackages.nvim-cmp
+- luajitPackages.nvim-nio
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.tree-sitter-orgmode
+- luajitPackages.vusted
+- mpvScripts.mpv-webm
+- nelua
+- nvimpager
+- rehex
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- tests.writers.simple.luaNoLibs
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-nio
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- lua52Packages.nfd
+- lua53Packages.nfd
+- lua54Packages.nfd
+- lua54Packages.nvim-cmp
+- luaPackages.nfd
+
+  :white_check_mark: 159 packages built:
+
+- lua51Packages.argparse
+- lua51Packages.busted
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.fzy
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.llscheck
+- lua51Packages.luacheck
+- lua51Packages.lualine-nvim
+- lua51Packages.luaprompt
+- lua51Packages.luasystem
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.moonscript
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nfd
+- lua51Packages.nvim-cmp
+- lua51Packages.nvim-nio
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.tree-sitter-orgmode
+- lua51Packages.vusted
+- luaPackages.argparse (lua52Packages.argparse)
+- luaPackages.busted (lua52Packages.busted)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.fzy (lua52Packages.fzy)
+- luaPackages.llscheck (lua52Packages.llscheck)
+- luaPackages.luacheck (lua52Packages.luacheck)
+- luaPackages.luaprompt (lua52Packages.luaprompt)
+- luaPackages.luasystem (lua52Packages.luasystem)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- luaPackages.vusted (lua52Packages.vusted)
+- lua53Packages.argparse
+- lua53Packages.busted
+- lua53Packages.cyan
+- lua53Packages.fzf-lua
+- lua53Packages.fzy
+- lua53Packages.llscheck
+- lua53Packages.luacheck
+- lua53Packages.luaprompt
+- lua53Packages.luasystem
+- lua53Packages.moonscript
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-orgmode
+- lua53Packages.vusted
+- lua54Packages.argparse
+- lua54Packages.busted
+- lua54Packages.cyan
+- lua54Packages.fzf-lua
+- lua54Packages.fzy
+- lua54Packages.llscheck
+- lua54Packages.luacheck
+- lua54Packages.luaprompt
+- lua54Packages.luasystem
+- lua54Packages.moonscript
+- lua54Packages.orgmode
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-orgmode
+- lua54Packages.vusted
+- luajitPackages.argparse
+- luajitPackages.busted
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.fzy
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.llscheck
+- luajitPackages.luacheck
+- luajitPackages.lualine-nvim
+- luajitPackages.luaprompt
+- luajitPackages.luasystem
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.moonscript
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nfd
+- luajitPackages.nvim-cmp
+- luajitPackages.nvim-nio
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.tree-sitter-orgmode
+- luajitPackages.vusted
+- mpvScripts.mpv-webm
+- nelua
+- nvimpager
+- rehex
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- tests.writers.simple.luaNoLibs
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-nio
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- lua52Packages.nfd
+- lua53Packages.nfd
+- lua54Packages.nfd
+- lua54Packages.nvim-cmp
+- luaPackages.nfd
+
+  :white_check_mark: 159 packages built:
+
+- lua51Packages.argparse
+- lua51Packages.busted
+- lua51Packages.cyan
+- lua51Packages.fzf-lua
+- lua51Packages.fzy
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.llscheck
+- lua51Packages.luacheck
+- lua51Packages.lualine-nvim
+- lua51Packages.luaprompt
+- lua51Packages.luasystem
+- lua51Packages.lz-n
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.lzn-auto-require
+- lua51Packages.moonscript
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.nfd
+- lua51Packages.nvim-cmp
+- lua51Packages.nvim-nio
+- lua51Packages.orgmode
+- lua51Packages.papis-nvim
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.tree-sitter-orgmode
+- lua51Packages.vusted
+- luaPackages.argparse (lua52Packages.argparse)
+- luaPackages.busted (lua52Packages.busted)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.fzy (lua52Packages.fzy)
+- luaPackages.llscheck (lua52Packages.llscheck)
+- luaPackages.luacheck (lua52Packages.luacheck)
+- luaPackages.luaprompt (lua52Packages.luaprompt)
+- luaPackages.luasystem (lua52Packages.luasystem)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.orgmode (lua52Packages.orgmode)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.tree-sitter-orgmode (lua52Packages.tree-sitter-orgmode)
+- luaPackages.vusted (lua52Packages.vusted)
+- lua53Packages.argparse
+- lua53Packages.busted
+- lua53Packages.cyan
+- lua53Packages.fzf-lua
+- lua53Packages.fzy
+- lua53Packages.llscheck
+- lua53Packages.luacheck
+- lua53Packages.luaprompt
+- lua53Packages.luasystem
+- lua53Packages.moonscript
+- lua53Packages.nvim-cmp
+- lua53Packages.orgmode
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.tree-sitter-orgmode
+- lua53Packages.vusted
+- lua54Packages.argparse
+- lua54Packages.busted
+- lua54Packages.cyan
+- lua54Packages.fzf-lua
+- lua54Packages.fzy
+- lua54Packages.llscheck
+- lua54Packages.luacheck
+- lua54Packages.luaprompt
+- lua54Packages.luasystem
+- lua54Packages.moonscript
+- lua54Packages.orgmode
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.tree-sitter-orgmode
+- lua54Packages.vusted
+- luajitPackages.argparse
+- luajitPackages.busted
+- luajitPackages.cyan
+- luajitPackages.fzf-lua
+- luajitPackages.fzy
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.llscheck
+- luajitPackages.luacheck
+- luajitPackages.lualine-nvim
+- luajitPackages.luaprompt
+- luajitPackages.luasystem
+- luajitPackages.lz-n
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.lzn-auto-require
+- luajitPackages.moonscript
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nfd
+- luajitPackages.nvim-cmp
+- luajitPackages.nvim-nio
+- luajitPackages.orgmode
+- luajitPackages.papis-nvim
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.tree-sitter-orgmode
+- luajitPackages.vusted
+- mpvScripts.mpv-webm
+- nelua
+- nvimpager
+- rehex
+- sile
+- sile.dev
+- sile.doc
+- sile.man
+- tests.writers.simple.luaNoLibs
+- vimPlugins.cmp-async-path
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-nio
+- vimPlugins.orgmode
+- vimPlugins.papis-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim

@@ -1,26 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.rtslib: 2.2.0 -> 2.2.2
-Date: Fri, 14 Mar 2025 23:31:33 +0000
-Message-ID: <389871.rc1996428141@nixpkgs.nixlore.dev>
-In-Reply-To: <389871.rc1996377753@nixpkgs.nixlore.dev>
-References: <389871@nixpkgs.nixlore.dev> <389871.rc1996377753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: use libpq instead of postgresql
+Date: Fri, 14 Mar 2025 23:38:42 +0000
+Message-ID: <389896.r2687076572@nixpkgs.nixlore.dev>
+In-Reply-To: <389896@nixpkgs.nixlore.dev>
+References: <389896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389871#discussion_r1996428141
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389896#pullrequestreview-2687076572
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rtslib-fb/default.nix b/pkgs/development/python-modules/rtslib-fb/default.nix
-> @@ -32,11 +36,20 @@ buildPythonPackage rec {
->      pygobject3
->    ];
->  
-> -  meta = with lib; {
-> +  postInstall = ''
-> +    mkdir -p $out/bin
-> +    cp scripts/targetctl $out/bin
-> +  '';
+Approved.
 
-Use `install -Dm555` then
+glom build!
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

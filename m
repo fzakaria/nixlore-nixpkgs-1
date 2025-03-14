@@ -1,24 +1,15 @@
-From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
+From: "onnimonni" <onnimonni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numworks-epsilon: add .desktop file
-Date: Fri, 14 Mar 2025 16:08:09 +0000
-Message-ID: <382979.rc1995848099@nixpkgs.nixlore.dev>
-In-Reply-To: <382979.rc1990018332@nixpkgs.nixlore.dev>
-References: <382979@nixpkgs.nixlore.dev> <382979.rc1990018332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-se: init at 0.1.4
+Date: Fri, 14 Mar 2025 17:57:38 +0000
+Message-ID: <382902.c2725394219@nixpkgs.nixlore.dev>
+In-Reply-To: <382902@nixpkgs.nixlore.dev>
+References: <382902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382979#discussion_r1995848099
-X-GitHub-Login: AaronVerDow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382902#issuecomment-2725394219
+X-GitHub-Login: onnimonni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/numworks-epsilon/package.nix b/pkgs/by-name/nu/numworks-epsilon/package.nix
-> @@ -47,9 +53,28 @@ stdenv.mkDerivation rec {
->      mkdir -p $out/bin
->      cp -r ./output/release/simulator/linux/* $out/bin/
->  
-> +    # To build this svg:
-> +    # copy white path from ion/src/simulator/assets/icon_mask.svg
-> +    # paste into ion/src/simulator/assets/logo.svg and change fill to #edb14b
-
-I've added a commit that builds the logo from source.
+@SuperSandro2000 & @FliegendeWurst I fixed all comments you had. Anything else I should still do or would you like to approve this?

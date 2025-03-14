@@ -1,15 +1,15 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lintspec: fetch-cargo-vendor-util fails during build
-Date: Thu, 13 Mar 2025 22:04:39 +0000
-Message-ID: <385366.c2722788349@nixpkgs.nixlore.dev>
-In-Reply-To: <385366@nixpkgs.nixlore.dev>
-References: <385366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.itk: unbreak
+Date: Fri, 14 Mar 2025 09:01:25 +0000
+Message-ID: <385166.merged.1741942885@nixpkgs.nixlore.dev>
+In-Reply-To: <385166@nixpkgs.nixlore.dev>
+References: <385166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385366#issuecomment-2722788349
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385166
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sandbox relaxed does not seem to help here. I'll try with the re-install but it will take me some time on the very slow intel mac and I don't have a lot of time these days.
+Merged into master as 949daad18e4f557fe33a131225a38ecf016aad3d.

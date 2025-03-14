@@ -1,23 +1,29 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
-Date: Fri, 14 Mar 2025 00:37:44 +0000
-Message-ID: <388067.c2723017502@nixpkgs.nixlore.dev>
-In-Reply-To: <388067@nixpkgs.nixlore.dev>
-References: <388067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/factorio: better support for Factorio mods
+Date: Fri, 14 Mar 2025 05:20:50 +0000
+Message-ID: <388285.rc1994831612@nixpkgs.nixlore.dev>
+In-Reply-To: <388285.patch.430697a39461@nixpkgs.nixlore.dev>
+References: <388285@nixpkgs.nixlore.dev> <388285.patch.430697a39461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#issuecomment-2723017502
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388285#discussion_r1994831612
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 , I made a patch that makes a patch that puts makes it use the right paths: https://github.com/beardhatcode/nixpkgs/commit/3d0d4473ae83b0bbc68df5b1813849ebc4b34b83
+> diff --git a/pkgs/by-name/fa/factorio/utils.nix b/pkgs/by-name/fa/factorio/utils.nix
+> @@ -83,4 +84,45 @@ in
+> [...]
+> +        let
+> +          # It is up to the user to tell curl how to authenticate against mods.factorio.com.
+> +          # The easiest way is to prefetch the file.
+> +          src = fetchurl {
+> +            name = file_name;
+> +            url = "https://mods.factorio.com${download_url}";
+> +            inherit sha1;
+> +          };
 
-In essence, I manually patch lib/Settings/SystemConfig.php with patch, to get the paths from the nix store. 
+IIRC you're supposed to use "requireFile", my repo does provide a method to automate downloads tho, it's a bit hacky.
 
-https://github.com/beardhatcode/nixpkgs/blob/3d0d4473ae83b0bbc68df5b1813849ebc4b34b83/pkgs/servers/nextcloud/packages/apps/memories.nix#L68-L93
-
-With that it works for me I can now watch my videos transcoded to 480p (anything more is too slow because I do not have a GPU).
-
-The patch can likely go into `patches` but I did no t have time to fix that now
+Edit, to clarify You REALLY don't want to use curl with nix with secrets without special consideration, and providing a safe implementation or just use requireFile, the script previous to mine was so bad that in trying to prevent putting secrets in /proc, that's only readable by root for the period it was downloading, it ended up putting them in to /nix/store, which is readable by everyone until GC is called... and was in nixpkgs for about 3 years.

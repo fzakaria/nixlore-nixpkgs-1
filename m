@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Include all NixOS systemd tests in the package's test output
-Date: Thu, 13 Mar 2025 23:10:47 +0000
-Message-ID: <375480.merged.1741907447@nixpkgs.nixlore.dev>
-In-Reply-To: <375480@nixpkgs.nixlore.dev>
-References: <375480@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages should be more easily overridable
+Date: Fri, 14 Mar 2025 16:56:01 +0000
+Message-ID: <375431.c2725246075@nixpkgs.nixlore.dev>
+In-Reply-To: <375431@nixpkgs.nixlore.dev>
+References: <375431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375480
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375431#issuecomment-2725246075
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ad3c3cefb3f5d815fc1745a9f971661a53608a1.
+#389658 is next, I'll be cleaning up some of the subpackages next. From there, it'll be the final PR for this.

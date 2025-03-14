@@ -1,20 +1,19 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Show progress when downloading large files with `fetchurl()`
-Date: Fri, 14 Mar 2025 12:21:06 +0000
-Message-ID: <389794@nixpkgs.nixlore.dev>
+Subject: Re: terragrunt: failed to upgrade
+Date: Fri, 14 Mar 2025 12:23:43 +0000
+Message-ID: <389694.c2724525156@nixpkgs.nixlore.dev>
+In-Reply-To: <389694@nixpkgs.nixlore.dev>
+References: <389694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389794
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389694#issuecomment-2724525156
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When downloading large files with `fetchurl()` nixpkgs appears to hang. It shows the start of the download, but no progress afterwards.
+Hi, thanks for the ping.
 
-This is bad UX - but I have no idea how to fix that. [I have added a bug report in lix for this](https://git.lix.systems/lix-project/lix/issues/737), where I learned that fetchurl is actually not `builtins.fetchurl()` but [instead a nixpkgs reimplementation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/default.nix).
+[v0.73.15](https://github.com/gruntwork-io/terragrunt/releases/tag/v0.73.15) is just over 2 weeks old so I wouldn't say it's particularly old but the gruntworks team do release frequently.
 
-Not sure how this can be solved, but it would be a big improvement to show download progress. Ideally with download speed and estimate to completion.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/389794
+I'll bump to latest and see if that fixes it 👍

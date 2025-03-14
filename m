@@ -1,15 +1,33 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] redmine: 5.1.6 -> 5.1.7
-Date: Fri, 14 Mar 2025 16:22:52 +0000
-Message-ID: <389670.merged.1741969372@nixpkgs.nixlore.dev>
-In-Reply-To: <389670@nixpkgs.nixlore.dev>
-References: <389670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages: update on 2025-03-14
+Date: Fri, 14 Mar 2025 16:22:56 +0000
+Message-ID: <389851.c2725172060@nixpkgs.nixlore.dev>
+In-Reply-To: <389851@nixpkgs.nixlore.dev>
+References: <389851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389670
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389851#issuecomment-2725172060
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as aff7053fa8e311f3e99346f980818be0199819e3.
+> I tried to apply this with overlay
+> 
+> but it has no effect... How should I apply this?
+
+Could add branch as an input to flake and overlay luaPackages from that input, or `--override-input nixpkgs github:khaneliman/nixpkgs/lua` or something
+
+My neovim flake just always inherits from master and when I want to test I override that input 
+
+```nix
+{ flake }:
+_final: super: {
+  inherit (flake.inputs.nixpkgs-master.legacyPackages.${super.stdenv.system})
+    luaPackages
+    vimPlugins
+    ;
+}
+```
+
+Would be nice if we just created a orgmode test case :P

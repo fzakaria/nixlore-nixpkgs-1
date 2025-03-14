@@ -1,19 +1,15 @@
-From: "zookatron" <zookatron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_sublime4-dev:_4191_=E2=86=92_4196,_sublime-merg?= =?utf-8?q?e-dev:_2101_=E2=86=92_2105?=
-Date: Fri, 14 Mar 2025 15:49:02 +0000
-Message-ID: <389500.r2685985723@nixpkgs.nixlore.dev>
-In-Reply-To: <389500@nixpkgs.nixlore.dev>
-References: <389500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] singularity: 4.2.2 -> 4.3.0, cleanup
+Date: Fri, 14 Mar 2025 15:49:13 +0000
+Message-ID: <389544.merged.1741967353@nixpkgs.nixlore.dev>
+In-Reply-To: <389544@nixpkgs.nixlore.dev>
+References: <389544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389500#pullrequestreview-2685985723
-X-GitHub-Login: zookatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389544
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks @jtojnar ! sublime-merge-dev works well for me on this updated version, however I'm not able to fully test sublime4-dev because it's asking for a registration key in order to open, which I don't have
-
-Reviewed-by: zookatron <zookatron@users.noreply.github.com>
+Merged into master as 7066797504ace14e530b7b577f375d4b38528af2.

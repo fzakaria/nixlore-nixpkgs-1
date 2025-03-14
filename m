@@ -1,27 +1,17 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Thu, 13 Mar 2025 23:21:50 +0000
-Message-ID: <380731.rc1994421486@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.rc1994375509@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.rc1994375509@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Games in nixpkgs
+Date: Fri, 14 Mar 2025 02:30:08 +0000
+Message-ID: <380688.c2723187163@nixpkgs.nixlore.dev>
+In-Reply-To: <380688@nixpkgs.nixlore.dev>
+References: <380688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r1994421486
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380688#issuecomment-2723187163
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +        '';
-> +
-> +        EnvironmentFile = cfg.environmentFile;
-> +
-> +        DynamicUser = true;
-> +        LockPersonality = true;
-> +        NoNewPrivileges = true;
-> +        PrivateDevices = true;
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hmm, it could be a trick if some users decide to use only `environmentFile` (which I don't think we can handle). I'm also hesitant to create dedicated `gpu` switch (but maybe that is the way?). WDYT
+https://discourse.nixos.org/t/become-an-outreachy-mentor-for-nixos-foundation/61087/14

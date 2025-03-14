@@ -1,19 +1,32 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: 0.9.0 -> 0.14.0, fix desktop item
-Date: Fri, 14 Mar 2025 08:51:24 +0000
-Message-ID: <389683.r2684805207@nixpkgs.nixlore.dev>
-In-Reply-To: <389683@nixpkgs.nixlore.dev>
-References: <389683@nixpkgs.nixlore.dev>
+Subject: redocly: provide completions
+Date: Fri, 14 Mar 2025 08:52:03 +0000
+Message-ID: <389761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389683#pullrequestreview-2684805207
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389761
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+redocly can generate completions apparently so it would be nice to have them:
+```
+$ redocly --help                                                          
+cli.js <command>
+Commands:
+  cli.js stats [api]          Show statistics for an API description.
+  cli.js split [api]          Split an API description into a multi-file
+                              structure.
+  cli.js join [apis...]       Join multiple API descriptions into one
+                              [experimental].
+...
+  cli.js completion           Generate autocomplete script for `redocly`
+                              command.
+```
+Also the help prints `cli.js` instead of `redocly`, maybe because of nix wrapping ?
 
-LGTM!
+cc maintainer @szlend
 
-Reviewed-by: nezia1 <nezia1@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/389761

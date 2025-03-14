@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.11 -> 0.3.14-3
-Date: Fri, 14 Mar 2025 20:25:11 +0000
-Message-ID: <386864.c2725679318@nixpkgs.nixlore.dev>
-In-Reply-To: <386864@nixpkgs.nixlore.dev>
-References: <386864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbfluxd: init at 1.0
+Date: Fri, 14 Mar 2025 22:15:09 +0000
+Message-ID: <386604.r2686965096@nixpkgs.nixlore.dev>
+In-Reply-To: <386604@nixpkgs.nixlore.dev>
+References: <386604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386864#issuecomment-2725679318
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386604#pullrequestreview-2686965096
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2301
+Reviewed-by: ghost <ghost@users.noreply.github.com>

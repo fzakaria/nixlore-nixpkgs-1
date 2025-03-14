@@ -1,24 +1,44 @@
-From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numworks-epsilon: add .desktop file
-Date: Thu, 13 Mar 2025 19:34:56 +0000
-Message-ID: <382979.rc1994192047@nixpkgs.nixlore.dev>
-In-Reply-To: <382979.rc1990018332@nixpkgs.nixlore.dev>
-References: <382979@nixpkgs.nixlore.dev> <382979.rc1990018332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosmocore: 1.10.1 -> 1.11.0
+Date: Fri, 14 Mar 2025 10:58:34 +0000
+Message-ID: <382830.c2724325605@nixpkgs.nixlore.dev>
+In-Reply-To: <382830@nixpkgs.nixlore.dev>
+References: <382830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382979#discussion_r1994192047
-X-GitHub-Login: AaronVerDow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382830#issuecomment-2724325605
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/numworks-epsilon/package.nix b/pkgs/by-name/nu/numworks-epsilon/package.nix
-> @@ -47,9 +53,28 @@ stdenv.mkDerivation rec {
->      mkdir -p $out/bin
->      cp -r ./output/release/simulator/linux/* $out/bin/
->  
-> +    # To build this svg:
-> +    # copy white path from ion/src/simulator/assets/icon_mask.svg
-> +    # paste into ion/src/simulator/assets/logo.svg and change fill to #edb14b
+## `nixpkgs-review` result
 
-Which hash would need to be updated?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382830`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- osmo-hnbgw
+
+  :white_check_mark: 15 packages built:
+
+- libosmo-netif
+- libosmo-sigtran
+- libosmoabis
+- libosmocore
+- osmo-bsc
+- osmo-bts
+- osmo-ggsn
+- osmo-hlr
+- osmo-hnodeb
+- osmo-iuh
+- osmo-mgw
+- osmo-msc
+- osmo-pcu
+- osmo-sgsn
+- osmo-sip-connector

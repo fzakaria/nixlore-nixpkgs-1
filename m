@@ -1,17 +1,27 @@
-From: "simaotwx" <simaotwx@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-repart: documentation is incorrect about upstream options
-Date: Fri, 14 Mar 2025 10:55:17 +0000
-Message-ID: <389478.c2724319289@nixpkgs.nixlore.dev>
-In-Reply-To: <389478@nixpkgs.nixlore.dev>
-References: <389478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] singularity: 4.2.2 -> 4.3.0, cleanup
+Date: Fri, 14 Mar 2025 11:27:42 +0000
+Message-ID: <389544.rc1995382192@nixpkgs.nixlore.dev>
+In-Reply-To: <389544.patch.322aea70b2a4@nixpkgs.nixlore.dev>
+References: <389544@nixpkgs.nixlore.dev> <389544.patch.322aea70b2a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389478#issuecomment-2724319289
-X-GitHub-Login: simaotwx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389544#discussion_r1995382192
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure thing, feel free to. Take your time. Since this issue is labeled [good-first-bug](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A%223.skill%3A%20good-first-bug%22), it's a good match for you then ^^
+> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
+> @@ -219,7 +220,7 @@ in
+>      '') sourceFilesWithDefaultPaths}
+>  
+>      substituteInPlace internal/pkg/util/gpu/nvidia.go \
+> -      --replace \
+> +      --replace-warn \
 
-I'm using a local override for now.
+```suggestion
+      --replace-fail \
+```
+
+Warn is never a good idea. If something changes in that specific file, you want it to fail, and then you can fix it yourself.

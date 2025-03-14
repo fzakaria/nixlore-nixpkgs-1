@@ -1,17 +1,27 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Verible: enable Darwin
-Date: Fri, 14 Mar 2025 18:22:28 +0000
-Message-ID: <389805.c2725449680@nixpkgs.nixlore.dev>
-In-Reply-To: <389805@nixpkgs.nixlore.dev>
-References: <389805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
+Date: Fri, 14 Mar 2025 18:22:43 +0000
+Message-ID: <389779.rc1996078467@nixpkgs.nixlore.dev>
+In-Reply-To: <389779.patch.62eb900676cd@nixpkgs.nixlore.dev>
+References: <389779@nixpkgs.nixlore.dev> <389779.patch.62eb900676cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389805#issuecomment-2725449680
-X-GitHub-Login: simonchatts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#discussion_r1996078467
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick review! 
+> diff --git a/pkgs/development/python-modules/manimgl/default.nix b/pkgs/development/python-modules/manimgl/default.nix
+> @@ -0,0 +1,265 @@
+> [...]
+> +    pytest-xdist
+> +    pytestCheckHook
+> +    versionCheckHook
+> +  ];
+> +
+> +  versionCheckProgramArg = [ "-v" ];
+> +
+> +  disabledTests = import ./failing_tests.nix;
 
-And yes, that's a great idea. I've raised #389886 with the relevant data.
+you can just set the `doCheck = false;`

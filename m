@@ -1,47 +1,91 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] nixosTests: migrate tests to runTests
-Date: Fri, 14 Mar 2025 22:39:32 +0000
-Message-ID: <389964@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] nixosTests.zwave-js-ui: migrate to runTest
+Date: Fri, 14 Mar 2025 22:39:33 +0000
+Message-ID: <389964.patch.d8d1e397cb65@nixpkgs.nixlore.dev>
+In-Reply-To: <389964@nixpkgs.nixlore.dev>
+References: <389964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389964/commits/d8d1e397cb655e4f5f8064d7f5d9fe864528db14
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/386873
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Part Of #386873
 ---
+ nixos/tests/all-tests.nix   |  2 +-
+ nixos/tests/zwave-js-ui.nix | 50 ++++++++++++++++++-------------------
+ 2 files changed, 25 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389964
-base-commit: 29028bc44f4289a9d9e96bffa29947996d4c8b3d
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 52d7e8fb618f..463baf6c22c0 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1321,5 +1321,5 @@ in {
+   zrepl = handleTest ./zrepl.nix {};
+   zsh-history = handleTest ./zsh-history.nix {};
+   zwave-js = handleTest ./zwave-js.nix {};
+-  zwave-js-ui = handleTest ./zwave-js-ui.nix {};
++  zwave-js-ui = runTest ./zwave-js-ui.nix;
+ }
+diff --git a/nixos/tests/zwave-js-ui.nix b/nixos/tests/zwave-js-ui.nix
+index ea468cdd1a5d..4f3ba972d9d9 100644
+--- a/nixos/tests/zwave-js-ui.nix
++++ b/nixos/tests/zwave-js-ui.nix
+@@ -1,31 +1,29 @@
+-import ./make-test-python.nix (
+-  { lib, ... }:
+-  {
+-    name = "zwave-js-ui";
+-    meta.maintainers = with lib.maintainers; [ cdombroski ];
++{ lib, ... }:
++{
++  name = "zwave-js-ui";
++  meta.maintainers = with lib.maintainers; [ cdombroski ];
+ 
+-    nodes = {
+-      machine =
+-        { ... }:
+-        {
+-          services.zwave-js-ui = {
+-            enable = true;
+-            serialPort = "/dev/null";
+-            settings = {
+-              HOST = "::";
+-              PORT = "9999";
+-            };
++  nodes = {
++    machine =
++      { ... }:
++      {
++        services.zwave-js-ui = {
++          enable = true;
++          serialPort = "/dev/null";
++          settings = {
++            HOST = "::";
++            PORT = "9999";
+           };
+         };
+-    };
++      };
++  };
+ 
+-    testScript = ''
+-      start_all()
++  testScript = ''
++    start_all()
+ 
+-      machine.wait_for_unit("zwave-js-ui.service")
+-      machine.wait_for_open_port(9999)
+-      machine.wait_until_succeeds("journalctl --since -1m --unit zwave-js-ui --grep 'Listening on port 9999host :: protocol HTTP'")
+-      machine.wait_for_file("/var/lib/zwave-js-ui/users.json")
+-    '';
+-  }
+-)
++    machine.wait_for_unit("zwave-js-ui.service")
++    machine.wait_for_open_port(9999)
++    machine.wait_until_succeeds("journalctl --since -1m --unit zwave-js-ui --grep 'Listening on port 9999host :: protocol HTTP'")
++    machine.wait_for_file("/var/lib/zwave-js-ui/users.json")
++  '';
++}

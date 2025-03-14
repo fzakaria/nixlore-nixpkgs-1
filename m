@@ -1,23 +1,110 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wivrn: OpenXr software refuses to launch/render
-Date: Fri, 14 Mar 2025 16:53:35 +0000
-Message-ID: <387590.c2725239745@nixpkgs.nixlore.dev>
-In-Reply-To: <387590@nixpkgs.nixlore.dev>
-References: <387590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] sfml: 2.5.1 -> 3.0.0
+Date: Fri, 14 Mar 2025 17:02:20 +0000
+Message-ID: <387764.c2725261817@nixpkgs.nixlore.dev>
+In-Reply-To: <387764@nixpkgs.nixlore.dev>
+References: <387764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387590#issuecomment-2725239745
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764#issuecomment-2725261817
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After you start the WiVRn server, before you launch any programs (excluding wlx, that's fine) could you add `/lib/opencomposite` to the end of the path in openvrpaths and let me know if it works? (You may need to change the file to writable by owner)
-Ex:
-```json
-{"runtime":["/nix/store/wvsqa52vacy43dlw5zb9zkgcf7hi0zmv-opencomposite-1.0.1473/lib/opencomposite"],"version":1}
-```
-I found that this allows OC to work which narrows down the issue to how WiVRn searches for it, even if the cmake flag is adjusted:
-```nix
-(lib.cmakeFeature "OPENCOMPOSITE_SEARCH_PATH" "${opencomposite}/lib/opencomposite")
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 387764`
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/13859248506
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- shadered
+- slade
+- sladeUnstable
+
+  :white_check_mark: 15 packages built:
+
+- antsimulator
+- dolphin-emu
+- dolphin-emu-primehack
+- empty-epsilon
+- libretro.dolphin
+- lutris
+- lutris-free
+- openrw
+- qstopmotion
+- retroarch-free
+- retroarch-full
+- sfml
+- sfml_2
+- simplenes
+- vbam
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- shadered
+- slade
+- sladeUnstable
+
+  :x: 2 packages failed to build:
+
+- retroarch-free
+- retroarch-full
+
+  :white_check_mark: 11 packages built:
+
+- antsimulator
+- dolphin-emu
+- dolphin-emu-primehack
+- empty-epsilon
+- libretro.dolphin
+- openrw
+- qstopmotion
+- sfml
+- sfml_2
+- simplenes
+- vbam
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dolphin-emu-primehack
+- shadered
+
+  :x: 2 packages failed to build:
+
+- dolphin-emu
+- openrw
+
+  :white_check_mark: 1 package built:
+
+- sfml
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- dolphin-emu-primehack
+- shadered
+
+  :x: 2 packages failed to build:
+
+- dolphin-emu
+- openrw
+
+  :white_check_mark: 1 package built:
+
+- sfml

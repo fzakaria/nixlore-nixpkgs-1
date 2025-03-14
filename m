@@ -1,64 +1,49 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Reapply "electron{,-bin}: add direct support for the NIXOS_OZONE_WL env var, remove treewide duplication"
-Date: Fri, 14 Mar 2025 21:20:51 +0000
-Message-ID: <389943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Reapply "electron{,-bin}: add direct support for the NIXOS_OZONE_WL env var"
+Date: Fri, 14 Mar 2025 21:20:52 +0000
+Message-ID: <389943.patch.ba2baeab9635@nixpkgs.nixlore.dev>
+In-Reply-To: <389943@nixpkgs.nixlore.dev>
+References: <389943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389943/commits/ba2baeab9635be5be48756adc95dbd81412cdfc1
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Context: #388063 #389939
-
-I created the list of files to edit treewide using this command:
-```
-rg --files-with-matches NIXOS_OZONE $(rg "electron_.*,|\selectron,|\s*,\s*electron$" --files-with-matches)
-```
-In comparison to the previous PR, the following packages are different:
-```
-[yuka@m1:~/proj/nixpkgs]$ git diff HEAD~4  --stat
- pkgs/applications/editors/vscode/generic.nix | 1 +
- pkgs/applications/office/morgen/default.nix  | 2 +-
- pkgs/by-name/gf/gfn-electron/package.nix     | 3 ++-
- pkgs/by-name/go/goofcord/package.nix         | 2 +-
- pkgs/by-name/ti/tidal-hifi/package.nix       | 1 +
- pkgs/by-name/wi/wire-desktop/package.nix     | 4 ++++
- 6 files changed, 10 insertions(+), 3 deletions(-)
-
-[yuka@m1:~/proj/nixpkgs]$ 
-```
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit d23ea9bacd051420378a3de780ac89b6afac7c3e.
 ---
+ pkgs/development/tools/electron/binary/generic.nix | 3 ++-
+ pkgs/development/tools/electron/wrapper.nix        | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389943
-base-commit: 9b60a467fad0d7cbf7994f7b6483edd427270106
+diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
+index fc3c38e5b73a..60deec1bfd32 100644
+--- a/pkgs/development/tools/electron/binary/generic.nix
++++ b/pkgs/development/tools/electron/binary/generic.nix
+@@ -155,7 +155,8 @@ let
+ 
+     preFixup = ''
+       makeWrapper "$out/libexec/electron/electron" $out/bin/electron \
+-        "''${gappsWrapperArgs[@]}"
++        "''${gappsWrapperArgs[@]}" \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+     '';
+ 
+     postFixup = ''
+diff --git a/pkgs/development/tools/electron/wrapper.nix b/pkgs/development/tools/electron/wrapper.nix
+index 412596a0629b..93fb9301eea4 100644
+--- a/pkgs/development/tools/electron/wrapper.nix
++++ b/pkgs/development/tools/electron/wrapper.nix
+@@ -29,8 +29,9 @@ stdenv.mkDerivation {
+   buildCommand = ''
+     gappsWrapperArgsHook
+     mkdir -p $out/bin
+-    makeWrapper "${electron-unwrapped}/libexec/electron/electron" "$out/bin/electron" \
++    makeShellWrapper "${electron-unwrapped}/libexec/electron/electron" "$out/bin/electron" \
+       "''${gappsWrapperArgs[@]}" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --set CHROME_DEVEL_SANDBOX $out/libexec/electron/chrome-sandbox
+ 
+     ln -s ${electron-unwrapped}/libexec $out/libexec

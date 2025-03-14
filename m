@@ -1,47 +1,103 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "ruro" <ruro.ruro@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.docrepr: init at 0.2.0
-Date: Fri, 14 Mar 2025 00:57:58 +0000
-Message-ID: <389702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.docrepr: init at 0.2.0
+Date: Fri, 14 Mar 2025 00:57:59 +0000
+Message-ID: <389702.patch.71478ab2895e@nixpkgs.nixlore.dev>
+In-Reply-To: <389702@nixpkgs.nixlore.dev>
+References: <389702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389702/commits/71478ab2895e0270d89307f7e2d2bae4c2dc4e52
 X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went to the trouble of packaging `docrepr` before realizing that I don't need it. So I decided to publish my result in case somebody needs it in the future.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/docrepr/default.nix        | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/docrepr/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389702
-base-commit: 862134e47687b973489280d890e9c6af3888ab40
+diff --git a/pkgs/development/python-modules/docrepr/default.nix b/pkgs/development/python-modules/docrepr/default.nix
+new file mode 100644
+index 000000000000..e83741f91319
+--- /dev/null
++++ b/pkgs/development/python-modules/docrepr/default.nix
+@@ -0,0 +1,64 @@
++{
++  buildPythonPackage,
++  # fetchFromGitHub,
++  fetchPypi,
++  fetchpatch,
++  lib,
++
++  # Build dependencies
++  setuptools,
++
++  # Runtime dependencies
++  docutils,
++  jinja2,
++  sphinx,
++
++  # Test dependencies
++  ipython,
++  matplotlib,
++  numpy,
++  pillow,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "docrepr";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-OtYuzaoLerkNzZwpq8mMrn1h0JM58YOW1MpbirQci5A=";
++  };
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/spyder-ide/docrepr/compare/3fcb6430d9f5da8f547a30d08a36244ab31bc65c..a1afbd6c260530a07e92fdc19e72792c9d1dc38c.patch";
++      hash = "sha256-jwh48txPUxyx3AmaCyd7H3DP578ETYPt6zBpxtWcosg=";
++    })
++  ];
++
++  build-system = [ setuptools ];
++  dependencies = [
++    docutils
++    jinja2
++    sphinx
++  ];
++
++  nativeCheckInputs = [
++    ipython
++    matplotlib
++    numpy
++    pillow
++    pytest-asyncio
++    pytestCheckHook
++  ];
++  pythonImportsCheck = [ "docrepr.sphinxify" ];
++
++  meta = {
++    changelog = "https://github.com/spyder-ide/docrepr/releases/tag/${version}";
++    homepage = "https://github.com/spyder-ide/docrepr";
++    description = "Renders Python docstrings to rich HTML";
++    license = lib.licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9f9223a6204e..3128132a1e17 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3886,6 +3886,8 @@ self: super: with self; {
+ 
+   docrep = callPackage ../development/python-modules/docrep { };
+ 
++  docrepr = callPackage ../development/python-modules/docrepr { };
++
+   docutils = callPackage ../development/python-modules/docutils { };
+ 
+   docx2python = callPackage ../development/python-modules/docx2python { };

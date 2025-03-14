@@ -1,19 +1,38 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grafana-alloy: 1.7.1 -> 1.7.4
-Date: Fri, 14 Mar 2025 09:03:24 +0000
-Message-ID: <389538.r2684841435@nixpkgs.nixlore.dev>
-In-Reply-To: <389538@nixpkgs.nixlore.dev>
-References: <389538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnf4: 4.22.0 -> 4.23.0
+Date: Fri, 14 Mar 2025 09:33:59 +0000
+Message-ID: <389215.c2724155258@nixpkgs.nixlore.dev>
+In-Reply-To: <389215@nixpkgs.nixlore.dev>
+References: <389215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389538#pullrequestreview-2684841435
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389215#issuecomment-2724155258
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM. Though 1.7.4 has been released, with a bugfix: https://github.com/grafana/alloy/blob/main/CHANGELOG.md#v174
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+Command: `nixpkgs-review pr 389215`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- dnf-plugins-core (python312Packages.dnf-plugins-core)
+- dnf-plugins-core.man (python312Packages.dnf-plugins-core.man)
+- dnf4
+- dnf4.man
+- dnf4.py
+- python312Packages.dnf4
+- python312Packages.dnf4.man
+- python312Packages.dnf4.py
+- python313Packages.dnf-plugins-core
+- python313Packages.dnf-plugins-core.man
+- python313Packages.dnf4
+- python313Packages.dnf4.man
+- python313Packages.dnf4.py

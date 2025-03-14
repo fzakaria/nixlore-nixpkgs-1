@@ -1,23 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kanidm: fix build error from typo
-Date: Fri, 14 Mar 2025 01:00:38 +0000
-Message-ID: <389686.rc1994507369@nixpkgs.nixlore.dev>
-In-Reply-To: <389686.patch.4a4c17f8afde@nixpkgs.nixlore.dev>
-References: <389686@nixpkgs.nixlore.dev> <389686.patch.4a4c17f8afde@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tree-sitter-0.25.1 (webUISupport)
+Date: Fri, 14 Mar 2025 01:01:32 +0000
+Message-ID: <389691.c2723054942@nixpkgs.nixlore.dev>
+In-Reply-To: <389691@nixpkgs.nixlore.dev>
+References: <389691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389686#discussion_r1994507369
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389691#issuecomment-2723054942
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-> @@ -795,7 +795,7 @@ in
->                attrNames oauth2Cfg.scopeMaps
->              )
->            ))
-> -          ++ (optionals (cfg.provision.extraJsonFile == null) (
-> +          ++ (optional (cfg.provision.extraJsonFile == null) (
+Looks like this is a result of https://github.com/tree-sitter/tree-sitter/pull/3758, we'll want to replace https://github.com/NixOS/nixpkgs/blob/862134e47687b973489280d890e9c6af3888ab40/pkgs/development/tools/parsing/tree-sitter/default.nix#L196
 
-The `optionals` 5 lines above this line also gets passed the result of `assertGroupsKnown` like here. That should then also be wrong, right?
+with `cargo run --package xtask -- build-wasm` (using the command they appear to use in their build pipeline) or similar?

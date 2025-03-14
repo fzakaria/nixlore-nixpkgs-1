@@ -1,21 +1,25 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "C0Florent" <C0Florent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-repart: add support for repeating settings
-Date: Fri, 14 Mar 2025 16:10:39 +0000
-Message-ID: <389826.r2686052695@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 16:12:26 +0000
+Message-ID: <389826.c2725147786@nixpkgs.nixlore.dev>
 In-Reply-To: <389826@nixpkgs.nixlore.dev>
 References: <389826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389826#pullrequestreview-2686052695
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389826#issuecomment-2725147786
+X-GitHub-Login: C0Florent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thanks! Great PR!
+> 
+> I just realized there is another file that needs to be adjusted for image building: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/image/repart.nix
+> 
+> Would be a good idea to change these lines as well:
+> 
+> https://github.com/NixOS/nixpkgs/blob/0c84b252cfa834ec699019f9123cc6601584af05/nixos/modules/image/repart.nix#L314
+> 
+> https://github.com/NixOS/nixpkgs/blob/0c84b252cfa834ec699019f9123cc6601584af05/nixos/modules/image/repart.nix#L51
 
-LGTM.
-
-However note that `MountPoints` does not work on NixOS as we do not use `--generate-fstab`
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Nice catch! Is there any way we could avoid "code duplication" here? Or is it fine to duplicate the changes?

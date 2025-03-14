@@ -1,44 +1,29 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpnote: 1.25.2 -> 1.25.4
-Date: Fri, 14 Mar 2025 21:55:11 +0000
-Message-ID: <389953.patch.d53597e6dbcf@nixpkgs.nixlore.dev>
-In-Reply-To: <389953@nixpkgs.nixlore.dev>
-References: <389953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
+Date: Fri, 14 Mar 2025 21:57:22 +0000
+Message-ID: <389779.rc1996336734@nixpkgs.nixlore.dev>
+In-Reply-To: <389779.rc1996085177@nixpkgs.nixlore.dev>
+References: <389779@nixpkgs.nixlore.dev> <389779.rc1996085177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389953/commits/d53597e6dbcf57213dd09f4a10c94ba6c4c8f244
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#discussion_r1996336734
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tpnote/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/manimgl/default.nix b/pkgs/development/python-modules/manimgl/default.nix
+> @@ -0,0 +1,265 @@
+> [...]
+> +      cbfonts-fd
+> +    ]
+> +  );
+> +in
+> +buildPythonPackage rec {
+> +  pname = "manimgl";
+> +  pyproject = true;
+> +  version = "1.7.1";
 
-diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
-index 1430ba0efc27..7d2d2772b74d 100644
---- a/pkgs/by-name/tp/tpnote/package.nix
-+++ b/pkgs/by-name/tp/tpnote/package.nix
-@@ -14,17 +14,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tpnote";
--  version = "1.25.2";
-+  version = "1.25.4";
- 
-   src = fetchFromGitHub {
-     owner = "getreu";
-     repo = "tp-note";
--    rev = "v${version}";
--    hash = "sha256-8AUPNjrT4/Vu8ykTHuDSdnCteih3i61CrfRBfPMwCfY=";
-+    tag = "v${version}";
-+    hash = "sha256-1KcTY98QNOic0riHhLi4HcSREboMaXq7lb1+LsB0HL0=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-+qtphGkypyVY8SZsEmejikhnu18WIuvABlYGNA3GDUw=";
-+  cargoHash = "sha256-c6Kz6Z8yfdh7QaDlgI2qSCoG+4c/g9rjBikjN31JftM=";
- 
-   nativeBuildInputs = [
-     cmake
+I actually thought the same too. Its my first time using github's compare page. Its a bit counterintuitive but i think i got it. If you reverse the order of these tags the page makes you think that these two tags are identical....
+
+Here are the changes between those two tags: https://github.com/3b1b/manim/compare/v1.7.1...v1.7.2

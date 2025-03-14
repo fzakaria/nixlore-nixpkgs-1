@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] localstack: 4.1.1 -> 4.2.0
-Date: Fri, 14 Mar 2025 14:14:07 +0000
-Message-ID: <389837.patch.e3cd3e6038c3@nixpkgs.nixlore.dev>
-In-Reply-To: <389837@nixpkgs.nixlore.dev>
-References: <389837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-03-14
+Date: Fri, 14 Mar 2025 14:14:10 +0000
+Message-ID: <389835.c2724827523@nixpkgs.nixlore.dev>
+In-Reply-To: <389835@nixpkgs.nixlore.dev>
+References: <389835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389837/commits/e3cd3e6038c325350b23a98c5f631e83d67bef7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389835#issuecomment-2724827523
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/localstack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Dropping `vim-isort` change, for now. 
 
-diff --git a/pkgs/by-name/lo/localstack/package.nix b/pkgs/by-name/lo/localstack/package.nix
-index 9f166f2c91d5..e8f95f38e034 100644
---- a/pkgs/by-name/lo/localstack/package.nix
-+++ b/pkgs/by-name/lo/localstack/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "localstack";
--  version = "4.1.1";
-+  version = "4.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "localstack";
-     repo = "localstack";
-     tag = "v${version}";
--    hash = "sha256-hITo6BAsFNGFG5N0b2N9nydGCsG7ged8/3g0sWovNYw=";
-+    hash = "sha256-cmBorHlYL7xmq4SIdyGu11/byCJK+OzrJsqVZHJDDTE=";
-   };
- 
-   build-system = with python3.pkgs; [
+Current failure:
+
+https://github.com/fisadev/vim-isort/commit/da580e2a8563a3f665b4dc41bb8d76cdb1a0c384 introduced relative import
+```bash
+> patching script interpreter paths in /nix/store/dicqaaz4a9519scsl8s5xiwg1p65d1g3-vimplugin-vim-isort-2025-03-12
+┃        > ERROR: noBrokenSymlinks: the symlink /nix/store/dicqaaz4a9519scsl8s5xiwg1p65d1g3-vimplugin-vim-isort-2025-03-12/plugin/python_vimisort.vim points to a missing target: /nix/store/dicqaaz4a9519scsl8s5xiwg1p65d1g3-vimpl…
+┃        > ERROR: noBrokenSymlinks: found 1 dangling symlinks and 0 reflexive symlinks
+```

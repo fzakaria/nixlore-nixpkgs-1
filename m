@@ -1,22 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: replace pg_config with custom script
-Date: Fri, 14 Mar 2025 07:35:20 +0000
-Message-ID: <388807.c2723869446@nixpkgs.nixlore.dev>
-In-Reply-To: <388807@nixpkgs.nixlore.dev>
-References: <388807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.125.0 -> 1.126.0
+Date: Fri, 14 Mar 2025 08:24:02 +0000
+Message-ID: <389015.merged.1741940642@nixpkgs.nixlore.dev>
+In-Reply-To: <389015@nixpkgs.nixlore.dev>
+References: <389015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388807#issuecomment-2723869446
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389015
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can test that some of them run. I can't use the nixos suite, but if you can point me at one which has a fairly simple metric for whether it's spun up, I can configure a nixbsd vm to use it.
-
-The following extensions have simple passthru tests that should be fairly easy to replicate and should hit C code at the same time:
-- https://github.com/NixOS/nixpkgs/blob/b52f6f7fbe8ea56c0188a39aca740306110aa433/pkgs/servers/sql/postgresql/ext/pg_byteamagic.nix#L29-L30
-- https://github.com/NixOS/nixpkgs/blob/b52f6f7fbe8ea56c0188a39aca740306110aa433/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix#L55-L56
-- https://github.com/NixOS/nixpkgs/blob/b52f6f7fbe8ea56c0188a39aca740306110aa433/pkgs/servers/sql/postgresql/ext/rum.nix#L37-L39
-- https://github.com/NixOS/nixpkgs/blob/b52f6f7fbe8ea56c0188a39aca740306110aa433/pkgs/servers/sql/postgresql/ext/pgsodium.nix#L36-L44
-- https://github.com/NixOS/nixpkgs/blob/b52f6f7fbe8ea56c0188a39aca740306110aa433/pkgs/servers/sql/postgresql/ext/pg_squeeze.nix#L28-L40
+Merged into master as 53697d582ac0bee08213595efca4c08f5b63373a.

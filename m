@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop-vim: unstable-2023-02-16 -> 3.4.0
-Date: Fri, 14 Mar 2025 17:51:11 +0000
-Message-ID: <389798.merged.1741974671@nixpkgs.nixlore.dev>
-In-Reply-To: <389798@nixpkgs.nixlore.dev>
-References: <389798@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vscode-extensions.ms-dotnettools.vscode-dotnet-runtime
+Date: Fri, 14 Mar 2025 17:52:10 +0000
+Message-ID: <389880.c2725383948@nixpkgs.nixlore.dev>
+In-Reply-To: <389880@nixpkgs.nixlore.dev>
+References: <389880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389798
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389880#issuecomment-2725383948
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e370e4c687c95c13e62a8de66832cd4269e4e5b3.
+nvm this is likely an issue with my nixos conf

@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libosmocore: 1.10.1 -> 1.11.0
-Date: Fri, 14 Mar 2025 11:00:44 +0000
-Message-ID: <382830.merged.1741950044@nixpkgs.nixlore.dev>
-In-Reply-To: <382830@nixpkgs.nixlore.dev>
-References: <382830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] numworks-epsilon: add .desktop file
+Date: Fri, 14 Mar 2025 16:08:09 +0000
+Message-ID: <382979.rc1995848099@nixpkgs.nixlore.dev>
+In-Reply-To: <382979.rc1990018332@nixpkgs.nixlore.dev>
+References: <382979@nixpkgs.nixlore.dev> <382979.rc1990018332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382830
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382979#discussion_r1995848099
+X-GitHub-Login: AaronVerDow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073edb293453d811bd2a670f8a233d95840e930f.
+> diff --git a/pkgs/by-name/nu/numworks-epsilon/package.nix b/pkgs/by-name/nu/numworks-epsilon/package.nix
+> @@ -47,9 +53,28 @@ stdenv.mkDerivation rec {
+>      mkdir -p $out/bin
+>      cp -r ./output/release/simulator/linux/* $out/bin/
+>  
+> +    # To build this svg:
+> +    # copy white path from ion/src/simulator/assets/icon_mask.svg
+> +    # paste into ion/src/simulator/assets/logo.svg and change fill to #edb14b
+
+I've added a commit that builds the logo from source.

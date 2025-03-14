@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hellwal: 1.0.2 -> 1.0.3
-Date: Fri, 14 Mar 2025 21:02:18 +0000
-Message-ID: <389923.c2725756111@nixpkgs.nixlore.dev>
-In-Reply-To: <389923@nixpkgs.nixlore.dev>
-References: <389923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: fix build with webUISupport
+Date: Fri, 14 Mar 2025 21:03:52 +0000
+Message-ID: <389807.c2725759983@nixpkgs.nixlore.dev>
+In-Reply-To: <389807@nixpkgs.nixlore.dev>
+References: <389807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389923#issuecomment-2725756111
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389807#issuecomment-2725759983
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Finally, ironed out all of the formatting changes. I was stuggling with `git restore -p`, but seems to be fixed now.

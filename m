@@ -1,31 +1,27 @@
-From: "Squawkykaka" <squawkykaka@gmail.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] Update pkgs/by-name/pa/pakku/package.nix
-Date: Fri, 14 Mar 2025 22:16:43 +0000
-Message-ID: <389959.patch.b6e444efa60a@nixpkgs.nixlore.dev>
-In-Reply-To: <389959@nixpkgs.nixlore.dev>
-References: <389959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pyroveil: init at 2.0.0
+Date: Fri, 14 Mar 2025 22:16:53 +0000
+Message-ID: <389645.rc1996364230@nixpkgs.nixlore.dev>
+In-Reply-To: <389645.patch.68ce2d7cc687@nixpkgs.nixlore.dev>
+References: <389645@nixpkgs.nixlore.dev> <389645.patch.68ce2d7cc687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389959/commits/b6e444efa60ac62311fb64cacf4b4c2d8aed9444
-X-GitHub-Login: Squawkykaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389645#discussion_r1996364230
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: awwpotato <153149335+awwpotato@users.noreply.github.com>
----
- pkgs/by-name/pa/pakku/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/games/pyroveil/default.nix b/pkgs/tools/games/pyroveil/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      });
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    ninja
+> +    gcc
+> +    git
+> +    python311
 
-diff --git a/pkgs/by-name/pa/pakku/package.nix b/pkgs/by-name/pa/pakku/package.nix
-index cab44df67a91..6e31d9696282 100644
---- a/pkgs/by-name/pa/pakku/package.nix
-+++ b/pkgs/by-name/pa/pakku/package.nix
-@@ -60,6 +60,7 @@ stdenv.mkDerivation {
-   meta = {
-     description = "A multiplatform modpack manager for Minecraft: Java Edition. Create modpacks for CurseForge, Modrinth or both simultaneously";
-     homepage = "https://github.com/juraj-hrivnak/Pakku";
-+    changelog = "https://github.com/juraj-hrivnak/Pakku/releases/tag/v${version}";
-     sourceProvenance = with lib.sourceTypes; [
-       fromSource
-       binaryBytecode
+Does it only build with Python 3.11? Usually we would use the default `python3` package

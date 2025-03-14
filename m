@@ -1,29 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "AaronVerDow" <AaronVerDow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Fri, 14 Mar 2025 14:30:18 +0000
-Message-ID: <380691.rc1995689719@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc1995660455@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc1995660455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] camset: init at 0-unstable-2023-05-20
+Date: Fri, 14 Mar 2025 18:35:53 +0000
+Message-ID: <380744.rc1996093777@nixpkgs.nixlore.dev>
+In-Reply-To: <380744.rc1992378583@nixpkgs.nixlore.dev>
+References: <380744@nixpkgs.nixlore.dev> <380744.rc1992378583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1995689719
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380744#discussion_r1996093777
+X-GitHub-Login: AaronVerDow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/updater.nix b/pkgs/applications/editors/vim/plugins/updater.nix
-> @@ -1,59 +1,8 @@
+> diff --git a/pkgs/by-name/ca/camset/package.nix b/pkgs/by-name/ca/camset/package.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> -    ${lib.getExe vimPluginsUpdater} --proc 2 update
-> -  '';
-> -
-> -  meta.mainProgram = "vim-plugins-updater";
-> -}
-> +writers.writePython3Bin "vim-plugins-updater" {
-> +  libraries = [ python3Packages.nixpkgs-updaters-library ];
-> +  doCheck = false;
+> +    opencv-python
+> +  ];
+> +
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +    makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ v4l-utils ]})
 
-> @khaneliman Does this block this PR? If so maybe an interim solution is needed and/or the follow up PR should be worked on before this is merged?
-
-For me its a big one, https://github.com/NixOS/nixpkgs/commits/master/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix . Doesn't seem like they get updated any other time other than when I do these batch updates.
+Updated

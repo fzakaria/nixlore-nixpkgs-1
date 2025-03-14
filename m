@@ -1,45 +1,54 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yandex-music: 5.39.0 -> 5.41.1
-Date: Fri, 14 Mar 2025 08:17:07 +0000
-Message-ID: <389755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yandex-music: 5.39.0 -> 5.41.1
+Date: Fri, 14 Mar 2025 08:17:08 +0000
+Message-ID: <389755.patch.449d3324dbd7@nixpkgs.nixlore.dev>
+In-Reply-To: <389755@nixpkgs.nixlore.dev>
+References: <389755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389755/commits/449d3324dbd7af2dceeaadc85ffb8d146f12b59f
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yandex-music/package.nix  | 4 ++--
+ pkgs/by-name/ya/yandex-music/ym_info.json | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389755
-base-commit: 89bd97fe3eaeb3d56cc33882d17da68bde6b9017
+diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
+index fa83fc56171a..6b8915530188 100644
+--- a/pkgs/by-name/ya/yandex-music/package.nix
++++ b/pkgs/by-name/ya/yandex-music/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "yandex-music";
+-  version = "5.39.0";
++  version = "5.41.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cucumber-sp";
+     repo = "yandex-music-linux";
+     rev = "v${version}";
+-    hash = "sha256-oEbbQRqvnK521N3Kerv18h1frVLbioFeHfb/FCkHC6Y=";
++    hash = "sha256-HzHqAChB8P8GKrfUiB48gtr/U/a+rQreO0UiO7U5Dbk=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ya/yandex-music/ym_info.json b/pkgs/by-name/ya/yandex-music/ym_info.json
+index b5eeac27441b..bd5c6efd0da9 100644
+--- a/pkgs/by-name/ya/yandex-music/ym_info.json
++++ b/pkgs/by-name/ya/yandex-music/ym_info.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "5.39.0",
+-  "exe_name": "Yandex_Music_x64_5.39.0.exe",
+-  "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.39.0.exe",
+-  "exe_hash": "sha256-jOaxKDOkabsNQTXH5+UGwfdL+Srjm5gjQgHe/YuGiaQ="
++  "version": "5.41.1",
++  "exe_name": "Yandex_Music_x64_5.41.1.exe",
++  "exe_link": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.41.1.exe",
++  "exe_hash": "sha256-IeYlpT8j3EkRIObIv8cMu4PvBgf3RsfxCEjL9SNVbX4="
+ }

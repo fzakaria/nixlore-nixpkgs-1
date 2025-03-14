@@ -1,49 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.diagrams: 0.24.2 -> 0.24.4
-Date: Fri, 14 Mar 2025 18:24:30 +0000
-Message-ID: <389887.patch.37579ca93723@nixpkgs.nixlore.dev>
-In-Reply-To: <389887@nixpkgs.nixlore.dev>
-References: <389887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpie-desktop: 2025.1.0 -> 2025.2.0
+Date: Fri, 14 Mar 2025 18:25:00 +0000
+Message-ID: <389888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389887/commits/37579ca937237b866bf5ba39f8ff4260585eb366
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389888
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/diagrams/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Release notes](https://github.com/httpie/desktop/releases/tag/v2025.2.0)
+## Things done
 
-diff --git a/pkgs/development/python-modules/diagrams/default.nix b/pkgs/development/python-modules/diagrams/default.nix
-index 0656a8de12a5..96fefb8ae8bb 100644
---- a/pkgs/development/python-modules/diagrams/default.nix
-+++ b/pkgs/development/python-modules/diagrams/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "diagrams";
--  version = "0.24.2";
-+  version = "0.24.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "mingrammer";
-     repo = "diagrams";
-     tag = "v${version}";
--    hash = "sha256-xdc8qHvLKy5QV/1c87o7H/VhitUhpH/+VgqBHn2a8lg=";
-+    hash = "sha256-N4JGrtgLgGUayFR6/xTf3GZEZjtxC/4De3ZCfRZbi6M=";
-   };
- 
-   patches = [
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Diagram as Code";
-     homepage = "https://diagrams.mingrammer.com/";
--    changelog = "https://github.com/mingrammer/diagrams/releases/tag/v${version}";
-+    changelog = "https://github.com/mingrammer/diagrams/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ addict3d ];
-   };
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389888
+base-commit: 39d5fd597d5ec89769ca0ad9fbb9b6040b9a3cca

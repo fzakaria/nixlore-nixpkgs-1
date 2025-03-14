@@ -1,47 +1,95 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.databricks-sdk: 0.45.0 -> 0.46.0
-Date: Fri, 14 Mar 2025 09:56:29 +0000
-Message-ID: <389766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.databricks-sdk: 0.45.0 -> 0.46.0
+Date: Fri, 14 Mar 2025 09:56:30 +0000
+Message-ID: <389766.patch.c1a997e8c7d9@nixpkgs.nixlore.dev>
+In-Reply-To: <389766@nixpkgs.nixlore.dev>
+References: <389766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389766/commits/c1a997e8c7d9f1e0bc074c649f87560fa6008773
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/databricks/databricks-sdk-py/compare/refs/tags/v0.45.0...v0.46.0
 
 Changelog: https://github.com/databricks/databricks-sdk-py/blob/v0.46.0/CHANGELOG.md
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/databricks-sdk/default.nix | 44 ++++++++-----------
+ 1 file changed, 19 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389766
-base-commit: f94458a1d4fb8eb553a4ef5698a3f5701525b6f5
+diff --git a/pkgs/development/python-modules/databricks-sdk/default.nix b/pkgs/development/python-modules/databricks-sdk/default.nix
+index afa4de8209e0..efd1e3a228df 100644
+--- a/pkgs/development/python-modules/databricks-sdk/default.nix
++++ b/pkgs/development/python-modules/databricks-sdk/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -22,14 +21,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "databricks-sdk";
+-  version = "0.45.0";
++  version = "0.46.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "databricks";
+     repo = "databricks-sdk-py";
+     tag = "v${version}";
+-    hash = "sha256-SoE8MgwOhm82ymjaZQZCzw7hd5DMWxSvgaAwIGlm9cQ=";
++    hash = "sha256-bvtIeysj3FW4Kj2WZeKSGwkqKoWIxKIzJFiduNlaBWE=";
+   };
+ 
+   build-system = [
+@@ -54,28 +53,23 @@ buildPythonPackage rec {
+     requests-mock
+   ];
+ 
+-  disabledTests =
+-    [
+-      # Require internet access
+-      # ValueError: default auth: cannot configure default credentials, please check...
+-      "test_azure_cli_does_not_specify_tenant_id_with_msi"
+-      "test_azure_cli_fallback"
+-      "test_azure_cli_user_no_management_access"
+-      "test_azure_cli_user_with_management_access"
+-      "test_azure_cli_with_warning_on_stderr"
+-      "test_azure_cli_workspace_header_present"
+-      "test_config_azure_cli_host"
+-      "test_config_azure_cli_host_and_resource_id"
+-      "test_config_azure_cli_host_and_resource_i_d_configuration_precedence"
+-      "test_load_azure_tenant_id_404"
+-      "test_load_azure_tenant_id_happy_path"
+-      "test_load_azure_tenant_id_no_location_header"
+-      "test_load_azure_tenant_id_unparsable_location_header"
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+-      # requests.exceptions.ChunkedEncodingError: ("Connection broken: ConnectionResetError(54, 'Connection reset by peer')", ConnectionResetError(54, 'Connection reset by peer'))
+-      "test_github_oidc_flow_works_with_azure"
+-    ];
++  disabledTests = [
++    # Require internet access
++    # ValueError: default auth: cannot configure default credentials, please check...
++    "test_azure_cli_does_not_specify_tenant_id_with_msi"
++    "test_azure_cli_fallback"
++    "test_azure_cli_user_no_management_access"
++    "test_azure_cli_user_with_management_access"
++    "test_azure_cli_with_warning_on_stderr"
++    "test_azure_cli_workspace_header_present"
++    "test_config_azure_cli_host"
++    "test_config_azure_cli_host_and_resource_id"
++    "test_config_azure_cli_host_and_resource_i_d_configuration_precedence"
++    "test_load_azure_tenant_id_404"
++    "test_load_azure_tenant_id_happy_path"
++    "test_load_azure_tenant_id_no_location_header"
++    "test_load_azure_tenant_id_unparsable_location_header"
++  ];
+ 
+   __darwinAllowLocalNetworking = true;
+ 

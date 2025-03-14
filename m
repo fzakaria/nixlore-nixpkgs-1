@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assemblyscript: 0.27.34 -> 0.27.35
-Date: Fri, 14 Mar 2025 22:29:56 +0000
-Message-ID: <389962.patch.295a8e3881d5@nixpkgs.nixlore.dev>
-In-Reply-To: <389962@nixpkgs.nixlore.dev>
-References: <389962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.rtslib: 2.2.0 -> 2.2.2
+Date: Fri, 14 Mar 2025 22:29:57 +0000
+Message-ID: <389871.c2725909274@nixpkgs.nixlore.dev>
+In-Reply-To: <389871@nixpkgs.nixlore.dev>
+References: <389871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389962/commits/295a8e3881d5192b7f6f8419fd3bb17677dc64eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389871#issuecomment-2725909274
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/assemblyscript/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/as/assemblyscript/package.nix b/pkgs/by-name/as/assemblyscript/package.nix
-index 9eaa48b51cda..cff941fe1413 100644
---- a/pkgs/by-name/as/assemblyscript/package.nix
-+++ b/pkgs/by-name/as/assemblyscript/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "assemblyscript";
--  version = "0.27.34";
-+  version = "0.27.35";
- 
-   src = fetchFromGitHub {
-     owner = "AssemblyScript";
-     repo = "assemblyscript";
-     rev = "v${version}";
--    hash = "sha256-GM45I8L+cgdbky8wAhpKnWVqCPYIBOH3HyV131tSHkQ=";
-+    hash = "sha256-Wop7S7GvvXFcONER+TYIygLkAZpCdhMlPz3hhWSOZro=";
-   };
- 
--  npmDepsHash = "sha256-ptndMTc68/L+YgrfwhK/woVzyzG8KpL9KPGGtRXFdho=";
-+  npmDepsHash = "sha256-DisQ5T5gEHkCZNBInN12uTquwrg3n/sOmNVz/iSI1Mw=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/AssemblyScript/assemblyscript";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389871`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.rtslib-fb
+- python312Packages.rtslib-fb.dist
+- python313Packages.rtslib-fb
+- python313Packages.rtslib-fb.dist
+- targetcli-fb
+- targetcli-fb.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.rtslib-fb
+- python312Packages.rtslib-fb.dist
+- python313Packages.rtslib-fb
+- python313Packages.rtslib-fb.dist
+- targetcli-fb
+- targetcli-fb.dist

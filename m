@@ -1,83 +1,48 @@
-From: "jopejoe1" <nixpkgs@missing.ninja>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove 48cf, sanana -> lzcunt (#385342)
-Date: Fri, 14 Mar 2025 14:23:28 +0000
-Message-ID: <389841.patch.d6bf8e259801@nixpkgs.nixlore.dev>
-In-Reply-To: <389841@nixpkgs.nixlore.dev>
-References: <389841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rofimoji: remove rofi input
+Date: Fri, 14 Mar 2025 14:29:11 +0000
+Message-ID: <389842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389841/commits/d6bf8e25980197fad7e67aa7e4b1ff8d5df2285e
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389842
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a36c8c9eb549e2c96a372257ef297d3a94c022e5)
+ref https://github.com/NixOS/nixpkgs/pull/388852#issuecomment-2724610361
+cc. @justinlovinger
 
-Reason: needed to backport #388026
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- maintainers/maintainer-list.nix    | 21 ++++++++-------------
- pkgs/by-name/li/limine/package.nix |  3 +--
- 2 files changed, 9 insertions(+), 15 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 306c6563e064..0f5f3609c7bb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -243,12 +243,6 @@
-     name = "Kenzie";
-     keys = [ { fingerprint = "D292 365E 3C46 A5AA 75EE  B30B 78DB 7EDE 3540 794B"; } ];
-   };
--  _48cf = {
--    name = "czapek";
--    email = "czapek1337@gmail.com";
--    github = "48cf";
--    githubId = 32851089;
--  };
-   _4ever2 = {
-     email = "eske@cs.au.dk";
-     github = "4ever2";
-@@ -13268,6 +13262,14 @@
-     githubId = 39707188;
-     name = "Lynn Dong";
-   };
-+  lzcunt = {
-+    email = "umutinanerdogan@proton.me";
-+    github = "lzcunt";
-+    githubId = 40492846;
-+    keys = [ { fingerprint = "B766 7717 1644 5ABC DE82  94AA 4679 BF7D CC04 4783"; } ];
-+    matrix = "@sananatheskenana:matrix.org";
-+    name = "sanana the skenana";
-+  };
-   m00wl = {
-     name = "Moritz Lumme";
-     email = "moritz.lumme@gmail.com";
-@@ -19649,13 +19651,6 @@
-     githubId = 34161949;
-     keys = [ { fingerprint = "155C F413 0129 C058 9A5F  5524 3658 73F2 F0C6 153B"; } ];
-   };
--  sanana = {
--    email = "asya@waifu.club";
--    github = "AsyaTheAbove";
--    githubId = 40492846;
--    keys = [ { fingerprint = "B766 7717 1644 5ABC DE82  94AA 4679 BF7D CC04 4783"; } ];
--    name = "sanana the skenana";
--  };
-   sander = {
-     email = "s.vanderburg@tudelft.nl";
-     github = "svanderburg";
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index e51f057fca01..4434a5ec328a 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -108,9 +108,8 @@ stdenv.mkDerivation {
-       licenses.zlib # tinf
-     ];
-     maintainers = [
--      maintainers._48cf
-+      maintainers.lzcunt
-       maintainers.phip1611
--      maintainers.sanana
-       maintainers.surfaceflinger
-     ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389842
+base-commit: 180d320f40a8bc58cfb2590d7e1a2c53041e2efa

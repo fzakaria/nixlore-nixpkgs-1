@@ -1,45 +1,88 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ecryptfs-helper: remove package
-Date: Fri, 14 Mar 2025 22:57:50 +0000
-Message-ID: <389968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ecryptfs-helper: remove package
+Date: Fri, 14 Mar 2025 22:57:51 +0000
+Message-ID: <389968.patch.57af7751e818@nixpkgs.nixlore.dev>
+In-Reply-To: <389968@nixpkgs.nixlore.dev>
+References: <389968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389968/commits/57af7751e818a835168c5efd82b9e4b59a655156
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/ecryptfs/helper.nix | 36 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/tools/security/ecryptfs/helper.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389968
-base-commit: f4e5e7ad39ef108856ec7442e62fe26f5ff70479
+diff --git a/pkgs/tools/security/ecryptfs/helper.nix b/pkgs/tools/security/ecryptfs/helper.nix
+deleted file mode 100644
+index 4f2070f8bd28..000000000000
+--- a/pkgs/tools/security/ecryptfs/helper.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  makeWrapper,
+-  python2,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "ecryptfs-helper";
+-  version = "20160722";
+-
+-  src = fetchurl {
+-    url = "https://gist.githubusercontent.com/obadz/ec053fdb00dcb48441d8313169874e30/raw/4b657a4b7c3dc684e4d5e3ffaf46ced1b7675163/ecryptfs-helper.py";
+-    sha256 = "0gp4m22zc80814ng80s38hp930aa8r4zqihr7jr23m0m2iq4pdpg";
+-  };
+-
+-  dontUnpack = true;
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  # Do not hardcode PATH to ${ecryptfs} as we need the script to invoke executables from /run/wrappers/bin
+-  installPhase = ''
+-    mkdir -p $out/bin $out/libexec
+-    cp $src $out/libexec/ecryptfs-helper.py
+-    makeWrapper "${python2.interpreter}" "$out/bin/ecryptfs-helper" --add-flags "$out/libexec/ecryptfs-helper.py"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Helper script to create/mount/unemount encrypted directories using eCryptfs without needing root permissions";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ obadz ];
+-    platforms = platforms.linux;
+-    hydraPlatforms = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f218415ab6b6..7257b0705ac9 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -533,6 +533,7 @@ mapAliases {
+   ec2_api_tools = throw "'ec2_api_tools' has been renamed to/replaced by 'ec2-api-tools'"; # Converted to throw 2024-10-17
+   ec2-utils = amazon-ec2-utils; # Added 2022-02-01
+ 
++  ecryptfs-helper = throw "'ecryptfs-helper' has been removed, for filesystem-level encryption, use fscrypt"; # Added 2025-04-08
+   edUnstable = throw "edUnstable was removed; use ed instead"; # Added 2024-07-01
+   edgedb = throw "edgedb replaced to gel because of change of upstream"; # Added 2025-02-24
+   elasticsearch7Plugins = elasticsearchPlugins;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 736be54a296b..7d59ca8260fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3265,8 +3265,6 @@ with pkgs;
+ 
+   ecryptfs = callPackage ../tools/security/ecryptfs { };
+ 
+-  ecryptfs-helper = callPackage ../tools/security/ecryptfs/helper.nix { };
+-
+   eid-mw = callPackage ../tools/security/eid-mw {
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };

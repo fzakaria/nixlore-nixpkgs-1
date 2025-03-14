@@ -1,15 +1,29 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
-Date: Thu, 13 Mar 2025 08:12:21 +0000
-Message-ID: <364167.c2720323062@nixpkgs.nixlore.dev>
-In-Reply-To: <364167@nixpkgs.nixlore.dev>
-References: <364167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinchflat: init at 2025.3.17, nixos/pinchflat: init
+Date: Fri, 14 Mar 2025 22:08:40 +0000
+Message-ID: <364135.rc1996348557@nixpkgs.nixlore.dev>
+In-Reply-To: <364135.patch.0f505a0c83d2@nixpkgs.nixlore.dev>
+References: <364135@nixpkgs.nixlore.dev> <364135.patch.0f505a0c83d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#issuecomment-2720323062
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364135#discussion_r1996348557
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps a way to configure openssl similar to the way different BLAS/LAPACK implementations are selected would be a good way to go about it?
+> diff --git a/pkgs/by-name/pi/pinchflat/package.nix b/pkgs/by-name/pi/pinchflat/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  yarn,
+> +  nodejs,
+> +  esbuild,
+> +  tailwindcss,
+> +  fixup-yarn-lock,
+> +  apprise,
+> +  yt-dlp,
+> +  ...
+
+```suggestion
+```
+Not needed for packages.

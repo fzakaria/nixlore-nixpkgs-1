@@ -1,41 +1,15 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-container-registry: fix s3 test
-Date: Fri, 14 Mar 2025 22:28:46 +0000
-Message-ID: <389961.patch.2d46e1124381@nixpkgs.nixlore.dev>
-In-Reply-To: <389961@nixpkgs.nixlore.dev>
-References: <389961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npins: 0.2.4 -> 0.3.0
+Date: Fri, 14 Mar 2025 22:29:25 +0000
+Message-ID: <389960.c2725908837@nixpkgs.nixlore.dev>
+In-Reply-To: <389960@nixpkgs.nixlore.dev>
+References: <389960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389961/commits/2d46e11243816a3874dd13a3f3ae4a43fac51dde
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389960#issuecomment-2725908837
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6f237292ec7ea0be08311c093f2563a951f4e21)
----
- pkgs/by-name/gi/gitlab-container-registry/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-index 4447e6c614ea..6f5a57e2f700 100644
---- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
-+++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-@@ -20,12 +20,11 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-I/umXgVm9a+0Ay3ARuaa4Dua4Zhc5p2TONHvhCt3Qtk=";
- 
--  postPatch = ''
--    substituteInPlace health/checks/checks_test.go \
--      --replace-fail \
--        'func TestHTTPChecker(t *testing.T) {' \
--        'func TestHTTPChecker(t *testing.T) { t.Skip("Test requires network connection")'
--  '';
-+  checkFlags = [
-+    # TestHTTPChecker requires internet
-+    # TestS3DriverPathStyle requires s3 credentials/urls
-+    "-skip TestHTTPChecker|TestS3DriverPathStyle"
-+  ];
- 
-   meta = with lib; {
-     description = "GitLab Docker toolset to pack, ship, store, and deliver content";
+Yeah, i was a bit suprised to even find that there.

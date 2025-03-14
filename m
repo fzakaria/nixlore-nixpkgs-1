@@ -1,25 +1,19 @@
-From: "C0Florent" <C0Florent@users.noreply.github.com>
+From: "simaotwx" <simaotwx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-repart: add support for repeating settings
-Date: Fri, 14 Mar 2025 16:12:26 +0000
-Message-ID: <389826.c2725147786@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 16:13:40 +0000
+Message-ID: <389826.c2725151046@nixpkgs.nixlore.dev>
 In-Reply-To: <389826@nixpkgs.nixlore.dev>
 References: <389826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389826#issuecomment-2725147786
-X-GitHub-Login: C0Florent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389826#issuecomment-2725151046
+X-GitHub-Login: simaotwx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Great PR!
+> LGTM.
 > 
-> I just realized there is another file that needs to be adjusted for image building: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/image/repart.nix
-> 
-> Would be a good idea to change these lines as well:
-> 
-> https://github.com/NixOS/nixpkgs/blob/0c84b252cfa834ec699019f9123cc6601584af05/nixos/modules/image/repart.nix#L314
-> 
-> https://github.com/NixOS/nixpkgs/blob/0c84b252cfa834ec699019f9123cc6601584af05/nixos/modules/image/repart.nix#L51
+> However note that `MountPoints` does not work on NixOS as we do not use `--generate-fstab`
 
-Nice catch! Is there any way we could avoid "code duplication" here? Or is it fine to duplicate the changes?
+Is this documented somewhere? I was expecting systemd-repart to mount it on its own. This means you do need to also specify the mount points in fstab in addition to the repart config.

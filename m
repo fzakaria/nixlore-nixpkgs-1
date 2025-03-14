@@ -1,96 +1,24 @@
-From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add files via upload
-Date: Fri, 14 Mar 2025 20:22:51 +0000
-Message-ID: <389930.patch.33b7c001ae72@nixpkgs.nixlore.dev>
-In-Reply-To: <389930@nixpkgs.nixlore.dev>
-References: <389930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] electron-{source,bin,chromedriver}: 33.4.3 -> 33.4.5, 34.3.2 -> 34.3.3
+Date: Fri, 14 Mar 2025 20:23:06 +0000
+Message-ID: <389784.c2725675938@nixpkgs.nixlore.dev>
+In-Reply-To: <389784@nixpkgs.nixlore.dev>
+References: <389784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389930/commits/33b7c001ae7289c9f2b642006f8a5cbd081df607
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389784#issuecomment-2725675938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../xdg-desktop-portal-luminous/package.nix   | 71 +++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
-new file mode 100644
-index 000000000000..ddbcd084b716
---- /dev/null
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  meson,
-+  ninja,
-+  libclang,
-+  clang,
-+  xdg-desktop-portal,
-+  slurp,
-+  cairo,
-+  pango,
-+  libxkbcommon,
-+  glib,
-+  pipewire,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "xdg-desktop-portal-luminous";
-+  version = "0.1.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "waycrate";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-7i6+arKWubziDmy07FocDDiJdOWAszhO7yOOI1iPfds=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-fatlvc+MoAJZGW/5alnDu1PQyK6mnE0aNQAhrMg7Hio=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    meson
-+    ninja
-+    clang
-+    libclang
-+  ];
-+  buildInputs = [
-+    xdg-desktop-portal
-+    slurp
-+    cairo
-+    pango
-+    glib
-+    pipewire
-+    libxkbcommon
-+  ];
-+
-+  LIBCLANG_PATH = "${libclang.lib}/lib";
-+
-+  configurePhase = ''
-+    meson build --prefix=$out --libexecdir=$out/lib --buildtype=release
-+  '';
-+
-+  buildPhase = ''
-+    ninja -C build
-+  '';
-+
-+  installPhase = ''
-+    ninja -C build install
-+  '';
-+
-+  meta = with lib; {
-+    description = "xdg-desktop-portal backend for wlroots based compositors, providing screenshot and screencast";
-+    homepage = "https://github.com/waycrate/xdg-desktop-portal-luminous";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = [ Rishik-Y ];
-+  };
-+}
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-389784-to-release-24.11 origin/release-24.11
+cd .worktree/backport-389784-to-release-24.11
+git switch --create backport-389784-to-release-24.11
+git cherry-pick -x d489c31ce3d235b9b5006d0aaef664a0ea407d31 40c39898896e0401cec01b69300373eb086d823d be056cd2e33790ba6d22a772dcedeb30987c7311 259916fe8f23a8a7f362644ae6b97062528b0fe4 34874aaa723612b266e1738af2ef1b1a5b59755c e35e3e2da69306c781fbb78fc64c9154f664c513
+```

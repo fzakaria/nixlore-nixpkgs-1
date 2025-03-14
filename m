@@ -1,54 +1,24 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update on 2025-03-14
-Date: Fri, 14 Mar 2025 16:17:16 +0000
-Message-ID: <389851.c2725159688@nixpkgs.nixlore.dev>
-In-Reply-To: <389851@nixpkgs.nixlore.dev>
-References: <389851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-repart: add support for repeating settings
+Date: Fri, 14 Mar 2025 16:17:56 +0000
+Message-ID: <389826.c2725161117@nixpkgs.nixlore.dev>
+In-Reply-To: <389826@nixpkgs.nixlore.dev>
+References: <389826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389851#issuecomment-2725159688
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389826#issuecomment-2725161117
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to apply this with overlay
+It's documented in the docs you quoted:
 
-```nix
-      luaPackages = super.luaPackages // {
-        orgmode = super.luaPackages.orgmode.overrideAttrs (old: {
-          version = "0.5.2-1";
-          knownRockspec =
-            (super.fetchurl {
-              url = "mirror://luarocks/orgmode-0.5.2-1.rockspec";
-              sha256 = "0ljb27lc1w3464l7fnyn051zvi9nzbxzq8qnx83i135r5jl7ls3d";
-            }).outPath;
-          src = super.fetchzip {
-            url = "https://github.com/nvim-orgmode/orgmode/archive/0.5.2.zip";
-            sha256 = "0f66nfl8agnk9765p79xr0b2qvyqx8z46rzcf0y349q8fs681kp6";
-          };
-          postPatch = ''
-            substituteInPlace lua/orgmode/utils/treesitter/install.lua \
-              --replace-fail \
-              "vim.treesitter.language.add('org')" \
-              "pcall(function() vim.treesitter.language.add('org', { path = '${self.luaPackages.tree-sitter-orgmode}/lib/lua/${self.luaPackages.tree-sitter-orgmode.lua.luaversion}/parser/org.so'}) end)"
-            substituteInPlace lua/orgmode/utils/treesitter/install.lua \
-              --replace-fail "if version_info.outdated then" "if false then"
-          '';
-        });
-        tree-sitter-orgmode = super.luaPackages.tree-sitter-orgmode.overrideAttrs (old: {
-          version = "2.0.0-1";
-          knownRockspec =
-            (super.fetchurl {
-              url = "mirror://luarocks/tree-sitter-orgmode-2.0.0-1.rockspec";
-              sha256 = "1vgn8nxb3xjns30agbk0zz29ixf31ipvyl3q12lb5girhrwx43y0";
-            }).outPath;
-          src = super.fetchzip {
-            url = "https://github.com/nvim-orgmode/tree-sitter-org/archive/2.0.0.zip";
-            sha256 = "1yw4f4gd80dg9cc5m1d7abl22psgkssbxa2nrb7v5ay4zc0b3s7r";
-          };
-        });
-      };
-```
+> Note that this setting is only taken into account when --generate-fstab= is specified on the systemd-repart command line.
 
-but it has no effect... How should I apply this?
+
+repart doesn't do any mounting.  `MountPoints` is only used when `--generate-fstab` is specified. Which doesn't mount anything. It just creates an `/etc/fstab` in the target image that `systemd-repart` builds. 
+
+In NixOS we build `/etc/fstab` using the `fileSystems` nixos module.   So these two things conflict.
+
+However I  guess you could use `--generate-fstab` to generate an `/etc/fstab` in the target image. We just don't do that now. as  we use the `fileSystems` module to generate `/etc/fstab` at the moment.

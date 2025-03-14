@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.textual: 1.0.0 -> 2.1.2
-Date: Thu, 13 Mar 2025 17:38:58 +0000
-Message-ID: <382632.closed.1741887538@nixpkgs.nixlore.dev>
-In-Reply-To: <382632@nixpkgs.nixlore.dev>
-References: <382632@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.applet-window-buttons6 can't be built
+Date: Fri, 14 Mar 2025 23:09:44 +0000
+Message-ID: <382742.closed.1741993784@nixpkgs.nixlore.dev>
+In-Reply-To: <382742@nixpkgs.nixlore.dev>
+References: <382742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382632
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382742
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

@@ -1,19 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pyroveil: init at 2.0.0
-Date: Fri, 14 Mar 2025 22:15:14 +0000
-Message-ID: <389645.rc1996362751@nixpkgs.nixlore.dev>
-In-Reply-To: <389645.patch.68ce2d7cc687@nixpkgs.nixlore.dev>
-References: <389645@nixpkgs.nixlore.dev> <389645.patch.68ce2d7cc687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backgroundremover: Unbreak by pinning moviepy
+Date: Fri, 14 Mar 2025 22:15:39 +0000
+Message-ID: <389956.c2725894243@nixpkgs.nixlore.dev>
+In-Reply-To: <389956@nixpkgs.nixlore.dev>
+References: <389956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389645#discussion_r1996362751
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389956#issuecomment-2725894243
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/pyroveil/default.nix b/pkgs/tools/games/pyroveil/default.nix
+Another approach: https://github.com/NixOS/nixpkgs/pull/387604
 
-Please move to `pkgs/by-name/py/pyroveil/package.nix` :)
-
-All new packages are defined in the pkgs/by-name hierarchy.
+Can you also test if it works fine?

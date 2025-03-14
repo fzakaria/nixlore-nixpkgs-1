@@ -1,17 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-container-registry: fix s3 test
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250312 -> 1.0.2.20250314
 Date: Fri, 14 Mar 2025 19:53:29 +0000
-Message-ID: <389808.c2725620834@nixpkgs.nixlore.dev>
-In-Reply-To: <389808@nixpkgs.nixlore.dev>
-References: <389808@nixpkgs.nixlore.dev>
+Message-ID: <389894.r2686676105@nixpkgs.nixlore.dev>
+In-Reply-To: <389894@nixpkgs.nixlore.dev>
+References: <389894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389808#issuecomment-2725620834
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389894#pullrequestreview-2686676105
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't we use `checkFlags`?
+Approved.
 
-To the best of my knowledge, it's not possible to skip a single test from cli in go (see https://pkg.go.dev/testing#hdr-Skipping). We _could_ change our test run to include all the test suites except those that we don't want, but that seems super error-prone and a lot of work.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

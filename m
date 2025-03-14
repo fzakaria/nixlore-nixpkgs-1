@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] nixosTests.zenohd: migrate to runTest
-Date: Fri, 14 Mar 2025 22:39:42 +0000
-Message-ID: <389964.patch.e3c80a49c8a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] nixosTests.zammad: migrate to runTest
+Date: Fri, 14 Mar 2025 22:39:43 +0000
+Message-ID: <389964.patch.2a33e128e143@nixpkgs.nixlore.dev>
 In-Reply-To: <389964@nixpkgs.nixlore.dev>
 References: <389964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389964/commits/e3c80a49c8a397d8e8c14c5db0570fcd6573696b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389964/commits/2a33e128e143e6fa37e9f7b3286a4ed39781202a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,188 +14,99 @@ Content-Transfer-Encoding: 8bit
 
 Part Of #386873
 ---
- nixos/tests/all-tests.nix |   2 +-
- nixos/tests/zenohd.nix    | 143 +++++++++++++++++++-------------------
- 2 files changed, 71 insertions(+), 74 deletions(-)
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/zammad.nix    | 68 ++++++++++++++++++---------------------
+ 2 files changed, 33 insertions(+), 37 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b583e3b390c3..05b83af64526 100644
+index 05b83af64526..091f1462ad17 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1303,7 +1303,7 @@ in {
+@@ -1302,7 +1302,7 @@ in {
+   ydotool = handleTest ./ydotool.nix {};
    yggdrasil = handleTest ./yggdrasil.nix {};
    your_spotify = handleTest ./your_spotify.nix {};
-   zammad = handleTest ./zammad.nix {};
--  zenohd = handleTest ./zenohd.nix {};
-+  zenohd = runTest ./zenohd.nix;
+-  zammad = handleTest ./zammad.nix {};
++  zammad = runTest ./zammad.nix;
+   zenohd = runTest ./zenohd.nix;
    zeronet-conservancy = runTest ./zeronet-conservancy.nix;
    zfs = handleTest ./zfs.nix {};
-   zigbee2mqtt_1 = runTest {
-diff --git a/nixos/tests/zenohd.nix b/nixos/tests/zenohd.nix
-index 0aeca6b61818..ee1959e86c48 100644
---- a/nixos/tests/zenohd.nix
-+++ b/nixos/tests/zenohd.nix
-@@ -1,71 +1,68 @@
+diff --git a/nixos/tests/zammad.nix b/nixos/tests/zammad.nix
+index cbdd94485e90..d5b668e1e878 100644
+--- a/nixos/tests/zammad.nix
++++ b/nixos/tests/zammad.nix
+@@ -1,42 +1,38 @@
 -import ./make-test-python.nix (
--  { pkgs, lib, ... }:
-+{ pkgs, lib, ... }:
+-  { lib, pkgs, ... }:
++{ lib, pkgs, ... }:
  
 -  {
--    name = "zenohd";
--    meta.maintainers = [ lib.maintainers.markuskowa ];
+-    name = "zammad";
 +{
-+  name = "zenohd";
-+  meta.maintainers = [ lib.maintainers.markuskowa ];
++  name = "zammad";
  
--    nodes = {
--      router =
--        {
--          pkgs,
--          lib,
--          config,
--          ...
--        }:
--        {
--          networking.firewall.allowedTCPPorts = [
--            7447 # zenohd default port
--            config.services.zenohd.settings.plugins.mqtt.port
--            config.services.zenohd.settings.plugins.webserver.http_port
--          ];
-+  nodes = {
-+    router =
-+      {
-+        pkgs,
-+        config,
-+        ...
-+      }:
-+      {
-+        networking.firewall.allowedTCPPorts = [
-+          7447 # zenohd default port
-+          config.services.zenohd.settings.plugins.mqtt.port
-+          config.services.zenohd.settings.plugins.webserver.http_port
-+        ];
+-    meta.maintainers = with lib.maintainers; [
+-      taeer
+-      netali
+-    ];
++  meta.maintainers = with lib.maintainers; [
++    taeer
++    netali
++  ];
  
--          services.zenohd = {
--            enable = true;
-+        services.zenohd = {
-+          enable = true;
+-    nodes.machine =
+-      { config, ... }:
+-      {
+-        virtualisation = {
+-          memorySize = 2048;
+-        };
++  nodes.machine = {
++    virtualisation = {
++      memorySize = 2048;
++    };
  
--            plugins = with pkgs; [
--              zenoh-plugin-mqtt
--              zenoh-plugin-webserver
--            ];
-+          plugins = with pkgs; [
-+            zenoh-plugin-mqtt
-+            zenoh-plugin-webserver
-+          ];
- 
--            backends = with pkgs; [
--              zenoh-backend-filesystem
--              zenoh-backend-rocksdb
--            ];
-+          backends = with pkgs; [
-+            zenoh-backend-filesystem
-+            zenoh-backend-rocksdb
-+          ];
- 
--            settings = {
--              plugins = {
--                mqtt = {
--                  port = 1883;
--                  allow = ".*";
-+          settings = {
-+            plugins = {
-+              mqtt = {
-+                port = 1883;
-+                allow = ".*";
-+              };
-+              webserver.http_port = 8000;
-+              storage_manager = {
-+                volumes = {
-+                  fs = { };
-+                  rocksdb = { };
-                 };
--                webserver.http_port = 8000;
--                storage_manager = {
--                  volumes = {
--                    fs = { };
--                    rocksdb = { };
-+                storages = {
-+                  mem = {
-+                    key_expr = "mem/**";
-+                    volume = "memory";
-                   };
--                  storages = {
--                    mem = {
--                      key_expr = "mem/**";
--                      volume = "memory";
-+                  fs = {
-+                    key_expr = "fs/**";
-+                    volume = {
-+                      id = "fs";
-+                      dir = "zenoh-fs";
-+                      strip_prefix = "fs";
-                     };
--                    fs = {
--                      key_expr = "fs/**";
--                      volume = {
--                        id = "fs";
--                        dir = "zenoh-fs";
--                        strip_prefix = "fs";
--                      };
--                    };
--                    rocksdb = {
--                      key_expr = "rocksdb/**";
--                      volume = {
--                        id = "rocksdb";
--                        dir = "zenoh-rocksdb";
--                        strip_prefix = "rocksdb";
--                        create_db = true;
--                      };
-+                  };
-+                  rocksdb = {
-+                    key_expr = "rocksdb/**";
-+                    volume = {
-+                      id = "rocksdb";
-+                      dir = "zenoh-rocksdb";
-+                      strip_prefix = "rocksdb";
-+                      create_db = true;
-                     };
-                   };
-                 };
-@@ -73,21 +70,21 @@ import ./make-test-python.nix (
-             };
-           };
-         };
--
--      client = {
--        environment.systemPackages = [
--          pkgs.mosquitto
--        ];
-       };
-+
-+    client = {
-+      environment.systemPackages = [
-+        pkgs.mosquitto
-+      ];
-     };
+-        services.zammad.enable = true;
+-        services.zammad.secretKeyBaseFile = pkgs.writeText "secret" ''
+-          52882ef142066e09ab99ce816ba72522e789505caba224a52d750ec7dc872c2c371b2fd19f16b25dfbdd435a4dd46cb3df9f82eb63fafad715056bdfe25740d6
+-        '';
+-      };
++    services.zammad.enable = true;
++    services.zammad.secretKeyBaseFile = pkgs.writeText "secret" ''
++      52882ef142066e09ab99ce816ba72522e789505caba224a52d750ec7dc872c2c371b2fd19f16b25dfbdd435a4dd46cb3df9f82eb63fafad715056bdfe25740d6
++    '';
 +  };
  
 -    testScript = ''
--      router.wait_for_unit("zenohd.service")
--      client.wait_for_unit("multi-user.target")
+-      start_all()
+-      machine.wait_for_unit("postgresql.service")
+-      machine.wait_for_unit("redis-zammad.service")
+-      machine.wait_for_unit("zammad-web.service")
+-      machine.wait_for_unit("zammad-websocket.service")
+-      machine.wait_for_unit("zammad-worker.service")
+-      # wait for zammad to fully come up
+-      machine.sleep(120)
 +  testScript = ''
-+    router.wait_for_unit("zenohd.service")
-+    client.wait_for_unit("multi-user.target")
++    start_all()
++    machine.wait_for_unit("postgresql.service")
++    machine.wait_for_unit("redis-zammad.service")
++    machine.wait_for_unit("zammad-web.service")
++    machine.wait_for_unit("zammad-websocket.service")
++    machine.wait_for_unit("zammad-worker.service")
++    # wait for zammad to fully come up
++    machine.sleep(120)
  
--      for be in ["fs", "rocksdb", "mem" ]:
--        client.succeed(f"mosquitto_pub -h router -t {be}/test -m hello")
--        client.succeed(f"curl router:8000/{be}/test | grep hello")
+-      # without the grep the command does not produce valid utf-8 for some reason
+-      with subtest("welcome screen loads"):
+-          machine.succeed(
+-              "curl -sSfL http://localhost:3000/ | grep '<title>Zammad Helpdesk</title>'"
+-          )
 -    '';
 -  }
 -)
-+    for be in ["fs", "rocksdb", "mem" ]:
-+      client.succeed(f"mosquitto_pub -h router -t {be}/test -m hello")
-+      client.succeed(f"curl router:8000/{be}/test | grep hello")
++    # without the grep the command does not produce valid utf-8 for some reason
++    with subtest("welcome screen loads"):
++        machine.succeed(
++            "curl -sSfL http://localhost:3000/ | grep '<title>Zammad Helpdesk</title>'"
++        )
 +  '';
 +}

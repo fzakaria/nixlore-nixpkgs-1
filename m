@@ -1,40 +1,41 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 0.2.39 -> 0.2.41
-Date: Fri, 14 Mar 2025 16:49:05 +0000
-Message-ID: <389847.c2725229196@nixpkgs.nixlore.dev>
-In-Reply-To: <389847@nixpkgs.nixlore.dev>
-References: <389847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adrs: fix src hash
+Date: Fri, 14 Mar 2025 16:49:07 +0000
+Message-ID: <389869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389847#issuecomment-2725229196
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389869
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The hash is marked as incorrect when trying to build adrs 0.3.0. The build succeeds when replacing the rev with
+9ffcadfcc7c014b158e7ad54374172cb0dd6df53
+which is the same rev as the tag.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Updated the src hash so the build succeeds again.
 
-Command: `nixpkgs-review pr 389847`
+@ryantm for visibility since the last update was made with @r-ryantm. What is more peculiar is that the update was made on Feb 9, 2025, 4:32 PM PST, but the tag was created on Feb 10, 2025, 8:14 AM PST.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- claude-code
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/389869
+base-commit: 3b58b2bb0fccc75be5ad063849df0526425b3eba

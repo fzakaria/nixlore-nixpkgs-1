@@ -1,57 +1,41 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.pysls: Fix build
-Date: Fri, 14 Mar 2025 23:48:08 +0000
-Message-ID: <389972.patch.1dc342857d9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.pkgs.pysls: Fix build on Darwin
+Date: Fri, 14 Mar 2025 23:48:09 +0000
+Message-ID: <389972.patch.3b3b0b47462a@nixpkgs.nixlore.dev>
 In-Reply-To: <389972@nixpkgs.nixlore.dev>
 References: <389972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389972/commits/1dc342857d9b25aecabce82f72bcca54d90e4ab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389972/commits/3b3b0b47462aea443bce9edfcb08b86aa8045695
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken in 1b1147e968f9c6154d54de4d21288c08e813d67b / #375144
 ---
- pkgs/development/python-modules/pylsl/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pylsl/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pylsl/default.nix b/pkgs/development/python-modules/pylsl/default.nix
-index 249aebd5cda1..ae0fb4a4f48e 100644
+index ae0fb4a4f48e..7028dfef23f3 100644
 --- a/pkgs/development/python-modules/pylsl/default.nix
 +++ b/pkgs/development/python-modules/pylsl/default.nix
-@@ -3,7 +3,9 @@
+@@ -3,6 +3,7 @@
    liblsl,
    fetchFromGitHub,
    buildPythonPackage,
-+  numpy,
++  stdenv,
+   numpy,
    setuptools,
-+  setuptools-scm,
-   wheel,
- }:
- 
-@@ -20,16 +22,20 @@ buildPythonPackage rec {
-   };
+   setuptools-scm,
+@@ -23,7 +24,9 @@ buildPythonPackage rec {
  
    postPatch = ''
--    substituteInPlace pylsl/pylsl.py \
-+    substituteInPlace src/pylsl/lib/__init__.py \
-       --replace "def find_liblsl_libraries(verbose=False):" "$(echo -e "def find_liblsl_libraries(verbose=False):\n    yield '${liblsl}/lib/liblsl.so'")"
+     substituteInPlace src/pylsl/lib/__init__.py \
+-      --replace "def find_liblsl_libraries(verbose=False):" "$(echo -e "def find_liblsl_libraries(verbose=False):\n    yield '${liblsl}/lib/liblsl.so'")"
++      --replace "def find_liblsl_libraries(verbose=False):" "$(echo -e "def find_liblsl_libraries(verbose=False):\n    yield '${liblsl}/lib/liblsl.${
++        if stdenv.hostPlatform.isDarwin then "dylib" else "so"
++      }'")"
    '';
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-+    setuptools-scm
-     wheel
-   ];
- 
--  buildImputs = [ liblsl ];
-+  dependencies = [
-+    liblsl
-+    numpy
-+  ];
- 
-   pythonImportsCheck = [ "pylsl" ];
- 
+   build-system = [

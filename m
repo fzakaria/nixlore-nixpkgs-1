@@ -1,42 +1,27 @@
-From: "RockWolf" <git@rockwolf.eu>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stackit-cli: 0.24.0 -> 0.26.0
-Date: Fri, 14 Mar 2025 14:08:09 +0000
-Message-ID: <389834.patch.fc0fa4f1edcd@nixpkgs.nixlore.dev>
-In-Reply-To: <389834@nixpkgs.nixlore.dev>
-References: <389834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jdk: combine meta.platforms of both packages to fix hydra builds for dependent packages
+Date: Fri, 14 Mar 2025 14:09:48 +0000
+Message-ID: <389625.rc1995653070@nixpkgs.nixlore.dev>
+In-Reply-To: <389625.rc1994529306@nixpkgs.nixlore.dev>
+References: <389625@nixpkgs.nixlore.dev> <389625.rc1994529306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389834/commits/fc0fa4f1edcd0d907d7c10346115940662e89d80
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389625#discussion_r1995653070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+> @@ -7,27 +7,46 @@ with pkgs;
+> [...]
+> +          mergeMetaPlatforms =
+> +            jdk: other:
+> +            jdk
+> +            // {
+> +              meta = jdk.meta // {
+> +                platforms = lib.unique (jdk.meta.platforms ++ other.meta.platforms);
+> +              };
+> +            };
 
-diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-index 190338cdce61..69a8b759f915 100644
---- a/pkgs/by-name/st/stackit-cli/package.nix
-+++ b/pkgs/by-name/st/stackit-cli/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "stackit-cli";
--  version = "0.24.0";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackitcloud";
-     repo = "stackit-cli";
-     rev = "v${version}";
--    hash = "sha256-n1F/DjGvNzU5aF05y3K6/vDuFa/ed2XZLfpafi5+NWg=";
-+    hash = "sha256-7XI5YkfLY/Jo1lVEQ2waN7/g8xN8LUTXIva8OzRdRSo=";
-   };
- 
--  vendorHash = "sha256-EaHRYdP7w1PQFYNxAWiTYcCpfipuqvbtbBUYNXNM6nc=";
-+  vendorHash = "sha256-ZVDe28D2vw/p5i6MoBZ1KS9pjncOzul3/bLB4cGoY80=";
- 
-   subPackages = [ "." ];
- 
+Some hikup while doing the 5th rebase

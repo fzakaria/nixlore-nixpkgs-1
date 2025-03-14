@@ -1,50 +1,48 @@
-From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
+From: "Maxwell L-T" <maxwell.lt@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itgmania: 0.9.0 -> 1.0.0
-Date: Fri, 14 Mar 2025 02:06:09 +0000
-Message-ID: <389709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itgmania: 0.9.0 -> 1.0.0
+Date: Fri, 14 Mar 2025 02:06:10 +0000
+Message-ID: <389709.patch.0c6f97c4402a@nixpkgs.nixlore.dev>
+In-Reply-To: <389709@nixpkgs.nixlore.dev>
+References: <389709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389709/commits/0c6f97c4402af91200fd8fae4382e40d5f7336fc
 X-GitHub-Login: Maxwell-lt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update ITGmania to 1.0.0
-Add myself as a maintainer to the package
-
-https://github.com/itgmania/itgmania/releases/tag/v1.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/it/itgmania/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389709
-base-commit: bec0a0519b3e8b164f94b17172f29126ea6a8697
+diff --git a/pkgs/by-name/it/itgmania/package.nix b/pkgs/by-name/it/itgmania/package.nix
+index 2f34f246d5fa..7423c3986195 100644
+--- a/pkgs/by-name/it/itgmania/package.nix
++++ b/pkgs/by-name/it/itgmania/package.nix
+@@ -23,14 +23,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "itgmania";
+-  version = "0.9.0";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "itgmania";
+     repo = "itgmania";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-SAEYkAPNUjGNfNnHfwyOj65i2SpEX0ct/fREob5/6fI=";
++    hash = "sha256-GzpsyyjR7NhgCQ9D7q8G4YU7HhV1C1es1C1355gHnV8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -88,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Fork of StepMania 5.1, improved for the post-ITG community";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ ftsimas ];
++    maintainers = with lib.maintainers; [ ftsimas maxwell-lt ];
+     mainProgram = "itgmania";
+   };
+ })

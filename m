@@ -1,176 +1,191 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] targetcli: rename to targetcli-fb
-Date: Fri, 14 Mar 2025 16:52:13 +0000
-Message-ID: <389871.patch.6e79d0d383c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.configshell: rename to configshell-fb
+Date: Fri, 14 Mar 2025 16:52:14 +0000
+Message-ID: <389871.patch.988fef7fbf62@nixpkgs.nixlore.dev>
 In-Reply-To: <389871@nixpkgs.nixlore.dev>
 References: <389871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389871/commits/6e79d0d383c2dd3770d12495fea84a0f35a298fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389871/commits/988fef7fbf622984ae22d0ff62c97d14d48f9f05
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/iscsi/target.nix      |  2 +-
- pkgs/by-name/ta/targetcli-fb/package.nix      | 58 +++++++++++++++++++
- pkgs/by-name/ta/targetcli/package.nix         | 58 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 4 files changed, 60 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/by-name/ta/targetcli-fb/package.nix
- delete mode 100644 pkgs/by-name/ta/targetcli/package.nix
+ pkgs/by-name/nv/nvmet-cli/package.nix         |  2 +-
+ pkgs/by-name/sp/spdk/package.nix              |  2 +-
+ pkgs/by-name/ta/targetcli-fb/package.nix      |  2 +-
+ .../python-modules/configshell-fb/default.nix | 44 ++++++++++++++++++
+ .../python-modules/configshell/default.nix    | 45 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 7 files changed, 49 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/development/python-modules/configshell-fb/default.nix
+ delete mode 100644 pkgs/development/python-modules/configshell/default.nix
 
-diff --git a/nixos/modules/services/networking/iscsi/target.nix b/nixos/modules/services/networking/iscsi/target.nix
-index f6c0739d0622..3154271b4dd6 100644
---- a/nixos/modules/services/networking/iscsi/target.nix
-+++ b/nixos/modules/services/networking/iscsi/target.nix
-@@ -34,7 +34,7 @@ in
-       mode = "0600";
-     };
+diff --git a/pkgs/by-name/nv/nvmet-cli/package.nix b/pkgs/by-name/nv/nvmet-cli/package.nix
+index beaeea887c39..00bfcef2829e 100644
+--- a/pkgs/by-name/nv/nvmet-cli/package.nix
++++ b/pkgs/by-name/nv/nvmet-cli/package.nix
+@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication rec {
  
--    environment.systemPackages = with pkgs; [ targetcli ];
-+    environment.systemPackages = with pkgs; [ targetcli-fb ];
+   buildInputs = with python3Packages; [ nose2 ];
  
-     boot.kernelModules = [
-       "configfs"
+-  propagatedBuildInputs = with python3Packages; [ configshell ];
++  propagatedBuildInputs = with python3Packages; [ configshell-fb ];
+ 
+   # This package requires the `nvmet` kernel module to be loaded for tests.
+   doCheck = false;
+diff --git a/pkgs/by-name/sp/spdk/package.nix b/pkgs/by-name/sp/spdk/package.nix
+index 738779b2325b..7a3e57071253 100644
+--- a/pkgs/by-name/sp/spdk/package.nix
++++ b/pkgs/by-name/sp/spdk/package.nix
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    python3.pkgs.configshell
++    python3.pkgs.configshell-fb
+   ];
+ 
+   postPatch = ''
 diff --git a/pkgs/by-name/ta/targetcli-fb/package.nix b/pkgs/by-name/ta/targetcli-fb/package.nix
-new file mode 100644
-index 000000000000..dd169518ef0e
---- /dev/null
+index dd169518ef0e..a8db141a5e64 100644
+--- a/pkgs/by-name/ta/targetcli-fb/package.nix
 +++ b/pkgs/by-name/ta/targetcli-fb/package.nix
-@@ -0,0 +1,58 @@
+@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
+   buildInputs = [ glib ];
+ 
+   dependencies = with python3Packages; [
+-    configshell
++    configshell-fb
+     rtslib-fb
+     pygobject3
+   ];
+diff --git a/pkgs/development/python-modules/configshell-fb/default.nix b/pkgs/development/python-modules/configshell-fb/default.nix
+new file mode 100644
+index 000000000000..6fb61a2831db
+--- /dev/null
++++ b/pkgs/development/python-modules/configshell-fb/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
-+  python3Packages,
 +  fetchFromGitHub,
-+  nixosTests,
-+  wrapGAppsNoGuiHook,
-+  gobject-introspection,
-+  glib,
++  buildPythonPackage,
++  pythonOlder,
++  hatchling,
++  hatch-vcs,
++  pyparsing,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "targetcli-fb";
-+  version = "3.0.1";
++buildPythonPackage rec {
++  pname = "configshell-fb";
++  version = "2.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "open-iscsi";
-+    repo = "targetcli-fb";
++    repo = "configshell-fb";
 +    tag = "v${version}";
-+    hash = "sha256-jRujBgUdeJY8ekVBDscitajDhYohlx/BS4wn+jFkZSg=";
++    hash = "sha256-lP3WT9ASEj6WiCrurSU/e9FhIaeoQW/n9hi1XZMnV4Q=";
 +  };
 +
-+  build-system = with python3Packages; [
-+    hatch-vcs
++  build-system = [
 +    hatchling
++    hatch-vcs
 +  ];
 +
-+  nativeBuildInputs = [
-+    wrapGAppsNoGuiHook
-+    gobject-introspection
-+  ];
-+  buildInputs = [ glib ];
-+
-+  dependencies = with python3Packages; [
-+    configshell
-+    rtslib-fb
-+    pygobject3
++  dependencies = [
++    pyparsing
 +  ];
 +
-+  postInstall = ''
-+    install -D targetcli.8 -t $out/share/man/man8/
-+    install -D targetclid.8 -t $out/share/man/man8/
-+  '';
++  # Module has no tests
++  doCheck = false;
 +
-+  passthru.tests = {
-+    inherit (nixosTests) iscsi-root;
-+  };
++  pythonImportsCheck = [ "configshell" ];
 +
 +  meta = {
-+    description = "Command shell for managing the Linux LIO kernel target";
-+    homepage = "https://github.com/open-iscsi/targetcli-fb";
-+    changelog = "https://github.com/open-iscsi/targetcli-fb/releases/tag/v${version}";
++    description = "Python library for building configuration shells";
++    homepage = "https://github.com/open-iscsi/configshell-fb";
++    changelog = "https://github.com/open-iscsi/configshell-fb/releases/tag/v${version}";
 +    license = lib.licenses.asl20;
 +    maintainers = [ ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "targetcli";
 +  };
 +}
-diff --git a/pkgs/by-name/ta/targetcli/package.nix b/pkgs/by-name/ta/targetcli/package.nix
+diff --git a/pkgs/development/python-modules/configshell/default.nix b/pkgs/development/python-modules/configshell/default.nix
 deleted file mode 100644
-index d34ab31b9d3a..000000000000
---- a/pkgs/by-name/ta/targetcli/package.nix
+index df0a5aa19170..000000000000
+--- a/pkgs/development/python-modules/configshell/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
--  python3Packages,
 -  fetchFromGitHub,
--  nixosTests,
--  wrapGAppsNoGuiHook,
--  gobject-introspection,
--  glib,
+-  buildPythonPackage,
+-  pythonOlder,
+-  hatchling,
+-  hatch-vcs,
+-  pyparsing,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "targetcli";
--  version = "3.0.1";
+-buildPythonPackage rec {
+-  pname = "configshell";
+-  version = "2.0.0";
 -  pyproject = true;
+-
+-  disabled = pythonOlder "3.9";
 -
 -  src = fetchFromGitHub {
 -    owner = "open-iscsi";
--    repo = "targetcli-fb";
+-    repo = "${pname}-fb";
 -    tag = "v${version}";
--    hash = "sha256-jRujBgUdeJY8ekVBDscitajDhYohlx/BS4wn+jFkZSg=";
+-    hash = "sha256-lP3WT9ASEj6WiCrurSU/e9FhIaeoQW/n9hi1XZMnV4Q=";
 -  };
 -
--  build-system = with python3Packages; [
--    hatch-vcs
+-  build-system = [
 -    hatchling
+-    hatch-vcs
 -  ];
 -
--  nativeBuildInputs = [
--    wrapGAppsNoGuiHook
--    gobject-introspection
--  ];
--  buildInputs = [ glib ];
--
--  dependencies = with python3Packages; [
--    configshell
--    rtslib-fb
--    pygobject3
+-  dependencies = [
+-    pyparsing
 -  ];
 -
--  postInstall = ''
--    install -D targetcli.8 -t $out/share/man/man8/
--    install -D targetclid.8 -t $out/share/man/man8/
--  '';
+-  # Module has no tests
+-  doCheck = false;
 -
--  passthru.tests = {
--    inherit (nixosTests) iscsi-root;
--  };
+-  pythonImportsCheck = [ "configshell" ];
 -
--  meta = {
--    description = "Command shell for managing the Linux LIO kernel target";
--    homepage = "https://github.com/open-iscsi/targetcli-fb";
--    changelog = "https://github.com/open-iscsi/targetcli-fb/releases/tag/v${version}";
--    license = lib.licenses.asl20;
+-  meta = with lib; {
+-    description = "Python library for building configuration shells";
+-    homepage = "https://github.com/open-iscsi/configshell-fb";
+-    license = licenses.asl20;
 -    maintainers = [ ];
--    platforms = lib.platforms.linux;
--    mainProgram = "targetcli";
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e9aab7b7b809..601b40ab9992 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1473,6 +1473,7 @@ mapAliases {
-   taskwarrior = lib.warnOnInstantiate "taskwarrior was replaced by taskwarrior3, which requires manual transition from taskwarrior 2.6, read upstream's docs: https://taskwarrior.org/docs/upgrade-3/" taskwarrior2;
-   taplo-cli = taplo; # Added 2022-07-30
-   taplo-lsp = taplo; # Added 2022-07-30
-+  targetcli = targetcli-fb; # Added 2025-03-14
-   taro = taproot-assets; # Added 2023-07-04
-   tbb_2021_5 = throw "tbb_2021_5 has been removed from nixpkgs, as it broke with GCC 14";
-   tcl-fcgi = tclPackages.tcl-fcgi; # Added 2024-10-02
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 1bb761ce2f3d..c7f689980f04 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -135,6 +135,7 @@ mapAliases ({
+   command_runner = command-runner; # added 2024-03-06
+   CommonMark = commonmark; # added 2023-02-1
+   ConfigArgParse = configargparse; # added 2021-03-18
++  configshell = configshell-fb; # added 2025-03-14
+   coronavirus = throw "coronavirus was removed, because the source is not providing the data anymore."; # added 2023-05-04
+   covCore = throw "covCore was renamed to cov-core and subsequently removed since it has ben unmaintained since 2014"; # added 2024-05-20
+   cov-core = throw "cov-core has been removed, it was archived and unmaintained since 2014"; # added 2024-05-21
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 01cbe3947a26..4f1e323d1deb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2650,7 +2650,7 @@ self: super: with self; {
+ 
+   configparser = callPackage ../development/python-modules/configparser { };
+ 
+-  configshell = callPackage ../development/python-modules/configshell { };
++  configshell-fb = callPackage ../development/python-modules/configshell-fb { };
+ 
+   configupdater = callPackage ../development/python-modules/configupdater { };
+ 

@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/tests/akkoma:_re=E2=80=90write_end?= =?utf-8?q?=E2=80=90to=E2=80=90end_test?=
-Date: Fri, 14 Mar 2025 15:18:42 +0000
-Message-ID: <388766.c2725011083@nixpkgs.nixlore.dev>
-In-Reply-To: <388766@nixpkgs.nixlore.dev>
-References: <388766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnu-efi: 3.0.18 -> 4.0.0, adopt, modernise; gnu-efi_3: init at 3.0.19
+Date: Fri, 14 Mar 2025 15:41:43 +0000
+Message-ID: <388761.r2685964354@nixpkgs.nixlore.dev>
+In-Reply-To: <388761@nixpkgs.nixlore.dev>
+References: <388761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388766#issuecomment-2725011083
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761#pullrequestreview-2685964354
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please migrate this to `runTest` per #389675.
+Approved.
+
+These packages are already broken on master and can be ignored.
+```
+htcondor
+lanzaboote-tool
+python313Packages.guestfs
+```
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

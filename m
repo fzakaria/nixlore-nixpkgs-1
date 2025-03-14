@@ -1,53 +1,121 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] home-assistant: 2025.3.2 -> 2025.3.3
-Date: Fri, 14 Mar 2025 12:33:15 +0000
-Message-ID: <389799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python312Packages.pysuez: drop
+Date: Fri, 14 Mar 2025 12:33:16 +0000
+Message-ID: <389799.patch.8a631f2aa31d@nixpkgs.nixlore.dev>
+In-Reply-To: <389799@nixpkgs.nixlore.dev>
+References: <389799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389799/commits/8a631f2aa31d2fc02bdced2a3f492df2c8313b09
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    https://github.com/dermotduffy/advanced-camera-card/releases/tag/v7.3.5
-    https://github.com/sanjoyg/dirigera_platform/compare/2.6.6...2.6.8
-    https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.223/CHANGELOG.md
-    https://github.com/home-assistant/core/releases/tag/2025.3.3
-    https://github.com/XKNX/xknxproject/releases/tag/3.8.2
-    https://github.com/Cereal2nd/velbus-aio/releases/tag/2025.3.1
-    https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v0.9.13
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Duplicate of pysuezv2.
 ---
+ .../python-modules/pysuez/default.nix         | 41 -------------------
+ .../home-assistant/component-packages.nix     |  2 +-
+ .../update-component-packages.py              |  1 -
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 5 files changed, 2 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pysuez/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389799
-base-commit: c6b19dfaa13f29cb448f8bef94ad51ee6379f388
+diff --git a/pkgs/development/python-modules/pysuez/default.nix b/pkgs/development/python-modules/pysuez/default.nix
+deleted file mode 100644
+index b4ffa898f9e4..000000000000
+--- a/pkgs/development/python-modules/pysuez/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  hatchling,
+-  aiohttp,
+-  pythonOlder,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pysuez";
+-  version = "2.0.3";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "jb101010-2";
+-    repo = "pySuez";
+-    tag = version;
+-    hash = "sha256-D/XsJL393fDIKMB1Wyzods5hLsdU3Qgq8T5aTJ3SLrM=";
+-  };
+-
+-  build-system = [ hatchling ];
+-
+-  dependencies = [ aiohttp ];
+-
+-  # Module has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pysuez" ];
+-
+-  meta = with lib; {
+-    description = "Module to get water consumption data from Suez";
+-    mainProgram = "pysuez";
+-    homepage = "https://github.com/jb101010-2/pySuez";
+-    changelog = "https://github.com/jb101010-2/pySuez/releases/tag/${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 3d52e828800d..93c296802c14 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -5427,7 +5427,7 @@
+       ];
+     "suez_water" =
+       ps: with ps; [
+-        pysuez
++        pysuezv2
+       ];
+     "sun" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
+index 747880254965..a6433c9b96b4 100755
+--- a/pkgs/servers/home-assistant/update-component-packages.py
++++ b/pkgs/servers/home-assistant/update-component-packages.py
+@@ -45,7 +45,6 @@ PKG_PREFERENCES = {
+     "numpy": "numpy",
+     "ollama-hass": "ollama",
+     "paho-mqtt": "paho-mqtt",
+-    "pysuezV2": "pysuez",
+     "sentry-sdk": "sentry-sdk",
+     "slackclient": "slack-sdk",
+     "SQLAlchemy": "sqlalchemy",
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index ccf71248b1fc..ae5fdce752b2 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -563,6 +563,7 @@ mapAliases ({
+   pysparse = throw "pysparse has been abandoned upstream."; # added 2023-02-28
+   pyspotify = throw "pyspotify has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
+   PyStemmer = pystemmer; # added 2023-02-19
++  pysuez = pysuezv2; # added 2025-03-14
+   pytado = python-tado; # added 2024-12-02
+   pytest_6 = pytest; # added 2022-02-10
+   pytestcov = pytest-cov; # added 2021-01-04
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 53242b64023c..3772f9bda112 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11021,8 +11021,6 @@ self: super: with self; {
+ 
+   pysubs2 = callPackage ../development/python-modules/pysubs2 { };
+ 
+-  pysuez = callPackage ../development/python-modules/pysuez { };
+-
+   pysuezv2 = callPackage ../development/python-modules/pysuezv2 { };
+ 
+   pysqlitecipher = callPackage ../development/python-modules/pysqlitecipher { };

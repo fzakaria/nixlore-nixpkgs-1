@@ -1,17 +1,17 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copilot-language-server: refactor to use GitHub release
-Date: Fri, 14 Mar 2025 19:43:18 +0000
-Message-ID: <388201.c2725603360@nixpkgs.nixlore.dev>
-In-Reply-To: <388201@nixpkgs.nixlore.dev>
-References: <388201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.39.0 -> 5.46.0
+Date: Fri, 14 Mar 2025 19:46:57 +0000
+Message-ID: <388179.c2725608856@nixpkgs.nixlore.dev>
+In-Reply-To: <388179@nixpkgs.nixlore.dev>
+References: <388179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388201#issuecomment-2725603360
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388179#issuecomment-2725608856
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol how could I view what/where the conflict is?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Nevermind, I guess this is due to the recent auto-update.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2300

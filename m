@@ -1,88 +1,56 @@
-From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
+From: "ZeroCool2u" <ZeroCool2u@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-luminous: init at 0.1.8
-Date: Fri, 14 Mar 2025 20:37:14 +0000
-Message-ID: <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
-In-Reply-To: <389933@nixpkgs.nixlore.dev>
-References: <389933@nixpkgs.nixlore.dev>
+Subject: Package request: functions-framework-python
+Date: Fri, 14 Mar 2025 20:38:58 +0000
+Message-ID: <389934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933/commits/eebe42d6ba0b098315ff255b8be79d1baafc77a7
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389934
+X-GitHub-Login: ZeroCool2u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../xdg-desktop-portal-luminous/package.nix   | 63 +++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
+### Describe the package
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
-new file mode 100644
-index 000000000000..94555e6178e4
---- /dev/null
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  meson,
-+  ninja,
-+  rustc,
-+  cargo,
-+  rustPlatform,
-+  xdg-desktop-portal,
-+  slurp,
-+  cairo,
-+  pango,
-+  libxkbcommon,
-+  glib,
-+  pipewire,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xdg-desktop-portal-luminous";
-+  version = "0.1.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "waycrate";
-+    repo = "xdg-desktop-portal-luminous";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7i6+arKWubziDmy07FocDDiJdOWAszhO7yOOI1iPfds=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-fatlvc+MoAJZGW/5alnDu1PQyK6mnE0aNQAhrMg7Hio=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    meson
-+    ninja
-+    rustc
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    xdg-desktop-portal
-+    slurp
-+    cairo
-+    pango
-+    glib
-+    pipewire
-+    libxkbcommon
-+  ];
-+
-+  meta = {
-+    description = "xdg-desktop-portal backend for wlroots based compositors, providing screenshot and screencast";
-+    homepage = "https://github.com/waycrate/xdg-desktop-portal-luminous";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ Rishik-Y ];
-+  };
-+})
+For creating a Project IDX community template to support Google Cloud Run Functions we need the functions-framework-python package to be available in NixOS.
+
+### Upstream homepage
+
+https://github.com/GoogleCloudPlatform/functions-framework-python
+
+### Source URL
+
+https://github.com/GoogleCloudPlatform/functions-framework-python
+
+### License
+
+ Apache-2.0 license
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/389934

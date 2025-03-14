@@ -1,15 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lovely-injector: 0.6.0 -> 0.7.1
-Date: Fri, 14 Mar 2025 13:20:32 +0000
-Message-ID: <385875.merged.1741958432@nixpkgs.nixlore.dev>
-In-Reply-To: <385875@nixpkgs.nixlore.dev>
-References: <385875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 11.41.0 -> 11.45.1
+Date: Fri, 14 Mar 2025 14:58:55 +0000
+Message-ID: <385911.r2685845065@nixpkgs.nixlore.dev>
+In-Reply-To: <385911@nixpkgs.nixlore.dev>
+References: <385911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385875
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385911#pullrequestreview-2685845065
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a69c6c100c90bd052ae0b7159a85bf043b0a395.
+Approved.
+
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

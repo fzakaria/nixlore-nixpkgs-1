@@ -1,13 +1,13 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresql: fix cross for FreeBSD
-Date: Fri, 14 Mar 2025 04:00:04 +0000
-Message-ID: <387727.rc1994676777@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 07:43:03 +0000
+Message-ID: <387727.rc1995027033@nixpkgs.nixlore.dev>
 In-Reply-To: <387727.rc1986305863@nixpkgs.nixlore.dev>
 References: <387727@nixpkgs.nixlore.dev> <387727.rc1986305863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387727#discussion_r1994676777
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387727#discussion_r1995027033
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              "LDFLAGS_EX_BE=-Wl,--export-dynamic"
 > +            ]
 
-The symbol seems to be present in postgresql 13-15, but not 16 or 17.
+Interesting. i will try to reproduce your results later / on the weekend.
+
+What could also help for a practical test is to load some extensions (`CREATE EXTENSION` should be enough, I think) on the `postgres` variants compiled with this flag and without. This should try to load those symbols - and if some are not present in the postgres binary, it should fail.

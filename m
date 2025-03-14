@@ -1,29 +1,27 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix build with webUISupport
-Date: Fri, 14 Mar 2025 14:44:14 +0000
-Message-ID: <389807.rc1995711870@nixpkgs.nixlore.dev>
-In-Reply-To: <389807.patch.0fbd4c4b778d@nixpkgs.nixlore.dev>
-References: <389807@nixpkgs.nixlore.dev> <389807.patch.0fbd4c4b778d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vscode-extensions-update: init
+Date: Fri, 14 Mar 2025 14:44:24 +0000
+Message-ID: <389585.rc1995712127@nixpkgs.nixlore.dev>
+In-Reply-To: <389585.patch.7267da65b7ae@nixpkgs.nixlore.dev>
+References: <389585@nixpkgs.nixlore.dev> <389585.patch.7267da65b7ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389807#discussion_r1995711870
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389585#discussion_r1995712127
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -193,7 +197,7 @@ rustPlatform.buildRustPackage {
->    preBuild = lib.optionalString webUISupport ''
->      mkdir -p .emscriptencache
->      export EM_CACHE=$(pwd)/.emscriptencache
-> -    bash ./script/build-wasm --debug
-> +    cargo run --package xtask -- build-wasm
+> diff --git a/pkgs/by-name/vs/vscode-extensions-update/package.nix b/pkgs/by-name/vs/vscode-extensions-update/package.nix
+> @@ -0,0 +1,16 @@
+> [...]
+> +    text = builtins.readFile ./vscode_extensions_update.py;
+> +    executable = true;
+> +    destination = "/bin/vscode-extensions-update";
+> +    passthru.vscode-extensions-update-script = callPackage ./vscode-extensions-update-script.nix {
+> +      vscode-extensions-update = self;
+> +    };
+> +  };
+> +in
 
-I failed to mention it in the earlier issue but it looks like the new xtask script of build-wasm still supports the `--debug` flag (the comment above this `preBuild` mentions that it is useful).
-
-https://github.com/tree-sitter/tree-sitter/blob/17471bdfcca5da6c68d519a4cc070d3db4d2c580/xtask/src/main.rs/#L74-L77
-
-```suggestion
-    cargo run --package xtask -- build-wasm --debug
-```
+Why the let ... in clause ?

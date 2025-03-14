@@ -1,25 +1,21 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Fix FreeBSD native stdenv again
-Date: Fri, 14 Mar 2025 19:31:00 +0000
-Message-ID: <389733.rc1996162198@nixpkgs.nixlore.dev>
-In-Reply-To: <389733.rc1996156905@nixpkgs.nixlore.dev>
-References: <389733@nixpkgs.nixlore.dev> <389733.rc1996156905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alvr: 20.12.1 -> 20.13.0
+Date: Fri, 14 Mar 2025 19:31:45 +0000
+Message-ID: <389564.r2686625962@nixpkgs.nixlore.dev>
+In-Reply-To: <389564@nixpkgs.nixlore.dev>
+References: <389564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389733#discussion_r1996162198
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389564#pullrequestreview-2686625962
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-> @@ -59,6 +59,13 @@ autoPatchelf() {
->      concatTo patchelfFlagsArray patchelfFlags
->      concatTo autoPatchelfFlagsArray autoPatchelfFlags
->  
-> +    # shellcheck disable=SC2195
-> +    case "@hostPlatform@" in
-> +        *freebsd*|*openbsd*)
-> +            autoPatchelfFlagsArray+=( --keep-libc )
+Approved.
 
-The libc rpath can be stripped out on Linux because ld.so is hardcoded to check within its derivation for libraries, but on platforms with libcMinimal as an input to libc, this won't work because ld.so is in a different derivation than libc and friends. I'll add this as an inline comment.
+Works fine for me!
+
+(this valve basketball thing like that thing you got in arcades is fun btw :3)
+
+Reviewed-by: LuNeder <LuNeder@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-container-registry: fix s3 test
-Date: Fri, 14 Mar 2025 13:15:43 +0000
-Message-ID: <389808.c2724662917@nixpkgs.nixlore.dev>
-In-Reply-To: <389808@nixpkgs.nixlore.dev>
-References: <389808@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustdesk{,-flutter}
+Date: Fri, 14 Mar 2025 13:16:19 +0000
+Message-ID: <389638.c2724664826@nixpkgs.nixlore.dev>
+In-Reply-To: <389638@nixpkgs.nixlore.dev>
+References: <389638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389808#issuecomment-2724662917
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389638#issuecomment-2724664826
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, also thought about doing that as a follow-up. Thanks for the fix!
+1613e88dab8b5db3963d565da9c0e3542da22077 ("rustPlatform.{importCargoLock,fetchCargoVendor}: remove broken symlinks before copying tree") is the first bad commit (for `nix-build -A rustdesk`).

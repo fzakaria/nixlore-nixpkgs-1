@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doppler: 3.72.0 -> 3.73.0
-Date: Fri, 14 Mar 2025 20:55:16 +0000
-Message-ID: <389937.patch.80f846c2bb3b@nixpkgs.nixlore.dev>
-In-Reply-To: <389937@nixpkgs.nixlore.dev>
-References: <389937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] postgresqlTestHook: shutdown on failure
+Date: Fri, 14 Mar 2025 20:58:11 +0000
+Message-ID: <389938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389937/commits/80f846c2bb3b6a8471d1064245231d59edcf7499
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389938
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doppler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+~~This improves postgresqlTestHook in two aspects:~~
+- ~~One is, that postgresql doesn't need to be added manually to every
+nativeCheckInputs list anymore.~~
+- ~~The other is, that all those tests now run with a specially pinned
+PostgreSQL version, which can be updated independently via staging.~~
 
-diff --git a/pkgs/by-name/do/doppler/package.nix b/pkgs/by-name/do/doppler/package.nix
-index aaac1d4d40a5..c1e5796fb5d0 100644
---- a/pkgs/by-name/do/doppler/package.nix
-+++ b/pkgs/by-name/do/doppler/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "doppler";
--  version = "3.72.0";
-+  version = "3.73.0";
- 
-   src = fetchFromGitHub {
-     owner = "dopplerhq";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-cwH1j/acp5j90P6drKefunGFSrPTjBkbqXNNE44E63I=";
-+    hash = "sha256-CHPaY8Z8ov+loIViQceD4ZW26MtXN1hpkY00p3Yy1n4=";
-   };
- 
--  vendorHash = "sha256-K98cb1AF82jXm5soILO3MQy2LwOGREt8OwGySK299hA=";
-+  vendorHash = "sha256-w3P/VbQrOJ9BMVw2thX/nU4loi4x8Nn/R2AJV5LzZBY=";
- 
-   ldflags = [
-     "-s -w"
+~~This allows us to ship updates to PostgreSQL faster by going to master
+directly. In the normal case, the latest version and the test version
+evaluate to the exact same derivation, so no duplicate builds. Only
+while a minor update for the test version is going through staging, the
+two versions differ temporarily.~~
+
+Change of plans: Only some small improvements to `postgresqlTestHook` left.
+
+## Things done
+
+Hopefully the number of rebuilds is low enough for master :thinking: 
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389938
+base-commit: 0deef54a2dc4917dc019eb61501045663a4c972a

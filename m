@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/apparmor: fix test baseline
-Date: Fri, 14 Mar 2025 16:45:11 +0000
-Message-ID: <389866.merged.1741970711@nixpkgs.nixlore.dev>
-In-Reply-To: <389866@nixpkgs.nixlore.dev>
-References: <389866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-repart: add support for repeating settings
+Date: Fri, 14 Mar 2025 16:46:06 +0000
+Message-ID: <389826.c2725222967@nixpkgs.nixlore.dev>
+In-Reply-To: <389826@nixpkgs.nixlore.dev>
+References: <389826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389866
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389826#issuecomment-2725222967
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b58b2bb0fccc75be5ad063849df0526425b3eba.
+Agreed. would be nice to rename the commits and the PR

@@ -1,68 +1,30 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-03-14
-Date: Fri, 14 Mar 2025 15:06:34 +0000
-Message-ID: <389835.c2724980426@nixpkgs.nixlore.dev>
-In-Reply-To: <389835@nixpkgs.nixlore.dev>
-References: <389835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkoma: 3.15.1 -> 3.15.2
+Date: Fri, 14 Mar 2025 15:07:47 +0000
+Message-ID: <389721.r2685869614@nixpkgs.nixlore.dev>
+In-Reply-To: <389721@nixpkgs.nixlore.dev>
+References: <389721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389835#issuecomment-2724980426
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389721#pullrequestreview-2685869614
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 389835`
+Command: `nixpkgs-review pr 389721`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- vimPlugins.nvim-treesitter-parsers.ocamllex
+- akkoma
 
-  :white_check_mark: 39 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.lspecho-nvim
-- vimPlugins.nvim-treesitter-parsers.asm
-- vimPlugins.nvim-treesitter-parsers.blade
-- vimPlugins.nvim-treesitter-parsers.cmake
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.gitcommit
-- vimPlugins.nvim-treesitter-parsers.ini
-- vimPlugins.nvim-treesitter-parsers.jinja
-- vimPlugins.nvim-treesitter-parsers.jinja_inline
-- vimPlugins.nvim-treesitter-parsers.liquid
-- vimPlugins.nvim-treesitter-parsers.meson
-- vimPlugins.nvim-treesitter-parsers.nix
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocaml
-- vimPlugins.nvim-treesitter-parsers.ocaml_interface
-- vimPlugins.nvim-treesitter-parsers.roc
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.swift
-- vimPlugins.nvim-treesitter-parsers.tact
-- vimPlugins.nvim-treesitter-parsers.tera
-- vimPlugins.nvim-treesitter-parsers.tiger
-- vimPlugins.nvim-treesitter-parsers.typoscript
-- vimPlugins.nvim-treesitter-parsers.v
-- vimPlugins.nvim-treesitter-parsers.vhdl
-- vimPlugins.nvim-treesitter-parsers.ziggy
-- vimPlugins.nvim-treesitter-parsers.ziggy_schema
-- vimPlugins.syntax-tree-surfer
-- vimPlugins.telescope-fzf-native-nvim
-- vimPluginsUpdater
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

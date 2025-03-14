@@ -1,19 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.openssh: Added SFTP testcase
-Date: Fri, 14 Mar 2025 21:25:45 +0000
-Message-ID: <389118.r2686877151@nixpkgs.nixlore.dev>
-In-Reply-To: <389118@nixpkgs.nixlore.dev>
-References: <389118@nixpkgs.nixlore.dev>
+Subject: Re: systemd-repart: documentation is incorrect about upstream options
+Date: Fri, 14 Mar 2025 22:19:21 +0000
+Message-ID: <389478.closed.1741990761@nixpkgs.nixlore.dev>
+In-Reply-To: <389478@nixpkgs.nixlore.dev>
+References: <389478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389118#pullrequestreview-2686877151
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389478
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Other than the nit I mentioned, LGTM. Thanks.
-
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+Closed.

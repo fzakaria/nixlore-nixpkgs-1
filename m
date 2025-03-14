@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] gitlab-container-registry: fix s3 test
-Date: Fri, 14 Mar 2025 22:28:45 +0000
-Message-ID: <389961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-container-registry: fix s3 test
+Date: Fri, 14 Mar 2025 22:28:46 +0000
+Message-ID: <389961.patch.2d46e1124381@nixpkgs.nixlore.dev>
+In-Reply-To: <389961@nixpkgs.nixlore.dev>
+References: <389961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389961/commits/2d46e11243816a3874dd13a3f3ae4a43fac51dde
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #389808.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e6f237292ec7ea0be08311c093f2563a951f4e21)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/389961
-base-commit: 38ced27f460f9f93235d6563a47cf476576772b8
+ pkgs/by-name/gi/gitlab-container-registry/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+index 4447e6c614ea..6f5a57e2f700 100644
+--- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
++++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+@@ -20,12 +20,11 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-I/umXgVm9a+0Ay3ARuaa4Dua4Zhc5p2TONHvhCt3Qtk=";
+ 
+-  postPatch = ''
+-    substituteInPlace health/checks/checks_test.go \
+-      --replace-fail \
+-        'func TestHTTPChecker(t *testing.T) {' \
+-        'func TestHTTPChecker(t *testing.T) { t.Skip("Test requires network connection")'
+-  '';
++  checkFlags = [
++    # TestHTTPChecker requires internet
++    # TestS3DriverPathStyle requires s3 credentials/urls
++    "-skip TestHTTPChecker|TestS3DriverPathStyle"
++  ];
+ 
+   meta = with lib; {
+     description = "GitLab Docker toolset to pack, ship, store, and deliver content";

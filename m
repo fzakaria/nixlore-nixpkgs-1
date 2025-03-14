@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyfa: 2.61.3 -> 2.62.1
-Date: Fri, 14 Mar 2025 14:34:38 +0000
-Message-ID: <389843.patch.9bbd3e639cde@nixpkgs.nixlore.dev>
-In-Reply-To: <389843@nixpkgs.nixlore.dev>
-References: <389843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] akkoma-*: migrate to pkgs/by-name
+Date: Fri, 14 Mar 2025 14:35:12 +0000
+Message-ID: <389844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389843/commits/9bbd3e639cde2a2341d11cbf0073ce9a43577e3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389844
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyfa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Move Akkoma and related packages to top‐level and migrate them to `pkgs/by-name`:
+  - `akkoma`,
+  - `akkoma-frontends.admin-fe` → `akkoma-admin-fe`,
+  - `akkoma-frontends.akkoma-fe` → `akkoma-fe`, and
+  - `akkoma-emoji.blobs_gg` → `blobs_gg`,
+- update Akkoma NixOS module accordingly,
+- provide changelog for `akkoma`,
+- remove unnecessary Node.js version pin for `akkoma-admin-fe`,
+- change version to conventional format for `akkoma-admin-fe`, and
+- provide package aliases.
 
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index 16a5d2ace96d..d4636c5b1b9b 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -10,7 +10,7 @@
-   copyDesktopItems,
- }:
- let
--  version = "2.61.3";
-+  version = "2.62.1";
- in
- python3Packages.buildPythonApplication rec {
-   inherit version;
-@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "pyfa-org";
-     repo = "Pyfa";
-     tag = "v${version}";
--    hash = "sha256-i8NcRTn817gqwQP6j0RPUJkq09eTI4nfe3EVqYnWRpo=";
-+    hash = "sha256-yNMqP4YsfwTrf92wizstBXiTbhxAwIFoml4CUecqjbo=";
-   };
- 
-   desktopItems = [
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389844
+base-commit: 016634002b87a2acd1da691e7e7cdec239d8c3b6

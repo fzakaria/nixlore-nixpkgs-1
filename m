@@ -1,80 +1,51 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freebsd.geom: split outputs; link gpart manpage
-Date: Fri, 14 Mar 2025 00:42:56 +0000
-Message-ID: <389696.patch.9543cc5eccc0@nixpkgs.nixlore.dev>
-In-Reply-To: <389696@nixpkgs.nixlore.dev>
-References: <389696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nextcloud: update
+Date: Fri, 14 Mar 2025 00:44:12 +0000
+Message-ID: <389697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389696/commits/9543cc5eccc04ec6f6f863600a913b4b83d9d639
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389697
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/freebsd/pkgs/geom.nix    | 18 ++++++++++++++++++
- pkgs/os-specific/bsd/freebsd/pkgs/libgeom.nix |  7 +++++++
- 2 files changed, 25 insertions(+)
+## Things done
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/geom.nix b/pkgs/os-specific/bsd/freebsd/pkgs/geom.nix
-index 552d2e420120..3eb46ee32217 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/geom.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/geom.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   mkDerivation,
-   libgeom,
-   libufs,
-@@ -18,6 +19,12 @@ let
-       "sys/opencrypto"
-     ];
- 
-+    outputs = [
-+      "out"
-+      "man"
-+      "debug"
-+    ];
-+
-     # libgeom needs sbuf and bsdxml but linker doesn't know that
-     buildInputs = [
-       libgeom
-@@ -37,8 +44,19 @@ mkDerivation {
-     "lib/Makefile.inc"
-     "lib/geom"
-   ];
-+  outputs = [
-+    "out"
-+    "man"
-+    "debug"
-+  ];
- 
-   GEOM_CLASS_DIR = "${libs}/lib";
- 
-+  # link in man pages from libs
-+  postInstall = ''
-+    mkdir -p $man/share/man/man8
-+    ln -s ${lib.getMan libs}/share/man/man8/*.8* $man/share/man/man8/
-+  '';
-+
-   buildInputs = [ libgeom ];
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libgeom.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libgeom.nix
-index 295d9d75c537..8a904453288a 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/libgeom.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/libgeom.nix
-@@ -5,6 +5,13 @@
- }:
- mkDerivation {
-   path = "lib/libgeom";
-+
-+  outputs = [
-+    "out"
-+    "man"
-+    "debug"
-+  ];
-+
-   buildInputs = [
-     libbsdxml
-     libsbuf
+- **nextcloud29: 29.0.12 -> 29.0.13**
+- **nextcloud30: 30.0.6 -> 30.0.7**
+- **nextcloud31: 31.0.0 -> 31.0.1**
+
+cc @Ma27
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389697
+base-commit: e867100280e4619379b8be6a70ec16ce98af9ea5

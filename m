@@ -1,17 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cosmic-settings: 1.0.0-alpha.1 -> 1.0.0-alpha.6
-Date: Fri, 14 Mar 2025 16:02:09 +0000
-Message-ID: <386420.r2686028021@nixpkgs.nixlore.dev>
-In-Reply-To: <386420@nixpkgs.nixlore.dev>
-References: <386420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/incus: add AppArmor rules
+Date: Fri, 14 Mar 2025 16:02:13 +0000
+Message-ID: <386060.c2725120027@nixpkgs.nixlore.dev>
+In-Reply-To: <386060@nixpkgs.nixlore.dev>
+References: <386060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386420#pullrequestreview-2686028021
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060#issuecomment-2725120027
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
+Seems to work fine when testing on unstable, I can spin up containers without an issue! I was hoping to implement this fix early on my production system, but sounds like I will have to wait for 25.05.

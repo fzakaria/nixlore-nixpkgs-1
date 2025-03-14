@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yetris: init at 2.1.0
-Date: Thu, 13 Mar 2025 22:27:32 +0000
-Message-ID: <388319.merged.1741904852@nixpkgs.nixlore.dev>
-In-Reply-To: <388319@nixpkgs.nixlore.dev>
-References: <388319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
+Date: Fri, 14 Mar 2025 00:37:44 +0000
+Message-ID: <388067.c2723017502@nixpkgs.nixlore.dev>
+In-Reply-To: <388067@nixpkgs.nixlore.dev>
+References: <388067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388319
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#issuecomment-2723017502
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83849a05975756c1394c11faac019960a2225056.
+@SuperSandro2000 , I made a patch that makes a patch that puts makes it use the right paths: https://github.com/beardhatcode/nixpkgs/commit/3d0d4473ae83b0bbc68df5b1813849ebc4b34b83
+
+In essence, I manually patch lib/Settings/SystemConfig.php with patch, to get the paths from the nix store. 
+
+https://github.com/beardhatcode/nixpkgs/blob/3d0d4473ae83b0bbc68df5b1813849ebc4b34b83/pkgs/servers/nextcloud/packages/apps/memories.nix#L68-L93
+
+With that it works for me I can now watch my videos transcoded to 480p (anything more is too slow because I do not have a GPU).
+
+The patch can likely go into `patches` but I did no t have time to fix that now

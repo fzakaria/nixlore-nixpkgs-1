@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libadwaita-without-adwaita
-Date: Thu, 30 Jan 2025 09:28:26 +0000
-Message-ID: <270458.c2623958898@nixpkgs.nixlore.dev>
-In-Reply-To: <270458@nixpkgs.nixlore.dev>
-References: <270458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lanzaboote-tool: fix mainProgram
+Date: Fri, 14 Mar 2025 15:47:31 +0000
+Message-ID: <270461.r2685981493@nixpkgs.nixlore.dev>
+In-Reply-To: <270461@nixpkgs.nixlore.dev>
+References: <270461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270458#issuecomment-2623958898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270461#pullrequestreview-2685981493
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's something custom for your personal config and not for nixpkgs.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

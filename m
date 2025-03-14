@@ -1,27 +1,26 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Fri, 14 Mar 2025 14:07:31 +0000
-Message-ID: <380691.rc1995649280@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.r2685663052@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.r2685663052@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 14:08:56 +0000
+Message-ID: <380691.c2724814922@nixpkgs.nixlore.dev>
+In-Reply-To: <380691@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r1995649280
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-2724814922
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-> @@ -1,181 +1,238 @@
-> [...]
-> +
-> +    info: VimEntryInfo
-> +    fetched: GHRepository
-> +    nurl_result: nurl.NurlResult
-> +
-> +    @t.override
-> +    def minify(self) -> VimMiniEntry:
-> +        assert self.fetched.commit is not None, "This plugin was not prefetched!"
+@PerchunPak if I'm not mistaken, the current updater works just fine.
+Am I wrong on this?
 
-Should this assertion message say _which_ plugin wasn't prefetched?
+If not, then this PR is a proposal to make the updater "better".
+Can you please describe the precise benefits of your solution? Speed? UX? others?
+
+Also, if it is currently incapable of updating tree-sitter grammars, it would put us in a weird state where the previous workflow is hindered. This is not desirable.
+
+I don't want to diminish your work. I am in favor of improving our current solution.
+However, if this change does not clearly and explicitly win over the status quo, it should be delayed or improved until it is.
+
+Please, consider this post as a demand for clarification, not a refusal.

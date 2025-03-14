@@ -1,15 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debos: init at 1.1.5
-Date: Fri, 14 Mar 2025 13:40:49 +0000
-Message-ID: <376345.c2724745395@nixpkgs.nixlore.dev>
-In-Reply-To: <376345@nixpkgs.nixlore.dev>
-References: <376345@nixpkgs.nixlore.dev>
+Subject: Re: gnome-control-center: takges ages to start up
+Date: Fri, 14 Mar 2025 14:00:07 +0000
+Message-ID: <376316.c2724793447@nixpkgs.nixlore.dev>
+In-Reply-To: <376316@nixpkgs.nixlore.dev>
+References: <376316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376345#issuecomment-2724745395
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376316#issuecomment-2724793447
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for 1.1.5 https://github.com/go-debos/debos/issues/538
+Actually sometimes it starts twice

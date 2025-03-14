@@ -1,27 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] redisTestHook,memcachedTestHook: init; prevent hanging Darwin build after test failures
-Date: Thu, 13 Mar 2025 10:59:37 +0000
-Message-ID: <357879.rc1993276410@nixpkgs.nixlore.dev>
-In-Reply-To: <357879.rc1972450377@nixpkgs.nixlore.dev>
-References: <357879@nixpkgs.nixlore.dev> <357879.rc1972450377@nixpkgs.nixlore.dev>
+Subject: Re: nixos-24.11 no ordering with samba module settings
+Date: Fri, 14 Mar 2025 21:08:19 +0000
+Message-ID: <357829.c2725774211@nixpkgs.nixlore.dev>
+In-Reply-To: <357829@nixpkgs.nixlore.dev>
+References: <357829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879#discussion_r1993276410
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357829#issuecomment-2725774211
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redisTestHook/redis-test-hook.sh b/pkgs/by-name/re/redisTestHook/redis-test-hook.sh
-> @@ -0,0 +1,33 @@
-> [...]
-> +  @server@ --unixsocket "$REDIS_SOCKET" --port "$redisTestPort" > /dev/null 2>&1 &
-> +  REDIS_PID=$!
-> +
-> +  echo 'waiting for redis to be ready'
-> +  while ! @cli@ --scan -s "$REDIS_SOCKET" ; do
-> +    sleep 1
-> +  done
-> +}
+I came across another possible solution in [home-managers zsh module](https://github.com/nix-community/home-manager/blob/master/modules/programs/zsh.nix#L455) introduced in https://github.com/nix-community/home-manager/pull/6479. 
 
-We could check whether the socket exists (`test -s "$REDIS_SOCKET"`) or the listener has bound to the port (`nc -z localhost "$redisTestPort"`) before interrogating it with redis-cli. :thinking:
+```
+      initContent = mkOption {
+        default = "";
+        type = types.lines;
+        example = lib.mkOrder 1000 ''
+          echo "Hello, initContent!"
+        '';
+        description = "Content to be added to {file}`.zshrc`. To specify the order, use `lib.mkOrder`.";
+      };
+```
+
+It uses `types.lines` to represent the content, and allows to insert lines with specific ordering using `lib.mkOrder`

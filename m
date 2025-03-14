@@ -1,28 +1,17 @@
 From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flaresolverr: 3.3.21 -> 3.3.21-unstable-2025-03-04
-Date: Fri, 14 Mar 2025 19:26:17 +0000
-Message-ID: <388775.c2725570399@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 19:27:17 +0000
+Message-ID: <388775.r2686618042@nixpkgs.nixlore.dev>
 In-Reply-To: <388775@nixpkgs.nixlore.dev>
 References: <388775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388775#issuecomment-2725570399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388775#pullrequestreview-2686618042
 X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388775`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flaresolverr
-
-Diff hasn't changed much, so it looks good to me :)
+Reviewed-by: arunoruto <arunoruto@users.noreply.github.com>

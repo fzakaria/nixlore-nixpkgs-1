@@ -1,23 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] streamcontroller: 1.5.0-beta.7 -> 1.5.0-beta.8
-Date: Fri, 14 Mar 2025 15:08:41 +0000
-Message-ID: <389259.rc1995751700@nixpkgs.nixlore.dev>
-In-Reply-To: <389259.patch.2096eeca7b4e@nixpkgs.nixlore.dev>
-References: <389259@nixpkgs.nixlore.dev> <389259.patch.2096eeca7b4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] singularity: 4.2.2 -> 4.3.0, cleanup
+Date: Fri, 14 Mar 2025 15:17:50 +0000
+Message-ID: <389544.rc1995765974@nixpkgs.nixlore.dev>
+In-Reply-To: <389544.patch.9c40ae032ac9@nixpkgs.nixlore.dev>
+References: <389544@nixpkgs.nixlore.dev> <389544.patch.9c40ae032ac9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389259#discussion_r1995751700
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389544#discussion_r1995765974
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/streamcontroller/package.nix b/pkgs/by-name/st/streamcontroller/package.nix
-> @@ -54,7 +62,7 @@ stdenv.mkDerivation rec {
->      mkdir -p "$out/etc/udev/rules.d"
->      cp ./udev.rules $out/etc/udev/rules.d/70-streamcontroller.rules
->  
-> -    install -D ./flatpak/icon_256.png $out/share/icons/hicolor/256x256/apps/streamcontroller.png
-> +    install -D ./flatpak/icon_256.png $out/share/icons/hicolor/256x256/apps/com.core447.StreamController.png
+> diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+> @@ -46,25 +46,28 @@ let
+> [...]
+>          extraConfigureFlags = [
+> -          "--without-conmon"
+> +          # Do not build squashfuse from the Git submodule sources, use Nixpkgs provided version
+>            "--without-squashfuse"
+> +          # Disable subid as it requires (unavailable?) libsubid headers:
+> +          # > libsubid headers are required to build Singularity with libsubid support.
+> +          # > To disable libsubid support run mconfig using '--without-libsubid'.
+> +          # > Without libsubid support, singularity will not honor nss subid configuration.
 
-This name is picked up for the trayicon as well so I'm just following the upstream name
+I think these lines could use a bit cleanup, seems like you are repeating yourself

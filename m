@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/26] nixosTests.xxh: migrate to runTest
-Date: Fri, 14 Mar 2025 22:39:47 +0000
-Message-ID: <389964.patch.7c1bc83f5646@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/26] nixosTests.xterm: migrate to runTest
+Date: Fri, 14 Mar 2025 22:39:48 +0000
+Message-ID: <389964.patch.20ad3329fe43@nixpkgs.nixlore.dev>
 In-Reply-To: <389964@nixpkgs.nixlore.dev>
 References: <389964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389964/commits/7c1bc83f5646cded9dd683370a74f9d126e1abde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389964/commits/20ad3329fe4305b15f9c3b8a01b75c43d83fbe74
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,164 +14,71 @@ Content-Transfer-Encoding: 8bit
 
 Part Of #386873
 ---
- nixos/tests/all-tests.nix |   2 +-
- nixos/tests/xxh.nix       | 128 +++++++++++++++++++-------------------
- 2 files changed, 64 insertions(+), 66 deletions(-)
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/xterm.nix     | 44 ++++++++++++++++++---------------------
+ 2 files changed, 21 insertions(+), 25 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 97c45e60c42c..86e33ce5b3d6 100644
+index 86e33ce5b3d6..cb712b8e2aa6 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1297,7 +1297,7 @@ in {
+@@ -1296,7 +1296,7 @@ in {
+   xrdp-with-audio-pulseaudio = handleTest ./xrdp-with-audio-pulseaudio.nix {};
    xscreensaver = handleTest ./xscreensaver.nix {};
    xss-lock = handleTest ./xss-lock.nix {};
-   xterm = handleTest ./xterm.nix {};
--  xxh = handleTest ./xxh.nix {};
-+  xxh = runTest ./xxh.nix;
+-  xterm = handleTest ./xterm.nix {};
++  xterm = runTest ./xterm.nix;
+   xxh = runTest ./xxh.nix;
    yabar = runTest ./yabar.nix;
    ydotool = handleTest ./ydotool.nix {};
-   yggdrasil = runTest ./yggdrasil.nix;
-diff --git a/nixos/tests/xxh.nix b/nixos/tests/xxh.nix
-index 03273ad775b5..a3080bdaf4ef 100644
---- a/nixos/tests/xxh.nix
-+++ b/nixos/tests/xxh.nix
-@@ -1,76 +1,74 @@
+diff --git a/nixos/tests/xterm.nix b/nixos/tests/xterm.nix
+index 52a7b431a44e..caf1780d1565 100644
+--- a/nixos/tests/xterm.nix
++++ b/nixos/tests/xterm.nix
+@@ -1,26 +1,22 @@
 -import ./make-test-python.nix (
--  { pkgs, lib, ... }:
-+{ pkgs, lib, ... }:
- 
--  let
--    inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
--    xxh-shell-zsh = pkgs.stdenv.mkDerivation {
--      pname = "xxh-shell-zsh";
--      version = "";
--      src = pkgs.fetchFromGitHub {
--        owner = "xxh";
--        repo = "xxh-shell-zsh";
--        # gets rarely updated, we can then just replace the hash
--        rev = "91e1f84f8d6e0852c3235d4813f341230cac439f";
--        sha256 = "sha256-Y1FrIRxTd0yooK+ZzKcCd6bLSy5E2fRXYAzrIsm7rIc=";
--      };
-+let
-+  inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
-+  xxh-shell-zsh = pkgs.stdenv.mkDerivation {
-+    pname = "xxh-shell-zsh";
-+    version = "";
-+    src = pkgs.fetchFromGitHub {
-+      owner = "xxh";
-+      repo = "xxh-shell-zsh";
-+      # gets rarely updated, we can then just replace the hash
-+      rev = "91e1f84f8d6e0852c3235d4813f341230cac439f";
-+      sha256 = "sha256-Y1FrIRxTd0yooK+ZzKcCd6bLSy5E2fRXYAzrIsm7rIc=";
-+    };
- 
--      postPatch = ''
--        substituteInPlace build.sh \
--          --replace "echo Install wget or curl" "cp ${zsh-portable-binary} zsh-5.8-linux-x86_64.tar.gz" \
--          --replace "command -v curl" "command -v this-should-not-trigger"
--      '';
-+    postPatch = ''
-+      substituteInPlace build.sh \
-+        --replace "echo Install wget or curl" "cp ${zsh-portable-binary} zsh-5.8-linux-x86_64.tar.gz" \
-+        --replace "command -v curl" "command -v this-should-not-trigger"
-+    '';
- 
--      installPhase = ''
--        mkdir -p $out
--        mv * $out/
--      '';
--    };
-+    installPhase = ''
-+      mkdir -p $out
-+      mv * $out/
-+    '';
-+  };
- 
--    zsh-portable-binary = pkgs.fetchurl {
--      # kept in sync with https://github.com/xxh/xxh-shell-zsh/tree/master/build.sh#L27
--      url = "https://github.com/romkatv/zsh-bin/releases/download/v3.0.1/zsh-5.8-linux-x86_64.tar.gz";
--      sha256 = "sha256-i8flMd2Isc0uLoeYQNDnOGb/kK3oTFVqQgIx7aOAIIo=";
--    };
--  in
+-  { pkgs, ... }:
 -  {
--    name = "xxh";
--    meta = with lib.maintainers; {
--      maintainers = [ lom ];
+-    name = "xterm";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ nequissimus ];
 -    };
-+  zsh-portable-binary = pkgs.fetchurl {
-+    # kept in sync with https://github.com/xxh/xxh-shell-zsh/tree/master/build.sh#L27
-+    url = "https://github.com/romkatv/zsh-bin/releases/download/v3.0.1/zsh-5.8-linux-x86_64.tar.gz";
-+    sha256 = "sha256-i8flMd2Isc0uLoeYQNDnOGb/kK3oTFVqQgIx7aOAIIo=";
-+  };
-+in
++{ pkgs, ... }:
 +{
-+  name = "xxh";
-+  meta = with lib.maintainers; {
-+    maintainers = [ lom ];
++  name = "xterm";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ nequissimus ];
 +  };
  
--    nodes = {
--      server =
--        { ... }:
--        {
--          services.openssh.enable = true;
--          users.users.root.openssh.authorizedKeys.keys = [ snakeOilPublicKey ];
--        };
-+  nodes = {
-+    server =
-+      { ... }:
-+      {
-+        services.openssh.enable = true;
-+        users.users.root.openssh.authorizedKeys.keys = [ snakeOilPublicKey ];
-+      };
- 
--      client =
--        { ... }:
--        {
--          programs.zsh.enable = true;
--          users.users.root.shell = pkgs.zsh;
--          environment.systemPackages = with pkgs; [
--            xxh
--            git
--          ];
--        };
--    };
-+    client =
-+      { ... }:
-+      {
-+        programs.zsh.enable = true;
-+        users.users.root.shell = pkgs.zsh;
-+        environment.systemPackages = with pkgs; [
-+          xxh
-+          git
-+        ];
-+      };
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        imports = [ ./common/x11.nix ];
+-        services.xserver.desktopManager.xterm.enable = false;
+-      };
++  nodes.machine = {
++    imports = [ ./common/x11.nix ];
++    services.xserver.desktopManager.xterm.enable = false;
 +  };
  
 -    testScript = ''
--      start_all()
-+  testScript = ''
-+    start_all()
- 
--      client.succeed("mkdir -m 700 /root/.ssh")
-+    client.succeed("mkdir -m 700 /root/.ssh")
- 
--      client.succeed(
--         "cat ${snakeOilPrivateKey} > /root/.ssh/id_ecdsa"
--      )
--      client.succeed("chmod 600 /root/.ssh/id_ecdsa")
-+    client.succeed(
-+       "cat ${snakeOilPrivateKey} > /root/.ssh/id_ecdsa"
-+    )
-+    client.succeed("chmod 600 /root/.ssh/id_ecdsa")
- 
--      server.wait_for_unit("sshd")
-+    server.wait_for_unit("sshd")
- 
--      client.succeed("xxh server -i /root/.ssh/id_ecdsa +hc \'echo $0\' +i +s zsh +I xxh-shell-zsh+path+${xxh-shell-zsh} | grep -Fq '/root/.xxh/.xxh/shells/xxh-shell-zsh/build/zsh-bin/bin/zsh'")
+-      machine.wait_for_x()
+-      machine.succeed("DISPLAY=:0 xterm -title testterm -class testterm -fullscreen >&2 &")
+-      machine.sleep(2)
+-      machine.send_chars("echo $XTERM_VERSION >> /tmp/xterm_version\n")
+-      machine.wait_for_file("/tmp/xterm_version")
+-      assert "${pkgs.xterm.version}" in machine.succeed("cat /tmp/xterm_version")
+-      machine.screenshot("window")
 -    '';
 -  }
 -)
-+    client.succeed("xxh server -i /root/.ssh/id_ecdsa +hc \'echo $0\' +i +s zsh +I xxh-shell-zsh+path+${xxh-shell-zsh} | grep -Fq '/root/.xxh/.xxh/shells/xxh-shell-zsh/build/zsh-bin/bin/zsh'")
++  testScript = ''
++    machine.wait_for_x()
++    machine.succeed("DISPLAY=:0 xterm -title testterm -class testterm -fullscreen >&2 &")
++    machine.sleep(2)
++    machine.send_chars("echo $XTERM_VERSION >> /tmp/xterm_version\n")
++    machine.wait_for_file("/tmp/xterm_version")
++    assert "${pkgs.xterm.version}" in machine.succeed("cat /tmp/xterm_version")
++    machine.screenshot("window")
 +  '';
 +}

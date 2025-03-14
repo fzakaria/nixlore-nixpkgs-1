@@ -1,26 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop-vim: unstable-2023-02-16 -> 3.4.0
-Date: Fri, 14 Mar 2025 12:35:58 +0000
-Message-ID: <389798.c2724555347@nixpkgs.nixlore.dev>
-In-Reply-To: <389798@nixpkgs.nixlore.dev>
-References: <389798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.sleep_as_android: init at 2.3.2
+Date: Fri, 14 Mar 2025 12:36:32 +0000
+Message-ID: <389793.rc1995477853@nixpkgs.nixlore.dev>
+In-Reply-To: <389793.patch.1d1b64cfb141@nixpkgs.nixlore.dev>
+References: <389793@nixpkgs.nixlore.dev> <389793.patch.1d1b64cfb141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389798#issuecomment-2724555347
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389793#discussion_r1995477853
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/home-assistant/custom-components/sleep_as_android/package.nix b/pkgs/servers/home-assistant/custom-components/sleep_as_android/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    # Given that it's about git, we should be able to ignore it
+> +    # pre-commit
+> +  ];
+> +
+> +  pytestFlagsArray = [
+> +    # Fixes `AttributeError: 'async_generator' object has no attribute 'data'`
+> +    "--asyncio-mode=auto"
+> +  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389798`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- htop-vim
+This is surprising, given that this flag is provided by `pytest-asyncio`, which is not part of the test dependencies.

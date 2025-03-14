@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] orthanc: init at 1.12.6, nixos/orthanc: init
-Date: Fri, 14 Mar 2025 13:29:50 +0000
-Message-ID: <385329.rc1995585641@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 13:31:47 +0000
+Message-ID: <385329.rc1995589256@nixpkgs.nixlore.dev>
 In-Reply-To: <385329.rc1995543581@nixpkgs.nixlore.dev>
 References: <385329@nixpkgs.nixlore.dev> <385329.rc1995543581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329#discussion_r1995585641
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329#discussion_r1995589256
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [
 
-`buildInputs` are libraries to link.
-`nativeBuildInputs` are executables that are required during the build.
+Yes that's OK, but that list is libraries are required at build-time. I guess.

@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.cfn-lint
-Date: Fri, 14 Mar 2025 17:13:51 +0000
-Message-ID: <386855.closed.1741972431@nixpkgs.nixlore.dev>
-In-Reply-To: <386855@nixpkgs.nixlore.dev>
-References: <386855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.11 -> 0.3.14-3
+Date: Fri, 14 Mar 2025 20:25:11 +0000
+Message-ID: <386864.c2725679318@nixpkgs.nixlore.dev>
+In-Reply-To: <386864@nixpkgs.nixlore.dev>
+References: <386864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386855
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386864#issuecomment-2725679318
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2301

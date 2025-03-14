@@ -1,17 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.11] redmine: 5.1.6 -> 5.1.7
-Date: Fri, 14 Mar 2025 16:22:47 +0000
-Message-ID: <389670.r2686090907@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 16:22:52 +0000
+Message-ID: <389670.merged.1741969372@nixpkgs.nixlore.dev>
 In-Reply-To: <389670@nixpkgs.nixlore.dev>
 References: <389670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389670#pullrequestreview-2686090907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389670
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into release-24.11 as aff7053fa8e311f3e99346f980818be0199819e3.

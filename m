@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] home-assistant: 2025.3.2 -> 2025.3.3
-Date: Fri, 14 Mar 2025 16:58:39 +0000
-Message-ID: <389799.merged.1741971519@nixpkgs.nixlore.dev>
-In-Reply-To: <389799@nixpkgs.nixlore.dev>
-References: <389799@nixpkgs.nixlore.dev>
+Subject: Re: incus: Local documentation shows status code 404
+Date: Fri, 14 Mar 2025 17:08:43 +0000
+Message-ID: <389787.c2725274758@nixpkgs.nixlore.dev>
+In-Reply-To: <389787@nixpkgs.nixlore.dev>
+References: <389787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389799
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389787#issuecomment-2725274758
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7bba454da4aeab9b249b6d2604eea120655df8b.
+Ahh, that shouldn't be too bad. It doesn't look like the documentation is ending up in the incus package currently though, so that'll need to be fixed. Then we can set `INCUS_DOCUMENTATION` in the incus.nix module.

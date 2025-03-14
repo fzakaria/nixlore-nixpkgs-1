@@ -1,23 +1,117 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix build with webUISupport
-Date: Fri, 14 Mar 2025 20:50:41 +0000
-Message-ID: <389807.rc1996260488@nixpkgs.nixlore.dev>
-In-Reply-To: <389807.rc1995711870@nixpkgs.nixlore.dev>
-References: <389807@nixpkgs.nixlore.dev> <389807.rc1995711870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: use libpq instead of postgresql
+Date: Fri, 14 Mar 2025 20:51:30 +0000
+Message-ID: <389896.c2725722967@nixpkgs.nixlore.dev>
+In-Reply-To: <389896@nixpkgs.nixlore.dev>
+References: <389896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389807#discussion_r1996260488
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389896#issuecomment-2725722967
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -193,7 +197,7 @@ rustPlatform.buildRustPackage {
->    preBuild = lib.optionalString webUISupport ''
->      mkdir -p .emscriptencache
->      export EM_CACHE=$(pwd)/.emscriptencache
-> -    bash ./script/build-wasm --debug
-> +    cargo run --package xtask -- build-wasm
+## `nixpkgs-review` result
 
-Whoops, thank you. Maybe I should've let you submit the PR ...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389896`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- chickenPackages_5.chickenEggs.awful-postgresql
+- chickenPackages_5.chickenEggs.postgresql
+- glom
+- glom.dev
+- glom.devdoc
+- glom.doc
+- glom.lib
+- kea
+- kea.doc
+- kea.man
+- lighthouse
+- pg_top
+- python312Packages.pgsanity
+- python312Packages.pgsanity.dist
+- python313Packages.pgsanity
+- python313Packages.pgsanity.dist
+- sbclPackages.clsql-postgresql
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- chickenPackages_5.chickenEggs.awful-postgresql
+- chickenPackages_5.chickenEggs.postgresql
+- glom
+- glom.dev
+- glom.devdoc
+- glom.doc
+- glom.lib
+- kea
+- kea.doc
+- kea.man
+- lighthouse
+- pg_top
+- python312Packages.pgsanity
+- python312Packages.pgsanity.dist
+- python313Packages.pgsanity
+- python313Packages.pgsanity.dist
+- sbclPackages.clsql-postgresql
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- lighthouse
+
+  :x: 3 packages failed to build:
+
+- kea
+- kea.doc
+- kea.man
+
+  :white_check_mark: 7 packages built:
+
+- chickenPackages_5.chickenEggs.awful-postgresql
+- chickenPackages_5.chickenEggs.postgresql
+- python312Packages.pgsanity
+- python312Packages.pgsanity.dist
+- python313Packages.pgsanity
+- python313Packages.pgsanity.dist
+- sbclPackages.clsql-postgresql
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- lighthouse
+
+  :x: 3 packages failed to build:
+
+- kea
+- kea.doc
+- kea.man
+
+  :white_check_mark: 7 packages built:
+
+- chickenPackages_5.chickenEggs.awful-postgresql
+- chickenPackages_5.chickenEggs.postgresql
+- python312Packages.pgsanity
+- python312Packages.pgsanity.dist
+- python313Packages.pgsanity
+- python313Packages.pgsanity.dist
+- sbclPackages.clsql-postgresql
+
+---
+
+Notes:
+- kea on darwin failing for unrelated reasons, configure output shows libpq / postgresql can be found.
+- biboumi and akonadi have feature flags and were tested manually

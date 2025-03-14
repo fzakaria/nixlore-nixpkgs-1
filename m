@@ -1,72 +1,48 @@
-From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: incus: Local documentation shows status code 404
-Date: Fri, 14 Mar 2025 11:57:45 +0000
-Message-ID: <389787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jdk: combine meta.platforms of both packages to fix hydra builds for dependent packages
+Date: Fri, 14 Mar 2025 12:01:05 +0000
+Message-ID: <389625.rc1995431276@nixpkgs.nixlore.dev>
+In-Reply-To: <389625.patch.d1ad3425f977@nixpkgs.nixlore.dev>
+References: <389625@nixpkgs.nixlore.dev> <389625.patch.d1ad3425f977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389787
-X-GitHub-Login: dennisoderwald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389625#discussion_r1995431276
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+> @@ -7,27 +7,46 @@ with pkgs;
+> [...]
+> -        // {
+> -          headless = openjdk.override { headless = true; };
+> -        };
+> -
+> +        if stdenv.hostPlatform.isLinux then
+> +          (mergeMetaPlatforms openjdkLinux openjdkDarwin)
+> +        else
+> +          (mergeMetaPlatforms openjdkDarwin openjdkLinux);
 
-- Unstable (25.05)
+Per above suggestions I would rewrite as
 
-### Describe the bug
+```nix
+mkLinuxDarwin =
+  linux: darwin:
+  if stdenv.hostPlatform.isLinux then
+    mergeMetaPlatforms linux darwin
+  else
+    mergeMetaPlatforms darwin linux;
 
-Links to the documentation are displayed in the Incus UI. The target is /documentation/. A 404 is returned here.
-
-This works perfectly on Debian/Ubuntu installations.
-
-### Steps to reproduce
-
-Open Incus-UI and click on “Documentation” in the left navigation bar
-
-### Expected behaviour
-
-The local documentation should load and no status code 400 should be returned as an API response
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-INFO   [2025-03-14T12:54:16+01:00] [incus-hostname] Sending top level 404       method=GET remote="127.0.0.1:28019" url=/documentation/
+mkOpenjdk =
+  featureVersion:
+  let
+    openjdkLinux = callPackage ../development/compilers/openjdk/generic.nix { inherit featureVersion; };
+    openjdkDarwin = callPackage ../development/compilers/zulu/${featureVersion}.nix { };
+    mkHeadless = jdk: jdk.override (lib.optionalAttrs stdenv.hostPlatform.isLinux { headless = true; });
+    mkWithHeadless = jdk: other: jdk // { headless = mergeMetaPlatforms (mkHeadless jdk) other; };
+  in
+  mkLinuxDarwin (mkWithHeadless openjdkLinux openjdkDarwin) (
+    mkWithHeadless openjdkDarwin openjdkLinux
+  );
 ```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
--
-
-### Notify maintainers
-
-@adamcstephens @aanderse @jnsgruk @megheaiulian @mkg20001 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/389787

@@ -1,17 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/apparmor: fix test baseline
-Date: Fri, 14 Mar 2025 16:45:01 +0000
-Message-ID: <389866.r2686162728@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 16:45:11 +0000
+Message-ID: <389866.merged.1741970711@nixpkgs.nixlore.dev>
 In-Reply-To: <389866@nixpkgs.nixlore.dev>
 References: <389866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389866#pullrequestreview-2686162728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389866
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as 3b58b2bb0fccc75be5ad063849df0526425b3eba.

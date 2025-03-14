@@ -1,41 +1,84 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_gtk3:_3.24.48_=E2=86=92_3.24.49?=
-Date: Fri, 14 Mar 2025 20:12:16 +0000
-Message-ID: <389927.patch.3eeb8ca10f5f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_libxslt:_1.1.42_=E2=86=92_1.1.43?=
+Date: Fri, 14 Mar 2025 20:12:17 +0000
+Message-ID: <389927.patch.80af5dd1538b@nixpkgs.nixlore.dev>
 In-Reply-To: <389927@nixpkgs.nixlore.dev>
 References: <389927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389927/commits/3eeb8ca10f5f4566f490c024ef820372ba4f6ea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389927/commits/80af5dd1538b45937ad27b0da48dfb5131d80e41
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/3.24.48...3.24.49
----
- pkgs/development/libraries/gtk/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://discourse.gnome.org/t/libxslt-1-1-43-released/27613
+https://gitlab.gnome.org/GNOME/libxslt/-/compare/v1.1.42...v1.1.43
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 4f7ff70764c5..0c9f1b59f22e 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -62,7 +62,7 @@ in
+> The non-standard EXSLT crypto extensions, support for dynamically
+> loaded plugins, debug output and the debugger are now disabled by default.
+
+Additionally
+
+- mem-debug has been removed in 1.1.40: https://gitlab.gnome.org/GNOME/libxslt/-/commit/c65a7c05f98ea4e9fae1247510b45db9dd3ec907
+- libxcrypt does not appear to be needed any more https://github.com/NixOS/nixpkgs/commit/44a73d018eb093bc16cfdad606fa13c12dd9497e
+
+CVE-2025-24855
+CVE-2024-55549
+---
+ pkgs/development/libraries/libxslt/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index 34092649067c..43c7cbc0462c 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -8,7 +8,6 @@
+ , gettext
+ , python
+ , ncurses
+-, libxcrypt
+ , libgcrypt
+ , cryptoSupport ? false
+ , pythonSupport ? libxml2.pythonSupport
+@@ -17,14 +16,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk+3";
--  version = "3.24.48";
-+  version = "3.24.49";
+   pname = "libxslt";
+-  version = "1.1.42";
++  version = "1.1.43";
  
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
-   outputBin = "dev";
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version;
-   in fetchurl {
-     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
--    hash = "sha256-0Qzp6p30TBAW2NFyHznlXT1gf8+4UzSuwNI2zcmnBVY=";
-+    hash = "sha256-XqUsaijw5ezy6aPC+suzDQQLc4cfzV8zzRMX6QGKFG4=";
+   outputs = [ "bin" "dev" "out" "doc" "devdoc" ] ++ lib.optional pythonSupport "py";
+   outputMan = "bin";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libxslt/${lib.versions.majorMinor finalAttrs.version}/libxslt-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-hcpiysDUH8d9P2Az2p32/XPSDqL8GLCjYJ/7QRDhuus=";
++    hash = "sha256-Wj1rODylr8I1sXERjpD1/2qifp/qMwMGUjGm1APwGDo=";
    };
  
-   patches = [
+   strictDeps = true;
+@@ -35,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    libxml2.dev libxcrypt
++    libxml2.dev
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     gettext
+   ] ++ lib.optionals pythonSupport [
+@@ -51,13 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   configureFlags = [
+-    "--without-debug"
+-    "--without-mem-debug"
+-    "--without-debugger"
+     (lib.withFeature pythonSupport "python")
+     (lib.optionalString pythonSupport "PYTHON=${python.pythonOnBuildForHost.interpreter}")
+-  ] ++ lib.optionals (!cryptoSupport) [
+-    "--without-crypto"
++    (lib.withFeature cryptoSupport "crypto")
+   ];
+ 
+   enableParallelBuilding = true;

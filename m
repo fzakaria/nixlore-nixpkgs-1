@@ -1,17 +1,15 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
-Date: Fri, 14 Mar 2025 16:25:02 +0000
-Message-ID: <388067.c2725176346@nixpkgs.nixlore.dev>
-In-Reply-To: <388067@nixpkgs.nixlore.dev>
-References: <388067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.buienradar: 1.0.7 -> 1.0.9
+Date: Fri, 14 Mar 2025 17:38:12 +0000
+Message-ID: <388084.merged.1741973892@nixpkgs.nixlore.dev>
+In-Reply-To: <388084@nixpkgs.nixlore.dev>
+References: <388084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#issuecomment-2725176346
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388084
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what I get using the defaults with my patch (and after enabling transcoding, which is off by default)
-
-[Memories - Administration settings - Nextcloud.pdf](https://github.com/user-attachments/files/19250823/Memories.-.Administration.settings.-.Nextcloud.pdf)
+Merged into master as d794bfb13d8016f74d4c1746221d9dab5dcf4767.

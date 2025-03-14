@@ -1,78 +1,48 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] freebsd.libcMinimal: include i18n path; set relevant environment variable in stdenv
-Date: Fri, 14 Mar 2025 05:24:00 +0000
-Message-ID: <389733.patch.7a0c12bfb5e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] auto-patchelf: force --keep-libc for BSD hosts
+Date: Fri, 14 Mar 2025 05:24:01 +0000
+Message-ID: <389733.patch.73df73e82916@nixpkgs.nixlore.dev>
 In-Reply-To: <389733@nixpkgs.nixlore.dev>
 References: <389733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389733/commits/7a0c12bfb5e3b00cbfce045744df720ea746b1c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389733/commits/73df73e82916daa835acba640dbea83c980d4427
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/pkgs/libcMinimal.nix |  7 +++++++
- pkgs/stdenv/freebsd/default.nix                   | 14 +++++++++-----
- 2 files changed, 16 insertions(+), 5 deletions(-)
+ pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py | 4 ++++
+ pkgs/top-level/all-packages.nix                       | 3 +++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libcMinimal.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libcMinimal.nix
-index 39cd09024fae..36b6f24ad1f4 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/libcMinimal.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/libcMinimal.nix
-@@ -6,6 +6,7 @@
-   byacc,
-   gencat,
-   csu,
-+  i18n,
-   extraSrc ? [ ],
- }:
+diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+index cafb761ef870..3426752fa55a 100644
+--- a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
++++ b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+@@ -235,6 +235,10 @@ def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: list
+     except ELFError:
+         return []
  
-@@ -32,6 +33,7 @@ mkDerivation {
-     "etc/group"
-     "etc/master.passwd"
-     "etc/shells"
-+    "include/paths.h"
-   ] ++ extraSrc;
++    # these platforms are packaged in nixpkgs with ld.so in a separate derivation
++    # than libc.so and friends. keep_libc is mandatory.
++    keep_libc |= file_osabi in ('ELFOSABI_FREEBSD', 'ELFOSABI_OPENBSD')
++
+     rpath = []
+     if file_is_dynamic_executable:
+         print("setting interpreter of", path)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f174ec6a08d5..101e5f271fd9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -243,6 +243,9 @@ with pkgs;
+       auto-patchelf
+       bintools
+     ];
++    substitutions = {
++      hostPlatform = stdenv.hostPlatform.config;
++    };
+   } ../build-support/setup-hooks/auto-patchelf.sh;
  
-   outputs = [
-@@ -54,8 +56,13 @@ mkDerivation {
-   ];
- 
-   # this target is only used in the rtld-elf derivation. build it there instead.
-+  #
-+  # WE SHOULD REALLY BE REPLACING /usr/lib/i18n WITH THE libiconvModules DERIVATION
-+  # but this causes some awful dependency loops which basically collapse the entire libc derivation
-+  # instead, set the PATH_I18NMODULE environment variable whenever possible
-   postPatch = ''
-     sed -E -i -e '/BUILD_NOSSP_PIC_ARCHIVE=/d' $BSDSRCDIR/lib/libc/Makefile
-+    substituteInPlace $BSDSRCDIR/include/paths.h --replace '/usr/share/i18n' '${i18n}/share/i18n'
-   '';
- 
-   preBuild = ''
-diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 7a6cc26a78be..20fabb8a6bda 100644
---- a/pkgs/stdenv/freebsd/default.nix
-+++ b/pkgs/stdenv/freebsd/default.nix
-@@ -449,11 +449,15 @@ let
-           };
-         };
-         overrides = overrides prevStage;
--        preHook = ''
--          export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
--          export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
--          export PATH_LOCALE=${prevStage.freebsd.localesReal or prevStage.freebsd.locales}/share/locale
--        '';
-+        preHook =
-+          ''
-+            export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
-+            export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
-+            export PATH_LOCALE=${prevStage.freebsd.localesReal or prevStage.freebsd.locales}/share/locale
-+          ''
-+          + lib.optionalString (prevStage.freebsd ? libiconvModules) ''
-+            export PATH_I18NMODULE=${prevStage.freebsd.libiconvModules}/lib/i18n
-+          '';
-       };
-     in
-     {
+   appimageTools = callPackage ../build-support/appimage { };

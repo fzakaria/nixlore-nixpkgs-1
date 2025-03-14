@@ -1,41 +1,46 @@
-From: "nicoo" <nicoo@mur.at>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.pkgs.pysls: Fix build on Darwin
-Date: Fri, 14 Mar 2025 23:48:09 +0000
-Message-ID: <389972.patch.3b3b0b47462a@nixpkgs.nixlore.dev>
-In-Reply-To: <389972@nixpkgs.nixlore.dev>
-References: <389972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-devedition-unwrapped: 137.0b2 -> 137.0b6;firefox-beta-unwrapped: 137.0b2 -> 137.0b6
+Date: Fri, 14 Mar 2025 23:49:11 +0000
+Message-ID: <389973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389972/commits/3b3b0b47462aea443bce9edfcb08b86aa8045695
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389973
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylsl/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Things done
+https://www.mozilla.org/en-US/firefox/137.0beta/releasenotes/
 
-diff --git a/pkgs/development/python-modules/pylsl/default.nix b/pkgs/development/python-modules/pylsl/default.nix
-index ae0fb4a4f48e..7028dfef23f3 100644
---- a/pkgs/development/python-modules/pylsl/default.nix
-+++ b/pkgs/development/python-modules/pylsl/default.nix
-@@ -3,6 +3,7 @@
-   liblsl,
-   fetchFromGitHub,
-   buildPythonPackage,
-+  stdenv,
-   numpy,
-   setuptools,
-   setuptools-scm,
-@@ -23,7 +24,9 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace src/pylsl/lib/__init__.py \
--      --replace "def find_liblsl_libraries(verbose=False):" "$(echo -e "def find_liblsl_libraries(verbose=False):\n    yield '${liblsl}/lib/liblsl.so'")"
-+      --replace "def find_liblsl_libraries(verbose=False):" "$(echo -e "def find_liblsl_libraries(verbose=False):\n    yield '${liblsl}/lib/liblsl.${
-+        if stdenv.hostPlatform.isDarwin then "dylib" else "so"
-+      }'")"
-   '';
- 
-   build-system = [
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389973
+base-commit: 708bb03fb173634aebc79ece93b818f00fa005d9

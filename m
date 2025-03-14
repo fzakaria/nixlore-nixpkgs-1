@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-sim: fix pyav manim breakage
-Date: Fri, 14 Mar 2025 08:15:44 +0000
-Message-ID: <386603.c2723950672@nixpkgs.nixlore.dev>
-In-Reply-To: <386603@nixpkgs.nixlore.dev>
-References: <386603@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_apache-airflow_2.7.3_=E2=86=92_2.10.5?=
+Date: Fri, 14 Mar 2025 11:16:07 +0000
+Message-ID: <387022.c2724368182@nixpkgs.nixlore.dev>
+In-Reply-To: <387022@nixpkgs.nixlore.dev>
+References: <387022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386603#issuecomment-2723950672
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387022#issuecomment-2724368182
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure tbh
+I fixed the above-mentioned issue locally and created a [PR upstream](https://github.com/abersheeran/baize/pull/74) but yes, AF2 relies on too many outdated packages and I doubt someone will ever run it outside of the container and even less people with `nixpkgs`. I believe it's reasonable to wait until the release of Airflow 3 which should be [early this year](https://github.com/apache/airflow/discussions/42610)

@@ -1,101 +1,53 @@
-From: "vladikir" <vladikir@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/modules/programs/rust-motd.nix: both "url" and "loc" in weather section does not connect to fetch weather
-Date: Fri, 14 Mar 2025 16:30:53 +0000
-Message-ID: <389864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] uwsgi: remove python2
+Date: Fri, 14 Mar 2025 16:33:30 +0000
+Message-ID: <389865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389864
-X-GitHub-Login: vladikir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389865
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Currently trying to see how well nixpkgs can survive without python2, as it refuses to eval without `NIXPKGS_ALLOW_INSECURE=1`.
 
-- Stable (24.11)
+When such a change leads to 0 rebuilds (nixpkgs-review shows the same), it should be a simple merge?
+Or must PRs that handle insecure / broken packages be reviewed differently?
 
-### Describe the bug
+## Things done
 
-Configuration mostly works, except for weather section.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-loc="Dublin,Ireland" setting gives the following output
-
-Weather error: https://wttr.in/Dublin,Ireland?0: Connection Failed: Connect error: Address family not supported by protocol (os error 97)
-
-Same output when using http://wttr.in/ via "url" setting in the same session.
-
-Setting user_agent does not change error message.
-user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36";
-
-### Steps to reproduce
-
-add the following configuration, rebuild re-login via ssh
-
-programs.rust-motd = {
-    enable = true;
-    enableMotdInSSHD = true;
-    order = [  "weather" "service_status" "uptime" "memory" ];
-    settings = {
-      uptime = {
-        prefix = "Up";
-      };
-      memory = {
-        swap_pos = "beside";
-      };
-      weather = {
-        loc = "Dublin,Ireland";
-        user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36";
-      };
-};
-
-### Expected behaviour
-
-motd file generated correctly, including weather
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 6.6.75, NixOS, 24.11 (Vicuna), 24.11.714127.f5a32fa27df9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-### Notify maintainers
-
-
+I've been trying to see how well nixpkgs can survive without python2.
+With
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/389864
+GitHub: https://github.com/NixOS/nixpkgs/pull/389865
+base-commit: b0d45097afbce10ec848bc85fbe601e27ea24f71

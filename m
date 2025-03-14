@@ -1,15 +1,17 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi: 3.152.0 -> 3.156.0
-Date: Fri, 14 Mar 2025 07:30:48 +0000
-Message-ID: <389692.c2723861053@nixpkgs.nixlore.dev>
-In-Reply-To: <389692@nixpkgs.nixlore.dev>
-References: <389692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pay-respects: 0.6.13 -> 0.6.14
+Date: Fri, 14 Mar 2025 07:34:21 +0000
+Message-ID: <389741.r2684580522@nixpkgs.nixlore.dev>
+In-Reply-To: <389741@nixpkgs.nixlore.dev>
+References: <389741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389692#issuecomment-2723861053
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389741#pullrequestreview-2684580522
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I plan to implement correct update script after #386789. Meanwhile, I’ve pushed a commit to manually update vendorHash for packages that use `pulumi.src`.
+Approved.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jdk: combine meta.platforms of both packages to fix hydra builds for dependent packages
-Date: Fri, 14 Mar 2025 12:01:05 +0000
-Message-ID: <389625.rc1995431276@nixpkgs.nixlore.dev>
-In-Reply-To: <389625.patch.d1ad3425f977@nixpkgs.nixlore.dev>
-References: <389625@nixpkgs.nixlore.dev> <389625.patch.d1ad3425f977@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 12:03:47 +0000
+Message-ID: <389625.rc1995434261@nixpkgs.nixlore.dev>
+In-Reply-To: <389625.rc1995431276@nixpkgs.nixlore.dev>
+References: <389625@nixpkgs.nixlore.dev> <389625.rc1995431276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389625#discussion_r1995431276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389625#discussion_r1995434261
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +        else
 > +          (mergeMetaPlatforms openjdkDarwin openjdkLinux);
 
-Per above suggestions I would rewrite as
-
+And below
 ```nix
-mkLinuxDarwin =
-  linux: darwin:
-  if stdenv.hostPlatform.isLinux then
-    mergeMetaPlatforms linux darwin
-  else
-    mergeMetaPlatforms darwin linux;
-
-mkOpenjdk =
-  featureVersion:
-  let
-    openjdkLinux = callPackage ../development/compilers/openjdk/generic.nix { inherit featureVersion; };
-    openjdkDarwin = callPackage ../development/compilers/zulu/${featureVersion}.nix { };
-    mkHeadless = jdk: jdk.override (lib.optionalAttrs stdenv.hostPlatform.isLinux { headless = true; });
-    mkWithHeadless = jdk: other: jdk // { headless = mergeMetaPlatforms (mkHeadless jdk) other; };
-  in
-  mkLinuxDarwin (mkWithHeadless openjdkLinux openjdkDarwin) (
-    mkWithHeadless openjdkDarwin openjdkLinux
-  );
+openjdk8 = mkOpenjdk "8";
+openjdk11 = mkOpenjdk "11";
+openjdk17 = mkOpenjdk "17";
+openjdk21 = mkOpenjdk "21";
+openjdk23 = mkOpenjdk "23";
 ```

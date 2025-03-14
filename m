@@ -1,27 +1,43 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] singularity: 4.2.2 -> 4.3.0, cleanup
-Date: Fri, 14 Mar 2025 15:23:53 +0000
-Message-ID: <389544.rc1995774912@nixpkgs.nixlore.dev>
-In-Reply-To: <389544.rc1995769577@nixpkgs.nixlore.dev>
-References: <389544@nixpkgs.nixlore.dev> <389544.rc1995769577@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 15:40:44 +0000
+Message-ID: <389544.c2725065090@nixpkgs.nixlore.dev>
+In-Reply-To: <389544@nixpkgs.nixlore.dev>
+References: <389544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389544#discussion_r1995774912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389544#issuecomment-2725065090
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-> @@ -248,47 +244,59 @@ in
-> [...]
-> +          ''
-> +      )}
-> +      ${lib.optionalString (enableSuid && (starterSuidPath != null)) ''
-> +        mv "$out"/libexec/${projectName}/bin/starter-suid{,.orig}
-> +        ln -s ${lib.escapeShellArg starterSuidPath} "$out/libexec/${projectName}/bin/starter-suid"
-> +      ''}
-> +    '';
-> +
+## `nixpkgs-review` result
 
-I reverted this change, as it was quite subjective anyway.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389544`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist

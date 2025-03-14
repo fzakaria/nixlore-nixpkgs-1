@@ -1,16 +1,17 @@
-From: "simaotwx" <simaotwx@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-repart: add support for repeating settings
-Date: Fri, 14 Mar 2025 16:43:29 +0000
-Message-ID: <389826.c2725217165@nixpkgs.nixlore.dev>
-In-Reply-To: <389826@nixpkgs.nixlore.dev>
-References: <389826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/apparmor: fix test baseline
+Date: Fri, 14 Mar 2025 16:45:01 +0000
+Message-ID: <389866.r2686162728@nixpkgs.nixlore.dev>
+In-Reply-To: <389866@nixpkgs.nixlore.dev>
+References: <389866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389826#issuecomment-2725217165
-X-GitHub-Login: simaotwx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389866#pullrequestreview-2686162728
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@C0Florent 
-Just a minor nitpick: IMO it'd be better to name the PR and the commits in a more generic way, like "add support for repeating settings in config". It's not bound to just "MountPoint", there is also "MakeSymlinks", "MakeDirectories" etc. that would also be affected by this change.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

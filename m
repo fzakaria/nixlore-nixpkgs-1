@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] orthanc: init at 1.12.6, nixos/orthanc: init
-Date: Fri, 14 Mar 2025 13:16:19 +0000
-Message-ID: <385329.rc1995546443@nixpkgs.nixlore.dev>
-In-Reply-To: <385329.patch.933f83521984@nixpkgs.nixlore.dev>
-References: <385329@nixpkgs.nixlore.dev> <385329.patch.933f83521984@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 13:16:31 +0000
+Message-ID: <385329.rc1995546699@nixpkgs.nixlore.dev>
+In-Reply-To: <385329.rc1995543581@nixpkgs.nixlore.dev>
+References: <385329@nixpkgs.nixlore.dev> <385329.rc1995543581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329#discussion_r1995546443
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329#discussion_r1995546699
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/orthanc.nix b/nixos/modules/services/misc/orthanc.nix
-> @@ -0,0 +1,133 @@
+> diff --git a/pkgs/by-name/or/orthanc/package.nix b/pkgs/by-name/or/orthanc/package.nix
+> @@ -0,0 +1,113 @@
 > [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network.target" ];
+> +  patches = [
+> +    # Without this patch, the build fails to find `GOOGLE_PROTOBUF_VERIFY_VERSION`
+> +    ./add-missing-include.patch
+> +  ];
 > +
-> +      environment = cfg.environment;
+> +  sourceRoot = "${finalAttrs.src.name}/OrthancServer";
 > +
-> +      serviceConfig =
-> +        let
-> +          config-json = settingsFormat.generate "orthanc-config.json" (opt.settings.default // cfg.settings);
+> +  nativeBuildInputs = [
 
-We should set the following in config to let the module system handle the merging of the option.s
-
-```
-config.services.orthanc.settings = options.services.orthanc.settings.default
-```
+How do you differentiate them? IMO these are dependencies for the build.

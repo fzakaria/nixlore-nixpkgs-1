@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: 3.40.3 -> 3.42.0
-Date: Thu, 13 Mar 2025 16:07:29 +0000
-Message-ID: <384036.c2721806632@nixpkgs.nixlore.dev>
-In-Reply-To: <384036@nixpkgs.nixlore.dev>
-References: <384036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libblockdev: 3.2.1 -> 3.3.0
+Date: Fri, 14 Mar 2025 17:38:25 +0000
+Message-ID: <383790.merged.1741973905@nixpkgs.nixlore.dev>
+In-Reply-To: <383790@nixpkgs.nixlore.dev>
+References: <383790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384036#issuecomment-2721806632
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383790
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We missed [failing test](https://github.com/NixOS/nixpkgs/pull/384036/checks?check_run_id=37680904697) in this PR. QGIS is failing due to SIP issue.
-
-Should be fixed by https://github.com/NixOS/nixpkgs/pull/389540
+Merged into master as 698594077ad0312b08dbafe84934a7f89177d5b9.

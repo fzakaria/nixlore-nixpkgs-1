@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloud: update
-Date: Fri, 14 Mar 2025 22:13:00 +0000
-Message-ID: <389697.c2725888297@nixpkgs.nixlore.dev>
+Date: Fri, 14 Mar 2025 22:13:18 +0000
+Message-ID: <389697.c2725889132@nixpkgs.nixlore.dev>
 In-Reply-To: <389697@nixpkgs.nixlore.dev>
 References: <389697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389697#issuecomment-2725888297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389697#issuecomment-2725889132
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

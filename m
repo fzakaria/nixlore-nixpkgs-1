@@ -1,30 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ldeep: relax ldap3-bleeding-edge
-Date: Fri, 14 Mar 2025 19:35:50 +0000
-Message-ID: <389915.patch.2b7d18817b88@nixpkgs.nixlore.dev>
-In-Reply-To: <389915@nixpkgs.nixlore.dev>
-References: <389915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Fix FreeBSD native stdenv again
+Date: Fri, 14 Mar 2025 19:36:00 +0000
+Message-ID: <389733.rc1996170781@nixpkgs.nixlore.dev>
+In-Reply-To: <389733.rc1996156905@nixpkgs.nixlore.dev>
+References: <389733@nixpkgs.nixlore.dev> <389733.rc1996156905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389915/commits/2b7d18817b8822230abab22fe8fcd8213933f98d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389733#discussion_r1996170781
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ld/ldeep/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> @@ -59,6 +59,13 @@ autoPatchelf() {
+>      concatTo patchelfFlagsArray patchelfFlags
+>      concatTo autoPatchelfFlagsArray autoPatchelfFlags
+>  
+> +    # shellcheck disable=SC2195
+> +    case "@hostPlatform@" in
+> +        *freebsd*|*openbsd*)
+> +            autoPatchelfFlagsArray+=( --keep-libc )
 
-diff --git a/pkgs/by-name/ld/ldeep/package.nix b/pkgs/by-name/ld/ldeep/package.nix
-index 4736223d0bff..26fd82f30d60 100644
---- a/pkgs/by-name/ld/ldeep/package.nix
-+++ b/pkgs/by-name/ld/ldeep/package.nix
-@@ -18,6 +18,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [
-     "cryptography"
-+    "ldap3-bleeding-edge"
-   ];
- 
-   build-system = with python3.pkgs; [ pdm-backend ];
+Oh, that makes sense, I had a brain fart and thought libc was referring to the dynamic linker.
+
+This sounds like a change that could be made to auto-patchelf, though I'm not confident that's the right place.

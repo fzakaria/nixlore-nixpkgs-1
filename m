@@ -1,49 +1,20 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tboby.cwtools-vscode: init at 0.10.25
-Date: Fri, 14 Mar 2025 12:20:48 +0000
-Message-ID: <389790.c2724519783@nixpkgs.nixlore.dev>
-In-Reply-To: <389790@nixpkgs.nixlore.dev>
-References: <389790@nixpkgs.nixlore.dev>
+Subject: Show progress when downloading large files with `fetchurl()`
+Date: Fri, 14 Mar 2025 12:21:06 +0000
+Message-ID: <389794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389790#issuecomment-2724519783
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389794
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+When downloading large files with `fetchurl()` nixpkgs appears to hang. It shows the start of the download, but no progress afterwards.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This is bad UX - but I have no idea how to fix that. [I have added a bug report in lix for this](https://git.lix.systems/lix-project/lix/issues/737), where I learned that fetchurl is actually not `builtins.fetchurl()` but [instead a nixpkgs reimplementation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/default.nix).
 
-Command: `nixpkgs-review pr 389790`
-
-Logs: https://github.com/TheRobot2105/nixpkgs-review-gha/actions/runs/13856272535
+Not sure how this can be solved, but it would be a big improvement to show download progress. Ideally with download speed and estimate to completion.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.tboby.cwtools-vscode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.tboby.cwtools-vscode
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.tboby.cwtools-vscode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.tboby.cwtools-vscode
+GitHub: https://github.com/NixOS/nixpkgs/issues/389794

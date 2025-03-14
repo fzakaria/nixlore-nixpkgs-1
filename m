@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] nixosTests.zwave-js: migrate to runTest
-Date: Fri, 14 Mar 2025 22:39:34 +0000
-Message-ID: <389964.patch.16cf24649033@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] nixosTests.zsh-history: migrate to runTest
+Date: Fri, 14 Mar 2025 22:39:35 +0000
+Message-ID: <389964.patch.04bc28c6802c@nixpkgs.nixlore.dev>
 In-Reply-To: <389964@nixpkgs.nixlore.dev>
 References: <389964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389964/commits/16cf246490334b367034687c27de37f394d700e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389964/commits/04bc28c6802cbf564f83708b7983f12fd39a9bfa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,91 +14,97 @@ Content-Transfer-Encoding: 8bit
 
 Part Of #386873
 ---
- nixos/tests/all-tests.nix |  2 +-
- nixos/tests/zwave-js.nix  | 62 ++++++++++++++++++---------------------
- 2 files changed, 30 insertions(+), 34 deletions(-)
+ nixos/tests/all-tests.nix   |  2 +-
+ nixos/tests/zsh-history.nix | 66 ++++++++++++++++++-------------------
+ 2 files changed, 33 insertions(+), 35 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 463baf6c22c0..50e2bd0c70b4 100644
+index 50e2bd0c70b4..ea62bfbdc521 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1320,6 +1320,6 @@ in {
+@@ -1319,7 +1319,7 @@ in {
+   zookeeper = handleTest ./zookeeper.nix {};
    zram-generator = handleTest ./zram-generator.nix {};
    zrepl = handleTest ./zrepl.nix {};
-   zsh-history = handleTest ./zsh-history.nix {};
--  zwave-js = handleTest ./zwave-js.nix {};
-+  zwave-js = runTest ./zwave-js.nix;
+-  zsh-history = handleTest ./zsh-history.nix {};
++  zsh-history = runTest ./zsh-history.nix;
+   zwave-js = runTest ./zwave-js.nix;
    zwave-js-ui = runTest ./zwave-js-ui.nix;
  }
-diff --git a/nixos/tests/zwave-js.nix b/nixos/tests/zwave-js.nix
-index 3ce12780893e..2815508211f8 100644
---- a/nixos/tests/zwave-js.nix
-+++ b/nixos/tests/zwave-js.nix
-@@ -1,38 +1,34 @@
+diff --git a/nixos/tests/zsh-history.nix b/nixos/tests/zsh-history.nix
+index 539729e32039..fe3dd44a25e2 100644
+--- a/nixos/tests/zsh-history.nix
++++ b/nixos/tests/zsh-history.nix
+@@ -1,40 +1,38 @@
 -import ./make-test-python.nix (
--  { pkgs, lib, ... }:
-+{ pkgs, lib, ... }:
- 
--  let
--    secretsConfigFile = pkgs.writeText "secrets.json" (
--      builtins.toJSON {
--        securityKeys = {
--          "S0_Legacy" = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
--        };
--      }
--    );
--  in
+-  { pkgs, ... }:
 -  {
--    name = "zwave-js";
--    meta.maintainers = with lib.maintainers; [ graham33 ];
-+let
-+  secretsConfigFile = pkgs.writeText "secrets.json" (
-+    builtins.toJSON {
-+      securityKeys = {
-+        "S0_Legacy" = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
-+      };
-+    }
-+  );
-+in
+-    name = "zsh-history";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ ];
+-    };
++{ pkgs, ... }:
 +{
-+  name = "zwave-js";
-+  meta.maintainers = with lib.maintainers; [ graham33 ];
- 
--    nodes = {
--      machine =
--        { config, ... }:
--        {
--          services.zwave-js = {
--            enable = true;
--            serialPort = "/dev/null";
--            extraFlags = [ "--mock-driver" ];
--            inherit secretsConfigFile;
--          };
--        };
-+  nodes = {
-+    machine = {
-+      services.zwave-js = {
-+        enable = true;
-+        serialPort = "/dev/null";
-+        extraFlags = [ "--mock-driver" ];
-+        inherit secretsConfigFile;
-+      };
-     };
++  name = "zsh-history";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ ];
 +  };
+ 
+-    nodes.default =
+-      { ... }:
+-      {
+-        programs = {
+-          zsh.enable = true;
+-        };
+-        environment.systemPackages = [ pkgs.zsh-history ];
+-        programs.zsh.interactiveShellInit = ''
+-          source ${pkgs.zsh-history.out}/share/zsh/init.zsh
+-        '';
+-        users.users.root.shell = "${pkgs.zsh}/bin/zsh";
++  nodes.default =
++    { ... }:
++    {
++      programs = {
++        zsh.enable = true;
+       };
++      environment.systemPackages = [ pkgs.zsh-history ];
++      programs.zsh.interactiveShellInit = ''
++        source ${pkgs.zsh-history.out}/share/zsh/init.zsh
++      '';
++      users.users.root.shell = "${pkgs.zsh}/bin/zsh";
++    };
  
 -    testScript = ''
 -      start_all()
+-      default.wait_for_unit("multi-user.target")
+-      default.wait_until_succeeds("pgrep -f 'agetty.*tty1'")
 +  testScript = ''
 +    start_all()
++    default.wait_for_unit("multi-user.target")
++    default.wait_until_succeeds("pgrep -f 'agetty.*tty1'")
  
--      machine.wait_for_unit("zwave-js.service")
--      machine.wait_for_open_port(3000)
--      machine.wait_until_succeeds("journalctl --since -1m --unit zwave-js --grep 'ZwaveJS server listening'")
+-      # Login
+-      default.wait_until_tty_matches("1", "login: ")
+-      default.send_chars("root\n")
+-      default.wait_until_tty_matches("1", r"\nroot@default\b")
++    # Login
++    default.wait_until_tty_matches("1", "login: ")
++    default.send_chars("root\n")
++    default.wait_until_tty_matches("1", r"\nroot@default\b")
+ 
+-      # Generate some history
+-      default.send_chars("echo foobar\n")
+-      default.wait_until_tty_matches("1", "foobar")
++    # Generate some history
++    default.send_chars("echo foobar\n")
++    default.wait_until_tty_matches("1", "foobar")
+ 
+-      # Ensure that command was recorded in history
+-      default.succeed("/run/current-system/sw/bin/history list | grep -q foobar")
 -    '';
 -  }
 -)
-+    machine.wait_for_unit("zwave-js.service")
-+    machine.wait_for_open_port(3000)
-+    machine.wait_until_succeeds("journalctl --since -1m --unit zwave-js --grep 'ZwaveJS server listening'")
++    # Ensure that command was recorded in history
++    default.succeed("/run/current-system/sw/bin/history list | grep -q foobar")
 +  '';
 +}

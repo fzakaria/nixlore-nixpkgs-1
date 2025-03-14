@@ -1,51 +1,84 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/xpad-noone: init
-Date: Fri, 14 Mar 2025 07:40:14 +0000
-Message-ID: <389752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xpad-noone: init at 0-unstable-2024-01-10
+Date: Fri, 14 Mar 2025 07:40:15 +0000
+Message-ID: <389752.patch.d33b0f613baf@nixpkgs.nixlore.dev>
+In-Reply-To: <389752@nixpkgs.nixlore.dev>
+References: <389752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389752/commits/d33b0f613bafc7bf93ac8452fc89186611063332
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce `xpad-noone`: https://github.com/medusalix/xpad-noone
-
-While enabling `hardware.xone`, the default driver `xpad` will be disabled to prevent conflict, but `xone` only provides the driver of Xbox One controller but not Xbox 360 controller. The `xpad-noone` drives only Xbox 360 controller, so can be used safety with `xone`.
-
-The idea is previously mentioned in https://github.com/NixOS/nixpkgs/pull/161008#issuecomment-1046311934 by @hpfr
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/xpad-noone/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/xpad-noone/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389752
-base-commit: 33319c30139450939f8bfae8c4a5dca7ae3a6221
+diff --git a/pkgs/os-specific/linux/xpad-noone/default.nix b/pkgs/os-specific/linux/xpad-noone/default.nix
+new file mode 100644
+index 000000000000..b82955345ddc
+--- /dev/null
++++ b/pkgs/os-specific/linux/xpad-noone/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  kernel,
++}:
++
++stdenv.mkDerivation (finalAttr: {
++  pname = "xpad-noone";
++  version = "0-unstable-2024-01-10";
++
++  src = fetchFromGitHub {
++    owner = "medusalix";
++    repo = finalAttr.pname;
++    rev = "c3d1610";
++    hash = "sha256-jDRyvbU9GsnM1ARTuwnoD7ZXlfBxne13UpSKRo7HHSY=";
++  };
++
++  hardeningDisable = [ "pic" ];
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  postPatch = ''
++    substituteInPlace Makefile --replace-fail "/lib/modules/\$(shell uname -r)/build" "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install *.ko -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/xpad-noone
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/medusalix/xpad-noone";
++    description = "Xpad driver from the Linux kernel with support for Xbox One controllers removed";
++    license = with lib.licenses; [
++      gpl2Only
++    ];
++    maintainers = with lib.maintainers; [ Cryolitia ];
++    platforms = lib.platforms.linux;
++    broken = kernel.kernelOlder "5.15";
++  };
++})
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index db1c98f732eb..a02a55e339b4 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -637,6 +637,8 @@ in {
+ 
+     tsme-test = callPackage ../os-specific/linux/tsme-test { };
+ 
++    xpad-noone = callPackage ../os-specific/linux/xpad-noone { };
++
+   } // lib.optionalAttrs config.allowAliases {
+     zfs = throw "linuxPackages.zfs has been removed, use zfs_* instead, or linuxPackages.\${pkgs.zfs.kernelModuleAttribute}"; # added 2025-01-23
+     zfs_2_1 = throw "zfs_2_1 has been removed"; # added 2024-12-25;

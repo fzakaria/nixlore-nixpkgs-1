@@ -1,27 +1,17 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecspresso: init at 2.4.6
-Date: Sat, 15 Mar 2025 19:28:35 +0000
-Message-ID: <387350.rc1997245943@nixpkgs.nixlore.dev>
-In-Reply-To: <387350.rc1993673004@nixpkgs.nixlore.dev>
-References: <387350@nixpkgs.nixlore.dev> <387350.rc1993673004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semodule-utils: 3.8 -> 3.8.1
+Date: Sat, 15 Mar 2025 19:33:03 +0000
+Message-ID: <387404.r2688253630@nixpkgs.nixlore.dev>
+In-Reply-To: <387404@nixpkgs.nixlore.dev>
+References: <387404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387350#discussion_r1997245943
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387404#pullrequestreview-2688253630
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ec/ecspresso/package.nix b/pkgs/by-name/ec/ecspresso/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.buildDate=none"
-> +    "-X main.Version=${version}"
-> +  ];
-> +
-> +  doCheck = false;
+Approved.
 
-yeah doesn't look like its needed
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

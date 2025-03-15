@@ -1,22 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wlock: init
-Date: Sat, 15 Mar 2025 23:44:16 +0000
-Message-ID: <390070.c2727060264@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 23:45:24 +0000
+Message-ID: <390070.c2727061240@nixpkgs.nixlore.dev>
 In-Reply-To: <390070@nixpkgs.nixlore.dev>
 References: <390070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390070#issuecomment-2727060264
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390070#issuecomment-2727061240
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @FliegendeWurst,
+Well yes. You would need to enable the module instead of running the package directly.
 
-Thanks for the PR!  It looks like it still fails with the same error:
-
-```console
-$ nix run github:nixos/nixpkgs/pull/390070/head#wlock
-wlock: getspnam failed, ensure suid & sgid lock
-```
+Regular packages can't have suid binaries

@@ -1,49 +1,108 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proksi: init at 0.5.3
-Date: Sat, 15 Mar 2025 04:27:16 +0000
-Message-ID: <390012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proksi: init at 0.5.3
+Date: Sat, 15 Mar 2025 04:27:17 +0000
+Message-ID: <390012.patch.2cfb2f281f9e@nixpkgs.nixlore.dev>
+In-Reply-To: <390012@nixpkgs.nixlore.dev>
+References: <390012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390012/commits/2cfb2f281f9e6d11516eb8e1a719f9b3f56ee676
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/luizfonseca/proksi
-
-Closes #389983
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/proksi/package.nix | 83 ++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/pr/proksi/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390012
-base-commit: 588ac5fa5e2b4036cbf0794a74ad6dcc28e9fe1c
+diff --git a/pkgs/by-name/pr/proksi/package.nix b/pkgs/by-name/pr/proksi/package.nix
+new file mode 100644
+index 000000000000..f60a31829f2e
+--- /dev/null
++++ b/pkgs/by-name/pr/proksi/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  yq,
++  pkg-config,
++  cmake,
++  openssl,
++  zstd,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "proksi";
++  version = "0.5.3";
++
++  src = fetchFromGitHub {
++    owner = "luizfonseca";
++    repo = "proksi";
++    tag = "proksi-v${finalAttrs.version}";
++    hash = "sha256-zwLF6yL/EqyBtZ+hHXLJRe2UaZyhSzotEFYlpoLXKZ4=";
++  };
++
++  postPatch = ''
++    tomlq -ti 'del(.bench)' crates/proksi/Cargo.toml
++  '';
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-vFZUcHh/gI4fdlM6LcN+6kjweLUnPNYNq6Y+XxWoSl8=";
++
++  nativeBuildInputs = [
++    pkg-config
++    cmake # required for libz-ng-sys
++    yq # for `tomlq`
++  ];
++
++  buildInputs = [
++    openssl
++    zstd
++  ];
++
++  cargoBuildFlags = [ "--package=proksi" ];
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
++
++  checkFlags = [
++    # requires network access
++    "--skip=services::discovery::test::test_domain_addr"
++
++    # these tests don't fail themselves, however they invoke clap which tries to parse configuration
++    # from the command line, which would normally be empty, but here it includes the `--skip` flags
++    # above which clap doesn't recognize and thus rejects
++    "--skip=config::tests::"
++  ];
++
++  env = {
++    OPENSSL_NO_VENDOR = true;
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "proksi-v(.*)"
++    ];
++  };
++
++  meta = {
++    description = "Batteries-included CDN, reverse proxy and Load Balancer using Cloudflare Pingora";
++    homepage = "https://github.com/luizfonseca/proksi";
++    changelog = "https://github.com/luizfonseca/proksi/blob/proksi-v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ defelo ];
++    mainProgram = "proksi";
++  };
++})

@@ -1,15 +1,25 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pglive: 0.8.2 -> 0.8.3
-Date: Sat, 15 Mar 2025 20:18:31 +0000
-Message-ID: <389706.merged.1742069911@nixpkgs.nixlore.dev>
-In-Reply-To: <389706@nixpkgs.nixlore.dev>
-References: <389706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: 0.9.0 -> 0.14.0, fix desktop item
+Date: Sat, 15 Mar 2025 20:20:02 +0000
+Message-ID: <389683.rc1997282602@nixpkgs.nixlore.dev>
+In-Reply-To: <389683.patch.0eb226c50ea8@nixpkgs.nixlore.dev>
+References: <389683@nixpkgs.nixlore.dev> <389683.patch.0eb226c50ea8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389683#discussion_r1997282602
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1af9b72470b304bf611888f938ab91e13e743071.
+> diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
+> @@ -154,7 +154,7 @@ let
+>          desktopName = "Bolt Launcher";
+>          genericName = finalAttrs.pname;
+>          comment = "An alternative launcher for RuneScape";
+> -        exec = "${finalAttrs.pname}-${finalAttrs.version}";
+> +        exec = "${finalAttrs.pname}";
+
+```suggestion
+        exec = "bolt-launcher";
+```

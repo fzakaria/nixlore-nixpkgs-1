@@ -1,21 +1,27 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Sat, 15 Mar 2025 16:21:58 +0000
-Message-ID: <388463.c2726765534@nixpkgs.nixlore.dev>
-In-Reply-To: <388463@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 16:31:56 +0000
+Message-ID: <388463.rc1997045254@nixpkgs.nixlore.dev>
+In-Reply-To: <388463.patch.5e7df67feab6@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev> <388463.patch.5e7df67feab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2726765534
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r1997045254
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@2xsaiko hi, I just pushed a nix -> dovecot conf parser & was wondering what your thoughts are... is this a good idea & should I continue by adding this functionality alongside the existing configuration method? or do you think a system with predefined options is better?
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -35,6 +45,65 @@ let
+> [...]
+> +  # and everywhere else we need 'section_name foobar {}', e.g. 'service submission { [...] }'
+> +  startAttrSet =
+> +    p: n:
+> +    builtins.any (s: s == n) [
+> +      "import_environment"
+> +      "mail_attribute"
+> +      "mail_plugins"
+> +      "ssl_server"
 
-I was thinking about setting a bunch of `mkDefault`s under `config.services.dovecot.settings` to provide some kind of baseline and then maybe keeping a handful of module options around that we can then also use to set values in `config.services.dovecot.settings`... after all, the config is now just a Nix attrs
-
-haven't really looked into all the changes to the dovecot config format tbh... we could just use this parser for 2.4+ and keep the current version around for 2.3 and below, that way we don't need to update it :P
-
-lmk what you think ^^
+What is the significance of this list?

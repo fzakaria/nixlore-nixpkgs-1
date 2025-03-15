@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mimalloc: 2.1.8 -> 3.0.3
-Date: Fri, 14 Mar 2025 10:40:19 +0000
-Message-ID: <374185.c2724289763@nixpkgs.nixlore.dev>
-In-Reply-To: <374185@nixpkgs.nixlore.dev>
-References: <374185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala-panel-appmenu: init at 25.04
+Date: Sat, 15 Mar 2025 08:26:16 +0000
+Message-ID: <374302.c2726340358@nixpkgs.nixlore.dev>
+In-Reply-To: <374302@nixpkgs.nixlore.dev>
+References: <374302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374185#issuecomment-2724289763
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374302#issuecomment-2726340358
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this build on Rosetta?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5282

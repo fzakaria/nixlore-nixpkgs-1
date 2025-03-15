@@ -1,22 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: replace pg_config with custom script
-Date: Sat, 15 Mar 2025 12:21:48 +0000
-Message-ID: <388807.rc1996809423@nixpkgs.nixlore.dev>
-In-Reply-To: <388807.patch.88dfade94b88@nixpkgs.nixlore.dev>
-References: <388807@nixpkgs.nixlore.dev> <388807.patch.88dfade94b88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnu-efi: 3.0.18 -> 4.0.0, adopt, modernise; gnu-efi_3: init at 3.0.19
+Date: Sat, 15 Mar 2025 14:40:49 +0000
+Message-ID: <388761.c2726674191@nixpkgs.nixlore.dev>
+In-Reply-To: <388761@nixpkgs.nixlore.dev>
+References: <388761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388807#discussion_r1996809423
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761#issuecomment-2726674191
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -466,6 +461,8 @@ let
->              postgresql = this;
->            };
->  
-> +          pg_config = buildPackages.callPackage ./pg_config.nix { inherit (finalAttrs) finalPackage; };
+It looks like the rEFInd package's maintainer is dropping maintainership (see #389919). I've removed the request for review assuming they wouldn't be interested.
 
-TODO: Expose the `pg_config` passthru on the withPackages wrapper as well.
+I really don't want to break the rEFInd package so we can wait maybe a week before merging this just to see if anyone finds issues with the patch I introduced to rEFInd. However, I doubt anyone will and considering
+- there's no NixOS module for rEFInd for me to test,
+- rEFInd's tests pass, and
+- I can boot rEFInd in QEMU;
+
+there's nothing else I can do to further confirm this doesn't break rEFInd.

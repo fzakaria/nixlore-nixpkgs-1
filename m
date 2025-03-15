@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: fix branding
-Date: Sat, 15 Mar 2025 23:11:41 +0000
-Message-ID: <389712.r2688422512@nixpkgs.nixlore.dev>
-In-Reply-To: <389712@nixpkgs.nixlore.dev>
-References: <389712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiet: 2.3.3 -> 4.0.2
+Date: Sat, 15 Mar 2025 23:53:46 +0000
+Message-ID: <390025.c2727064472@nixpkgs.nixlore.dev>
+In-Reply-To: <390025@nixpkgs.nixlore.dev>
+References: <390025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389712#pullrequestreview-2688422512
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390025#issuecomment-2727064472
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

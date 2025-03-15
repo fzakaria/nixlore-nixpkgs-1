@@ -1,22 +1,28 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Fri, 14 Mar 2025 23:39:02 +0000
-Message-ID: <385143.c2726010299@nixpkgs.nixlore.dev>
-In-Reply-To: <385143@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redis-dump-go: init at 0.8.2
+Date: Sat, 15 Mar 2025 01:27:41 +0000
+Message-ID: <385110.rc1996488070@nixpkgs.nixlore.dev>
+In-Reply-To: <385110.patch.5f5283898981@nixpkgs.nixlore.dev>
+References: <385110@nixpkgs.nixlore.dev> <385110.patch.5f5283898981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2726010299
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385110#discussion_r1996488070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I just pushed a change to the examples, to only use declarative containers, as well as document the dangers of mix-and-matching packages. Does this look better to you? (Disclaimer: it's not what I use on my production systems, because moving things towards a declarative container takes more work than I'm currently willing to allocate to it. But I see no reason why it wouldn't work)
+> diff --git a/pkgs/by-name/re/redis-dump-go/package.nix b/pkgs/by-name/re/redis-dump-go/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "redis-dump-go";
+> +  version = "0.8.2";
+> +
+> +  vendorHash = null;
+> +
 
--------
-
-For everyone, WDYT about the names? Please emoji:
-- :+1: for `desync`
-- :smile: for `track`
-- :rocket: for `gate`
+```suggestion
+```

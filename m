@@ -1,49 +1,74 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bsky-cli: init at 0.0.73
-Date: Sat, 15 Mar 2025 17:13:45 +0000
-Message-ID: <390182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bsky-cli: init at 0.0.73
+Date: Sat, 15 Mar 2025 17:13:46 +0000
+Message-ID: <390182.patch.bdac088588fd@nixpkgs.nixlore.dev>
+In-Reply-To: <390182@nixpkgs.nixlore.dev>
+References: <390182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390182/commits/bdac088588fd60b64401675eb4fb7e69c8757b7e
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds https://github.com/mattn/bsky
-
-[the testing if you care](https://bsky.app/profile/isabelroses.com/post/3lkgmsrtpkh2n)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bs/bsky-cli/package.nix | 49 ++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/bs/bsky-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390182
-base-commit: c3a9e9ea7a78ae1f3da2cba8c667c81d1bd2d1a4
+diff --git a/pkgs/by-name/bs/bsky-cli/package.nix b/pkgs/by-name/bs/bsky-cli/package.nix
+new file mode 100644
+index 000000000000..d03fe6ba18e8
+--- /dev/null
++++ b/pkgs/by-name/bs/bsky-cli/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  libpcap,
++  versionCheckHook,
++  nix-update-script,
++}:
++let
++  version = "0.0.73";
++in
++buildGoModule {
++  pname = "bsky-cli";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "mattn";
++    repo = "bsky";
++    tag = "v${version}";
++    hash = "sha256-GTuF/ZbZ84tTcbjp8eXKdpUGCsOkg2rxEcslKTsgpu4=";
++  };
++
++  vendorHash = "sha256-dLhrPHjhEHEJOokkjll1Z+zhDlBXuhlJJBtCFXfhyws=";
++
++  buildInputs = [
++    libpcap
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/bsky";
++  versionCheckProgramArg = [ "--version" ];
++  nativeBuildInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A cli application for bluesky social";
++    homepage = "https://github.com/mattn/bsky";
++    changelog = "https://github.com/mattn/bsky/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ isabelroses ];
++    mainProgram = "bsky";
++  };
++}

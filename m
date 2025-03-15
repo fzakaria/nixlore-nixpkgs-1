@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pytransportnswv2: 0.7.1 -> 0.8.0
-Date: Sat, 15 Mar 2025 06:57:49 +0000
-Message-ID: <389917.merged.1742021869@nixpkgs.nixlore.dev>
-In-Reply-To: <389917@nixpkgs.nixlore.dev>
-References: <389917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.instructor: 1.7.2 -> 1.7.4
+Date: Sat, 15 Mar 2025 07:03:54 +0000
+Message-ID: <390027.r2687459156@nixpkgs.nixlore.dev>
+In-Reply-To: <390027@nixpkgs.nixlore.dev>
+References: <390027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390027#pullrequestreview-2687459156
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3be08c2247017508509d96f5094104e6cabb4a2.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phrase-cli: 2.37.0 -> 2.39.0
-Date: Sat, 15 Mar 2025 14:15:07 +0000
-Message-ID: <390141.patch.900cee3aab85@nixpkgs.nixlore.dev>
-In-Reply-To: <390141@nixpkgs.nixlore.dev>
-References: <390141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errands: 46.2.7 -> 46.2.8
+Date: Sat, 15 Mar 2025 14:15:17 +0000
+Message-ID: <390105.c2726581046@nixpkgs.nixlore.dev>
+In-Reply-To: <390105@nixpkgs.nixlore.dev>
+References: <390105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390141/commits/900cee3aab85dba82463bb583125aace7b4197c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390105#issuecomment-2726581046
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phrase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
-index 061b77119e55..01c005fb9ced 100644
---- a/pkgs/by-name/ph/phrase-cli/package.nix
-+++ b/pkgs/by-name/ph/phrase-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "phrase-cli";
--  version = "2.37.0";
-+  version = "2.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = version;
--    sha256 = "sha256-lPqxMnZV7yco29Cdn1abVN7pl9ll3yRj4+iVFYlcW9M=";
-+    sha256 = "sha256-85XgRml1D6J4HkxiUk0zLlC+q0ylmN68hL0z73HG/Lk=";
-   };
- 
--  vendorHash = "sha256-T2QbX/mZmaaGWcJyB/ArI2qSv1Kj3UgEQsm5Gv27Np0=";
-+  vendorHash = "sha256-k7y0sJTulCf234oMCccw+bk0pzsebqD82kkVX7xZluE=";
- 
-   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
- 
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-390105-to-release-24.11 origin/release-24.11
+cd .worktree/backport-390105-to-release-24.11
+git switch --create backport-390105-to-release-24.11
+git cherry-pick -x 1e324ae3f8e53919084372e158d3c8f5809b47e6
+```

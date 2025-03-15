@@ -1,51 +1,86 @@
-From: "pwnwriter" <pwnwriter@users.noreply.github.com>
+From: "pwnwriter" <hi@pwnwriter.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spider: init at 2.33.11
-Date: Sat, 15 Mar 2025 00:50:07 +0000
-Message-ID: <389981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spider: init at 2.33.11
+Date: Sat, 15 Mar 2025 00:50:08 +0000
+Message-ID: <389981.patch.37b7f4020075@nixpkgs.nixlore.dev>
+In-Reply-To: <389981@nixpkgs.nixlore.dev>
+References: <389981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389981/commits/37b7f4020075a039b31d58c4e4c22e014bbced77
 X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update pkgs/by-name/sp/spider/package.nix
 
-https://github.com/spider-rs/spider
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 
-A web crawler and scraper for Rust
+Update pkgs/by-name/sp/spider/package.nix
 
-## Things done
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update pkgs/by-name/sp/spider/package.nix
 
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
+
+Update pkgs/by-name/sp/spider/package.nix
+
+Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
+ pkgs/by-name/sp/spider/package.nix | 46 ++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spider/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389981
-base-commit: cfa9d2a0f443194223dc50c21154ad86efcb71b8
+diff --git a/pkgs/by-name/sp/spider/package.nix b/pkgs/by-name/sp/spider/package.nix
+new file mode 100644
+index 000000000000..829edb4e584c
+--- /dev/null
++++ b/pkgs/by-name/sp/spider/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "spider";
++  version = "2.33.11";
++
++  src = fetchFromGitHub {
++    owner = "spider-rs";
++    repo = "spider";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wrtkBqq1wJWg+0K4+PILPdMQe1AFOhJ1dJHvwq2irQo=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-QxfnpiGHYYk8v0rR/eE6KHW1KdZQGuJPz1jGwtl27rs=";
++
++  # attempts to run the program on .git in src which is not deterministic
++  doCheck = false;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "Web crawler and scraper for Rust";
++    homepage = "https://github.com/spider-rs/spider";
++    changelog = "https://github.com/spider-rs/spider/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      pwnwriter
++    ];
++    mainProgram = "spider";
++  };
++})

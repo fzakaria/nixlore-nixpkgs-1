@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-chromecast: 0.3.2 -> 0.3.3
-Date: Sat, 15 Mar 2025 09:20:14 +0000
-Message-ID: <390074.patch.5570cc3e26a0@nixpkgs.nixlore.dev>
-In-Reply-To: <390074@nixpkgs.nixlore.dev>
-References: <390074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.flux-led: 1.1.3 -> 1.1.4
+Date: Sat, 15 Mar 2025 09:27:18 +0000
+Message-ID: <390060.c2726377058@nixpkgs.nixlore.dev>
+In-Reply-To: <390060@nixpkgs.nixlore.dev>
+References: <390060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390074/commits/5570cc3e26a01ceaf83c2b0236191b001889203f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390060#issuecomment-2726377058
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7628ef7cb24738148119853144c23a56cf96cff9)
----
- pkgs/by-name/go/go-chromecast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-chromecast/package.nix b/pkgs/by-name/go/go-chromecast/package.nix
-index 479634442a44..0f0398e4dcbd 100644
---- a/pkgs/by-name/go/go-chromecast/package.nix
-+++ b/pkgs/by-name/go/go-chromecast/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "go-chromecast";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "vishen";
-     repo = "go-chromecast";
-     tag = "v${version}";
--    hash = "sha256-R1VGgustsKRoVZFiH2wuYRRSOolWIYq33H0DyQXHDvg=";
-+    hash = "sha256-6I10UZ7imH1R78L2uM/697PskPYjhKSiPHoMM7EFElU=";
-   };
- 
--  vendorHash = "sha256-EI37KPdNxPXdgmxvawTiRQ516dLxt5o0iYvGcAHXdUw=";
-+  vendorHash = "sha256-cu8PuZLkWLatU46VieaeoV5oyejyjR0uVUMVzOrheLM=";
- 
-   CGO_ENABLED = 0;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390060`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- home-assistant-component-tests.flux_led
+- home-assistant-component-tests.led_ble
+- ledfx
+- ledfx.dist
+- python312Packages.flux-led
+- python312Packages.flux-led.dist
+- python312Packages.led-ble
+- python312Packages.led-ble.dist
+- python313Packages.flux-led
+- python313Packages.flux-led.dist
+- python313Packages.led-ble
+- python313Packages.led-ble.dist

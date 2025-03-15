@@ -1,76 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioshelly: 13.2.0 -> 13.3.0
-Date: Sat, 15 Mar 2025 08:29:02 +0000
-Message-ID: <390056.c2726351183@nixpkgs.nixlore.dev>
-In-Reply-To: <390056@nixpkgs.nixlore.dev>
-References: <390056@nixpkgs.nixlore.dev>
+Subject: `nodePackages.graphql-language-service-cli` Missing from nixos-unstable
+Date: Sat, 15 Mar 2025 08:29:37 +0000
+Message-ID: <390063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390056#issuecomment-2726351183
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390063
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I noticed that the package `nodePackages.graphql-language-service-cli` is not available in the `nixos-unstable` channel. However, it is still present in the stable `nixos-24.11` channel.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Was this package intentionally removed from unstable, or is there an issue with its dependencies? If possible, I would appreciate it if this package could be reintroduced to nixos-unstable.
 
-Command: `nixpkgs-review pr 390056`
+i use for helix editor config.
+
+```
+       error: undefined variable 'graphql-language-service-cli'
+       at /home/hervyqa/documents/git/hervyqa/swayhome/home/programs/helix.nix:4263:30:
+         4262|               graphql-language-server = with nodePackages; {
+         4263|                 command = "${graphql-language-service-cli}/bin/graphql-lsp";
+             |                              ^
+         4264|                 args = [
+```
+
+## unstable channel
+![Image](https://github.com/user-attachments/assets/893e9670-a41d-4a48-b22a-3349ded5bf2a)
+
+## 24.11 channel
+![Image](https://github.com/user-attachments/assets/cb5fdaaf-52c7-4214-8c5e-14cbf5fee132)
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 51 packages built:
-
-- home-assistant-component-tests.acaia
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.dormakaba_dkey
-- home-assistant-component-tests.eq3btsmart
-- home-assistant-component-tests.eufylife_ble
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.gardena_bluetooth
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.husqvarna_automower_ble
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.idasen_desk
-- home-assistant-component-tests.improv_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.iron_os
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.lamarzocco
-- home-assistant-component-tests.ld2410_ble
-- home-assistant-component-tests.leaone
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.melnor
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.motionblinds_ble
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.private_ble_device
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.shelly
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- home-assistant-component-tests.zeroconf
-- python312Packages.aioshelly
-- python312Packages.aioshelly.dist
-- python313Packages.aioshelly
-- python313Packages.aioshelly.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/390063

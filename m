@@ -1,51 +1,48 @@
-From: "Sander" <hey@sandydoo.me>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix: 1.7.6 -> 1.7.7
-Date: Sat, 15 Mar 2025 14:04:37 +0000
-Message-ID: <390138.patch.41876dc43246@nixpkgs.nixlore.dev>
-In-Reply-To: <390138@nixpkgs.nixlore.dev>
-References: <390138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mods: 1.6.0 -> 1.7.0
+Date: Sat, 15 Mar 2025 14:06:06 +0000
+Message-ID: <390139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390138/commits/41876dc43246270ed7f68e74c3d56d6042b1dcf8
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390139
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+[Release notes](https://github.com/charmbracelet/mods/releases/tag/v1.7.0)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3f705c5c520e..bb84e32bf5b5 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -521,22 +521,22 @@ self: super: {
- 
-   # Manually maintained
-   cachix-api = overrideCabal (drv: {
--    version = "1.7.6";
-+    version = "1.7.7";
-     src = pkgs.fetchFromGitHub {
-       owner = "cachix";
-       repo = "cachix";
--      rev = "v1.7.6";
--      hash = "sha256-8HFvG7fvIFbgtaYAY2628Tb89fA55nPm2jSiNs0/Cws=";
-+      rev = "v1.7.7";
-+      hash = "sha256-D0gP8srrX0qj+wNYNPdtVJsQuFzIng3q43thnHXQ/es=";
-     };
-     postUnpack = "sourceRoot=$sourceRoot/cachix-api";
-   }) super.cachix-api;
-   cachix = (overrideCabal (drv: {
--    version = "1.7.6";
-+    version = "1.7.7";
-     src = pkgs.fetchFromGitHub {
-       owner = "cachix";
-       repo = "cachix";
--      rev = "v1.7.6";
--      hash = "sha256-8HFvG7fvIFbgtaYAY2628Tb89fA55nPm2jSiNs0/Cws=";
-+      rev = "v1.7.7";
-+      hash = "sha256-D0gP8srrX0qj+wNYNPdtVJsQuFzIng3q43thnHXQ/es=";
-     };
-     postUnpack = "sourceRoot=$sourceRoot/cachix";
-   }) (lib.pipe
+Closes #390111
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390139
+base-commit: 98a58ea4483a17868e471767e9b8a0baf4f67ffa

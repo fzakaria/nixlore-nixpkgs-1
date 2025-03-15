@@ -1,44 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gqlgen: 0.17.66 -> 0.17.67
-Date: Sat, 15 Mar 2025 01:54:57 +0000
-Message-ID: <389994.patch.3a24ffc2f549@nixpkgs.nixlore.dev>
-In-Reply-To: <389994@nixpkgs.nixlore.dev>
-References: <389994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] liblsl, python3.pkgs.pylsl: minor fixes
+Date: Sat, 15 Mar 2025 01:58:14 +0000
+Message-ID: <389995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389994/commits/3a24ffc2f549a09b5097ba3f91223db5ffd6c824
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389995
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gq/gqlgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- `liblsl`, `python3.pkgs.pylsl`: remove `meta.mainProgram`
+  [`mainProgram`] must be the name of a program the derivation ships under `bin/`, see [`lib.getExe`] ;
+- `liblsl`: add `updateScript`, to help @r-ryantm keep this up-to-date
+  `pylsl` shouldn't need an update script, as Repology presumably gets up-to-date versions from PyPI.
 
-diff --git a/pkgs/by-name/gq/gqlgen/package.nix b/pkgs/by-name/gq/gqlgen/package.nix
-index 3307b544a802..8ae0bf4d930d 100644
---- a/pkgs/by-name/gq/gqlgen/package.nix
-+++ b/pkgs/by-name/gq/gqlgen/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "0.17.66";
-+  version = "0.17.67";
- in
- buildGoModule {
-   pname = "gqlgen";
-@@ -16,10 +16,10 @@ buildGoModule {
-     owner = "99designs";
-     repo = "gqlgen";
-     tag = "v${version}";
--    hash = "sha256-1r4HUMKdbci57XrZVbuLF5qNqhyWR591uXA2dd2G4Ys=";
-+    hash = "sha256-pNxV+8hkTksdOhAB+Z0pRKe1BUCk7zsZq4YaQ41jXkg=";
-   };
- 
--  vendorHash = "sha256-vF3eRvYeSz7fQfDAKxm60ejNFpl380vJlpiyQ+UUowA=";
-+  vendorHash = "sha256-uxNKI6yQ/oyBlgBHODs6CeTVEfm6PUIPwoTsezZmbRA=";
- 
-   subPackages = [ "." ];
- 
+[`mainProgram`]: https://nixos.org/manual/nixpkgs/unstable/#var-meta-mainProgram
+[`lib.getExe`]: https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.meta.getExe
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/389995
+base-commit: a17b3fe5a72d0eb137b95f74a84cff6a7eee0af5

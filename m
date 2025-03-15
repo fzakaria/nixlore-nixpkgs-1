@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.sleep_as_android: init at 2.3.2
-Date: Sat, 15 Mar 2025 14:34:51 +0000
-Message-ID: <389793.c2726655678@nixpkgs.nixlore.dev>
-In-Reply-To: <389793@nixpkgs.nixlore.dev>
-References: <389793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] maintainers: remove 48cf, sanana -> lzcunt (#385342)
+Date: Sat, 15 Mar 2025 14:36:59 +0000
+Message-ID: <389841.merged.1742049419@nixpkgs.nixlore.dev>
+In-Reply-To: <389841@nixpkgs.nixlore.dev>
+References: <389841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389793#issuecomment-2726655678
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you squash the package commits into one?
+Merged into release-24.11 as da1dc2d645cc7aef7458588dc94435c3b13da2aa.

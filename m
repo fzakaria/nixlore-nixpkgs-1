@@ -1,27 +1,19 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
-Date: Sat, 15 Mar 2025 11:28:12 +0000
-Message-ID: <389779.rc1996782351@nixpkgs.nixlore.dev>
-In-Reply-To: <389779.rc1996082179@nixpkgs.nixlore.dev>
-References: <389779@nixpkgs.nixlore.dev> <389779.rc1996082179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.elasticsearch8: 8.17.1 -> 8.17.2
+Date: Sat, 15 Mar 2025 11:29:35 +0000
+Message-ID: <390001.r2687651294@nixpkgs.nixlore.dev>
+In-Reply-To: <390001@nixpkgs.nixlore.dev>
+References: <390001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#discussion_r1996782351
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390001#pullrequestreview-2687651294
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manimgl/default.nix b/pkgs/development/python-modules/manimgl/default.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +      explanatory math videos, as seen in the videos of 3Blue1Brown on Youtube.
-> +      This is the original version that is maintained by Grant Sanderson which is
-> +      based on OpenGL.
-> +    '';
-> +    changelog = "https://3b1b.github.io/manim/development/changelog.html";
-> +    homepage = "https://github.com/3b1b/manim";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ ];
+Approved.
 
-Sure, why not ;) All we need to do is update this package when new releases are published and fix the package if something breaks.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

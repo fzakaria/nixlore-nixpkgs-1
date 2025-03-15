@@ -1,48 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions-update: init
-Date: Sat, 15 Mar 2025 13:04:29 +0000
-Message-ID: <389585.rc1996849716@nixpkgs.nixlore.dev>
-In-Reply-To: <389585.patch.7267da65b7ae@nixpkgs.nixlore.dev>
-References: <389585@nixpkgs.nixlore.dev> <389585.patch.7267da65b7ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: generate static executables when isStatic
+Date: Sat, 15 Mar 2025 13:06:29 +0000
+Message-ID: <390021.c2726539074@nixpkgs.nixlore.dev>
+In-Reply-To: <390021@nixpkgs.nixlore.dev>
+References: <390021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389585#discussion_r1996849716
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390021#issuecomment-2726539074
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vscode-extensions-update/vscode_extensions_update.py b/pkgs/by-name/vs/vscode-extensions-update/vscode_extensions_update.py
-> @@ -0,0 +1,282 @@
-> [...]
-> +        if not self.systems:
-> +            self.systems = [self.get_nix_system()]
-> +        print(f"VSCode version: {self.target_vscode_version}")
-> +        print(f"Extension Marketplace ID: {self.extension_marketplace_id}")
-> +
-> +    def execute_command(
-> +        self, command: str, capture_output: bool = True, exit_on_error: bool = True
-> +    ) -> str:
+> I was under the impression that the point of pkgsStatic was for when you want to ship an executable to a non-nix machine and not worry about dependencies.
 
-Nice to have: This return type should be `str | False`, but I think it needs work. I think that if there's an exception, the exception should be immediately raised.
+Yes, in principle I agree.
 
-Something like this:
+But shipping a single executable is not always possible, when we're looking at modules. For examples you can't statically link all PostgreSQL extensions *into* `postgres` - that just doesn't work.
 
-```python
-def execute_command(
-    self, command: str, capture_output: bool = True, exit_on_error: bool = True
-) -> str:
-    """
-    Executes a shell command and returns its output.
-    Raises an error if the command fails.
-    """
-    return subprocess.run(
-        command,
-        shell=True,
-        check=True,
-        capture_output=capture_output,
-        text=True,
-    ).stdout.strip()
-```
+That's how my different interpretation developed, where `pkgsStatic` is about "no dynamic *linking*", but "dlopen at run-time" is OK. Granted, this is only *my* interpretation so far, given the lack of feedback in https://github.com/NixOS/nixpkgs/issues/61575#issuecomment-2646471300.
 
-(`exit_on_error` should be handled differently)
+It appears allowing to build dynamic executables in principle would also fix some bad autoconf tests, such as those for PostgreSQL. IIRC, I also observed the exact same failure for GHC when compiling `pkgsCross.x86_64-freebsd.pkgsStatic.haskellPackages.hello`, so there seem to also be cases where just the configure test is broken, but the result afterwards (compiling static executables) is *probably* fine.
+
+Edit: Just confirmed - yes GHC in pkgsStatic for FreeBSD fails the same way during configure.

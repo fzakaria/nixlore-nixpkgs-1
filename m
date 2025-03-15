@@ -1,22 +1,19 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: standardize JDKs on darwin
-Date: Sat, 15 Mar 2025 02:15:39 +0000
-Message-ID: <375212.rc1996509832@nixpkgs.nixlore.dev>
-In-Reply-To: <375212.rc1996342164@nixpkgs.nixlore.dev>
-References: <375212@nixpkgs.nixlore.dev> <375212.rc1996342164@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Betterbird
+Date: Sat, 15 Mar 2025 08:35:05 +0000
+Message-ID: <375417.c2726354175@nixpkgs.nixlore.dev>
+In-Reply-To: <375417@nixpkgs.nixlore.dev>
+References: <375417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375212#discussion_r1996509832
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375417#issuecomment-2726354175
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
-> @@ -67,6 +70,7 @@ let
->      passthru = {
->        jre = result;
->        home = result;
-> +      bundle = "${result}/Library/Java/JavaVirtualMachines/${name-prefix}-${lib.versions.major finalAttrs.version}.jdk";
-
-I included it in this PR because I was also the one to introduce the usage of `finalAttrs` in the first place, but I did separate it out into its own commit. I'm happy to squash it into the previous commit or discard it entirely if you'd prefer
+```
+$ nix eval -f. betterbird
+[...]
+error: betterbird has been removed as there were insufficient maintainer resources to keep up with security updates
+```

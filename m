@@ -1,18 +1,31 @@
-From: "TheStachelfisch" <TheStachelfisch@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] moonraker (and friends): update, wire up klipper-estimator analysis support
-Date: Thu, 13 Mar 2025 18:20:21 +0000
-Message-ID: <382068.c2722322769@nixpkgs.nixlore.dev>
-In-Reply-To: <382068@nixpkgs.nixlore.dev>
-References: <382068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pdftms: init at 0-unstable-2025-02-14
+Date: Sat, 15 Mar 2025 09:53:54 +0000
+Message-ID: <382059.rc1996704744@nixpkgs.nixlore.dev>
+In-Reply-To: <382059.patch.40b37bb42422@nixpkgs.nixlore.dev>
+References: <382059@nixpkgs.nixlore.dev> <382059.patch.40b37bb42422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382068#issuecomment-2722322769
-X-GitHub-Login: TheStachelfisch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382059#discussion_r1996704744
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You might want to restart systemd-tmpfiles.
+> diff --git a/pkgs/by-name/pd/pdftms/package.nix b/pkgs/by-name/pd/pdftms/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    install -Dm755 build/pdftms -t $out/bin
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "PDF TUI Managment System";
+> +    homepage = "https://github.com/pingponghero12/pdftms";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
 
-Didn't do anything.
-My tmp files on the system are also set to be cleaned on every boot with `boot.tmp.cleanOnBoot = true;`.
+```suggestion
+    platforms = platforms.linux;
+    maintainers = [ lib.maintainers.pingponghero12 ];
+```
+And you need to add yourself to maintainer-list.nix :)

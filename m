@@ -1,41 +1,32 @@
-From: "kilianar" <mail@kilianar.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] verapdf: 1.26.4 -> 1.26.5
-Date: Sat, 15 Mar 2025 11:58:43 +0000
-Message-ID: <390112.patch.385cf708bdfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] verapdf: "fix" mvnHash
+Date: Sat, 15 Mar 2025 11:58:44 +0000
+Message-ID: <390112.patch.3aed4585852f@nixpkgs.nixlore.dev>
 In-Reply-To: <390112@nixpkgs.nixlore.dev>
 References: <390112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390112/commits/385cf708bdfb6b707f91e5b1a2a7045185b3168b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390112/commits/3aed4585852f528aec6b9529e4e0d8e9c364cb1e
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/veraPDF/veraPDF-apps/releases/tag/v1.26.5
 ---
- pkgs/by-name/ve/verapdf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ve/verapdf/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ve/verapdf/package.nix b/pkgs/by-name/ve/verapdf/package.nix
-index 77e3185e5818..40982860feeb 100644
+index 40982860feeb..729ffecf834a 100644
 --- a/pkgs/by-name/ve/verapdf/package.nix
 +++ b/pkgs/by-name/ve/verapdf/package.nix
-@@ -10,7 +10,7 @@
- }:
- maven.buildMavenPackage rec {
-   pname = "verapdf";
--  version = "1.26.4";
-+  version = "1.26.5";
- 
-   mvnParameters = "-pl '!installer' -Dverapdf.timestamp=1980-01-01T00:00:02Z -Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
- 
-@@ -23,7 +23,7 @@ maven.buildMavenPackage rec {
+@@ -23,7 +23,8 @@ maven.buildMavenPackage rec {
  
    patches = [ ./stable-maven-plugins.patch ];
  
--  mvnHash = "sha256-VXivLGt440MfloWedtQlGukuZk0yui1QhjrpXGNNzqY=";
-+  mvnHash = "sha256-qRd/IatxEj12wH12JcZwrWfKffaAs+KSuKFN2yhlMyI=";
+-  mvnHash = "sha256-qRd/IatxEj12wH12JcZwrWfKffaAs+KSuKFN2yhlMyI=";
++  # FIXME: this hash keeps changing over time??
++  mvnHash = "sha256-uFY92BFsIu9B6clwQV3l718DsBxvswANrKEBIFGNXN4=";
  
    nativeBuildInputs = [
      makeWrapper

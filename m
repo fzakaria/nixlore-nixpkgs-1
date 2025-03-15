@@ -1,90 +1,56 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskell.compiler.ghc912: 9.12.1 -> 9.12.2
-Date: Sat, 15 Mar 2025 19:42:56 +0000
-Message-ID: <390207.patch.7a2f616d2f11@nixpkgs.nixlore.dev>
-In-Reply-To: <390207@nixpkgs.nixlore.dev>
-References: <390207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] dolphin-emu[-primehack]: cleanup, move to by-name
+Date: Sat, 15 Mar 2025 19:43:44 +0000
+Message-ID: <390208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390207/commits/7a2f616d2f1111a0c7d852b0b7b9fabeb4f68de7
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390208
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keeping ghc9121 in release-haskell.nix is pointless since it has a
-miscompilation bug that affects central packages.
+## Things done
 
-Co-authored-by: sternenseemann <sternenseemann@systemli.org>
+- **dolphin-emu: format**
+- **dolphin-emu: move to by-name**
+- **dolphin-emu: cleanup, modernize**
+- **dolphin-emu-primehack: move to by-name**
+- **dolphin-emu-primehack: cleanup, modernize**
+- **dolphin-emu-primehack: do not add darwin-only dependencies when building for linux**
+
+--> To be reviewed commit by commit <--
+
+cc @pbsds, @Madouura
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/haskell-packages.nix |  4 ++--
- pkgs/top-level/release-haskell.nix  | 11 ++++++-----
- 2 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index c31f0150e4ef..3e5459fd00f4 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -393,7 +393,7 @@ in
-         buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_19;
-         llvmPackages = pkgs.llvmPackages_19;
-       };
--      ghc912 = compiler.ghc9121;
-+      ghc912 = compiler.ghc9122;
-       ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
-         bootPkgs =
-           # No suitable bindist packaged yet
-@@ -565,7 +565,7 @@ in
-         ghc = bh.compiler.ghc9122;
-         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.12.x.nix { };
-       };
--      ghc912 = packages.ghc9121;
-+      ghc912 = packages.ghc9122;
-       ghcHEAD = callPackage ../development/haskell-modules {
-         buildHaskellPackages = bh.packages.ghcHEAD;
-         ghc = bh.compiler.ghcHEAD;
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 4ab6828c7abb..7341ab72c9b5 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -77,7 +77,8 @@ let
-     ghc983
-     ghc984
-     ghc9101
--    ghc9121
-+    # exclude ghc9121 due to severe miscompilation bug
-+    ghc9122
-   ];
- 
-   # packagePlatforms applied to `haskell.packages.*`
-@@ -582,7 +583,7 @@ let
-       hlint = lib.subtractLists [
-         compilerNames.ghc902
-         compilerNames.ghc9101
--        compilerNames.ghc9121
-+        compilerNames.ghc9122
-       ] released;
-       hpack = released;
-       hsdns = released;
-@@ -601,10 +602,10 @@ let
-       ghc-lib-parser = released;
-       ghc-lib-parser-ex = released;
-       ghc-source-gen = lib.subtractLists [
--        compilerNames.ghc9121
-+        compilerNames.ghc9122
-       ] released;
-       ghc-tags = lib.subtractLists [
--        compilerNames.ghc9121
-+        compilerNames.ghc9122
-       ] released;
-       hashable = released;
-       primitive = released;
-@@ -615,7 +616,7 @@ let
-       ];
-       weeder = lib.subtractLists [
-         compilerNames.ghc9101
--        compilerNames.ghc9121
-+        compilerNames.ghc9122
-       ] released;
-     })
-     {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390208
+base-commit: 662a5d130b4747c79afa0bb30bdb7fd5c2303780

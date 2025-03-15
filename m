@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] neatvnc: 0.9.3 -> 0.9.4
-Date: Sat, 15 Mar 2025 12:44:41 +0000
-Message-ID: <390122.patch.6cda4529f0c5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_047/100]_[Backport_release-24.11]_microsoft-edge:_133.0.?= =?utf-8?q?3065.69_->_134.0.3124.=E2=80=A6?=
+Date: Sat, 15 Mar 2025 12:44:42 +0000
+Message-ID: <390122.patch.4bba5a98e898@nixpkgs.nixlore.dev>
 In-Reply-To: <390122@nixpkgs.nixlore.dev>
 References: <390122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390122/commits/6cda4529f0c5c2674728b1c5cae899fbc7ef97ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390122/commits/4bba5a98e898c5abe18d0ca3ebf306caf19e1ddd
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35689274647e7353b29e046f975df6df4cc2a800)
----
- pkgs/by-name/ne/neatvnc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
-index fdf53608f02b..782e079a491c 100644
---- a/pkgs/by-name/ne/neatvnc/package.nix
-+++ b/pkgs/by-name/ne/neatvnc/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "neatvnc";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "any1";
-     repo = "neatvnc";
-     rev = "v${version}";
--    hash = "sha256-1ouvhMCjKsrnjD5/E13BFKXw7i0cDGOhsbcyuHNyWYI=";
-+    hash = "sha256-D9dwD5i9mScc5vn0mUxe7+0cxMI65F7LyivXn9J0aic=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 4bba5a98e898c5abe18d0ca3ebf306caf19e1ddd is a merge and has no patch of its own.]

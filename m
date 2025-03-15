@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] powerview: init at 2025.0.4
-Date: Sat, 15 Mar 2025 07:50:18 +0000
-Message-ID: <389987.rc1996634734@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 07:50:21 +0000
+Message-ID: <389987.rc1996634741@nixpkgs.nixlore.dev>
 In-Reply-To: <389987.patch.471d27d7ebbc@nixpkgs.nixlore.dev>
 References: <389987@nixpkgs.nixlore.dev> <389987.patch.471d27d7ebbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389987#discussion_r1996634734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389987#discussion_r1996634741
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,9 @@ Content-Transfer-Encoding: 8bit
 > +  python3Packages,
 > +}:
 > +python3Packages.buildPythonApplication rec {
+> +  pname = "powerview";
+> +  version = "2025.0.4";
 
 ```suggestion
-}:
-
-python3Packages.buildPythonApplication rec {
+  version = "2025.0.4-unstable-2025-03-14";
 ```

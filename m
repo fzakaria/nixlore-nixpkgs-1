@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wine-staging: 10.2 -> 10.3
-Date: Sat, 15 Mar 2025 18:30:24 +0000
-Message-ID: <390197.patch.841aa4d8ab5c@nixpkgs.nixlore.dev>
-In-Reply-To: <390197@nixpkgs.nixlore.dev>
-References: <390197@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_tomlq:_0.1.6_=E2=86=92_0.2.2?=
+Date: Sat, 15 Mar 2025 18:40:26 +0000
+Message-ID: <390198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390197/commits/841aa4d8ab5cdf90da8eb3680bf28851d2f1b5b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390198
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- use `finalAttrs` pattern
+- provide update script
+- provide changelog
+- add post‐install version check
+- update to latest upstream [release 0.2.2](https://github.com/cryptaliagy/tomlq/releases/tag/0.2.2)
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index d8123435e9fa..03976a6bde74 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -69,9 +69,9 @@ in rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the hash for staging as well.
--    version = "10.2";
-+    version = "10.3";
-     url = "https://dl.winehq.org/wine/source/10.x/wine-${version}.tar.xz";
--    hash = "sha256-nZDfts8QuBCntHifAGdxK0cw0+oqiLkfG+Jzsq0EJD8=";
-+    hash = "sha256-3j2I/wBWuC/9/KhC8RGVkuSRT0jE6gI3aOBBnDZGfD4=";
-     inherit (stable) patches;
- 
-     ## see http://wiki.winehq.org/Gecko
-@@ -117,7 +117,7 @@ in rec {
-   staging = fetchFromGitLab rec {
-     # https://gitlab.winehq.org/wine/wine-staging
-     inherit (unstable) version;
--    hash = "sha256-qWje1nJ5LIVFj5PmB6RRITYOWGovXzCLEVFTazmp30o=";
-+    hash = "sha256-H52ZM+eA0bZPHFlP+uXew7JtOH29BZcXr8hvsqPDtig=";
-     domain = "gitlab.winehq.org";
-     owner = "wine";
-     repo = "wine-staging";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390198
+base-commit: 984ac240fe8e601064d24bf2bc053bf2924f300f

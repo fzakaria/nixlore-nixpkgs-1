@@ -1,47 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] restate: 1.1.6 -> 1.2.1
-Date: Sat, 15 Mar 2025 21:58:11 +0000
-Message-ID: <382395.c2727018081@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 22:12:16 +0000
+Message-ID: <382395.c2727024147@nixpkgs.nixlore.dev>
 In-Reply-To: <382395@nixpkgs.nixlore.dev>
 References: <382395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382395#issuecomment-2727018081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382395#issuecomment-2727024147
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382395`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- restate
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- restate
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- restate
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- restate
+It fails with:
+```
+error: failed to parse test binary arguments `--skip=replicated_loglet, --skip=fast_forward_over_trim_gap`: arguments are unsupported
+```
+I think that you have to give the full test ids:
+```
+--skip=providers::local_loglet::tests::local_loglet_append_after_seal_concurrent
+```
+for instance.

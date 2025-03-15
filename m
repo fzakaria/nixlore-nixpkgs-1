@@ -1,29 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-tauri.hook: disable bundle updater; remove redundant patches
-Date: Sat, 15 Mar 2025 16:30:38 +0000
-Message-ID: <389107.rc1997044377@nixpkgs.nixlore.dev>
-In-Reply-To: <389107.rc1990234985@nixpkgs.nixlore.dev>
-References: <389107@nixpkgs.nixlore.dev> <389107.rc1990234985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cobalt: move to by-name and modernize
+Date: Sat, 15 Mar 2025 17:22:29 +0000
+Message-ID: <389398.rc1997100242@nixpkgs.nixlore.dev>
+In-Reply-To: <389398.rc1995068437@nixpkgs.nixlore.dev>
+References: <389398@nixpkgs.nixlore.dev> <389398.rc1995068437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389107#discussion_r1997044377
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389398#discussion_r1997100242
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-tauri/hook.sh b/pkgs/by-name/ca/cargo-tauri/hook.sh
-> @@ -4,6 +4,18 @@
+> diff --git a/pkgs/by-name/co/cobalt/package.nix b/pkgs/by-name/co/cobalt/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
->  export dontCargoInstall=true
->  
-> +tauriDisableUpdaterHook() {
-> +    echo "tauriDisableUpdaterHook"
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-neOJ3UqRisCcyarRIXfHyl9nAe2Wl9IXVDNwIYEQYys=";
+> +  };
 > +
-> +    @jq@ '.plugins.updater = {"active": false, "pubkey": "", "endpoints": []} |
-> +        .bundle.createUpdaterArtifacts = false' \
-> +        "${cargoRoot}/tauri.conf.json" | @sponge@ "${cargoRoot}/tauri.conf.json"
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-j2xmEoMV7lVhqj4lKWA3QdEDEGUpRlZc4ikZoDQJlB8=";
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 
-> Okay, should I add a flag to allow disabling this hook then in such cases?
-
-I think just checking to see if the file is there would be fine
+Done. Thanks.

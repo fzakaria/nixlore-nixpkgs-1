@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vscode-extensions.continue.continue_0.8.68_?= =?utf-8?q?=E2=86=92_1.1.11?=
-Date: Sat, 15 Mar 2025 09:41:57 +0000
-Message-ID: <390077.c2726395661@nixpkgs.nixlore.dev>
-In-Reply-To: <390077@nixpkgs.nixlore.dev>
-References: <390077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 4798 -> 4889
+Date: Sat, 15 Mar 2025 09:43:55 +0000
+Message-ID: <390072.merged.1742031835@nixpkgs.nixlore.dev>
+In-Reply-To: <390072@nixpkgs.nixlore.dev>
+References: <390072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390077#issuecomment-2726395661
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390072
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused how the last update https://github.com/NixOS/nixpkgs/commit/ac7dd1bf305d6bad7a2e3ab94b8cfe3af0b81fbc was just a minor update, when the latest version of continue is already 1.x.
+Merged into master as ac83b6bfcf12c6ace298b290834514afa9daeca1.

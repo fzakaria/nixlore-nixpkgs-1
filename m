@@ -1,30 +1,29 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Sat, 15 Mar 2025 21:45:52 +0000
-Message-ID: <367695.rc1997339936@nixpkgs.nixlore.dev>
-In-Reply-To: <367695.rc1981429123@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev> <367695.rc1981429123@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 21:50:15 +0000
+Message-ID: <367695.rc1997340645@nixpkgs.nixlore.dev>
+In-Reply-To: <367695.rc1978264244@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev> <367695.rc1978264244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1997339936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r1997340645
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix b/pkgs/development/rocm-modules/6/composable_kernel/ck4inductor.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/rocm-modules/6/hipblaslt/ext-op-first.diff b/pkgs/development/rocm-modules/6/hipblaslt/ext-op-first.diff
+> @@ -0,0 +1,22 @@
 > [...]
-> +    rocm-merged-llvm
-> +  ];
-> +  checkPhase = ''
-> +    if [ ! -d "$out/${python.sitePackages}/ck4inductor" ]; then
-> +      echo "ck4inductor isn't at the expected location in $out/${python.sitePackages}/ck4inductor"
-> +      exit 1
-> +    fi
-> +  '';
+> +index 3d5ace35..8c5a3841 100644
+> +--- a/library/src/amd_detail/rocblaslt/src/CMakeLists.txt
+> ++++ b/library/src/amd_detail/rocblaslt/src/CMakeLists.txt
+> +@@ -58,6 +58,8 @@ if( BUILD_WITH_TENSILE )
+> +     set(Tensile_Options ${Tensile_Options} LAZY_LIBRARY_LOADING)
+> +   endif()
+> + 
+> ++  #TensileCreateExtOpLibraries("${PROJECT_BINARY_DIR}/Tensile/library" "${Tensile_ARCHITECTURE}")
 
-When trying to use torch + ck4inductor the ROCm LLVM needs to be on path, the places that would need patched to work around that would be in torch.
-Torch has very frequent churn so maintaining patches can be very annoying.
-The way I'd expect this to be used is in a dev shell that has both torch and ck4inductor present and uses torch flags to ask it to use ck as an inductor backend.
-Removing this and assuming whoever's using it knows to have this available in the shell would work too?
+Ah yeah, the name of this is misleading, never updated it after giving up on getting this to work :sweat_smile:
+This is currently broken because it tries to use instructions with incorrect args, idk why, but building without the ext op libs didn't break anything in torch at runtime that I could find.
+I'll swap this to a substitute with a comment.

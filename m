@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yeoman: unbreak package
-Date: Sat, 15 Mar 2025 19:05:58 +0000
-Message-ID: <390136.merged.1742065558@nixpkgs.nixlore.dev>
-In-Reply-To: <390136@nixpkgs.nixlore.dev>
-References: <390136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsky-cli: init at 0.0.73
+Date: Sat, 15 Mar 2025 19:06:21 +0000
+Message-ID: <390182.rc1997238578@nixpkgs.nixlore.dev>
+In-Reply-To: <390182.patch.bdac088588fd@nixpkgs.nixlore.dev>
+References: <390182@nixpkgs.nixlore.dev> <390182.patch.bdac088588fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390136
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390182#discussion_r1997238578
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fb342eecd0bcab35cbd1251731104b3d0b9e6d1.
+> diff --git a/pkgs/by-name/bs/bsky-cli/package.nix b/pkgs/by-name/bs/bsky-cli/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    libpcap
+> +  ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+
+Add versionCheckHook

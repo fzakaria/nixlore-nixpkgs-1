@@ -1,64 +1,44 @@
-From: "seth" <getchoo@tuta.io>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] hunspell: use binary wrapper
-Date: Sat, 15 Mar 2025 22:52:58 +0000
-Message-ID: <390242.patch.8d16e5016c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] hunspell: add wrapper test
+Date: Sat, 15 Mar 2025 22:52:59 +0000
+Message-ID: <390242.patch.c6768cef4d60@nixpkgs.nixlore.dev>
 In-Reply-To: <390242@nixpkgs.nixlore.dev>
 References: <390242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390242/commits/8d16e5016c85f243705a9b33c6483bbc17fffc46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390242/commits/c6768cef4d6081e35deeb8b97921d43926dd2daa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we can remove the overhead from the script based wrapper as we don't use
-any of it's exclusive features
-
-(cherry picked from commit 0eeed0d8edb994048f32297fd77ffbfb43bd8ec7)
+(cherry picked from commit 1c77fa2a6314a62ce84e46a1494dcf3aaa948a6b)
 ---
- pkgs/by-name/hu/hunspell/wrapper.nix | 25 ++++++++++++++++++++-----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ pkgs/by-name/hu/hunspell/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/hu/hunspell/wrapper.nix b/pkgs/by-name/hu/hunspell/wrapper.nix
-index 47a5e88a03aa..678a16bee80e 100644
---- a/pkgs/by-name/hu/hunspell/wrapper.nix
-+++ b/pkgs/by-name/hu/hunspell/wrapper.nix
-@@ -2,17 +2,32 @@
-   stdenv,
+diff --git a/pkgs/by-name/hu/hunspell/package.nix b/pkgs/by-name/hu/hunspell/package.nix
+index 45b7105a4ef3..5fcef64e8044 100644
+--- a/pkgs/by-name/hu/hunspell/package.nix
++++ b/pkgs/by-name/hu/hunspell/package.nix
+@@ -2,7 +2,9 @@
    lib,
-   hunspell,
--  makeWrapper,
-+  makeBinaryWrapper,
-   dicts ? [ ],
- }:
- let
-   searchPath = lib.makeSearchPath "share/hunspell" dicts;
- in
- stdenv.mkDerivation {
--  name = (lib.appendToName "with-dicts" hunspell).name;
--  nativeBuildInputs = [ makeWrapper ];
-+  inherit (lib.appendToName "with-dicts" hunspell) name;
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-   buildCommand = ''
--    makeWrapper ${hunspell.bin}/bin/hunspell $out/bin/hunspell --prefix DICPATH : ${lib.escapeShellArg searchPath}
-+    makeWrapper ${lib.getExe hunspell} $out/bin/hunspell \
-+      --prefix DICPATH : ${lib.escapeShellArg searchPath}
-   '';
--  meta = removeAttrs hunspell.meta [ "outputsToInstall" ];
-+
-+  meta = {
-+    inherit (hunspell.meta)
-+      description
-+      longDescription
-+      homepage
-+      changelog
-+      license
-+      maintainers
-+      mainProgram
-+      platforms
-+      ;
-+  };
- }
+   stdenv,
+   autoreconfHook,
++  callPackage,
+   fetchFromGitHub,
++  hunspellDicts,
+   ncurses,
+   nix-update-script,
+   readline,
+@@ -59,6 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = {
+       pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+       version = testers.testVersion { package = finalAttrs.finalPackage; };
++      wrapper = callPackage ./wrapper.nix {
++        hunspell = finalAttrs.finalPackage;
++        dicts = [ hunspellDicts.en_US ];
++      };
+     };
+ 
+     updateScript = nix-update-script { };

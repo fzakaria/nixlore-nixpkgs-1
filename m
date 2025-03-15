@@ -1,47 +1,116 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildVscodeExtension: support `finalAttrs` through `lib.extendMkDerivation`
-Date: Sat, 15 Mar 2025 17:04:11 +0000
-Message-ID: <390180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildVscodeExtension: support `finalAttrs` through `lib.extendMkDerivation`
+Date: Sat, 15 Mar 2025 17:04:12 +0000
+Message-ID: <390180.patch.f0f9bdd5774e@nixpkgs.nixlore.dev>
+In-Reply-To: <390180@nixpkgs.nixlore.dev>
+References: <390180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390180/commits/f0f9bdd5774e1f163d1d6f8d9aa7ecb90332ccac
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inspired from https://github.com/NixOS/nixpkgs/pull/382550.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../vscode/extensions/vscode-utils.nix        | 67 +++++++++----------
+ 1 file changed, 33 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390180
-base-commit: fa292652bc0be7cc8e30c94084e787cd96a02c07
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+index 74d674dced92..6d6b1d294fa1 100644
+--- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
++++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+@@ -9,38 +9,37 @@
+   jq,
+ }:
+ let
+-  buildVscodeExtension =
+-    a@{
+-      pname ? null, # Only optional for backward compatibility.
+-      src,
+-      # Same as "Unique Identifier" on the extension's web page.
+-      # For the moment, only serve as unique extension dir.
+-      vscodeExtPublisher,
+-      vscodeExtName,
+-      vscodeExtUniqueId,
+-      configurePhase ? ''
+-        runHook preConfigure
+-        runHook postConfigure
+-      '',
+-      buildPhase ? ''
+-        runHook preBuild
+-        runHook postBuild
+-      '',
+-      dontPatchELF ? true,
+-      dontStrip ? true,
+-      nativeBuildInputs ? [ ],
+-      passthru ? { },
+-      ...
+-    }:
+-    stdenv.mkDerivation (
+-      (removeAttrs a [
+-        "vscodeExtUniqueId"
+-        "pname"
+-      ])
+-      // (lib.optionalAttrs (pname != null) {
++  buildVscodeExtension = lib.extendMkDerivation {
++    constructDrv = stdenv.mkDerivation;
++    excludeDrvArgNames = [
++      "vscodeExtUniqueId"
++    ];
++    extendDrvArgs =
++      finalAttrs:
++      {
++        pname ? null, # Only optional for backward compatibility.
++        src,
++        # Same as "Unique Identifier" on the extension's web page.
++        # For the moment, only serve as unique extension dir.
++        vscodeExtPublisher,
++        vscodeExtName,
++        vscodeExtUniqueId,
++        configurePhase ? ''
++          runHook preConfigure
++          runHook postConfigure
++        '',
++        buildPhase ? ''
++          runHook preBuild
++          runHook postBuild
++        '',
++        dontPatchELF ? true,
++        dontStrip ? true,
++        nativeBuildInputs ? [ ],
++        passthru ? { },
++        ...
++      }:
++      {
+         pname = "vscode-extension-${pname}";
+-      })
+-      // {
+ 
+         passthru = passthru // {
+           inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
+@@ -57,12 +56,12 @@ let
+         # If other directories are present but `sourceRoot` is unset, the unpacker phase fails.
+         sourceRoot = "extension";
+ 
++        # This cannot be removed, it is used by some extensions.
+         installPrefix = "share/vscode/extensions/${vscodeExtUniqueId}";
+ 
+         nativeBuildInputs = [ unzip ] ++ nativeBuildInputs;
+ 
+         installPhase = ''
+-
+           runHook preInstall
+ 
+           mkdir -p "$out/$installPrefix"
+@@ -70,8 +69,8 @@ let
+ 
+           runHook postInstall
+         '';
+-      }
+-    );
++      };
++  };
+ 
+   fetchVsixFromVscodeMarketplace =
+     mktplcExtRef: fetchurl (import ./mktplcExtRefToFetchArgs.nix mktplcExtRef);

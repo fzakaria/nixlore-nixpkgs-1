@@ -1,37 +1,34 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ruby.rubygems: 3.5.22 -> 3.6.6
-Date: Sat, 15 Mar 2025 08:56:00 +0000
-Message-ID: <390068.patch.191282c20e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bundler: 2.6.2 -> 2.6.6
+Date: Sat, 15 Mar 2025 08:56:01 +0000
+Message-ID: <390068.patch.0e2d210d0c41@nixpkgs.nixlore.dev>
 In-Reply-To: <390068@nixpkgs.nixlore.dev>
 References: <390068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390068/commits/191282c20e9339dde93712c5a7be8e56eb501e1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390068/commits/0e2d210d0c4106ef2c9d5c9073afe15b030c61c6
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rubygems/rubygems/compare/v3.5.22...v3.6.6
+https://github.com/rubygems/rubygems/compare/bundler-v2.6.2...bundler-v2.6.6
 ---
- pkgs/development/interpreters/ruby/rubygems/default.nix | 4 ++--
+ pkgs/by-name/bu/bundler/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
-index 3269f4cdf2bf..a77eddf07c78 100644
---- a/pkgs/development/interpreters/ruby/rubygems/default.nix
-+++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/by-name/bu/bundler/package.nix b/pkgs/by-name/bu/bundler/package.nix
+index b916a85837a4..769b487fca4e 100644
+--- a/pkgs/by-name/bu/bundler/package.nix
++++ b/pkgs/by-name/bu/bundler/package.nix
+@@ -12,8 +12,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.6.2";
+-  source.sha256 = "sha256-S4l1bhsFOQ/2eEkRGaEPCXOiBFzJ/LInsCqTlrKPfXQ=";
++  version = "2.6.6";
++  source.sha256 = "sha256-gysquNKtbj0nUTj7ZA3z021IGOFC0Tsne0SIZxG4l2E=";
+   dontPatchShebangs = true;
  
- stdenv.mkDerivation rec {
-   pname = "rubygems";
--  version = "3.5.22";
-+  version = "3.6.6";
- 
-   src = fetchurl {
-     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
--    hash = "sha256-IpyOOTpBLpnWoP4qIvuY99Li15zbxI5ajcym+po1bIc=";
-+    hash = "sha256-tGQv4WWY+5PUDWvN6faSUN68DxMjjK1BCnUFwM90Da0=";
-   };
- 
-   patches = [
+   postFixup = ''

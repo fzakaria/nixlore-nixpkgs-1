@@ -1,29 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gdevelop: add desktop shortcut
-Date: Sat, 15 Mar 2025 20:10:42 +0000
-Message-ID: <389875.rc1997280248@nixpkgs.nixlore.dev>
-In-Reply-To: <389875.patch.7614bd7ea90f@nixpkgs.nixlore.dev>
-References: <389875@nixpkgs.nixlore.dev> <389875.patch.7614bd7ea90f@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 20:11:04 +0000
+Message-ID: <389875.r2688288971@nixpkgs.nixlore.dev>
+In-Reply-To: <389875@nixpkgs.nixlore.dev>
+References: <389875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389875#discussion_r1997280248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389875#pullrequestreview-2688288971
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdevelop/package.nix b/pkgs/by-name/gd/gdevelop/package.nix
-> @@ -16,23 +16,32 @@ let
-> [...]
->    meta = {
->      description = "Graphical Game Development Studio";
->      homepage = "https://gdevelop.io/";
->      downloadPage = "https://github.com/4ian/GDevelop/releases";
->      license = lib.licenses.mit;
->      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
->      maintainers = with lib.maintainers; [ tombert ];
-> +    mainProgram = pname;
+Changes requested.
 
-```suggestion
-    mainProgram = "gdevelop";
-```
+Reusing `pname` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21

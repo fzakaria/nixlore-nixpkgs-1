@@ -1,15 +1,16 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] justbuild: also install just-lock
-Date: Sat, 15 Mar 2025 07:14:40 +0000
-Message-ID: <389180.merged.1742022880@nixpkgs.nixlore.dev>
-In-Reply-To: <389180@nixpkgs.nixlore.dev>
-References: <389180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL: replace SDL with SDL_compat
+Date: Sat, 15 Mar 2025 07:40:44 +0000
+Message-ID: <389106.c2726312344@nixpkgs.nixlore.dev>
+In-Reply-To: <389106@nixpkgs.nixlore.dev>
+References: <389106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389180
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389106#issuecomment-2726312344
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0a5ca3c4d5b88bf936ee8d0087baa30ba9a43c0.
+Most of these failing builds have a dependency on git, and git tests somehow keeps exploding with multiple cores.
+From my testing, this is actually and properly non-breaking.

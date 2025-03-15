@@ -1,21 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/iso-image: Consolidate ISOs Using Specialisations.
-Date: Wed, 12 Mar 2025 13:33:52 +0000
-Message-ID: <355893.r2678506992@nixpkgs.nixlore.dev>
-In-Reply-To: <355893@nixpkgs.nixlore.dev>
-References: <355893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: 17.2.0 -> 17.6.0
+Date: Sat, 15 Mar 2025 01:25:41 +0000
+Message-ID: <356040.c2726094935@nixpkgs.nixlore.dev>
+In-Reply-To: <356040@nixpkgs.nixlore.dev>
+References: <356040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893#pullrequestreview-2678506992
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356040#issuecomment-2726094935
+X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@bkp5190 17.9.1 is out now with a few security fixes, so it would be good to get this PR updated to 17.9.1. If you don't have time, I'm happy to provide a diff?
 
-I gave this a spin in a virtual machine, and things are working as expected.
-
-Also, I skimmed the code and it looks plausible.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+@leona-ya gitlab-runner is significantly out of date (we're on 17.2 from 2024-10-22, 4+ months) - it would be great if you could re-review this, so that this package can be updated, especially given recent runner security updates in 17.9.0/17.9.1.

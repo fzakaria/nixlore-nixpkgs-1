@@ -1,55 +1,41 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "Bruce Toll" <4109762+tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ec2-data fix host fingerprint output to console (regression)
-Date: Sat, 15 Mar 2025 17:28:57 +0000
-Message-ID: <390185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ec2-data fix host fingerprint output to console (regression)
+Date: Sat, 15 Mar 2025 17:28:58 +0000
+Message-ID: <390185.patch.ae4750868c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <390185@nixpkgs.nixlore.dev>
+References: <390185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390185/commits/ae4750868c4d79ed74393b73447b2d1e643b0533
 X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #322282 introduced a regression that causes the previous display of the ssh host key fingerprints to get directed to the journal rather than the console (as intended). Thus, the console only logs an empty set of fingerprints:
+PR #322282 introduced a regression that causes the previous display of
+the ssh host key fingerprints to get directed to the journal rather than
+the console (as intended). Thus, the console only logs an empty set of
+fingerprints:
 
     -----BEGIN SSH HOST KEY FINGERPRINTS-----
     -----END SSH HOST KEY FINGERPRINTS-----
 
-The fix is to reorder the bash statement that invokes ssh-keygen so that the ssh-keygen output is directed to /dev/console.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] Created an AMI and launched on AWS to verify that fingerprints are now displayed on console
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@arianvp @tylerjl @JohnRTitor
-
+The fix is to reorder the bash statement that invokes ssh-keygen so
+that the ssh-keygen output is directed to /dev/console.
 ---
+ nixos/modules/virtualisation/ec2-data.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390185
-base-commit: e44f5a37cff768682b2c9114fdaf9f52c55822b6
+diff --git a/nixos/modules/virtualisation/ec2-data.nix b/nixos/modules/virtualisation/ec2-data.nix
+index e3df23dfff6a..84508da0c5a0 100644
+--- a/nixos/modules/virtualisation/ec2-data.nix
++++ b/nixos/modules/virtualisation/ec2-data.nix
+@@ -87,7 +87,7 @@ with lib;
+         # ec2-get-console-output.
+         echo "-----BEGIN SSH HOST KEY FINGERPRINTS-----" > /dev/console
+         for i in /etc/ssh/ssh_host_*_key.pub; do
+-            ${config.programs.ssh.package}/bin/ssh-keygen -l -f "$i" || true > /dev/console
++            ${config.programs.ssh.package}/bin/ssh-keygen -l -f "$i" > /dev/console || true
+         done
+         echo "-----END SSH HOST KEY FINGERPRINTS-----" > /dev/console
+       '';

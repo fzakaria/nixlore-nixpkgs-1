@@ -1,47 +1,111 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopeed: 1.6.10 -> 1.6.11
-Date: Sat, 15 Mar 2025 17:30:03 +0000
-Message-ID: <390186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopeed: 1.6.10 -> 1.6.11
+Date: Sat, 15 Mar 2025 17:30:04 +0000
+Message-ID: <390186.patch.e7bbbbb609df@nixpkgs.nixlore.dev>
+In-Reply-To: <390186@nixpkgs.nixlore.dev>
+References: <390186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390186/commits/e7bbbbb609df41ea90ea9b226990206a45493723
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/GopeedLab/gopeed/releases/tag/v1.6.11
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/gopeed/package.nix       | 18 ++++++++++++------
+ pkgs/by-name/go/gopeed/pubspec.lock.json | 13 ++++++++++++-
+ 2 files changed, 24 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390186
-base-commit: e44f5a37cff768682b2c9114fdaf9f52c55822b6
+diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
+index ae355551d6c5..35feec1bf524 100644
+--- a/pkgs/by-name/go/gopeed/package.nix
++++ b/pkgs/by-name/go/gopeed/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ 
+ let
+-  version = "1.6.10";
++  version = "1.6.11";
+ 
+   src = fetchFromGitHub {
+     owner = "GopeedLab";
+     repo = "gopeed";
+     tag = "v${version}";
+-    hash = "sha256-sTKPSgy1jDavEd/IM8F6dxojp8oOQTo3/w/YV21JR/Q=";
++    hash = "sha256-ayPqLRWYSa0rSHqGFS4xp3wUVAl4tfsSPs/SQcUQD60=";
+   };
+ 
+   metaCommon = {
+@@ -45,14 +45,17 @@ let
+   };
+ in
+ flutter324.buildFlutterApplication {
+-  inherit version src libgopeed;
++  inherit version src;
+   pname = "gopeed";
+ 
+   sourceRoot = "${src.name}/ui/flutter";
+ 
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+ 
+-  gitHashes.permission_handler_windows = "sha256-MRTmuH0MfhGaMEb9bRotimAPRlFyl3ovtJUJ2WK7+DA=";
++  gitHashes = {
++    install_plugin = "sha256-3FM08D2pbtWmitf8R4pAylVqum7IfbWh6pOIEhJdySk=";
++    permission_handler_windows = "sha256-MRTmuH0MfhGaMEb9bRotimAPRlFyl3ovtJUJ2WK7+DA=";
++  };
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
+ 
+@@ -61,7 +64,7 @@ flutter324.buildFlutterApplication {
+   preBuild = ''
+     mkdir -p linux/bundle/lib
+     cp ${libgopeed}/lib/libgopeed.so linux/bundle/lib/libgopeed.so
+-    cp ${libgopeed}/bin/host assets/host/host
++    cp ${libgopeed}/bin/host assets/exec/host
+   '';
+ 
+   postInstall = ''
+@@ -75,7 +78,10 @@ flutter324.buildFlutterApplication {
+       --add-rpath $out/app/gopeed/lib $out/app/gopeed/gopeed
+   '';
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    inherit libgopeed;
++    updateScript = ./update.sh;
++  };
+ 
+   meta = metaCommon // {
+     mainProgram = "gopeed";
+diff --git a/pkgs/by-name/go/gopeed/pubspec.lock.json b/pkgs/by-name/go/gopeed/pubspec.lock.json
+index 62e21f14af5c..1c46402df193 100644
+--- a/pkgs/by-name/go/gopeed/pubspec.lock.json
++++ b/pkgs/by-name/go/gopeed/pubspec.lock.json
+@@ -337,7 +337,7 @@
+       "version": "0.3.4+2"
+     },
+     "crypto": {
+-      "dependency": "transitive",
++      "dependency": "direct main",
+       "description": {
+         "name": "crypto",
+         "sha256": "1e445881f28f22d6140f181e07737b22f1e099a5e1ff94b0af2f9e4a463f4855",
+@@ -680,6 +680,17 @@
+       "source": "hosted",
+       "version": "4.3.0"
+     },
++    "install_plugin": {
++      "dependency": "direct main",
++      "description": {
++        "path": ".",
++        "ref": "cf08af829f4a4145634f8a047108f505fdbe5eaa",
++        "resolved-ref": "cf08af829f4a4145634f8a047108f505fdbe5eaa",
++        "url": "https://github.com/hui-z/flutter_install_plugin.git"
++      },
++      "source": "git",
++      "version": "2.1.0"
++    },
+     "intl": {
+       "dependency": "transitive",
+       "description": {

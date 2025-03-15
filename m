@@ -1,15 +1,28 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] switch-to-configuration: Rust cleanups
-Date: Fri, 14 Mar 2025 14:03:00 +0000
-Message-ID: <356281.closed.1741960980@nixpkgs.nixlore.dev>
-In-Reply-To: <356281@nixpkgs.nixlore.dev>
-References: <356281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kubernetes-validate: init at 1.31.0
+Date: Sat, 15 Mar 2025 09:26:57 +0000
+Message-ID: <356174.rc1996691314@nixpkgs.nixlore.dev>
+In-Reply-To: <356174.patch.720170e06206@nixpkgs.nixlore.dev>
+References: <356174@nixpkgs.nixlore.dev> <356174.patch.720170e06206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356281
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174#discussion_r1996691314
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ku/kubernetes-validate/unwrapped.nix b/pkgs/by-name/ku/kubernetes-validate/unwrapped.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  dependencies = [
+> +    pyyaml
+> +    jsonschema
+> +    typing-extensions
+> +    importlib-resources
+> +    packaging
+> +    referencing
+
+nit: sort alphabetically.
+Otherwise, LGTM!

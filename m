@@ -1,37 +1,16 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencommit: 3.2.5 -> 3.2.7
-Date: Sat, 15 Mar 2025 09:14:19 +0000
-Message-ID: <389929.r2687537174@nixpkgs.nixlore.dev>
-In-Reply-To: <389929@nixpkgs.nixlore.dev>
-References: <389929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-chromecast: 0.3.2 -> 0.3.3
+Date: Sat, 15 Mar 2025 09:20:15 +0000
+Message-ID: <389728.c2726371494@nixpkgs.nixlore.dev>
+In-Reply-To: <389728@nixpkgs.nixlore.dev>
+References: <389728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389929#pullrequestreview-2687537174
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389728#issuecomment-2726371494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389929`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencommit
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencommit
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #390074

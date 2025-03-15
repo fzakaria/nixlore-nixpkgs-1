@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible-later: relax python-json-logger
-Date: Sat, 15 Mar 2025 12:15:52 +0000
-Message-ID: <390118.c2726483058@nixpkgs.nixlore.dev>
-In-Reply-To: <390118@nixpkgs.nixlore.dev>
-References: <390118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflared: remove assertion for certificateFile
+Date: Sat, 15 Mar 2025 12:18:37 +0000
+Message-ID: <390109.r2687677864@nixpkgs.nixlore.dev>
+In-Reply-To: <390109@nixpkgs.nixlore.dev>
+References: <390109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390118#issuecomment-2726483058
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390109#pullrequestreview-2687677864
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390118`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ansible-later
-- ansible-later.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

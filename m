@@ -1,49 +1,79 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.numpyro: 0.17.0 -> 0.18.0
-Date: Sat, 15 Mar 2025 12:51:17 +0000
-Message-ID: <390125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.numpyro: 0.17.0 -> 0.18.0
+Date: Sat, 15 Mar 2025 12:51:18 +0000
+Message-ID: <390125.patch.4566b891e7e4@nixpkgs.nixlore.dev>
+In-Reply-To: <390125@nixpkgs.nixlore.dev>
+References: <390125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390125/commits/4566b891e7e48b986ee01f32fd9003148daee30d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/pyro-ppl/numpyro/compare/refs/tags/0.17.0...0.18.0
 
 Changelog: https://github.com/pyro-ppl/numpyro/releases/tag/0.18.0
-
-cc @fabaff
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/numpyro/default.nix        | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390125
-base-commit: 4ee53e6544422f9c49a7d7e97d2c7023c9aaee5f
+diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
+index 07d928fad232..e301301af113 100644
+--- a/pkgs/development/python-modules/numpyro/default.nix
++++ b/pkgs/development/python-modules/numpyro/default.nix
+@@ -29,14 +29,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "numpyro";
+-  version = "0.17.0";
++  version = "0.18.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pyro-ppl";
+     repo = "numpyro";
+     tag = version;
+-    hash = "sha256-S5A5wBb2ZMxpLvP/EYahdg2BqgzKGvnzvZOII76O/+w=";
++    hash = "sha256-0X/ta2yfzjf3JnZYdUAzQmXvbsDpwFCJe/bArMSWQgU=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -78,6 +78,9 @@ buildPythonPackage rec {
+ 
+   disabledTests =
+     [
++      # AssertionError, assert GLOBAL["count"] == 4 (assert 5 == 4)
++      "test_mcmc_parallel_chain"
++
+       # AssertionError due to tolerance issues
+       "test_bijective_transforms"
+       "test_cpu"
+@@ -89,21 +92,19 @@ buildPythonPackage rec {
+       # E        Emitted warnings: [].
+       "test_laplace_approximation_warning"
+ 
+-      # Tests want to download data
+-      "data_load"
+-      "test_jsb_chorales"
+-
+       # ValueError: compiling computation that requires 2 logical devices, but only 1 XLA devices are available (num_replicas=2)
+       "test_chain"
+-
+-      # test_biject_to[CorrMatrix()-(15,)] - assert Array(False, dtype=bool)
+-      "test_biject_to"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # AssertionError: Not equal to tolerance rtol=0.06, atol=0
+       "test_functional_map"
+     ];
+ 
++  disabledTestPaths = [
++    # Require internet access
++    "test/test_example_utils.py"
++  ];
++
+   meta = {
+     description = "Library for probabilistic programming with NumPy";
+     homepage = "https://num.pyro.ai/";

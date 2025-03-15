@@ -1,15 +1,26 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zvbi: 0.2.43 -> 0.2.44
-Date: Sat, 15 Mar 2025 08:09:34 +0000
-Message-ID: <389957.merged.1742026174@nixpkgs.nixlore.dev>
-In-Reply-To: <389957@nixpkgs.nixlore.dev>
-References: <389957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.44.0 -> 11.45.1
+Date: Sat, 15 Mar 2025 08:10:39 +0000
+Message-ID: <390044.c2726326295@nixpkgs.nixlore.dev>
+In-Reply-To: <390044@nixpkgs.nixlore.dev>
+References: <390044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389957
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390044#issuecomment-2726326295
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 53225d42f91b9b71aac1ac4880e86da1c176d10f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390044`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cnspec

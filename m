@@ -1,31 +1,19 @@
-From: "Soham Chowdhury" <evertedsphere@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Ensure sudachi-rs patch is also applied when building sudachipy
-Date: Sat, 15 Mar 2025 10:44:42 +0000
-Message-ID: <390098.patch.1b0d64b274b9@nixpkgs.nixlore.dev>
-In-Reply-To: <390098@nixpkgs.nixlore.dev>
-References: <390098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] buildNpmPackage: support finalAttrs through lib.extendMkDerivation
+Date: Sat, 15 Mar 2025 10:46:01 +0000
+Message-ID: <390099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390098/commits/1b0d64b274b918804aadfa8b5c2c81c75c238940
-X-GitHub-Login: evertedsphere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390099
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sudachipy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Inspired from https://github.com/NixOS/nixpkgs/pull/382550.
 
-diff --git a/pkgs/development/python-modules/sudachipy/default.nix b/pkgs/development/python-modules/sudachipy/default.nix
-index 1aae53dafc49..6713192499e8 100644
---- a/pkgs/development/python-modules/sudachipy/default.nix
-+++ b/pkgs/development/python-modules/sudachipy/default.nix
-@@ -18,6 +18,8 @@ buildPythonPackage rec {
-   pname = "sudachipy";
-   inherit (sudachi-rs) src version;
- 
-+  patches = sudachi-rs.cargoPatches;
-+
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
-     name = "${pname}-${version}";
+Nixfmt is done on the 2nd commit to allow easier commit by commit review.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390099
+base-commit: fb3a374b6d112b7b56a0ab1230e4a115047f48c8

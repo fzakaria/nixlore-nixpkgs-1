@@ -1,63 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.surepy: refactor
-Date: Sat, 15 Mar 2025 12:24:37 +0000
-Message-ID: <390121.patch.16a8c896a231@nixpkgs.nixlore.dev>
-In-Reply-To: <390121@nixpkgs.nixlore.dev>
-References: <390121@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [24.11] electron-{source,bin,chromedriver}: 33.4.3 -> 33.4.5, 34.3.2 -> 34.3.3 #389784
+Date: Sat, 15 Mar 2025 12:43:55 +0000
+Message-ID: <390122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390121/commits/16a8c896a23103aa9b33411c0927d7f6c13b9f32
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390122
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/surepy/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Manual backport of 389784
 
-diff --git a/pkgs/development/python-modules/surepy/default.nix b/pkgs/development/python-modules/surepy/default.nix
-index 4a0ceeea17f2..154e80a938fd 100644
---- a/pkgs/development/python-modules/surepy/default.nix
-+++ b/pkgs/development/python-modules/surepy/default.nix
-@@ -20,13 +20,13 @@
- buildPythonPackage rec {
-   pname = "surepy";
-   version = "0.9.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "benleb";
--    repo = pname;
-+    repo = "surepy";
-     tag = "v${version}";
-     hash = "sha256-ETgpXSUUsV1xoZjdnL2bzn4HwDjKC2t13yXwf28OBqI=";
-   };
-@@ -37,9 +37,9 @@ buildPythonPackage rec {
-     "rich"
-   ];
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiodns
-     aiohttp
-     async-timeout
-@@ -60,9 +60,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python library to interact with the Sure Petcare API";
--    mainProgram = "surepy";
-     homepage = "https://github.com/benleb/surepy";
--    license = with licenses; [ mit ];
-+    changelog = "https://github.com/benleb/surepy/releases/tag/v${src.tag}";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "surepy";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390122
+base-commit: 5cd068d37b8f0f400ecd18a7ca43813364a78d17

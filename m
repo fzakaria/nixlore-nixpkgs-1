@@ -1,17 +1,16 @@
-From: "caffineehacker" <caffineehacker@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cloudflared: add option for cert.pem and use dynamic user
-Date: Fri, 14 Mar 2025 20:07:08 +0000
-Message-ID: <383499.c2725645959@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 00:49:18 +0000
+Message-ID: <383499.c2726072107@nixpkgs.nixlore.dev>
 In-Reply-To: <383499@nixpkgs.nixlore.dev>
 References: <383499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383499#issuecomment-2725645959
-X-GitHub-Login: caffineehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383499#issuecomment-2726072107
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cert.pem should only be necessary for creating / managing tunnels. A tunnel config can include a tunnel secret which is all that is needed to connect and direct incoming traffic. This page should show the comparison between the two credentials: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/local-management/tunnel-permissions/.
-
-I really appreciate your changes here as I had my own hack for passing my secret config into a container since the cloudflare setup didn't support systemd's LoadCredential (https://github.com/caffineehacker/nix/blob/0ea2d559bb6aa86421118731039b276eb471572d/containers/cloudflared.nix#L69)
+Thanks for the explanation! I'll make a PR tomorrow fixing this, either by
+removing the assert or by requiring having the other option

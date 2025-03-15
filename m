@@ -1,15 +1,26 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alistral: init at 0.5.2
-Date: Sat, 15 Mar 2025 10:43:09 +0000
-Message-ID: <387385.c2726432841@nixpkgs.nixlore.dev>
-In-Reply-To: <387385@nixpkgs.nixlore.dev>
-References: <387385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bibiman: init at 0.11.0
+Date: Sat, 15 Mar 2025 16:01:21 +0000
+Message-ID: <387542.rc1996983301@nixpkgs.nixlore.dev>
+In-Reply-To: <387542.patch.0fd5f8af14b5@nixpkgs.nixlore.dev>
+References: <387542@nixpkgs.nixlore.dev> <387542.patch.0fd5f8af14b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387385#issuecomment-2726432841
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387542#discussion_r1996983301
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback, applied the changes and did some other small improvements
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4448,6 +4448,12 @@
+>      githubId = 71959829;
+>      name = "Cleeyv";
+>    };
+> +  clementpoiret = {
+> +    email = "poiret.clement@outlook.fr";
+> +    github = "clementpoiret";
+> +    githubId = 10899984;
+> +    name = "Clement POIRET";
+
+Is the surname supposed to be all capital letters?

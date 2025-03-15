@@ -1,12 +1,12 @@
 From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: init at 0.1.8
-Date: Sat, 15 Mar 2025 01:33:26 +0000
-Message-ID: <389933.rc1996491707@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 01:34:28 +0000
+Message-ID: <389933.rc1996492171@nixpkgs.nixlore.dev>
 In-Reply-To: <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
 References: <389933@nixpkgs.nixlore.dev> <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933#discussion_r1996491707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933#discussion_r1996492171
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
 > @@ -0,0 +1,71 @@
 > [...]
-> +  cairo,
-> +  pango,
-> +  libxkbcommon,
-> +  glib,
-> +  pipewire,
-> +}:
+> +    cairo
+> +    pango
+> +    glib
+> +    pipewire
+> +    libxkbcommon
+> +  ];
 > +
-> +rustPlatform.buildRustPackage rec {
-
-Not strictly necessary, but could use `finalAttrs` pattern instead for easier overriding
+> +  LIBCLANG_PATH = "${libclang.lib}/lib";
 
 ```suggestion
-rustPlatform.buildRustPackage (finalAttrs: {
+  env.LIBCLANG_PATH = "${lib.getLib libclang}/lib";
 ```

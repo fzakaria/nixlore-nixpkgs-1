@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] typos: 1.30.0 -> 1.30.2
-Date: Sat, 15 Mar 2025 09:34:10 +0000
-Message-ID: <390069.closed.1742031250@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 09:34:15 +0000
+Message-ID: <390069.reopened.1742031255@nixpkgs.nixlore.dev>
 In-Reply-To: <390069@nixpkgs.nixlore.dev>
 References: <390069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

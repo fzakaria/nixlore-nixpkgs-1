@@ -1,19 +1,27 @@
-From: "siddharth-narayan" <siddharth-narayan@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
-Date: Sat, 15 Mar 2025 17:44:00 +0000
-Message-ID: <364167.c2726830157@nixpkgs.nixlore.dev>
-In-Reply-To: <364167@nixpkgs.nixlore.dev>
-References: <364167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinchflat: init at 2025.3.17, nixos/pinchflat: init
+Date: Sat, 15 Mar 2025 17:50:45 +0000
+Message-ID: <364135.rc1997137116@nixpkgs.nixlore.dev>
+In-Reply-To: <364135.rc1996349939@nixpkgs.nixlore.dev>
+References: <364135@nixpkgs.nixlore.dev> <364135.rc1996349939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#issuecomment-2726830157
-X-GitHub-Login: siddharth-narayan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364135#discussion_r1997137116
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps a way to configure openssl similar to the way different BLAS/LAPACK implementations are selected would be a good way to go about it?
+> diff --git a/pkgs/by-name/pi/pinchflat/package.nix b/pkgs/by-name/pi/pinchflat/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Your next YouTube media manager";
+> +    homepage = "https://github.com/kieraneglin/pinchflat";
+> +    license = lib.licenses.agpl3Only;
+> +    maintainers = with lib.maintainers; [ charludo ];
+> +    platforms = [ "x86_64-linux" ];
 
-Reading over it, this implementation seems similar: somebody can use ``openssl.override { proivders = []; }`` with their own packages, similar to how someone can use ```lapack.override { lapackProvider = ... }```
-
-The only issue I have is with the handling of the config, which is not the nicest way to handle the config, but because it's a nonstandard format I don't see a better way.
+Oh, awesome, thank you! 🎉

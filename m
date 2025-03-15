@@ -1,231 +1,47 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iniparser: 4.2.5 -> 4.2.6
-Date: Sat, 15 Mar 2025 08:04:54 +0000
-Message-ID: <390029.c2726323071@nixpkgs.nixlore.dev>
-In-Reply-To: <390029@nixpkgs.nixlore.dev>
-References: <390029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expat: 2.6.4 -> 2.7.0
+Date: Sat, 15 Mar 2025 08:06:46 +0000
+Message-ID: <390052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390029#issuecomment-2726323071
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390052
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/libexpat/libexpat/blob/R_2_7_0/expat/Changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 390029`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- mailnagWithPlugins
-- mailnagWithPlugins.dist
-- xmonad_log_applet
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 2 packages failed to build:
-
-- apacheHttpdPackages.mod_tile
-- plasticity
-
-  :white_check_mark: 195 packages built:
-
-- CuboCore.coreaction
-- CuboCore.corearchiver
-- CuboCore.corefm
-- CuboCore.coregarage
-- CuboCore.corehunt
-- CuboCore.coreimage
-- CuboCore.coreinfo
-- CuboCore.corekeyboard
-- CuboCore.corepad
-- CuboCore.corepaint
-- CuboCore.corepdf
-- CuboCore.corepins
-- CuboCore.corerenamer
-- CuboCore.coreshot
-- CuboCore.corestats
-- CuboCore.corestuff
-- CuboCore.coreterminal
-- CuboCore.coretime
-- CuboCore.coretoppings
-- CuboCore.coreuniverse
-- CuboCore.libcsys
-- adapta-gtk-theme
-- almanah
-- astal.cava
-- astal.mpris
-- ayatana-indicator-datetime
-- blivet-gui
-- blivet-gui.dist
-- bubblemail
-- bubblemail.dist
-- budgie-control-center
-- budgie-control-center.debug
-- calls
-- calls.devdoc
-- cantata
-- cava
-- cavalcade
-- cavalcade.dist
-- cavalier
-- cheese
-- cheese.devdoc
-- cheese.man
-- cinnamon-common
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- clementine
-- deepin.dde-control-center
-- deepin.dde-control-center.dev
-- deepin.dde-device-formatter
-- deepin.dde-file-manager
-- deepin.dde-gsettings-schemas
-- deepin.dde-network-core
-- deepin.dde-session-shell
-- deepin.dde-session-shell.dev
-- deepin.deepin-anything
-- deepin.deepin-compressor
-- deepin.deepin-pw-check
-- deepin.udisks2-qt5
-- deepin.util-dfm
-- endeavour
-- enlightenment.enlightenment
-- eos-installer
-- evolution
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-data-server-gtk4.dev
-- evolution-data-server.dev
-- evolution-ews
-- evolutionWithPlugins
-- exaile
-- folks
-- folks.dev
-- folks.devdoc
-- geary
-- gfbgraph
-- gfbgraph.dev
-- gfbgraph.devdoc
-- gitg
-- gnome-applets
-- gnome-browser-connector
-- gnome-calendar
-- gnome-contacts
-- gnome-control-center
-- gnome-control-center.debug
-- gnome-disk-utility
-- gnome-flashback
-- gnome-multi-writer
-- gnome-music
-- gnome-notes
-- gnome-online-accounts
-- gnome-online-accounts-gtk
-- gnome-online-accounts.debug
-- gnome-online-accounts.dev
-- gnome-online-accounts.devdoc
-- gnome-online-accounts.man
-- gnome-panel
-- gnome-panel-with-modules
-- gnome-panel.dev
-- gnome-panel.man
-- gnome-photos
-- gnome-photos.installedTests
-- gnome-recipes
-- gnome-session
-- gnome-session.debug
-- gnome-session.sessions
-- gnome-shell
-- gnome-shell.debug
-- gnome-shell.devdoc
-- gnome-tweaks
-- gnome.gvfs
-- gnome.gvfs.debug
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- grilo-plugins
-- gvfs
-- gvfs.debug
-- iniparser
-- libblockdev
-- libblockdev.dev
-- libblockdev.devdoc
-- libblockdev.python
-- libcava
-- libgdata
-- libgdata.dev
-- libgdata.installedTests
-- libmsgraph
-- libmsgraph.dev
-- libmsgraph.devdoc
-- libndctl
-- libndctl.dev
-- libndctl.man
-- libzapojit
-- libzapojit.dev
-- lomiri.lomiri
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-system-settings-unwrapped.dev
-- lomiri.mediascanner2
-- lomiri.mediascanner2.dev
-- mate.mate-control-center
-- mate.mate-panel-with-applets
-- mate.mate-settings-daemon-wrapped
-- mate.mate-utils
-- matrix-gtk-theme
-- mediawriter
-- mojave-gtk-theme
-- monitor
-- mpd-notification
-- nemo
-- nemo-fileroller
-- nemo-python
-- nemo-seahorse
-- nemo-with-extensions
-- nemo.dev
-- ns-usbloader
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-mail
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- phosh
-- phosh-mobile-settings
-- planify
-- python312Packages.blivet
-- python312Packages.blivet.dist
-- python313Packages.blivet
-- python313Packages.blivet.dist
-- rapid-photo-downloader
-- rapid-photo-downloader.dist
-- spaceFM
-- swaynotificationcenter
-- themechanger
-- tokyonight-gtk-theme
-- totem
-- udiskie
-- udiskie.dist
-- udisks
-- udisks.dev
-- udisks.devdoc
-- udisks.man
-- usbimager
-- usermount
-- valent
-- vifm-full
-- vimix-gtk-themes
-- waybar
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390052
+base-commit: c522bc7c036711675008e73cd455ab913c1fc25c

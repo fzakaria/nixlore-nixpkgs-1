@@ -1,37 +1,30 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.netbox-attachments: init at 7.1.0
-Date: Sat, 15 Mar 2025 14:33:30 +0000
-Message-ID: <390142.c2726650739@nixpkgs.nixlore.dev>
-In-Reply-To: <390142@nixpkgs.nixlore.dev>
-References: <390142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialgram: 5.11.1.1 -> 5.12.5.1
+Date: Sat, 15 Mar 2025 14:36:52 +0000
+Message-ID: <390127.r2687788714@nixpkgs.nixlore.dev>
+In-Reply-To: <390127@nixpkgs.nixlore.dev>
+References: <390127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390142#issuecomment-2726650739
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390127#pullrequestreview-2687788714
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 390142`
-
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/13873718860
+Command: `nixpkgs-review pr 390127`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.netbox-attachments
-- python312Packages.netbox-attachments.dist
+- materialgram
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.netbox-attachments
-- python312Packages.netbox-attachments.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

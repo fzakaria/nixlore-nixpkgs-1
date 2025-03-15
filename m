@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.execnb: 0.1.12 -> 0.1.14
-Date: Sat, 15 Mar 2025 14:24:29 +0000
-Message-ID: <390064.r2687763794@nixpkgs.nixlore.dev>
-In-Reply-To: <390064@nixpkgs.nixlore.dev>
-References: <390064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extension-manager: init at 0.6.1
+Date: Sat, 15 Mar 2025 14:24:42 +0000
+Message-ID: <390131.rc1996873003@nixpkgs.nixlore.dev>
+In-Reply-To: <390131.rc1996872390@nixpkgs.nixlore.dev>
+References: <390131@nixpkgs.nixlore.dev> <390131.rc1996872390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390064#pullrequestreview-2687763794
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390131#discussion_r1996873003
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ex/extension-manager/package.nix b/pkgs/by-name/ex/extension-manager/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  libsoup_3,
+> +  libxml2,
+> +  meson,
+> +  ninja,
+> +  nix-update-script,
+> +  pkg-config,
+> +  stdenv,
+> +  wrapGAppsHook4,
 
-Tagged the wrong commit? https://github.com/AnswerDotAI/execnb/compare/0.1.11...0.1.12
+Done.

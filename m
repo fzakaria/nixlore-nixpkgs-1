@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dennisoderwald" <dennisoderwald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.unstructured-inference: 0.8.7 -> 0.8.9
-Date: Sat, 15 Mar 2025 00:53:05 +0000
-Message-ID: <389982.patch.ec734bdd8183@nixpkgs.nixlore.dev>
-In-Reply-To: <389982@nixpkgs.nixlore.dev>
-References: <389982@nixpkgs.nixlore.dev>
+Subject: Package request: proksi
+Date: Sat, 15 Mar 2025 00:53:51 +0000
+Message-ID: <389983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389982/commits/ec734bdd81835f8eed5f66c09819a8d155d12b08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389983
+X-GitHub-Login: dennisoderwald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/unstructured-inference/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/development/python-modules/unstructured-inference/default.nix b/pkgs/development/python-modules/unstructured-inference/default.nix
-index d564aa2c6bec..8c515ef98abf 100644
---- a/pkgs/development/python-modules/unstructured-inference/default.nix
-+++ b/pkgs/development/python-modules/unstructured-inference/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "unstructured-inference";
--  version = "0.8.7";
-+  version = "0.8.9";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "Unstructured-IO";
-     repo = "unstructured-inference";
-     tag = version;
--    hash = "sha256-uH7LDezHZrD1zeWMDzrZZALGf0oocIVZl68MactBFGQ=";
-+    hash = "sha256-4wfZFu0551jbpeSYq6RHrDpThm+B2tygVwLlggPkbog=";
-   };
- 
-   propagatedBuildInputs =
+Proksi is a simple, lightweight, and easy-to-use proxy server that automatically handles SSL, HTTP, and DNS traffic. It is designed to be used as a standalone proxy server or as a component in a larger system. Proksi is written in [Rust](https://www.rust-lang.org/) and uses [Cloudflare Pingora](https://blog.cloudflare.com/pingora-open-source) as its core networking library.
+
+### Upstream homepage
+
+https://proksi-1.gitbook.io/proksi
+
+### Source URL
+
+https://github.com/luizfonseca/proksi
+
+### License
+
+MIT License
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/389983

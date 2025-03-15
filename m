@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.15.3+20250227git5f21d12f9 -> 1.15.3+20250314git5b219d820
-Date: Sat, 15 Mar 2025 14:53:52 +0000
-Message-ID: <390153.patch.61301c2c9bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <390153@nixpkgs.nixlore.dev>
-References: <390153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poco: add checkPhase
+Date: Sat, 15 Mar 2025 14:54:28 +0000
+Message-ID: <390150.rc1996936241@nixpkgs.nixlore.dev>
+In-Reply-To: <390150.patch.2a8e772fb192@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev> <390150.patch.2a8e772fb192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390153/commits/61301c2c9bd7b32d11eb1066a84d6f2505e85a70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#discussion_r1996936241
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
+> @@ -67,8 +80,16 @@ stdenv.mkDerivation rec {
+>        url = "https://patch-diff.githubusercontent.com/raw/pocoproject/poco/pull/4879.patch";
+>        hash = "sha256-VFWuRuf0GPYFp43WKI8utl+agP+7a5biLg7m64EMnVo=";
+>      })
+> +    # failing on darwin, could perhaps be patched / a fix upstreamed later
+> +    ./disable-broken-tests.patch
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index f12d00b45a8a..f5216be48eeb 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -7,11 +7,11 @@
- renode.overrideAttrs (
-   finalAttrs: _: {
-     pname = "renode-unstable";
--    version = "1.15.3+20250227git5f21d12f9";
-+    version = "1.15.3+20250314git5b219d820";
- 
-     src = fetchurl {
-       url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-dotnet.tar.gz";
--      hash = "sha256-yg13mFYNXZGb4exfra1kggVzlhU6J4UUtJC5NLfVL9E=";
-+      hash = "sha256-v23MC22DVYV+czmpktKKP8lU0JKjgoOfNkTDhm0q/4o=";
-     };
- 
-     passthru.updateScript =
+If the tests only fail on darwin, maybe they should be patched out only darwin.
+What do you think?

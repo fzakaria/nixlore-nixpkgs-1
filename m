@@ -1,37 +1,70 @@
 From: "Ralph Seichter" <github@seichter.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add rseichter
-Date: Sat, 15 Mar 2025 00:00:38 +0000
-Message-ID: <389975.patch.711e064d5153@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stown: init at 1.2.0
+Date: Sat, 15 Mar 2025 00:00:39 +0000
+Message-ID: <389975.patch.118643975975@nixpkgs.nixlore.dev>
 In-Reply-To: <389975@nixpkgs.nixlore.dev>
 References: <389975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389975/commits/711e064d5153dcc9f5626fc120186097046326eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389975/commits/1186439759756dd659e3d0e4a3bc342a0ec3169c
 X-GitHub-Login: rseichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In preparation for an upcoming new package contribution.
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Manage file system object mapping via symlinks. Lightweight
+alternative to GNU Stow.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2918f7994288..2156318dc919 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20593,6 +20593,13 @@
-     keys = [ { fingerprint = "7DCA 5615 8AB2 621F 2F32  9FF4 1C7C E491 479F A273"; } ];
-     name = "Rahul Butani";
-   };
-+  rseichter = {
-+    email = "nixos.org@seichter.de";
-+    github = "rseichter";
-+    githubId = 30873939;
-+    keys = [ { fingerprint = "6AE2 A847 23D5 6D98 5B34  0BC0 8E5F A470 9F69 E911"; } ];
-+    name = "Ralph Seichter";
+Signed-off-by: Ralph Seichter <github@seichter.de>
+---
+ pkgs/by-name/st/stown/package.nix | 41 +++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/st/stown/package.nix
+
+diff --git a/pkgs/by-name/st/stown/package.nix b/pkgs/by-name/st/stown/package.nix
+new file mode 100644
+index 000000000000..7a85908e97b0
+--- /dev/null
++++ b/pkgs/by-name/st/stown/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  tree,
++  versionCheckHook,
++}:
++let
++  version = "1.2.0";
++in
++python3Packages.buildPythonApplication {
++  pname = "stown";
++  inherit version;
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rseichter";
++    repo = "stown";
++    tag = version;
++    hash = "sha256-iHeqmlo7be28ISJfPZ7GZC2gj2VVgt20ORnfYVToo0A=";
 +  };
-   rski = {
-     name = "rski";
-     email = "rom.skiad+nix@gmail.com";
++
++  build-system = [
++    python3Packages.setuptools
++  ];
++
++  nativeCheckInputs = [
++    python3Packages.pytestCheckHook
++    tree
++    versionCheckHook
++  ];
++
++  meta = {
++    description = "Manage file system object mapping via symlinks. Lightweight alternative to GNU Stow";
++    homepage = "https://www.seichter.de/stown/";
++    changelog = "https://github.com/rseichter/stown/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ rseichter ];
++    mainProgram = "stown";
++  };
++}

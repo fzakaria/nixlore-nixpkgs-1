@@ -1,27 +1,15 @@
-From: "alikindsys" <alikindsys@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etterna: init at 0.74.3
-Date: Sat, 15 Mar 2025 18:26:18 +0000
-Message-ID: <389089.rc1997202070@nixpkgs.nixlore.dev>
-In-Reply-To: <389089.rc1996476200@nixpkgs.nixlore.dev>
-References: <389089@nixpkgs.nixlore.dev> <389089.rc1996476200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: use hash instead of sha256 attribute for fetchHex and buildHex
+Date: Sat, 15 Mar 2025 19:06:42 +0000
+Message-ID: <389523.c2726940991@nixpkgs.nixlore.dev>
+In-Reply-To: <389523@nixpkgs.nixlore.dev>
+References: <389523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389089#discussion_r1997202070
-X-GitHub-Login: alikindsys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389523#issuecomment-2726940991
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/etterna/package.nix b/pkgs/by-name/et/etterna/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,share/etterna}
-> +    mkdir -p $out/share/applications
-> +    # copy select necessary game files into virtual fs
-> +    cp -r /build/source/{Announcers,Assets,BGAnimations,BackgroundEffects,BackgroundTransitions,Data,GameTools,NoteSkins,Scripts,Themes} "$out/share/etterna/$dir"
-> +
-> +    # copy binary
-> +    cp /build/source/Etterna $out/bin/etterna-unwrapped
-
-Is there a way to not make it available while also keeping the wrapped version working?
+@adamcstephens What are your thoughts on the latest changes to `fetchHex` and `buildHex`? Would these allow backwards compatibility for "3rd party" 2nix generators?

@@ -1,40 +1,231 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suitesparse-graphblas: 9.4.5 -> 10.0.1
-Date: Sat, 15 Mar 2025 08:03:21 +0000
-Message-ID: <390051.patch.4f5261ec42c1@nixpkgs.nixlore.dev>
-In-Reply-To: <390051@nixpkgs.nixlore.dev>
-References: <390051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iniparser: 4.2.5 -> 4.2.6
+Date: Sat, 15 Mar 2025 08:04:54 +0000
+Message-ID: <390029.c2726323071@nixpkgs.nixlore.dev>
+In-Reply-To: <390029@nixpkgs.nixlore.dev>
+References: <390029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390051/commits/4f5261ec42c100a01a695a9f35e66275eda8b921
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390029#issuecomment-2726323071
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/suitesparse-graphblas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/suitesparse-graphblas/package.nix b/pkgs/by-name/su/suitesparse-graphblas/package.nix
-index 9d6ac1111b70..ac60452580bd 100644
---- a/pkgs/by-name/su/suitesparse-graphblas/package.nix
-+++ b/pkgs/by-name/su/suitesparse-graphblas/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "suitesparse-graphblas";
--  version = "9.4.5";
-+  version = "10.0.1";
- 
-   outputs = [
-     "out"
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     owner = "DrTimothyAldenDavis";
-     repo = "GraphBLAS";
-     rev = "v${version}";
--    hash = "sha256-z8BCnhqjKIekJvKx9cW3UdedjMlVS1u/Gowky52rnuU=";
-+    hash = "sha256-YQ/yLM6hSlgAsYWyYd+7OsZd5Nxl/TqJjxam8+ug2BY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390029`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- mailnagWithPlugins
+- mailnagWithPlugins.dist
+- xmonad_log_applet
+
+  :x: 2 packages failed to build:
+
+- apacheHttpdPackages.mod_tile
+- plasticity
+
+  :white_check_mark: 195 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.corestuff
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- almanah
+- astal.cava
+- astal.mpris
+- ayatana-indicator-datetime
+- blivet-gui
+- blivet-gui.dist
+- bubblemail
+- bubblemail.dist
+- budgie-control-center
+- budgie-control-center.debug
+- calls
+- calls.devdoc
+- cantata
+- cava
+- cavalcade
+- cavalcade.dist
+- cavalier
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- deepin.dde-control-center
+- deepin.dde-control-center.dev
+- deepin.dde-device-formatter
+- deepin.dde-file-manager
+- deepin.dde-gsettings-schemas
+- deepin.dde-network-core
+- deepin.dde-session-shell
+- deepin.dde-session-shell.dev
+- deepin.deepin-anything
+- deepin.deepin-compressor
+- deepin.deepin-pw-check
+- deepin.udisks2-qt5
+- deepin.util-dfm
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- exaile
+- folks
+- folks.dev
+- folks.devdoc
+- geary
+- gfbgraph
+- gfbgraph.dev
+- gfbgraph.devdoc
+- gitg
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-multi-writer
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-recipes
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- grilo-plugins
+- gvfs
+- gvfs.debug
+- iniparser
+- libblockdev
+- libblockdev.dev
+- libblockdev.devdoc
+- libblockdev.python
+- libcava
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- libndctl
+- libndctl.dev
+- libndctl.man
+- libzapojit
+- libzapojit.dev
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.mediascanner2
+- lomiri.mediascanner2.dev
+- mate.mate-control-center
+- mate.mate-panel-with-applets
+- mate.mate-settings-daemon-wrapped
+- mate.mate-utils
+- matrix-gtk-theme
+- mediawriter
+- mojave-gtk-theme
+- monitor
+- mpd-notification
+- nemo
+- nemo-fileroller
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nemo.dev
+- ns-usbloader
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- planify
+- python312Packages.blivet
+- python312Packages.blivet.dist
+- python313Packages.blivet
+- python313Packages.blivet.dist
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- spaceFM
+- swaynotificationcenter
+- themechanger
+- tokyonight-gtk-theme
+- totem
+- udiskie
+- udiskie.dist
+- udisks
+- udisks.dev
+- udisks.devdoc
+- udisks.man
+- usbimager
+- usermount
+- valent
+- vifm-full
+- vimix-gtk-themes
+- waybar

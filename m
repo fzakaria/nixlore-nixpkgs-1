@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: don't propagate build inputs
-Date: Sat, 15 Mar 2025 14:10:55 +0000
-Message-ID: <390062.c2726579192@nixpkgs.nixlore.dev>
-In-Reply-To: <390062@nixpkgs.nixlore.dev>
-References: <390062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mods: 1.6.0 -> 1.7.0
+Date: Sat, 15 Mar 2025 14:13:01 +0000
+Message-ID: <390139.r2687757104@nixpkgs.nixlore.dev>
+In-Reply-To: <390139@nixpkgs.nixlore.dev>
+References: <390139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390062#issuecomment-2726579192
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390139#pullrequestreview-2687757104
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-390062-to-release-24.11 origin/release-24.11
-cd .worktree/backport-390062-to-release-24.11
-git switch --create backport-390062-to-release-24.11
-git cherry-pick -x fb6fcd4e85d79f916eabaa0841cbdcb8e5619970
-```
+Reviewed-by: caarlos0 <caarlos0@users.noreply.github.com>

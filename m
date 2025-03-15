@@ -1,27 +1,27 @@
-From: "jalaziz" <jalaziz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery: 2.52.1 -> 2.53.2, terragrunt: 0.75.10 -> 0.76.1
-Date: Sat, 15 Mar 2025 20:55:19 +0000
-Message-ID: <389836.rc1997322867@nixpkgs.nixlore.dev>
-In-Reply-To: <389836.rc1997247830@nixpkgs.nixlore.dev>
-References: <389836@nixpkgs.nixlore.dev> <389836.rc1997247830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: init at 0.1.8
+Date: Sat, 15 Mar 2025 21:09:17 +0000
+Message-ID: <389933.rc1997328621@nixpkgs.nixlore.dev>
+In-Reply-To: <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
+References: <389933@nixpkgs.nixlore.dev> <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389836#discussion_r1997322867
-X-GitHub-Login: jalaziz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933#discussion_r1997328621
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-mockery/package.nix b/pkgs/by-name/go/go-mockery/package.nix
-> @@ -1,69 +1,89 @@
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
+> @@ -0,0 +1,72 @@
 > [...]
-> -
-> -      touch $out
-> -    '';
-> +    generateMock =
-> +      runCommand "${pname}-test"
-> +        {
-> +          nativeBuildInputs = [ go-mockery ];
-> +          buildInputs = [ go_1_24 ];
+> +  ];
+> +
+> +  env.LIBCLANG_PATH = "${lib.getLib libclang}/lib";
+> +
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +
+> +    meson build --prefix=$out --libdir=$out/lib --libexecdir=$out/libexec --buildtype=release
 
-Looks like the default go is now 1.24, so not sure this is needed anymore.
+Is the hook not working here? https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/me/meson/setup-hook.sh

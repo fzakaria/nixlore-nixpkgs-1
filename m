@@ -1,45 +1,45 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Antonio" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] htb-toolkit: 0-unstable-2024-04-22 -> 0-unstable-2025-03-15
-Date: Sat, 15 Mar 2025 13:11:14 +0000
-Message-ID: <390129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htb-toolkit: 0-unstable-2024-04-22 -> 0-unstable-2025-03-15
+Date: Sat, 15 Mar 2025 13:11:15 +0000
+Message-ID: <390129.patch.68a0a7a9a78c@nixpkgs.nixlore.dev>
+In-Reply-To: <390129@nixpkgs.nixlore.dev>
+References: <390129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390129/commits/68a0a7a9a78c3c1257130df7d5a043059ec25c90
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ht/htb-toolkit/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390129
-base-commit: 5540a1a28cd67da31966b030f53ef8a40f9f7fba
+diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+index 015ac2db396c..9e4cc9f9eec2 100644
+--- a/pkgs/by-name/ht/htb-toolkit/package.nix
++++ b/pkgs/by-name/ht/htb-toolkit/package.nix
+@@ -16,18 +16,18 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "htb-toolkit";
+-  version = "0-unstable-2024-04-22";
++  version = "0-unstable-2025-03-15";
+ 
+   src = fetchFromGitHub {
+     owner = "D3vil0p3r";
+     repo = "htb-toolkit";
+     # https://github.com/D3vil0p3r/htb-toolkit/issues/3
+-    rev = "921e4b352a9dd8b3bc8ac8774e13509abd179aef";
+-    hash = "sha256-o91p/m06pm9qoYZZVh+qHulqHO2G7xVJQPpEvRsq+8Q=";
++    rev = "dd193c2974cd5fd1bbc6f7f616ebd597e28539ec";
++    hash = "sha256-NTZv0BPyIB32CNXbINYTy4n8tNVJ3pRLr1QDhI/tg2Y=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-TQsqZhgmbHqNFgUddtRRKYkob0L40dJiSq8FxKnpPEE=";
++  cargoHash = "sha256-ReEe8pyW66GXIPwAy6IKsFEAUjxHmzw5mj21i/h4quQ=";
+ 
+   # Patch to disable prompt change of the shell when a target machine is run. Needed due to Nix declarative nature
+   patches = [

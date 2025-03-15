@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skyscraper: init at 3.14.0
-Date: Tue, 11 Mar 2025 10:57:38 +0000
-Message-ID: <319150.merged.1741690658@nixpkgs.nixlore.dev>
-In-Reply-To: <319150@nixpkgs.nixlore.dev>
-References: <319150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] hunspell: adopt; modernize; add tests
+Date: Sat, 15 Mar 2025 16:39:12 +0000
+Message-ID: <319218.rc1997049639@nixpkgs.nixlore.dev>
+In-Reply-To: <319218.rc1986165463@nixpkgs.nixlore.dev>
+References: <319218@nixpkgs.nixlore.dev> <319218.rc1986165463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319150
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319218#discussion_r1997049639
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d41d4338f471c68cc1cc2928039c25ee688e717f.
+> diff --git a/pkgs/by-name/hu/hunspell/wrapper.nix b/pkgs/by-name/hu/hunspell/wrapper.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +let
+> +  searchPath = lib.makeSearchPath "share/hunspell" dicts;
+> +in
+> +stdenv.mkDerivation {
+> +  inherit (lib.appendToName "with-dicts" hunspell) name;
+> +  nativeBuildInputs = [ makeBinaryWrapper ];
+> +  buildCommand = ''
+> +    wrapProgram $out/bin/hunspell --prefix DICPATH : ${lib.escapeShellArg searchPath}
+
+Should be fixed

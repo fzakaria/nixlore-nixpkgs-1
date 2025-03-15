@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-chromecast: 0.3.2 -> 0.3.3
-Date: Sat, 15 Mar 2025 09:20:15 +0000
-Message-ID: <389728.c2726371494@nixpkgs.nixlore.dev>
-In-Reply-To: <389728@nixpkgs.nixlore.dev>
-References: <389728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spider: init at 2.33.11
+Date: Sat, 15 Mar 2025 09:20:28 +0000
+Message-ID: <389981.rc1996685811@nixpkgs.nixlore.dev>
+In-Reply-To: <389981.rc1996471615@nixpkgs.nixlore.dev>
+References: <389981@nixpkgs.nixlore.dev> <389981.rc1996471615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389728#issuecomment-2726371494
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389981#discussion_r1996685811
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #390074
+> diff --git a/pkgs/by-name/sp/spider/package.nix b/pkgs/by-name/sp/spider/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  # attempts to run the program on .git in src which is not deterministic
+> +  doCheck = false;
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = with lib; {
+
+This is still missing ;)

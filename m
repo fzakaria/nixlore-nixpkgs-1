@@ -1,23 +1,23 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.baize: fix build
-Date: Sat, 15 Mar 2025 19:09:10 +0000
-Message-ID: <390036.rc1997239212@nixpkgs.nixlore.dev>
-In-Reply-To: <390036.rc1996879113@nixpkgs.nixlore.dev>
-References: <390036@nixpkgs.nixlore.dev> <390036.rc1996879113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] bitwig-studio: 5.3.1 -> 5.3.2
+Date: Sat, 15 Mar 2025 19:11:40 +0000
+Message-ID: <390031.r2688244631@nixpkgs.nixlore.dev>
+In-Reply-To: <390031@nixpkgs.nixlore.dev>
+References: <390031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390036#discussion_r1997239212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390031#pullrequestreview-2688244631
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/baize/default.nix b/pkgs/development/python-modules/baize/default.nix
-> @@ -22,6 +23,13 @@ buildPythonPackage rec {
->      hash = "sha256-vsYt1q8QEDmEXjd8dlzHr85Fz3YAjPowS+oBWYGbG1o=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
+Changes requested.
 
-Then just add a comment explaining to that the patch need to be removed at the next bump (like it is done in https://github.com/NixOS/nixpkgs/pull/385329)
+Hello,
+
+Thanks for your PR.
+
+I will kindly ask you to make sure to read the contributor guide (https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) to learn how to properly format a commit message and the PR title.
+
+I'll move the PR to draft until it gets updated, feel free to remove it from draft when you think it is ready for another review.

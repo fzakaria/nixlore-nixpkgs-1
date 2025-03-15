@@ -1,47 +1,349 @@
-From: "paaradiso" <paaradiso@users.noreply.github.com>
+From: "paaradiso" <paaradiso@swag.horse>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] discord: add option to enable autoscrolling
-Date: Sat, 15 Mar 2025 15:32:28 +0000
-Message-ID: <390166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] discord: add option to enable autoscrolling
+Date: Sat, 15 Mar 2025 15:32:29 +0000
+Message-ID: <390166.patch.d3e7a3242402@nixpkgs.nixlore.dev>
+In-Reply-To: <390166@nixpkgs.nixlore.dev>
+References: <390166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390166/commits/d3e7a32424029d49e5d24050cee285a9ca139a22
 X-GitHub-Login: paaradiso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the option `enableAutoscroll` which enables middle-click autoscrolling.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/discord/linux.nix      | 309 +++++++++---------
+ 1 file changed, 152 insertions(+), 157 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390166
-base-commit: 1bb3ddca1ad2d514707e759fe60b264c7c760798
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index d0d8a85bc199..643301c40aab 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -65,174 +65,169 @@
+   withMoonlight ? false,
+   moonlight,
+   withTTS ? true,
++  enableAutoscroll ? false,
+ }:
+-
+-assert lib.assertMsg (
+-  !(withMoonlight && withVencord)
+-) "discord: Moonlight and Vencord can not be enabled at the same time";
+-
+-let
++assert lib.assertMsg (!(withMoonlight && withVencord)) "discord: Moonlight and Vencord can not be enabled at the same time"; let
+   disableBreakingUpdates =
+     runCommand "disable-breaking-updates.py"
+-      {
+-        pythonInterpreter = "${python3.interpreter}";
+-        configDirName = lib.toLower binaryName;
+-        meta.mainProgram = "disable-breaking-updates.py";
+-      }
+-      ''
+-        mkdir -p $out/bin
+-        cp ${./disable-breaking-updates.py} $out/bin/disable-breaking-updates.py
+-        substituteAllInPlace $out/bin/disable-breaking-updates.py
+-        chmod +x $out/bin/disable-breaking-updates.py
+-      '';
++    {
++      pythonInterpreter = "${python3.interpreter}";
++      configDirName = lib.toLower binaryName;
++      meta.mainProgram = "disable-breaking-updates.py";
++    }
++    ''
++      mkdir -p $out/bin
++      cp ${./disable-breaking-updates.py} $out/bin/disable-breaking-updates.py
++      substituteAllInPlace $out/bin/disable-breaking-updates.py
++      chmod +x $out/bin/disable-breaking-updates.py
++    '';
+ in
+-
+-stdenv.mkDerivation rec {
+-  inherit
+-    pname
+-    version
+-    src
+-    meta
+-    ;
+-
+-  nativeBuildInputs = [
+-    alsa-lib
+-    autoPatchelfHook
+-    cups
+-    libdrm
+-    libuuid
+-    libXdamage
+-    libX11
+-    libXScrnSaver
+-    libXtst
+-    libxcb
+-    libxshmfence
+-    libgbm
+-    nss
+-    wrapGAppsHook3
+-    makeShellWrapper
+-  ];
+-
+-  dontWrapGApps = true;
+-
+-  libPath = lib.makeLibraryPath (
+-    [
+-      libcxx
+-      systemd
+-      libpulseaudio
+-      libdrm
+-      libgbm
+-      stdenv.cc.cc
++  stdenv.mkDerivation rec {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++
++    nativeBuildInputs = [
+       alsa-lib
+-      atk
+-      at-spi2-atk
+-      at-spi2-core
+-      cairo
++      autoPatchelfHook
+       cups
+-      dbus
+-      expat
+-      fontconfig
+-      freetype
+-      gdk-pixbuf
+-      glib
+-      gtk3
+-      libglvnd
+-      libnotify
+-      libX11
+-      libXcomposite
+-      libunity
++      libdrm
+       libuuid
+-      libXcursor
+       libXdamage
+-      libXext
+-      libXfixes
+-      libXi
+-      libXrandr
+-      libXrender
++      libX11
++      libXScrnSaver
+       libXtst
+-      nspr
+       libxcb
+-      pango
+-      pipewire
+-      libXScrnSaver
+-      libappindicator-gtk3
+-      libdbusmenu
+-      wayland
+-    ]
+-    ++ lib.optional withTTS speechd-minimal
+-  );
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/{bin,opt/${binaryName},share/pixmaps,share/icons/hicolor/256x256/apps}
+-    mv * $out/opt/${binaryName}
+-
+-    chmod +x $out/opt/${binaryName}/${binaryName}
+-    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
+-        $out/opt/${binaryName}/${binaryName}
+-
+-    wrapProgramShell $out/opt/${binaryName}/${binaryName} \
+-        "''${gappsWrapperArgs[@]}" \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+-        ${lib.strings.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
+-        --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
+-        --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/${binaryName} \
+-        --run "${lib.getExe disableBreakingUpdates}"
+-
+-    ln -s $out/opt/${binaryName}/${binaryName} $out/bin/
+-    # Without || true the install would fail on case-insensitive filesystems
+-    ln -s $out/opt/${binaryName}/${binaryName} $out/bin/${lib.strings.toLower binaryName} || true
+-
+-    ln -s $out/opt/${binaryName}/discord.png $out/share/pixmaps/${pname}.png
+-    ln -s $out/opt/${binaryName}/discord.png $out/share/icons/hicolor/256x256/apps/${pname}.png
+-
+-    ln -s "$desktopItem/share/applications" $out/share/
+-
+-    runHook postInstall
+-  '';
++      libxshmfence
++      libgbm
++      nss
++      wrapGAppsHook3
++      makeShellWrapper
++    ];
+ 
+-  postInstall =
+-    lib.strings.optionalString withOpenASAR ''
+-      cp -f ${openasar} $out/opt/${binaryName}/resources/app.asar
+-    ''
+-    + lib.strings.optionalString withVencord ''
+-      mv $out/opt/${binaryName}/resources/app.asar $out/opt/${binaryName}/resources/_app.asar
+-      mkdir $out/opt/${binaryName}/resources/app.asar
+-      echo '{"name":"discord","main":"index.js"}' > $out/opt/${binaryName}/resources/app.asar/package.json
+-      echo 'require("${vencord}/patcher.js")' > $out/opt/${binaryName}/resources/app.asar/index.js
+-    ''
+-    + lib.strings.optionalString withMoonlight ''
+-      mv $out/opt/${binaryName}/resources/app.asar $out/opt/${binaryName}/resources/_app.asar
+-      mkdir $out/opt/${binaryName}/resources/app
+-      echo '{"name":"discord","main":"injector.js","private": true}' > $out/opt/${binaryName}/resources/app/package.json
+-      echo 'require("${moonlight}/injector.js").inject(require("path").join(__dirname, "../_app.asar"));' > $out/opt/${binaryName}/resources/app/injector.js
++    dontWrapGApps = true;
++
++    libPath = lib.makeLibraryPath (
++      [
++        libcxx
++        systemd
++        libpulseaudio
++        libdrm
++        libgbm
++        stdenv.cc.cc
++        alsa-lib
++        atk
++        at-spi2-atk
++        at-spi2-core
++        cairo
++        cups
++        dbus
++        expat
++        fontconfig
++        freetype
++        gdk-pixbuf
++        glib
++        gtk3
++        libglvnd
++        libnotify
++        libX11
++        libXcomposite
++        libunity
++        libuuid
++        libXcursor
++        libXdamage
++        libXext
++        libXfixes
++        libXi
++        libXrandr
++        libXrender
++        libXtst
++        nspr
++        libxcb
++        pango
++        pipewire
++        libXScrnSaver
++        libappindicator-gtk3
++        libdbusmenu
++        wayland
++      ]
++      ++ lib.optional withTTS speechd-minimal
++    );
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/{bin,opt/${binaryName},share/pixmaps,share/icons/hicolor/256x256/apps}
++      mv * $out/opt/${binaryName}
++
++      chmod +x $out/opt/${binaryName}/${binaryName}
++      patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
++          $out/opt/${binaryName}/${binaryName}
++
++      wrapProgramShell $out/opt/${binaryName}/${binaryName} \
++          "''${gappsWrapperArgs[@]}" \
++          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++          ${lib.strings.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
++          --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
++          --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/${binaryName} \
++          --run "${lib.getExe disableBreakingUpdates}"
++
++      ln -s $out/opt/${binaryName}/${binaryName} $out/bin/
++      # Without || true the install would fail on case-insensitive filesystems
++      ln -s $out/opt/${binaryName}/${binaryName} $out/bin/${lib.strings.toLower binaryName} || true
++
++      ln -s $out/opt/${binaryName}/discord.png $out/share/pixmaps/${pname}.png
++      ln -s $out/opt/${binaryName}/discord.png $out/share/icons/hicolor/256x256/apps/${pname}.png
++
++      ln -s "$desktopItem/share/applications" $out/share/
++
++      runHook postInstall
+     '';
+ 
+-  desktopItem = makeDesktopItem {
+-    name = pname;
+-    exec = binaryName;
+-    icon = pname;
+-    inherit desktopName;
+-    genericName = meta.description;
+-    categories = [
+-      "Network"
+-      "InstantMessaging"
+-    ];
+-    mimeTypes = [ "x-scheme-handler/discord" ];
+-    startupWMClass = "discord";
+-  };
++    postInstall =
++      lib.strings.optionalString withOpenASAR ''
++        cp -f ${openasar} $out/opt/${binaryName}/resources/app.asar
++      ''
++      + lib.strings.optionalString withVencord ''
++        mv $out/opt/${binaryName}/resources/app.asar $out/opt/${binaryName}/resources/_app.asar
++        mkdir $out/opt/${binaryName}/resources/app.asar
++        echo '{"name":"discord","main":"index.js"}' > $out/opt/${binaryName}/resources/app.asar/package.json
++        echo 'require("${vencord}/patcher.js")' > $out/opt/${binaryName}/resources/app.asar/index.js
++      ''
++      + lib.strings.optionalString withMoonlight ''
++        mv $out/opt/${binaryName}/resources/app.asar $out/opt/${binaryName}/resources/_app.asar
++        mkdir $out/opt/${binaryName}/resources/app
++        echo '{"name":"discord","main":"injector.js","private": true}' > $out/opt/${binaryName}/resources/app/package.json
++        echo 'require("${moonlight}/injector.js").inject(require("path").join(__dirname, "../_app.asar"));' > $out/opt/${binaryName}/resources/app/injector.js
++      '';
+ 
+-  passthru = {
+-    # make it possible to run disableBreakingUpdates standalone
+-    inherit disableBreakingUpdates;
+-    updateScript = writeScript "discord-update-script" ''
+-      #!/usr/bin/env nix-shell
+-      #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+-      set -eou pipefail;
+-      url=$(curl -sI -o /dev/null -w '%header{location}' "https://discord.com/api/download/${branch}?platform=linux&format=tar.gz")
+-      version=$(echo $url | grep -oP '/\K(\d+\.){2}\d+')
+-      update-source-version ${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
+-    '';
+-  };
+-}
++    desktopItem = makeDesktopItem {
++      name = pname;
++      exec = binaryName + lib.strings.optionalString enableAutoscroll " --enable-blink-features=MiddleClickAutoscroll";
++      icon = pname;
++      inherit desktopName;
++      genericName = meta.description;
++      categories = [
++        "Network"
++        "InstantMessaging"
++      ];
++      mimeTypes = ["x-scheme-handler/discord"];
++      startupWMClass = "discord";
++    };
++
++    passthru = {
++      # make it possible to run disableBreakingUpdates standalone
++      inherit disableBreakingUpdates;
++      updateScript = writeScript "discord-update-script" ''
++        #!/usr/bin/env nix-shell
++        #!nix-shell -i bash -p curl gnugrep common-updater-scripts
++        set -eou pipefail;
++        url=$(curl -sI -o /dev/null -w '%header{location}' "https://discord.com/api/download/${branch}?platform=linux&format=tar.gz")
++        version=$(echo $url | grep -oP '/\K(\d+\.){2}\d+')
++        update-source-version ${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
++      '';
++    };
++  }

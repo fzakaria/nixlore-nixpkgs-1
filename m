@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pytransportnswv2: 0.7.1 -> 0.8.0
-Date: Sat, 15 Mar 2025 06:56:32 +0000
-Message-ID: <389917.c2726291262@nixpkgs.nixlore.dev>
-In-Reply-To: <389917@nixpkgs.nixlore.dev>
-References: <389917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-devedition-unwrapped: 137.0b2 -> 137.0b6;firefox-beta-unwrapped: 137.0b2 -> 137.0b6
+Date: Sat, 15 Mar 2025 06:56:48 +0000
+Message-ID: <389973.r2687458112@nixpkgs.nixlore.dev>
+In-Reply-To: <389973@nixpkgs.nixlore.dev>
+References: <389973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389917#issuecomment-2726291262
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389973#pullrequestreview-2687458112
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389917`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pytransportnswv2
-- python312Packages.pytransportnswv2.dist
-- python313Packages.pytransportnswv2
-- python313Packages.pytransportnswv2.dist
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo-party: 1.7.1 -> 1.7.2
-Date: Fri, 14 Mar 2025 20:13:31 +0000
-Message-ID: <388035.merged.1741983211@nixpkgs.nixlore.dev>
-In-Reply-To: <388035@nixpkgs.nixlore.dev>
-References: <388035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexpect: init at 1.0.22
+Date: Sat, 15 Mar 2025 15:31:33 +0000
+Message-ID: <388026.c2726744662@nixpkgs.nixlore.dev>
+In-Reply-To: <388026@nixpkgs.nixlore.dev>
+References: <388026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388035
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388026#issuecomment-2726744662
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 781e0a42789d6dfcd69b6e6a42a292075a78fbfb.
+Git push to origin failed for release-24.11 with exitcode 1

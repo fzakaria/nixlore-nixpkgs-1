@@ -1,15 +1,24 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Show progress when downloading large files with `fetchurl()`
-Date: Sat, 15 Mar 2025 01:47:49 +0000
-Message-ID: <389794.c2726108219@nixpkgs.nixlore.dev>
-In-Reply-To: <389794@nixpkgs.nixlore.dev>
-References: <389794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.61.3 -> 2.62.1
+Date: Sat, 15 Mar 2025 01:48:41 +0000
+Message-ID: <389843.c2726108633@nixpkgs.nixlore.dev>
+In-Reply-To: <389843@nixpkgs.nixlore.dev>
+References: <389843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389794#issuecomment-2726108219
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389843#issuecomment-2726108633
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #156930, #231715
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-389843-to-release-24.11 origin/release-24.11
+cd .worktree/backport-389843-to-release-24.11
+git switch --create backport-389843-to-release-24.11
+git cherry-pick -x 9bbd3e639cde2a2341d11cbf0073ce9a43577e3b
+```

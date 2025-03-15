@@ -1,67 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netboxPlugins.netbox-branching: init at 1.2.1
-Date: Sat, 15 Mar 2025 12:15:02 +0000
-Message-ID: <382309.c2726482544@nixpkgs.nixlore.dev>
-In-Reply-To: <382309@nixpkgs.nixlore.dev>
-References: <382309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] restate: 1.1.6 -> 1.2.1
+Date: Sat, 15 Mar 2025 13:11:25 +0000
+Message-ID: <382395.c2726541403@nixpkgs.nixlore.dev>
+In-Reply-To: <382395@nixpkgs.nixlore.dev>
+References: <382395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382309#issuecomment-2726482544
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382395#issuecomment-2726541403
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I still have no idea what's wrong and it seems to me like maintaining these tests is going to be extremely time-consuming as there are some issues regarding flakiness upstream, which might be somehow affecting us as well, for example, here is an issue for the test timing out for me: https://github.com/restatedev/restate/issues/2905
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I have manually tested a two-node local setup and it seems to be working as intended and there are no WARNs or ERRORs logged, so I doubt there is something broken about the way we build the package.
 
-Command: `nixpkgs-review pr 382309`
-
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/13872663793
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 5 packages built:
-
-- nixpkgs-manual
-- python312Packages.netbox-branching
-- python312Packages.netbox-branching.dist
-- python313Packages.netbox-branching
-- python313Packages.netbox-branching.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 5 packages built:
-
-- nixpkgs-manual
-- python312Packages.netbox-branching
-- python312Packages.netbox-branching.dist
-- python313Packages.netbox-branching
-- python313Packages.netbox-branching.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+@musjj I think we could try ignoring these 2 tests I have mentioned earlier and bump the version to 1.2.2 for now. There still might be more issues to be found in ofborg though.

@@ -1,49 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.instructor: 1.7.2 -> 1.7.4
-Date: Sat, 15 Mar 2025 06:22:37 +0000
-Message-ID: <390027.patch.337181ea2dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <390027@nixpkgs.nixlore.dev>
-References: <390027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] linuxPackages.rtl8821ce: 0-unstable-2025-02-08 -> 0-unstable-2025-03-12 and add updateScript
+Date: Sat, 15 Mar 2025 06:23:12 +0000
+Message-ID: <390028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390027/commits/337181ea2dd0a9fd81a532fdee510ae71a40956c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/instructor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #389175.
 
-diff --git a/pkgs/development/python-modules/instructor/default.nix b/pkgs/development/python-modules/instructor/default.nix
-index 8a2087072ec5..1375f0ff35e5 100644
---- a/pkgs/development/python-modules/instructor/default.nix
-+++ b/pkgs/development/python-modules/instructor/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "instructor";
--  version = "1.7.2";
-+  version = "1.7.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "jxnl";
-     repo = "instructor";
-     tag = version;
--    hash = "sha256-65qNalbcg9MR5QhUJeutp3Y2Uox7cKX+ffo21LACeXE=";
-+    hash = "sha256-TrNGTWnZShOYeMGonSEib7NiEbrwWNtujeWo2gaewf4=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -93,7 +93,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Structured outputs for llm";
-     homepage = "https://github.com/jxnl/instructor";
--    changelog = "https://github.com/jxnl/instructor/releases/tag/${version}";
-+    changelog = "https://github.com/jxnl/instructor/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ mic92 ];
-     mainProgram = "instructor";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390028
+base-commit: 0aaf0a9a31c2bde7e603c21ae83d06d98295b604

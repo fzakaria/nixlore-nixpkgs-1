@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcrypt: unbreak on GCC 14, modernize
-Date: Sat, 15 Mar 2025 22:09:03 +0000
-Message-ID: <388546.merged.1742076543@nixpkgs.nixlore.dev>
-In-Reply-To: <388546@nixpkgs.nixlore.dev>
-References: <388546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Sat, 15 Mar 2025 22:17:12 +0000
+Message-ID: <388463.c2727026039@nixpkgs.nixlore.dev>
+In-Reply-To: <388463@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388546
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2727026039
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b40448a38b217f72c0000bb4a1cd6d2fff6631e.
+I have a slight suspicious that I was guilty of *massively* overcomplicating things ™️ ...

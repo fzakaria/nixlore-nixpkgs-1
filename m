@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixVersions.latest: 2.25 -> 2.26
-Date: Sat, 15 Mar 2025 09:46:47 +0000
-Message-ID: <388965.rc1996700701@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 10:27:27 +0000
+Message-ID: <388965.rc1996746418@nixpkgs.nixlore.dev>
 In-Reply-To: <388965.rc1989167399@nixpkgs.nixlore.dev>
 References: <388965@nixpkgs.nixlore.dev> <388965.rc1989167399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965#discussion_r1996700701
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965#discussion_r1996746418
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [
 > -    (lib.getBin nixVersions.latest)
 
-Figsoda is sadly not so active lately.
+Ah ok. I hope he's well.
+
+I'm willing to assume the removal is ok, considering that it's a build time dependency, and it builds, but let's wait until Monday to give us an opportunity to handle this issue without potential for a minor(?) regression.

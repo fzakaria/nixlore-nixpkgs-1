@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Henriquelay" <Henriquelay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpitPlugins.cockpit-machines: init at 323
-Date: Mon, 03 Mar 2025 14:52:16 +0000
-Message-ID: <357323.c2694662896@nixpkgs.nixlore.dev>
-In-Reply-To: <357323@nixpkgs.nixlore.dev>
-References: <357323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factorio_achievement_enabler_linux: init at 1.3
+Date: Sat, 15 Mar 2025 23:18:05 +0000
+Message-ID: <357431.c2727050846@nixpkgs.nixlore.dev>
+In-Reply-To: <357431@nixpkgs.nixlore.dev>
+References: <357431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357323#issuecomment-2694662896
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357431#issuecomment-2727050846
+X-GitHub-Login: Henriquelay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this still active? Wondering if there's anything I could help here.
-
-Not sure if it would work today. BTW cockpit stuff is kinda hard to test without applying in a system configuration. And sometimes it has hardcoded FHS stuff that must be patched out or it will fail.
+Changed all references to program name, package name etc to an adapted version of the full program name (`factorio_achievement_enabler_linux`. Original program name is `Factorio Achievement Enabler for Linux`)

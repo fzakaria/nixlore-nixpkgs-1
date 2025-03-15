@@ -1,27 +1,15 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
-Date: Sat, 15 Mar 2025 11:29:54 +0000
-Message-ID: <389779.rc1996784978@nixpkgs.nixlore.dev>
-In-Reply-To: <389779.patch.62eb900676cd@nixpkgs.nixlore.dev>
-References: <389779@nixpkgs.nixlore.dev> <389779.patch.62eb900676cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.unstructured-inference: 0.8.7 -> 0.8.9
+Date: Sat, 15 Mar 2025 11:30:12 +0000
+Message-ID: <389982.merged.1742038212@nixpkgs.nixlore.dev>
+In-Reply-To: <389982@nixpkgs.nixlore.dev>
+References: <389982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#discussion_r1996784978
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389982
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manimgl/default.nix b/pkgs/development/python-modules/manimgl/default.nix
-> @@ -0,0 +1,257 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    ffmpeg
-> +    manim-tinytex
-> +    pytest-cov-stub
-> +    pytest-xdist
-> +    pytestCheckHook
-> +    versionCheckHook
-> +  ];
-
-you can remove nativeCheckInputs now
+Merged into master as 9b013d4712c44c008396d4332cdf3de6cdab547e.

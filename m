@@ -1,50 +1,83 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "r4v3n6101" <raven6107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-extensions.vadimcn.vscode-lldb.adapter: fix debugserver path for darwin
-Date: Sat, 15 Mar 2025 00:26:21 +0000
-Message-ID: <389979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensions.vadimcn.vscode-lldb.adapter: fix LLDB_DEBUGSERVER_PATH for darwin
+Date: Sat, 15 Mar 2025 00:26:22 +0000
+Message-ID: <389979.patch.d304789e99df@nixpkgs.nixlore.dev>
+In-Reply-To: <389979@nixpkgs.nixlore.dev>
+References: <389979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389979/commits/d304789e99dfe172d4c9fdb2a621997e204af406
 X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes the path in the `adapter` package for macOS (using the external installed `debugserver` provided by Xcode). Previously, it was done only for the extension itself, but not for the `adapter`.
-Also, I've added myself to the maintainers, as there was no one before me.
-
-Resolves https://github.com/NixOS/nixpkgs/issues/387776
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../extensions/vadimcn.vscode-lldb/adapter.nix     | 14 +++++++++++++-
+ .../extensions/vadimcn.vscode-lldb/default.nix     | 10 +---------
+ 2 files changed, 14 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/389979
-base-commit: 59e342fbc2c3ce974cb111a48a9b4fd5c00a18ae
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter.nix
+index 9f99b2e50a27..884742352743 100644
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter.nix
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/adapter.nix
+@@ -9,6 +9,16 @@
+   src,
+   version,
+ }:
++let
++  # debugservers on macOS require the 'com.apple.security.cs.debugger'
++  # entitlement which nixpkgs' lldb-server does not yet provide; see
++  # <https://github.com/NixOS/nixpkgs/pull/38624> for details
++  lldbServer =
++    if stdenv.hostPlatform.isDarwin then
++      "/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Versions/A/Resources/debugserver"
++    else
++      "${lldb.out}/bin/lldb-server";
++in
+ rustPlatform.buildRustPackage {
+   pname = "${pname}-adapter";
+   inherit version src;
+@@ -43,11 +53,13 @@ rustPlatform.buildRustPackage {
+     cp -t $out/share/formatters formatters/*.py
+     ln -s ${lib.getLib lldb} $out/share/lldb
+     makeWrapper $out/share/adapter/codelldb $out/bin/codelldb \
+-      --set-default LLDB_DEBUGSERVER_PATH "${lldb.out}/bin/lldb-server"
++      --set-default LLDB_DEBUGSERVER_PATH "${lldbServer}"
+   '';
+ 
+   patches = [ ./patches/adapter-output-shared_object.patch ];
+ 
+   # Tests are linked to liblldb but it is not available here.
+   doCheck = false;
++
++  passthru = { inherit lldbServer; };
+ }
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+index 693aa5c32925..e383d29029a5 100644
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+@@ -64,14 +64,6 @@ let
+     }
+   );
+ 
+-  # debugservers on macOS require the 'com.apple.security.cs.debugger'
+-  # entitlement which nixpkgs' lldb-server does not yet provide; see
+-  # <https://github.com/NixOS/nixpkgs/pull/38624> for details
+-  lldbServer =
+-    if stdenv.hostPlatform.isDarwin then
+-      "/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Versions/A/Resources/debugserver"
+-    else
+-      "${lldb.out}/bin/lldb-server";
+ in
+ stdenv.mkDerivation {
+   pname = "vscode-extension-${publisher}-${pname}";
+@@ -130,7 +122,7 @@ stdenv.mkDerivation {
+     cp -t $ext/ -r ${adapter}/share/*
+     wrapProgram $ext/adapter/codelldb \
+       --prefix LD_LIBRARY_PATH : "$ext/lldb/lib" \
+-      --set-default LLDB_DEBUGSERVER_PATH "${lldbServer}"
++      --set-default LLDB_DEBUGSERVER_PATH "${adapter.lldbServer}"
+     # Mark that all components are installed.
+     touch $ext/platform.ok
+ 

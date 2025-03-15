@@ -1,15 +1,15 @@
-From: "ritiek" <ritiek@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: aic8800_driver
-Date: Sun, 09 Mar 2025 08:55:19 +0000
-Message-ID: <342133.c2708743716@nixpkgs.nixlore.dev>
-In-Reply-To: <342133@nixpkgs.nixlore.dev>
-References: <342133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages/vimPlugins: update on 2024-09-16
+Date: Sat, 15 Mar 2025 11:27:55 +0000
+Message-ID: <342196.c2726460265@nixpkgs.nixlore.dev>
+In-Reply-To: <342196@nixpkgs.nixlore.dev>
+References: <342196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342133#issuecomment-2708743716
-X-GitHub-Login: ritiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342196#issuecomment-2726460265
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as a note, this chip is also used in radxa zero 3w.
+FYI, this merge broke `lua.tests.checkPropagatedBuildInputs`  (and the same with luajit)

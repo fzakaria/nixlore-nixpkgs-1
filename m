@@ -1,49 +1,104 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bambootracker: 0.6.4 -> 0.6.5
-Date: Sat, 15 Mar 2025 21:15:43 +0000
-Message-ID: <390224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {bambootracker,bambootracker-qt6}: 0.6.4 -> 0.6.5
+Date: Sat, 15 Mar 2025 21:15:44 +0000
+Message-ID: <390224.patch.6e7e61cc0c45@nixpkgs.nixlore.dev>
+In-Reply-To: <390224@nixpkgs.nixlore.dev>
+References: <390224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390224/commits/6e7e61cc0c4503b09eaca2dfce4dd5521921dff4
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #388197
-
-https://github.com/BambooTracker/BambooTracker/releases/tag/v0.6.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/bambootracker/default.nix           | 44 ++++++++++++++-----
+ 1 file changed, 34 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390224
-base-commit: a048244f1ae239d4a6ff7f4ae18a8af179e84373
+diff --git a/pkgs/applications/audio/bambootracker/default.nix b/pkgs/applications/audio/bambootracker/default.nix
+index 5bf7445d2682..66f3059ddcd8 100644
+--- a/pkgs/applications/audio/bambootracker/default.nix
++++ b/pkgs/applications/audio/bambootracker/default.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   gitUpdater,
+   pkg-config,
+   qmake,
+@@ -17,17 +18,40 @@
+ assert lib.versionAtLeast qtbase.version "6.0" -> qt5compat != null;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  pname = "bambootracker";
+-  version = "0.6.4";
++  pname = "bambootracker" + lib.optionalString (lib.versionAtLeast qtbase.version "6.0") "-qt6";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "BambooTracker";
+     repo = "BambooTracker";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-tFUliKR55iZybNyYIF1FXh8RGf8jKEsGrWBuldB277g=";
++    hash = "sha256-WoyOqInOOOIEwsMOc2yoTdh9UhJOvFKE1GfkxOuXDe0=";
+   };
+ 
++  patches = [
++    # Remove when version > 0.6.5
++    (fetchpatch {
++      name = "0001-bambootracker-Fix-compiler-warnings.patch";
++      url = "https://github.com/BambooTracker/BambooTracker/commit/d670cf8b6113318cd938cf19be76b6b14d3635f1.patch";
++      hash = "sha256-yyOMaOYKSc1hbbCL7wjFNPDmX2oMYo10J4hjZJss2zs=";
++    })
++
++    # Remove when version > 0.6.5
++    (fetchpatch {
++      name = "0002-bambootracker-Fix-GCC15-compat.patch";
++      url = "https://github.com/BambooTracker/BambooTracker/commit/92c0a7d1cfb05d1c6ae9482181c5c378082b772c.patch";
++      hash = "sha256-6K0RZD0LevggxFr92LaNmq+eMgOFJgFX60IgAw7tYdM=";
++    })
++
++    # Remove when version > 0.6.5
++    (fetchpatch {
++      name = "0003-bambootracker-Drop-unused-property.patch";
++      url = "https://github.com/BambooTracker/BambooTracker/commit/de4459f0315f099d3e0a2d20b938ec76285f2d46.patch";
++      hash = "sha256-zTh6i+hgQZ3kEid0IzQaR/PsrYlnhplccdlaS5g8FeA=";
++    })
++  ];
++
+   postPatch = lib.optionalString (lib.versionAtLeast qtbase.version "6.0") ''
+     # Work around lrelease finding in qmake being broken by using pre-Qt5.12 code path
+     # https://github.com/NixOS/nixpkgs/issues/214765
+@@ -60,9 +84,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "CONFIG+=system_rtaudio"
+       "CONFIG+=system_rtmidi"
+     ]
+-    ++ lib.optionals (stdenv.cc.isClang || (lib.versionAtLeast qtbase.version "6.0")) [
++    ++ lib.optionals stdenv.cc.isClang [
+       # Clang is extra-strict about some deprecations
+-      # Latest Qt6 deprecated QCheckBox::stateChanged(int)
++      # https://github.com/BambooTracker/BambooTracker/issues/506
+       "CONFIG+=no_warnings_are_errors"
+     ];
+ 
+@@ -84,12 +108,12 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tracker for YM2608 (OPNA) which was used in NEC PC-8801/9801 series computers";
+     mainProgram = "BambooTracker";
+     homepage = "https://bambootracker.github.io/BambooTracker/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ OPNA2608 ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ OPNA2608 ];
+   };
+ })

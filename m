@@ -1,51 +1,137 @@
-From: "craigfurman" <craigfurman@users.noreply.github.com>
+From: "Craig Furman" <craig@craigfurman.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autokbisw: init at 2.0.1
-Date: Sat, 15 Mar 2025 10:32:43 +0000
-Message-ID: <390096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autokbisw: init at 2.0.1
+Date: Sat, 15 Mar 2025 10:32:44 +0000
+Message-ID: <390096.patch.c6ade62fdbfe@nixpkgs.nixlore.dev>
+In-Reply-To: <390096@nixpkgs.nixlore.dev>
+References: <390096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390096/commits/c6ade62fdbfee3b1f537ea564923a0da77fd4272
 X-GitHub-Login: craigfurman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the package https://github.com/ohueter/autokbisw, a darwin-only application that switches keyboard layout to the last selected layout for a given keyboard, when a key is pressed on that keyboard. It can be used to auto-switch between multiple keyboards in different languages, or between regional mac and PC keyboard layouts.
-
-I read CONTRIBUTING.md and https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/swift.section.md. Regarding swift, I was not able to run `swift package resolve` in the nix shell without swift errors. I ran that command using the toolchain that was already present on my mac, then ran `swiftpm2nix` to generate the files under `./nix` in here (swiftpm2nix was indeed the nixpkgs version). I don't _think_ this harms the reproducibility of the package itself, but the way I generated the helper files is not necessarily reproducible, if you see what I mean. I'm not sure how much this matters, to be honest.
-
-Any feedback would be much appreciated.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And add self as maintainer.
 ---
+ maintainers/maintainer-list.nix               |  6 +++
+ pkgs/by-name/au/autokbisw/nix/default.nix     |  7 +++
+ .../au/autokbisw/nix/workspace-state.json     | 25 +++++++++++
+ pkgs/by-name/au/autokbisw/package.nix         | 45 +++++++++++++++++++
+ 4 files changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/au/autokbisw/nix/default.nix
+ create mode 100644 pkgs/by-name/au/autokbisw/nix/workspace-state.json
+ create mode 100644 pkgs/by-name/au/autokbisw/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390096
-base-commit: bae83df9b5b4a006cf80fce7f0ae6f0327d58001
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e6b577276734..b6b94bd1ddb1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5020,6 +5020,12 @@
+     githubId = 6470493;
+     name = "Craige McWhirter";
+   };
++  craigf = {
++    email = "craig@craigfurman.dev";
++    github = "craigfurman";
++    githubId = 4772216;
++    name = "Craig Furman";
++  };
+   cransom = {
+     email = "cransom@hubns.net";
+     github = "cransom";
+diff --git a/pkgs/by-name/au/autokbisw/nix/default.nix b/pkgs/by-name/au/autokbisw/nix/default.nix
+new file mode 100644
+index 000000000000..ef16085c27f5
+--- /dev/null
++++ b/pkgs/by-name/au/autokbisw/nix/default.nix
+@@ -0,0 +1,7 @@
++# This file was generated by swiftpm2nix.
++{
++  workspaceStateFile = ./workspace-state.json;
++  hashes = {
++    "swift-argument-parser" = "sha256-FSIi4jDX7R35jDHkKzQFJLl4K0Hdx9UWgwxJbHVpsYU=";
++  };
++}
+diff --git a/pkgs/by-name/au/autokbisw/nix/workspace-state.json b/pkgs/by-name/au/autokbisw/nix/workspace-state.json
+new file mode 100644
+index 000000000000..67db53fa95f3
+--- /dev/null
++++ b/pkgs/by-name/au/autokbisw/nix/workspace-state.json
+@@ -0,0 +1,25 @@
++{
++  "object": {
++    "artifacts": [],
++    "dependencies": [
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-argument-parser",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-argument-parser",
++          "name": "swift-argument-parser"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "e1465042f195f374b94f915ba8ca49de24300a0d",
++            "version": "1.0.2"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-argument-parser"
++      }
++    ]
++  },
++  "version": 6
++}
+diff --git a/pkgs/by-name/au/autokbisw/package.nix b/pkgs/by-name/au/autokbisw/package.nix
+new file mode 100644
+index 000000000000..76b601b2ae24
+--- /dev/null
++++ b/pkgs/by-name/au/autokbisw/package.nix
+@@ -0,0 +1,45 @@
++{
++  fetchFromGitHub,
++  lib,
++  swift,
++  swiftPackages,
++  swiftpm,
++  swiftpm2nix,
++}:
++let
++  # Nix dir generated by running `swiftpm2nix` in the upstream project
++  generated = swiftpm2nix.helpers ./nix;
++in
++swiftPackages.stdenv.mkDerivation rec {
++  pname = "autokbisw";
++  version = "2.0.1";
++  src = fetchFromGitHub {
++    owner = "ohueter";
++    repo = "autokbisw";
++    tag = version;
++    hash = "sha256-xNXXgDLWW8pdik3STmhpZATf9REd+8IGeoX/oxGg4vc=";
++  };
++  nativeBuildInputs = [
++    swift
++    swiftpm
++  ];
++  configurePhase = generated.configure;
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp $(swiftpmBinPath)/autokbisw $out/bin/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Automatic keyboard input language switching for macOS";
++    homepage = "https://github.com/ohueter/autokbisw";
++    changelog = "https://github.com/ohueter/autokbisw/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    mainProgram = "autokbisw";
++    maintainers = with lib.maintainers; [ craigf ];
++    platforms = lib.platforms.darwin;
++  };
++}

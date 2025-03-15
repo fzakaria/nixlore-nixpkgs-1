@@ -1,15 +1,27 @@
-From: "nivaddo" <nivaddo@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: forgejo-lts-7.0.13
-Date: Sat, 15 Mar 2025 11:17:56 +0000
-Message-ID: <389977.c2726456012@nixpkgs.nixlore.dev>
-In-Reply-To: <389977@nixpkgs.nixlore.dev>
-References: <389977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
+Date: Sat, 15 Mar 2025 11:23:08 +0000
+Message-ID: <389779.rc1996780180@nixpkgs.nixlore.dev>
+In-Reply-To: <389779.rc1996085177@nixpkgs.nixlore.dev>
+References: <389779@nixpkgs.nixlore.dev> <389779.rc1996085177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389977#issuecomment-2726456012
-X-GitHub-Login: nivaddo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#discussion_r1996780180
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@miallo Oh sweet thanks you for that, this was my first time opening an issue for nixpkgs.
+> diff --git a/pkgs/development/python-modules/manimgl/default.nix b/pkgs/development/python-modules/manimgl/default.nix
+> @@ -0,0 +1,265 @@
+> [...]
+> +      cbfonts-fd
+> +    ]
+> +  );
+> +in
+> +buildPythonPackage rec {
+> +  pname = "manimgl";
+> +  pyproject = true;
+> +  version = "1.7.1";
+
+I dont understand. You keep saying " the commit tag for v1.7.2 gives the source for v1.7.1." what is the indicator for this?

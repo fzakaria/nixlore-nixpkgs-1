@@ -1,35 +1,34 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] emacs.pkgs.rustic: add missing optional dep flycheck
-Date: Sat, 15 Mar 2025 15:01:22 +0000
-Message-ID: <390155.patch.07a31bcc612c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] emacs.pkgs.org-timeblock: mark broken
+Date: Sat, 15 Mar 2025 15:01:23 +0000
+Message-ID: <390155.patch.bf1ec6599d69@nixpkgs.nixlore.dev>
 In-Reply-To: <390155@nixpkgs.nixlore.dev>
 References: <390155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390155/commits/07a31bcc612cb577ac31a71df8be2380ce1e7fc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390155/commits/bf1ec6599d69ec639c3734f243751c42822400f4
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/emacs-rustic/rustic/pull/93
-https://hydra.nix-community.org/build/4179423
+https://hydra.nix-community.org/build/4135510
+https://github.com/ichernyshovvv/org-timeblock/issues/65
 ---
- .../editors/emacs/elisp-packages/melpa-packages.nix           | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 274dd1ea59f7..81a498d0439c 100644
+index 81a498d0439c..06ecf9abf317 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -1535,6 +1535,10 @@ let
+@@ -1425,6 +1425,9 @@ let
  
-         rpm-spec-mode = ignoreCompilationError super.rpm-spec-mode; # elisp error
+         org-special-block-extras = ignoreCompilationError super.org-special-block-extras; # elisp error
  
-+        # missing optional dependencies
-+        # https://github.com/emacs-rustic/rustic/pull/93
-+        rustic = addPackageRequires super.rustic [ self.flycheck ];
++        # https://github.com/ichernyshovvv/org-timeblock/issues/65
++        org-timeblock = markBroken super.org-timeblock;
 +
-         # https://github.com/emacsfodder/emacs-theme-sakura/issues/1
-         sakura-theme = addPackageRequiresIfOlder super.sakura-theme [ self.autothemer ] "20240921.1028";
+         org-trello = ignoreCompilationError super.org-trello; # elisp error
  
+         # Requires xwidgets compiled into emacs, so mark this package

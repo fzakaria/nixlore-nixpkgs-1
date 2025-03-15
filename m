@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flet-client-flutter: 0.27.4 -> 0.27.6
-Date: Sat, 15 Mar 2025 12:02:09 +0000
-Message-ID: <390041.c2726477352@nixpkgs.nixlore.dev>
-In-Reply-To: <390041@nixpkgs.nixlore.dev>
-References: <390041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paru: correct shell completion file names
+Date: Sat, 15 Mar 2025 12:02:33 +0000
+Message-ID: <390016.r2687671489@nixpkgs.nixlore.dev>
+In-Reply-To: <390016@nixpkgs.nixlore.dev>
+References: <390016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390041#issuecomment-2726477352
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390016#pullrequestreview-2687671489
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

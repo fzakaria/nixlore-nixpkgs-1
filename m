@@ -1,35 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] camset: init at 0-unstable-2023-05-20
-Date: Fri, 14 Mar 2025 21:21:05 +0000
-Message-ID: <380744.c2725802124@nixpkgs.nixlore.dev>
-In-Reply-To: <380744@nixpkgs.nixlore.dev>
-References: <380744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: migrate packages to pkgs/by-name, again
+Date: Sat, 15 Mar 2025 21:39:56 +0000
+Message-ID: <380695.c2727011466@nixpkgs.nixlore.dev>
+In-Reply-To: <380695@nixpkgs.nixlore.dev>
+References: <380695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380744#issuecomment-2725802124
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380695#issuecomment-2727011466
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think you might need to undo the change for `gnumake`: https://github.com/NixOS/nixpkgs/actions/runs/13872199134/job/38820227435?pr=380695
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 380744`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- camset
-- camset.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- camset
-- camset.dist
+Other than that, LGTM.

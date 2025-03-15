@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cobalt: move to by-name and modernize
-Date: Sat, 15 Mar 2025 19:52:52 +0000
-Message-ID: <389398.c2726967389@nixpkgs.nixlore.dev>
-In-Reply-To: <389398@nixpkgs.nixlore.dev>
-References: <389398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.{qtile,ragnarwm}: migrate to runTestOn
+Date: Sat, 15 Mar 2025 19:53:12 +0000
+Message-ID: <389073.r2688277138@nixpkgs.nixlore.dev>
+In-Reply-To: <389073@nixpkgs.nixlore.dev>
+References: <389073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389398#issuecomment-2726967389
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389073#pullrequestreview-2688277138
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389398`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cobalt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cobalt
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cobalt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cobalt
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>

@@ -1,54 +1,70 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-terminal-app: 2.0.3 -> 2.0.4
-Date: Sat, 15 Mar 2025 22:45:53 +0000
-Message-ID: <390240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-terminal-app: 2.0.3 -> 2.0.4
+Date: Sat, 15 Mar 2025 22:45:54 +0000
+Message-ID: <390240.patch.5f780668ae14@nixpkgs.nixlore.dev>
+In-Reply-To: <390240@nixpkgs.nixlore.dev>
+References: <390240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390240/commits/5f780668ae14041a95901fe82478bda931f7cc00
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/apps/lomiri-terminal-app/-/blob/v2.0.4/ChangeLog
-
-- 2.0.3 -> 2.0.4
-- `src.rev` -> `src.tag`
-- `lib.cmake*` for `cmakeFlags`
-- Drop `meta`-wise `with lib`
-- Add `meta.changelog`
-  - In case we ever need to use an unstable commit, I've made this to handle either `src.tag` or `src.rev` (if `src.tag` is used, then `src.rev` is returned as `"refs/tags/${tag}"`, which doesn't work well for the changelog link there)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lomiri-terminal-app/default.nix           | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390240
-base-commit: 3431290ae2b078ddf3dfd6480ad29d2ecc80eaf4
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-terminal-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-terminal-app/default.nix
+index 3fc7c5432716..0e8f0c0fc636 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-terminal-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-terminal-app/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-terminal-app";
+-  version = "2.0.3";
++  version = "2.0.4";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/apps/lomiri-terminal-app";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-374ATxF+XhoALzYv6DEyj6IYgb82Ch4zcmqK0RXmlzI=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X+bq/6QPjNfHrOuSvNhFsKALoj9DSvxuyC3YoXBgBHE=";
+   };
+ 
+   postPatch = ''
+@@ -56,8 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DINSTALL_TESTS=OFF"
+-    "-DCLICK_MODE=OFF"
++    (lib.cmakeBool "INSTALL_TESTS" false)
++    (lib.cmakeBool "CLICK_MODE" false)
+   ];
+ 
+   passthru = {
+@@ -72,12 +72,15 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Terminal app for desktop and mobile devices";
+     homepage = "https://gitlab.com/ubports/development/apps/lomiri-terminal-app";
+-    license = licenses.gpl3Only;
++    changelog = "https://gitlab.com/ubports/development/apps/lomiri-terminal-app/-/blob/${
++      if (!builtins.isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
++    }/ChangeLog";
++    license = lib.licenses.gpl3Only;
+     mainProgram = "lomiri-terminal-app";
+-    maintainers = teams.lomiri.members;
+-    platforms = platforms.linux;
++    maintainers = lib.teams.lomiri.members;
++    platforms = lib.platforms.linux;
+   };
+ })

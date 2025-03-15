@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] bundler: 2.5.22 -> 2.6.2
-Date: Sat, 15 Mar 2025 08:56:32 +0000
-Message-ID: <377415.c2726363290@nixpkgs.nixlore.dev>
-In-Reply-To: <377415@nixpkgs.nixlore.dev>
-References: <377415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-qrcode: 0.0.16 -> 0.0.17
+Date: Sat, 15 Mar 2025 11:52:21 +0000
+Message-ID: <377262.c2726472855@nixpkgs.nixlore.dev>
+In-Reply-To: <377262@nixpkgs.nixlore.dev>
+References: <377262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377415#issuecomment-2726363290
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377262#issuecomment-2726472855
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/390068 draft for now
+works with current nixpkgs-unstable, can be merged

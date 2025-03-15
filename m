@@ -1,17 +1,23 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] poco: add checkPhase
-Date: Sat, 15 Mar 2025 15:41:22 +0000
-Message-ID: <390150.rc1996980306@nixpkgs.nixlore.dev>
-In-Reply-To: <390150.rc1996933932@nixpkgs.nixlore.dev>
-References: <390150@nixpkgs.nixlore.dev> <390150.rc1996933932@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 15:42:28 +0000
+Message-ID: <390150.rc1996980458@nixpkgs.nixlore.dev>
+In-Reply-To: <390150.rc1996936241@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev> <390150.rc1996936241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#discussion_r1996980306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#discussion_r1996980458
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poco/disable-broken-tests.patch b/pkgs/by-name/po/poco/disable-broken-tests.patch
+> diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
+> @@ -67,8 +80,16 @@ stdenv.mkDerivation rec {
+>        url = "https://patch-diff.githubusercontent.com/raw/pocoproject/poco/pull/4879.patch";
+>        hash = "sha256-VFWuRuf0GPYFp43WKI8utl+agP+7a5biLg7m64EMnVo=";
+>      })
+> +    # failing on darwin, could perhaps be patched / a fix upstreamed later
+> +    ./disable-broken-tests.patch
 
-good idea
+ok. I'll give linux build a try and see if the patches are also required.

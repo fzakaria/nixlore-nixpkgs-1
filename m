@@ -1,45 +1,67 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell.compiler.ghc9122: init at 9.12.2
-Date: Sat, 15 Mar 2025 19:42:54 +0000
-Message-ID: <390207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell.compiler.ghc9122: init at 9.12.2
+Date: Sat, 15 Mar 2025 19:42:55 +0000
+Message-ID: <390207.patch.5fb94a877998@nixpkgs.nixlore.dev>
+In-Reply-To: <390207@nixpkgs.nixlore.dev>
+References: <390207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390207/commits/5fb94a877998efedc518335fc652226b38fac84b
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
+ pkgs/development/compilers/ghc/9.12.2.nix |  4 ++++
+ pkgs/top-level/haskell-packages.nix       | 18 ++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/compilers/ghc/9.12.2.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390207
-base-commit: 55f6fac2375d9ffe66229727f7d5ca48434c96f8
+diff --git a/pkgs/development/compilers/ghc/9.12.2.nix b/pkgs/development/compilers/ghc/9.12.2.nix
+new file mode 100644
+index 000000000000..abd792750dc1
+--- /dev/null
++++ b/pkgs/development/compilers/ghc/9.12.2.nix
+@@ -0,0 +1,4 @@
++import ./common-hadrian.nix rec {
++  version = "9.12.2";
++  sha256 = "0e49cd5dde43f348c5716e5de9a5d7a0f8d68d945dc41cf75dfdefe65084f933";
++}
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 56ab5443a73b..c31f0150e4ef 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -380,6 +380,19 @@ in
+         buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_19;
+         llvmPackages = pkgs.llvmPackages_19;
+       };
++      ghc9122 = callPackage ../development/compilers/ghc/9.12.2.nix {
++        bootPkgs =
++          # No suitable bindist packaged yet
++          bb.packages.ghc9101;
++        inherit (buildPackages.python3Packages) sphinx;
++        # Need to use apple's patched xattr until
++        # https://github.com/xattr/xattr/issues/44 and
++        # https://github.com/xattr/xattr/issues/55 are solved.
++        inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
++        # 2024-12-21: Support range >= 13 && < 20
++        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_19;
++        llvmPackages = pkgs.llvmPackages_19;
++      };
+       ghc912 = compiler.ghc9121;
+       ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+         bootPkgs =
+@@ -547,6 +560,11 @@ in
+         ghc = bh.compiler.ghc9121;
+         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.12.x.nix { };
+       };
++      ghc9122 = callPackage ../development/haskell-modules {
++        buildHaskellPackages = bh.packages.ghc9122;
++        ghc = bh.compiler.ghc9122;
++        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.12.x.nix { };
++      };
+       ghc912 = packages.ghc9121;
+       ghcHEAD = callPackage ../development/haskell-modules {
+         buildHaskellPackages = bh.packages.ghcHEAD;

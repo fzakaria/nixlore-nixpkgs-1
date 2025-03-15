@@ -1,234 +1,199 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.langchain*: relex dependency on langchain-core
-Date: Sat, 15 Mar 2025 18:15:52 +0000
-Message-ID: <390196.patch.9d4285468a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.langchain*: re-enable bulk updates
+Date: Sat, 15 Mar 2025 18:15:53 +0000
+Message-ID: <390196.patch.1d51451075e0@nixpkgs.nixlore.dev>
 In-Reply-To: <390196@nixpkgs.nixlore.dev>
 References: <390196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196/commits/9d4285468a9471cf864e7b17833e5705b19a5b65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196/commits/1d51451075e02d9201027dc29b9ee2b86e0c6d4c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-aws/default.nix  | 3 +++
- .../langchain-azure-dynamic-sessions/default.nix           | 6 ++++++
- .../python-modules/langchain-chroma/default.nix            | 7 ++++++-
- .../python-modules/langchain-community/default.nix         | 7 +++++--
- pkgs/development/python-modules/langchain-groq/default.nix | 6 +++++-
- .../python-modules/langchain-huggingface/default.nix       | 6 ++++++
- .../python-modules/langchain-mongodb/default.nix           | 3 +++
- .../python-modules/langchain-ollama/default.nix            | 6 ++++++
- .../python-modules/langchain-openai/default.nix            | 6 ++++++
- .../development/python-modules/langchain-tests/default.nix | 7 +++++++
- .../python-modules/langchain-text-splitters/default.nix    | 6 ++++++
- pkgs/development/python-modules/langchain/default.nix      | 3 +++
- 12 files changed, 62 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/langchain-aws/default.nix       | 2 --
+ .../python-modules/langchain-azure-dynamic-sessions/default.nix | 2 --
+ pkgs/development/python-modules/langchain-chroma/default.nix    | 2 --
+ pkgs/development/python-modules/langchain-community/default.nix | 2 --
+ pkgs/development/python-modules/langchain-core/default.nix      | 2 --
+ pkgs/development/python-modules/langchain-groq/default.nix      | 2 --
+ .../python-modules/langchain-huggingface/default.nix            | 2 --
+ pkgs/development/python-modules/langchain-mongodb/default.nix   | 2 --
+ pkgs/development/python-modules/langchain-ollama/default.nix    | 2 --
+ pkgs/development/python-modules/langchain-openai/default.nix    | 2 --
+ pkgs/development/python-modules/langchain-tests/default.nix     | 2 --
+ .../python-modules/langchain-text-splitters/default.nix         | 2 --
+ pkgs/development/python-modules/langchain/default.nix           | 2 --
+ 13 files changed, 26 deletions(-)
 
 diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index d3f998ee2963..9d4e9699b622 100644
+index 9d4e9699b622..28668989a89d 100644
 --- a/pkgs/development/python-modules/langchain-aws/default.nix
 +++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -53,6 +53,9 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [
-     # Boto @ 1.35 has outstripped the version requirement
-     "boto3"
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-   ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
-index c507d23e3c62..1cdafa14137e 100644
---- a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
-+++ b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
-@@ -42,6 +42,12 @@ buildPythonPackage rec {
- 
-   build-system = [ poetry-core ];
- 
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-+  ];
-+
-   dependencies = [
-     azure-identity
-     langchain-core
-diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
-index 76c72230c089..0895fcb5ca17 100644
---- a/pkgs/development/python-modules/langchain-chroma/default.nix
-+++ b/pkgs/development/python-modules/langchain-chroma/default.nix
-@@ -30,7 +30,12 @@ buildPythonPackage rec {
- 
-   build-system = [ pdm-backend ];
- 
--  pythonRelaxDeps = [ "numpy" ];
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-+    "numpy"
-+  ];
- 
-   dependencies = [
-     chromadb
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 3b598546128e..658051ffe119 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -57,7 +57,10 @@ buildPythonPackage rec {
-   ];
- 
-   pythonRelaxDeps = [
--    "langchain" # Can fail during updates where building sees the old langchain
-+    # Each component release requests the exact latest langchain and -core.
-+    # That prevents us from updating individul components.
-+    "langchain"
-+    "langchain-core"
-     "numpy"
-     "pydantic-settings"
-     "tenacity"
-@@ -122,7 +125,7 @@ buildPythonPackage rec {
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
--      "^langchain-community==([0-9.]+)$"
-+      "^langchain-community==(.*)"
+@@ -74,8 +74,6 @@ buildPythonPackage rec {
+       "^langchain-aws==([0-9.]+)$"
      ];
    };
-   # updates the wrong fetcher rev attribute
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
+ 
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain-aws/releases/tag/v${version}";
+diff --git a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+index 1cdafa14137e..507a1077a492 100644
+--- a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
++++ b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+@@ -78,8 +78,6 @@ buildPythonPackage rec {
+       "^langchain-azure-dynamic-sessions==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
+ 
+   meta = {
+     description = "Integration package connecting Azure Container Apps dynamic sessions and LangChain";
+diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
+index 0895fcb5ca17..bbb07eb7e686 100644
+--- a/pkgs/development/python-modules/langchain-chroma/default.nix
++++ b/pkgs/development/python-modules/langchain-chroma/default.nix
+@@ -62,8 +62,6 @@ buildPythonPackage rec {
+       "^langchain-chroma==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
+ 
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-chroma==${version}";
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index 658051ffe119..1652b899434b 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -128,8 +128,6 @@ buildPythonPackage rec {
+       "^langchain-community==(.*)"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
+ 
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-community==${version}";
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index 4d27601e12b0..db838f33d27e 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -101,8 +101,6 @@ buildPythonPackage rec {
+         "^langchain-core==([0-9.]+)$"
+       ];
+     };
+-    # updates the wrong fetcher rev attribute
+-    skipBulkUpdate = true;
+   };
+ 
+   disabledTests =
 diff --git a/pkgs/development/python-modules/langchain-groq/default.nix b/pkgs/development/python-modules/langchain-groq/default.nix
-index 5a62185b0f73..70e6b6cf1a3b 100644
+index 70e6b6cf1a3b..838956215d24 100644
 --- a/pkgs/development/python-modules/langchain-groq/default.nix
 +++ b/pkgs/development/python-modules/langchain-groq/default.nix
-@@ -32,7 +32,11 @@ buildPythonPackage rec {
+@@ -58,8 +58,6 @@ buildPythonPackage rec {
+       "^langchain-groq==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
  
-   build-system = [ pdm-backend ];
- 
--  pythonRelaxDeps = [ "langchain-core" ];
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-+  ];
- 
-   dependencies = [
-     langchain-core
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-groq==${version}";
 diff --git a/pkgs/development/python-modules/langchain-huggingface/default.nix b/pkgs/development/python-modules/langchain-huggingface/default.nix
-index c88eb502085e..b935a8466edb 100644
+index b935a8466edb..2cf86baccf0f 100644
 --- a/pkgs/development/python-modules/langchain-huggingface/default.nix
 +++ b/pkgs/development/python-modules/langchain-huggingface/default.nix
-@@ -45,6 +45,12 @@ buildPythonPackage rec {
+@@ -84,8 +84,6 @@ buildPythonPackage rec {
+       "^langchain-huggingface==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
  
-   build-system = [ poetry-core ];
- 
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-+  ];
-+
-   dependencies = [
-     huggingface-hub
-     langchain-core
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-huggingface==${version}";
 diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
-index a8356221aabe..9cf8fe7873a1 100644
+index 9cf8fe7873a1..5203d812d336 100644
 --- a/pkgs/development/python-modules/langchain-mongodb/default.nix
 +++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
-@@ -38,6 +38,9 @@ buildPythonPackage rec {
-   build-system = [ poetry-core ];
+@@ -70,8 +70,6 @@ buildPythonPackage rec {
+       "^langchain-mongodb==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
  
-   pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-     "numpy"
-   ];
- 
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-mongodb==${version}";
 diff --git a/pkgs/development/python-modules/langchain-ollama/default.nix b/pkgs/development/python-modules/langchain-ollama/default.nix
-index dca1132a9851..1b6036c5a254 100644
+index 1b6036c5a254..b3f6baf00161 100644
 --- a/pkgs/development/python-modules/langchain-ollama/default.nix
 +++ b/pkgs/development/python-modules/langchain-ollama/default.nix
-@@ -35,6 +35,12 @@ buildPythonPackage rec {
+@@ -63,8 +63,6 @@ buildPythonPackage rec {
+       "langchain-ollama==(.*)"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
  
-   build-system = [ poetry-core ];
- 
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-+  ];
-+
-   dependencies = [
-     langchain-core
-     ollama
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-ollama==${version}";
 diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index f126f6b4a87a..b3e50d9dd9ed 100644
+index b3e50d9dd9ed..8a44d9cb0c44 100644
 --- a/pkgs/development/python-modules/langchain-openai/default.nix
 +++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -48,6 +48,12 @@ buildPythonPackage rec {
+@@ -102,8 +102,6 @@ buildPythonPackage rec {
+       "^langchain-openai==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
  
-   build-system = [ pdm-backend ];
- 
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-+  ];
-+
-   dependencies = [
-     langchain-core
-     openai
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai==${version}";
 diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
-index dfb53f3a78aa..ce54f2ffdcef 100644
+index ce54f2ffdcef..b4f9ee35cca7 100644
 --- a/pkgs/development/python-modules/langchain-tests/default.nix
 +++ b/pkgs/development/python-modules/langchain-tests/default.nix
-@@ -38,6 +38,13 @@ buildPythonPackage rec {
+@@ -68,8 +68,6 @@ buildPythonPackage rec {
+       "^langchain-tests==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
  
-   build-system = [ pdm-backend ];
- 
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-+    "numpy"
-+  ];
-+
-   dependencies = [
-     httpx
-     langchain-core
+   meta = {
+     description = "Build context-aware reasoning applications";
 diff --git a/pkgs/development/python-modules/langchain-text-splitters/default.nix b/pkgs/development/python-modules/langchain-text-splitters/default.nix
-index cc9b83f69c13..b376a8d98885 100644
+index b376a8d98885..4bcfcf159414 100644
 --- a/pkgs/development/python-modules/langchain-text-splitters/default.nix
 +++ b/pkgs/development/python-modules/langchain-text-splitters/default.nix
-@@ -32,6 +32,12 @@ buildPythonPackage rec {
+@@ -56,8 +56,6 @@ buildPythonPackage rec {
+       "^langchain-test-splitters==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
  
-   build-system = [ pdm-backend ];
- 
-+  pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-+  ];
-+
-   dependencies = [ langchain-core ];
- 
-   pythonImportsCheck = [ "langchain_text_splitters" ];
+   meta = {
+     changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-text-splitters==${version}";
 diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index df273af85d92..9150b4dd98c9 100644
+index 9150b4dd98c9..d9a8c52f5e07 100644
 --- a/pkgs/development/python-modules/langchain/default.nix
 +++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -63,6 +63,9 @@ buildPythonPackage rec {
-   buildInputs = [ bash ];
+@@ -154,8 +154,6 @@ buildPythonPackage rec {
+       "^langchain==([0-9.]+)$"
+     ];
+   };
+-  # updates the wrong fetcher rev attribute
+-  passthru.skipBulkUpdate = true;
  
-   pythonRelaxDeps = [
-+    # Each component release requests the exact latest core.
-+    # That prevents us from updating individul components.
-+    "langchain-core"
-     "numpy"
-     "tenacity"
-   ];
+   meta = {
+     description = "Building applications with LLMs through composability";

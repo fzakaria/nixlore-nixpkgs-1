@@ -1,29 +1,19 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery: 2.52.1 -> 2.53.2, terragrunt: 0.75.10 -> 0.76.1
-Date: Sat, 15 Mar 2025 19:33:34 +0000
-Message-ID: <389836.rc1997247830@nixpkgs.nixlore.dev>
-In-Reply-To: <389836.patch.8995a90df4bd@nixpkgs.nixlore.dev>
-References: <389836@nixpkgs.nixlore.dev> <389836.patch.8995a90df4bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anakron: init at 0.3.1
+Date: Sat, 15 Mar 2025 19:36:29 +0000
+Message-ID: <389852.c2726956862@nixpkgs.nixlore.dev>
+In-Reply-To: <389852@nixpkgs.nixlore.dev>
+References: <389852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389836#discussion_r1997247830
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389852#issuecomment-2726956862
+X-GitHub-Login: ejiektpobehuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-mockery/package.nix b/pkgs/by-name/go/go-mockery/package.nix
-> @@ -1,69 +1,89 @@
-> [...]
-> -
-> -      touch $out
-> -    '';
-> +    generateMock =
-> +      runCommand "${pname}-test"
-> +        {
-> +          nativeBuildInputs = [ go-mockery ];
-> +          buildInputs = [ go_1_24 ];
+@ethancedwards8 thanks a lot for the feedback 🙏
+I'm going to address it in the next 30 minutes.
 
-I feel like I've seen a commit like this recently before I went on holidays and didn't check GitHub. Not sure what happened to it.
-
-Doesn't this mean that someone needs to remember to convert this back to just `go` at some point? Otherwise this package will forever be stuck on a specific Go version.
+I do need a little bit more of your help.
+I've never updated a PR for the nixpkgs before. Is it a viable strategy to amend and force push?

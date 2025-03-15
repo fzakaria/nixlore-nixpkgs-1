@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildVscodeExtension: support `finalAttrs` through `lib.extendMkDerivation`
-Date: Sat, 15 Mar 2025 17:56:40 +0000
-Message-ID: <390180.rc1997143144@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 17:57:22 +0000
+Message-ID: <390180.rc1997143341@nixpkgs.nixlore.dev>
 In-Reply-To: <390180.rc1997077680@nixpkgs.nixlore.dev>
 References: <390180@nixpkgs.nixlore.dev> <390180.rc1997077680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390180#discussion_r1997143144
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390180#discussion_r1997143341
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      finalAttrs:
 > +      {
 
-OK fair enough, I have added it back and made a new commit removing it.
+As for whether to remove `src` from the set pattern, I don't know if people have reached consensus on it. Some (once heated) discussion can be found in issue #331085.

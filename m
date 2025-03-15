@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaf: 0.2.8 -> 0.2.11
-Date: Sat, 15 Mar 2025 20:01:14 +0000
-Message-ID: <390213.patch.185945f3050e@nixpkgs.nixlore.dev>
-In-Reply-To: <390213@nixpkgs.nixlore.dev>
-References: <390213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomlq:_0.1.6_=E2=86=92_0.2.2?=
+Date: Sat, 15 Mar 2025 20:04:50 +0000
+Message-ID: <390198.c2726974984@nixpkgs.nixlore.dev>
+In-Reply-To: <390198@nixpkgs.nixlore.dev>
+References: <390198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390213/commits/185945f3050ed1c792b01c69193fb2033c2d56dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390198#issuecomment-2726974984
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kaf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kaf/package.nix b/pkgs/by-name/ka/kaf/package.nix
-index 06a37660017d..697d6ca51305 100644
---- a/pkgs/by-name/ka/kaf/package.nix
-+++ b/pkgs/by-name/ka/kaf/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kaf";
--  version = "0.2.8";
-+  version = "0.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "birdayz";
-     repo = "kaf";
-     rev = "v${version}";
--    hash = "sha256-12xPBBLV0jtQQI/inNlWTFBZtYBF0GF1GoD1kv1/thQ=";
-+    hash = "sha256-SKQg3BCwvVwjZUkTjrMlSrfa8tu2VC8+ckMZpBJhnZE=";
-   };
- 
--  vendorHash = "sha256-otKz8ECSb2N3vwU5c1+u7zGvXU4iRvQWWggw9WwG78c=";
-+  vendorHash = "sha256-1QcQeeYQFsStK27NVdyCAb1Y40lyifBf0dlSgzocG3Y=";
- 
-   # Many tests require a running Kafka instance
-   doCheck = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390198`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tomlq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tomlq

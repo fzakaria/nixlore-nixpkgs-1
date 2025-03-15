@@ -1,15 +1,20 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsky-cli: init at 0.0.73
-Date: Sat, 15 Mar 2025 19:22:41 +0000
-Message-ID: <390182.r2688250675@nixpkgs.nixlore.dev>
-In-Reply-To: <390182@nixpkgs.nixlore.dev>
-References: <390182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] pnpm_9: 9.15.7 -> 9.15.9
+Date: Sat, 15 Mar 2025 19:28:43 +0000
+Message-ID: <390203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390182#pullrequestreview-2688250675
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390203
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-24.11`, triggered by a label in #388555.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390203
+base-commit: f74d93a474f70316f90696c0747bd3448fadb66b

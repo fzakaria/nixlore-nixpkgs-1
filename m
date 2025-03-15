@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "electron{,-bin}: add direct support for the NIXOS_OZONE_WL env var, remove treewide duplication"
-Date: Sat, 15 Mar 2025 11:49:39 +0000
-Message-ID: <389943.c2726471809@nixpkgs.nixlore.dev>
-In-Reply-To: <389943@nixpkgs.nixlore.dev>
-References: <389943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.weblate-language-data: 2025.2 -> 2025.3
+Date: Sat, 15 Mar 2025 11:51:54 +0000
+Message-ID: <389942.merged.1742039514@nixpkgs.nixlore.dev>
+In-Reply-To: <389942@nixpkgs.nixlore.dev>
+References: <389942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389943#issuecomment-2726471809
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389942
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point, I'm not sure how it behaves with multiple `--features` flags
+Merged into master as 28cee45c2fa184078faf7ec2a8b3c0c6981401d1.

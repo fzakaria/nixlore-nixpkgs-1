@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.elasticsearch8: 8.17.1 -> 8.17.2
-Date: Sat, 15 Mar 2025 09:28:51 +0000
-Message-ID: <390001.closed.1742030931@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 09:28:55 +0000
+Message-ID: <390001.reopened.1742030935@nixpkgs.nixlore.dev>
 In-Reply-To: <390001@nixpkgs.nixlore.dev>
 References: <390001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

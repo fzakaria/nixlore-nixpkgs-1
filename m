@@ -1,19 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spider: init at 2.33.11
-Date: Sat, 15 Mar 2025 19:12:27 +0000
-Message-ID: <389848.r2688245080@nixpkgs.nixlore.dev>
-In-Reply-To: <389848@nixpkgs.nixlore.dev>
-References: <389848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anakron: init at 0.3.1
+Date: Sat, 15 Mar 2025 19:12:57 +0000
+Message-ID: <389852.rc1997240245@nixpkgs.nixlore.dev>
+In-Reply-To: <389852.patch.6a0dfad3eace@nixpkgs.nixlore.dev>
+References: <389852@nixpkgs.nixlore.dev> <389852.patch.6a0dfad3eace@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389848#pullrequestreview-2688245080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389852#discussion_r1997240245
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/anakron/package.nix b/pkgs/by-name/an/anakron/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +    # create fonts.dir so NixOS xorg module adds to fp
+> +    mkfontdir "$d"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-LGTM. Thanks.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+remove with lib; as it increases eval times

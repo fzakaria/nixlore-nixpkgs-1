@@ -1,33 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] statping-ng: init at 0.92.0
-Date: Sat, 15 Mar 2025 19:26:38 +0000
-Message-ID: <371906.c2726950703@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 19:26:51 +0000
+Message-ID: <371906.merged.1742066811@nixpkgs.nixlore.dev>
 In-Reply-To: <371906@nixpkgs.nixlore.dev>
 References: <371906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906#issuecomment-2726950703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371906`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- statping-ng
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- statping-ng
+Merged into master as b33a31e3ef633600ee5a36cf2d0b5a88fed26e43.

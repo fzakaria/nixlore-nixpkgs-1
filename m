@@ -1,27 +1,17 @@
-From: "L0L1P0P1" <L0L1P0P1@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
-Date: Sat, 15 Mar 2025 11:59:24 +0000
-Message-ID: <389779.rc1996802946@nixpkgs.nixlore.dev>
-In-Reply-To: <389779.rc1996082179@nixpkgs.nixlore.dev>
-References: <389779@nixpkgs.nixlore.dev> <389779.rc1996082179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofimoji: remove rofi input
+Date: Sat, 15 Mar 2025 12:00:00 +0000
+Message-ID: <389842.r2687670884@nixpkgs.nixlore.dev>
+In-Reply-To: <389842@nixpkgs.nixlore.dev>
+References: <389842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#discussion_r1996802946
-X-GitHub-Login: L0L1P0P1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389842#pullrequestreview-2687670884
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manimgl/default.nix b/pkgs/development/python-modules/manimgl/default.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +      explanatory math videos, as seen in the videos of 3Blue1Brown on Youtube.
-> +      This is the original version that is maintained by Grant Sanderson which is
-> +      based on OpenGL.
-> +    '';
-> +    changelog = "https://3b1b.github.io/manim/development/changelog.html";
-> +    homepage = "https://github.com/3b1b/manim";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ ];
+Approved.
 
-Awesome :) I'll make sure to add u as a maintainer once I get home.
+Reviewed-by: justinlovinger <justinlovinger@users.noreply.github.com>

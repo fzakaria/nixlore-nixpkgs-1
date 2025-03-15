@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeradius: 3.2.5 -> 3.2.7
-Date: Sat, 15 Mar 2025 10:25:46 +0000
-Message-ID: <390094.patch.f75c2576d512@nixpkgs.nixlore.dev>
-In-Reply-To: <390094@nixpkgs.nixlore.dev>
-References: <390094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [24.11] zvbi: 0.2.42 -> 0.2.44
+Date: Sat, 15 Mar 2025 10:29:34 +0000
+Message-ID: <390073.c2726424584@nixpkgs.nixlore.dev>
+In-Reply-To: <390073@nixpkgs.nixlore.dev>
+References: <390073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390094/commits/f75c2576d512d8ed2fbc84a8bef28fc20863290e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390073#issuecomment-2726424584
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freeradius/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freeradius/package.nix b/pkgs/by-name/fr/freeradius/package.nix
-index c06d322e2b25..b92ab190284a 100644
---- a/pkgs/by-name/fr/freeradius/package.nix
-+++ b/pkgs/by-name/fr/freeradius/package.nix
-@@ -38,13 +38,13 @@ assert withRest -> withJson;
- 
- stdenv.mkDerivation rec {
-   pname = "freeradius";
--  version = "3.2.5";
-+  version = "3.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRADIUS";
-     repo = "freeradius-server";
-     tag = "release_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-1n447BpTqmkg5tyXe9yPzjfDoh7wMLZhwouUEzkwxKM=";
-+    hash = "sha256-FG0/quBB5Q/bdYQqkFaZc/BhcIC/n2uVstlIGe4EPvE=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Yup I just saw that, I'm going to rebase.

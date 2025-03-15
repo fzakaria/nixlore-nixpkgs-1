@@ -1,49 +1,34 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "Yang, Bo" <yang-bo@yang-bo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockpit: substitute absolute path of /bin/bash to bash
-Date: Sat, 15 Mar 2025 22:07:57 +0000
-Message-ID: <390231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix[cockpit]: substitute absolute path of /bin/bash to bash
+Date: Sat, 15 Mar 2025 22:07:58 +0000
+Message-ID: <390231.patch.ad14905d91af@nixpkgs.nixlore.dev>
+In-Reply-To: <390231@nixpkgs.nixlore.dev>
+References: <390231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390231/commits/ad14905d91afab03da1b6161f759e57441910e56
 X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR substitutes absolute path of /bin/bash to bash, fixing the hard-coded path from upstream:
-
-https://github.com/cockpit-project/cockpit/blob/555775c1047c8a2b076abf512d304b33b4acaa4c/src/ws/cockpit-desktop.in#L155
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/cockpit-project/cockpit/blob/555775c1047c8a2b076abf512d304b33b4acaa4c/src/ws/cockpit-desktop.in#L155
 ---
+ pkgs/by-name/co/cockpit/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390231
-base-commit: b4d421fda9da58bd8e345b81a81d640ea70f7d1a
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index c7932f23e6c8..a5a4baf1c97d 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -122,7 +122,9 @@ stdenv.mkDerivation (finalAttrs: {
+       # some files substituteInPlace report as missing and it's safe to ignore them
+       substituteInPlace "$(realpath "$f")" \
+         --replace-quiet '"/usr/bin/' '"' \
+-        --replace-quiet '"/bin/' '"' || true
++        --replace-quiet '"/bin/' '"' \
++        --replace-quiet ' /bin/' ' ' \
++        || true
+     done
+ 
+     substituteInPlace src/common/Makefile-common.am \

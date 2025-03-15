@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitra: 3.18.0 -> 3.19.0
-Date: Sat, 15 Mar 2025 03:12:16 +0000
-Message-ID: <390003.patch.ebccc61d0877@nixpkgs.nixlore.dev>
-In-Reply-To: <390003@nixpkgs.nixlore.dev>
-References: <390003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: init at 0.1.8
+Date: Sat, 15 Mar 2025 03:16:30 +0000
+Message-ID: <389933.rc1996541595@nixpkgs.nixlore.dev>
+In-Reply-To: <389933.rc1996488023@nixpkgs.nixlore.dev>
+References: <389933@nixpkgs.nixlore.dev> <389933.rc1996488023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390003/commits/ebccc61d0877c1e95afbc32e8164fc726ee1c845
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933#discussion_r1996541595
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mitra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    ninja -C build
+> +  '';
+> +
+> +  installPhase = ''
+> +    ninja -C build install
+> +  '';
 
-diff --git a/pkgs/by-name/mi/mitra/package.nix b/pkgs/by-name/mi/mitra/package.nix
-index f8cdc707ba81..0b9cf686cae5 100644
---- a/pkgs/by-name/mi/mitra/package.nix
-+++ b/pkgs/by-name/mi/mitra/package.nix
-@@ -6,18 +6,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mitra";
--  version = "3.18.0";
-+  version = "3.19.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "silverpill";
-     repo = "mitra";
-     rev = "v${version}";
--    hash = "sha256-PBlAxQvuXS/qoPcze9CKsD18HYzORj9yL+sWC+l1jUk=";
-+    hash = "sha256-3Qa9L8RnEeKJw/+GSVaGXPkCNZ8aWG/JkV6e2DF6ZEk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-lTGrj02v0vmWg50GZZzf7Mmb40gM4Iid5invxiB2ue0=";
-+  cargoHash = "sha256-PFq6gKMDbRGZaLjqLp8eNLn4mQ1we6RJXunzItdj+SQ=";
- 
-   # require running database
-   doCheck = false;
+Hello 👋
+Yes, i initially indeed didnt keep it assuming it wouldnt be needed 
+however for some reason i needed to explicitely state this for the package to successfully build,
+So i would suggest to keep it unless have some other solution

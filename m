@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] various: use libpq instead of postgresql
-Date: Sat, 15 Mar 2025 10:30:19 +0000
-Message-ID: <389896.merged.1742034619@nixpkgs.nixlore.dev>
-In-Reply-To: <389896@nixpkgs.nixlore.dev>
-References: <389896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: use the monthly release version by default
+Date: Sat, 15 Mar 2025 10:34:50 +0000
+Message-ID: <389819.r2687613282@nixpkgs.nixlore.dev>
+In-Reply-To: <389819@nixpkgs.nixlore.dev>
+References: <389819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389896
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389819#pullrequestreview-2687613282
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb3a374b6d112b7b56a0ab1230e4a115047f48c8.
+Approved.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>

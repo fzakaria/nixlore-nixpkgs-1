@@ -1,49 +1,138 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-polkit-agent: 0.1 -> 0.2
-Date: Sat, 15 Mar 2025 23:23:30 +0000
-Message-ID: <390248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-polkit-agent: 0.1 -> 0.2
+Date: Sat, 15 Mar 2025 23:23:31 +0000
+Message-ID: <390248.patch.9a4d3b36eab0@nixpkgs.nixlore.dev>
+In-Reply-To: <390248@nixpkgs.nixlore.dev>
+References: <390248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390248/commits/9a4d3b36eab0044d998881e0006cf67fd1ff93d5
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/blob/0.2/ChangeLog
-
-![polkit_agent](https://github.com/user-attachments/assets/d5470c09-e297-48b7-a04a-43a45adb0b40)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/desktop-managers/lomiri.nix      |  9 +--
+ .../services/lomiri-polkit-agent/default.nix  | 55 +++++--------------
+ 2 files changed, 19 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390248
-base-commit: a480f04a65af2deeef661dedd8fc70f0791f44b0
+diff --git a/nixos/modules/services/desktop-managers/lomiri.nix b/nixos/modules/services/desktop-managers/lomiri.nix
+index 016b1a95691b..187b14b71b57 100644
+--- a/nixos/modules/services/desktop-managers/lomiri.nix
++++ b/nixos/modules/services/desktop-managers/lomiri.nix
+@@ -202,8 +202,9 @@ in
+ 
+       systemd.user.services =
+         let
++          lomiriService = "lomiri.service";
+           lomiriServiceNames = [
+-            "lomiri.service"
++            lomiriService
+             "lomiri-full-greeter.service"
+             "lomiri-full-shell.service"
+             "lomiri-greeter.service"
+@@ -225,9 +226,9 @@ in
+ 
+           "lomiri-polkit-agent" = {
+             description = "Lomiri Polkit agent";
+-            wantedBy = lomiriServiceNames;
+-            after = [ "graphical-session.target" ];
+-            partOf = lomiriServiceNames;
++            wantedBy = [ lomiriService ];
++            after = [ lomiriService ];
++            partOf = [ lomiriService ];
+             serviceConfig = {
+               Type = "simple";
+               Restart = "always";
+diff --git a/pkgs/desktops/lomiri/services/lomiri-polkit-agent/default.nix b/pkgs/desktops/lomiri/services/lomiri-polkit-agent/default.nix
+index 710792e3a813..7f2a58625385 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-polkit-agent/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-polkit-agent/default.nix
+@@ -2,8 +2,8 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   gitUpdater,
++  nixosTests,
+   cmake,
+   cmake-extras,
+   dbus,
+@@ -18,51 +18,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-polkit-agent";
+-  version = "0.1";
++  version = "0.2";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-polkit-agent";
+-    rev = finalAttrs.version;
+-    hash = "sha256-nA2jkyNQC1YIMpJkfJt2F97txGUT4UO7+aSgzr7IUU0=";
++    tag = finalAttrs.version;
++    hash = "sha256-U4NNPBuLhe+m5WvfOYq5ZFE70OYJ/mn69wyK+ALebRE=";
+   };
+ 
+-  patches = [
+-    # Remove when https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/merge_requests/2 merged & in release
+-    (fetchpatch {
+-      name = "0001-lomiri-polkit-agent-Fix-authentication-test-with-libnotify-gteq-0.8.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/commit/415d897735b9005426ec29348a882b9080fcd808.patch";
+-      hash = "sha256-fAJJ5Bz4P76arhSmiWVa/8S+mb/NqPr65Nm3MkwKtjA=";
+-    })
+-
+-    # Remove when https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/merge_requests/9 merged & in release
+-    (fetchpatch {
+-      name = "0002-lomiri-polkit-agent-Make-tests-optional-and-use-BUILD_TESTING.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/commit/908177fa24b79b06161116c3c274357122984d36.patch";
+-      hash = "sha256-duHx4iNqgAlS649BO1s6D5E2SX9MPRCKb+mit+2cybM=";
+-    })
+-
+-    # Remove when https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/merge_requests/10 merged & in release
+-    (fetchpatch {
+-      name = "0003-lomiri-polkit-agent-Explicitly-look-for-properties-cpp.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/commit/08bf36e50025aeefc5ba388d6d0f84d760add9cb.patch";
+-      hash = "sha256-OFzj/FFXm1fX6+1GY97CON7Nne9wVPmQAxVFpP9rIpU=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    # Partial application of still-under-discussion https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/merge_requests/8
+-    substituteInPlace data/lomiri-polkit-agent.service.in \
+-      --replace-fail 'After=lomiri-full-greeter.service lomiri-full-shell.service lomiri-greeter.service lomiri-shell.service' 'After=graphical-session.target' \
+-      --replace-fail 'PartOf=' 'PartOf=lomiri.service ' \
+-      --replace-fail 'WantedBy=' 'WantedBy=lomiri.service '
+-
+-    # Workaround to avoid coredump on logout
+-    # https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/issues/1
+-    substituteInPlace service/main.cpp \
+-      --replace-fail 'retval.set_value(0);' 'try { retval.set_value(0); } catch (const std::future_error& ex) {}'
+-  '';
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -92,11 +56,20 @@ stdenv.mkDerivation (finalAttrs: {
+   # Parallelism breaks dbus during tests
+   enableParallelChecking = false;
+ 
+-  passthru.updateScript = gitUpdater { };
++  passthru = {
++    # Involves a test to check polkit agent functionality.
++    # The pop-up dialogue times out after awhile, and OCR can't find it in time.
++    # Please check the screenshots after running that test, to verify that the pop-up actually happened!
++    tests.vm = nixosTests.lomiri.desktop-appinteractions;
++    updateScript = gitUpdater { };
++  };
+ 
+   meta = {
+     description = "Policy kit agent for the Lomiri desktop";
+     homepage = "https://gitlab.com/ubports/development/core/lomiri-polkit-agent";
++    changelog = "https://gitlab.com/ubports/development/core/lomiri-polkit-agent/-/blob/${
++      if (!builtins.isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
++    }/ChangeLog";
+     license = lib.licenses.gpl3Only;
+     maintainers = lib.teams.lomiri.members;
+     platforms = lib.platforms.linux;

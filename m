@@ -1,15 +1,15 @@
-From: "tmssngr" <tmssngr@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
-Date: Sat, 15 Mar 2025 10:06:14 +0000
-Message-ID: <390039.c2726410314@nixpkgs.nixlore.dev>
-In-Reply-To: <390039@nixpkgs.nixlore.dev>
-References: <390039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.2.9 -> 25.3.3
+Date: Sat, 15 Mar 2025 10:10:05 +0000
+Message-ID: <390014.c2726413106@nixpkgs.nixlore.dev>
+In-Reply-To: <390014@nixpkgs.nixlore.dev>
+References: <390014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#issuecomment-2726410314
-X-GitHub-Login: tmssngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390014#issuecomment-2726413106
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nix-formatting Could you please help?
+Did you do a real comment and not just a review message (like I did previously)?

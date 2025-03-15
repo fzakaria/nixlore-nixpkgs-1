@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: use hash instead of sha256 attribute for fetchHex and buildHex
-Date: Sat, 15 Mar 2025 20:27:30 +0000
-Message-ID: <389523.r2688295792@nixpkgs.nixlore.dev>
-In-Reply-To: <389523@nixpkgs.nixlore.dev>
-References: <389523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add documentation for nixos systemd units
+Date: Sat, 15 Mar 2025 20:30:09 +0000
+Message-ID: <389283.merged.1742070609@nixpkgs.nixlore.dev>
+In-Reply-To: <389283@nixpkgs.nixlore.dev>
+References: <389283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389523#pullrequestreview-2688295792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389283
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as b29c5b71192195185b61fb400be37d5c0db82b11.

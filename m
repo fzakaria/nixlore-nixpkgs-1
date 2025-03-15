@@ -1,15 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] logseq: init at 0.10.9-unstable-2025-03-11
-Date: Sat, 15 Mar 2025 17:50:06 +0000
-Message-ID: <389363.c2726854388@nixpkgs.nixlore.dev>
-In-Reply-To: <389363@nixpkgs.nixlore.dev>
-References: <389363@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 17:53:19 +0000
+Message-ID: <389363.rc1997140296@nixpkgs.nixlore.dev>
+In-Reply-To: <389363.rc1996864106@nixpkgs.nixlore.dev>
+References: <389363@nixpkgs.nixlore.dev> <389363.rc1996864106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389363#issuecomment-2726854388
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389363#discussion_r1997140296
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: Builds and works flawlessly for me. #11785 is indeed a bit annoying, but that issue already exists on the previous binary package since the first day I use logseq. I don't think it's really a blocker and we can improve it later.
+> diff --git a/pkgs/by-name/lo/logseq/package.nix b/pkgs/by-name/lo/logseq/package.nix
+> @@ -0,0 +1,286 @@
+> [...]
+> +    + lib.optionalString stdenv.hostPlatform.isLinux ''
+> +      mkdir -p $out/share/logseq
+> +      cp -r static/out/*/{locales,resources{,.pak}} $out/share/logseq
+> +
+> +      makeWrapper ${lib.getExe electron} $out/bin/logseq \
+> +          --add-flags $out/share/logseq/resources/app \
+> +          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+> +          --set-default LOCAL_GIT_DIRECTORY ${git} \
+
+I won't do this for now.

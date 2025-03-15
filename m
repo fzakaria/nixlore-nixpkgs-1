@@ -1,78 +1,17 @@
-From: "lzcnt" <umutinanerdogan@pm.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyexpect: init at 1.0.22 (#388026)
-Date: Sat, 15 Mar 2025 15:45:25 +0000
-Message-ID: <390169.patch.f80cb757c23c@nixpkgs.nixlore.dev>
-In-Reply-To: <390169@nixpkgs.nixlore.dev>
-References: <390169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mc: update project links
+Date: Sat, 15 Mar 2025 15:47:12 +0000
+Message-ID: <390162.r2687949478@nixpkgs.nixlore.dev>
+In-Reply-To: <390162@nixpkgs.nixlore.dev>
+References: <390162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390169/commits/f80cb757c23ca884486bdf6e4f89dbd9faadeae6
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390162#pullrequestreview-2687949478
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a44351c74727a4b66f98137397f6b526eca0d4b2)
----
- .../python-modules/pyexpect/default.nix       | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyexpect/default.nix
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyexpect/default.nix b/pkgs/development/python-modules/pyexpect/default.nix
-new file mode 100644
-index 000000000000..70acc2ffd1d4
---- /dev/null
-+++ b/pkgs/development/python-modules/pyexpect/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  unittestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyexpect";
-+  version = "1.0.22";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dwt";
-+    repo = "pyexpect";
-+    tag = version;
-+    hash = "sha256-2c+lIpw1q5vF/+7oaVpu743n+xxzf23wXce8oFA7jKw=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pyexpect" ];
-+
-+  meta = {
-+    changelog = "https://dwt/pyexpect/releases/tag/${version}";
-+    description = "Minimal but very flexible implementation of the expect pattern";
-+    homepage = "https://github.com/dwt/pyexpect";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ lzcunt ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96af9ef7c1d6..e597ba0191fc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11543,6 +11543,8 @@ self: super: with self; {
- 
-   pyexiftool = callPackage ../development/python-modules/pyexiftool { };
- 
-+  pyexpect = callPackage ../development/python-modules/pyexpect { };
-+
-   pyexploitdb = callPackage ../development/python-modules/pyexploitdb { };
- 
-   pyezviz = callPackage ../development/python-modules/pyezviz { };
+Reviewed-by: trofi <trofi@users.noreply.github.com>

@@ -1,21 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] formats.lua: init; types.luaInline: init
-Date: Sat, 15 Mar 2025 13:48:52 +0000
-Message-ID: <390120.r2687752842@nixpkgs.nixlore.dev>
-In-Reply-To: <390120@nixpkgs.nixlore.dev>
-References: <390120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.gridscale: 2.1.0 -> 2.1.1
+Date: Sat, 15 Mar 2025 13:48:53 +0000
+Message-ID: <390117.r2687752846@nixpkgs.nixlore.dev>
+In-Reply-To: <390117@nixpkgs.nixlore.dev>
+References: <390117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390120#pullrequestreview-2687752842
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390117#pullrequestreview-2687752846
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This looks great!
-Nothing seems wrong to me in the diff.
-Let's wait for lib maintainers to chime in!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

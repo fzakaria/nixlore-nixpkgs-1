@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jjui: 0.5 -> 0.7
-Date: Sat, 15 Mar 2025 11:36:23 +0000
-Message-ID: <390106.patch.be0f033b8f93@nixpkgs.nixlore.dev>
-In-Reply-To: <390106@nixpkgs.nixlore.dev>
-References: <390106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-contract: init at 2.3.2
+Date: Sat, 15 Mar 2025 11:44:08 +0000
+Message-ID: <390087.rc1996792618@nixpkgs.nixlore.dev>
+In-Reply-To: <390087.patch.fc8bc10fbb59@nixpkgs.nixlore.dev>
+References: <390087@nixpkgs.nixlore.dev> <390087.patch.fc8bc10fbb59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390106/commits/be0f033b8f9366d12f9d651b0ceeed79274baf23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390087#discussion_r1996792618
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jjui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/netbox-contract/default.nix b/pkgs/development/python-modules/netbox-contract/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  version = "2.3.2";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mlebreuil";
+> +    repo = "netbox-proxbox";
+> +    tag = "v${version}";
+> +    hash = "";
 
-diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
-index 216f6b0a6adc..475f8f122d22 100644
---- a/pkgs/by-name/jj/jjui/package.nix
-+++ b/pkgs/by-name/jj/jjui/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "jjui";
--  version = "0.5";
-+  version = "0.7";
- 
-   src = fetchFromGitHub {
-     owner = "idursun";
-     repo = "jjui";
-     tag = "v${version}";
--    hash = "sha256-+1KVKevY7aWkAbbHQi06whh3keibdSVEykYDItSMi4I=";
-+    hash = "sha256-y93ANgIlHafwZJ1jOIzGxt81G6YbHO7/PFqYovgGBMc=";
-   };
- 
--  vendorHash = "sha256-MxTwe0S2wvkIy8VJl1p8utTX98zfcwpNgCdnpFAMxO0=";
-+  vendorHash = "sha256-84VMhT+Zbub9sw+lAKEZba1aXcRaTIbnYhJ7zJt118Y=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Try to add a hash and check what the CI says.

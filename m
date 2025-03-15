@@ -1,139 +1,36 @@
-From: "daspk04" <dpratyush.k@gmail.com>
+From: "Emily Strunz" <estrunz5@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python312Packages.coiled: init at 1.79.2
-Date: Sat, 15 Mar 2025 12:44:01 +0000
-Message-ID: <390122.patch.44184e54bdce@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] linux_latest-libre: 19712 -> 19729
+Date: Sat, 15 Mar 2025 12:44:02 +0000
+Message-ID: <390122.patch.42c7d14675a9@nixpkgs.nixlore.dev>
 In-Reply-To: <390122@nixpkgs.nixlore.dev>
 References: <390122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390122/commits/44184e54bdce673bb9bc0e004b69bcc6e1ec0070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390122/commits/42c7d14675a9d380cd721b1ffe25b664de1709a3
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 213b94958dc1f790f58d7f884b3249ffb155115d)
----
- .../python-modules/coiled/default.nix         | 99 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 101 insertions(+)
- create mode 100644 pkgs/development/python-modules/coiled/default.nix
+kernel version 6.6.80 fails to compile without this patch
 
-diff --git a/pkgs/development/python-modules/coiled/default.nix b/pkgs/development/python-modules/coiled/default.nix
-new file mode 100644
-index 000000000000..2787a9a755e5
---- /dev/null
-+++ b/pkgs/development/python-modules/coiled/default.nix
-@@ -0,0 +1,99 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  hatchling,
-+  hatch-vcs,
-+
-+  # dependencies
-+  aiohttp,
-+  backoff,
-+  bokeh,
-+  boto3,
-+  click,
-+  dask,
-+  distributed,
-+  fabric,
-+  filelock,
-+  gilknocker,
-+  httpx,
-+  importlib-metadata,
-+  invoke,
-+  ipywidgets,
-+  jmespath,
-+  jsondiff,
-+  paramiko,
-+  pip,
-+  pip-requirements-parser,
-+  prometheus-client,
-+  rich,
-+  toml,
-+  typing-extensions,
-+  wheel,
-+
-+  # tests
-+  versionCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "coiled";
-+  version = "1.79.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-PRBmM0YN2MPHRMzDmV9nYhP+Jr0tOxkXgHDnW8pN9ug=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    aiohttp
-+    backoff
-+    bokeh
-+    boto3
-+    click
-+    dask
-+    distributed
-+    fabric
-+    filelock
-+    gilknocker
-+    httpx
-+    importlib-metadata
-+    invoke
-+    ipywidgets
-+    jmespath
-+    jsondiff
-+    paramiko
-+    pip
-+    pip-requirements-parser
-+    prometheus-client
-+    rich
-+    toml
-+    typing-extensions
-+    wheel
-+  ];
-+
-+  pythonImportsCheck = [
-+    "coiled"
-+  ];
-+
-+  nativeCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  versionCheckProgramArg = [ "--version" ];
-+
-+  meta = {
-+    description = "Python client for coiled.io dask clusters";
-+    homepage = "https://www.coiled.io/";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ daspk04 ];
-+    mainProgram = "coiled";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96e7427c0324..96af9ef7c1d6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2474,6 +2474,8 @@ self: super: with self; {
- 
-   cogapp = callPackage ../development/python-modules/cogapp { };
- 
-+  coiled = callPackage ../development/python-modules/coiled { };
-+
-   coinmetrics-api-client = callPackage ../development/python-modules/coinmetrics-api-client { };
- 
-   colanderalchemy = callPackage ../development/python-modules/colanderalchemy { };
+(cherry picked from commit 132a324ab368dca5ff250fd6690f2200afe364c4)
+---
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index f7892fb572c5..ec9f2f7a965a 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -5,8 +5,8 @@
+   linux,
+   scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19712";
+-    sha256 = "0km2iaicrz17ahklcjcmbjq87bfrcjj0ynsyi7jnwp0l9n95i8jc";
++    rev = "19729";
++    sha256 = "0w7bhb0ybvvx28gqrhk81wzhqxkrfbhzwr3hv1mpr3cjgldfppr9";
+   },
+   ...
+ }@args:

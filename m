@@ -1,292 +1,47 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] {bambootracker,bambootracker-qt6}: Migrate to pkgs/by-name
-Date: Sat, 15 Mar 2025 21:15:45 +0000
-Message-ID: <390224.patch.44fa0d91d7c9@nixpkgs.nixlore.dev>
-In-Reply-To: <390224@nixpkgs.nixlore.dev>
-References: <390224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fortran-fpm: modernize
+Date: Sat, 15 Mar 2025 21:16:33 +0000
+Message-ID: <390225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390224/commits/44fa0d91d7c909f294003538670102b9427cacb0
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390225
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/bambootracker/default.nix           | 119 -----------------
- pkgs/by-name/ba/bambootracker/package.nix     | 125 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   3 +-
- 3 files changed, 126 insertions(+), 121 deletions(-)
- delete mode 100644 pkgs/applications/audio/bambootracker/default.nix
- create mode 100644 pkgs/by-name/ba/bambootracker/package.nix
+## Things done
 
-diff --git a/pkgs/applications/audio/bambootracker/default.nix b/pkgs/applications/audio/bambootracker/default.nix
-deleted file mode 100644
-index 66f3059ddcd8..000000000000
---- a/pkgs/applications/audio/bambootracker/default.nix
-+++ /dev/null
-@@ -1,119 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  fetchpatch,
--  gitUpdater,
--  pkg-config,
--  qmake,
--  qt5compat ? null,
--  qtbase,
--  qttools,
--  qtwayland,
--  rtaudio_6,
--  rtmidi,
--  wrapQtAppsHook,
--}:
--
--assert lib.versionAtLeast qtbase.version "6.0" -> qt5compat != null;
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "bambootracker" + lib.optionalString (lib.versionAtLeast qtbase.version "6.0") "-qt6";
--  version = "0.6.5";
--
--  src = fetchFromGitHub {
--    owner = "BambooTracker";
--    repo = "BambooTracker";
--    tag = "v${finalAttrs.version}";
--    fetchSubmodules = true;
--    hash = "sha256-WoyOqInOOOIEwsMOc2yoTdh9UhJOvFKE1GfkxOuXDe0=";
--  };
--
--  patches = [
--    # Remove when version > 0.6.5
--    (fetchpatch {
--      name = "0001-bambootracker-Fix-compiler-warnings.patch";
--      url = "https://github.com/BambooTracker/BambooTracker/commit/d670cf8b6113318cd938cf19be76b6b14d3635f1.patch";
--      hash = "sha256-yyOMaOYKSc1hbbCL7wjFNPDmX2oMYo10J4hjZJss2zs=";
--    })
--
--    # Remove when version > 0.6.5
--    (fetchpatch {
--      name = "0002-bambootracker-Fix-GCC15-compat.patch";
--      url = "https://github.com/BambooTracker/BambooTracker/commit/92c0a7d1cfb05d1c6ae9482181c5c378082b772c.patch";
--      hash = "sha256-6K0RZD0LevggxFr92LaNmq+eMgOFJgFX60IgAw7tYdM=";
--    })
--
--    # Remove when version > 0.6.5
--    (fetchpatch {
--      name = "0003-bambootracker-Drop-unused-property.patch";
--      url = "https://github.com/BambooTracker/BambooTracker/commit/de4459f0315f099d3e0a2d20b938ec76285f2d46.patch";
--      hash = "sha256-zTh6i+hgQZ3kEid0IzQaR/PsrYlnhplccdlaS5g8FeA=";
--    })
--  ];
--
--  postPatch = lib.optionalString (lib.versionAtLeast qtbase.version "6.0") ''
--    # Work around lrelease finding in qmake being broken by using pre-Qt5.12 code path
--    # https://github.com/NixOS/nixpkgs/issues/214765
--    substituteInPlace BambooTracker/lang/lang.pri \
--      --replace 'equals(QT_MAJOR_VERSION, 5):lessThan(QT_MINOR_VERSION, 12)' 'if(true)'
--  '';
--
--  nativeBuildInputs = [
--    pkg-config
--    qmake
--    qttools
--    wrapQtAppsHook
--  ];
--
--  buildInputs =
--    [
--      qtbase
--      rtaudio_6
--      rtmidi
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      qtwayland
--    ]
--    ++ lib.optionals (lib.versionAtLeast qtbase.version "6.0") [
--      qt5compat
--    ];
--
--  qmakeFlags =
--    [
--      "CONFIG+=system_rtaudio"
--      "CONFIG+=system_rtmidi"
--    ]
--    ++ lib.optionals stdenv.cc.isClang [
--      # Clang is extra-strict about some deprecations
--      # https://github.com/BambooTracker/BambooTracker/issues/506
--      "CONFIG+=no_warnings_are_errors"
--    ];
--
--  postConfigure = "make qmake_all";
--
--  # Wrapping the inside of the app bundles, avoiding double-wrapping
--  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
--
--  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    mkdir -p $out/Applications
--    mv $out/{bin,Applications}/BambooTracker.app
--    ln -s $out/{Applications/BambooTracker.app/Contents/MacOS,bin}/BambooTracker
--    wrapQtApp $out/Applications/BambooTracker.app/Contents/MacOS/BambooTracker
--  '';
--
--  passthru = {
--    updateScript = gitUpdater {
--      rev-prefix = "v";
--    };
--  };
--
--  meta = {
--    description = "Tracker for YM2608 (OPNA) which was used in NEC PC-8801/9801 series computers";
--    mainProgram = "BambooTracker";
--    homepage = "https://bambootracker.github.io/BambooTracker/";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ OPNA2608 ];
--  };
--})
-diff --git a/pkgs/by-name/ba/bambootracker/package.nix b/pkgs/by-name/ba/bambootracker/package.nix
-new file mode 100644
-index 000000000000..5b96caa3e842
---- /dev/null
-+++ b/pkgs/by-name/ba/bambootracker/package.nix
-@@ -0,0 +1,125 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  gitUpdater,
-+  libsForQt5,
-+  pkg-config,
-+  qt6Packages,
-+  rtaudio_6,
-+  rtmidi,
-+  withQt6 ? false,
-+}:
-+
-+let
-+  qtPackages = if withQt6 then qt6Packages else libsForQt5;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bambootracker" + lib.optionalString withQt6 "-qt6";
-+  version = "0.6.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "BambooTracker";
-+    repo = "BambooTracker";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-WoyOqInOOOIEwsMOc2yoTdh9UhJOvFKE1GfkxOuXDe0=";
-+  };
-+
-+  patches = [
-+    # Remove when version > 0.6.5
-+    (fetchpatch {
-+      name = "0001-bambootracker-Fix-compiler-warnings.patch";
-+      url = "https://github.com/BambooTracker/BambooTracker/commit/d670cf8b6113318cd938cf19be76b6b14d3635f1.patch";
-+      hash = "sha256-yyOMaOYKSc1hbbCL7wjFNPDmX2oMYo10J4hjZJss2zs=";
-+    })
-+
-+    # Remove when version > 0.6.5
-+    (fetchpatch {
-+      name = "0002-bambootracker-Fix-GCC15-compat.patch";
-+      url = "https://github.com/BambooTracker/BambooTracker/commit/92c0a7d1cfb05d1c6ae9482181c5c378082b772c.patch";
-+      hash = "sha256-6K0RZD0LevggxFr92LaNmq+eMgOFJgFX60IgAw7tYdM=";
-+    })
-+
-+    # Remove when version > 0.6.5
-+    (fetchpatch {
-+      name = "0003-bambootracker-Drop-unused-property.patch";
-+      url = "https://github.com/BambooTracker/BambooTracker/commit/de4459f0315f099d3e0a2d20b938ec76285f2d46.patch";
-+      hash = "sha256-zTh6i+hgQZ3kEid0IzQaR/PsrYlnhplccdlaS5g8FeA=";
-+    })
-+  ];
-+
-+  postPatch = lib.optionalString withQt6 ''
-+    # Work around lrelease finding in qmake being broken by using pre-Qt5.12 code path
-+    # https://github.com/NixOS/nixpkgs/issues/214765
-+    substituteInPlace BambooTracker/lang/lang.pri \
-+      --replace 'equals(QT_MAJOR_VERSION, 5):lessThan(QT_MINOR_VERSION, 12)' 'if(true)'
-+  '';
-+
-+  nativeBuildInputs =
-+    [
-+      pkg-config
-+    ]
-+    ++ (with qtPackages; [
-+      qmake
-+      qttools
-+      wrapQtAppsHook
-+    ]);
-+
-+  buildInputs =
-+    [
-+      rtaudio_6
-+      rtmidi
-+    ]
-+    ++ (
-+      with qtPackages;
-+      [
-+        qtbase
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isLinux [
-+        qtwayland
-+      ]
-+      ++ lib.optionals withQt6 [
-+        qt5compat
-+      ]
-+    );
-+
-+  qmakeFlags =
-+    [
-+      "CONFIG+=system_rtaudio"
-+      "CONFIG+=system_rtmidi"
-+    ]
-+    ++ lib.optionals stdenv.cc.isClang [
-+      # Clang is extra-strict about some deprecations
-+      # https://github.com/BambooTracker/BambooTracker/issues/506
-+      "CONFIG+=no_warnings_are_errors"
-+    ];
-+
-+  postConfigure = "make qmake_all";
-+
-+  # Wrapping the inside of the app bundles, avoiding double-wrapping
-+  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
-+    mv $out/{bin,Applications}/BambooTracker.app
-+    ln -s $out/{Applications/BambooTracker.app/Contents/MacOS,bin}/BambooTracker
-+    wrapQtApp $out/Applications/BambooTracker.app/Contents/MacOS/BambooTracker
-+  '';
-+
-+  passthru = {
-+    updateScript = gitUpdater {
-+      rev-prefix = "v";
-+    };
-+  };
-+
-+  meta = {
-+    description = "Tracker for YM2608 (OPNA) which was used in NEC PC-8801/9801 series computers";
-+    mainProgram = "BambooTracker";
-+    homepage = "https://bambootracker.github.io/BambooTracker/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c58ea108f2c7..dbf63c9f8488 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12830,8 +12830,7 @@ with pkgs;
- 
-   av-98 = callPackage ../applications/networking/browsers/av-98 { };
- 
--  bambootracker = libsForQt5.callPackage ../applications/audio/bambootracker { };
--  bambootracker-qt6 = qt6Packages.callPackage ../applications/audio/bambootracker { };
-+  bambootracker-qt6 = bambootracker.override { withQt6 = true; };
- 
-   schismtracker = callPackage ../applications/audio/schismtracker {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
+cc @proofconstruction
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390225
+base-commit: 3ad5b283f5bd8d2904304d2a720e9ed46d542576

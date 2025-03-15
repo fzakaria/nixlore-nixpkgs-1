@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dune3d: 1.2.0 -> 1.3.0
-Date: Sat, 15 Mar 2025 01:20:44 +0000
-Message-ID: <389988.patch.d84b37925a30@nixpkgs.nixlore.dev>
-In-Reply-To: <389988@nixpkgs.nixlore.dev>
-References: <389988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: init at 0.1.8
+Date: Sat, 15 Mar 2025 01:27:25 +0000
+Message-ID: <389933.rc1996488023@nixpkgs.nixlore.dev>
+In-Reply-To: <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
+References: <389933@nixpkgs.nixlore.dev> <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389988/commits/d84b37925a3023cfe83e2943590bf80fda85623d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933#discussion_r1996488023
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dune3d/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    ninja -C build
+> +  '';
+> +
+> +  installPhase = ''
+> +    ninja -C build install
+> +  '';
 
-diff --git a/pkgs/by-name/du/dune3d/package.nix b/pkgs/by-name/du/dune3d/package.nix
-index db8f7de1b0f1..dfe2bd16293a 100644
---- a/pkgs/by-name/du/dune3d/package.nix
-+++ b/pkgs/by-name/du/dune3d/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dune3d";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "dune3d";
-     repo = "dune3d";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oS10xek4IyRrjZTBvDsjqCA9NE93vzB0W9iQEm2IMf4=";
-+    hash = "sha256-9lBaenBxMoJgG5tMM+EZ87xcJ4HhFTA9RUNZt2Jx34Q=";
-   };
- 
-   nativeBuildInputs = [
+This shouldn't be needed, `meson` and `ninja`  already set up hooks to do this

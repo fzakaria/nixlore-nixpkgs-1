@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: failed to load steamui.so
-Date: Sat, 15 Mar 2025 08:04:04 +0000
-Message-ID: <388721.c2726322763@nixpkgs.nixlore.dev>
-In-Reply-To: <388721@nixpkgs.nixlore.dev>
-References: <388721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.latest: 2.25 -> 2.26
+Date: Sat, 15 Mar 2025 09:20:00 +0000
+Message-ID: <388965.rc1996685570@nixpkgs.nixlore.dev>
+In-Reply-To: <388965.rc1989167399@nixpkgs.nixlore.dev>
+References: <388965@nixpkgs.nixlore.dev> <388965.rc1989167399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388721#issuecomment-2726322763
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965#discussion_r1996685570
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because it still has to go through libgbm and other Mesa components.
+> diff --git a/pkgs/by-name/ni/nil/package.nix b/pkgs/by-name/ni/nil/package.nix
+> @@ -20,9 +20,7 @@ rustPlatform.buildRustPackage rec {
+>    useFetchCargoVendor = true;
+>    cargoHash = "sha256-7TR/xTc66WpPszJDrpisVvHXl2+FGrUOskZAkGyY04Q=";
+>  
+> -  nativeBuildInputs = [
+> -    (lib.getBin nixVersions.latest)
+
+Maybe @figsoda would also be able to confirm this?

@@ -1,47 +1,127 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ayatana-indicator-messages: 24.5.0 -> 24.5.1
-Date: Sat, 15 Mar 2025 23:25:44 +0000
-Message-ID: <390249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ayatana-indicator-messages: 24.5.0 -> 24.5.1
+Date: Sat, 15 Mar 2025 23:25:45 +0000
+Message-ID: <390249.patch.2f2a144f0ba0@nixpkgs.nixlore.dev>
+In-Reply-To: <390249@nixpkgs.nixlore.dev>
+References: <390249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390249/commits/2f2a144f0ba057911fc7ef5f4dadc852a48b980d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AyatanaIndicators/ayatana-indicator-messages/blob/24.5.1/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ayatana-indicator-messages/fix-pie.patch  | 29 -------------------
+ .../ay/ayatana-indicator-messages/package.nix | 24 +++++++--------
+ 2 files changed, 11 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/ay/ayatana-indicator-messages/fix-pie.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390249
-base-commit: a480f04a65af2deeef661dedd8fc70f0791f44b0
+diff --git a/pkgs/by-name/ay/ayatana-indicator-messages/fix-pie.patch b/pkgs/by-name/ay/ayatana-indicator-messages/fix-pie.patch
+deleted file mode 100644
+index 78dfcfe06458..000000000000
+--- a/pkgs/by-name/ay/ayatana-indicator-messages/fix-pie.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-From 316457cf70dd105905d5d4925f43de280f08ab10 Mon Sep 17 00:00:00 2001
+-From: OPNA2608 <opna2608@protonmail.com>
+-Date: Sat, 11 Jan 2025 20:55:29 +0100
+-Subject: [PATCH] tests/CMakeLists.txt: Drop hardcoded -no-pie linker flags
+-
+----
+- tests/CMakeLists.txt | 2 --
+- 1 file changed, 2 deletions(-)
+-
+-diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+-index 63beacb..5b0812c 100644
+---- a/tests/CMakeLists.txt
+-+++ b/tests/CMakeLists.txt
+-@@ -32,7 +32,6 @@ add_dependencies("indicator-messages-service" "ayatana-indicator-messages-servic
+- # test-gactionmuxer
+- 
+- add_executable("test-gactionmuxer" test-gactionmuxer.cpp)
+--target_link_options("test-gactionmuxer" PRIVATE -no-pie)
+- target_include_directories("test-gactionmuxer" PUBLIC ${PROJECT_DEPS_INCLUDE_DIRS} "${CMAKE_SOURCE_DIR}/src")
+- target_link_libraries("test-gactionmuxer" "indicator-messages-service" ${PROJECT_DEPS_LIBRARIES} ${GTEST_LIBRARIES} ${GTEST_BOTH_LIBRARIES} ${GMOCK_LIBRARIES})
+- add_test("test-gactionmuxer" "test-gactionmuxer")
+-@@ -59,7 +58,6 @@ add_custom_target("gschemas-compiled" ALL DEPENDS gschemas.compiled)
+- 
+- pkg_check_modules(DBUSTEST REQUIRED dbustest-1)
+- add_executable("indicator-test" indicator-test.cpp)
+--target_link_options("indicator-test" PRIVATE -no-pie)
+- target_include_directories("indicator-test" PUBLIC ${PROJECT_DEPS_INCLUDE_DIRS} ${DBUSTEST_INCLUDE_DIRS} "${CMAKE_SOURCE_DIR}/libmessaging-menu")
+- target_link_libraries("indicator-test" "messaging-menu" ${PROJECT_DEPS_LIBRARIES} ${DBUSTEST_LIBRARIES} ${GTEST_LIBRARIES} ${GTEST_BOTH_LIBRARIES} ${GMOCK_LIBRARIES})
+- target_compile_definitions(
+diff --git a/pkgs/by-name/ay/ayatana-indicator-messages/package.nix b/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
+index d217e3c199bd..0ee00b0b3236 100644
+--- a/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
++++ b/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ayatana-indicator-messages";
+-  version = "24.5.0";
++  version = "24.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AyatanaIndicators";
+     repo = "ayatana-indicator-messages";
+     tag = finalAttrs.version;
+-    hash = "sha256-D1181eD2mAVXEa7RLXXC4b2tVGrxbh0WWgtbC1anHH0=";
++    hash = "sha256-M6IXI0ZnWPZod2ewxxfCeHhdYUrWDW/BFc1vMHmjObA=";
+   };
+ 
+   outputs = [
+@@ -40,16 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ] ++ lib.optionals withDocumentation [ "devdoc" ];
+ 
+-  patches = [
+-    # Remove when https://github.com/AyatanaIndicators/ayatana-indicator-messages/pull/39 merged & in release
+-    ./fix-pie.patch
+-  ];
+-
+   postPatch =
+     ''
+       # Uses pkg_get_variable, cannot substitute prefix with that
+       substituteInPlace data/CMakeLists.txt \
+-        --replace-fail "\''${SYSTEMD_USER_DIR}" "$out/lib/systemd/user"
++        --replace-fail 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})'
+ 
+       # Bad concatenation
+       substituteInPlace libmessaging-menu/messaging-menu.pc.in \
+@@ -61,8 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+         --replace-fail 'GI_TYPELIB_PATH=\"' 'GI_TYPELIB_PATH=\"$GI_TYPELIB_PATH$\{GI_TYPELIB_PATH\:+\:\}'
+     ''
+     + lib.optionalString (!withDocumentation) ''
+-      sed -i CMakeLists.txt \
+-        '/add_subdirectory(doc)/d'
++      substituteInPlace CMakeLists.txt \
++        --replace-fail 'add_subdirectory(doc)' '# add_subdirectory(doc)'
+     '';
+ 
+   strictDeps = true;
+@@ -105,9 +100,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DENABLE_TESTS=${lib.boolToString finalAttrs.finalPackage.doCheck}"
+-    "-DGSETTINGS_LOCALINSTALL=ON"
+-    "-DGSETTINGS_COMPILE=ON"
++    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "GSETTINGS_LOCALINSTALL" true)
++    (lib.cmakeBool "GSETTINGS_COMPILE" true)
+   ];
+ 
+   makeFlags = lib.optionals withDocumentation [
+@@ -163,6 +158,9 @@ stdenv.mkDerivation (finalAttrs: {
+       others, e.g. XFCE, LXDE).
+     '';
+     homepage = "https://github.com/AyatanaIndicators/ayatana-indicator-messages";
++    changelog = "https://github.com/AyatanaIndicators/ayatana-indicator-messages/blob/${
++      if (!builtins.isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
++    }/ChangeLog";
+     license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ OPNA2608 ];

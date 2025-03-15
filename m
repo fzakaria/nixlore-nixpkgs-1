@@ -1,12 +1,12 @@
 From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: fix dereferencing logic
-Date: Sat, 15 Mar 2025 18:03:32 +0000
-Message-ID: <390171.rc1997164359@nixpkgs.nixlore.dev>
-In-Reply-To: <390171.patch.6be5a5d51ed9@nixpkgs.nixlore.dev>
-References: <390171@nixpkgs.nixlore.dev> <390171.patch.6be5a5d51ed9@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 18:04:14 +0000
+Message-ID: <390171.rc1997166374@nixpkgs.nixlore.dev>
+In-Reply-To: <390171.rc1997164359@nixpkgs.nixlore.dev>
+References: <390171@nixpkgs.nixlore.dev> <390171.rc1997164359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390171#discussion_r1997164359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390171#discussion_r1997166374
 X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        ${python3Packages.python.interpreter} -c 'import sys, shutil; shutil.copytree(sys.argv[1], sys.argv[2], ignore_dangling_symlinks=True)' "$tree" "$out"
 > +        cp -prvL "$tree" "$out"
 
-As per this [comment](https://github.com/NixOS/nixpkgs/issues/376590#issuecomment-2669982763), maybe rather use `cp --preserve=mode,ownership,timestamps --recursive --verbose --derefence`.
+Doesn't this change back to using `-L` will cause the [problem](https://github.com/NixOS/nixpkgs/issues/376590#issue-2810803528) for lighthouse again?

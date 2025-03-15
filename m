@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse-graphblas: 9.4.5 -> 10.0.1
-Date: Sat, 15 Mar 2025 17:43:41 +0000
-Message-ID: <390051.c2726829779@nixpkgs.nixlore.dev>
-In-Reply-To: <390051@nixpkgs.nixlore.dev>
-References: <390051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdr10plus: init at 2.1.3
+Date: Sat, 15 Mar 2025 17:46:38 +0000
+Message-ID: <389935.c2726838374@nixpkgs.nixlore.dev>
+In-Reply-To: <389935@nixpkgs.nixlore.dev>
+References: <389935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390051#issuecomment-2726829779
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389935#issuecomment-2726838374
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 390051`
+Command: `nixpkgs-review pr 389935`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- suitesparse-graphblas
-- suitesparse-graphblas.dev
+- hdr10plus
+- hdr10plus.dev
+- svt-av1-psy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hdr10plus
+- hdr10plus.dev
+- svt-av1-psy

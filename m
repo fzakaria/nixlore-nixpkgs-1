@@ -1,21 +1,19 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cpython: add support for experimental jit compilation
-Date: Sat, 15 Mar 2025 16:16:44 +0000
-Message-ID: <348786.rc1997026495@nixpkgs.nixlore.dev>
-In-Reply-To: <348786.rc1896645011@nixpkgs.nixlore.dev>
-References: <348786@nixpkgs.nixlore.dev> <348786.rc1896645011@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 16:17:37 +0000
+Message-ID: <348786.c2726763670@nixpkgs.nixlore.dev>
+In-Reply-To: <348786@nixpkgs.nixlore.dev>
+References: <348786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348786#discussion_r1997026495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348786#issuecomment-2726763670
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -161,6 +167,9 @@ let
->      pythonOnBuildForHost
->    ] ++ optionals (stdenv.cc.isClang && (!stdenv.hostPlatform.useAndroidPrebuilt or false) && (enableLTO || enableOptimizations)) [
->      stdenv.cc.cc.libllvm.out
+> [This PR](https://github.com/python/cpython/pull/130906) probably fixes our problem and it almost reaches the final stage.
 
-I don't think we want to support this if it pins a specific llvm version. We have 19 on master for both darwin and linux in the meantime.
+Picked and confirmed it builds on x86_64-linux and aarch64-darwin for `python314FreeThreading`. Python 3.13.2 still pins to llvm 18, and I think we may just want to skip it.
+
+Unfortunately I had no luck confirming that the JIT actually works.

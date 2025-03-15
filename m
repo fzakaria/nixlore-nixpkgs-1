@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] hunspell: adopt; modernize; add tests
-Date: Sat, 15 Mar 2025 16:39:12 +0000
-Message-ID: <319218.rc1997049639@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2025 16:42:26 +0000
+Message-ID: <319218.rc1997050751@nixpkgs.nixlore.dev>
 In-Reply-To: <319218.rc1986165463@nixpkgs.nixlore.dev>
 References: <319218@nixpkgs.nixlore.dev> <319218.rc1986165463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319218#discussion_r1997049639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319218#discussion_r1997050751
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildCommand = ''
 > +    wrapProgram $out/bin/hunspell --prefix DICPATH : ${lib.escapeShellArg searchPath}
 
-Should be fixed
+I also added a test for the wrapper in the main package to catch anything like this in the future

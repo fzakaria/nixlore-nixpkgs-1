@@ -1,28 +1,20 @@
-From: "cillynder" <cillynder@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `clang -nostdinc` generates spurious unuused command line argument warnings
-Date: Fri, 14 Mar 2025 14:05:45 +0000
-Message-ID: <368850.c2724807173@nixpkgs.nixlore.dev>
-In-Reply-To: <368850@nixpkgs.nixlore.dev>
-References: <368850@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ghostty | error while loading shared libraries: libappstream.so.5
+Date: Sat, 15 Mar 2025 21:55:11 +0000
+Message-ID: <368742.c2727017100@nixpkgs.nixlore.dev>
+In-Reply-To: <368742@nixpkgs.nixlore.dev>
+References: <368742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368850#issuecomment-2724807173
-X-GitHub-Login: cillynder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368742#issuecomment-2727017100
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had some luck finding a workaround and getting a LLVM kernel built by overriding clang and removing the flag.
-```nix
-clangVersion = lib.versions.major llvmPackages.libclang.version;
-cc = llvmPackages.stdenv.cc.override {
-  bintools = llvmPackages.bintools;
-  extraBuildCommands = ''
-    substituteInPlace "$out/nix-support/cc-cflags" --replace " -nostdlibinc" ""
-    echo " -resource-dir=${llvmPackages.libclang.lib}/lib/clang/${clangVersion}" >> $out/nix-support/cc-cflags
-  '';
-};
-```
-I also had to add -resource-dir so clang can find its stdlib headers again; I'm not quite sure if this is directly related to the mentioned commit or is a side-effect of another unrelated commit.
+Is this still broken? In other words do any of the following commands fail?
 
-Do note however that to get the kernel compiled, only overriding clang in the kernel's stdenv is not enough. The kernel depends on rust-bindgen, which builds using its own clang. I couldn't find a way to override this dependency from `buildLinux`, so I had to use an overlay to override `rust-bindgen-unwrapped`'s clang with the same expression as above.
+- `nix run nixpkgs#ghostty`
+- `nix run github:ghostty-org/ghostty`
+
+(I know the ghostty github failing probably wouldn't be a nixpkgs issue but ok)

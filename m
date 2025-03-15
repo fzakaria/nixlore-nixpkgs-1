@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.canary: 2024.3.2.7 -> 2024.3.2.8
-Date: Sat, 15 Mar 2025 15:28:21 +0000
-Message-ID: <390164.patch.6273407e4441@nixpkgs.nixlore.dev>
-In-Reply-To: <390164@nixpkgs.nixlore.dev>
-References: <390164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poco: add checkPhase
+Date: Sat, 15 Mar 2025 15:28:28 +0000
+Message-ID: <390150.rc1996978225@nixpkgs.nixlore.dev>
+In-Reply-To: <390150.rc1996936241@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev> <390150.rc1996936241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390164/commits/6273407e44416c777011764469573bb5e877faad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#discussion_r1996978225
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
+> @@ -67,8 +80,16 @@ stdenv.mkDerivation rec {
+>        url = "https://patch-diff.githubusercontent.com/raw/pocoproject/poco/pull/4879.patch";
+>        hash = "sha256-VFWuRuf0GPYFp43WKI8utl+agP+7a5biLg7m64EMnVo=";
+>      })
+> +    # failing on darwin, could perhaps be patched / a fix upstreamed later
+> +    ./disable-broken-tests.patch
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index f912327e760a..c6e1c1bc33ba 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -17,8 +17,8 @@ let
-     sha256Hash = "sha256-gi7kaB4cPnnYqHJcoeKdQ6+InIzW1kaX5kBuKR48u+Q=";
-   };
-   latestVersion = {
--    version = "2024.3.2.7"; # "Android Studio Meerkat Feature Drop | 2024.3.2 Canary 7"
--    sha256Hash = "sha256-RENjqoPdq3iYrF1q8QcjrXVBG8xNQrV+Vq9dj0Z/Im8=";
-+    version = "2024.3.2.8"; # "Android Studio Meerkat Feature Drop | 2024.3.2 Canary 8"
-+    sha256Hash = "sha256-bJlkZ3ydfgVVubDlmngOvBIU62ncChuBWQ+QrZYBZcU=";
-   };
- in {
-   # Attributes are named by their corresponding release channels
+To be honest, I wasn't able to check on anything but darwin yet. The code of most of these failures look like they probably are also a failure on linux though.

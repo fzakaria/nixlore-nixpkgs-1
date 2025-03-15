@@ -1,17 +1,28 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "zyv" <zyv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.5 -> 0.7
-Date: Sat, 15 Mar 2025 15:14:21 +0000
-Message-ID: <390106.r2687910112@nixpkgs.nixlore.dev>
-In-Reply-To: <390106@nixpkgs.nixlore.dev>
-References: <390106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mc: update project links
+Date: Sat, 15 Mar 2025 15:15:11 +0000
+Message-ID: <390162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390106#pullrequestreview-2687910112
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390162
+X-GitHub-Login: zyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @trofi,
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+I'm preparing the migration to a new website. As part of this, we will be dropping the www prefix. Also, the site will be statically hosted on GitHub and will no longer support outdated redirects. I have updated the package source to use our official OSU OSL mirror directly.
+
+Thank you!
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390162
+base-commit: d117784740552bb5b66a83ce9181732360ab755c

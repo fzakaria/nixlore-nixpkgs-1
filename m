@@ -1,31 +1,29 @@
-From: "Arbel-arad" <Arbel-arad@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rockpass: init at 0.12.0
-Date: Sat, 15 Mar 2025 12:00:12 +0000
-Message-ID: <390088.rc1996803148@nixpkgs.nixlore.dev>
-In-Reply-To: <390088.rc1996793683@nixpkgs.nixlore.dev>
-References: <390088@nixpkgs.nixlore.dev> <390088.rc1996793683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.rubymarshal: 1.2.8 -> 1.2.9
+Date: Sat, 15 Mar 2025 12:01:20 +0000
+Message-ID: <390110.c2726476929@nixpkgs.nixlore.dev>
+In-Reply-To: <390110@nixpkgs.nixlore.dev>
+References: <390110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390088#discussion_r1996803148
-X-GitHub-Login: Arbel-arad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390110#issuecomment-2726476929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rockpass/package.nix b/pkgs/by-name/ro/rockpass/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  buildInputs = [
-> +    sqlite
-> +  ];
-> +
-> +  meta = {
-> +    description = "A small and ultrasecure LessPass database API server written in Rust";
-> +    homepage = "https://gitlab.com/ogarcia/rockpass";
-> +    license = lib.licenses.gpl3;
+## `nixpkgs-review` result
 
-on the project page it says "or later", should i file an issue on upstream?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 390110`
 
+---
+### `x86_64-linux`
 
-![image](https://github.com/user-attachments/assets/8a835967-a4e2-4ed7-a793-5631ee061cb6)
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rubymarshal
+- python312Packages.rubymarshal.dist
+- python313Packages.rubymarshal
+- python313Packages.rubymarshal.dist

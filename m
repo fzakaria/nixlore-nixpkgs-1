@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-10-15
-Date: Mon, 10 Mar 2025 21:48:26 +0000
-Message-ID: <348827.c2711924091@nixpkgs.nixlore.dev>
-In-Reply-To: <348827@nixpkgs.nixlore.dev>
-References: <348827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: add support for experimental jit compilation
+Date: Sat, 15 Mar 2025 16:16:44 +0000
+Message-ID: <348786.rc1997026495@nixpkgs.nixlore.dev>
+In-Reply-To: <348786.rc1896645011@nixpkgs.nixlore.dev>
+References: <348786@nixpkgs.nixlore.dev> <348786.rc1896645011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348827#issuecomment-2711924091
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348786#discussion_r1997026495
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -161,6 +167,9 @@ let
+>      pythonOnBuildForHost
+>    ] ++ optionals (stdenv.cc.isClang && (!stdenv.hostPlatform.useAndroidPrebuilt or false) && (enableLTO || enableOptimizations)) [
+>      stdenv.cc.cc.libllvm.out
 
-https://discourse.nixos.org/t/systemd-boot-failing-to-boot-a-nixos-warbler-system-due-to-an-efi-assertion-failure/61450/9
+I don't think we want to support this if it pins a specific llvm version. We have 19 on master for both darwin and linux in the meantime.

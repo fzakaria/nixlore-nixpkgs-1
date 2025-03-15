@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.vadimcn.vscode-lldb: MacOS doesn't see debugserver
-Date: Sat, 15 Mar 2025 20:18:11 +0000
-Message-ID: <387776.closed.1742069891@nixpkgs.nixlore.dev>
-In-Reply-To: <387776@nixpkgs.nixlore.dev>
-References: <387776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.35.0 -> 0.36.17
+Date: Sat, 15 Mar 2025 23:06:36 +0000
+Message-ID: <387644.merged.1742079996@nixpkgs.nixlore.dev>
+In-Reply-To: <387644@nixpkgs.nixlore.dev>
+References: <387644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387776
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387644
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6d2b12605129a96483f4700fac64aa3c1350b356.

@@ -1,22 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_vscode-extensions.continue.continue_0.8.68_?= =?utf-8?q?=E2=86=92_1.1.11?=
-Date: Sat, 15 Mar 2025 09:41:13 +0000
-Message-ID: <390077.c2726395432@nixpkgs.nixlore.dev>
-In-Reply-To: <390077@nixpkgs.nixlore.dev>
-References: <390077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] go-chromecast: 0.3.2 -> 0.3.3
+Date: Sat, 15 Mar 2025 09:41:40 +0000
+Message-ID: <390074.merged.1742031700@nixpkgs.nixlore.dev>
+In-Reply-To: <390074@nixpkgs.nixlore.dev>
+References: <390074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390077#issuecomment-2726395432
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390074
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The continue extension on nixpkgs is pretty old. The new continue extension has several major improvments specifically in relation to the context. https://docs.continue.dev/customize/context-providers
-
-I would love to be able to use:
-
-* `@clipboard`
-* `@url`
-* `@web`
-* `@issue`
+Merged into release-24.11 as 465b8a1fd6892508e37eda380a0f025c9f89d52b.

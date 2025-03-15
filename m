@@ -1,27 +1,27 @@
 From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kirsch: init at 0.6.1
-Date: Sat, 15 Mar 2025 20:32:43 +0000
-Message-ID: <389868.rc1997295705@nixpkgs.nixlore.dev>
-In-Reply-To: <389868.rc1997242153@nixpkgs.nixlore.dev>
-References: <389868@nixpkgs.nixlore.dev> <389868.rc1997242153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anakron: init at 0.3.1
+Date: Sat, 15 Mar 2025 20:33:22 +0000
+Message-ID: <389852.rc1997296803@nixpkgs.nixlore.dev>
+In-Reply-To: <389852.rc1997240875@nixpkgs.nixlore.dev>
+References: <389852@nixpkgs.nixlore.dev> <389852.rc1997240875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389868#discussion_r1997295705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389852#discussion_r1997296803
 X-GitHub-Login: ejiektpobehuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kirsch/package.nix b/pkgs/by-name/ki/kirsch/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/by-name/an/anakron/package.nix b/pkgs/by-name/an/anakron/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    mkfontdir "$misc"
+> +    mkfontdir "$d"
 > +
 > +    runHook postInstall
 > +  '';
 > +
 > +  meta = with lib; {
-> +    description = "A versatile bitmap font with an organic flair";
-> +    homepage = "https://github.com/molarmanful/kirsch";
+> +    description = "A thicc retrofuturistic bitmap font made for the modern screen";
+> +    homepage = "https://github.com/molarmanful/ANAKRON";
 
 Suggestion accepted

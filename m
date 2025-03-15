@@ -1,19 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miriway: 25.02 -> 25.02.1
-Date: Sat, 15 Mar 2025 19:40:40 +0000
-Message-ID: <389859.r2688263205@nixpkgs.nixlore.dev>
-In-Reply-To: <389859@nixpkgs.nixlore.dev>
-References: <389859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anakron: init at 0.3.1
+Date: Sat, 15 Mar 2025 19:40:53 +0000
+Message-ID: <389852.rc1997260764@nixpkgs.nixlore.dev>
+In-Reply-To: <389852.rc1997240732@nixpkgs.nixlore.dev>
+References: <389852@nixpkgs.nixlore.dev> <389852.rc1997240732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389859#pullrequestreview-2688263205
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389852#discussion_r1997260764
+X-GitHub-Login: ejiektpobehuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/anakron/package.nix b/pkgs/by-name/an/anakron/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "anakron";
+> +  version = "0.3.1";
+> +
+> +  src = fetchzip {
+> +    url = "https://github.com/molarmanful/ANAKRON/releases/download/v${version}/ANAKRON-release_v${version}.zip";
 
-LGTM.
+It's a good question! I've looked through some other bitmap fonts and they use `fetchzip`. I've decided to stick to their approach 🤷
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Since it's not a good reason I'm going to update this package to use `fetchFromGitHub`.

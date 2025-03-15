@@ -1,27 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsky-cli: init at 0.0.73
-Date: Sat, 15 Mar 2025 19:46:42 +0000
-Message-ID: <390182.rc1997262800@nixpkgs.nixlore.dev>
-In-Reply-To: <390182.rc1997238578@nixpkgs.nixlore.dev>
-References: <390182@nixpkgs.nixlore.dev> <390182.rc1997238578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numpyro: 0.17.0 -> 0.18.0
+Date: Sat, 15 Mar 2025 19:47:42 +0000
+Message-ID: <390125.r2688272012@nixpkgs.nixlore.dev>
+In-Reply-To: <390125@nixpkgs.nixlore.dev>
+References: <390125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390182#discussion_r1997262800
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390125#pullrequestreview-2688272012
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bs/bsky-cli/package.nix b/pkgs/by-name/bs/bsky-cli/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    libpcap
-> +  ];
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
+Approved.
 
-Thanks for the guidance.
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

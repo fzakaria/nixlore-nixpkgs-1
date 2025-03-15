@@ -1,17 +1,15 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofimoji: remove rofi input
-Date: Sat, 15 Mar 2025 12:00:00 +0000
-Message-ID: <389842.r2687670884@nixpkgs.nixlore.dev>
-In-Reply-To: <389842@nixpkgs.nixlore.dev>
-References: <389842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flet-client-flutter: 0.27.4 -> 0.27.6
+Date: Sat, 15 Mar 2025 12:01:58 +0000
+Message-ID: <390041.c2726477265@nixpkgs.nixlore.dev>
+In-Reply-To: <390041@nixpkgs.nixlore.dev>
+References: <390041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389842#pullrequestreview-2687670884
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390041#issuecomment-2726477265
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: justinlovinger <justinlovinger@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

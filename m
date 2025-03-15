@@ -1,47 +1,97 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] build-support/go: support `finalAttrs` through `lib.extendMkDerivation`
-Date: Sat, 15 Mar 2025 20:57:43 +0000
-Message-ID: <390220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] build-support/go: support `finalAttrs` through `lib.extendMkDerivation`
+Date: Sat, 15 Mar 2025 20:57:44 +0000
+Message-ID: <390220.patch.8646ca52f368@nixpkgs.nixlore.dev>
+In-Reply-To: <390220@nixpkgs.nixlore.dev>
+References: <390220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390220/commits/8646ca52f36862cdac42eb1347d6e3e3ff55e83f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inspired from https://github.com/NixOS/nixpkgs/pull/382550.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/go/module.nix | 38 +++++++++++++++-----------------
+ 1 file changed, 18 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390220
-base-commit: a0d6450ceff636a2e34cdb02c4766149cb585b68
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index 722bae0243ea..7e70597ea8f8 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -1,6 +1,16 @@
+ { go, cacert, git, lib, stdenv }:
+ 
+-{ name ? "${args'.pname}-${args'.version}"
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
++  excludeDrvArgNames = [
++    "overrideModAttrs"
++    # Compatibility layer to the directly-specified CGO_ENABLED.
++    # TODO(@ShamrockLee): Remove after Nixpkgs 25.05 branch-off
++    "CGO_ENABLED"
++  ];
++  extendDrvArgs =
++    finalAttrs:
++{ name ? "${args.pname}-${args.version}"
+   # The source used to build the derivation.
+ , src
+   # Native build inputs used for the derivation.
+@@ -18,7 +28,7 @@
+   # If `vendorHash` is `null`, no dependencies are fetched and
+   # the build relies on the vendor folder within the source.
+ , vendorHash ? throw (
+-    if args'?vendorSha256 then
++    if args?vendorSha256 then
+       "buildGoModule: Expect vendorHash instead of vendorSha256"
+     else
+       "buildGoModule: vendorHash is missing"
+@@ -49,20 +59,8 @@
+ , GOFLAGS ? [ ]
+ 
+ , ...
+-}@args':
+-
+-let
+-  args = removeAttrs args' [
+-    "overrideModAttrs"
+-    # Compatibility layer to the directly-specified CGO_ENABLED.
+-    # TODO(@ShamrockLee): Remove after Nixpkgs 25.05 branch-off
+-    "CGO_ENABLED"
+-  ];
+-in
+-(stdenv.mkDerivation (finalAttrs:
+-  args
+-  // {
+-
++}@args:
++{
+   inherit modRoot vendorHash deleteVendor proxyVendor;
+   goModules = if (finalAttrs.vendorHash == null) then "" else
+   (stdenv.mkDerivation {
+@@ -168,14 +166,14 @@ in
+     GOTOOLCHAIN = "local";
+ 
+     CGO_ENABLED = args.env.CGO_ENABLED or (
+-      if args'?CGO_ENABLED then
++      if args?CGO_ENABLED then
+         # Compatibility layer to the CGO_ENABLED attribute not specified as env.CGO_ENABLED
+         # TODO(@ShamrockLee): Remove and convert to
+         # CGO_ENABLED = args.env.CGO_ENABLED or go.CGO_ENABLED
+         # after the Nixpkgs 25.05 branch-off.
+         lib.warn
+           "${finalAttrs.finalPackage.meta.position}: buildGoModule: specify CGO_ENABLED with env.CGO_ENABLED instead."
+-          args'.CGO_ENABLED
++          args.CGO_ENABLED
+       else
+         go.CGO_ENABLED
+     );
+@@ -333,5 +331,5 @@ in
+       # Add default meta information.
+       platforms = go.meta.platforms or lib.platforms.all;
+     } // meta;
+-  }
+-))
++  };
++}

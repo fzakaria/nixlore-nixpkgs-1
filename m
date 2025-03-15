@@ -1,47 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ansible-later: relax python-json-logger
-Date: Sat, 15 Mar 2025 12:08:45 +0000
-Message-ID: <390118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ansible-later: relax python-json-logger
+Date: Sat, 15 Mar 2025 12:08:46 +0000
+Message-ID: <390118.patch.b5371140da06@nixpkgs.nixlore.dev>
+In-Reply-To: <390118@nixpkgs.nixlore.dev>
+References: <390118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390118/commits/b5371140da0692a55cd73988d2bc09c76a0b1c6c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #388909
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/ansible/later.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390118
-base-commit: 5cd068d37b8f0f400ecd18a7ca43813364a78d17
+diff --git a/pkgs/tools/admin/ansible/later.nix b/pkgs/tools/admin/ansible/later.nix
+index 14fa7e514ab2..64283d689ada 100644
+--- a/pkgs/tools/admin/ansible/later.nix
++++ b/pkgs/tools/admin/ansible/later.nix
+@@ -11,11 +11,13 @@ python3Packages.buildPythonApplication rec {
+ 
+   src = fetchFromGitHub {
+     owner = "thegeeklab";
+-    repo = pname;
++    repo = "ansible-later";
+     tag = "v${version}";
+     hash = "sha256-4ZHCnLeG5gr0UtKQLU+6xnTxUbxnLcmDd51Psnaa42I=";
+   };
+ 
++  pythonRelaxDeps = [ "python-json-logger" ];
++
+   build-system = with python3Packages; [
+     poetry-core
+     poetry-dynamic-versioning
+@@ -43,9 +45,7 @@ python3Packages.buildPythonApplication rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [
+-    "ansiblelater"
+-  ];
++  pythonImportsCheck = [ "ansiblelater" ];
+ 
+   preCheck = ''
+     export HOME="$TMPDIR"
+@@ -53,10 +53,10 @@ python3Packages.buildPythonApplication rec {
+ 
+   meta = {
+     description = "Best practice scanner for Ansible roles and playbooks";
+-    mainProgram = "ansible-later";
+     homepage = "https://github.com/thegeeklab/ansible-later";
+     changelog = "https://github.com/thegeeklab/ansible-later/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ tboerger ];
++    mainProgram = "ansible-later";
+   };
+ }

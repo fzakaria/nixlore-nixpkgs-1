@@ -1,17 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix build with webUISupport
-Date: Sun, 16 Mar 2025 14:58:52 +0000
-Message-ID: <389807.c2727485803@nixpkgs.nixlore.dev>
-In-Reply-To: <389807@nixpkgs.nixlore.dev>
-References: <389807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] roslyn-ls: 4.14.0-1.25074.7 -> 4.14.0-2.25120.5
+Date: Sun, 16 Mar 2025 15:08:17 +0000
+Message-ID: <389666.merged.1742137697@nixpkgs.nixlore.dev>
+In-Reply-To: <389666@nixpkgs.nixlore.dev>
+References: <389666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389807#issuecomment-2727485803
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389666
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, theres #389796, so maybe let's wait with this patch until the update gets through? Also, since it says a lot of packages will need rebuilding, maybe combine it?
-
-We should target staging because of the many rebuilds, as the update PR does as well, and I don't think we should wait since this package is *currently* broken for many people regardless of that update.
+Merged into release-24.11 as 98f14c06529458c6aefe218147ce191a1906d632.

@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gnu-efi: 3.0.18 -> 4.0.0, adopt, modernise; gnu-efi_3: init at 3.0.19
-Date: Sun, 16 Mar 2025 15:44:44 +0000
-Message-ID: <388761.c2727508291@nixpkgs.nixlore.dev>
-In-Reply-To: <388761@nixpkgs.nixlore.dev>
-References: <388761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.0 -> 2.3.1
+Date: Sun, 16 Mar 2025 16:08:11 +0000
+Message-ID: <388821.c2727520071@nixpkgs.nixlore.dev>
+In-Reply-To: <388821@nixpkgs.nixlore.dev>
+References: <388821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761#issuecomment-2727508291
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388821#issuecomment-2727520071
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not making ipxe use GNU-EFI 3 then, however I haven't tested the resulting binaries.
-
-There could be an underlying ABI change, which could break it like refind. So I would advise on pinning it unless we are sure that it works (from testing).
+So we need a kernel with support for 2.3.1? Any chance we can rollback zfs to 2.3.0 until there is kernel support? (And then add some tests to avoid this recurring in future).

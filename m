@@ -1,48 +1,115 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/15]_gst=5Fall=5F1:_1.24.10_=E2=86=92_1.26.0?=
-Date: Sun, 16 Mar 2025 01:21:12 +0000
-Message-ID: <390268@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/15]_orc:_0.4.40_=E2=86=92_0.4.41?=
+Date: Sun, 16 Mar 2025 01:21:13 +0000
+Message-ID: <390268.patch.0daf8082d48e@nixpkgs.nixlore.dev>
+In-Reply-To: <390268@nixpkgs.nixlore.dev>
+References: <390268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390268/commits/0daf8082d48e66edee5448fbb628998f917e1ed7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gstreamer.freedesktop.org/releases/1.26/
+https://gitlab.freedesktop.org/gstreamer/orc/-/compare/0.4.40...0.4.41
 
-## Things done
+Also perform some cleanups:
 
-- [x] Skimmed the [release notes](https://gstreamer.freedesktop.org/releases/1.26/)
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Dereference `docbook_xsl` alias with `docbook-xsl-nons`.
+- Use `finalAttrs` pattern.
+- Use `mesonEnable` instead of conditional flags.
+- Avoid inheriting from `lib` just for one use each.
+- Move `outputs` under `name` and `postPatch` to imperative section.
+- Update changelog link to current Git frontend.
 ---
+ pkgs/by-name/or/orc/package.nix | 39 ++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390268
-base-commit: 75f45fc239d2f64652e8e158a61b030247b54ade
+diff --git a/pkgs/by-name/or/orc/package.nix b/pkgs/by-name/or/orc/package.nix
+index 7cc98b93f7ee..d88ff17b0312 100644
+--- a/pkgs/by-name/or/orc/package.nix
++++ b/pkgs/by-name/or/orc/package.nix
+@@ -5,7 +5,7 @@
+   meson,
+   ninja,
+   file,
+-  docbook_xsl,
++  docbook-xsl-nons,
+   gtk-doc ? null,
+   buildDevDoc ? gtk-doc != null,
+ 
+@@ -14,18 +14,21 @@
+   gst_all_1,
+   qt6,
+   vips,
+-
+ }:
+-let
+-  inherit (lib) optional optionals;
+-in
+-stdenv.mkDerivation rec {
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "orc";
+-  version = "0.4.40";
++  version = "0.4.41";
++
++  outputs = [
++    "out"
++    "dev"
++  ] ++ lib.optional buildDevDoc "devdoc";
++  outputBin = "dev"; # compilation tools
+ 
+   src = fetchurl {
+-    url = "https://gstreamer.freedesktop.org/src/orc/${pname}-${version}.tar.xz";
+-    hash = "sha256-P8K+5437fEH9lgUGH8aRONt98Afq4vZpofVui6zvdKs=";
++    url = "https://gstreamer.freedesktop.org/src/orc/orc-${finalAttrs.version}.tar.xz";
++    hash = "sha256-yxv9T2VSic05vARkLVl76d5UJ2I/CGHB/BnAjZhGf6I=";
+   };
+ 
+   postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+@@ -33,23 +36,19 @@ stdenv.mkDerivation rec {
+     sed -i '/memcpy_speed/d' testsuite/meson.build
+   '';
+ 
+-  outputs = [
+-    "out"
+-    "dev"
+-  ] ++ optional buildDevDoc "devdoc";
+-  outputBin = "dev"; # compilation tools
+-
+-  mesonFlags = optionals (!buildDevDoc) [ "-Dgtk_doc=disabled" ];
++  mesonFlags = [
++    (lib.mesonEnable "gtk_doc" buildDevDoc)
++  ];
+ 
+   nativeBuildInputs =
+     [
+       meson
+       ninja
+     ]
+-    ++ optionals buildDevDoc [
++    ++ lib.optionals buildDevDoc [
+       gtk-doc
+       file
+-      docbook_xsl
++      docbook-xsl-nons
+     ];
+ 
+   # https://gitlab.freedesktop.org/gstreamer/orc/-/issues/41
+@@ -70,7 +69,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Oil Runtime Compiler";
+     homepage = "https://gstreamer.freedesktop.org/projects/orc.html";
+-    changelog = "https://cgit.freedesktop.org/gstreamer/orc/plain/RELEASE?h=${version}";
++    changelog = "https://gitlab.freedesktop.org/gstreamer/orc/-/blob/${finalAttrs.version}/RELEASE";
+     # The source code implementing the Marsenne Twister algorithm is licensed
+     # under the 3-clause BSD license. The rest is 2-clause BSD license.
+     license = with licenses; [
+@@ -80,4 +79,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = [ ];
+   };
+-}
++})

@@ -1,60 +1,29 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] poco: add checkPhase
-Date: Sun, 16 Mar 2025 11:28:17 +0000
-Message-ID: <390150.c2727342929@nixpkgs.nixlore.dev>
-In-Reply-To: <390150@nixpkgs.nixlore.dev>
-References: <390150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
+Date: Sun, 16 Mar 2025 11:28:33 +0000
+Message-ID: <390310.rc1997564864@nixpkgs.nixlore.dev>
+In-Reply-To: <390310.patch.27dfabde2abc@nixpkgs.nixlore.dev>
+References: <390310@nixpkgs.nixlore.dev> <390310.patch.27dfabde2abc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2727342929
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310#discussion_r1997564864
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sd/sdl3-ttf/package.nix b/pkgs/by-name/sd/sdl3-ttf/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  pname = "sdl3-ttf";
+> +  version = "3.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "libsdl-org";
+> +    repo = "SDL_ttf";
+> +    tag = "release-${finalAttrs.version}";
+> +    sha256 = "0hp3r814866bn56m5q70m79b2pw92jj1v39vbabqfn6g1rdz5bks";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390150 --skip-package-regex collabora-online`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- craftos-pc
-- ioq3-scion
-- ioquake3
-- litebrowser
-- mumble
-- murmur
-- poco
-- poco.dev
-- pothos
-- projectm-sdl-cpp
-- quake3demo
-- sanjuuni
-- vscode-extensions.jackmacwindows.craftos-pc
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- litebrowser
-- sanjuuni
-
-  :x: 1 package failed to build:
-
-- projectm-sdl-cpp
-
-  :white_check_mark: 2 packages built:
-
-- poco
-- poco.dev
-
-## Some notes:
-
-on Darwin: `projectm-sdl-cpp` fails with the same error without this pull request, so nothing I can do there.
-I have skipped building `collabora-online` and it's dependencies (`libreoffice`) because my builder is just not strong enough. Also they are still broken, on unstable anyway.
+```suggestion
+    hash = "sha256-eq7yWw7PWIeXWjuNHaQUiV+x0qng4FJNscsYRALK40I=";
+```

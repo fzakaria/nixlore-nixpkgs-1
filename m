@@ -1,15 +1,28 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.35.0 -> 0.36.17
-Date: Sat, 15 Mar 2025 23:06:36 +0000
-Message-ID: <387644.merged.1742079996@nixpkgs.nixlore.dev>
-In-Reply-To: <387644@nixpkgs.nixlore.dev>
-References: <387644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskflow: 1.19.0 -> 1.20.1
+Date: Sun, 16 Mar 2025 04:07:26 +0000
+Message-ID: <387884.c2727175738@nixpkgs.nixlore.dev>
+In-Reply-To: <387884@nixpkgs.nixlore.dev>
+References: <387884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387644
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387884#issuecomment-2727175738
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d2b12605129a96483f4700fac64aa3c1350b356.
+Tested with "waynergy" on the other end, works great.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387884`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- deskflow

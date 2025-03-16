@@ -1,15 +1,17 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gnucash: Build from existing gnucash package
-Date: Sun, 16 Mar 2025 16:09:27 +0000
-Message-ID: <387100.c2727520674@nixpkgs.nixlore.dev>
-In-Reply-To: <387100@nixpkgs.nixlore.dev>
-References: <387100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] di: 5.0.11 -> 5.0.14
+Date: Sun, 16 Mar 2025 17:19:28 +0000
+Message-ID: <387500.c2727550213@nixpkgs.nixlore.dev>
+In-Reply-To: <387500@nixpkgs.nixlore.dev>
+References: <387500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387100#issuecomment-2727520674
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387500#issuecomment-2727550213
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to go, please check again
+> Note: 6.0.0 Released https://sourceforge.net/p/diskinfo-di/wiki/ChangeLog/
+
+Should I open a ticket for this ?

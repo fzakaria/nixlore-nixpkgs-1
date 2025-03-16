@@ -1,91 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] music-assistant: 2.4.2 -> 2.4.4
-Date: Sun, 16 Mar 2025 01:50:19 +0000
-Message-ID: <390272.patch.e24651300fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <390272@nixpkgs.nixlore.dev>
-References: <390272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.graphene-django: 3.2.2 -> 3.2.3
+Date: Sun, 16 Mar 2025 01:52:04 +0000
+Message-ID: <390273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390272/commits/e24651300fe3f8c1c1456adc92234e6f49728956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390273
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/music-assistant/server/releases/tag/2.4.3
-https://github.com/music-assistant/server/releases/tag/2.4.4
----
- pkgs/by-name/mu/music-assistant/frontend.nix  | 4 ++--
- pkgs/by-name/mu/music-assistant/package.nix   | 8 ++++----
- pkgs/by-name/mu/music-assistant/providers.nix | 2 +-
- 3 files changed, 7 insertions(+), 7 deletions(-)
+https://github.com/graphql-python/graphene-django/releases/tag/v3.2.3
 
-diff --git a/pkgs/by-name/mu/music-assistant/frontend.nix b/pkgs/by-name/mu/music-assistant/frontend.nix
-index 4a3a70d31a1d..045298cb69e4 100644
---- a/pkgs/by-name/mu/music-assistant/frontend.nix
-+++ b/pkgs/by-name/mu/music-assistant/frontend.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "music-assistant-frontend";
--  version = "2.11.11";
-+  version = "2.12.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fPFszZfJjdc2KTQipeb2KVbIwWwL56bqFGba1LSJXuQ=";
-+    hash = "sha256-aa400lMs6zxC5QhZS27gFUWpRanyC3sFi815iDEiSPk=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-index 382b337bfd53..3fa32d1bc937 100644
---- a/pkgs/by-name/mu/music-assistant/package.nix
-+++ b/pkgs/by-name/mu/music-assistant/package.nix
-@@ -16,13 +16,13 @@ let
-       music-assistant-frontend = self.callPackage ./frontend.nix { };
- 
-       music-assistant-models = super.music-assistant-models.overridePythonAttrs (oldAttrs: rec {
--        version = "1.1.30";
-+        version = "1.1.34";
- 
-         src = fetchFromGitHub {
-           owner = "music-assistant";
-           repo = "models";
-           tag = version;
--          hash = "sha256-ZLTRHarjVFAk+tYPkgLm192rE+C82vNzqs8PmJhGSeg=";
-+          hash = "sha256-UxokPUnYET1XyRok0FH7e8G3RpCMvOigY4huw6Tfllo=";
-         };
- 
-         postPatch = ''
-@@ -44,14 +44,14 @@ in
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "music-assistant";
--  version = "2.4.2";
-+  version = "2.4.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "server";
-     tag = version;
--    hash = "sha256-5FIIXIn4tEz6w/uAh6PGkU4tU+mz7Jpb3+bq1mRNr2Y=";
-+    hash = "sha256-rxXEsR4EfJZp3OFGHcSRaJp1egt2OT15P8V35v35KmU=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
-index 919e4ad3cd0d..f1806ca87403 100644
---- a/pkgs/by-name/mu/music-assistant/providers.nix
-+++ b/pkgs/by-name/mu/music-assistant/providers.nix
-@@ -1,7 +1,7 @@
- # Do not edit manually, run ./update-providers.py
- 
- {
--  version = "2.4.2";
-+  version = "2.4.4";
-   providers = {
-     airplay = ps: [
-     ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390273
+base-commit: 1a4711b6be669d31f21b417a7f8b60801367dfee

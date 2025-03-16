@@ -1,31 +1,31 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.tensorflow-probability: update fetchAttrs hash
-Date: Sun, 16 Mar 2025 20:04:20 +0000
-Message-ID: <390472.patch.ee5903fd73ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] protoc-gen-js: update fetchAttrs hash
+Date: Sun, 16 Mar 2025 20:04:21 +0000
+Message-ID: <390472.patch.311b2c0cf570@nixpkgs.nixlore.dev>
 In-Reply-To: <390472@nixpkgs.nixlore.dev>
 References: <390472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390472/commits/ee5903fd73ca44c7e66104e2e24cb41325fd5d70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390472/commits/311b2c0cf5702178a208933d6bfa514deb049c5e
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow-probability/default.nix           | 2 +-
+ pkgs/by-name/pr/protoc-gen-js/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
-index 862520463b30..20a6a8e908f9 100644
---- a/pkgs/development/python-modules/tensorflow-probability/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
-@@ -66,7 +66,7 @@ let
-     LIBTOOL = lib.optionalString stdenv.hostPlatform.isDarwin "${cctools}/bin/libtool";
+diff --git a/pkgs/by-name/pr/protoc-gen-js/package.nix b/pkgs/by-name/pr/protoc-gen-js/package.nix
+index debf368cdf19..04863b115e7e 100644
+--- a/pkgs/by-name/pr/protoc-gen-js/package.nix
++++ b/pkgs/by-name/pr/protoc-gen-js/package.nix
+@@ -19,7 +19,7 @@ buildBazelPackage rec {
  
-     fetchAttrs = {
--      sha256 = "sha256-TbWcWYidyXuAMgBnO2/k0NKCzc4wThf2uUeC3QxdBJY=";
-+      hash = "sha256-1VVrKARZsWg/UT9K8rcGjl5A91Sif+DgoeAu+oeaFV8=";
-     };
+   LIBTOOL = lib.optionalString stdenv.hostPlatform.isDarwin "${cctools}/bin/libtool";
  
-     buildAttrs = {
+-  fetchAttrs.hash = "sha256-WOBlZ0XNrl5UxIaSDxZeOfzS2a8ZkrKdTLKHBDC9UNQ=";
++  fetchAttrs.hash = "sha256-F1xVqpMNEn8iDNy5zWm1PPa83TT3/4X74Z29sIuIuys=";
+ 
+   buildAttrs.installPhase = ''
+     mkdir -p $out/bin

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.smolagents: init at 1.11.0
-Date: Sun, 16 Mar 2025 12:15:50 +0000
-Message-ID: <390370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.smolagents: init at 1.11.0
+Date: Sun, 16 Mar 2025 12:15:51 +0000
+Message-ID: <390370.patch.f36480e5b028@nixpkgs.nixlore.dev>
+In-Reply-To: <390370@nixpkgs.nixlore.dev>
+References: <390370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390370/commits/f36480e5b02840c2e10cfafc922cbf61a515b7de
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,158 @@ Content-Transfer-Encoding: 8bit
 Barebones library for agents
 
 https://github.com/huggingface/smolagents
-
-Closes #384664
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/smolagents/default.nix     | 130 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 132 insertions(+)
+ create mode 100644 pkgs/development/python-modules/smolagents/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390370
-base-commit: ceb974118158a3591e3b40068ded6e9f2c7327e1
+diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
+new file mode 100644
+index 000000000000..678f2e9fb46a
+--- /dev/null
++++ b/pkgs/development/python-modules/smolagents/default.nix
+@@ -0,0 +1,130 @@
++{
++  lib,
++  accelerate,
++  buildPythonPackage,
++  docker,
++  duckduckgo-search,
++  fetchFromGitHub,
++  gradio,
++  huggingface-hub,
++  jinja2,
++  ipython,
++  litellm,
++  markdownify,
++  mcp,
++  openai,
++  pandas,
++  pillow,
++  pytestCheckHook,
++  python-dotenv,
++  rank-bm25,
++  requests,
++  rich,
++  setuptools,
++  soundfile,
++  torch,
++  torchvision,
++  transformers,
++  websocket-client,
++}:
++
++buildPythonPackage rec {
++  pname = "smolagents";
++  version = "1.11.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "huggingface";
++    repo = "smolagents";
++    tag = "v${version}";
++    hash = "sha256-6+fI5Zp2UyDgcCUXYT34zumDBqkIeW+TXnRNA+SFoxI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    duckduckgo-search
++    huggingface-hub
++    jinja2
++    markdownify
++    pandas
++    pillow
++    python-dotenv
++    requests
++    rich
++  ];
++
++  optional-dependencies = {
++    audio = [ soundfile ];
++    docker = [
++      docker
++      websocket-client
++    ];
++    # e2b = [
++    #   e2b-code-interpreter
++    #   python-dotenv
++    # ];
++    gradio = [ gradio ];
++    litellm = [ litellm ];
++    mcp = [
++      mcp
++      # mcpadapt
++    ];
++    # mlx-lm = [ mlx-lm ];
++    openai = [ openai ];
++    # telemetry = [
++    #   arize-phoenix
++    #   openinference-instrumentation-smolagents
++    #   opentelemetry-exporter-otlp
++    #   opentelemetry-sdk
++    # ];
++    torch = [
++      torch
++      torchvision
++    ];
++    transformers = [
++      accelerate
++      transformers
++    ];
++    # vision = [
++    #   helium
++    #   selenium
++    # ];
++    # vllm = [
++    #   torch
++    #   vllm
++    # ];
++  };
++
++  nativeCheckInputs = [
++    ipython
++    pytestCheckHook
++  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
++
++  pythonImportsCheck = [ "smolagents" ];
++
++  disabledTests = [
++    # Missing dependencies
++    "test_ddgs_with_kwargs"
++    "test_e2b_executor_instantiation"
++    "test_flatten_messages_as_text_for_all_models"
++    "test_from_mcp"
++    "test_import_smolagents_without_extras"
++    "test_vision_web_browser_main"
++    # Tests require network access
++    "test_agent_type_output"
++    "test_can_import_sklearn_if_explicitly_authorized"
++    "test_transformers_message_no_tool"
++    "test_transformers_message_vl_no_tool"
++    "test_transformers_toolcalling_agent"
++    "test_visit_webpage"
++  ];
++
++  meta = {
++    description = "Barebones library for agents";
++    homepage = "https://github.com/huggingface/smolagents";
++    changelog = "https://github.com/huggingface/smolagents/releases/tag/v${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 22227021a161..bc7b2f53bc66 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15393,6 +15393,8 @@ self: super: with self; {
+ 
+   smoke-zephyr = callPackage ../development/python-modules/smoke-zephyr { };
+ 
++  smolagents = callPackage ../development/python-modules/smolagents { };
++
+   smpplib = callPackage ../development/python-modules/smpplib { };
+ 
+   smpp-pdu = callPackage ../development/python-modules/smpp-pdu { };

@@ -1,62 +1,15 @@
-From: "ferres" <justferres@yandex.ru>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.yandex-station: init at 3.18.3
-Date: Sun, 16 Mar 2025 19:26:18 +0000
-Message-ID: <390463.patch.9d47249c616e@nixpkgs.nixlore.dev>
-In-Reply-To: <390463@nixpkgs.nixlore.dev>
-References: <390463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/litellm: init
+Date: Sun, 16 Mar 2025 19:27:32 +0000
+Message-ID: <390340.c2727608137@nixpkgs.nixlore.dev>
+In-Reply-To: <390340@nixpkgs.nixlore.dev>
+References: <390340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390463/commits/9d47249c616ed936a992b971a87e72026b9ecc97
-X-GitHub-Login: ferrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390340#issuecomment-2727608137
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../yandex-station/package.nix                | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-
-diff --git a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-new file mode 100644
-index 000000000000..d825491b6605
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  zeroconf,
-+  pytestCheckHook,
-+  home-assistant,
-+
-+}:
-+buildHomeAssistantComponent rec {
-+  owner = "AlexxIT";
-+  domain = "yandex_station";
-+  version = "3.18.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "AlexxIT";
-+    repo = "YandexStation";
-+    tag = "v${version}";
-+    hash = "sha256-l8DsL8g6K8/SjCIk7rjfQSk4iRsKBoGgzJpy7UhxQ7o=";
-+  };
-+
-+  dependencies = [
-+    zeroconf
-+  ];
-+
-+  nativeCheckInputs = [
-+    home-assistant
-+    pytestCheckHook
-+  ] ++ (home-assistant.getPackages "stream" home-assistant.python.pkgs);
-+
-+  meta = {
-+    description = "Controlling Yandex.Station and other smart home devices with Alice from Home Assistant";
-+    homepage = "https://github.com/AlexxIT/YandexStation";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ferrine ];
-+  };
-+}
+No, its just setting up more things that might not be needed, but i dont think you need to change anything.

@@ -1,141 +1,90 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qastools: 0.23.0 -> 1.4.0
-Date: Sun, 16 Mar 2025 14:12:48 +0000
-Message-ID: <390394.patch.fb385d938452@nixpkgs.nixlore.dev>
-In-Reply-To: <390394@nixpkgs.nixlore.dev>
-References: <390394@nixpkgs.nixlore.dev>
+Subject: bazel_7: aarch64-darwin build broken with enableNixHacks, necessary for buildBazelPackage
+Date: Sun, 16 Mar 2025 14:13:34 +0000
+Message-ID: <390395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390394/commits/fb385d93845243654fc5133a66f66de372ecd1fd
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390395
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Update to actual 1.4.0 version
-* Modernize
-* Switch to Qt6
-* Move to pkgs/by-name
-* Add myself as maintainer
+### Nixpkgs version
 
-Signed-off-by: Alexander V. Nikolaev <avn@avnik.info>
+- Unstable (25.05)
+
+### Describe the bug
+
+On 9ea8b8558b06d3f26ae135078efa534f319db478,
+```
+❯ nix-build -E 'with import <nixpkgs> {}; bazel_7.override { enableNixHacks = true; }'
+...
+ERROR: no such package '@@bazel_tools~xcode_configure_extension~local_config_xcode//': BUILD file not found in directory '' of external repository @@bazel_tools~xcode_configure_extension~local_config_xcode. Add a BUILD file to a directory to mark it as a package.
+ERROR: /private/tmp/nix-build-bazel-7.4.1.drv-0/bazel_bwZHPRsM/out/external/bazel_tools/tools/cpp/BUILD:125:6: no such package '@@bazel_tools~xcode_configure_extension~local_config_xcode//': BUILD file not found in directory '' of external repository @@bazel_tools~xcode_configure_extension~local_config_xcode. Add a BUILD file to a directory to mark it as a package. and referenced by '@@bazel_tools//tools/cpp:host_xcodes'
+ERROR: Analysis of target '//src:bazel_nojdk' failed; build aborted: Analysis failed
+INFO: Elapsed time: 5.087s, Critical Path: 0.02s
+INFO: 1 process: 1 internal.
+ERROR: Build did NOT complete successfully
+FAILED: 
+
+ERROR: Could not build Bazel
+```
+Full log: https://gist.github.com/samuela/b0eadb6fc95508f51efd0aaeb4b3e590
+
+Note that this build is necessary for a version of bazel to be usable by `buildBazelPackage` due to https://github.com/NixOS/nixpkgs/blob/f24a24b224695efc08ab1d1091e8c30bae55b441/pkgs/build-support/build-bazel-package/default.nix#L213
+
+### Steps to reproduce
+
+`nix-build -E 'with import <nixpkgs> {}; bazel_7.override { enableNixHacks = true; }'`
+
+### Expected behaviour
+
+successful build
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.3.0, macOS 15.3.2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(samuelainsworth): `"darwin, home-manager, nixpkgs-23.11pre511546.844ffa82bbe2"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/Users/samuelainsworth/.nix-defexpr/channels/nixpkgs`
+
+### Notify maintainers
+
+@mboes @uri-canva @cbley @olebedev @groodt @aherrmann @ylecornec
+
 ---
- pkgs/by-name/qa/qastools/package.nix  | 47 +++++++++++++++++++++++++++
- pkgs/tools/audio/qastools/default.nix | 40 -----------------------
- pkgs/top-level/all-packages.nix       |  2 --
- 3 files changed, 47 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/qa/qastools/package.nix
- delete mode 100644 pkgs/tools/audio/qastools/default.nix
 
-diff --git a/pkgs/by-name/qa/qastools/package.nix b/pkgs/by-name/qa/qastools/package.nix
-new file mode 100644
-index 000000000000..b94318db64e2
---- /dev/null
-+++ b/pkgs/by-name/qa/qastools/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  cmake,
-+  alsa-lib,
-+  udev,
-+  qt6Packages,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "qastools";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "sebholt";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-mJjhM1y50f44kvxMidM7uqlkkXx1sbJC21vIMEDenoU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt6Packages.wrapQtAppsHook
-+  ];
-+  buildInputs =
-+    [
-+      alsa-lib
-+      udev
-+    ]
-+    ++ (with qt6Packages; [
-+      qtbase
-+      qtsvg
-+      qttools
-+    ]);
-+
-+  meta = with lib; {
-+    description = "Collection of desktop applications for ALSA configuration";
-+    homepage = "https://gitlab.com/sebholt/qastools";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [
-+      avnik
-+      orivej
-+    ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/tools/audio/qastools/default.nix b/pkgs/tools/audio/qastools/default.nix
-deleted file mode 100644
-index 37af3d9e7a61..000000000000
---- a/pkgs/tools/audio/qastools/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  mkDerivation,
--  lib,
--  fetchFromGitLab,
--  cmake,
--  alsa-lib,
--  udev,
--  qtbase,
--  qtsvg,
--  qttools,
--}:
--
--mkDerivation rec {
--  pname = "qastools";
--  version = "0.23.0";
--
--  src = fetchFromGitLab {
--    owner = "sebholt";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "19hn64hnvryfmrkdg6rqyzahdbqf1s5y3dcca389jj6sdx93b3ip";
--  };
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [
--    alsa-lib
--    udev
--    qtbase
--    qtsvg
--    qttools
--  ];
--
--  meta = with lib; {
--    description = "Collection of desktop applications for ALSA configuration";
--    homepage = "https://gitlab.com/sebholt/qastools";
--    license = licenses.mit;
--    maintainers = with maintainers; [ orivej ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c13fd742be3..7a81833c89f0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4745,8 +4745,6 @@ with pkgs;
- 
-   quickbms = pkgsi686Linux.callPackage ../tools/archivers/quickbms { };
- 
--  qastools = libsForQt5.callPackage ../tools/audio/qastools { };
--
-   qdigidoc = libsForQt5.callPackage ../tools/security/qdigidoc { } ;
- 
-   qjournalctl = libsForQt5.callPackage ../applications/system/qjournalctl { };
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390395

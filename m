@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isisdl: 1.3.20 -> 1.3.21
-Date: Sun, 16 Mar 2025 15:47:37 +0000
-Message-ID: <390416.patch.bccfeae00cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <390416@nixpkgs.nixlore.dev>
-References: <390416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20250302153845 -> 20250312064659
+Date: Sun, 16 Mar 2025 15:50:01 +0000
+Message-ID: <390320.r2688731506@nixpkgs.nixlore.dev>
+In-Reply-To: <390320@nixpkgs.nixlore.dev>
+References: <390320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390416/commits/bccfeae00cf6e8b2564b8b417ca0886411690497
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390320#pullrequestreview-2688731506
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isisdl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/is/isisdl/package.nix b/pkgs/by-name/is/isisdl/package.nix
-index fc5286e99cad..be97db57636b 100644
---- a/pkgs/by-name/is/isisdl/package.nix
-+++ b/pkgs/by-name/is/isisdl/package.nix
-@@ -6,11 +6,11 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "isisdl";
--  version = "1.3.20";
-+  version = "1.3.21";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-s0vGCJVSa6hf6/sIhzmaxpziP4izoRwcZfxvm//5inY=";
-+    hash = "sha256-YyR0A7NqmUcR+hQnQlIgBdU6CxfHtDOjR3q5I21ROCI=";
-   };
- 
-   pyproject = true;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,83 +1,98 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] rav1e: build with buildCAPI
-Date: Sun, 16 Mar 2025 23:26:20 +0000
-Message-ID: <390528.patch.f6ffcce19e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] rustls-ffi: build with rustPlatform.buildRustPackage
+Date: Sun, 16 Mar 2025 23:26:21 +0000
+Message-ID: <390528.patch.02d426823803@nixpkgs.nixlore.dev>
 In-Reply-To: <390528@nixpkgs.nixlore.dev>
 References: <390528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390528/commits/f6ffcce19e71ba34459114f96685a1bf69a843fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390528/commits/02d4268238033165b195b56a2ef004f05b779f0f
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rav1e/package.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/by-name/ru/rustls-ffi/package.nix | 44 ++++----------------------
+ 1 file changed, 6 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/by-name/ra/rav1e/package.nix b/pkgs/by-name/ra/rav1e/package.nix
-index 5abb1bd0b88b..7d716113e847 100644
---- a/pkgs/by-name/ra/rav1e/package.nix
-+++ b/pkgs/by-name/ra/rav1e/package.nix
-@@ -1,10 +1,8 @@
- {
+diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
+index 61bbb514cc75..0b86e053f3d7 100644
+--- a/pkgs/by-name/ru/rustls-ffi/package.nix
++++ b/pkgs/by-name/ru/rustls-ffi/package.nix
+@@ -2,19 +2,13 @@
    lib,
--  rust,
    stdenv,
+   fetchFromGitHub,
+-  cargo,
    rustPlatform,
-   fetchCrate,
 -  cargo-c,
-   nasm,
-   nix-update-script,
-   testers,
-@@ -15,6 +13,12 @@ rustPlatform.buildRustPackage rec {
-   pname = "rav1e";
-   version = "0.7.1";
+-  validatePkgConfig,
+-  rust,
+   libiconv,
+   darwin,
+   curl,
+-  apacheHttpd,
+-  testers,
+ }:
  
-+  outputs = [
-+    "out"
-+    "bin"
-+    "dev"
-+  ];
+-stdenv.mkDerivation (finalAttrs: {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rustls-ffi";
+   version = "0.14.1";
+ 
+@@ -25,49 +19,23 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZKAyKcKwhnPE6PrfBFjLJKkTlGbdLcmW1EP/xSv2cpM=";
+   };
+ 
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    src = finalAttrs.src;
+-    name = "${finalAttrs.pname}-${finalAttrs.version}";
+-    hash = "sha256-cZ92wSKoygt9x6O/ginOEiCiarlR5qGVFOHrIFdWOWE=";
+-  };
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-cZ92wSKoygt9x6O/ginOEiCiarlR5qGVFOHrIFdWOWE=";
 +
-   src = fetchCrate {
-     inherit pname version;
-     hash = "sha256-Db7qb7HBAy6lniIiN07iEzURmbfNtuhmgJRv7OUagUM=";
-@@ -23,10 +27,10 @@ rustPlatform.buildRustPackage rec {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-sJO40DN/Zfchg9J/7wTmO/RS88Zb6fIJ7nX4VNGe/eA=";
++  buildCAPIOnly = true;
++  doCheck = false;
+ 
+   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv
+     darwin.apple_sdk.frameworks.Security
+   ];
  
 -  nativeBuildInputs = [
+-    cargo
+-    rustPlatform.cargoSetupHook
 -    cargo-c
--    nasm
+-    validatePkgConfig
 -  ];
-+  buildCAPI = true;
-+  dontCargoCCheck = true;
-+
-+  nativeBuildInputs = [ nasm ];
- 
-   postPatch =
-     ''
-@@ -44,14 +48,6 @@ rustPlatform.buildRustPackage rec {
- 
-   checkType = "debug";
- 
--  postBuild = ''
--    ${rust.envVars.setEnv} cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    ${rust.envVars.setEnv} cargo cbuild -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-    runHook postBuild
 -  '';
 -
--  postInstall = ''
--    ${rust.envVars.setEnv} cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-  installPhase = ''
+-    runHook preInstall
+-    ${rust.envVars.setEnv} cargo cinstall -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-    runHook postInstall
 -  '';
 -
-   passthru = {
-     tests.version = testers.testVersion { package = rav1e; };
-     updateScript = nix-update-script { };
-@@ -70,5 +66,6 @@ rustPlatform.buildRustPackage rec {
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ getchoo ];
-     mainProgram = "rav1e";
-+    pkgConfigModules = [ "rav1e" ];
+-  checkPhase = ''
+-    runHook preCheck
+-    ${rust.envVars.setEnv} cargo ctest -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-    runHook postCheck
+-  '';
+-
+   passthru.tests = {
+     curl = curl.override {
+       opensslSupport = false;
+       rustlsSupport = true;
+       rustls-ffi = finalAttrs.finalPackage;
+     };
+-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
    };
- }
+ 
+   meta = with lib; {

@@ -1,15 +1,15 @@
-From: "loicreynier" <loicreynier@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] foxmarks: 2.1.0 -> 2.1.1
-Date: Sun, 16 Mar 2025 21:14:26 +0000
-Message-ID: <390473.c2727649780@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 21:14:34 +0000
+Message-ID: <390473.merged.1742159674@nixpkgs.nixlore.dev>
 In-Reply-To: <390473@nixpkgs.nixlore.dev>
 References: <390473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390473#issuecomment-2727649780
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390473
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b5bfcc83904ddff9f6b794ab295c50bd2f779697.

@@ -1,70 +1,76 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] libdovi: build with buildCAPIOnly
-Date: Sun, 16 Mar 2025 23:26:18 +0000
-Message-ID: <390528.patch.c5c927c8c3f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] libimagequant: build with buildCAPIOnly
+Date: Sun, 16 Mar 2025 23:26:19 +0000
+Message-ID: <390528.patch.09b345227471@nixpkgs.nixlore.dev>
 In-Reply-To: <390528@nixpkgs.nixlore.dev>
 References: <390528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390528/commits/c5c927c8c3f0f8f9238cfeb925cedb1a1fd69030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390528/commits/09b345227471194f3dbbc231f930beccf234ec80
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libdovi/package.nix | 26 +++-----------------------
+ pkgs/by-name/li/libimagequant/package.nix | 26 +++--------------------
  1 file changed, 3 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdovi/package.nix b/pkgs/by-name/li/libdovi/package.nix
-index 055c90f7d9c4..cd7f0cda8209 100644
---- a/pkgs/by-name/li/libdovi/package.nix
-+++ b/pkgs/by-name/li/libdovi/package.nix
-@@ -2,9 +2,6 @@
-   lib,
-   rustPlatform,
-   fetchCrate,
--  cargo-c,
--  rust,
--  stdenv,
+diff --git a/pkgs/by-name/li/libimagequant/package.nix b/pkgs/by-name/li/libimagequant/package.nix
+index d340ed1008d5..69197b4c8c86 100644
+--- a/pkgs/by-name/li/libimagequant/package.nix
++++ b/pkgs/by-name/li/libimagequant/package.nix
+@@ -1,15 +1,10 @@
+ { lib
+-, stdenv
+ , fetchFromGitHub
+-, rust
+ , rustPlatform
+-, cargo-c
+ , python3
+ 
+ # tests
+-, testers
+ , vips
+-, libimagequant
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -19,34 +16,17 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoLock.lockFile = ./Cargo.lock;
- 
-+  buildCAPIOnly = true;
-+
-   postPatch = ''
+@@ -32,28 +27,12 @@ rustPlatform.buildRustPackage rec {
      ln -s ${./Cargo.lock} Cargo.lock
    '';
  
 -  nativeBuildInputs = [ cargo-c ];
 -
--  buildPhase = ''
--    runHook preBuild
--    ${rust.envVars.setEnv} cargo cbuild -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--    runHook postBuild
+-  postBuild = ''
+-    pushd imagequant-sys
+-    ${rust.envVars.setEnv} cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-    popd
 -  '';
 -
--  installPhase = ''
--    runHook preInstall
--    ${rust.envVars.setEnv} cargo cinstall -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--    runHook postInstall
+-  postInstall = ''
+-    pushd imagequant-sys
+-    ${rust.envVars.setEnv} cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-    popd
 -  '';
++  buildCAPIOnly = true;
++  cargoCFlags = [ "--package=imagequant-sys" ];
+ 
+   passthru.tests = {
+     inherit vips;
+     inherit (python3.pkgs) pillow;
 -
--  checkPhase = ''
--    runHook preCheck
--    ${rust.envVars.setEnv} cargo ctest -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--    runHook postCheck
--  '';
--
+-    pkg-config = testers.hasPkgConfigModules {
+-      package = libimagequant;
+-      moduleNames = [ "imagequant" ];
+-    };
+   };
+ 
    meta = with lib; {
-     description = "C library for Dolby Vision metadata parsing and writing";
-     homepage = "https://crates.io/crates/dolby_vision";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kranzes ];
-+    pkgConfigModules = [ "dovi" ];
+@@ -63,5 +42,6 @@ rustPlatform.buildRustPackage rec {
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ ma9e ];
++    pkgConfigModules = [ "imagequant" ];
    };
  }

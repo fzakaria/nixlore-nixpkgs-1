@@ -1,70 +1,55 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/72] postgresqlPackages.pg_repack: modernize
-Date: Sun, 16 Mar 2025 20:38:29 +0000
-Message-ID: <390487.patch.494501473064@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/72] postgresqlPackages.pg_roaringbitmap: modernize
+Date: Sun, 16 Mar 2025 20:38:30 +0000
+Message-ID: <390487.patch.0861a93e92e9@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/494501473064537488e9391b3df03b4a8769d110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/0861a93e92e9c4f2c54cbdcbb234a4e046a9fbb1
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pg_repack.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_repack.nix b/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-index 388a82cb29cb..8368b2ffd672 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix b/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
+index eeade122d1e1..8ffe3ed2c13d 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
+@@ -1,10 +1,10 @@
  {
 -  lib,
 -  stdenv,
 +  buildPostgresqlExtension,
    fetchFromGitHub,
-+  gitUpdater,
 +  lib,
    postgresql,
-   postgresqlTestExtension,
-+  stdenv,
-   testers,
+   postgresqlTestHook,
 -  buildPostgresqlExtension,
--  gitUpdater,
++  stdenv,
  }:
  
  buildPostgresqlExtension (finalAttrs: {
-@@ -18,8 +18,8 @@ buildPostgresqlExtension (finalAttrs: {
+@@ -14,15 +14,15 @@ buildPostgresqlExtension (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "reorg";
-     repo = "pg_repack";
--    rev = "ver_${finalAttrs.version}";
--    sha256 = "sha256-wfjiLkx+S3zVrAynisX1GdazueVJ3EOwQEPcgUQt7eA=";
-+    tag = "ver_${finalAttrs.version}";
-+    hash = "sha256-wfjiLkx+S3zVrAynisX1GdazueVJ3EOwQEPcgUQt7eA=";
-   };
- 
-   passthru.updateScript = gitUpdater {
-@@ -36,7 +36,7 @@ buildPostgresqlExtension (finalAttrs: {
-     };
+     owner = "ChenHuajun";
+     repo = "pg_roaringbitmap";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-E6vqawnsRsAIajGDgJcTUWV1H8GFFboTjhmVfemUGbs=";
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Reorganize tables in PostgreSQL databases with minimal locks";
-     longDescription = ''
-       pg_repack is a PostgreSQL extension which lets you remove bloat from tables and indexes, and optionally restore
-@@ -45,8 +45,8 @@ buildPostgresqlExtension (finalAttrs: {
-       with performance comparable to using CLUSTER directly.
-     '';
-     homepage = "https://github.com/reorg/pg_repack";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ danbst ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ danbst ];
+     description = "RoaringBitmap extension for PostgreSQL";
+     homepage = "https://github.com/ChenHuajun/pg_roaringbitmap";
+     changelog = "https://github.com/ChenHuajun/pg_roaringbitmap/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     maintainers = [ ];
      inherit (postgresql.meta) platforms;
-     mainProgram = "pg_repack";
    };

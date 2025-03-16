@@ -1,47 +1,100 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "merrkry" <merrkry@tsubasa.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tsukimi: 0.19.3 -> 0.19.4
-Date: Sun, 16 Mar 2025 11:17:03 +0000
-Message-ID: <390361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsukimi: 0.19.3 -> 0.19.4
+Date: Sun, 16 Mar 2025 11:17:04 +0000
+Message-ID: <390361.patch.d2b48c21e575@nixpkgs.nixlore.dev>
+In-Reply-To: <390361@nixpkgs.nixlore.dev>
+References: <390361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390361/commits/d2b48c21e575fa93711832206b3bb300b98435fa
 X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A minor update, but upstream has switched to meson build system so that we can get rid of all patches for hardcoded paths.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ts/tsukimi/package.nix | 44 ++++++++++++++---------------
+ 1 file changed, 21 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390361
-base-commit: 1a7532af0cf3c8e5f5ef0657658bb03c9231b0a4
+diff --git a/pkgs/by-name/ts/tsukimi/package.nix b/pkgs/by-name/ts/tsukimi/package.nix
+index 633a790ed00f..09cb809c7fc4 100644
+--- a/pkgs/by-name/ts/tsukimi/package.nix
++++ b/pkgs/by-name/ts/tsukimi/package.nix
+@@ -11,25 +11,39 @@
+   libepoxy,
+   wrapGAppsHook4,
+   nix-update-script,
++  stdenv,
++  meson,
++  ninja,
++  rustc,
++  cargo,
++  dbus,
++  desktop-file-utils,
+ }:
+-rustPlatform.buildRustPackage rec {
++stdenv.mkDerivation rec {
+   pname = "tsukimi";
+-  version = "0.19.3";
++  version = "0.19.4";
+ 
+   src = fetchFromGitHub {
+     owner = "tsukinaha";
+     repo = "tsukimi";
+     tag = "v${version}";
+-    hash = "sha256-MNPg3qg9wRRWKofH4NSRIa76+nA3IFoMfOt6s5+4y8A=";
+-    fetchSubmodules = true;
++    hash = "sha256-7Us+mz0FHetka4uVDCWkAGyGMZRhQDotRsySljYZgCo=";
+   };
+ 
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-mS5qKEm3oCHiFP5i/XHnIOBmXzvlgfE2i/f0lLl4TN4=";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    hash = "sha256-JaBFL7XHVjf4NP41n9qtb5oQyaP1bYQETPYMCR9XEvQ=";
++  };
+ 
+   nativeBuildInputs = [
+     pkg-config
+     wrapGAppsHook4
++    meson
++    ninja
++    rustPlatform.cargoSetupHook
++    rustc
++    cargo
++    desktop-file-utils
+   ];
+ 
+   buildInputs =
+@@ -39,6 +53,7 @@ rustPlatform.buildRustPackage rec {
+       libadwaita
+       openssl
+       libepoxy
++      dbus
+     ]
+     ++ (with gst_all_1; [
+       gstreamer
+@@ -51,23 +66,6 @@ rustPlatform.buildRustPackage rec {
+ 
+   doCheck = false; # tests require networking
+ 
+-  postPatch = ''
+-    substituteInPlace build.rs \
+-      --replace-fail 'i18n/locale' "$out/share/locale"
+-
+-    substituteInPlace src/lib.rs \
+-      --replace-fail '/usr/share/locale' "$out/share/locale"
+-  '';
+-
+-  postInstall = ''
+-    install -Dm644 resources/moe.tsuna.tsukimi.gschema.xml -t $out/share/glib-2.0/schemas
+-    glib-compile-schemas $out/share/glib-2.0/schemas
+-
+-    install -Dm644 resources/icons/tsukimi.png -t $out/share/pixmaps
+-
+-    install -Dm644 resources/moe.tsuna.tsukimi.desktop.in $out/share/applications/moe.tsuna.tsukimi.desktop
+-  '';
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {

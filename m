@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 3.0.0 -> 3.0.1
-Date: Sun, 16 Mar 2025 23:15:08 +0000
-Message-ID: <389603.merged.1742166908@nixpkgs.nixlore.dev>
-In-Reply-To: <389603@nixpkgs.nixlore.dev>
-References: <389603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.20 -> 3.15.24
+Date: Sun, 16 Mar 2025 23:32:15 +0000
+Message-ID: <389780.c2727714858@nixpkgs.nixlore.dev>
+In-Reply-To: <389780@nixpkgs.nixlore.dev>
+References: <389780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389603
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389780#issuecomment-2727714858
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab5ff45c62cf279cb9a52099c197cd060f7e13f6.
+@NixOS/nixpkgs-merge-bot merge

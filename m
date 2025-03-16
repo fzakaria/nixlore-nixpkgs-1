@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
-Date: Sun, 16 Mar 2025 12:00:07 +0000
-Message-ID: <390310.r2688625994@nixpkgs.nixlore.dev>
-In-Reply-To: <390310@nixpkgs.nixlore.dev>
-References: <390310@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pylzma
+Date: Sun, 16 Mar 2025 12:15:19 +0000
+Message-ID: <390218.c2727364295@nixpkgs.nixlore.dev>
+In-Reply-To: <390218@nixpkgs.nixlore.dev>
+References: <390218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310#pullrequestreview-2688625994
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390218#issuecomment-2727364295
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Strange. 
+
+Works on stable and is a dependency of some frequently used mobile flashing software such as edl, which also works on stable.

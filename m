@@ -1,110 +1,45 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keen4: modernize
-Date: Sun, 16 Mar 2025 17:26:11 +0000
-Message-ID: <390436.patch.117b2045e85d@nixpkgs.nixlore.dev>
-In-Reply-To: <390436@nixpkgs.nixlore.dev>
-References: <390436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerc: use finalAttrs pattern
+Date: Sun, 16 Mar 2025 17:26:36 +0000
+Message-ID: <390437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390436/commits/117b2045e85dd7d01ec706e6dfbea127a54fa0de
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390437
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It all starts with fixing the broken download URL and then simplifies
-from there. The file is short and old enough to basically just rewrite
-it once.
----
- pkgs/by-name/ke/keen4/package.nix | 69 +++++++++++++------------------
- 1 file changed, 28 insertions(+), 41 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ke/keen4/package.nix b/pkgs/by-name/ke/keen4/package.nix
-index 05a7ff5c3365..0a6f9813d016 100644
---- a/pkgs/by-name/ke/keen4/package.nix
-+++ b/pkgs/by-name/ke/keen4/package.nix
-@@ -1,56 +1,43 @@
- {
--  lib,
--  stdenv,
--  fetchurl,
-   dosbox,
--  unzip,
-+  fetchzip,
-+  lib,
-+  writeShellApplication,
- }:
- 
--stdenv.mkDerivation {
--  name = "keen4";
--
--  src = fetchurl {
--    url = "http://tarballs.nixos.org/keen4.zip";
--    sha256 = "12rnc9ksl7v6l8wsxvr26ylkafzq80dbsa7yafzw9pqc8pafkhx1";
-+let
-+  zip = fetchzip {
-+    name = "keen4.zip";
-+    url = "https://archive.org/download/msdos_Commander_Keen_4_-_Secret_of_the_Oracle_1991/Commander_Keen_4_-_Secret_of_the_Oracle_1991.zip";
-+    hash = "sha256-vVfBQArNH1JPUxM5suMe8NK54a+NAMnDhLKxVUOzUgA=";
-   };
-+in
-+writeShellApplication {
-+  name = "keen4";
- 
--  nativeBuildInputs = [ unzip ];
--
--  installPhase = ''
--    mkdir -p $out/share/keen4
--    mv * $out/share/keen4
--
--    mkdir -p $out/bin
--    cat > $out/bin/keen4 <<EOF
--    #! $SHELL -e
--    if test -z "\$HOME"; then
--        echo "HOME directory not set"
--        exit 1
--    fi
--
--    # Game wants to write in the current directory, but of course we can't
--    # let it write in the Nix store.  So create symlinks to the game files
--    # in ~/.keen4 and execute game from there.
--    mkdir -p \$HOME/.keen4
--    cd \$HOME/.keen4
--
--    ln -sf $out/share/keen4/* .
-+  runtimeInputs = [ dosbox ];
- 
--    ${dosbox}/bin/dosbox ./KEEN4E.EXE -fullscreen -exit || true
-+  # Game wants to write in the current directory, but of course we can't
-+  # let it write in the Nix store.  So create symlinks to the game files
-+  # in ~/.keen4 and execute game from there.
-+  text = ''
-+    mkdir -p "''${HOME:-.}/.keen4"
-+    cd "''${HOME:-.}/.keen4"
-+    # avoid linking CONFIG.CK4, which must be writable
-+    ln -sft . ${zip}/{AUDIO.CK4,EGAGRAPH.CK4,GAMEMAPS.CK4,KEEN4E.EXE}
-+    trap 'find . -type l -delete' EXIT
- 
--    # Cleanup the symlinks.
--    for i in *; do
--        if test -L "\$i"; then
--            rm "\$i"
--        fi
--    done
--    EOF
--    chmod +x $out/bin/keen4
-+    dosbox ./KEEN4E.EXE -fullscreen -exit
-   '';
- 
-   meta = {
-     description = "Commander Keen Episode 4: Secret of the Oracle";
--    license = lib.licenses.unfree;
-+    homepage = "https://web.archive.org/web/20141013080934/http://www.3drealms.com/keen4/index.html";
-+    downloadPage = "https://archive.org/details/msdos_Commander_Keen_4_-_Secret_of_the_Oracle_1991";
-+    license = lib.licenses.unfreeRedistributable;
-+    platforms = dosbox.meta.platforms;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ]; # emulated by dosbox, so "bytecode" in a way
-     maintainers = with lib.maintainers; [ wolfgangwalther ];
-+    mainProgram = "keen4";
-   };
- }
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390437
+base-commit: 3567ac7304c30923b009f9332be0b7cec03322a1

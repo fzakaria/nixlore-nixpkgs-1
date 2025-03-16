@@ -1,115 +1,137 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_01/15]_orc:_0.4.40_=E2=86=92_0.4.41?=
-Date: Sun, 16 Mar 2025 01:21:13 +0000
-Message-ID: <390268.patch.0daf8082d48e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/15]_gst=5Fall=5F1.gstreamer:_1.24.10_=E2=86=92_1.26.0?=
+Date: Sun, 16 Mar 2025 01:21:14 +0000
+Message-ID: <390268.patch.361dfd3fbaed@nixpkgs.nixlore.dev>
 In-Reply-To: <390268@nixpkgs.nixlore.dev>
 References: <390268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390268/commits/0daf8082d48e66edee5448fbb628998f917e1ed7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390268/commits/361dfd3fbaed47ca961d49ae639242cfcc71ecb2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/gstreamer/orc/-/compare/0.4.40...0.4.41
-
-Also perform some cleanups:
-
-- Dereference `docbook_xsl` alias with `docbook-xsl-nons`.
-- Use `finalAttrs` pattern.
-- Use `mesonEnable` instead of conditional flags.
-- Avoid inheriting from `lib` just for one use each.
-- Move `outputs` under `name` and `postPatch` to imperative section.
-- Update changelog link to current Git frontend.
+- Update https://gstreamer.freedesktop.org/releases/1.26/
+- Format expression
+- Use `finalAttrs` pattern
+- Add `updateScript`
 ---
- pkgs/by-name/or/orc/package.nix | 39 ++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 20 deletions(-)
+ .../libraries/gstreamer/core/default.nix      | 86 ++++++++++---------
+ 1 file changed, 47 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/by-name/or/orc/package.nix b/pkgs/by-name/or/orc/package.nix
-index 7cc98b93f7ee..d88ff17b0312 100644
---- a/pkgs/by-name/or/orc/package.nix
-+++ b/pkgs/by-name/or/orc/package.nix
-@@ -5,7 +5,7 @@
-   meson,
-   ninja,
-   file,
--  docbook_xsl,
-+  docbook-xsl-nons,
-   gtk-doc ? null,
-   buildDevDoc ? gtk-doc != null,
- 
-@@ -14,18 +14,21 @@
-   gst_all_1,
-   qt6,
-   vips,
--
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 7cedd95ad451..3077d05725e0 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -1,35 +1,40 @@
+-{ stdenv
+-, fetchurl
+-, meson
+-, ninja
+-, pkg-config
+-, gettext
+-, bison
+-, flex
+-, python3
+-, glib
+-, makeWrapper
+-, libcap
+-, elfutils # for libdw
+-, bash-completion
+-, lib
+-, Cocoa
+-, CoreServices
+-, xpc
+-, testers
+-, rustc
+-, withRust ?
+-    lib.any (lib.meta.platformMatch stdenv.hostPlatform) rustc.targetPlatforms &&
+-    lib.all (p: !lib.meta.platformMatch stdenv.hostPlatform p) rustc.badTargetPlatforms
+-, gobject-introspection
+-, buildPackages
+-, withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
+-, libunwind
+-, withLibunwind ?
+-  lib.meta.availableOn stdenv.hostPlatform libunwind &&
+-    lib.elem "libunwind" libunwind.meta.pkgConfigModules or []
+-# Checks meson.is_cross_build(), so even canExecute isn't enough.
+-, enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
++{
++  stdenv,
++  fetchurl,
++  meson,
++  ninja,
++  pkg-config,
++  gettext,
++  bison,
++  flex,
++  python3,
++  glib,
++  makeWrapper,
++  libcap,
++  elfutils, # for libdw
++  bash-completion,
++  lib,
++  Cocoa,
++  CoreServices,
++  xpc,
++  testers,
++  rustc,
++  withRust ?
++    lib.any (lib.meta.platformMatch stdenv.hostPlatform) rustc.targetPlatforms
++    && lib.all (p: !lib.meta.platformMatch stdenv.hostPlatform p) rustc.badTargetPlatforms,
++  gobject-introspection,
++  buildPackages,
++  withIntrospection ?
++    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
++    && stdenv.hostPlatform.emulatorAvailable buildPackages,
++  libunwind,
++  withLibunwind ?
++    lib.meta.availableOn stdenv.hostPlatform libunwind
++    && lib.elem "libunwind" libunwind.meta.pkgConfigModules or [ ],
++  # Checks meson.is_cross_build(), so even canExecute isn't enough.
++  enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
++  hotdoc,
++  directoryListingUpdater,
  }:
--let
--  inherit (lib) optional optionals;
--in
--stdenv.mkDerivation rec {
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "orc";
--  version = "0.4.40";
-+  version = "0.4.41";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ] ++ lib.optional buildDevDoc "devdoc";
-+  outputBin = "dev"; # compilation tools
  
-   src = fetchurl {
--    url = "https://gstreamer.freedesktop.org/src/orc/${pname}-${version}.tar.xz";
--    hash = "sha256-P8K+5437fEH9lgUGH8aRONt98Afq4vZpofVui6zvdKs=";
-+    url = "https://gstreamer.freedesktop.org/src/orc/orc-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-yxv9T2VSic05vARkLVl76d5UJ2I/CGHB/BnAjZhGf6I=";
+ let
+@@ -37,7 +42,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gstreamer";
+-  version = "1.24.10";
++  version = "1.26.0";
+ 
+   outputs = [
+     "bin"
+@@ -47,11 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   separateDebugInfo = true;
+ 
+-  src = let
+-    inherit (finalAttrs) pname version;
+-  in fetchurl {
+-    url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-n8RbGjMuj4EvCelcKBzXWWn20WgtBiqBXbDnvAR1GP0=";
++  src = fetchurl {
++    url = "https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Gy7kAoAQwlt3bv+nw5bH4+GGG2C5QX5Bb0kUq83/J58=";
    };
  
-   postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
-@@ -33,23 +36,19 @@ stdenv.mkDerivation rec {
-     sed -i '/memcpy_speed/d' testsuite/meson.build
-   '';
+   depsBuildBuild = [
+@@ -131,7 +134,12 @@ stdenv.mkDerivation (finalAttrs: {
  
--  outputs = [
--    "out"
--    "dev"
--  ] ++ optional buildDevDoc "devdoc";
--  outputBin = "dev"; # compilation tools
--
--  mesonFlags = optionals (!buildDevDoc) [ "-Dgtk_doc=disabled" ];
-+  mesonFlags = [
-+    (lib.mesonEnable "gtk_doc" buildDevDoc)
-+  ];
+   setupHook = ./setup-hook.sh;
  
-   nativeBuildInputs =
-     [
-       meson
-       ninja
-     ]
--    ++ optionals buildDevDoc [
-+    ++ lib.optionals buildDevDoc [
-       gtk-doc
-       file
--      docbook_xsl
-+      docbook-xsl-nons
-     ];
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru = {
++    tests = {
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    };
++    updateScript = directoryListingUpdater { };
++  };
  
-   # https://gitlab.freedesktop.org/gstreamer/orc/-/issues/41
-@@ -70,7 +69,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
-     description = "Oil Runtime Compiler";
-     homepage = "https://gstreamer.freedesktop.org/projects/orc.html";
--    changelog = "https://cgit.freedesktop.org/gstreamer/orc/plain/RELEASE?h=${version}";
-+    changelog = "https://gitlab.freedesktop.org/gstreamer/orc/-/blob/${finalAttrs.version}/RELEASE";
-     # The source code implementing the Marsenne Twister algorithm is licensed
-     # under the 3-clause BSD license. The rest is 2-clause BSD license.
-     license = with licenses; [
-@@ -80,4 +79,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = [ ];
-   };
--}
-+})
+     description = "Open source multimedia framework";

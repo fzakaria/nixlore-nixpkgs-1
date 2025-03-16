@@ -1,47 +1,37 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruff: reenable tests for red-knot on darwin
-Date: Sun, 16 Mar 2025 15:16:46 +0000
-Message-ID: <390409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruff: reenable tests for red-knot
+Date: Sun, 16 Mar 2025 15:16:47 +0000
+Message-ID: <390409.patch.59c2d00d85d1@nixpkgs.nixlore.dev>
+In-Reply-To: <390409@nixpkgs.nixlore.dev>
+References: <390409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390409/commits/59c2d00d85d1af7d29eda98cca750b3ea8695ac7
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reenable crate tests that were previously crashing on darwin, but now seem not to.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ru/ruff/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390409
-base-commit: ce4f3d5aa4102674192bfd1717a0a3a36d02b889
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 9df3c113abde..38f2449cb7da 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -55,14 +55,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # This causes errors like "error: linker `cc` not found" on static builds
+   doCheck = !stdenv.hostPlatform.isStatic;
+ 
+-  # Failing on darwin for an unclear reason, but probably due to sandbox.
+-  # According to the maintainers, those tests are from an experimental crate that isn't actually
+-  # used by ruff currently and can thus be safely skipped.
+-  cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "--workspace"
+-    "--exclude=red_knot"
+-  ];
+-
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];

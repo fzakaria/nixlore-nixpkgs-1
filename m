@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-devedition-unwrapped: 137.0b2 -> 137.0b6;firefox-beta-unwrapped: 137.0b2 -> 137.0b6
-Date: Sun, 16 Mar 2025 00:15:35 +0000
-Message-ID: <389973.c2727078371@nixpkgs.nixlore.dev>
-In-Reply-To: <389973@nixpkgs.nixlore.dev>
-References: <389973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
+Date: Sun, 16 Mar 2025 00:17:56 +0000
+Message-ID: <389779.c2727079371@nixpkgs.nixlore.dev>
+In-Reply-To: <389779@nixpkgs.nixlore.dev>
+References: <389779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389973#issuecomment-2727078371
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#issuecomment-2727079371
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-389973-to-release-24.11 origin/release-24.11
-cd .worktree/backport-389973-to-release-24.11
-git switch --create backport-389973-to-release-24.11
-git cherry-pick -x 8af483f0309206f47d05480e8af97650eacc27b1 ac60ea15b364fdec27d76d209b9a04443b793191
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389779`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.manimgl
+- python312Packages.manimgl.dist
+- python313Packages.manimgl
+- python313Packages.manimgl.dist

@@ -1,15 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-siphash: add meta.platform
-Date: Sun, 16 Mar 2025 15:22:43 +0000
-Message-ID: <390259.merged.1742138563@nixpkgs.nixlore.dev>
-In-Reply-To: <390259@nixpkgs.nixlore.dev>
-References: <390259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stash: fix build, pin go
+Date: Sun, 16 Mar 2025 15:23:03 +0000
+Message-ID: <390350.r2688725275@nixpkgs.nixlore.dev>
+In-Reply-To: <390350@nixpkgs.nixlore.dev>
+References: <390350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390259
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390350#pullrequestreview-2688725275
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63376a84830702a70f5c5050409ae0c186fdc5ba.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390350`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stash
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

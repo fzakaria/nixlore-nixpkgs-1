@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: 20.18.3 -> 20.19.0
-Date: Sun, 16 Mar 2025 18:27:50 +0000
-Message-ID: <389518.merged.1742149670@nixpkgs.nixlore.dev>
-In-Reply-To: <389518@nixpkgs.nixlore.dev>
-References: <389518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lkl: 2022-08-08 -> 2025-03-20 (+ by-name move and maintainer update)
+Date: Sun, 16 Mar 2025 18:50:15 +0000
+Message-ID: <389211.c2727590540@nixpkgs.nixlore.dev>
+In-Reply-To: <389211@nixpkgs.nixlore.dev>
+References: <389211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389518
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389211#issuecomment-2727590540
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as def6d118127bd0f1d6edc2be70c6d966018e3bcf.
+~~Picked a (self-authored) patch from upstream to fix an ABI mismatch that is relevant on i686. It does not pass CI on upstream as-is (as it does not work on Ubuntu) and won't get merged there in the current state, but it seems to work just fine for us. Is this something that nixpkgs allows from a policy standpoint?~~

@@ -1,33 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aerosandbox: 4.2.6 -> 4.2.8
-Date: Sun, 16 Mar 2025 22:54:43 +0000
-Message-ID: <384959.c2727696203@nixpkgs.nixlore.dev>
-In-Reply-To: <384959@nixpkgs.nixlore.dev>
-References: <384959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux/common-config: Adjust some options unavailable on i686
+Date: Sun, 16 Mar 2025 23:29:23 +0000
+Message-ID: <384588.rc1997765970@nixpkgs.nixlore.dev>
+In-Reply-To: <384588.rc1990407583@nixpkgs.nixlore.dev>
+References: <384588@nixpkgs.nixlore.dev> <384588.rc1990407583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384959#issuecomment-2727696203
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384588#discussion_r1997765970
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -43,14 +43,22 @@ let
+> [...]
+> +      || stdenv.hostPlatform.isAarch64
+> +      || (stdenv.hostPlatform.isRiscV64 && !stdenv.cc.isGNU)
+> +    )
+> +  );
+>  
+>    # Currently only enabling Rust by default on kernel 6.12+,
+>    # which actually has features that use Rust that we want.
+>    defaultRust = lib.versionAtLeast version "6.12" && rustAvailable;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384959`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.aerosandbox
-- python312Packages.aerosandbox.dist
-- python312Packages.neuralfoil
-- python312Packages.neuralfoil.dist
-- python313Packages.aerosandbox
-- python313Packages.aerosandbox.dist
-- python313Packages.neuralfoil
-- python313Packages.neuralfoil.dist
+Thought about this while trying to implement it, wouldn't it make sense to have the "force Rust" flag affect the version check (i.e. `kernelSupportsRust`) instead of the `rustAvailable` flag? We are admittedly very lax with the exact version steps, so it would be more beneficial to the user to override that decision rather than "you don't have `rustc` installed".

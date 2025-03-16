@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rusty-psn: 0.5.6 -> 0.5.7
-Date: Sun, 16 Mar 2025 02:30:07 +0000
-Message-ID: <390281.patch.54985dde286f@nixpkgs.nixlore.dev>
-In-Reply-To: <390281@nixpkgs.nixlore.dev>
-References: <390281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dioxionary: init at 1.1.4
+Date: Sun, 16 Mar 2025 02:37:23 +0000
+Message-ID: <390260.rc1997464808@nixpkgs.nixlore.dev>
+In-Reply-To: <390260.rc1997456850@nixpkgs.nixlore.dev>
+References: <390260@nixpkgs.nixlore.dev> <390260.rc1997456850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390281/commits/54985dde286fc1db561a6a790d294f3624e8ddb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390260#discussion_r1997464808
+X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rusty-psn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/di/dioxionary/package.nix b/pkgs/by-name/di/dioxionary/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    installShellCompletion --cmd dioxionary \
+> +      --bash <($out/bin/dioxionary completion bash) \
+> +      --zsh <($out/bin/dioxionary completion zsh) \
+> +      --fish <($out/bin/dioxionary completion fish)
+> +  '';
+> +
+> +  doCheck = false;
+> +
 
-diff --git a/pkgs/by-name/ru/rusty-psn/package.nix b/pkgs/by-name/ru/rusty-psn/package.nix
-index d8d28ce6848b..8dffbc41719c 100644
---- a/pkgs/by-name/ru/rusty-psn/package.nix
-+++ b/pkgs/by-name/ru/rusty-psn/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rusty-psn";
--  version = "0.5.6";
-+  version = "0.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "RainbowCookie32";
-     repo = "rusty-psn";
-     tag = "v${version}";
--    hash = "sha256-Nx73PkHmhGQo6arr5a878htKd2DXuz2q95++ute0oPg=";
-+    hash = "sha256-ldGbEsKK2l7d3V7pWtDij0tS2fPrNhvxdIw8N8GvqaY=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-cMrN7EkRPsb+NLUgXP9K9bw1kL1j/3Qpp9iwM4B+AWo=";
-+  cargoHash = "sha256-fOG01cTwbBddSKCC7YObcbxYRIs548HtPnIYF7lvKwg=";
- 
-   # Tests require network access
-   doCheck = false;
+Yes, I'll check in with upstream about this.

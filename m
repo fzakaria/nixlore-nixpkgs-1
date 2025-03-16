@@ -1,45 +1,62 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "ferres" <justferres@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.yandex-station: init at 3.18.3
-Date: Sun, 16 Mar 2025 19:26:17 +0000
-Message-ID: <390463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.yandex-station: init at 3.18.3
+Date: Sun, 16 Mar 2025 19:26:18 +0000
+Message-ID: <390463.patch.9d47249c616e@nixpkgs.nixlore.dev>
+In-Reply-To: <390463@nixpkgs.nixlore.dev>
+References: <390463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390463/commits/9d47249c616ed936a992b971a87e72026b9ecc97
 X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../yandex-station/package.nix                | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390463
-base-commit: 3c16ed02daaa8778fa9041b98bcc693eb437ef26
+diff --git a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+new file mode 100644
+index 000000000000..d825491b6605
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  zeroconf,
++  pytestCheckHook,
++  home-assistant,
++
++}:
++buildHomeAssistantComponent rec {
++  owner = "AlexxIT";
++  domain = "yandex_station";
++  version = "3.18.3";
++
++  src = fetchFromGitHub {
++    owner = "AlexxIT";
++    repo = "YandexStation";
++    tag = "v${version}";
++    hash = "sha256-l8DsL8g6K8/SjCIk7rjfQSk4iRsKBoGgzJpy7UhxQ7o=";
++  };
++
++  dependencies = [
++    zeroconf
++  ];
++
++  nativeCheckInputs = [
++    home-assistant
++    pytestCheckHook
++  ] ++ (home-assistant.getPackages "stream" home-assistant.python.pkgs);
++
++  meta = {
++    description = "Controlling Yandex.Station and other smart home devices with Alice from Home Assistant";
++    homepage = "https://github.com/AlexxIT/YandexStation";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ferrine ];
++  };
++}

@@ -1,17 +1,19 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.0 -> 2.3.1
-Date: Sun, 16 Mar 2025 17:46:23 +0000
-Message-ID: <388821.c2727561839@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 18:15:35 +0000
+Message-ID: <388821.c2727575216@nixpkgs.nixlore.dev>
 In-Reply-To: <388821@nixpkgs.nixlore.dev>
 References: <388821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388821#issuecomment-2727561839
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388821#issuecomment-2727575216
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a strong opinion on what is causing the service to report an error, but https://github.com/openzfs/zfs/issues/17153#issuecomment-2727182410 implies there's a kernel/userland mismatch, and there's a note on the zfs section of the nixos wiki about issues with kernel compatibility.
+We accurately reflect the upstream kernel compatibility into our zfs packages and by default refuse to eval a config which tries to apply an invalid configuration. The NixOS user in that thread explicitly notes that without a reboot there will be a mismatch between the loaded module and userland. If this is still occurring after a reboot then it would be helpful to know. 
 
-I'm concerned that the latter note is required — I'd have expected zfs releases to be blocked on kernel compatibility.
+At this point though, I see no reason to downgrade, which would also have the downside of breaking compatibility with 6.13.
+
+For further discussion I’d kindly ask to move to a new issue.

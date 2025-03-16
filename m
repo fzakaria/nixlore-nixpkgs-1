@@ -1,64 +1,37 @@
 From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] spirv-tools: 1.4.304.0 -> 1.4.309.0
-Date: Sun, 16 Mar 2025 12:37:32 +0000
-Message-ID: <390376.patch.ea699c488dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] spirv-llvm-translator: update version for llvm 14
+Date: Sun, 16 Mar 2025 12:37:33 +0000
+Message-ID: <390376.patch.ad024fb18a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <390376@nixpkgs.nixlore.dev>
 References: <390376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390376/commits/ea699c488dbe1852d476be8f9782432d19a4cd84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390376/commits/ad024fb18a7cb7fab1c774c5615e8c560a37b50b
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spirv-tools/package.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/by-name/sp/spirv-llvm-translator/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
-index 6ebbbb6cbb09..f1463ae0e3e5 100644
---- a/pkgs/by-name/sp/spirv-tools/package.nix
-+++ b/pkgs/by-name/sp/spirv-tools/package.nix
-@@ -5,17 +5,18 @@
-   cmake,
-   python3,
-   spirv-headers,
-+  nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-tools";
--  version = "1.4.304.0";
-+  version = "1.4.309.0";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
--    rev = "vulkan-sdk-${version}";
--    hash = "sha256-alJ4X7qbTzsRTqRFdpjdsj0wERVb17czui2muEaKNyI=";
-+    rev = "vulkan-sdk-${finalAttrs.version}";
-+    hash = "sha256-2Wv0dxVQ8NvuDRTcsXkH1GKmuA6lsIuwTl0j6kbTefo=";
-   };
- 
-   # The cmake options are sufficient for turning on static building, but not
-@@ -50,11 +51,16 @@ stdenv.mkDerivation rec {
-       --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "SPIR-V Tools project provides an API and commands for processing SPIR-V modules";
-     homepage = "https://github.com/KhronosGroup/SPIRV-Tools";
-     license = licenses.asl20;
-     platforms = with platforms; unix ++ windows;
--    maintainers = [ maintainers.ralith ];
-+    maintainers = with maintainers; [
-+      ralith
-+      ners
-+    ];
-   };
--}
-+})
+diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+index 47b9544ee475..99b3d2f4f59f 100644
+--- a/pkgs/by-name/sp/spirv-llvm-translator/package.nix
++++ b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+@@ -48,10 +48,10 @@ let
+         hash = "sha256-OsDohXRxovtEXaWiRGp8gJ0dXmoALyO+ZimeSO8aPVI=";
+       }
+     else if llvmMajor == "14" then
+-      {
+-        version = "14.0.0+unstable-2024-07-15";
+-        rev = "2823e7052b7999c10fff63bc8089e5aa205716f4";
+-        hash = "sha256-8/4B74hYge6WiH7PzRGEgE3W7f9IkQ4VMmfkWKYA/l4=";
++      rec {
++        version = "14.0.10";
++        rev = "v${version}";
++        hash = "sha256-OYbopU9iuwuppqmwdO5um7c7m0/fbYn2G4lkHvTxDvY=";
+       }
+     else if llvmMajor == "11" then
+       {

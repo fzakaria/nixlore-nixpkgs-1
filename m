@@ -1,15 +1,26 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeekstd: init at 0.2.2
-Date: Sun, 16 Mar 2025 18:17:31 +0000
-Message-ID: <387636.merged.1742149051@nixpkgs.nixlore.dev>
-In-Reply-To: <387636@nixpkgs.nixlore.dev>
-References: <387636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.16.0 -> 4.17.0
+Date: Sun, 16 Mar 2025 18:33:47 +0000
+Message-ID: <387963.c2727583339@nixpkgs.nixlore.dev>
+In-Reply-To: <387963@nixpkgs.nixlore.dev>
+References: <387963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387636
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387963#issuecomment-2727583339
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16c4ead8d7b3f5439fc34f172a20998e054826c9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387963`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnscontrol

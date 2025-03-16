@@ -1,30 +1,17 @@
 From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update factorio to 2.0.39 (stable) / 2.0.40 (experimental)
-Date: Sun, 16 Mar 2025 09:42:43 +0000
-Message-ID: <389365.c2727301451@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 10:02:09 +0000
+Message-ID: <389365.c2727308465@nixpkgs.nixlore.dev>
 In-Reply-To: <389365@nixpkgs.nixlore.dev>
 References: <389365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389365#issuecomment-2727301451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389365#issuecomment-2727308465
 X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I briefly tested space age and headless together, version 2.0.41. Works for me.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389365`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- factorio (factorio-experimental)
-- factorio-demo
-- factorio-demo-experimental
-- factorio-headless (factorio-headless-experimental)
-- factorio-space-age (factorio-space-age-experimental)
+I only checked basic game play, for a minute or so.

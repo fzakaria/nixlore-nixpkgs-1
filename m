@@ -1,90 +1,45 @@
-From: "VAWVAW" <VAWVAW@users.noreply.github.com>
+From: "royneary" <royneary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/borgbackup: combination of `dumpCommand` and `paths` impossible
-Date: Sun, 16 Mar 2025 21:43:32 +0000
-Message-ID: <390503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elmPackages.elm-open-api: init at 0.7.0
+Date: Sun, 16 Mar 2025 21:44:27 +0000
+Message-ID: <390504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390503
-X-GitHub-Login: VAWVAW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390504
+X-GitHub-Login: royneary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Inits ``elmPackages.elm-open-api`` (https://github.com/wolfadex/elm-open-api-cli) at version ``0.7.0``. Involves a regeneration of ``node-packages.nix`` as a result of running ``generate-node-packages.sh``.
 
-- Unstable (25.05)
+In addition,
 
-### Describe the bug
+- I ran ``nixfmt`` on ``node-packages.nix``.
+- I ran ``nixpkgs-review``. Building the packages ``elm-pages`` and ``elm-verify-examples`` failed. These seem to be known issues: https://github.com/NixOS/nixpkgs/pull/384774, https://github.com/NixOS/nixpkgs/pull/344866
 
-In normal borg it is possible to create an archive from both stdin input and additional paths. The module wrapper explicitly [denies this](https://github.com/NixOS/nixpkgs/blob/c80f6a7e10b39afcc1894e02ef785b1ad0b0d7e5/nixos/modules/services/backup/borgbackup.nix#L236).
+## Things done
 
-### Steps to reproduce
-
-Add the following to any nixos config
-```nix
-{
-  services.borgbackup.jobs."testjob" = {
-    repo = "something";
-    encryption.mode = "none";
-    paths = [ "/some/path" ];
-    dumpCommand = pkgs.writeShellScript "dumpCommand" "cat /etc/NIXOS";
-  };
-}
-```
-
-### Expected behaviour
-
-The module doesn't explicitly hinder borg functionality.
-
-### Additional context
-
-It is possible when using borg manualy.
-
-```sh
-cd $(mktemp -d)
-borg init -e none repo
-echo testdata > file1
-echo otherdata > file2
-
-cat file2 | borg create repo::archive - file1
-
-borg list repo::archive
-
-#rm -r $(pwd)
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.18, NixOS, 25.05 (Warbler), 25.05.20250313.6607cf7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - nixpkgs: `/nix/store/sznkl4iwqvxprlg05fx24xx8bd8j7y6l-source`
-
-
-
-### Notify maintainers
-
-@dotlambda @Scrumplex 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/390503
+GitHub: https://github.com/NixOS/nixpkgs/pull/390504
+base-commit: 178877d139906ea1092e6af6e4c5bc01417865aa

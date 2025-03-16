@@ -1,15 +1,69 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
-Date: Sun, 16 Mar 2025 17:11:37 +0000
-Message-ID: <390310.r2688749411@nixpkgs.nixlore.dev>
-In-Reply-To: <390310@nixpkgs.nixlore.dev>
-References: <390310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maple-mono: 6.4 -> 7.0
+Date: Sun, 16 Mar 2025 17:19:02 +0000
+Message-ID: <390400.c2727550049@nixpkgs.nixlore.dev>
+In-Reply-To: <390400@nixpkgs.nixlore.dev>
+References: <390400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310#pullrequestreview-2688749411
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#issuecomment-2727550049
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to build on both aarch64-linux and x86_64-linux. Set the platforms as marcin requested, and maybe wait for someone with a darwin machine to build this. Other than that, this seems about ready.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390400`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 44 packages built:
+
+- maple-mono
+- maple-mono-CN
+- maple-mono-CN-unhinted
+- maple-mono-NF
+- maple-mono-NF-CN
+- maple-mono-NF-CN-unhinted
+- maple-mono-NF-unhinted
+- maple-mono-NL-CN
+- maple-mono-NL-CN-unhinted
+- maple-mono-NL-NF
+- maple-mono-NL-NF-CN
+- maple-mono-NL-NF-CN-unhinted
+- maple-mono-NL-NF-unhinted
+- maple-mono-NL-OTF
+- maple-mono-NL-TTF
+- maple-mono-NL-TTF-AutoHint
+- maple-mono-NL-Variable
+- maple-mono-NL-Woff2
+- maple-mono-Normal-CN
+- maple-mono-Normal-CN-unhinted
+- maple-mono-Normal-NF
+- maple-mono-Normal-NF-CN
+- maple-mono-Normal-NF-CN-unhinted
+- maple-mono-Normal-NF-unhinted
+- maple-mono-Normal-OTF
+- maple-mono-Normal-TTF
+- maple-mono-autohint (maple-mono-Normal-TTF-AutoHint)
+- maple-mono-Normal-Variable
+- maple-mono-Normal-Woff2
+- maple-mono-NormalNL-CN
+- maple-mono-NormalNL-CN-unhinted
+- maple-mono-NormalNL-NF
+- maple-mono-NormalNL-NF-CN
+- maple-mono-NormalNL-NF-CN-unhinted
+- maple-mono-NormalNL-NF-unhinted
+- maple-mono-NormalNL-OTF
+- maple-mono-NormalNL-TTF
+- maple-mono-NormalNL-TTF-AutoHint
+- maple-mono-NormalNL-Variable
+- maple-mono-NormalNL-Woff2
+- maple-mono-otf
+- maple-mono-truetype-autohint
+- maple-mono-variable
+- maple-mono-woff2

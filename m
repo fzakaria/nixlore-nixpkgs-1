@@ -1,12 +1,12 @@
 From: "Lach" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] z3-cmake: init
-Date: Sun, 16 Mar 2025 20:09:44 +0000
-Message-ID: <390476.patch.672437c261c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] prusa-slicer: 2.9.0 -> 2.9.1
+Date: Sun, 16 Mar 2025 20:09:45 +0000
+Message-ID: <390476.patch.15fc832bbf4e@nixpkgs.nixlore.dev>
 In-Reply-To: <390476@nixpkgs.nixlore.dev>
 References: <390476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390476/commits/672437c261c9fffba31b8069a09021a4d3768bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390476/commits/15fc832bbf4e420f7922e4ddf039eb37d4d570e5
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,94 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Lach <iam@lach.pw>
 ---
- .../0001-fix-pkgconfig-prefixes.patch         | 29 +++++++++++++++++++
- pkgs/by-name/z3/z3-cmake/package.nix          | 23 +++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/z3/z3-cmake/0001-fix-pkgconfig-prefixes.patch
- create mode 100644 pkgs/by-name/z3/z3-cmake/package.nix
+ .../misc/prusa-slicer/default.nix             | 40 +++++++++----------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/z3/z3-cmake/0001-fix-pkgconfig-prefixes.patch b/pkgs/by-name/z3/z3-cmake/0001-fix-pkgconfig-prefixes.patch
-new file mode 100644
-index 000000000000..2d8843f8c48f
---- /dev/null
-+++ b/pkgs/by-name/z3/z3-cmake/0001-fix-pkgconfig-prefixes.patch
-@@ -0,0 +1,29 @@
-+From b978d9f7573c6e3ea7ab8bd5d73846eba159fbc5 Mon Sep 17 00:00:00 2001
-+From: Lach <iam@lach.pw>
-+Date: Sat, 15 Mar 2025 19:38:44 +0100
-+Subject: [PATCH] fix: pkgconfig prefixes
-+
-+Signed-off-by: Lach <iam@lach.pw>
-+---
-+ z3.pc.cmake.in | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
-+
-+diff --git a/z3.pc.cmake.in b/z3.pc.cmake.in
-+index 436dd62..78fb937 100644
-+--- a/z3.pc.cmake.in
-++++ b/z3.pc.cmake.in
-+@@ -1,8 +1,8 @@
-+ prefix=@CMAKE_INSTALL_PREFIX@
-+ exec_prefix=@CMAKE_INSTALL_PREFIX@
-+-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
-+-sharedlibdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
-+-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
-++libdir=@CMAKE_INSTALL_LIBDIR@
-++sharedlibdir=@CMAKE_INSTALL_LIBDIR@
-++includedir=@CMAKE_INSTALL_INCLUDEDIR@
-+ 
-+ Name: z3
-+ Description: The Z3 Theorem Prover
-+-- 
-+2.48.1
-+
-diff --git a/pkgs/by-name/z3/z3-cmake/package.nix b/pkgs/by-name/z3/z3-cmake/package.nix
-new file mode 100644
-index 000000000000..b34100c97c44
---- /dev/null
-+++ b/pkgs/by-name/z3/z3-cmake/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  stdenv,
-+  z3,
-+  cmake,
-+  python3,
-+}:
-+
-+stdenv.mkDerivation {
-+  inherit (z3) pname version src;
-+
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index 08efcd606c17..e4a5bbd925da 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -6,7 +6,7 @@
+ , cmake
+ , pkg-config
+ , wrapGAppsHook3
+-, boost186
++, boost
+ , cereal
+ , cgal
+ , curl
+@@ -34,8 +34,9 @@
+ , xorg
+ , libbgcode
+ , heatshrink
+-, catch2
++, catch2_3
+ , webkitgtk_4_0
++, z3-cmake
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
+ , wxGTK-override ? null
+ , opencascade-override ? null
+@@ -71,29 +72,27 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prusa-slicer";
+-  version = "2.9.0";
++  version = "2.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "prusa3d";
+     repo = "PrusaSlicer";
+-    hash = "sha256-6BrmTNIiu6oI/CbKPKoFQIh1aHEVfJPIkxomQou0xKk=";
++    hash = "sha256-i93P0W2/FQDpBSigKBFIi98fsx4ZAWh3g5fbqXzosss=";
+     rev = "version_${finalAttrs.version}";
+   };
+ 
+-  # https://github.com/prusa3d/PrusaSlicer/pull/14010
+-  patches = [(fetchpatch {
+-    url = "https://github.com/prusa3d/PrusaSlicer/commit/cdc3db58f9002778a0ca74517865527f50ade4c3.patch";
+-    hash = "sha256-zgpGg1jtdnCBaWjR6oUcHo5sGuZx5oEzpux3dpRdMAM=";
+-  })];
+-
+-  # required for GCC 14
+-  # (not applicable to super-slicer fork)
+-  postPatch = lib.optionalString (finalAttrs.pname == "prusa-slicer") ''
+-    substituteInPlace src/slic3r-arrange/include/arrange/DataStoreTraits.hpp \
+-      --replace-fail \
+-      "WritableDataStoreTraits<ArrItem>::template set" \
+-      "WritableDataStoreTraits<ArrItem>::set"
+-  '';
 +  patches = [
-+    ./0001-fix-pkgconfig-prefixes.patch
++    (fetchpatch {
++      name = "build-with-boost-187";
++      url = "https://946495.bugs.gentoo.org/attachment.cgi?id=914594";
++      hash = "sha256-FVCpfkOe8a7zRG7QXoBu6i8I4sFu2i/j+E9uKPGmcec=";
++    })
++    # https://github.com/prusa3d/PrusaSlicer/pull/14010
++    (fetchpatch {
++      url = "https://github.com/prusa3d/PrusaSlicer/commit/cdc3db58f9002778a0ca74517865527f50ade4c3.patch";
++      hash = "sha256-zgpGg1jtdnCBaWjR6oUcHo5sGuZx5oEzpux3dpRdMAM=";
++    })
 +  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+  ];
-+}
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -104,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     binutils
+-    boost186  # does not build with 1.87, see https://github.com/prusa3d/PrusaSlicer/issues/13799
++    boost
+     cereal
+     cgal
+     curl
+@@ -131,8 +130,9 @@ stdenv.mkDerivation (finalAttrs: {
+     xorg.libX11
+     libbgcode
+     heatshrink
+-    catch2
++    catch2_3
+     webkitgtk_4_0
++    z3-cmake
+   ] ++ lib.optionals withSystemd [
+     systemd
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: make completion generation platform-dependant
-Date: Sun, 16 Mar 2025 15:43:32 +0000
-Message-ID: <389582.merged.1742139812@nixpkgs.nixlore.dev>
-In-Reply-To: <389582@nixpkgs.nixlore.dev>
-References: <389582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: fix build with webUISupport
+Date: Sun, 16 Mar 2025 16:13:37 +0000
+Message-ID: <389807.c2727522443@nixpkgs.nixlore.dev>
+In-Reply-To: <389807@nixpkgs.nixlore.dev>
+References: <389807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389582
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389807#issuecomment-2727522443
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c0374207ee2a175e8c25dc96db5874545a9a7ec.
+Thanks for this - I found a better way to apply openssl and opened https://github.com/NixOS/nixpkgs/pull/390421, hope that's okay :)

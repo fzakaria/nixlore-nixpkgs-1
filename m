@@ -1,27 +1,47 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] copilot-language-server: refactor to use GitHub release
-Date: Sun, 16 Mar 2025 04:53:14 +0000
-Message-ID: <388201.rc1997481882@nixpkgs.nixlore.dev>
-In-Reply-To: <388201.rc1997480079@nixpkgs.nixlore.dev>
-References: <388201@nixpkgs.nixlore.dev> <388201.rc1997480079@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 05:06:49 +0000
+Message-ID: <388201.c2727195751@nixpkgs.nixlore.dev>
+In-Reply-To: <388201@nixpkgs.nixlore.dev>
+References: <388201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388201#discussion_r1997481882
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388201#issuecomment-2727195751
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-> @@ -1,31 +1,53 @@
-> [...]
->    version = "1.280.0";
->  
-> -  src = fetchurl {
-> -    url = "https://registry.npmjs.org/@github/copilot-language-server/-/copilot-language-server-${version}.tgz";
-> -    hash = "sha256-6UniNoKUoATY+7amMoyWmo0DxEM82Iuu2Jf8P2raWx4=";
-> +  src = fetchzip {
-> +    url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-native-${finalAttrs.version}.zip";
-> +    hash = "sha256-tygL6bXYRtcBI0iEO02HXHflp7XX3l9s+0Z1XRoMqms=";
+## `nixpkgs-review` result
 
-Thsnks! fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388201`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- copilot-language-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- copilot-language-server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- copilot-language-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- copilot-language-server

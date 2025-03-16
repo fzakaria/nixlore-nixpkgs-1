@@ -1,62 +1,45 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wlock: init
-Date: Sun, 16 Mar 2025 00:53:05 +0000
-Message-ID: <390070.c2727101111@nixpkgs.nixlore.dev>
-In-Reply-To: <390070@nixpkgs.nixlore.dev>
-References: <390070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trunk-cli: init at 1.22.15
+Date: Sun, 16 Mar 2025 00:54:53 +0000
+Message-ID: <390265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390070#issuecomment-2727101111
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390265
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well yes. You would need to enable the module instead of running the package directly.
-> 
-> Regular packages can't have suid binaries
+## Things done
 
-Thanks for the reply.  This is the error I get after rebuilding:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```console
-$ sudo nixos-rebuild switch --flake .
-warning: Git tree '/path/to/flake' is dirty
-building the system configuration...
-warning: Git tree '/path/to/flake' is dirty
-error:
-       … while calling the 'head' builtin
-         at /nix/store/9q3dl2fz89pcw2n03x4wd44q04kc8yi8-source/lib/attrsets.nix:1574:11:
-         1573|         || pred here (elemAt values 1) (head values) then
-         1574|           head values
-             |           ^
-         1575|         else
+---
 
-       … while evaluating the attribute 'value'
-         at /nix/store/9q3dl2fz89pcw2n03x4wd44q04kc8yi8-source/lib/modules.nix:927:9:
-          926|     in warnDeprecation opt //
-          927|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |         ^
-          928|         inherit (res.defsFinal') highestPrio;
+Add a :+1: [reaction] to [pull requests you find important].
 
-       … while evaluating the option `system.build.toplevel':
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       … while evaluating definitions from `/nix/store/9q3dl2fz89pcw2n03x4wd44q04kc8yi8-source/nixos/modules/system/activation/top-level.nix':
-
-       … while evaluating the option `warnings':
-
-       … while evaluating definitions from `/nix/store/9q3dl2fz89pcw2n03x4wd44q04kc8yi8-source/nixos/modules/system/boot/systemd.nix':
-
-       … while evaluating the option `systemd.services.suid-sgid-wrappers.serviceConfig':
-
-       … while evaluating definitions from `/nix/store/9q3dl2fz89pcw2n03x4wd44q04kc8yi8-source/nixos/modules/system/boot/systemd.nix':
-
-       … while evaluating the option `systemd.services.suid-sgid-wrappers.script':
-
-       … while evaluating definitions from `/nix/store/9q3dl2fz89pcw2n03x4wd44q04kc8yi8-source/nixos/modules/security/wrappers/default.nix':
-
-       … while evaluating the option `security.wrappers.wlock.group':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: The option `security.wrappers.wlock.group' was accessed but has no value defined. Try setting the option.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390265
+base-commit: 61f968627eaba23f587fb9166df3fe5d50f4132c

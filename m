@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] build-support/go: support `finalAttrs` through `lib.extendMkDerivation`
-Date: Sun, 16 Mar 2025 15:26:22 +0000
-Message-ID: <390220.rc1997643668@nixpkgs.nixlore.dev>
-In-Reply-To: <390220.rc1997640982@nixpkgs.nixlore.dev>
-References: <390220@nixpkgs.nixlore.dev> <390220.rc1997640982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovi-tool: point changelog to concrete release
+Date: Sun, 16 Mar 2025 15:26:25 +0000
+Message-ID: <390191.merged.1742138785@nixpkgs.nixlore.dev>
+In-Reply-To: <390191@nixpkgs.nixlore.dev>
+References: <390191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390220#discussion_r1997643668
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390191
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -10,322 +16,375 @@ lib.extendMkDerivation {
-> [...]
-> +
-> +      inherit enableParallelBuilding;
-> +
-> +      # If not set to an explicit value, set the buildid empty for reproducibility.
-> +      ldflags = ldflags ++ lib.optional (!lib.any (lib.hasPrefix "-buildid=") ldflags) "-buildid=";
-> +
-> +      configurePhase =
-> +        args.configurePhase or (
-
-I feel the same, though, everything works perfectly without it at least on buildNpmPackage.
+Merged into master as 8dbd13e9726f58e08bebc71fd27bdcdd741b98e1.

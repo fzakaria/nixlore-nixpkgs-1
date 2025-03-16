@@ -1,38 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkscape-extensions.textext: 1.11.0 -> 1.11.1
-Date: Sun, 16 Mar 2025 20:21:56 +0000
-Message-ID: <390483.patch.76e539f3a6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <390483@nixpkgs.nixlore.dev>
-References: <390483@nixpkgs.nixlore.dev>
+Subject: buildBazelPackage doesn't work with example Bazel project
+Date: Sun, 16 Mar 2025 20:22:24 +0000
+Message-ID: <390484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390483/commits/76e539f3a6adb7934e295c0da2db26e56ad74287
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390484
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/inkscape/extensions/textext/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```nix
+# bug.nix
+let
+  pkgs =
+    import
+      (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/573c650e8a14b2faa0041645ab18aed7e60f0c9a.tar.gz")
+      { };
+in
+pkgs.buildBazelPackage {
+  src = pkgs.fetchFromGitHub {
+    owner = "bazelbuild";
+    repo = "examples";
+    rev = "b09df520b12c5ac05dd282f2f4b0235ec4ca40f3";
+    hash = "sha256-RsvOVX10lNupPZ79in0aNnxhf7FUfVlM2xM5nJm5a3c=";
+  };
+  sourceRoot = "source/rust-examples/01-hello-world";
+  # Can't use bazel_7 because of https://github.com/NixOS/nixpkgs/issues/390395.
+  bazel = pkgs.bazel_6;
+  bazelTargets = [ "//:bin" ];
+  buildAttrs = { };
+  fetchAttrs = {
+    nativeBuildInputs = [ pkgs.libtool ];
+    hash = "sha256-ZsDQK/y4nC1AgMUSs7YRDusUUJ7F9FRPsHuLE7i4QRg=";
+  };
+  pname = "01-hello-world";
+  version = "0";
+}
+```
+```
+❯ nix-build bug.nix
+this derivation will be built:
+  /nix/store/i49fhyxz2nmhsz8k00vhkvk2zs1h793v-01-hello-world-0.drv
+building '/nix/store/i49fhyxz2nmhsz8k00vhkvk2zs1h793v-01-hello-world-0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/4sak2kckvi2n4sc3rldgny9fpkllz6n5-source
+source root is source/rust-examples/01-hello-world
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Extracting Bazel installation...
+Loading: 
+ERROR: Error computing the main repository mapping: in module dependency chain <root> -> rules_rust@0.57.1: Error accessing registry https://bcr.bazel.build/: Unknown host: bcr.bazel.build
 
-diff --git a/pkgs/applications/graphics/inkscape/extensions/textext/default.nix b/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-index 669ae89edd43..44530fb30a16 100644
---- a/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-+++ b/pkgs/applications/graphics/inkscape/extensions/textext/default.nix
-@@ -21,13 +21,13 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "textext";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "textext";
-     repo = "textext";
-     tag = version;
--    sha256 = "sha256-u0oNAauCUHNObE5Hp/X9hHcEP2wmLhcxH2aas3Mg5RY=";
-+    sha256 = "sha256-eqyS3P+FrwwO567GBBOLk53fC6ROG6mZKHL1RGDPLpM=";
-   };
- 
-   patches = [
+error: builder for '/nix/store/i49fhyxz2nmhsz8k00vhkvk2zs1h793v-01-hello-world-0.drv' failed with exit code 48;
+       last 12 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/4sak2kckvi2n4sc3rldgny9fpkllz6n5-source
+       > source root is source/rust-examples/01-hello-world
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > Extracting Bazel installation...
+       > Loading:
+       > ERROR: Error computing the main repository mapping: in module dependency chain <root> -> rules_rust@0.57.1: Error accessing registry https://bcr.bazel.build/: Unknown host: bcr.bazel.build
+       > 
+       For full logs, run 'nix-store -l /nix/store/i49fhyxz2nmhsz8k00vhkvk2zs1h793v-01-hello-world-0.drv'.
+```
+cc maintainers @mboes @uri-canva @cbley @olebedev @groodt @aherrmann @ylecornec
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390484

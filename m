@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsm-client: 8.1.25.0 -> 8.1.27.0, drop old migration code
+Subject: Re: [PATCH 0/3] cups-pdf: misc improvements in package, module, vmtest
 Date: Sun, 16 Mar 2025 13:36:15 +0000
-Message-ID: <387363.c2727444336@nixpkgs.nixlore.dev>
-In-Reply-To: <387363@nixpkgs.nixlore.dev>
-References: <387363@nixpkgs.nixlore.dev>
+Message-ID: <387364.c2727444328@nixpkgs.nixlore.dev>
+In-Reply-To: <387364@nixpkgs.nixlore.dev>
+References: <387364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363#issuecomment-2727444336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387364#issuecomment-2727444328
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,31 +1,31 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/72] postgresqlPackages.pg-gvm: modernize
-Date: Sun, 16 Mar 2025 20:38:13 +0000
-Message-ID: <390487.patch.8825d441ce4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/72] postgresqlPackages.pg-gvm: remove mainProgram
+Date: Sun, 16 Mar 2025 20:38:14 +0000
+Message-ID: <390487.patch.f9fa6c8385d2@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/8825d441ce4adaaef944602e6a9a48de5f9dc906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/f9fa6c8385d2662edd29cb9b3c8d4e92d3873fe2
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is an extension, which doesn't have a binary to begin with.
 ---
- pkgs/servers/sql/postgresql/ext/pg-gvm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/sql/postgresql/ext/pg-gvm.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/servers/sql/postgresql/ext/pg-gvm.nix b/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-index 33b6f2aa24b4..80cf0a80ae6f 100644
+index 80cf0a80ae6f..a4761bad5cd0 100644
 --- a/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
 +++ b/pkgs/servers/sql/postgresql/ext/pg-gvm.nix
-@@ -19,7 +19,7 @@ buildPostgresqlExtension (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "pg-gvm";
--    rev = "refs/tags/v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-D8KpOTF+vcBNIn//8Y0Hwk4B+OBF2Hh3dkWyO2KYeqw=";
+@@ -42,7 +42,6 @@ buildPostgresqlExtension (finalAttrs: {
+     changelog = "https://github.com/greenbone/pg-gvm/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ tochiaha ];
+-    mainProgram = "pg-gvm";
+     platforms = postgresql.meta.platforms;
    };
- 
+ })

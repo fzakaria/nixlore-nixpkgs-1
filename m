@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orthanc: init at 1.12.6, nixos/orthanc: init
-Date: Sun, 16 Mar 2025 10:56:30 +0000
-Message-ID: <385329.c2727331201@nixpkgs.nixlore.dev>
-In-Reply-To: <385329@nixpkgs.nixlore.dev>
-References: <385329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeular: 6.9.0 -> 6.9.1
+Date: Sun, 16 Mar 2025 13:22:15 +0000
+Message-ID: <385123.merged.1742131335@nixpkgs.nixlore.dev>
+In-Reply-To: <385123@nixpkgs.nixlore.dev>
+References: <385123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329#issuecomment-2727331201
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385123
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Planning to merge this tonight if no feedback until then.
+Merged into master as 927f636ff8fe47344f480463100b2b227e2c3695.

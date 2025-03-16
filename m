@@ -1,15 +1,47 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maltego: 4.9.1 -> 4.9.2
-Date: Sun, 16 Mar 2025 04:36:25 +0000
-Message-ID: <389736.merged.1742099785@nixpkgs.nixlore.dev>
-In-Reply-To: <389736@nixpkgs.nixlore.dev>
-References: <389736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kin-openapi: 0.129.0 -> 0.130.0
+Date: Sun, 16 Mar 2025 04:39:55 +0000
+Message-ID: <389828.c2727185907@nixpkgs.nixlore.dev>
+In-Reply-To: <389828@nixpkgs.nixlore.dev>
+References: <389828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389828#issuecomment-2727185907
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aa60a15a250dd26caf72f0880b7041ff530feb8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389828`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kin-openapi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kin-openapi
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kin-openapi
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kin-openapi

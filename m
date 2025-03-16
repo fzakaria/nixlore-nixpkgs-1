@@ -1,61 +1,54 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/72] postgresqlPackages.pg_partman: modernize
-Date: Sun, 16 Mar 2025 20:38:26 +0000
-Message-ID: <390487.patch.c8acb21179f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/72] postgresqlPackages.pg_rational: modernize
+Date: Sun, 16 Mar 2025 20:38:27 +0000
+Message-ID: <390487.patch.5c1b9628b841@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/c8acb21179f09bca51cdcee68fe6f7db676cb468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/5c1b9628b841230012a65fe5a4f8dfe063e4728e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../servers/sql/postgresql/ext/pg_partman.nix | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_rational.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_partman.nix b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-index c3ffbbe2ce7d..af06311a5d3d 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-@@ -1,9 +1,9 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_rational.nix b/pkgs/servers/sql/postgresql/ext/pg_rational.nix
+index d2131b9f8c78..a557006142ec 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_rational.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_rational.nix
+@@ -1,9 +1,8 @@
  {
--  lib,
 -  stdenv,
 +  buildPostgresqlExtension,
    fetchFromGitHub,
-+  lib,
+   lib,
    postgresql,
 -  buildPostgresqlExtension,
-+  stdenv,
  }:
  
  buildPostgresqlExtension rec {
-@@ -12,18 +12,18 @@ buildPostgresqlExtension rec {
- 
+@@ -13,15 +12,15 @@ buildPostgresqlExtension rec {
    src = fetchFromGitHub {
-     owner = "pgpartman";
--    repo = pname;
--    rev = "refs/tags/v${version}";
--    sha256 = "sha256-i/o+JZEXnJRO17kfdTw87aca28+I8pvuFZsPMA/kf+w=";
-+    repo = "pg_partman";
+     owner = "begriffs";
+     repo = "pg_rational";
+-    rev = "v${version}";
+-    sha256 = "sha256-Sp5wuX2nP3KGyWw7MFa11rI1CPIKIWBt8nvBSsASIEw=";
 +    tag = "v${version}";
-+    hash = "sha256-i/o+JZEXnJRO17kfdTw87aca28+I8pvuFZsPMA/kf+w=";
++    hash = "sha256-Sp5wuX2nP3KGyWw7MFa11rI1CPIKIWBt8nvBSsASIEw=";
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Partition management extension for PostgreSQL";
-     homepage = "https://github.com/pgpartman/pg_partman";
-     changelog = "https://github.com/pgpartman/pg_partman/blob/v${version}/CHANGELOG.md";
--    maintainers = with maintainers; [ ggpeti ];
-+    maintainers = with lib.maintainers; [ ggpeti ];
+     description = "Precise fractional arithmetic for PostgreSQL";
+     homepage = "https://github.com/begriffs/pg_rational";
+-    maintainers = with maintainers; [ netcrns ];
++    maintainers = with lib.maintainers; [ netcrns ];
      platforms = postgresql.meta.platforms;
--    license = licenses.postgresql;
--    broken = versionOlder postgresql.version "14";
-+    license = lib.licenses.postgresql;
-+    broken = lib.versionOlder postgresql.version "14";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
    };
  }

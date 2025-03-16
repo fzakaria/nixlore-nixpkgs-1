@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.0 -> 2.3.1
-Date: Sun, 16 Mar 2025 13:51:30 +0000
-Message-ID: <388821.c2727451955@nixpkgs.nixlore.dev>
-In-Reply-To: <388821@nixpkgs.nixlore.dev>
-References: <388821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmpi: fix wrapperData on darwin platform
+Date: Sun, 16 Mar 2025 13:53:32 +0000
+Message-ID: <389036.c2727453001@nixpkgs.nixlore.dev>
+In-Reply-To: <389036@nixpkgs.nixlore.dev>
+References: <389036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388821#issuecomment-2727451955
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389036#issuecomment-2727453001
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you reproduce on zfs 2.2?
+I will try impoive phrases and gramma with some aux utilites.

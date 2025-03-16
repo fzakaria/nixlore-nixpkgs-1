@@ -1,60 +1,49 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/72] postgresqlPackages.rum: modernize
-Date: Sun, 16 Mar 2025 20:38:51 +0000
-Message-ID: <390487.patch.ab69634d94ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/72] postgresqlPackages.smlar: modernize
+Date: Sun, 16 Mar 2025 20:38:52 +0000
+Message-ID: <390487.patch.87dcf8ebd095@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/ab69634d94ce8c8ed592ca87991e0b0961b17575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/87dcf8ebd095698f249840a2663cbd293b07d8e7
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/rum.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/servers/sql/postgresql/ext/smlar.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/rum.nix b/pkgs/servers/sql/postgresql/ext/rum.nix
-index f681efd5b9df..71db60cd5406 100644
---- a/pkgs/servers/sql/postgresql/ext/rum.nix
-+++ b/pkgs/servers/sql/postgresql/ext/rum.nix
-@@ -1,10 +1,10 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/smlar.nix b/pkgs/servers/sql/postgresql/ext/smlar.nix
+index e7b26482cd72..6906d028fb11 100644
+--- a/pkgs/servers/sql/postgresql/ext/smlar.nix
++++ b/pkgs/servers/sql/postgresql/ext/smlar.nix
+@@ -1,9 +1,9 @@
  {
 -  lib,
 -  stdenv,
 +  buildPostgresqlExtension,
-   fetchFromGitHub,
+   fetchgit,
 +  lib,
    postgresql,
-   postgresqlTestHook,
 -  buildPostgresqlExtension,
 +  stdenv,
  }:
  
- buildPostgresqlExtension (finalAttrs: {
-@@ -14,7 +14,7 @@ buildPostgresqlExtension (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "postgrespro";
-     repo = "rum";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-VsfpxQqRBu9bIAP+TfMRXd+B3hSjuhU2NsutocNiCt8=";
-   };
+ buildPostgresqlExtension {
+@@ -18,11 +18,11 @@ buildPostgresqlExtension {
  
-@@ -48,11 +48,11 @@ buildPostgresqlExtension (finalAttrs: {
-     installPhase = "touch $out";
-   };
+   makeFlags = [ "USE_PGXS=1" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Full text search index method for PostgreSQL";
-     homepage = "https://github.com/postgrespro/rum";
--    license = licenses.postgresql;
-+    license = lib.licenses.postgresql;
+     description = "Compute similary of any one-dimensional arrays";
+     homepage = "http://sigaev.ru/git/gitweb.cgi?p=smlar.git";
      platforms = postgresql.meta.platforms;
--    maintainers = with maintainers; [ DeeUnderscore ];
-+    maintainers = with lib.maintainers; [ DeeUnderscore ];
-   };
- })
+-    license = licenses.bsd2;
++    license = lib.licenses.bsd2;
+     maintainers = [ ];
+     # Broken with no upstream fix available.
+     broken = lib.versionAtLeast postgresql.version "16";

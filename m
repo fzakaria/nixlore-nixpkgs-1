@@ -1,26 +1,17 @@
 From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] numbat: 1.15.0 -> 1.16.0
-Date: Sun, 16 Mar 2025 19:52:45 +0000
-Message-ID: <379172.c2727619042@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 19:53:30 +0000
+Message-ID: <379172.r2688781022@nixpkgs.nixlore.dev>
 In-Reply-To: <379172@nixpkgs.nixlore.dev>
 References: <379172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379172#issuecomment-2727619042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379172#pullrequestreview-2688781022
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379172`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- numbat
+Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>

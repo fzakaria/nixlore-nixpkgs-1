@@ -1,91 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make `fetchNpmDeps` recursively look into all `package-lock.json` files in a project's root directory?
-Date: Sun, 16 Mar 2025 22:00:53 +0000
-Message-ID: <390507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wvkbd: fix cross compilation
+Date: Sun, 16 Mar 2025 22:01:09 +0000
+Message-ID: <390508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390507
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390508
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I'm trying to build `zotero` from [source](https://github.com/zotero/zotero). The [upstream instructions](https://www.zotero.org/support/dev/client_coding/building_the_desktop_app) seem not too complicated at first. However, going through the first steps, the Nix build fails in the build phase:
-```
-Executing npmBuildHook
+- fixes `nix-build -A pkgsCross.aarch64-multiplatform.wvkbd`
 
-> zotero@7.0.0 build
-> node ./js-build/build.js
+## Things done
 
-Success: [cleanup] 0 files processed [0.00ms]
-[ln] translators
-[ln] styles
-[cp] test/tests/data/zotero-4.0.sqlite.zip
-[ln] chrome/content/zotero/xpcom/translate/src
-[ln] test/runtests.sh
-[cp] test/tests/data/zotero_rdf.xml
-[ln] test/resource/EventUtils.jsm
-[ln] test/content/runtests.html
-[cp] test/tests/data/wonderland_short.pdf
-[ln] test/content/hyphenationTestContent.html
-[ln] test/content/hyphenationTest.xhtml
-[cp] test/tests/data/wonderland_short_watermarked_2.pdf
-[ln] test/chrome.manifest
-[ln] chrome/skin/default/zotero/zotero.svg
-[cp] test/tests/data/wonderland_short_watermarked_1.pdf
-[browserify] node_modules/chai-as-promised/lib/chai-as-promised.js
-[ln] chrome/skin/default/zotero/zotero.css
-[ln] chrome/skin/default/zotero/zotero-z-32px-australis.svg
-[cp] test/tests/data/wonderland_long.pdf
-[ln] chrome/skin/default/zotero/zotero-z-32px-australis-win.svg
-[ln] chrome/skin/default/zotero/zotero-z-32px-australis-unix.svg
-[cp] test/tests/data/translatorExportLegacy.js
-[ln] chrome/skin/default/zotero/zotero-z-32px-australis-mac.svg
-[ln] chrome/skin/default/zotero/zotero-new-z-16px.png
-[ln] chrome/skin/default/zotero/z.svg
-[cp] test/tests/data/translatorExport.js
-[ln] chrome/skin/default/zotero/win/menu-radio.svg
-[cp] test/tests/data/test.txt
-[ln] chrome/skin/default/zotero/win/light/radio-selected-rest.svg
-[ln] chrome/skin/default/zotero/win/light/radio-selected-hover.svg
-[cp] test/tests/data/test.sqlite
-[ln] chrome/skin/default/zotero/win/light/radio-selected-disabled.svg
-[ln] chrome/skin/default/zotero/win/light/radio-selected-active.svg
-[cp] test/tests/data/test.sh
-
-
-Error: Error: Command failed: npm ci
-npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-npm error code ENOTCACHED
-npm error request to https://registry.npmjs.org/yaml/-/yaml-1.10.2.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
-npm error Log files were not written due to an error writing to the directory: /nix/store/aw6hc5czrhx1jdnk4s1knja2dp223n07-zotero-7.0.13-npm-deps/_logs
-npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
-
-    at genericNodeError (node:internal/errors:983:15)
-    at wrappedFn (node:internal/errors:537:14)
-    at ChildProcess.exithandler (node:child_process:414:12)
-    at ChildProcess.emit (node:events:518:28)
-    at maybeClose (node:internal/child_process:1101:16)
-    at Socket.<anonymous> (node:internal/child_process:456:11)
-    at Socket.emit (node:events:518:28)
-    at Pipe.<anonymous> (node:net:351:12) {
-  code: 1,
-  killed: false,
-  signal: null,
-  cmd: 'npm ci',
-  stdout: '',
-  stderr: 'npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\n' +
-    'npm error code ENOTCACHED\n' +
-    "npm error request to https://registry.npmjs.org/yaml/-/yaml-1.10.2.tgz failed: cache mode is 'only-if-cached' but no cached response is available.\n" +
-    'npm error Log files were not written due to an error writing to the directory: /nix/store/aw6hc5czrhx1jdnk4s1knja2dp223n07-zotero-7.0.13-npm-deps/_logs\n' +
-    'npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal\n'
-}
-```
-So it seems that one of the build scripts is running `npm ci` for me, and from some reason this `npm clean-install` fails to find some dependencies. This project has a lot of Git submodules, and some of them are nested recursively. Hence I wonder whether perhaps the `fetchNpmDeps` function is missing those.
-
-My current WIP is available in [this branch of mine](https://github.com/doronbehar/nixpkgs/pull/new/WIP/zotero).
-
-cc @lilyinstarlight .
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/390507
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390508
+base-commit: 348370fcc9f71865fa1a6c090a8d588c7033fb4f

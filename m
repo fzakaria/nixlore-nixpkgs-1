@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-02-19 -> 0-unstable-2025-03-06
-Date: Sun, 16 Mar 2025 13:35:25 +0000
-Message-ID: <387504.merged.1742132125@nixpkgs.nixlore.dev>
-In-Reply-To: <387504@nixpkgs.nixlore.dev>
-References: <387504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsm-client: 8.1.25.0 -> 8.1.27.0, drop old migration code
+Date: Sun, 16 Mar 2025 13:36:15 +0000
+Message-ID: <387363.c2727444336@nixpkgs.nixlore.dev>
+In-Reply-To: <387363@nixpkgs.nixlore.dev>
+References: <387363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387504
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363#issuecomment-2727444336
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b7441fb4b0c4aeed10b1a583299642c2ad7fd76.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5289

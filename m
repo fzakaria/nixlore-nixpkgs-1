@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: 1.300052.1 -> 1.300053.0
-Date: Sun, 16 Mar 2025 12:51:35 +0000
-Message-ID: <387289.merged.1742129495@nixpkgs.nixlore.dev>
-In-Reply-To: <387289@nixpkgs.nixlore.dev>
-References: <387289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gstreamer: Add upstream patch to fix FreeBSD cross build
+Date: Sun, 16 Mar 2025 12:51:37 +0000
+Message-ID: <387416.rc1997584530@nixpkgs.nixlore.dev>
+In-Reply-To: <387416.rc1997583835@nixpkgs.nixlore.dev>
+References: <387416@nixpkgs.nixlore.dev> <387416.rc1997583835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387289
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387416#discussion_r1997584530
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67cd53376d79802270085eff8ab67c80b4ac6e1a.
+> diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+> @@ -108,6 +109,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "c-args.patch";
+> +      url = "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/9c0fbfd2eb3ae7a88099db86b7e21c2e7e5c8909.patch";
+> +      hash = "sha256-miHJ1Iq1Q0xmClf5laTRNwBTqGq4bgT1YTZLdPejq4E=";
+> +    })
+> +  ];
+> +  patchFlags = "-p3";
+
+Though the FDO GitLab is being migrated so we cannot merge it for now anyway.

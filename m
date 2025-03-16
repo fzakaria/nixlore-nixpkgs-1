@@ -1,15 +1,26 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "nikolaiser" <nikolaiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: 2025.122.141614 -> 2025.312.131644
-Date: Sun, 16 Mar 2025 12:35:37 +0000
-Message-ID: <390331.closed.1742128537@nixpkgs.nixlore.dev>
-In-Reply-To: <390331@nixpkgs.nixlore.dev>
-References: <390331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumiPackages.pulumi-language-scala: init at 0.3.2
+Date: Sun, 16 Mar 2025 12:35:59 +0000
+Message-ID: <390358.c2727372730@nixpkgs.nixlore.dev>
+In-Reply-To: <390358@nixpkgs.nixlore.dev>
+References: <390358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390331
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390358#issuecomment-2727372730
+X-GitHub-Login: nikolaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390358`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pulumiPackages.pulumi-language-scala

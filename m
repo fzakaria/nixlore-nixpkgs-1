@@ -1,26 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra-html5: init at v17
-Date: Sun, 16 Mar 2025 13:14:01 +0000
-Message-ID: <384529.rc1997604558@nixpkgs.nixlore.dev>
-In-Reply-To: <384529.rc1997577747@nixpkgs.nixlore.dev>
-References: <384529@nixpkgs.nixlore.dev> <384529.rc1997577747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clementine: 1.4.1-31-g69ba3e85f -> 1.4.1-36-geea564c94
+Date: Sun, 16 Mar 2025 13:18:06 +0000
+Message-ID: <384258.merged.1742131086@nixpkgs.nixlore.dev>
+In-Reply-To: <384258@nixpkgs.nixlore.dev>
+References: <384258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384529#discussion_r1997604558
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384258
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xp/xpra-html5/package.nix b/pkgs/by-name/xp/xpra-html5/package.nix
-> @@ -0,0 +1,35 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  stdenv,
-> +  python3,
-> +  uglify-js,
-> +}:
-> +stdenv.mkDerivation rec {
-
-It doesn't really matter
+Merged into master as c88a4409a9685266bdadf8206e0b3f0b2d1637ab.

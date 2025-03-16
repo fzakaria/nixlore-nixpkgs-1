@@ -1,10 +1,10 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: creek
-Date: Sun, 16 Mar 2025 07:21:21 +0000
-Message-ID: <390316@nixpkgs.nixlore.dev>
+Subject: Package request: Piday25
+Date: Sun, 16 Mar 2025 07:23:04 +0000
+Message-ID: <390317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390317
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,15 +12,15 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the package
 
-A malleable and minimalist status bar for the River compositor
+Lightweight and multithreaded implementation of the Chudnovsky algorithm. Calculate a million digits of Pi within seconds.
 
 ### Upstream homepage
 
-https://github.com/nmeum/creek
+https://github.com/elkasztano/piday25
 
 ### Source URL
 
-https://github.com/nmeum/creek
+https://github.com/elkasztano/piday25
 
 ### License
 
@@ -53,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/390316
+GitHub: https://github.com/NixOS/nixpkgs/issues/390317

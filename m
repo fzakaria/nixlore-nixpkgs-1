@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circt: 1.108.0 -> 1.109.0
-Date: Sun, 16 Mar 2025 15:41:11 +0000
-Message-ID: <390415.patch.4676f0c0f95f@nixpkgs.nixlore.dev>
-In-Reply-To: <390415@nixpkgs.nixlore.dev>
-References: <390415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnetcdf: mark supported on darwin
+Date: Sun, 16 Mar 2025 15:42:49 +0000
+Message-ID: <390257.r2688730034@nixpkgs.nixlore.dev>
+In-Reply-To: <390257@nixpkgs.nixlore.dev>
+References: <390257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390415/commits/4676f0c0f95f9408d8c701d80963d4f24e7674df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390257#pullrequestreview-2688730034
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/circt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ci/circt/package.nix b/pkgs/by-name/ci/circt/package.nix
-index 2da3f64befa5..a271353a349d 100644
---- a/pkgs/by-name/ci/circt/package.nix
-+++ b/pkgs/by-name/ci/circt/package.nix
-@@ -19,12 +19,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "circt";
--  version = "1.108.0";
-+  version = "1.109.0";
-   src = fetchFromGitHub {
-     owner = "llvm";
-     repo = "circt";
-     rev = "firtool-${version}";
--    hash = "sha256-uffGyfSTAZUHBkg3Tr25S7SagYTqrcuiDzKqPwlYfkc=";
-+    hash = "sha256-FFMmS5S382Dy8Ut01pY0eq1bI1uSn8I3evMS6hftSss=";
-     fetchSubmodules = true;
-   };
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390257`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pnetcdf
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

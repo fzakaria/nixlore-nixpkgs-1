@@ -1,17 +1,15 @@
-From: "terxw" <terxw@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kmscon: prevents entering the desktop environment
-Date: Sun, 16 Mar 2025 10:19:19 +0000
-Message-ID: <385497.c2727316925@nixpkgs.nixlore.dev>
-In-Reply-To: <385497@nixpkgs.nixlore.dev>
-References: <385497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orthanc: init at 1.12.6, nixos/orthanc: init
+Date: Sun, 16 Mar 2025 10:56:30 +0000
+Message-ID: <385329.c2727331201@nixpkgs.nixlore.dev>
+In-Reply-To: <385329@nixpkgs.nixlore.dev>
+References: <385329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385497#issuecomment-2727316925
-X-GitHub-Login: terxw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329#issuecomment-2727331201
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After reverting my flake.lock to nixpkgs "8f3e1f807051e32d8c95cd12b9b421623850a34d", nixpkgs unstable "2ff53fe64443980e139eaa286017f53f88336dd0", kernel 6.12.13, I can boot to qtile with kmscon.enabled = true;
- 
-Edit: typos
+Planning to merge this tonight if no feedback until then.

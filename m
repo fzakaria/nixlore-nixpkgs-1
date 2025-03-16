@@ -1,29 +1,22 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: fix database leak when serving media
-Date: Sun, 16 Mar 2025 11:31:27 +0000
-Message-ID: <386167.rc1997565338@nixpkgs.nixlore.dev>
-In-Reply-To: <386167.rc1997270601@nixpkgs.nixlore.dev>
-References: <386167@nixpkgs.nixlore.dev> <386167.rc1997270601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tappy: 3.1 -> 3.2.1
+Date: Sun, 16 Mar 2025 12:25:28 +0000
+Message-ID: <386142.r2688632879@nixpkgs.nixlore.dev>
+In-Reply-To: <386142@nixpkgs.nixlore.dev>
+References: <386142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386167#discussion_r1997565338
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386142#pullrequestreview-2688632879
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
-> @@ -7,14 +7,24 @@
-> [...]
->    pkg = cfg.package;
-> +  stateDir = "/var/lib/tandoor-recipes";
-> +  mediaRoot =
-> +    if lib.versionAtLeast config.system.stateVersion "25.05" then
-> +      "${stateDir}/media"
-> +    else
-> +      lib.warn ''
-> +        Starting at NixOS 25.05 the default MEDIA_ROOT will be set to
+Approved.
 
-Thanks for the review! Good point. It is possible to opt in by setting `MEDIA_ROOT` via the `extraConfig` option. This would override the default value in a pretty simple way. Wouldn't this be enough already? 
+Thanks.
 
-We could extend the option description a bit to make it clear that `MEDIA_ROOT` is set by default and that it can be overridden. Additionally, we could make the warning also disappear if `MEDIA_ROOT` is already set in `extraConfig`.
+- Reverse dependencies (`graphene` and `pytest-tap`) build
+- Skimmed [upstream diff](https://github.com/python-tap/tappy/compare/v3.1...v3.2.1), looks okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

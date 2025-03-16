@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] grass: 8.4.0 -> 8.4.1
-Date: Sun, 16 Mar 2025 15:02:30 +0000
-Message-ID: <388405.merged.1742137350@nixpkgs.nixlore.dev>
-In-Reply-To: <388405@nixpkgs.nixlore.dev>
-References: <388405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: 3.9.0 -> 4.0.0
+Date: Sun, 16 Mar 2025 16:14:28 +0000
+Message-ID: <388187.c2727522859@nixpkgs.nixlore.dev>
+In-Reply-To: <388187@nixpkgs.nixlore.dev>
+References: <388187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388405
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388187#issuecomment-2727522859
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 23ecebee8c5564215b1f6db45cb911636fbfcec2.
+I was not able to log in when I tried it yesterday on `4.0.1`, but now it works for some reason.
+Could you re-check too?
+https://github.com/NixOS/nixpkgs/pull/390194

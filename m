@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.time: 0.12.1 -> 0.13.0
-Date: Sun, 16 Mar 2025 16:08:21 +0000
-Message-ID: <390205.merged.1742141301@nixpkgs.nixlore.dev>
-In-Reply-To: <390205@nixpkgs.nixlore.dev>
-References: <390205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-siphash: add meta.platform
+Date: Sun, 16 Mar 2025 16:11:09 +0000
+Message-ID: <390259.c2727521449@nixpkgs.nixlore.dev>
+In-Reply-To: <390259@nixpkgs.nixlore.dev>
+References: <390259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390205
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390259#issuecomment-2727521449
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d48f0f15467b22ac143e13a4ee0cd7ec2ea15a85.
+> I know. But running the review makes sure that it evals.
+
+It does not, at all. nixpkgs-review pulls the eval result from.. GitHub Actions. So CI is doing that already.

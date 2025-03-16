@@ -1,15 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] superlu_dist: add support for darwin platform
-Date: Sun, 16 Mar 2025 16:18:55 +0000
-Message-ID: <390328.c2727525156@nixpkgs.nixlore.dev>
-In-Reply-To: <390328@nixpkgs.nixlore.dev>
-References: <390328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ko: 0.15.4 -> 0.17.1
+Date: Sun, 16 Mar 2025 16:20:33 +0000
+Message-ID: <390325.c2727525928@nixpkgs.nixlore.dev>
+In-Reply-To: <390325@nixpkgs.nixlore.dev>
+References: <390325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390328#issuecomment-2727525156
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390325#issuecomment-2727525928
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gfortran on aarch64 platform does not support __float128__, ld will report error of not finding libquadmath , but it is wierd i can build superlu_dist with complex16 enabled on aarch64-linux platform. For now i just disables build with fortran on darwin as what the macport do.
+Test is again, failing on aarch64, also can we change `buildGo123Module` to `buildGoModule`?

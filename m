@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapcraft: 8.7.1 -> 8.7.2
-Date: Sun, 16 Mar 2025 11:02:09 +0000
-Message-ID: <390336.merged.1742122929@nixpkgs.nixlore.dev>
-In-Reply-To: <390336@nixpkgs.nixlore.dev>
-References: <390336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-03-14
+Date: Sun, 16 Mar 2025 11:02:23 +0000
+Message-ID: <390327.r2688613944@nixpkgs.nixlore.dev>
+In-Reply-To: <390327@nixpkgs.nixlore.dev>
+References: <390327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390336
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390327#pullrequestreview-2688613944
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ff644648838e7e0d270864058911976d7df5571.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

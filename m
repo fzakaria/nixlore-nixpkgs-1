@@ -1,17 +1,18 @@
-From: "l-d-s" <l-d-s@users.noreply.github.com>
+From: "devhaozi" <devhaozi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: visualjj (VSCode extension for jujutsu)
-Date: Tue, 11 Mar 2025 10:23:01 +0000
-Message-ID: <345246.c2713547249@nixpkgs.nixlore.dev>
-In-Reply-To: <345246@nixpkgs.nixlore.dev>
-References: <345246@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
+Date: Sun, 16 Mar 2025 10:11:57 +0000
+Message-ID: <345125.c2727313383@nixpkgs.nixlore.dev>
+In-Reply-To: <345125@nixpkgs.nixlore.dev>
+References: <345125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345246#issuecomment-2713547249
-X-GitHub-Login: l-d-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2727313383
+X-GitHub-Login: devhaozi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes.
+Older versions of Edge can be downloaded from here:
 
-@drupol sorry I missed this!
+deb: https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/
+rpm: https://packages.microsoft.com/yumrepos/edge/Packages/m/

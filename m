@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cimg: 3.4.3 -> 3.5.2
-Date: Fri, 14 Mar 2025 16:39:16 +0000
-Message-ID: <369824.merged.1741970356@nixpkgs.nixlore.dev>
-In-Reply-To: <369824@nixpkgs.nixlore.dev>
-References: <369824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] freeimage: unstable-2021-11-01 -> 3.18.0-unstable-2024-04-18
+Date: Sun, 16 Mar 2025 18:11:47 +0000
+Message-ID: <369766.c2727573625@nixpkgs.nixlore.dev>
+In-Reply-To: <369766@nixpkgs.nixlore.dev>
+References: <369766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369824
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369766#issuecomment-2727573625
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d5233025e02cc90bcf5939cd56d76f9459ed141.
+I still want to get this in. Anyone to approve/merge this?
+ping @L-as

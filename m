@@ -1,20 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/litellm: init
-Date: Sun, 16 Mar 2025 15:05:41 +0000
-Message-ID: <390340.c2727489360@nixpkgs.nixlore.dev>
-In-Reply-To: <390340@nixpkgs.nixlore.dev>
-References: <390340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.{fetchCargoVendor,importCargoLock}: fix dereferencing logic
+Date: Sun, 16 Mar 2025 15:06:39 +0000
+Message-ID: <390171.rc1997639371@nixpkgs.nixlore.dev>
+In-Reply-To: <390171.patch.467fcb643dd9@nixpkgs.nixlore.dev>
+References: <390171@nixpkgs.nixlore.dev> <390171.patch.467fcb643dd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390340#issuecomment-2727489360
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390171#discussion_r1997639371
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code looks good.
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+> @@ -194,11 +195,37 @@ def find_crate_manifest_in_tree(tree: Path, crate_name: str) -> Path:
+> [...]
+> +                eprint(f"Failed to resolve symlink, ignoring: {path}")
+> +                continue
+> +
+> +            # Filter out symlinks that point outside of the current crate's base git tree
+> +            if not target_path.is_relative_to(git_tree):
+> +                ignorelist.append(path_str)
+> +                eprint(f"Symlink points outside of the crate's base git tree, ignoring: {path} -> {target_path}")
+> +                continue
 
-What seems a bit off to me is the need to set statedirectory runtimedorectory and workingdirectory.
-
-I would expect you would need one of those maybe 2.
-I dont know the service in detail, so if this is really the case, feel free to ignore.
+Is this necessary in your opinion? I think this is helpful because the darwin sandbox might leak some files like this. (e.g. some crate has an symlink to an absolute path that commonly exists on darwin).

@@ -1,62 +1,60 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/72] postgresqlPackages.pgsodium: modernize
-Date: Sun, 16 Mar 2025 20:38:43 +0000
-Message-ID: <390487.patch.671cda525b85@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/72] postgresqlPackages.pgsql-http: modernize
+Date: Sun, 16 Mar 2025 20:38:44 +0000
+Message-ID: <390487.patch.c22f751e95a7@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/671cda525b853f85f61efea677f460822dddbbfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/c22f751e95a704126be325fe80f2a18ae0849221
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pgsodium.nix | 14 +++++++-------
+ pkgs/servers/sql/postgresql/ext/pgsql-http.nix | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgsodium.nix b/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-index 8525fd81947a..d072c1c75b6c 100644
---- a/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
+index 151cd92173eb..3b8b744e5cee 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
+@@ -1,10 +1,10 @@
  {
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
-   bash,
 +  buildPostgresqlExtension,
+   curl,
 +  fetchFromGitHub,
 +  lib,
-   libsodium,
    postgresql,
-   postgresqlTestExtension,
 -  buildPostgresqlExtension,
 +  stdenv,
  }:
  
- buildPostgresqlExtension (finalAttrs: {
-@@ -16,7 +16,7 @@ buildPostgresqlExtension (finalAttrs: {
+ buildPostgresqlExtension rec {
+@@ -14,19 +14,19 @@ buildPostgresqlExtension rec {
    src = fetchFromGitHub {
-     owner = "michelp";
-     repo = "pgsodium";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Y8xL3PxF1GQV1JIgolMI1e8oGcUvWAgrPv84om7wKP8=";
+     owner = "pramsey";
+     repo = "pgsql-http";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-Ij8BaNj2SOwDfjgLxrpLFvvPCzSahXyyckRPGmcqKtE=";
    };
  
-@@ -45,11 +45,11 @@ buildPostgresqlExtension (finalAttrs: {
-     '';
-   };
+   buildInputs = [ curl ];
+   nativeBuildInputs = [ curl ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Modern cryptography for PostgreSQL using libsodium";
-     homepage = "https://github.com/michelp/pgsodium";
-     changelog = "https://github.com/michelp/pgsodium/releases/tag/v${finalAttrs.version}";
--    license = licenses.postgresql;
-+    license = lib.licenses.postgresql;
+     description = "HTTP client for PostgreSQL, retrieve a web page from inside the database";
+     homepage = "https://github.com/pramsey/pgsql-http";
+     changelog = "https://github.com/pramsey/pgsql-http/releases/tag/v${version}";
      maintainers = [ ];
      platforms = postgresql.meta.platforms;
+-    license = licenses.mit;
++    license = lib.licenses.mit;
    };
+ }

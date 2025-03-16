@@ -1,37 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/72] postgresqlPackages: housekeeping
-Date: Sun, 16 Mar 2025 20:37:55 +0000
-Message-ID: <390487@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/72] postgresqlPackages.citus: 13.0.0 -> 13.0.2
+Date: Sun, 16 Mar 2025 20:37:56 +0000
+Message-ID: <390487.patch.52083ce93881@nixpkgs.nixlore.dev>
+In-Reply-To: <390487@nixpkgs.nixlore.dev>
+References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/52083ce9388169bec5ee315843d2becb51fbdb10
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some cleanup around `postgresqlPackages`:
-- started with some package updates,
-- went on to modernize all expressions,
-- and finished with some refactors.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/citus.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390487
-base-commit: 269abe054ae5aa26c53d4ff64545a8b3f30525c1
+diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
+index 7877f48a7620..83e300bff8d5 100644
+--- a/pkgs/servers/sql/postgresql/ext/citus.nix
++++ b/pkgs/servers/sql/postgresql/ext/citus.nix
+@@ -10,13 +10,13 @@
+ 
+ buildPostgresqlExtension rec {
+   pname = "citus";
+-  version = "13.0.0";
++  version = "13.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "citusdata";
+     repo = "citus";
+     rev = "v${version}";
+-    hash = "sha256-1if/rYMQV1RG4ZkjqTFuFYu5f1JhJiMF4rCVo8gp7+8=";
++    hash = "sha256-SuJs6OCHKO7efQagsATgn/V9rgMyuXQIHGCEP9ME7tQ=";
+   };
+ 
+   buildInputs = [
+@@ -29,7 +29,7 @@ buildPostgresqlExtension rec {
+     # latest release with Postgres' 3 latest releases."
+     # https://www.citusdata.com/updates/v12-0/#deprecated_features
+     broken =
+-      versionOlder postgresql.version "14"
++      versionOlder postgresql.version "15"
+       ||
+         # PostgreSQL 17 support issue upstream: https://github.com/citusdata/citus/issues/7708
+         # Check after next package update.

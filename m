@@ -1,60 +1,63 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/72] postgresqlPackages.pg_ivm: modernize
-Date: Sun, 16 Mar 2025 20:38:23 +0000
-Message-ID: <390487.patch.f7761b09ac5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/72] postgresqlPackages.pg_libversion: modernize
+Date: Sun, 16 Mar 2025 20:38:24 +0000
+Message-ID: <390487.patch.329750763e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/f7761b09ac5e77f55c68883e7916ed586ea7e120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/329750763e3d9e599e0cc94580ca8cc154f384c4
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pg_ivm.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../servers/sql/postgresql/ext/pg_libversion.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-index 675eab8fee5c..c652d50dfe89 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-@@ -1,9 +1,9 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_libversion.nix b/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
+index 2360944e555d..979a48128bb1 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
+@@ -1,12 +1,12 @@
  {
 -  lib,
 -  stdenv,
 +  buildPostgresqlExtension,
    fetchFromGitHub,
+   gitUpdater,
 +  lib,
++  libversion,
+   pkg-config,
    postgresql,
+-  libversion,
 -  buildPostgresqlExtension,
 +  stdenv,
  }:
  
- buildPostgresqlExtension rec {
-@@ -12,18 +12,18 @@ buildPostgresqlExtension rec {
- 
+ buildPostgresqlExtension (finalAttrs: {
+@@ -16,7 +16,7 @@ buildPostgresqlExtension (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "sraoss";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "pg_ivm";
-+    tag = "v${version}";
-     hash = "sha256-Qcie7sbXcMbQkMoFIYBfttmvlYooESdSk2DyebHKPlk=";
+     owner = "repology";
+     repo = "postgresql-libversion";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-3nqXaBwPRUSo6wUY5YMjJ/nFFKmhgP1zFKapD+RqSDw=";
    };
+ 
+@@ -30,11 +30,11 @@ buildPostgresqlExtension (finalAttrs: {
+ 
+   passthru.updateScript = gitUpdater { };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Materialized views with IVM (Incremental View Maintenance) for PostgreSQL";
-     homepage = "https://github.com/sraoss/pg_ivm";
-     changelog = "https://github.com/sraoss/pg_ivm/releases/tag/v${version}";
--    maintainers = with maintainers; [ ivan ];
-+    maintainers = with lib.maintainers; [ ivan ];
+     description = "PostgreSQL extension with support for version string comparison";
+     homepage = "https://github.com/repology/postgresql-libversion";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.jopejoe1 ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jopejoe1 ];
      platforms = postgresql.meta.platforms;
--    license = licenses.postgresql;
--    broken = versionOlder postgresql.version "13";
-+    license = lib.licenses.postgresql;
-+    broken = lib.versionOlder postgresql.version "13";
    };
- }
+ })

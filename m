@@ -1,36 +1,57 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/72] postgresqlPackages.citus: remove left-over broken condition
-Date: Sun, 16 Mar 2025 20:38:06 +0000
-Message-ID: <390487.patch.07f318ab2d1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/72] postgresqlPackages.cstore_fdw: modernize
+Date: Sun, 16 Mar 2025 20:38:07 +0000
+Message-ID: <390487.patch.2bd4a4b670b7@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/07f318ab2d1e1124e250e530efa26dccf2da3db9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/2bd4a4b670b715a946b1d84ef50b444ebf532279
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/citus.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ pkgs/servers/sql/postgresql/ext/cstore_fdw.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
-index f0feef2f904b..e42976419fb9 100644
---- a/pkgs/servers/sql/postgresql/ext/citus.nix
-+++ b/pkgs/servers/sql/postgresql/ext/citus.nix
-@@ -28,12 +28,7 @@ buildPostgresqlExtension rec {
-     # "Our soft policy for Postgres version compatibility is to support Citus'
-     # latest release with Postgres' 3 latest releases."
-     # https://www.citusdata.com/updates/v12-0/#deprecated_features
--    broken =
--      lib.versionOlder postgresql.version "15"
--      ||
--        # PostgreSQL 17 support issue upstream: https://github.com/citusdata/citus/issues/7708
--        # Check after next package update.
--        (lib.versionAtLeast postgresql.version "17" && version == "12.1.6");
-+    broken = lib.versionOlder postgresql.version "15";
-     description = "Distributed PostgreSQL as an extension";
-     homepage = "https://www.citusdata.com/";
-     changelog = "https://github.com/citusdata/citus/blob/${src.rev}/CHANGELOG.md";
+diff --git a/pkgs/servers/sql/postgresql/ext/cstore_fdw.nix b/pkgs/servers/sql/postgresql/ext/cstore_fdw.nix
+index b9223e4beecc..1d49438d08eb 100644
+--- a/pkgs/servers/sql/postgresql/ext/cstore_fdw.nix
++++ b/pkgs/servers/sql/postgresql/ext/cstore_fdw.nix
+@@ -1,10 +1,10 @@
+ {
+-  lib,
+-  stdenv,
++  buildPostgresqlExtension,
+   fetchFromGitHub,
++  lib,
+   postgresql,
+   protobufc,
+-  buildPostgresqlExtension,
++  stdenv,
+ }:
+ 
+ buildPostgresqlExtension {
+@@ -18,15 +18,15 @@ buildPostgresqlExtension {
+     owner = "citusdata";
+     repo = "cstore_fdw";
+     rev = "90e22b62fbee6852529104fdd463f532cf7a3311";
+-    sha256 = "sha256-02wcCqs8A5ZOZX080fgcNJTQrYQctnlwnA8+YPaRTZc=";
++    hash = "sha256-02wcCqs8A5ZOZX080fgcNJTQrYQctnlwnA8+YPaRTZc=";
+   };
+ 
+-  meta = with lib; {
+-    broken = versionAtLeast postgresql.version "14";
++  meta = {
++    broken = lib.versionAtLeast postgresql.version "14";
+     description = "Columnar storage for PostgreSQL";
+     homepage = "https://github.com/citusdata/cstore_fdw";
+-    maintainers = with maintainers; [ thoughtpolice ];
++    maintainers = with lib.maintainers; [ thoughtpolice ];
+     platforms = postgresql.meta.platforms;
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+   };
+ }

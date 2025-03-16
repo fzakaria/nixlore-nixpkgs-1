@@ -1,15 +1,27 @@
-From: "arc-d3v" <arc-d3v@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad: 2025.3 -> 2025.5
-Date: Sun, 16 Mar 2025 18:02:35 +0000
-Message-ID: <387819.c2727569030@nixpkgs.nixlore.dev>
-In-Reply-To: <387819@nixpkgs.nixlore.dev>
-References: <387819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-cpp: init at 0.23.4
+Date: Sun, 16 Mar 2025 18:17:25 +0000
+Message-ID: <387939.rc1997676553@nixpkgs.nixlore.dev>
+In-Reply-To: <387939.rc1989311307@nixpkgs.nixlore.dev>
+References: <387939@nixpkgs.nixlore.dev> <387939.rc1989311307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387819#issuecomment-2727569030
-X-GitHub-Login: arc-d3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387939#discussion_r1997676553
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this PR? There are 2 packages, I don't know if this will cover mullvad-vpn as well or is there a need to create a new PR.
+> diff --git a/pkgs/development/python-modules/tree-sitter-cpp/default.nix b/pkgs/development/python-modules/tree-sitter-cpp/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  setuptools,
+> +  tree-sitter,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "tree-sitter-python";
+
+copy-paste problem

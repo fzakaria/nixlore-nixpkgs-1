@@ -1,174 +1,49 @@
-From: "mulatta" <67085791+mulatta@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] edirect: init at 1.0.0
-Date: Sun, 16 Mar 2025 17:47:22 +0000
-Message-ID: <390442.patch.499f736676f2@nixpkgs.nixlore.dev>
-In-Reply-To: <390442@nixpkgs.nixlore.dev>
-References: <390442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nftrace: init at 0.1.0
+Date: Sun, 16 Mar 2025 17:48:06 +0000
+Message-ID: <390439.r2688756748@nixpkgs.nixlore.dev>
+In-Reply-To: <390439@nixpkgs.nixlore.dev>
+References: <390439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390442/commits/499f736676f2a6f93f7483740c5cd6d4be80bc08
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390439#pullrequestreview-2688756748
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the NCBI Entrez Direct (EDirect) utilities for accessing
-NCBI's set of databases. These tools allow for efficient command-line
-access to biological databases and sequence data retrieval.
----
- pkgs/by-name/ed/edirect/package.nix | 146 ++++++++++++++++++++++++++++
- 1 file changed, 146 insertions(+)
- create mode 100644 pkgs/by-name/ed/edirect/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/ed/edirect/package.nix b/pkgs/by-name/ed/edirect/package.nix
-new file mode 100644
-index 000000000000..1c9c95a16da0
---- /dev/null
-+++ b/pkgs/by-name/ed/edirect/package.nix
-@@ -0,0 +1,146 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, perl
-+, perlPackages
-+, makeWrapper
-+, which
-+, gzip
-+, curl
-+, gnutar
-+, zlib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "edirect";
-+  version = "1.0.0";
-+
-+  src = fetchurl {
-+    url = "https://ftp.ncbi.nlm.nih.gov/entrez/entrezdirect/edirect.tar.gz";
-+    sha256 = "0kxli2m1zn5s64qzw6446p451pf12rb2nlrf3m1v9ghppcszcily";
-+  };
-+
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [
-+    perl
-+    perlPackages.HTMLParser
-+    perlPackages.LWP
-+    perlPackages.JSON
-+    perlPackages.XMLSimple
-+    curl
-+    gzip
-+    gnutar
-+    which
-+    zlib
-+  ];
-+
-+  passthru = {
-+    getBinary = name: platform: fetchurl {
-+      url = "https://ftp.ncbi.nlm.nih.gov/entrez/entrezdirect/${name}.${platform}.gz";
-+      sha256 =
-+        # Linux binary hash
-+        if name == "xtract" && platform == "Linux" then "1qz6xh2alji55xyh1wxj2hc22jh4gr30c1qjfa1aancqj03qfjfd"
-+        else if name == "rchive" && platform == "Linux" then "0rmgjzgxhrzl0by015fibnaw5fjd20l3fh05xkmzfvyzvf5f01b2"
-+        else if name == "transmute" && platform == "Linux" then "0s3vahkkvam71r7n2xfjrl0l59xpzxkkwqcs5ncm6bwd7lib6yml"
-+        # Darwin(Intel Mac) binary hash
-+        else if name == "xtract" && platform == "Darwin" then "0lin12n5y3jrfqbz5csgc01hvbj1lsprcqxh1q8vczy81c3xn2ca"
-+        else if name == "rchive" && platform == "Darwin" then "08azjsx76ldcn9v905vr46xw6j7vx6bzwfk5a110h2rm3sk3c3ic"
-+        else if name == "transmute" && platform == "Darwin" then "19phqddr9qm271zgxv2l1z8ifdalkp7d7hfxcmrzchqfz8d1j8a5"
-+        # Silicon(Apple Silicon) binary hash 
-+        else if name == "xtract" && platform == "Silicon" then "1ml1cxgg0d7bn8xjy723zdsimf56vmd9g0a03fshjg2s0dabgsqg"
-+        else if name == "rchive" && platform == "Silicon" then "0iir3hnzyz49hbqh336m8xrsy7p0r83l4cbwbyn5w0r55pis124i"
-+        else if name == "transmute" && platform == "Silicon" then "1m3wfrp1q9s9xfxy872sa1xzhz6l8q6n3z3wai3cm0x5c6hlm30l"
-+        # ARM Linux binary hash
-+        else if name == "xtract" && platform == "ARM" then "17i7qdra5zmgqvhj0pyw1bb1sx9af0a16qcaa36glanihyq5pvyz"
-+        else if name == "rchive" && platform == "ARM" then "0l0nfxb5787b59scnlqaiqwzxqgxfbaabl9wzx9r0vm81av46w2l"
-+        else if name == "transmute" && platform == "ARM" then "0nalvzaj7fwqqjzyllpxqqv1zvj6znbsgm98sqrm6ackanbs7km2"
-+        # ARM64 Linux binary hash
-+        else if name == "xtract" && platform == "ARM64" then "0q193h6w193qrbbqscvshs66diykg71s4mpfn8xv88z0c3jicf2j"
-+        else if name == "rchive" && platform == "ARM64" then "08bpgyg925w1gdgf665qi6xi76gwr98zpq1wpg6mn6alyhsxzvar"
-+        else if name == "transmute" && platform == "ARM64" then "0xqs1w6k0rqfrxl5fj0yxdnyrlfgryijvvnjiq0np8rc22y0cir3"
-+        else throw "Unsupported System";
-+    };
-+  };
-+
-+  # Determine current platform to install
-+  mainPlatform =
-+    if stdenv.isDarwin then
-+      if stdenv.isAarch64 then "Silicon" else "Darwin"
-+    else if stdenv.isLinux then
-+      if stdenv.isx86_64 then "Linux"
-+      else if stdenv.isAarch64 then "ARM64"
-+      else if stdenv.isAarch32 then "ARM"
-+      else "Linux"
-+    else if stdenv.isCygwin then "CYGWIN_NT"
-+    else "Linux";
-+
-+  # for macOS, alternative platform settings required
-+  altPlatform =
-+    if stdenv.isDarwin then
-+      if stdenv.isAarch64 then "Darwin" else "Silicon"
-+    else "";
-+
-+  unpackPhase = ''
-+    tar xzf $src
-+    cd edirect
-+  '';
-+
-+  buildPhase = ''
-+    # xtract
-+    gunzip -c ${passthru.getBinary "xtract" mainPlatform} > xtract.$mainPlatform
-+    chmod +x xtract.$mainPlatform
-+    
-+    # rchive
-+    gunzip -c ${passthru.getBinary "rchive" mainPlatform} > rchive.$mainPlatform
-+    chmod +x rchive.$mainPlatform
-+    
-+    # transmute
-+    gunzip -c ${passthru.getBinary "transmute" mainPlatform} > transmute.$mainPlatform
-+    chmod +x transmute.$mainPlatform
-+    
-+    # Alternative binaries for macOS 
-+    ${lib.optionalString (altPlatform != "") ''
-+      gunzip -c ${passthru.getBinary "xtract" altPlatform} > xtract.$altPlatform
-+      chmod +x xtract.$altPlatform
-+      
-+      gunzip -c ${passthru.getBinary "rchive" altPlatform} > rchive.$altPlatform
-+      chmod +x rchive.$altPlatform
-+      
-+      gunzip -c ${passthru.getBinary "transmute" altPlatform} > transmute.$altPlatform
-+      chmod +x transmute.$altPlatform
-+    ''}
-+  '';
-+
-+  installPhase = ''
-+        mkdir -p $out/bin $out/edirect
-+
-+        cp -r * $out/edirect/
-+    
-+        for tool in xtract rchive transmute; do
-+          cat > $out/bin/$tool <<EOF
-+    #!/bin/sh
-+    exec $out/edirect/$tool.$mainPlatform "\$@"
-+    EOF
-+          chmod +x $out/bin/$tool
-+        done
-+
-+        for file in eaddress eblast econtact edirect efetch egquery einfo elink epost esearch espell etimelines esummary; do
-+          if [ -f $file ]; then
-+            makeWrapper $out/edirect/$file $out/bin/$file \
-+              --prefix PATH : "${lib.makeBinPath [ perl curl which ]}" \
-+              --prefix PERL5LIB : "$out/edirect" \
-+              --set EDIRECT_PUBMED_MASTER "1" \
-+              --set EDIRECT_TOOLSET_MASTER "1"
-+          fi
-+        done
-+  '';
-+
-+  meta = with lib; {
-+    description = "NCBI Entrez Direct (EDirect) Utility for accessing the NCBI's set of databases";
-+    homepage = "https://www.ncbi.nlm.nih.gov/books/NBK179288/";
-+    license = licenses.publicDomain;
-+    maintainers = with maintainers; [ mulatta ];
-+    platforms = platforms.all;
-+  };
-+}
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390439`
+### `x86_64-linux`
+✅ 1 package built: 
+     * nftrace
+
+In addition I tested the output binary and it works
+```
+$ sudo ./results/nftrace-x86_64-linux/bin/nftrace version
+version 0.1.0
+$ sudo ./results/nftrace-x86_64-linux/bin/nftrace list
+no traces active
+$ sudo ./results/nftrace-x86_64-linux/bin/nftrace add
+$ sudo ./results/nftrace-x86_64-linux/bin/nftrace list
+table inet nftrace-table {
+        comment "table for nftrace"
+        chain nftrace-chain {
+                comment "nftrace chain"
+                type filter hook prerouting priority filter - 10; policy accept;
+                meta nftrace set 1
+        }
+}
+$ sudo ./results/nftrace-x86_64-linux/bin/nftrace monitor
+-snip tons of traffic-
+$ sudo ./results/nftrace-x86_64-linux/bin/nftrace remove
+$ sudo ./results/nftrace-x86_64-linux/bin/nftrace list
+no traces active
+```
+
+Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>

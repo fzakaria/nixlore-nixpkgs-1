@@ -1,45 +1,79 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-icon-picker: init at 0.1.1
-Date: Sun, 16 Mar 2025 13:33:56 +0000
-Message-ID: <390384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-icon-picker: init at 0.1.1
+Date: Sun, 16 Mar 2025 13:33:57 +0000
+Message-ID: <390384.patch.3d0f1e736ac2@nixpkgs.nixlore.dev>
+In-Reply-To: <390384@nixpkgs.nixlore.dev>
+References: <390384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390384/commits/3d0f1e736ac2c3a6c6bac0825c2c39b53d2ac0b2
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nw/nwg-icon-picker/package.nix | 54 +++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/nw/nwg-icon-picker/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390384
-base-commit: 4b50fcdfd7f1b6f815076aa224f37743211bb86a
+diff --git a/pkgs/by-name/nw/nwg-icon-picker/package.nix b/pkgs/by-name/nw/nwg-icon-picker/package.nix
+new file mode 100644
+index 000000000000..9d5235a6b073
+--- /dev/null
++++ b/pkgs/by-name/nw/nwg-icon-picker/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  wrapGAppsHook3,
++  gobject-introspection,
++  gtk3,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "nwg-icon-picker";
++  version = "0.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "nwg-piotr";
++    repo = "nwg-icon-picker";
++    tag = "v${version}";
++    hash = "sha256-Gm3JhS6eq2mSex4VFe71tRf13qWDCSqXoiMvNIhu9Sw=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++    wrapGAppsHook3
++    gobject-introspection
++  ];
++
++  dependencies = with python3Packages; [
++    pygobject3
++    gtk3
++  ];
++
++  postInstall = ''
++    install -Dm444 -t $out/share/pixmaps/ nwg-icon-picker.svg
++    install -Dm444 -t $out/share/applications/ nwg-icon-picker.desktop
++  '';
++
++  # prevent double wrapped binary
++  dontWrapGApps = true;
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  pythonImportsCheck = [
++    "gi"
++  ];
++
++  meta = {
++    description = "GTK icon chooser with a text search option";
++    homepage = "https://github.com/nwg-piotr/nwg-icon-picker";
++    license = lib.licenses.mit;
++    mainProgram = "nwg-icon-picker";
++    maintainers = with lib.maintainers; [ quantenzitrone ];
++  };
++}

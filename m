@@ -1,33 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cannelloni: 1.1.0 -> 1.2.1
-Date: Sun, 16 Mar 2025 22:13:19 +0000
-Message-ID: <389567.c2727676918@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 22:16:53 +0000
+Message-ID: <389567.r2688836101@nixpkgs.nixlore.dev>
 In-Reply-To: <389567@nixpkgs.nixlore.dev>
 References: <389567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389567#issuecomment-2727676918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389567#pullrequestreview-2688836101
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 389567`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cannelloni
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cannelloni
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

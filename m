@@ -1,45 +1,131 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cisco-secure-client: init at 5.1.6.103
-Date: Sun, 16 Mar 2025 10:15:56 +0000
-Message-ID: <390345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cisco-secure-client: init at 5.1.6.103
+Date: Sun, 16 Mar 2025 10:15:57 +0000
+Message-ID: <390345.patch.2f8a220f633b@nixpkgs.nixlore.dev>
+In-Reply-To: <390345@nixpkgs.nixlore.dev>
+References: <390345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390345/commits/2f8a220f633b8265497557ad4fd39ba0adef16e5
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ci/cisco-secure-client/package.nix        | 106 ++++++++++++++++++
+ 1 file changed, 106 insertions(+)
+ create mode 100644 pkgs/by-name/ci/cisco-secure-client/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390345
-base-commit: e47e7cdafffab8b74c2878e02c37696dfcdebca0
+diff --git a/pkgs/by-name/ci/cisco-secure-client/package.nix b/pkgs/by-name/ci/cisco-secure-client/package.nix
+new file mode 100644
+index 000000000000..eb23f10566c7
+--- /dev/null
++++ b/pkgs/by-name/ci/cisco-secure-client/package.nix
+@@ -0,0 +1,106 @@
++{
++  lib,
++  stdenv,
++  buildFHSEnv,
++  fetchurl,
++  writeScript,
++  gtk3,
++  atk,
++  glib,
++  pango,
++  gdk-pixbuf,
++  cairo,
++  libxml2,
++  systemd,
++  boost,
++  zlib,
++
++  zsh,
++}:
++
++let
++  cisco-secure-client = stdenv.mkDerivation rec {
++    pname = "cisco-secure-client";
++    version = "5.1.6.103";
++
++    src = fetchurl {
++      url = "https://www.aim.aoyama.ac.jp/files/vpn/cisco-secure-client-linux64-${version}-predeploy-k9.tar.gz";
++      hash = "sha256-PgtDP3BMaXcJ2pKwMkCOJqY9oBLzGPdabNmtRfoq40Y=";
++    };
++
++    preferLocalBuild = true;
++
++    installPhase = ''
++      cd vpn
++      # install binaries
++      for binary in "vpnagentd" "vpn" "vpndownloader" "vpndownloader-cli" "manifesttool_vpn" "acinstallhelper" "vpnui" "acwebhelper" "load_tun.sh"; do
++        install -Dm755 $binary "$out/bin/$binary"
++      done
++
++      # install libs
++      for lib in "libvpnagentutilities.so" "libvpncommon.so" "libvpncommoncrypt.so" \
++        "libvpnapi.so" "libacruntime.so" "libacciscossl.so" "libacciscocrypto.so" \
++        "cfom.so" "libboost_date_time.so" "libboost_filesystem.so" "libboost_regex.so" "libboost_system.so" \
++        "libboost_thread.so" "libboost_chrono.so" \
++        "libaccurl.so.4.8.0"; do
++          install -Dm755 $lib "$out/lib/$lib"
++      done
++
++      # the installer copies all the other symlinks, but creates this one
++      # for some reason so let's just create it ourselves
++      ln -s $out/lib/libaccurl.so.4.8.0 "$out/lib/libaccurl.so.4"
++
++      # install plugins
++      # we intentionally don't install the telemetry plugin here
++      # because it tries to write to /opt and we don't want that
++      for plugin in "libacwebhelper.so" "libvpnipsec.so"; do
++          install -Dm755 $plugin "$out/bin/plugins/$plugin"
++      done
++
++      cp -R resources "$out/resources"
++    '';
++
++    # stripping self extracting javascript binaries likely breaks them
++    dontStrip = true;
++
++    passthru = {
++      fhs = buildFHSEnv {
++        name = "cisco-secure-client-wrapper";
++
++        targetPkgs = pkgs: [
++          atk
++          boost
++          cairo
++          cisco-secure-client
++          gdk-pixbuf
++          glib
++          gtk3
++          libxml2
++          pango
++          systemd
++          zlib
++
++          zsh
++        ];
++
++        extraBuildCommands = ''
++        '';
++
++        runScript = writeScript "cisco-secure-client-run-script" ''
++          zsh
++        '';
++      };
++    };
++
++    meta = {
++      description = "Cisco AnyConnect Secure Mobility Client";
++      homepage = "https://www.cisco.com/site/us/en/products/security/secure-client";
++      license = lib.licenses.unfree;
++      platforms = [ "x86_64-linux" ];
++      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++      maintainers = with lib.maintainers; [ onny ];
++      mainProgram = "cisco-secure-client";
++    };
++  };
++in
++cisco-secure-client

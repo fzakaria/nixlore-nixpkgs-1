@@ -1,58 +1,47 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wlock: init
-Date: Sun, 16 Mar 2025 22:52:03 +0000
-Message-ID: <390070.c2727694922@nixpkgs.nixlore.dev>
-In-Reply-To: <390070@nixpkgs.nixlore.dev>
-References: <390070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.flowmc: 0.3.4 -> 0.4.0
+Date: Sun, 16 Mar 2025 22:55:15 +0000
+Message-ID: <390519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390070#issuecomment-2727694922
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390519
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This still doesn't build on my system.
+## Things done
 
-```console
-error:
-       … while calling the 'head' builtin
-         at /nix/store/6mji4xwck5qhd86q1dl9c4yw4l3safa5-source/lib/attrsets.nix:1574:11:
-         1573|         || pred here (elemAt values 1) (head values) then
-         1574|           head values
-             |           ^
-         1575|         else
+Changelog: https://github.com/kazewong/flowMC/releases/tag/flowMC-0.4.0
 
-       … while evaluating the attribute 'value'
-         at /nix/store/6mji4xwck5qhd86q1dl9c4yw4l3safa5-source/lib/modules.nix:927:9:
-          926|     in warnDeprecation opt //
-          927|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |         ^
-          928|         inherit (res.defsFinal') highestPrio;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while evaluating the option `system.build.toplevel':
+---
 
-       … while evaluating definitions from `/nix/store/6mji4xwck5qhd86q1dl9c4yw4l3safa5-source/nixos/modules/system/activation/top-level.nix':
+Add a :+1: [reaction] to [pull requests you find important].
 
-       … while evaluating the option `warnings':
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       … while evaluating definitions from `/nix/store/6mji4xwck5qhd86q1dl9c4yw4l3safa5-source/nixos/modules/system/boot/systemd.nix':
-
-       … while evaluating the option `systemd.services.suid-sgid-wrappers.serviceConfig':
-
-       … while evaluating definitions from `/nix/store/6mji4xwck5qhd86q1dl9c4yw4l3safa5-source/nixos/modules/system/boot/systemd.nix':
-
-       … while evaluating the option `systemd.services.suid-sgid-wrappers.script':
-
-       … while evaluating definitions from `/nix/store/6mji4xwck5qhd86q1dl9c4yw4l3safa5-source/nixos/modules/security/wrappers/default.nix':
-
-       … while evaluating the option `security.wrappers.wlock.source':
-
-       … while evaluating definitions from `/nix/store/6mji4xwck5qhd86q1dl9c4yw4l3safa5-source/nixos/modules/services/desktops/wlock.nix':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: An option declaration for `services.wlock.package' has type
-       `lambda' rather than an attribute set.
-       Did you mean to define this outside of `options'?
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390519
+base-commit: 969c542d56e0be818a209465cba33f1a776a6e93

@@ -1,10 +1,12 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qastools: 0.23.0 -> 1.4.0
-Date: Sun, 16 Mar 2025 14:12:47 +0000
-Message-ID: <390394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qastools: 0.23.0 -> 1.4.0
+Date: Sun, 16 Mar 2025 14:12:48 +0000
+Message-ID: <390394.patch.fb385d938452@nixpkgs.nixlore.dev>
+In-Reply-To: <390394@nixpkgs.nixlore.dev>
+References: <390394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390394/commits/fb385d93845243654fc5133a66f66de372ecd1fd
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +18,124 @@ Content-Transfer-Encoding: 8bit
 * Move to pkgs/by-name
 * Add myself as maintainer
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Alexander V. Nikolaev <avn@avnik.info>
 ---
+ pkgs/by-name/qa/qastools/package.nix  | 47 +++++++++++++++++++++++++++
+ pkgs/tools/audio/qastools/default.nix | 40 -----------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 47 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/qa/qastools/package.nix
+ delete mode 100644 pkgs/tools/audio/qastools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390394
-base-commit: 51512e04afa9a2c91279c54f28870c0e52cc9ac2
+diff --git a/pkgs/by-name/qa/qastools/package.nix b/pkgs/by-name/qa/qastools/package.nix
+new file mode 100644
+index 000000000000..b94318db64e2
+--- /dev/null
++++ b/pkgs/by-name/qa/qastools/package.nix
+@@ -0,0 +1,47 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  cmake,
++  alsa-lib,
++  udev,
++  qt6Packages,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "qastools";
++  version = "1.4.0";
++
++  src = fetchFromGitLab {
++    owner = "sebholt";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-mJjhM1y50f44kvxMidM7uqlkkXx1sbJC21vIMEDenoU=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    qt6Packages.wrapQtAppsHook
++  ];
++  buildInputs =
++    [
++      alsa-lib
++      udev
++    ]
++    ++ (with qt6Packages; [
++      qtbase
++      qtsvg
++      qttools
++    ]);
++
++  meta = with lib; {
++    description = "Collection of desktop applications for ALSA configuration";
++    homepage = "https://gitlab.com/sebholt/qastools";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      avnik
++      orivej
++    ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/audio/qastools/default.nix b/pkgs/tools/audio/qastools/default.nix
+deleted file mode 100644
+index 37af3d9e7a61..000000000000
+--- a/pkgs/tools/audio/qastools/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  mkDerivation,
+-  lib,
+-  fetchFromGitLab,
+-  cmake,
+-  alsa-lib,
+-  udev,
+-  qtbase,
+-  qtsvg,
+-  qttools,
+-}:
+-
+-mkDerivation rec {
+-  pname = "qastools";
+-  version = "0.23.0";
+-
+-  src = fetchFromGitLab {
+-    owner = "sebholt";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "19hn64hnvryfmrkdg6rqyzahdbqf1s5y3dcca389jj6sdx93b3ip";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [
+-    alsa-lib
+-    udev
+-    qtbase
+-    qtsvg
+-    qttools
+-  ];
+-
+-  meta = with lib; {
+-    description = "Collection of desktop applications for ALSA configuration";
+-    homepage = "https://gitlab.com/sebholt/qastools";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ orivej ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c13fd742be3..7a81833c89f0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4745,8 +4745,6 @@ with pkgs;
+ 
+   quickbms = pkgsi686Linux.callPackage ../tools/archivers/quickbms { };
+ 
+-  qastools = libsForQt5.callPackage ../tools/audio/qastools { };
+-
+   qdigidoc = libsForQt5.callPackage ../tools/security/qdigidoc { } ;
+ 
+   qjournalctl = libsForQt5.callPackage ../applications/system/qjournalctl { };

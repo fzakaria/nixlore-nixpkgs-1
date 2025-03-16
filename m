@@ -1,17 +1,26 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-stakeholder: init at 0-unstable-2025-03-15
-Date: Sun, 16 Mar 2025 15:30:49 +0000
-Message-ID: <390236.r2688727111@nixpkgs.nixlore.dev>
-In-Reply-To: <390236@nixpkgs.nixlore.dev>
-References: <390236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tests/lua-5: fix checkPropogatedBuildInputs test; cleanup naming; cleanup lint messages
+Date: Sun, 16 Mar 2025 15:33:08 +0000
+Message-ID: <390140.rc1997645123@nixpkgs.nixlore.dev>
+In-Reply-To: <390140.patch.25e5402a4964@nixpkgs.nixlore.dev>
+References: <390140@nixpkgs.nixlore.dev> <390140.patch.25e5402a4964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390236#pullrequestreview-2688727111
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390140#discussion_r1997645123
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/lua-5/tests/default.nix b/pkgs/development/interpreters/lua-5/tests/default.nix
+> @@ -75,12 +75,12 @@ pkgs.recurseIntoAttrs ({
+>  
+>    checkWrapping =
+>      pkgs.runCommandLocal "test-${lua.name}-wrapping"
+> -      ({
+> -      })
+> -      (''
+> +      {
+> +      }
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Let's change this to `{ }` instead? Further down as well.

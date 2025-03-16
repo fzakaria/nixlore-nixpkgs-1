@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbound: 0.37.1 -> 0.38.1
-Date: Sun, 16 Mar 2025 02:09:09 +0000
-Message-ID: <390104.c2727127987@nixpkgs.nixlore.dev>
-In-Reply-To: <390104@nixpkgs.nixlore.dev>
-References: <390104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound-main: 0.39.0-0.rc.0.80.g101d5d22 -> 0.39.0-0.rc.0.161.gfb781f0d
+Date: Sun, 16 Mar 2025 02:10:24 +0000
+Message-ID: <390103.r2688487095@nixpkgs.nixlore.dev>
+In-Reply-To: <390103@nixpkgs.nixlore.dev>
+References: <390103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390104#issuecomment-2727127987
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390103#pullrequestreview-2688487095
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: jljox <jljox@users.noreply.github.com>

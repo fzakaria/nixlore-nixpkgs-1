@@ -1,17 +1,47 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 25.2.9 -> 25.3.3
-Date: Sun, 16 Mar 2025 14:17:33 +0000
-Message-ID: <390014.c2727465068@nixpkgs.nixlore.dev>
-In-Reply-To: <390014@nixpkgs.nixlore.dev>
-References: <390014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spider: init at 2.33.11
+Date: Sun, 16 Mar 2025 14:42:16 +0000
+Message-ID: <389848.c2727477656@nixpkgs.nixlore.dev>
+In-Reply-To: <389848@nixpkgs.nixlore.dev>
+References: <389848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390014#issuecomment-2727465068
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389848#issuecomment-2727477656
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll resort to review-and-comment rather than review-with-comment!
+## `nixpkgs-review` result
 
-Exactly ;)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389848`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spider
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spider
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- spider
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- spider

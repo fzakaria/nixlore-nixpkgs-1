@@ -1,41 +1,75 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/72] postgresqlPackages.pg_repack: fix update script
-Date: Sun, 16 Mar 2025 20:37:58 +0000
-Message-ID: <390487.patch.74b4466fe99e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/72] postgresqlPackages.pgvecto-rs: modernize
+Date: Sun, 16 Mar 2025 20:37:59 +0000
+Message-ID: <390487.patch.d53a22062568@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/74b4466fe99eff242fb73a130f93dc98a885599a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/d53a2206256872d89f2068af119c154a1bfc63ee
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pg_repack.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../sql/postgresql/ext/pgvecto-rs/default.nix    | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_repack.nix b/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-index f7cb29c40ad5..388a82cb29cb 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-@@ -6,6 +6,7 @@
-   postgresqlTestExtension,
-   testers,
-   buildPostgresqlExtension,
-+  gitUpdater,
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+index b7a1496a37fe..800a0b1fa279 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+@@ -1,17 +1,17 @@
+ {
+-  lib,
+   buildPgrxExtension,
+   cargo-pgrx_0_12_0_alpha_1,
+   clang_16,
+   fetchFromGitHub,
++  lib,
+   nix-update-script,
+   nixosTests,
+   openssl,
+   pkg-config,
+   postgresql,
++  replaceVars,
+   rustPlatform,
+   stdenv,
+-  replaceVars,
  }:
  
- buildPostgresqlExtension (finalAttrs: {
-@@ -21,6 +22,10 @@ buildPostgresqlExtension (finalAttrs: {
-     sha256 = "sha256-wfjiLkx+S3zVrAynisX1GdazueVJ3EOwQEPcgUQt7eA=";
-   };
+ let
+@@ -50,7 +50,7 @@ in
+     src = fetchFromGitHub {
+       owner = "tensorchord";
+       repo = "pgvecto.rs";
+-      rev = "v${version}";
++      tag = "v${version}";
+       hash = "sha256-X7BY2Exv0xQNhsS/GA7GNvj9OeVDqVCd/k3lUkXtfgE=";
+     };
  
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "ver_";
-+  };
-+
-   passthru.tests = {
-     version = testers.testVersion {
-       package = finalAttrs.finalPackage;
+@@ -90,18 +90,18 @@ in
+       tests = nixosTests.postgresql.pgvecto-rs.passthru.override postgresql;
+     };
+ 
+-    meta = with lib; {
++    meta = {
+       # Upstream removed support for PostgreSQL 13 on 0.3.0: https://github.com/tensorchord/pgvecto.rs/issues/343
+       broken =
+-        (versionOlder postgresql.version "14")
++        (lib.versionOlder postgresql.version "14")
+         ||
+           # PostgreSQL 17 support issue upstream: https://github.com/tensorchord/pgvecto.rs/issues/607
+           # Check after next package update.
+-          versionAtLeast postgresql.version "17" && version == "0.3.0";
++          lib.versionAtLeast postgresql.version "17" && version == "0.3.0";
+       description = "Scalable, Low-latency and Hybrid-enabled Vector Search in Postgres";
+       homepage = "https://github.com/tensorchord/pgvecto.rs";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [
++      license = lib.licenses.asl20;
++      maintainers = with lib.maintainers; [
+         diogotcorreia
+         esclear
+       ];

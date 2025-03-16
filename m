@@ -1,66 +1,60 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/72] postgresqlPackages.repmgr: modernize
-Date: Sun, 16 Mar 2025 20:38:50 +0000
-Message-ID: <390487.patch.f95649327f16@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/72] postgresqlPackages.rum: modernize
+Date: Sun, 16 Mar 2025 20:38:51 +0000
+Message-ID: <390487.patch.ab69634d94ce@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/f95649327f16f9ecddafc8578dfd289e1e524a86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/ab69634d94ce8c8ed592ca87991e0b0961b17575
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/repmgr.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/servers/sql/postgresql/ext/rum.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/repmgr.nix b/pkgs/servers/sql/postgresql/ext/repmgr.nix
-index a80ac369b7d4..39087deb9599 100644
---- a/pkgs/servers/sql/postgresql/ext/repmgr.nix
-+++ b/pkgs/servers/sql/postgresql/ext/repmgr.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/rum.nix b/pkgs/servers/sql/postgresql/ext/rum.nix
+index f681efd5b9df..71db60cd5406 100644
+--- a/pkgs/servers/sql/postgresql/ext/rum.nix
++++ b/pkgs/servers/sql/postgresql/ext/rum.nix
+@@ -1,10 +1,10 @@
  {
 -  lib,
 -  stdenv,
 +  buildPostgresqlExtension,
-+  curl,
    fetchFromGitHub,
--  postgresql,
-   flex,
--  curl,
-   json_c,
--  buildPostgresqlExtension,
 +  lib,
-+  postgresql,
+   postgresql,
+   postgresqlTestHook,
+-  buildPostgresqlExtension,
 +  stdenv,
  }:
  
- buildPostgresqlExtension rec {
-@@ -16,8 +16,8 @@ buildPostgresqlExtension rec {
+ buildPostgresqlExtension (finalAttrs: {
+@@ -14,7 +14,7 @@ buildPostgresqlExtension (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "EnterpriseDB";
-     repo = "repmgr";
--    rev = "v${version}";
--    sha256 = "sha256-8G2CzzkWTKEglpUt1Gr7d/DuHJvCIEjsbYDMl3Zt3cs=";
-+    tag = "v${version}";
-+    hash = "sha256-8G2CzzkWTKEglpUt1Gr7d/DuHJvCIEjsbYDMl3Zt3cs=";
+     owner = "postgrespro";
+     repo = "rum";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-VsfpxQqRBu9bIAP+TfMRXd+B3hSjuhU2NsutocNiCt8=";
    };
  
-   nativeBuildInputs = [ flex ];
-@@ -27,11 +27,11 @@ buildPostgresqlExtension rec {
-     json_c
-   ];
+@@ -48,11 +48,11 @@ buildPostgresqlExtension (finalAttrs: {
+     installPhase = "touch $out";
+   };
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://repmgr.org/";
-     description = "Replication manager for PostgreSQL cluster";
+     description = "Full text search index method for PostgreSQL";
+     homepage = "https://github.com/postgrespro/rum";
 -    license = licenses.postgresql;
 +    license = lib.licenses.postgresql;
      platforms = postgresql.meta.platforms;
--    maintainers = with maintainers; [ zimbatm ];
-+    maintainers = with lib.maintainers; [ zimbatm ];
+-    maintainers = with maintainers; [ DeeUnderscore ];
++    maintainers = with lib.maintainers; [ DeeUnderscore ];
    };
- }
+ })

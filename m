@@ -1,49 +1,44 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/72] postgresqlPackages.smlar: modernize
-Date: Sun, 16 Mar 2025 20:38:52 +0000
-Message-ID: <390487.patch.87dcf8ebd095@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/72] postgresqlPackages.sqlite_fdw: modernize
+Date: Sun, 16 Mar 2025 20:38:53 +0000
+Message-ID: <390487.patch.7cf6a754321a@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/87dcf8ebd095698f249840a2663cbd293b07d8e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/7cf6a754321ab98d924bfa926697e3d1cbb5c06f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/smlar.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/smlar.nix b/pkgs/servers/sql/postgresql/ext/smlar.nix
-index e7b26482cd72..6906d028fb11 100644
---- a/pkgs/servers/sql/postgresql/ext/smlar.nix
-+++ b/pkgs/servers/sql/postgresql/ext/smlar.nix
+diff --git a/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix b/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
+index bb25a600ecef..efac33fa7759 100644
+--- a/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
++++ b/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
 @@ -1,9 +1,9 @@
  {
 -  lib,
--  stdenv,
 +  buildPostgresqlExtension,
-   fetchgit,
+   fetchFromGitHub,
+-  sqlite,
 +  lib,
    postgresql,
 -  buildPostgresqlExtension,
-+  stdenv,
++  sqlite,
  }:
  
- buildPostgresqlExtension {
-@@ -18,11 +18,11 @@ buildPostgresqlExtension {
+ buildPostgresqlExtension rec {
+@@ -13,7 +13,7 @@ buildPostgresqlExtension rec {
+   src = fetchFromGitHub {
+     owner = "pgspider";
+     repo = "sqlite_fdw";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-zPVIFzUv6UFFHq0Zi5MeQOcvgsfZAKGkkNIGxkTJ+oo=";
+   };
  
-   makeFlags = [ "USE_PGXS=1" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Compute similary of any one-dimensional arrays";
-     homepage = "http://sigaev.ru/git/gitweb.cgi?p=smlar.git";
-     platforms = postgresql.meta.platforms;
--    license = licenses.bsd2;
-+    license = lib.licenses.bsd2;
-     maintainers = [ ];
-     # Broken with no upstream fix available.
-     broken = lib.versionAtLeast postgresql.version "16";

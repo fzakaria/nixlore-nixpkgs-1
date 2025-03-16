@@ -1,39 +1,65 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: allow duplicated dependencies
-Date: Sun, 16 Mar 2025 21:40:02 +0000
-Message-ID: <387337.c2727661053@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 22:06:51 +0000
+Message-ID: <387337.c2727674006@nixpkgs.nixlore.dev>
 In-Reply-To: <387337@nixpkgs.nixlore.dev>
 References: <387337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#issuecomment-2727661053
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#issuecomment-2727674006
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, this does not fix the sui problem. I debugged it by adding "set -x" on the cargo-vendor-dir command:
+You are using `cargoLock.lockFile` (backend: `importCargoLock`)
+instead of `cargoHash` + `useFetchCargoVendor = true` (backend: `fetchCargoVendor`).
 
-```
-+++ ln -s /nix/store/a3hq2s4jsrjlk5flzm6bwibc63habljn-tokio-io-timeout-1.2.0 /nix/store/hrw1qsrqh3mfasw72hlapd0lnkd303a1-cargo-vendor-dir/tokio-io-timeout-1.2.0
-+++ '[' -e /nix/store/a3hq2s4jsrjlk5flzm6bwibc63habljn-tokio-io-timeout-1.2.0/.cargo-config ']'
-+++ for crate in /nix/store/w4njzhl6c2ap84kd6v9c09g3vb3jwpwr-Inflector-0.11.4 /nix/store/61myz4b2wg5bcwrmcgqir98p1kjh0yjf-addchain-0.2.0 /nix/store/dfdynm0vivlyw1cyxabpnkmk0gbfvn6v-add>
-++++ basename /nix/store/pbkdlfdqi3gzigz428kbay8fcwvv6z7z-tokio-macros-2.5.0
-++++ cut -c 34-
-+++ ln -s /nix/store/pbkdlfdqi3gzigz428kbay8fcwvv6z7z-tokio-macros-2.5.0 /nix/store/hrw1qsrqh3mfasw72hlapd0lnkd303a1-cargo-vendor-dir/tokio-macros-2.5.0
-+++ '[' -e /nix/store/pbkdlfdqi3gzigz428kbay8fcwvv6z7z-tokio-macros-2.5.0/.cargo-config ']'
-+++ for crate in /nix/store/w4njzhl6c2ap84kd6v9c09g3vb3jwpwr-Inflector-0.11.4 /nix/store/61myz4b2wg5bcwrmcgqir98p1kjh0yjf-addchain-0.2.0 /nix/store/dfdynm0vivlyw1cyxabpnkmk0gbfvn6v-add>
-++++ basename /nix/store/rk97wgy1a6m8x9z5k05dzw1fmhbqb3wx-tokio-macros-2.5.0
-++++ cut -c 34-
-+++ ln -s /nix/store/rk97wgy1a6m8x9z5k05dzw1fmhbqb3wx-tokio-macros-2.5.0 /nix/store/hrw1qsrqh3mfasw72hlapd0lnkd303a1-cargo-vendor-dir/tokio-macros-2.5.0
-ln: failed to create symbolic link '/nix/store/hrw1qsrqh3mfasw72hlapd0lnkd303a1-cargo-vendor-dir/tokio-macros-2.5.0/rk97wgy1a6m8x9z5k05dzw1fmhbqb3wx-tokio-macros-2.5.0': Permission den>
-+ exitHandler
-+ exitCode=1
-+ set +e
-+ '[' -n '' ']'
-+ ((  1 != 0  ))
-+ runHook failureHook
-+ local hookName=failureHook
-```
+In this PR I only modified `fetchCargoVendor`.
 
-The problem is triggered by 2 versions of the tokio-macros used by sui
+I was able to build sui with this:
+(do note that you need like over 100GiB of storage to build it...)
+```nix
+{
+  lib,
+  rustPlatform,
+  fetchFromGitHub,
+  pkg-config,
+  zstd,
+}:
+
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "sui";
+  version = "1.43.1";
+
+  src = fetchFromGitHub {
+    owner = "MystenLabs";
+    repo = "sui";
+    tag = "mainnet-v${finalAttrs.version}";
+    hash = "sha256-mNljh3HupusGmfT3pXtjqUp7OZHhyWd6jNiFiKlSYpk=";
+  };
+
+  useFetchCargoVendor = true;
+  cargoHash = "sha256-ckotvpQw3WfvJ2YXR/XKT7LamGj7kLtGwMR/qrXpmYc=";
+
+  nativeBuildInputs = [
+    pkg-config
+    rustPlatform.bindgenHook
+  ];
+
+  buildInputs = [
+    zstd
+  ];
+
+  env = {
+    # if this is not set the build will try to invoke git to get the rev
+    GIT_REVISION = "nixpkgs@${finalAttrs.version}";
+    ZSTD_SYS_USE_PKG_CONFIG = true;
+  };
+
+  # the build takes up more than 60G of space even without the checks
+  # my system ran out of space (150G) when having tests enabled
+  doCheck = false;
+
+})
+```

@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnick: 2025.2.0 -> 2025.3.3
-Date: Sun, 16 Mar 2025 07:00:26 +0000
-Message-ID: <390311.patch.a2a04d83a541@nixpkgs.nixlore.dev>
-In-Reply-To: <390311@nixpkgs.nixlore.dev>
-References: <390311@nixpkgs.nixlore.dev>
+Subject: Package request: zelbar
+Date: Sun, 16 Mar 2025 07:02:51 +0000
+Message-ID: <390312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390311/commits/a2a04d83a54189868a8346b374f991df8022550c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390312
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libnick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/li/libnick/package.nix b/pkgs/by-name/li/libnick/package.nix
-index 6d8105a662e7..4a5bb2ec33ca 100644
---- a/pkgs/by-name/li/libnick/package.nix
-+++ b/pkgs/by-name/li/libnick/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libnick";
--  version = "2025.2.0";
-+  version = "2025.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "NickvisionApps";
-     repo = "libnick";
-     tag = finalAttrs.version;
--    hash = "sha256-pPQ4MEWKmPYUQ0FxQpCd7m6kT723pRnh1QTw/W0RY0Q=";
-+    hash = "sha256-5GO39rtSvg96y6VE0Ej4x7j1zDatP6JSktIcyhSrb98=";
-   };
- 
-   nativeBuildInputs =
+Wayland statusbar reading input from STDIN, inspired by [lemonbar](https://github.com/LemonBoy/bar).
+
+### Upstream homepage
+
+https://git.sr.ht/~novakane/zelbar
+
+### Source URL
+
+https://git.sr.ht/~novakane/zelbar/tree
+
+### License
+
+GPL-3.0-only
+
+### Platforms
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390312

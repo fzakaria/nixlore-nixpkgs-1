@@ -1,98 +1,88 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] rustls-ffi: build with rustPlatform.buildRustPackage
-Date: Sun, 16 Mar 2025 23:26:21 +0000
-Message-ID: <390528.patch.02d426823803@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] yara-x: build with buildCAPI
+Date: Sun, 16 Mar 2025 23:26:22 +0000
+Message-ID: <390528.patch.d259e97bd754@nixpkgs.nixlore.dev>
 In-Reply-To: <390528@nixpkgs.nixlore.dev>
 References: <390528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390528/commits/02d4268238033165b195b56a2ef004f05b779f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390528/commits/d259e97bd75464f544369dcf496138befa1b80f3
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rustls-ffi/package.nix | 44 ++++----------------------
- 1 file changed, 6 insertions(+), 38 deletions(-)
+ pkgs/by-name/ya/yara-x/package.nix | 34 +++++++++++++-----------------
+ 1 file changed, 15 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
-index 61bbb514cc75..0b86e053f3d7 100644
---- a/pkgs/by-name/ru/rustls-ffi/package.nix
-+++ b/pkgs/by-name/ru/rustls-ffi/package.nix
-@@ -2,19 +2,13 @@
+diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
+index 4d6766cb0b5d..23ac0fc4e98d 100644
+--- a/pkgs/by-name/ya/yara-x/package.nix
++++ b/pkgs/by-name/ya/yara-x/package.nix
+@@ -1,11 +1,9 @@
+ {
    lib,
+-  rust,
    stdenv,
    fetchFromGitHub,
--  cargo,
    rustPlatform,
+   installShellFiles,
 -  cargo-c,
--  validatePkgConfig,
--  rust,
-   libiconv,
-   darwin,
-   curl,
--  apacheHttpd,
--  testers,
+   testers,
+   yara-x,
  }:
+@@ -14,6 +12,12 @@ rustPlatform.buildRustPackage rec {
+   pname = "yara-x";
+   version = "0.13.0";
  
--stdenv.mkDerivation (finalAttrs: {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustls-ffi";
-   version = "0.14.1";
- 
-@@ -25,49 +19,23 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ZKAyKcKwhnPE6PrfBFjLJKkTlGbdLcmW1EP/xSv2cpM=";
-   };
- 
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    src = finalAttrs.src;
--    name = "${finalAttrs.pname}-${finalAttrs.version}";
--    hash = "sha256-cZ92wSKoygt9x6O/ginOEiCiarlR5qGVFOHrIFdWOWE=";
--  };
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-cZ92wSKoygt9x6O/ginOEiCiarlR5qGVFOHrIFdWOWE=";
++  outputs = [
++    "out"
++    "bin"
++    "dev"
++  ];
 +
-+  buildCAPIOnly = true;
-+  doCheck = false;
- 
-   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     libiconv
-     darwin.apple_sdk.frameworks.Security
-   ];
+   src = fetchFromGitHub {
+     owner = "VirusTotal";
+     repo = "yara-x";
+@@ -24,25 +28,16 @@ rustPlatform.buildRustPackage rec {
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-pD4qyw+TTpmcoX1N3C65VelYszYifm9sFOsEkXEysvo=";
  
 -  nativeBuildInputs = [
--    cargo
--    rustPlatform.cargoSetupHook
+-    installShellFiles
 -    cargo-c
--    validatePkgConfig
 -  ];
--
--  buildPhase = ''
--    runHook preBuild
--    ${rust.envVars.setEnv} cargo cbuild -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    ${rust.envVars.setEnv} cargo cinstall -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--    runHook postInstall
--  '';
--
--  checkPhase = ''
--    runHook preCheck
--    ${rust.envVars.setEnv} cargo ctest -j $NIX_BUILD_CORES --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--    runHook postCheck
--  '';
--
-   passthru.tests = {
-     curl = curl.override {
-       opensslSupport = false;
-       rustlsSupport = true;
-       rustls-ffi = finalAttrs.finalPackage;
-     };
--    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
++  buildCAPI = true;
  
-   meta = with lib; {
+-  postBuild = ''
+-    ${rust.envVars.setEnv} cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-  '';
++  nativeBuildInputs = [ installShellFiles ];
+ 
+-  postInstall =
+-    ''
+-      ${rust.envVars.setEnv} cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
+-    ''
+-    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-      installShellCompletion --cmd yr \
+-        --bash <($out/bin/yr completion bash) \
+-        --fish <($out/bin/yr completion fish) \
+-        --zsh <($out/bin/yr completion zsh)
+-    '';
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd yr \
++      --bash <($bin/bin/yr completion bash) \
++      --fish <($bin/bin/yr completion fish) \
++      --zsh <($bin/bin/yr completion zsh)
++  '';
+ 
+   passthru.tests.version = testers.testVersion {
+     package = yara-x;
+@@ -58,5 +53,6 @@ rustPlatform.buildRustPackage rec {
+       lesuisse
+     ];
+     mainProgram = "yr";
++    pkgConfigModules = [ "yara_x_capi" ];
+   };
+ }

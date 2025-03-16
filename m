@@ -1,23 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Sun, 16 Mar 2025 11:37:18 +0000
-Message-ID: <355847.c2727348475@nixpkgs.nixlore.dev>
-In-Reply-To: <355847@nixpkgs.nixlore.dev>
-References: <355847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: 17.2.0 -> 17.6.0
+Date: Sun, 16 Mar 2025 21:05:57 +0000
+Message-ID: <356040.c2727646747@nixpkgs.nixlore.dev>
+In-Reply-To: <356040@nixpkgs.nixlore.dev>
+References: <356040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2727348475
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356040#issuecomment-2727646747
+X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Like in [#386098](https://github.com/NixOS/nixpkgs/pull/386098), workflow run (https://github.com/NixOS/nixpkgs/actions/runs/13605481225/job/38036587122, requesting maintainers reviews silently fails.
+> I propose a switch to make as upstream does: [leona-ya@9bb4e9b](https://github.com/leona-ya/nixpkgs/commit/9bb4e9bf362f5edb9688df6c88ba2fde59784111)
 
-That's because the [comparison script](https://github.com/NixOS/nixpkgs/blob/2a9b93cff7bab4775e94acbcb665e1a29ce70d97/ci/eval/compare/maintainers.nix#L51-L72) tries to match "changed files" with derivations. But in your case, all the relevant attributes point to `.../android-studio/common.nix` and the PR only touched `../android-studio/default.nix`.
+@leona-ya Thank you! I think  this change makes a lot of sense! do you think it would be best to open a new PR with those changes (I can take care of this)?
 
-But also note this:
+perhaps if @bkp5190 has the spare time we could push that change to this branch and then update the title?
 
-https://github.com/NixOS/nixpkgs/blob/2a9b93cff7bab4775e94acbcb665e1a29ce70d97/ci/eval/compare/maintainers.nix#L62-L71
-
-So it seems you should be able to use `meta.position` to enable maintainer pings for `android-studio` version updates.
+either way, I definitely think using make and mirroring more closely the upstream build approach would be good for reducing nixpkgs maintainer burden

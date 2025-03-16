@@ -1,60 +1,15 @@
-From: "uncenter" <uncenter@uncenter.dev>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter: fix webUISupport
-Date: Sun, 16 Mar 2025 16:12:43 +0000
-Message-ID: <390421.patch.393793af0425@nixpkgs.nixlore.dev>
-In-Reply-To: <390421@nixpkgs.nixlore.dev>
-References: <390421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.youtube-transcript-api: 0.6.3 -> 1.0.3
+Date: Sun, 16 Mar 2025 16:13:42 +0000
+Message-ID: <390254.r2688737645@nixpkgs.nixlore.dev>
+In-Reply-To: <390254@nixpkgs.nixlore.dev>
+References: <390254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390421/commits/393793af0425ca422f3b24d1134bc2e7aa323a2e
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390254#pullrequestreview-2688737645
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/default.nix       | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index b60d48a6430a..8a52e28fb938 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -8,6 +8,8 @@
-   which,
-   rustPlatform,
-   emscripten,
-+  openssl,
-+  pkg-config,
-   callPackage,
-   linkFarm,
-   substitute,
-@@ -173,8 +175,17 @@ rustPlatform.buildRustPackage {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-YaXeApg0U97Bm+kBdFdmfnkgg9GBxxYdaDzgCVN2sbY=";
- 
--  buildInputs = [ installShellFiles ];
--  nativeBuildInputs = [ which ] ++ lib.optionals webUISupport [ emscripten ];
-+  buildInputs =
-+    [ installShellFiles ]
-+    ++ lib.optionals webUISupport [
-+      openssl
-+    ];
-+  nativeBuildInputs =
-+    [ which ]
-+    ++ lib.optionals webUISupport [
-+      emscripten
-+      pkg-config
-+    ];
- 
-   patches = lib.optionals (!webUISupport) [
-     (substitute {
-@@ -193,7 +204,7 @@ rustPlatform.buildRustPackage {
-   preBuild = lib.optionalString webUISupport ''
-     mkdir -p .emscriptencache
-     export EM_CACHE=$(pwd)/.emscriptencache
--    bash ./script/build-wasm --debug
-+    cargo run --package xtask -- build-wasm --debug
-   '';
- 
-   postInstall =
+No longer depends on `mock` for tests.

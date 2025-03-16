@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadered: unbreak
-Date: Sun, 16 Mar 2025 10:13:47 +0000
-Message-ID: <388448.c2727314063@nixpkgs.nixlore.dev>
-In-Reply-To: <388448@nixpkgs.nixlore.dev>
-References: <388448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obelisk: 0.7.0 -> 0.8.0
+Date: Sun, 16 Mar 2025 13:01:22 +0000
+Message-ID: <388281.merged.1742130082@nixpkgs.nixlore.dev>
+In-Reply-To: <388281@nixpkgs.nixlore.dev>
+References: <388281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388448#issuecomment-2727314063
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388281
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5288
+Merged into master as 7a26ed5e6c6ae7c14cc5c72b20108220f1d3db4b.

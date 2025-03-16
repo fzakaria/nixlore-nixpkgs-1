@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libresplit: 0-unstable-2024-09-24 -> 0-unstable-2025-04-05
-Date: Sun, 16 Mar 2025 11:26:22 +0000
-Message-ID: <390363.patch.85e4bcf0905c@nixpkgs.nixlore.dev>
-In-Reply-To: <390363@nixpkgs.nixlore.dev>
-References: <390363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poco: add checkPhase
+Date: Sun, 16 Mar 2025 11:28:17 +0000
+Message-ID: <390150.c2727342929@nixpkgs.nixlore.dev>
+In-Reply-To: <390150@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390363/commits/85e4bcf0905c5803abce1de7925d250fe512e86c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2727342929
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libresplit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libresplit/package.nix b/pkgs/by-name/li/libresplit/package.nix
-index 8ef17056ad05..5eb9d2763e7d 100644
---- a/pkgs/by-name/li/libresplit/package.nix
-+++ b/pkgs/by-name/li/libresplit/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation {
-   pname = "libresplit";
--  version = "0-unstable-2024-09-24";
-+  version = "0-unstable-2025-04-05";
- 
-   src = fetchFromGitHub {
-     owner = "wins1ey";
-     repo = "LibreSplit";
--    rev = "b56ce6743378fc09c9ab621713423754eac945a1";
--    hash = "sha256-mhX5xyBmElPV6NUQRTz8KKL+H1on3WJ4DYatv89MRPo=";
-+    rev = "2dd5dfc684b777b814b4cbd3ea7fee8028157cd5";
-+    hash = "sha256-FHOX6trRjn+IoiVRdbV6mHUUAzxbRLDWluxGM1GxFVk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390150 --skip-package-regex collabora-online`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- craftos-pc
+- ioq3-scion
+- ioquake3
+- litebrowser
+- mumble
+- murmur
+- poco
+- poco.dev
+- pothos
+- projectm-sdl-cpp
+- quake3demo
+- sanjuuni
+- vscode-extensions.jackmacwindows.craftos-pc
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- litebrowser
+- sanjuuni
+
+  :x: 1 package failed to build:
+
+- projectm-sdl-cpp
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev
+
+## Some notes:
+
+on Darwin: `projectm-sdl-cpp` fails with the same error without this pull request, so nothing I can do there.
+I have skipped building `collabora-online` and it's dependencies (`libreoffice`) because my builder is just not strong enough. Also they are still broken, on unstable anyway.

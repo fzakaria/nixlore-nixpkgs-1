@@ -1,65 +1,54 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/72] postgresqlPackages.pg_auto_failover: modernize
-Date: Sun, 16 Mar 2025 20:38:16 +0000
-Message-ID: <390487.patch.290296953298@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/72] postgresqlPackages.pg_bigm: modernize
+Date: Sun, 16 Mar 2025 20:38:17 +0000
+Message-ID: <390487.patch.fdc0616a1719@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/29029695329826ce04b57ee73cae2d87c7e7c7e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/fdc0616a17198f0c66715764aaefef21ad460c09
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sql/postgresql/ext/pg_auto_failover.nix    | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_bigm.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-index 0d43faa7fe2e..dbb723e31049 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-@@ -1,9 +1,9 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_bigm.nix b/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
+index e4c12f676d07..68daf6bcb3d0 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
+@@ -1,8 +1,8 @@
  {
 -  lib,
--  stdenv,
 +  buildPostgresqlExtension,
    fetchFromGitHub,
 +  lib,
    postgresql,
 -  buildPostgresqlExtension,
-+  stdenv,
  }:
  
  buildPostgresqlExtension rec {
-@@ -12,23 +12,23 @@ buildPostgresqlExtension rec {
- 
+@@ -12,17 +12,17 @@ buildPostgresqlExtension rec {
    src = fetchFromGitHub {
-     owner = "citusdata";
--    repo = pname;
+     owner = "pgbigm";
+     repo = "pg_bigm";
 -    rev = "v${version}";
--    sha256 = "sha256-OIWykfFbVskrkPG/zSmZtZjc+W956KSfIzK7f5QOqpI=";
-+    repo = "pg_auto_failover";
 +    tag = "v${version}";
-+    hash = "sha256-OIWykfFbVskrkPG/zSmZtZjc+W956KSfIzK7f5QOqpI=";
+     hash = "sha256-5Uy1DmGZR4WdtRUvNdZ5b9zBHJUb9idcEzW20rkreBs=";
    };
  
-   buildInputs = postgresql.buildInputs;
+   makeFlags = [ "USE_PGXS=1" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "PostgreSQL extension and service for automated failover and high-availability";
-     mainProgram = "pg_autoctl";
-     homepage = "https://github.com/citusdata/pg_auto_failover";
-     changelog = "https://github.com/citusdata/pg_auto_failover/blob/v${version}/CHANGELOG.md";
+     description = "Text similarity measurement and index searching based on bigrams";
+     homepage = "https://pgbigm.osdn.jp/";
      maintainers = [ ];
      platforms = postgresql.meta.platforms;
 -    license = licenses.postgresql;
 +    license = lib.licenses.postgresql;
-     # PostgreSQL 17 support issue upstream: https://github.com/hapostgres/pg_auto_failover/issues/1048
-     # Check after next package update.
--    broken = versionAtLeast postgresql.version "17" && version == "2.1";
-+    broken = lib.versionAtLeast postgresql.version "17" && version == "2.1";
    };
  }

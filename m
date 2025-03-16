@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix khelpcenter manpages
-Date: Sun, 16 Mar 2025 05:50:49 +0000
-Message-ID: <389602.rc1997491214@nixpkgs.nixlore.dev>
-In-Reply-To: <389602.rc1994991370@nixpkgs.nixlore.dev>
-References: <389602@nixpkgs.nixlore.dev> <389602.rc1994991370@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgs/development/compilers/llvm/common/default.?= =?utf-8?q?nix:_move_patches_into=E2=80=A6?=
+Date: Sun, 16 Mar 2025 06:12:15 +0000
+Message-ID: <389658.rc1997494930@nixpkgs.nixlore.dev>
+In-Reply-To: <389658.rc1996016295@nixpkgs.nixlore.dev>
+References: <389658@nixpkgs.nixlore.dev> <389658.rc1996016295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r1997491214
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389658#discussion_r1997494930
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/kio-extras/add-nixos-man-db-config-path.patch b/pkgs/kde/gear/kio-extras/add-nixos-man-db-config-path.patch
-> @@ -0,0 +1,13 @@
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -80,232 +81,7 @@ let
 > [...]
-> +index a2fb6dbf5..cb6f373bc 100644
-> +--- a/man/kio_man.cpp
-> ++++ b/man/kio_man.cpp
-> +@@ -868,6 +868,8 @@ void MANProtocol::constructPath(QStringList &constr_path, QStringList constr_cat
-> +         mc.setFileName("/etc/manpath.config"); // SuSE, Debian
-> +     if (!mc.exists())
-> +         mc.setFileName("/etc/man.config"); // Mandrake
-> ++    if (!mc.exists())
+> -              "libclc/use-default-paths.patch" = [
+> -                {
+> -                  after = "19";
+> -                  path = ../19;
+> -                }
+> -              ];
+> -            };
+> +            patches = args.patches or import ./patches.nix;
 
-Yeah, the indirection is a little weird, but a lot of things already go through /etc, no need to try and shortcut it.
+Done, thanks for the suggestion. I made it even apply at the toplevel of LLVM so someone could theoretically import & override everything.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2025.306.0 -> 2025.316.0
-Date: Sun, 16 Mar 2025 11:37:42 +0000
-Message-ID: <388560.c2727348619@nixpkgs.nixlore.dev>
-In-Reply-To: <388560@nixpkgs.nixlore.dev>
-References: <388560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnu-efi: 3.0.18 -> 4.0.0, adopt, modernise; gnu-efi_3: init at 3.0.19
+Date: Sun, 16 Mar 2025 11:38:06 +0000
+Message-ID: <388761.c2727348764@nixpkgs.nixlore.dev>
+In-Reply-To: <388761@nixpkgs.nixlore.dev>
+References: <388761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388560#issuecomment-2727348619
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761#issuecomment-2727348764
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #390365
+Or we could check if a "master" commit (https://github.com/ipxe/ipxe/tree/master) works. Needs testing though.

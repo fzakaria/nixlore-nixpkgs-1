@@ -1,15 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix build with webUISupport
-Date: Sun, 16 Mar 2025 16:13:37 +0000
-Message-ID: <389807.c2727522443@nixpkgs.nixlore.dev>
-In-Reply-To: <389807@nixpkgs.nixlore.dev>
-References: <389807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] affine: 0.20.4 -> 0.20.5
+Date: Sun, 16 Mar 2025 16:43:49 +0000
+Message-ID: <390020.c2727535898@nixpkgs.nixlore.dev>
+In-Reply-To: <390020@nixpkgs.nixlore.dev>
+References: <390020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389807#issuecomment-2727522443
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390020#issuecomment-2727535898
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this - I found a better way to apply openssl and opened https://github.com/NixOS/nixpkgs/pull/390421, hope that's okay :)
+@NixOS/nixpkgs-merge-bot merge

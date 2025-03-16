@@ -1,23 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indilib, indi-3rdparty: 2.1.1 -> 2.1.2.1
-Date: Sun, 16 Mar 2025 12:00:01 +0000
-Message-ID: <378557.rc1997572590@nixpkgs.nixlore.dev>
-In-Reply-To: <378557.rc1993320938@nixpkgs.nixlore.dev>
-References: <378557@nixpkgs.nixlore.dev> <378557.rc1993320938@nixpkgs.nixlore.dev>
+Subject: Re: virtualboxKvm: broken since virtualbox update (patch not found)
+Date: Sun, 16 Mar 2025 14:56:05 +0000
+Message-ID: <378891.c2727484532@nixpkgs.nixlore.dev>
+In-Reply-To: <378891@nixpkgs.nixlore.dev>
+References: <378891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378557#discussion_r1997572590
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378891#issuecomment-2727484532
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-> @@ -173,7 +173,8 @@ let
->      postPatch = ''
->        substituteInPlace 99-asi.rules \
->          --replace-fail "/bin/echo" "${coreutils}/bin/echo" \
-> -        --replace-fail "/bin/sh" "${bash}/bin/sh"
-> +        --replace-fail "/bin/sh" "${bash}/bin/sh" \
-
-I updated the replace with lib.getBin and lib.getExe where appropriate
+I suppose this was fixed by https://github.com/NixOS/nixpkgs/pull/380089

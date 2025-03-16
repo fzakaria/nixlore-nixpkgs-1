@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Lite5h4dow" <Lite5h4dow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildVscodeExtension: support `finalAttrs` through `lib.extendMkDerivation`
-Date: Sun, 16 Mar 2025 21:34:12 +0000
-Message-ID: <390180.c2727658356@nixpkgs.nixlore.dev>
-In-Reply-To: <390180@nixpkgs.nixlore.dev>
-References: <390180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ytermusic: return cargo.lock to git version
+Date: Sun, 16 Mar 2025 21:34:31 +0000
+Message-ID: <390235.c2727658473@nixpkgs.nixlore.dev>
+In-Reply-To: <390235@nixpkgs.nixlore.dev>
+References: <390235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390180#issuecomment-2727658356
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#issuecomment-2727658473
+X-GitHub-Login: Lite5h4dow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found out the issue. Give me 2 min to fix it.
+am i supposed to make a seperate pr to add myself as a maintainer?

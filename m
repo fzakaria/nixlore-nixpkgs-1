@@ -1,57 +1,59 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/72] postgresqlPackages.pg_ed25519: modernize
-Date: Sun, 16 Mar 2025 20:38:19 +0000
-Message-ID: <390487.patch.1fe9671159f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/72] postgresqlPackages.pg_hint_plan: modernize
+Date: Sun, 16 Mar 2025 20:38:20 +0000
+Message-ID: <390487.patch.db0b636cffbc@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/1fe9671159f70d5c6f7a5e521b40b6258a4ba3d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/db0b636cffbcb5ab2fb424d53f429d3168839013
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pg_ed25519.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_ed25519.nix b/pkgs/servers/sql/postgresql/ext/pg_ed25519.nix
-index 6e823f82b560..4eb97283b5b2 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_ed25519.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_ed25519.nix
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix b/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
+index 20d31530164e..4f4e4ddd8882 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
 @@ -1,9 +1,9 @@
  {
 -  lib,
 -  stdenv,
 +  buildPostgresqlExtension,
-   fetchFromGitLab,
+   fetchFromGitHub,
 +  lib,
    postgresql,
 -  buildPostgresqlExtension,
 +  stdenv,
  }:
  
- buildPostgresqlExtension rec {
-@@ -13,16 +13,16 @@ buildPostgresqlExtension rec {
-   src = fetchFromGitLab {
-     owner = "dwagin";
-     repo = "pg_ed25519";
--    rev = version;
--    sha256 = "16w3qx3wj81bzfhydl2pjhn8b1jak6h7ja9wq1kc626g0siggqi0";
-+    tag = version;
-+    hash = "sha256-IOL3ogbPCMNmwDwpeaCZSoaFLJRX0Oah+ysgyUfHg5s=";
-   };
+ let
+@@ -44,7 +44,7 @@ buildPostgresqlExtension {
+   src = fetchFromGitHub {
+     owner = "ossc-db";
+     repo = "pg_hint_plan";
+-    rev = "REL${lib.versions.major postgresql.version}_${
++    tag = "REL${lib.versions.major postgresql.version}_${
+       builtins.replaceStrings [ "." ] [ "_" ] source.version
+     }";
+     inherit (source) hash;
+@@ -57,11 +57,11 @@ buildPostgresqlExtension {
+ 
+   enableUpdateScript = false;
  
 -  meta = with lib; {
 +  meta = {
-     description = "PostgreSQL extension for signing and verifying ed25519 signatures";
-     homepage = "https://gitlab.com/dwagin/pg_ed25519";
--    maintainers = [ maintainers.renzo ];
-+    maintainers = with lib.maintainers; [ renzo ];
+     description = "Extension to tweak PostgreSQL execution plans using so-called 'hints' in SQL comments";
+     homepage = "https://github.com/ossc-db/pg_hint_plan";
+-    maintainers = with maintainers; [ _1000101 ];
++    maintainers = with lib.maintainers; [ _1000101 ];
      platforms = postgresql.meta.platforms;
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     # Broken with no upstream fix available.
-     broken = lib.versionAtLeast postgresql.version "16";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
    };
+ }

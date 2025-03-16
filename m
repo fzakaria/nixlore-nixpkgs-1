@@ -1,54 +1,47 @@
-From: "sanana" <umutinanerdogan@pm.me>
+From: "dairyisscary" <dairyisscary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipxe: drop unnecessary `gnu-efi` dependency
-Date: Sun, 16 Mar 2025 17:22:40 +0000
-Message-ID: <390434.patch.bd92bdb6ef40@nixpkgs.nixlore.dev>
-In-Reply-To: <390434@nixpkgs.nixlore.dev>
-References: <390434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.39.0 -> 1.40.0
+Date: Sun, 16 Mar 2025 17:23:25 +0000
+Message-ID: <390435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390434/commits/bd92bdb6ef404c9c50eab94c34c826b4c42168b8
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390435
+X-GitHub-Login: dairyisscary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out, iPXE doesn't use GNU-EFI but has its own tools for building
-EFI PE binaries with a GNU toolchain, and as for headers it has a
-vendored-in copy of EFI headers from TianoCore.
----
- pkgs/by-name/gn/gnu-efi/package.nix | 1 -
- pkgs/by-name/ip/ipxe/package.nix    | 2 --
- 2 files changed, 3 deletions(-)
+https://github.com/casey/just/releases/tag/1.40.0
 
-diff --git a/pkgs/by-name/gn/gnu-efi/package.nix b/pkgs/by-name/gn/gnu-efi/package.nix
-index 4c61c8d4c3a3..455c7e0f4a36 100644
---- a/pkgs/by-name/gn/gnu-efi/package.nix
-+++ b/pkgs/by-name/gn/gnu-efi/package.nix
-@@ -41,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.tests = {
-     inherit
-       fwupd-efi
--      ipxe
-       syslinux
-       ;
-   };
-diff --git a/pkgs/by-name/ip/ipxe/package.nix b/pkgs/by-name/ip/ipxe/package.nix
-index c51d9684902b..f603c747e54d 100644
---- a/pkgs/by-name/ip/ipxe/package.nix
-+++ b/pkgs/by-name/ip/ipxe/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   unstableGitUpdater,
-   buildPackages,
--  gnu-efi,
-   mtools,
-   openssl,
-   perl,
-@@ -52,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "1.21.1-unstable-2025-01-10";
- 
-   nativeBuildInputs = [
--    gnu-efi
-     mtools
-     openssl
-     perl
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390435
+base-commit: 06a152f9a174b9131c0c4e6ff08e662f493e2e44

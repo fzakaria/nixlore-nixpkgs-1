@@ -1,56 +1,83 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/72] postgresqlPackages.temporal_tables: modernize
-Date: Sun, 16 Mar 2025 20:38:56 +0000
-Message-ID: <390487.patch.a117e894b3ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/72] postgresqlPackages.timescaledb: modernize
+Date: Sun, 16 Mar 2025 20:38:57 +0000
+Message-ID: <390487.patch.07fff4ea8464@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/a117e894b3abfc613f6b57667c897f73b3cf4d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/07fff4ea84642cb616cda03bdc7be7665903a5c1
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sql/postgresql/ext/temporal_tables.nix       | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../sql/postgresql/ext/timescaledb.nix        | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/temporal_tables.nix b/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
-index 03692a3ad7b6..5374607808a3 100644
---- a/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
-+++ b/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
-@@ -1,9 +1,9 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 8f93c32aed78..db4cf085b1cf 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -1,7 +1,6 @@
  {
--  lib,
--  stdenv,
-+  buildPostgresqlExtension,
+   buildPostgresqlExtension,
+   cmake,
+-  enableUnfree ? true,
    fetchFromGitHub,
-+  lib,
+   lib,
+   libkrb5,
+@@ -9,25 +8,27 @@
+   openssl,
    postgresql,
--  buildPostgresqlExtension,
-+  stdenv,
+   stdenv,
++
++  enableUnfree ? true,
  }:
  
  buildPostgresqlExtension rec {
-@@ -13,15 +13,15 @@ buildPostgresqlExtension rec {
+   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
+   version = "2.18.2";
+ 
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [
+-    openssl
+-    libkrb5
+-  ];
+-
    src = fetchFromGitHub {
-     owner = "arkhipov";
-     repo = "temporal_tables";
--    rev = "v${version}";
--    sha256 = "sha256-7+DCSPAPhsokWDq/5IXNhd7jY6FfzxxUjlsg/VJeD3k=";
-+    tag = "v${version}";
-+    hash = "sha256-7+DCSPAPhsokWDq/5IXNhd7jY6FfzxxUjlsg/VJeD3k=";
+     owner = "timescale";
+     repo = "timescaledb";
+-    rev = version;
++    tag = version;
+     hash = "sha256-/PKk8/cS6jqL+mhSqFU6gybqDx3ld77RLF/uB+1XJCQ=";
    };
+ 
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [
++    openssl
++    libkrb5
++  ];
++
+   cmakeFlags =
+     [
+       "-DSEND_TELEMETRY_DEFAULT=OFF"
+@@ -53,13 +54,13 @@ buildPostgresqlExtension rec {
+ 
+   passthru.tests = nixosTests.postgresql.timescaledb.passthru.override postgresql;
  
 -  meta = with lib; {
 +  meta = {
-     description = "Temporal Tables PostgreSQL Extension";
-     homepage = "https://github.com/arkhipov/temporal_tables";
--    maintainers = with maintainers; [ ggpeti ];
-+    maintainers = with lib.maintainers; [ ggpeti ];
+     description = "Scales PostgreSQL for time-series data via automatic partitioning across time and space";
+     homepage = "https://www.timescale.com/";
+     changelog = "https://github.com/timescale/timescaledb/blob/${version}/CHANGELOG.md";
+-    maintainers = [ maintainers.kirillrdy ];
++    maintainers = with lib.maintainers; [ kirillrdy ];
      platforms = postgresql.meta.platforms;
--    license = licenses.bsd2;
-+    license = lib.licenses.bsd2;
+-    license = with licenses; if enableUnfree then tsl else asl20;
+-    broken = versionOlder postgresql.version "14";
++    license = with lib.licenses; if enableUnfree then tsl else asl20;
++    broken = lib.versionOlder postgresql.version "14";
    };
  }

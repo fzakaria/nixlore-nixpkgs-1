@@ -1,27 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] build-support/go: support `finalAttrs` through `lib.extendMkDerivation`
+Subject: Re: [PATCH 0/1] glitchtip: use finalAttrs pattern
 Date: Sun, 16 Mar 2025 15:13:16 +0000
-Message-ID: <390220.rc1997640704@nixpkgs.nixlore.dev>
-In-Reply-To: <390220.patch.fa65f09a8fc4@nixpkgs.nixlore.dev>
-References: <390220@nixpkgs.nixlore.dev> <390220.patch.fa65f09a8fc4@nixpkgs.nixlore.dev>
+Message-ID: <390404.merged.1742137996@nixpkgs.nixlore.dev>
+In-Reply-To: <390404@nixpkgs.nixlore.dev>
+References: <390404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390220#discussion_r1997640704
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390404
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -10,322 +16,375 @@ lib.extendMkDerivation {
-> [...]
-> -    } // passthru;
-> -
-> -    meta = {
-> -      # Add default meta information.
-> -      platforms = go.meta.platforms or lib.platforms.all;
-> -    } // meta;
-> -  };
-> +          (stdenv.mkDerivation {
-
-Future: this derivation wants the same treatment, maybe.
+Merged into master as de6bff00ff533dced917a3a1a437c5dea6ad23b1.

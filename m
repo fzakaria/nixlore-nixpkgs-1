@@ -1,15 +1,35 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: 0.12.0-unstable-2025-02-28 -> 0.12.0-unstable-2025-03-12
-Date: Sun, 16 Mar 2025 11:47:48 +0000
-Message-ID: <390347.merged.1742125668@nixpkgs.nixlore.dev>
-In-Reply-To: <390347@nixpkgs.nixlore.dev>
-References: <390347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsukimi: 0.19.3 -> 0.19.4
+Date: Sun, 16 Mar 2025 11:48:01 +0000
+Message-ID: <390361.c2727352558@nixpkgs.nixlore.dev>
+In-Reply-To: <390361@nixpkgs.nixlore.dev>
+References: <390361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390347
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390361#issuecomment-2727352558
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a2bbb15872ef1e4ac93cad4c902a4267a2d4d31.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 390361`
+
+Logs: https://github.com/merrkry/nixpkgs-review-gha/actions/runs/13882932758
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsukimi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsukimi

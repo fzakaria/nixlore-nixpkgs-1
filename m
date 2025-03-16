@@ -1,125 +1,557 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: disallow setting config, options in specialArgs of evalModules
-Date: Sun, 16 Mar 2025 12:40:34 +0000
-Message-ID: <388834.c2727374622@nixpkgs.nixlore.dev>
-In-Reply-To: <388834@nixpkgs.nixlore.dev>
-References: <388834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmpi: fix wrapperData on darwin platform
+Date: Sun, 16 Mar 2025 12:47:00 +0000
+Message-ID: <389036.c2727377172@nixpkgs.nixlore.dev>
+In-Reply-To: <389036@nixpkgs.nixlore.dev>
+References: <389036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388834#issuecomment-2727374622
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389036#issuecomment-2727377172
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay since we dont have a performance report in ci for now. I did a comparison of two nixos system evaluations without any modules:
+## `nixpkgs-review` result
 
-  Master
-```json
-{
-  "cpuTime": 3.697922945022583,
-  "envs": {
-    "bytes": 116693440,
-    "elements": 8386940,
-    "number": 6199740
-  },
-  "gc": {
-    "cycles": 4,
-    "heapSize": 655024128,
-    "totalBytes": 987361840
-  },
-  "list": {
-    "bytes": 17014552,
-    "concats": 262373,
-    "elements": 2126819
-  },
-  "nrAvoided": 6220321,
-  "nrExprs": 1405485,
-  "nrFunctionCalls": 5431674,
-  "nrLookups": 3366481,
-  "nrOpUpdateValuesCopied": 15756596,
-  "nrOpUpdates": 396272,
-  "nrPrimOpCalls": 2480453,
-  "nrThunks": 7638911,
-  "sets": {
-    "bytes": 381391424,
-    "elements": 22265372,
-    "number": 1571592
-  },
-  "sizes": {
-    "Attr": 16,
-    "Bindings": 16,
-    "Env": 8,
-    "Value": 24
-  },
-  "symbols": {
-    "bytes": 1041105,
-    "number": 87181
-  },
-  "time": {
-    "cpu": 3.697922945022583,
-    "gc": 1.228,
-    "gcFraction": 0.3320783094339194
-  },
-  "values": {
-    "bytes": 318556104,
-    "number": 13273171
-  }
-}
-```
-  Branch
-```json
-{
-  "cpuTime": 2.979763984680176,
-  "envs": {
-    "bytes": 108966392,
-    "elements": 7910867,
-    "number": 5709932
-  },
-  "gc": {
-    "cycles": 4,
-    "heapSize": 671805440,
-    "totalBytes": 975337952
-  },
-  "list": {
-    "bytes": 15991096,
-    "concats": 262476,
-    "elements": 1998887
-  },
-  "nrAvoided": 5854512,
-  "nrExprs": 1403768,
-  "nrFunctionCalls": 4939656,
-  "nrLookups": 3120541,
-  "nrOpUpdateValuesCopied": 16194862,
-  "nrOpUpdates": 399227,
-  "nrPrimOpCalls": 2353469,
-  "nrThunks": 7527100,
-  "sets": {
-    "bytes": 386707904,
-    "elements": 22593540,
-    "number": 1575704
-  },
-  "sizes": {
-    "Attr": 16,
-    "Bindings": 16,
-    "Env": 8,
-    "Value": 24
-  },
-  "symbols": {
-    "bytes": 1037900,
-    "number": 86950
-  },
-  "time": {
-    "cpu": 2.979763984680176,
-    "gc": 0.986,
-    "gcFraction": 0.3308986903222234
-  },
-  "values": {
-    "bytes": 312670920,
-    "number": 13027955
-  }
-}
-```
-I hope i didn't make any mistakes. But it seems number of thunks going down.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-7638911 -> 7527100  => Delta -1.4%
+Command: `nixpkgs-review pr 389036`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 26 packages marked as broken and skipped:
+
+- froide
+- froide.dist
+- octavePackages.sparsersb
+- python312Packages.froide
+- python312Packages.froide.dist
+- python312Packages.hoomd-blue
+- python312Packages.pydicom-seg
+- python312Packages.pydicom-seg.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist
+- python312Packages.worldengine
+- python312Packages.worldengine.dist
+- python312Packages.wrf-python
+- python312Packages.wrf-python.dist
+- python313Packages.hoomd-blue
+- python313Packages.pydicom-seg
+- python313Packages.pydicom-seg.dist
+- python313Packages.rio-tiler
+- python313Packages.rio-tiler.dist
+- python313Packages.worldengine
+- python313Packages.worldengine.dist
+- python313Packages.wrf-python
+- python313Packages.wrf-python.dist
+- t-rex
+- worldengine-cli
+- worldengine-cli.dist
+
+  :x: 26 packages failed to build:
+
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+- librsb
+- libtensorflow (libtensorflow.python)
+- mni_autoreg
+- mrtrix
+- neuron-full (python312Packages.neuronpy)
+- pnfft
+- pnfft.dev
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python313Packages.qcodes-contrib-drivers
+- python313Packages.qcodes-contrib-drivers.dist
+- rocmPackages_5.rocalution
+- rocmPackages_5.rocprofiler
+
+  :white_check_mark: 474 packages built:
+
+- aligator
+- aligator.doc
+- ants
+- arpack-mpi
+- bicgl
+- bicpl
+- bonmin
+- c3d
+- casadi
+- cdo
+- cloudcompare
+- conglomerate
+- costa
+- cp2k
+- crocoddyl
+- crocoddyl.doc
+- dbcsr
+- dl-poly-classic-mpi
+- dtcmp
+- dtcmp.dev
+- ebtks
+- eccodes
+- elastix
+- elmerfem
+- elpa
+- elpa.dev
+- elpa.doc
+- elpa.man
+- entwine
+- ezminc
+- fftwMpi
+- fftwMpi.dev
+- fftwMpi.info
+- fftwMpi.man
+- freecad
+- freecad-wayland
+- gdal (python312Packages.gdal)
+- getdp
+- globalarrays
+- gmt
+- gnudatalanguage
+- gplates
+- grass
+- gromacsCudaMpi
+- gromacsCudaMpi.dev
+- gromacsCudaMpi.man
+- gromacsDoubleMpi
+- gromacsDoubleMpi.dev
+- gromacsDoubleMpi.man
+- gromacsMpi
+- gromacsMpi.dev
+- gromacsMpi.man
+- haskellPackages.hgdal
+- haskellPackages.hgdal.doc
+- haskellPackages.mpi-hs-binary
+- haskellPackages.mpi-hs-binary.doc
+- haskellPackages.mpi-hs-cereal
+- haskellPackages.mpi-hs-cereal.doc
+- haskellPackages.mpi-hs-store
+- haskellPackages.mpi-hs-store.doc
+- hdf5-fortran-mpi
+- hdf5-fortran-mpi.bin
+- hdf5-fortran-mpi.dev
+- hdf5-mpi
+- hdf5-mpi.bin
+- hdf5-mpi.dev
+- highfive-mpi
+- hp2p
+- hpcg
+- hpl
+- hypre
+- inormalize
+- intensity-normalization (python312Packages.intensity-normalization)
+- intensity-normalization.dist (python312Packages.intensity-normalization.dist)
+- ior
+- ipopt
+- itk (itk_5)
+- itk_5_2
+- labplot
+- lammps-mpi
+- libcircle
+- libcircle.dev
+- libmbd
+- libminc
+- libvdwxc
+- lwgrp
+- lwgrp.dev
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- migrate
+- mim-solvers
+- minc_tools
+- minc_widgets
+- mirtk
+- mpi (openmpi)
+- mpi.dev (openmpi.dev)
+- mpi.man (openmpi.man)
+- mpifileutils
+- mpifileutils.dev
+- mpifileutils.man
+- mumps
+- mumps_par
+- mysql-workbench
+- n3
+- nco
+- ncview
+- ndcurves
+- ndcurves.doc
+- nest-mpi
+- netcdf
+- netcdf-mpi
+- netcdfcxx4
+- netcdffortran
+- netgen (python312Packages.netgen-mesher)
+- neuron-mpi
+- nwchem
+- octavePackages.mapping
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octopus
+- oobicpl
+- openorienteering-mapper
+- openturns
+- osmscout-server
+- otb
+- ovito
+- p4est
+- p4est-dbg
+- p4est-sc
+- p4est-sc-dbg
+- pagmo2
+- paraview
+- parmetis
+- parmmg
+- pdal
+- pdi
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- perl540Packages.Tirex
+- perl540Packages.Tirex.devdoc
+- petsc
+- pfft
+- pfft.dev
+- pflotran
+- pinocchio
+- pinocchio.doc
+- pnetcdf
+- precice
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- pymol
+- pymol.dist
+- python312Packages.aerosandbox
+- python312Packages.aerosandbox.dist
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.boltztrap2
+- python312Packages.boltztrap2.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.cartopy
+- python312Packages.cartopy.dist
+- python312Packages.casadi
+- python312Packages.crocoddyl
+- python312Packages.crocoddyl.doc
+- python312Packages.cyipopt
+- python312Packages.cyipopt.dist
+- python312Packages.dask-mpi
+- python312Packages.dask-mpi.dist
+- python312Packages.django-bootstrap4
+- python312Packages.django-bootstrap4.dist
+- python312Packages.django-bootstrap5
+- python312Packages.django-bootstrap5.dist
+- python312Packages.drf-extra-fields
+- python312Packages.drf-extra-fields.dist
+- python312Packages.eccodes
+- python312Packages.example-robot-data
+- python312Packages.example-robot-data.doc
+- python312Packages.fenics
+- python312Packages.fenics.dist
+- python312Packages.fiona
+- python312Packages.fiona.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.geoarrow-pandas
+- python312Packages.geoarrow-pandas.dist
+- python312Packages.geoarrow-pyarrow
+- python312Packages.geoarrow-pyarrow.dist
+- python312Packages.geodatasets
+- python312Packages.geodatasets.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist
+- python312Packages.geoparquet
+- python312Packages.geoparquet.dist
+- python312Packages.gpaw
+- python312Packages.gpaw.dist
+- python312Packages.gstools
+- python312Packages.gstools.dist
+- python312Packages.h5netcdf
+- python312Packages.h5netcdf.dist
+- python312Packages.h5py-mpi
+- python312Packages.h5py-mpi.dist
+- python312Packages.inequality
+- python312Packages.inequality.dist
+- python312Packages.itk
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.medpy
+- python312Packages.medpy.dist
+- python312Packages.medvol
+- python312Packages.medvol.dist
+- python312Packages.meep
+- python312Packages.meshio
+- python312Packages.meshio.dist
+- python312Packages.mim-solvers
+- python312Packages.momepy
+- python312Packages.momepy.dist
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.mpi4py
+- python312Packages.mpi4py.dist
+- python312Packages.msticpy
+- python312Packages.msticpy.dist
+- python312Packages.napari-nifti
+- python312Packages.napari-nifti.dist
+- python312Packages.ndcurves
+- python312Packages.ndcurves.doc
+- python312Packages.nest
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netcdf4
+- python312Packages.netcdf4.dist
+- python312Packages.neuralfoil
+- python312Packages.neuralfoil.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.odc-geo
+- python312Packages.odc-geo.dist
+- python312Packages.odc-stac
+- python312Packages.odc-stac.dist
+- python312Packages.openturns
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.petsc4py
+- python312Packages.pinocchio
+- python312Packages.pinocchio.doc
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.pygmo
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.pymedio
+- python312Packages.pymedio.dist
+- python312Packages.pyogrio
+- python312Packages.pyogrio.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.pyradiomics
+- python312Packages.pyradiomics.dist
+- python312Packages.python-mapnik
+- python312Packages.python-mapnik.dist
+- python312Packages.qcodes
+- python312Packages.qcodes.dist
+- python312Packages.rasterio
+- python312Packages.rasterio.dist
+- python312Packages.rioxarray
+- python312Packages.rioxarray.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.simpleitk
+- python312Packages.simpleitk.dist
+- python312Packages.sirius
+- python312Packages.sirius.dev
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.torchio
+- python312Packages.torchio.dist
+- python312Packages.tsid
+- python312Packages.tsid.doc
+- python312Packages.wktutils
+- python312Packages.wktutils.dist
+- python313Packages.aerosandbox
+- python313Packages.aerosandbox.dist
+- python313Packages.aligator
+- python313Packages.aligator.doc
+- python313Packages.boltztrap2
+- python313Packages.boltztrap2.dist
+- python313Packages.bsuite
+- python313Packages.bsuite.dist
+- python313Packages.cartopy
+- python313Packages.cartopy.dist
+- python313Packages.casadi
+- python313Packages.crocoddyl
+- python313Packages.crocoddyl.doc
+- python313Packages.cyipopt
+- python313Packages.cyipopt.dist
+- python313Packages.dask-mpi
+- python313Packages.dask-mpi.dist
+- python313Packages.django-bootstrap4
+- python313Packages.django-bootstrap4.dist
+- python313Packages.django-bootstrap5
+- python313Packages.django-bootstrap5.dist
+- python313Packages.drf-extra-fields
+- python313Packages.drf-extra-fields.dist
+- python313Packages.eccodes
+- python313Packages.example-robot-data
+- python313Packages.example-robot-data.doc
+- python313Packages.fenics
+- python313Packages.fenics.dist
+- python313Packages.fiona
+- python313Packages.fiona.dist
+- python313Packages.folium
+- python313Packages.folium.dist
+- python313Packages.gdal
+- python313Packages.geoarrow-pandas
+- python313Packages.geoarrow-pandas.dist
+- python313Packages.geoarrow-pyarrow
+- python313Packages.geoarrow-pyarrow.dist
+- python313Packages.geodatasets
+- python313Packages.geodatasets.dist
+- python313Packages.geopandas
+- python313Packages.geopandas.dist
+- python313Packages.geoparquet
+- python313Packages.geoparquet.dist
+- python313Packages.gpaw
+- python313Packages.gpaw.dist
+- python313Packages.gstools
+- python313Packages.gstools.dist
+- python313Packages.h5netcdf
+- python313Packages.h5netcdf.dist
+- python313Packages.h5py-mpi
+- python313Packages.h5py-mpi.dist
+- python313Packages.inequality
+- python313Packages.inequality.dist
+- python313Packages.intensity-normalization
+- python313Packages.intensity-normalization.dist
+- python313Packages.itk
+- python313Packages.libpysal
+- python313Packages.libpysal.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.mapclassify
+- python313Packages.mapclassify.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.medpy
+- python313Packages.medpy.dist
+- python313Packages.medvol
+- python313Packages.medvol.dist
+- python313Packages.meep
+- python313Packages.meshio
+- python313Packages.meshio.dist
+- python313Packages.mim-solvers
+- python313Packages.momepy
+- python313Packages.momepy.dist
+- python313Packages.morecantile
+- python313Packages.morecantile.dist
+- python313Packages.mpi4py
+- python313Packages.mpi4py.dist
+- python313Packages.msticpy
+- python313Packages.msticpy.dist
+- python313Packages.napari-nifti
+- python313Packages.napari-nifti.dist
+- python313Packages.ndcurves
+- python313Packages.ndcurves.doc
+- python313Packages.nest
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netcdf4
+- python313Packages.netcdf4.dist
+- python313Packages.netgen-mesher
+- python313Packages.neuralfoil
+- python313Packages.neuralfoil.dist
+- python313Packages.odc-geo
+- python313Packages.odc-geo.dist
+- python313Packages.odc-stac
+- python313Packages.odc-stac.dist
+- python313Packages.openturns
+- python313Packages.osmnx
+- python313Packages.osmnx.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.petsc4py
+- python313Packages.pinocchio
+- python313Packages.pinocchio.doc
+- python313Packages.plotnine
+- python313Packages.plotnine.dist
+- python313Packages.proxsuite-nlp
+- python313Packages.proxsuite-nlp.doc
+- python313Packages.pygmo
+- python313Packages.pygmt
+- python313Packages.pygmt.dist
+- python313Packages.pymedio
+- python313Packages.pymedio.dist
+- python313Packages.pyogrio
+- python313Packages.pyogrio.dist
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.pyradiomics
+- python313Packages.pyradiomics.dist
+- python313Packages.python-mapnik
+- python313Packages.python-mapnik.dist
+- python313Packages.qcodes
+- python313Packages.qcodes.dist
+- python313Packages.rasterio
+- python313Packages.rasterio.dist
+- python313Packages.rioxarray
+- python313Packages.rioxarray.dist
+- python313Packages.simpleitk
+- python313Packages.simpleitk.dist
+- python313Packages.sirius
+- python313Packages.sirius.dev
+- python313Packages.torchio
+- python313Packages.torchio.dist
+- python313Packages.tsid
+- python313Packages.tsid.doc
+- python313Packages.wktutils
+- python313Packages.wktutils.dist
+- pytrainer
+- pytrainer.dist
+- qgis
+- qgis-ltr
+- qmapshack
+- quantum-espresso
+- raxml-mpi
+- rocmPackages.rocalution (rocmPackages_6.rocalution)
+- rocmPackages.rocprofiler (rocmPackages_6.rocprofiler)
+- saga
+- scalapack
+- scalapack.dev
+- scotch
+- scotch.bin
+- scotch.dev
+- siesta-mpi
+- simpleitk
+- sirius
+- sirius.dev
+- spfft
+- spla
+- spla.dev
+- sumo
+- superlu_dist
+- survex
+- therion
+- tmpi
+- trilinos-mpi
+- tsid
+- tsid.doc
+- tunnelx
+- udig
+- valhalla
+- vpv
+- xyce-parallel
+- xyce-parallel.doc

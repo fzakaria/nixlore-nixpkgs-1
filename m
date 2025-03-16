@@ -1,60 +1,65 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/72] postgresqlPackages.plpgsql_check: modernize
-Date: Sun, 16 Mar 2025 20:38:47 +0000
-Message-ID: <390487.patch.d3a7181b5edc@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/72] postgresqlPackages.plr: modernize
+Date: Sun, 16 Mar 2025 20:38:48 +0000
+Message-ID: <390487.patch.e3960931e47a@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/d3a7181b5edc03185b582236e545d3aeb6e6bcd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/e3960931e47aa0c04bcba9256575f54b0e348e5f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/servers/sql/postgresql/ext/plr.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index 4ca7244ba407..e660dc5ee614 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -1,10 +1,10 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/plr.nix b/pkgs/servers/sql/postgresql/ext/plr.nix
+index c1148bf92c39..b55812c3f3ce 100644
+--- a/pkgs/servers/sql/postgresql/ext/plr.nix
++++ b/pkgs/servers/sql/postgresql/ext/plr.nix
+@@ -1,11 +1,11 @@
  {
 -  lib,
 -  stdenv,
++  R,
 +  buildPostgresqlExtension,
    fetchFromGitHub,
 +  lib,
+   pkg-config,
+-  R,
    postgresql,
-   postgresqlTestExtension,
 -  buildPostgresqlExtension,
 +  stdenv,
  }:
  
- buildPostgresqlExtension (finalAttrs: {
-@@ -14,7 +14,7 @@ buildPostgresqlExtension (finalAttrs: {
+ buildPostgresqlExtension rec {
+@@ -15,8 +15,8 @@ buildPostgresqlExtension rec {
    src = fetchFromGitHub {
-     owner = "okbob";
-     repo = "plpgsql_check";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-JF0aTYakoHMRdiWcA70mYFvzTiwMhOJZfqRj+6JC6n0=";
+     owner = "postgres-plr";
+     repo = "plr";
+-    rev = "REL8_4_7";
+-    sha256 = "sha256-PdvFEmtKfLT/xfaf6obomPR5hKC9F+wqpfi1heBphRk=";
++    tag = "REL8_4_7";
++    hash = "sha256-PdvFEmtKfLT/xfaf6obomPR5hKC9F+wqpfi1heBphRk=";
    };
  
-@@ -23,12 +23,12 @@ buildPostgresqlExtension (finalAttrs: {
-     sql = "CREATE EXTENSION plpgsql_check;";
-   };
+   nativeBuildInputs = [ pkg-config ];
+@@ -24,12 +24,12 @@ buildPostgresqlExtension rec {
+ 
+   makeFlags = [ "USE_PGXS=1" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Linter tool for language PL/pgSQL";
-     homepage = "https://github.com/okbob/plpgsql_check";
-     changelog = "https://github.com/okbob/plpgsql_check/releases/tag/v${finalAttrs.version}";
+     description = "PL/R - R Procedural Language for PostgreSQL";
+     homepage = "https://github.com/postgres-plr/plr";
+     changelog = "https://github.com/postgres-plr/plr/blob/${src.rev}/changelog.md";
+-    maintainers = with maintainers; [ qoelet ];
++    maintainers = with lib.maintainers; [ qoelet ];
      platforms = postgresql.meta.platforms;
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
+-    license = licenses.gpl2Only;
++    license = lib.licenses.gpl2Only;
    };
- })
+ }

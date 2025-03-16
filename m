@@ -1,43 +1,39 @@
-From: "mmarquez76" <mmarquez76@users.noreply.github.com>
+From: =?utf-8?q?May_M=C3=A1rquez?= <31743217+mmarquez76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix k3s.service crash on multi-node clusters with suggested config
-Date: Sun, 16 Mar 2025 02:05:54 +0000
-Message-ID: <390275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix k3s.service crash on multi-node clusters with suggested config
+Date: Sun, 16 Mar 2025 02:05:55 +0000
+Message-ID: <390275.patch.f00badc853d1@nixpkgs.nixlore.dev>
+In-Reply-To: <390275@nixpkgs.nixlore.dev>
+References: <390275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390275/commits/f00badc853d1c6adfec07d121fe2b16874f438aa
 X-GitHub-Login: mmarquez76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The existing documentation's multi-node config, if used as written, caused `k3s.service` to crash on my cluster with the following error:
-```
-Mar 15 21:56:39 homelab-2 k3s[2675]: time="2025-03-15T21:56:39-04:00" level=info msg="Handling backend connection request [homelab-2]"
-Mar 15 21:56:39 homelab-2 k3s[2675]: time="2025-03-15T21:56:39-04:00" level=info msg="Remotedialer connected to proxy" url="wss://127.0.0.1:6443/v1-k3s/connect"
-Mar 15 21:56:39 homelab-2 k3s[2675]: time="2025-03-15T21:56:39-04:00" level=info msg="Cluster-Http-Server 2025/03/15 21:56:39 http: TLS handshake error from 127.0.0.1:4>
-Mar 15 21:56:40 homelab-2 k3s[2675]: time="2025-03-15T21:56:40-04:00" level=error msg="Sending HTTP 503 response to 127.0.0.1:49588: runtime core not ready"
-Mar 15 21:56:40 homelab-2 k3s[2675]: time="2025-03-15T21:56:40-04:00" level=info msg="Adding member homelab-2-6db61cf2=https://192.168.30.6:2380 to etcd cluster [homela>
-Mar 15 21:56:40 homelab-2 k3s[2675]: time="2025-03-15T21:56:40-04:00" level=info msg="Running kube-proxy --cluster-cidr=10.42.0.0/16 --conntrack-max-per-core=0 --conntr>
-Mar 15 21:56:40 homelab-2 k3s[2675]: E0315 21:56:40.092696    2675 server.go:1051] "Failed to retrieve node info" err="apiserver not ready"
-Mar 15 21:56:41 homelab-2 k3s[2675]: E0315 21:56:41.263604    2675 server.go:1051] "Failed to retrieve node info" err="apiserver not ready"
-Mar 15 21:56:43 homelab-2 k3s[2675]: E0315 21:56:43.586905    2675 server.go:1051] "Failed to retrieve node info" err="apiserver not ready"
-Mar 15 21:56:44 homelab-2 k3s[2675]: time="2025-03-15T21:56:44-04:00" level=debug msg="Wrote ping"
-```
-It seems having `k3s.role` set to `server` on subsequent nodes after the first server causes those subsequent nodes to try and access their own server as a condition of startup, which they're obviously not able to do and causes them to fail startup. Changing the `k3s.role` on subsequent nodes to `agent` fixed this issue for me.
-
-## Things done
-
-- [x] Tested, as applicable:
-  - Config built and k3s service started successfully
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/k3s/docs/USAGE.md | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390275
-base-commit: e858476aa8f859db463349c33ff61e462efcb01d
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/USAGE.md b/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
+index 326118e1712a..5c9601eb9110 100644
+--- a/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
++++ b/pkgs/applications/networking/cluster/k3s/docs/USAGE.md
+@@ -21,7 +21,6 @@
+ ```
+ 
+ Once the above changes are active, you can access your cluster through `sudo k3s kubectl` (e.g. `sudo k3s kubectl cluster-info`) or by using the generated kubeconfig file in `/etc/rancher/k3s/k3s.yaml`.
+-Multi-node setup
+ 
+ ## Multi-Node
+ 
+@@ -45,7 +44,7 @@ Any other subsequent nodes can be added with a slightly different config:
+ {
+   services.k3s = {
+     enable = true;
+-    role = "server"; # Or "agent" for worker only nodes
++    role = "agent";
+     token = "<randomized common secret>";
+     serverAddr = "https://<ip of first node>:6443";
+   };

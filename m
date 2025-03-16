@@ -1,22 +1,15 @@
-From: "marie-bnl" <marie-bnl@users.noreply.github.com>
+From: "LachCrafter" <LachCrafter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tp-auto-kbbl: enable upower service
-Date: Sun, 16 Mar 2025 11:02:11 +0000
-Message-ID: <388006.rc1997559906@nixpkgs.nixlore.dev>
-In-Reply-To: <388006.rc1993473083@nixpkgs.nixlore.dev>
-References: <388006@nixpkgs.nixlore.dev> <388006.rc1993473083@nixpkgs.nixlore.dev>
+Subject: Re: nvidia open: driver won't start after update `570.124.04`
+Date: Sun, 16 Mar 2025 11:50:27 +0000
+Message-ID: <387592.c2727353486@nixpkgs.nixlore.dev>
+In-Reply-To: <387592@nixpkgs.nixlore.dev>
+References: <387592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388006#discussion_r1997559906
-X-GitHub-Login: marie-bnl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387592#issuecomment-2727353486
+X-GitHub-Login: LachCrafter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tp-auto-kbbl.nix b/nixos/modules/services/misc/tp-auto-kbbl.nix
-> @@ -37,6 +37,8 @@ in
->    config = lib.mkIf cfg.enable {
->      environment.systemPackages = [ cfg.package ];
->  
-> +    services.upower.enable = true;
-
-Okay, then I'll leave it that way for now. Thank you!
+Fixed for me in latest kernel release.

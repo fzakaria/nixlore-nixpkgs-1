@@ -1,38 +1,17 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.9+tod1
-Date: Sun, 16 Mar 2025 06:28:53 +0000
-Message-ID: <388905.c2727222390@nixpkgs.nixlore.dev>
-In-Reply-To: <388905@nixpkgs.nixlore.dev>
-References: <388905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmpi: fix wrapperData on darwin platform
+Date: Sun, 16 Mar 2025 07:17:12 +0000
+Message-ID: <389036.c2727237450@nixpkgs.nixlore.dev>
+In-Reply-To: <389036@nixpkgs.nixlore.dev>
+References: <389036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388905#issuecomment-2727222390
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389036#issuecomment-2727237450
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is an overlay for users of `libfprint-2-tod1-vfs0090` once this PR takes effect.
+> @doronbehar can you check how many packages are built success with this pr when it was failed on hydra
 
-overlay
-```nix
-final: prev: {
-  libfprint-2-tod1-vfs0090 =
-    (prev.libfprint-2-tod1-vfs0090.override {
-      libfprint-tod = prev.libfprint-tod.overrideAttrs (old: rec {
-        version = "1.90.7+git20210222+tod1";
-        src = old.src.overrideAttrs {
-          rev = "v${version}";
-          outputHash = "0cj7iy5799pchyzqqncpkhibkq012g3bdpn18pfb19nm43svhn4j";
-          outputHashAlgo = "sha256";
-        };
-        buildInputs = (old.buildInputs or [ ]) ++ [ final.nss ];
-        mesonFlags = [
-          "-Ddrivers=all"
-          "-Dudev_hwdb_dir=${placeholder "out"}/lib/udev/hwdb.d"
-        ];
-      });
-    }).overrideAttrs
-      { meta.broken = false; };
-};
-```
+I'm sorry but I don't understand this sentence :).

@@ -1,88 +1,90 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "VAWVAW" <VAWVAW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hamrs: add darwin support
-Date: Sun, 16 Mar 2025 21:39:08 +0000
-Message-ID: <390502.patch.ce11e7f71936@nixpkgs.nixlore.dev>
-In-Reply-To: <390502@nixpkgs.nixlore.dev>
-References: <390502@nixpkgs.nixlore.dev>
+Subject: nixos/borgbackup: combination of `dumpCommand` and `paths` impossible
+Date: Sun, 16 Mar 2025 21:43:32 +0000
+Message-ID: <390503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390502/commits/ce11e7f71936549d31c54bd54ee57de04786483e
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390503
+X-GitHub-Login: VAWVAW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ha/hamrs/darwin.nix  | 41 +++++++++++++++++++++++++++++++
- pkgs/by-name/ha/hamrs/package.nix |  7 +++++-
- 2 files changed, 47 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ha/hamrs/darwin.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ha/hamrs/darwin.nix b/pkgs/by-name/ha/hamrs/darwin.nix
-new file mode 100644
-index 000000000000..fd8f413ba6d8
---- /dev/null
-+++ b/pkgs/by-name/ha/hamrs/darwin.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  pname,
-+  version,
-+  meta,
-+  fetchurl,
-+  _7zz,
-+  undmg,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  inherit pname version;
-+
-+  src =
-+    if stdenvNoCC.hostPlatform.isAarch64 then
-+      (fetchurl {
-+        url = "https://hamrs-releases.s3.us-east-2.amazonaws.com/${finalAttrs.version}/HAMRS-${finalAttrs.version}.dmg";
-+        hash = "sha256-IQ7r2OLwJW4auiNDddzZ99jXxrtPw3uYoGIUEHU1gtc=";
-+      })
-+    else
-+      (fetchurl {
-+        url = "https://hamrs-releases.s3.us-east-2.amazonaws.com/${finalAttrs.version}/HAMRS-${finalAttrs.version}-intel.dmg";
-+        hash = "sha256-bgWeIARE3gO5FA9MqidfXo1Wdn5wDUa/RNzZBxSKloM=";
-+      });
-+
-+  nativeBuildInputs = if stdenvNoCC.hostPlatform.isAarch64 then [ _7zz ] else [ undmg ];
-+
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -r *.app $out/Applications
-+
-+    runHook postInstall
-+  '';
-+
-+  inherit meta;
-+})
-diff --git a/pkgs/by-name/ha/hamrs/package.nix b/pkgs/by-name/ha/hamrs/package.nix
-index 28d446b2db76..8a8bbf4c830b 100644
---- a/pkgs/by-name/ha/hamrs/package.nix
-+++ b/pkgs/by-name/ha/hamrs/package.nix
-@@ -20,9 +20,14 @@ let
-       "aarch64-linux"
-       "x86_64-linux"
-       "i686-linux"
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-     ];
-     mainProgram = "hamrs";
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-   };
- in
--callPackage ./linux.nix { inherit pname version meta; }
-+if stdenvNoCC.hostPlatform.isDarwin then
-+  callPackage ./darwin.nix { inherit pname version meta; }
-+else
-+  callPackage ./linux.nix { inherit pname version meta; }
+- Unstable (25.05)
+
+### Describe the bug
+
+In normal borg it is possible to create an archive from both stdin input and additional paths. The module wrapper explicitly [denies this](https://github.com/NixOS/nixpkgs/blob/c80f6a7e10b39afcc1894e02ef785b1ad0b0d7e5/nixos/modules/services/backup/borgbackup.nix#L236).
+
+### Steps to reproduce
+
+Add the following to any nixos config
+```nix
+{
+  services.borgbackup.jobs."testjob" = {
+    repo = "something";
+    encryption.mode = "none";
+    paths = [ "/some/path" ];
+    dumpCommand = pkgs.writeShellScript "dumpCommand" "cat /etc/NIXOS";
+  };
+}
+```
+
+### Expected behaviour
+
+The module doesn't explicitly hinder borg functionality.
+
+### Additional context
+
+It is possible when using borg manualy.
+
+```sh
+cd $(mktemp -d)
+borg init -e none repo
+echo testdata > file1
+echo otherdata > file2
+
+cat file2 | borg create repo::archive - file1
+
+borg list repo::archive
+
+#rm -r $(pwd)
+```
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.18, NixOS, 25.05 (Warbler), 25.05.20250313.6607cf7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/sznkl4iwqvxprlg05fx24xx8bd8j7y6l-source`
+
+
+
+### Notify maintainers
+
+@dotlambda @Scrumplex 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390503

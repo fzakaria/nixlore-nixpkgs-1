@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "GGORG0" <GGORG0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.systems: introduce toolchain, cc, and bintools attributes
-Date: Fri, 14 Mar 2025 18:21:03 +0000
-Message-ID: <365057.c2725446712@nixpkgs.nixlore.dev>
-In-Reply-To: <365057@nixpkgs.nixlore.dev>
-References: <365057@nixpkgs.nixlore.dev>
+Subject: Re: Tenacity does not recognise ffmpeg included
+Date: Sun, 16 Mar 2025 10:23:14 +0000
+Message-ID: <365138.c2727318668@nixpkgs.nixlore.dev>
+In-Reply-To: <365138@nixpkgs.nixlore.dev>
+References: <365138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#issuecomment-2725446712
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365138#issuecomment-2727318668
+X-GitHub-Login: GGORG0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebasing, we also have an stdenv board now. I hope this doesn't stall out again because there's a bunch of conflicts and I don't want to rebase this regularly.
+hi, are there any updates on this? I'm getting the asme error

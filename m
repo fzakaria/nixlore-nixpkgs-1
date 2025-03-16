@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 270.250219.0 -> 271.250227.0
-Date: Sun, 16 Mar 2025 13:39:02 +0000
-Message-ID: <388071.merged.1742132342@nixpkgs.nixlore.dev>
-In-Reply-To: <388071@nixpkgs.nixlore.dev>
-References: <388071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jibri: 8.0-173-g77dc5a9 -> 8.0-177-g3325e37
+Date: Sun, 16 Mar 2025 13:39:46 +0000
+Message-ID: <388136.merged.1742132386@nixpkgs.nixlore.dev>
+In-Reply-To: <388136@nixpkgs.nixlore.dev>
+References: <388136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388136
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9667168a69082c40e3008c7c1822ce54ba57490.
+Merged into master as 5ff1d9e7cbcc4513487f8193d64bb6941c03feca.

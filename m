@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 5.0.9 -> 5.1.5
-Date: Sun, 16 Mar 2025 13:25:02 +0000
-Message-ID: <385931.r2688690765@nixpkgs.nixlore.dev>
-In-Reply-To: <385931@nixpkgs.nixlore.dev>
-References: <385931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snagboot: 2.1 -> 2.2
+Date: Sun, 16 Mar 2025 13:26:10 +0000
+Message-ID: <386018.merged.1742131570@nixpkgs.nixlore.dev>
+In-Reply-To: <386018@nixpkgs.nixlore.dev>
+References: <386018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385931#pullrequestreview-2688690765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386018
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 49d4f0d4a8bbea72f57b47d6579d2d974eab7d82.

@@ -1,29 +1,51 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spark: 3.5.4 -> 3.5.5
-Date: Sun, 16 Mar 2025 14:12:03 +0000
-Message-ID: <390389.c2727462070@nixpkgs.nixlore.dev>
-In-Reply-To: <390389@nixpkgs.nixlore.dev>
-References: <390389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qastools: 0.23.0 -> 1.4.0
+Date: Sun, 16 Mar 2025 14:12:47 +0000
+Message-ID: <390394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390389#issuecomment-2727462070
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390394
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
---------- Impacted packages on 'x86_64-linux' ---------
-10 packages updated:
-hadoop hadoop hadoop pig python3.12-dask-yarn python3.12-skein python3.13-dask-yarn python3.13-skein spark spark (3.5.4 → 3.5.5)
+* Update to actual 1.4.0 version
+* Modernize
+* Switch to Qt6
+* Move to pkgs/by-name
+* Add myself as maintainer
 
+## Things done
 
-$ nix build --file /nix/store/qmwhvwkihb10wm18j0z3lx4pn4q3lccz-nixpkgs-review-3.1.0/lib/python3.12/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/illustris/.cache/nixpkgs-review/pr-390389/nixpkgs nixpkgs-overlays=/tmp/nix-shell-1297529-0/tmp8hgqhao2' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/illustris/.cache/nixpkgs-review/pr-390389/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-1297529-0/tmpms_n2wk2.nix --argstr attrs-path /home/illustris/.cache/nixpkgs-review/pr-390389/attrs.nix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/390389
+---
 
---------- Report for 'x86_64-linux' ---------
-14 packages built:
-hadoop hadoop2 hadoop_3_3 pig python312Packages.dask-yarn python312Packages.dask-yarn.dist python312Packages.skein python312Packages.skein.dist python313Packages.dask-yarn python313Packages.dask-yarn.dist python313Packages.skein python313Packages.skein.dist spark spark_3_4
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390394
+base-commit: 51512e04afa9a2c91279c54f28870c0e52cc9ac2

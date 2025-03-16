@@ -1,15 +1,15 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gnu-efi: 3.0.18 -> 4.0.0, adopt, modernise; gnu-efi_3: init at 3.0.19
-Date: Sun, 16 Mar 2025 12:00:34 +0000
-Message-ID: <388761.c2727357608@nixpkgs.nixlore.dev>
-In-Reply-To: <388761@nixpkgs.nixlore.dev>
-References: <388761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: replace pg_config with custom script
+Date: Sun, 16 Mar 2025 12:27:07 +0000
+Message-ID: <388807.c2727369036@nixpkgs.nixlore.dev>
+In-Reply-To: <388807@nixpkgs.nixlore.dev>
+References: <388807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388761#issuecomment-2727357608
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388807#issuecomment-2727369036
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it looks like ipxe does build on aarch64-linux on master with GNU-EFI 4. Maybe it was broken on master previously unrelated to this PR. I'm not making ipxe use GNU-EFI 3 then, however I haven't tested the resulting binaries.
+Added `pg_config` to the `withPackages` wrapper, rebased on a merge-base of master/staging and added release notes.

@@ -1,27 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pam_rundir: init at 1.0.0
-Date: Sun, 16 Mar 2025 22:13:54 +0000
-Message-ID: <390489.rc1997747191@nixpkgs.nixlore.dev>
-In-Reply-To: <390489.patch.0e356a824b9c@nixpkgs.nixlore.dev>
-References: <390489@nixpkgs.nixlore.dev> <390489.patch.0e356a824b9c@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 22:14:02 +0000
+Message-ID: <390489.r2688835003@nixpkgs.nixlore.dev>
+In-Reply-To: <390489@nixpkgs.nixlore.dev>
+References: <390489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390489#discussion_r1997747191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390489#pullrequestreview-2688835003
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pam_rundir/package.nix b/pkgs/by-name/pa/pam_rundir/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    "--securedir=/lib/security"
-> +    "--with-parentdir=/run/user"
-> +  ];
-> +
-> +  installFlags = [
-> +    "DESTDIR=$(out)"
-> +  ];
-> +
-
-add nix-update-script
+Changes requested.

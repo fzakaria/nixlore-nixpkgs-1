@@ -1,29 +1,15 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.manimgl: 1.7.2
-Date: Sun, 16 Mar 2025 00:00:19 +0000
-Message-ID: <389779.c2727066573@nixpkgs.nixlore.dev>
-In-Reply-To: <389779@nixpkgs.nixlore.dev>
-References: <389779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: fix branding
+Date: Sun, 16 Mar 2025 00:02:00 +0000
+Message-ID: <389712.merged.1742083320@nixpkgs.nixlore.dev>
+In-Reply-To: <389712@nixpkgs.nixlore.dev>
+References: <389712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389779#issuecomment-2727066573
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389712
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389779`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.manimgl
-- python312Packages.manimgl.dist
-- python313Packages.manimgl
-- python313Packages.manimgl.dist
+Merged into master as d15b2e4fca42f80ad627016441678206fa3407eb.

@@ -1,38 +1,69 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stats: 2.11.32 -> 2.11.35
-Date: Sun, 16 Mar 2025 17:42:00 +0000
-Message-ID: <390440.patch.7e23f15609b5@nixpkgs.nixlore.dev>
-In-Reply-To: <390440@nixpkgs.nixlore.dev>
-References: <390440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maple-mono: 6.4 -> 7.0
+Date: Sun, 16 Mar 2025 17:43:19 +0000
+Message-ID: <390400.c2727560436@nixpkgs.nixlore.dev>
+In-Reply-To: <390400@nixpkgs.nixlore.dev>
+References: <390400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390440/commits/7e23f15609b569c173ba2eb1d30e194232e4f766
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#issuecomment-2727560436
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/exelban/stats/releases/tag/v2.11.35
-Diff: https://github.com/exelban/stats/compare/v2.11.32...v2.11.35
----
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index c9ec6087aa74..38cf3474661b 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.11.32";
-+  version = "2.11.35";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-3ObXD4DiJGlZhr+ItoBsF6cXuvecoyfKUDHXtAlBGks=";
-+    hash = "sha256-A033eMKoQQ7Zz7P/UmndTqWQ8HjUhkW0ysb2M7px6RM=";
-   };
- 
-   sourceRoot = ".";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390400`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 44 packages built:
+
+- maple-mono
+- maple-mono-CN
+- maple-mono-CN-unhinted
+- maple-mono-NF
+- maple-mono-NF-CN
+- maple-mono-NF-CN-unhinted
+- maple-mono-NF-unhinted
+- maple-mono-NL-CN
+- maple-mono-NL-CN-unhinted
+- maple-mono-NL-NF
+- maple-mono-NL-NF-CN
+- maple-mono-NL-NF-CN-unhinted
+- maple-mono-NL-NF-unhinted
+- maple-mono-NL-OTF
+- maple-mono-NL-TTF
+- maple-mono-NL-TTF-AutoHint
+- maple-mono-NL-Variable
+- maple-mono-NL-Woff2
+- maple-mono-Normal-CN
+- maple-mono-Normal-CN-unhinted
+- maple-mono-Normal-NF
+- maple-mono-Normal-NF-CN
+- maple-mono-Normal-NF-CN-unhinted
+- maple-mono-Normal-NF-unhinted
+- maple-mono-Normal-OTF
+- maple-mono-Normal-TTF
+- maple-mono-autohint (maple-mono-Normal-TTF-AutoHint)
+- maple-mono-Normal-Variable
+- maple-mono-Normal-Woff2
+- maple-mono-NormalNL-CN
+- maple-mono-NormalNL-CN-unhinted
+- maple-mono-NormalNL-NF
+- maple-mono-NormalNL-NF-CN
+- maple-mono-NormalNL-NF-CN-unhinted
+- maple-mono-NormalNL-NF-unhinted
+- maple-mono-NormalNL-OTF
+- maple-mono-NormalNL-TTF
+- maple-mono-NormalNL-TTF-AutoHint
+- maple-mono-NormalNL-Variable
+- maple-mono-NormalNL-Woff2
+- maple-mono-otf
+- maple-mono-truetype-autohint
+- maple-mono-variable
+- maple-mono-woff2

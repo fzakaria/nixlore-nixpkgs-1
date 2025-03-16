@@ -1,45 +1,31 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] palemoon-bin: 33.6.0.1 -> 33.6.1
-Date: Sun, 16 Mar 2025 12:37:28 +0000
-Message-ID: <390376.patch.14b6ba9bb2c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] dovi-tool: point changelog to concrete release
+Date: Sun, 16 Mar 2025 12:37:29 +0000
+Message-ID: <390376.patch.347b510ba1eb@nixpkgs.nixlore.dev>
 In-Reply-To: <390376@nixpkgs.nixlore.dev>
 References: <390376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390376/commits/14b6ba9bb2c0c57725ce707031c6ca29434b5690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390376/commits/347b510ba1eb0ad6ca1ff5c52783c831080ace09
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/do/dovi-tool/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 3cb1857b5bcc..93c27b9acdd5 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.6.0.1";
-+  version = "33.6.1";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -172,11 +172,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-oIgJOLn4+JgRN4dHmSPc5jNIzt9bPYo1f88yyIpylgg=";
-+          hash = "sha256-OaiY34UcPZ0zxDZP/VrJyEXou2Kz77SqMuJMiVCRIbA=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-2ljQPbmZWzg4BAujLnlfl9LM3VHSVIIach8NmL6ged8=";
-+          hash = "sha256-Yq9bpvyNP+tOKvcZbjxbNhrtimi6Ylb5vBytx+OEgiI=";
-         };
-       };
- 
+diff --git a/pkgs/by-name/do/dovi-tool/package.nix b/pkgs/by-name/do/dovi-tool/package.nix
+index 1c08f738a2e5..8e4422dc72cd 100644
+--- a/pkgs/by-name/do/dovi-tool/package.nix
++++ b/pkgs/by-name/do/dovi-tool/package.nix
+@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     description = "CLI tool combining multiple utilities for working with Dolby Vision";
+     homepage = "https://github.com/quietvoid/dovi_tool";
+-    changelog = "https://github.com/quietvoid/dovi_tool/releases";
++    changelog = "https://github.com/quietvoid/dovi_tool/releases/tag/${finalAttrs.version}";
+     mainProgram = "dovi_tool";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ plamper ];

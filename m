@@ -1,53 +1,61 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/72] postgresqlPackages.tsja: modernize
-Date: Sun, 16 Mar 2025 20:38:59 +0000
-Message-ID: <390487.patch.5018714b3183@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/72] postgresqlPackages.wal2json: modernize
+Date: Sun, 16 Mar 2025 20:39:00 +0000
+Message-ID: <390487.patch.d14917c317a0@nixpkgs.nixlore.dev>
 In-Reply-To: <390487@nixpkgs.nixlore.dev>
 References: <390487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/5018714b3183beafb38a6b6cb4a44758292be0c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487/commits/d14917c317a01d85edf755b30ff36251335be7a8
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/tsja.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/servers/sql/postgresql/ext/wal2json.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/tsja.nix b/pkgs/servers/sql/postgresql/ext/tsja.nix
-index 15df1763e2bf..0aafc6772363 100644
---- a/pkgs/servers/sql/postgresql/ext/tsja.nix
-+++ b/pkgs/servers/sql/postgresql/ext/tsja.nix
-@@ -1,10 +1,10 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/wal2json.nix b/pkgs/servers/sql/postgresql/ext/wal2json.nix
+index 9562c738eb1f..2ec7d3c44e74 100644
+--- a/pkgs/servers/sql/postgresql/ext/wal2json.nix
++++ b/pkgs/servers/sql/postgresql/ext/wal2json.nix
+@@ -1,9 +1,9 @@
  {
 -  lib,
-   fetchzip,
--  nixosTests,
--  stdenv,
+-  fetchFromGitHub,
+-  postgresql,
+   buildPostgresqlExtension,
++  fetchFromGitHub,
 +  lib,
-   mecab,
-+  nixosTests,
-   postgresql,
-+  stdenv,
+   nixosTests,
++  postgresql,
  }:
  
- stdenv.mkDerivation rec {
-@@ -37,12 +37,12 @@ stdenv.mkDerivation rec {
+ buildPostgresqlExtension rec {
+@@ -15,20 +15,20 @@ buildPostgresqlExtension rec {
+   src = fetchFromGitHub {
+     owner = "eulerto";
+     repo = "wal2json";
+-    rev = "wal2json_2_6";
+-    sha256 = "sha256-+QoACPCKiFfuT2lJfSUmgfzC5MXf75KpSoc2PzPxKyM=";
++    tag = "wal2json_2_6";
++    hash = "sha256-+QoACPCKiFfuT2lJfSUmgfzC5MXf75KpSoc2PzPxKyM=";
+   };
  
-   passthru.tests = nixosTests.postgresql.tsja.passthru.override postgresql;
+   makeFlags = [ "USE_PGXS=1" ];
+ 
+   passthru.tests = nixosTests.postgresql.wal2json.passthru.override postgresql;
  
 -  meta = with lib; {
 +  meta = {
-     description = "PostgreSQL extension implementing Japanese text search";
-     homepage = "https://www.amris.jp/tsja/index.html";
--    maintainers = with maintainers; [ chayleaf ];
-+    maintainers = with lib.maintainers; [ chayleaf ];
-     # GNU-specific linker options are used
--    platforms = platforms.gnu;
--    license = licenses.gpl2Only;
-+    platforms = lib.platforms.gnu;
-+    license = lib.licenses.gpl2Only;
+     description = "PostgreSQL JSON output plugin for changeset extraction";
+     homepage = "https://github.com/eulerto/wal2json";
+     changelog = "https://github.com/eulerto/wal2json/releases/tag/${src.rev}";
+-    maintainers = with maintainers; [ euank ];
++    maintainers = with lib.maintainers; [ euank ];
+     platforms = postgresql.meta.platforms;
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
    };
  }

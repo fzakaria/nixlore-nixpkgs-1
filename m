@@ -1,69 +1,47 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maple-mono: 6.4 -> 7.0
-Date: Sun, 16 Mar 2025 17:43:19 +0000
-Message-ID: <390400.c2727560436@nixpkgs.nixlore.dev>
-In-Reply-To: <390400@nixpkgs.nixlore.dev>
-References: <390400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koboldcpp: 1.85 -> 1.86.2
+Date: Sun, 16 Mar 2025 17:46:08 +0000
+Message-ID: <390441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#issuecomment-2727560436
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390441
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.86.2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 390400`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 44 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- maple-mono
-- maple-mono-CN
-- maple-mono-CN-unhinted
-- maple-mono-NF
-- maple-mono-NF-CN
-- maple-mono-NF-CN-unhinted
-- maple-mono-NF-unhinted
-- maple-mono-NL-CN
-- maple-mono-NL-CN-unhinted
-- maple-mono-NL-NF
-- maple-mono-NL-NF-CN
-- maple-mono-NL-NF-CN-unhinted
-- maple-mono-NL-NF-unhinted
-- maple-mono-NL-OTF
-- maple-mono-NL-TTF
-- maple-mono-NL-TTF-AutoHint
-- maple-mono-NL-Variable
-- maple-mono-NL-Woff2
-- maple-mono-Normal-CN
-- maple-mono-Normal-CN-unhinted
-- maple-mono-Normal-NF
-- maple-mono-Normal-NF-CN
-- maple-mono-Normal-NF-CN-unhinted
-- maple-mono-Normal-NF-unhinted
-- maple-mono-Normal-OTF
-- maple-mono-Normal-TTF
-- maple-mono-autohint (maple-mono-Normal-TTF-AutoHint)
-- maple-mono-Normal-Variable
-- maple-mono-Normal-Woff2
-- maple-mono-NormalNL-CN
-- maple-mono-NormalNL-CN-unhinted
-- maple-mono-NormalNL-NF
-- maple-mono-NormalNL-NF-CN
-- maple-mono-NormalNL-NF-CN-unhinted
-- maple-mono-NormalNL-NF-unhinted
-- maple-mono-NormalNL-OTF
-- maple-mono-NormalNL-TTF
-- maple-mono-NormalNL-TTF-AutoHint
-- maple-mono-NormalNL-Variable
-- maple-mono-NormalNL-Woff2
-- maple-mono-otf
-- maple-mono-truetype-autohint
-- maple-mono-variable
-- maple-mono-woff2
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390441
+base-commit: 272717e36b1398e357fd8cc03df8128730abd170

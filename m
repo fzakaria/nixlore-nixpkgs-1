@@ -1,31 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
-Date: Sun, 16 Mar 2025 15:01:53 +0000
-Message-ID: <390310.rc1997638423@nixpkgs.nixlore.dev>
-In-Reply-To: <390310.patch.27dfabde2abc@nixpkgs.nixlore.dev>
-References: <390310@nixpkgs.nixlore.dev> <390310.patch.27dfabde2abc@nixpkgs.nixlore.dev>
+Subject: Re: mixRelease fails when cross compiling under QEMU
+Date: Sun, 16 Mar 2025 15:02:06 +0000
+Message-ID: <390192.c2727487628@nixpkgs.nixlore.dev>
+In-Reply-To: <390192@nixpkgs.nixlore.dev>
+References: <390192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310#discussion_r1997638423
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390192#issuecomment-2727487628
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3-ttf/package.nix b/pkgs/by-name/sd/sdl3-ttf/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    homepage = "https://github.com/libsdl-org/SDL_ttf";
-> +    license = lib.licenses.zlib;
-> +    maintainers = with lib.maintainers; [
-> +      charain
-> +      Emin017
-> +    ];
-> +    pkgConfigModules = [ "sdl3-ttf" ];
-> +  };
+> If that isn't possible, enabling this flag on something more coarse-grained, like detecting simply that we're in a cross-compilation might still be a better end user experience (if even that can be detected). I'm not sure what the disadvantage to enabling this flag is, I believe it only applies to the build so I think at worst it could make builds slightly slower.
 
-Platforms don't have a reasonable default.
-```suggestion
-    platforms = lib.platforms.all;
-  };
-```
+Sounds like a good idea to me. Not sure if it can be done easily however.

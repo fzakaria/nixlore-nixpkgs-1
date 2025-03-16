@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] orthanc: init at 1.12.6, nixos/orthanc: init
-Date: Sun, 16 Mar 2025 17:00:40 +0000
-Message-ID: <385329.rc1997662256@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 17:25:43 +0000
+Message-ID: <385329.rc1997666822@nixpkgs.nixlore.dev>
 In-Reply-To: <385329.rc1996685136@nixpkgs.nixlore.dev>
 References: <385329@nixpkgs.nixlore.dev> <385329.rc1996685136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329#discussion_r1997662256
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329#discussion_r1997666822
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = lib.mkIf cfg.enable {
 > +    services.orthanc.settings = options.services.orthanc.settings.default;
 
-This is something that has been suggested by @SuperSandro2000 in https://github.com/NixOS/nixpkgs/pull/385329#discussion_r1995546443. I didn't know that trick. I made a quick search in `nixpkgs` and something similar is done in `nixos/paperless` too.
+OK, I think it's fine probably, it just struck me as unusual

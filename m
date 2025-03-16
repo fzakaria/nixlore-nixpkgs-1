@@ -1,27 +1,29 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgs/development/compilers/llvm/common/default.?= =?utf-8?q?nix:_move_patches_into=E2=80=A6?=
-Date: Sun, 16 Mar 2025 06:12:15 +0000
-Message-ID: <389658.rc1997494930@nixpkgs.nixlore.dev>
-In-Reply-To: <389658.rc1996016295@nixpkgs.nixlore.dev>
-References: <389658@nixpkgs.nixlore.dev> <389658.rc1996016295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] slepc: init at 3.22.2
+Date: Sun, 16 Mar 2025 07:05:33 +0000
+Message-ID: <389678.rc1997504249@nixpkgs.nixlore.dev>
+In-Reply-To: <389678.patch.1cde35aa8fd6@nixpkgs.nixlore.dev>
+References: <389678@nixpkgs.nixlore.dev> <389678.patch.1cde35aa8fd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389658#discussion_r1997494930
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678#discussion_r1997504249
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -80,232 +81,7 @@ let
+> diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
+> @@ -92,20 +92,16 @@ stdenv.mkDerivation rec {
 > [...]
-> -              "libclc/use-default-paths.patch" = [
-> -                {
-> -                  after = "19";
-> -                  path = ../19;
-> -                }
-> -              ];
-> -            };
-> +            patches = args.patches or import ./patches.nix;
+>  
+> -  postPatch =
+> -    ''
+> -      patchShebangs ./lib/petsc/bin
+> -    ''
+> -    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> -      substituteInPlace config/install.py \
+> -        --replace /usr/bin/install_name_tool ${cctools}/bin/install_name_tool
 
-Done, thanks for the suggestion. I made it even apply at the toplevel of LLVM so someone could theoretically import & override everything.
+> substitute install_name_tool replace nothing but echo quiet
+
+This part of the Git commit is not clear to me. Do you mean the substitution hasn't done anything?

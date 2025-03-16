@@ -1,17 +1,56 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Sun, 16 Mar 2025 15:28:38 +0000
-Message-ID: <367406.rc1997644140@nixpkgs.nixlore.dev>
-In-Reply-To: <367406.rc1997455386@nixpkgs.nixlore.dev>
-References: <367406@nixpkgs.nixlore.dev> <367406.rc1997455386@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 15:36:18 +0000
+Message-ID: <367406.c2727504213@nixpkgs.nixlore.dev>
+In-Reply-To: <367406@nixpkgs.nixlore.dev>
+References: <367406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#discussion_r1997644140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2727504213
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
+## `nixpkgs-review` result
 
-Good idea, I kept 3.nix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367406`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- ansel
+- cinelerra
+- darktable
+- exrtools
+- gimp-with-plugins
+- gimpPlugins.gmic
+- gmic
+- gmic-qt
+- gmic.dev
+- gmic.lib
+- gmic.man
+- gwyddion
+- hikounomizu
+- libsForQt5.kimageformats
+- libyafaray
+- nomacs
+- nomacs.man
+- nzportable
+- openexr
+- openexr.bin
+- openexr.dev
+- openexr.doc
+- openexr_2
+- openexr_2.bin
+- openexr_2.dev
+- openexr_2.doc
+- openexrid-unstable
+- openexrid-unstable.dev
+- openexrid-unstable.lib
+- photoprism
+- synfigstudio

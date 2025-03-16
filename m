@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Git: 2.48.1 -> 2.49.0
-Date: Sun, 16 Mar 2025 18:44:13 +0000
-Message-ID: <385402.c2727587714@nixpkgs.nixlore.dev>
-In-Reply-To: <385402@nixpkgs.nixlore.dev>
-References: <385402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orthanc: init at 1.12.6, nixos/orthanc: init
+Date: Sun, 16 Mar 2025 19:47:37 +0000
+Message-ID: <385329.merged.1742154457@nixpkgs.nixlore.dev>
+In-Reply-To: <385329@nixpkgs.nixlore.dev>
+References: <385329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385402#issuecomment-2727587714
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385329
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Switching libraries changed the hashes in the `fetchgit` tests that kept the `.git` directory, so the zlib-ng outputs aren't byte-for-byte identical to the zlib ones. I expect that's fine in the vast majority of cases – changing the dependencies would change the derivation output anyway – but I wouldn't want to assume those changes don't cause more significant issues for at least some packages, so it's probably safer to approach this on a package-by-package basis.
-
-Breaking `leaveDotGit` FOD hashes seems scary. I know they’re not super reliable to begin with, but I worry about this breaking things silently throughout the tree (outdated FOD hashes aren’t really caught by Hydra) and in external projects. We might want to have `fetchgit` use Git with `zlib` instead when `leaveDotGit` is on?
+Merged into master as 79e95661a6b0ad75ed129288293f8d4d5032f1e0.

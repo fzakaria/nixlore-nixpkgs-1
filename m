@@ -1,19 +1,15 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremotesf: 2.6.0 -> 2.7.5
-Date: Sun, 16 Mar 2025 18:37:56 +0000
-Message-ID: <388318.r2688766286@nixpkgs.nixlore.dev>
-In-Reply-To: <388318@nixpkgs.nixlore.dev>
-References: <388318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix various blocking haskell packages
+Date: Sun, 16 Mar 2025 19:39:40 +0000
+Message-ID: <388510.c2727613606@nixpkgs.nixlore.dev>
+In-Reply-To: <388510@nixpkgs.nixlore.dev>
+References: <388510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388318#pullrequestreview-2688766286
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510#issuecomment-2727613606
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sorry this took a bit longer. PR looks fine, new version working. Thanks for the bump and updates of the deps.
-
-Reviewed-by: sochotnicky <sochotnicky@users.noreply.github.com>
+@maralorn @sternenseemann is this good to go, or are further changes needed?

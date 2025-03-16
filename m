@@ -1,19 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piday25: init at 0-unstable-2025-03-13
-Date: Sun, 16 Mar 2025 14:30:03 +0000
-Message-ID: <390353.r2688712825@nixpkgs.nixlore.dev>
-In-Reply-To: <390353@nixpkgs.nixlore.dev>
-References: <390353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: 0.10.1 -> 0.10.2
+Date: Sun, 16 Mar 2025 14:30:24 +0000
+Message-ID: <390383.c2727471697@nixpkgs.nixlore.dev>
+In-Reply-To: <390383@nixpkgs.nixlore.dev>
+References: <390383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390353#pullrequestreview-2688712825
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390383#issuecomment-2727471697
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Neat package
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 390383`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- beszel

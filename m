@@ -1,12 +1,12 @@
 From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabtap: 1.43 -> 99.9.9
-Date: Sun, 16 Mar 2025 18:12:58 +0000
-Message-ID: <390278.c2727574087@nixpkgs.nixlore.dev>
-In-Reply-To: <390278@nixpkgs.nixlore.dev>
-References: <390278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk-cli: init at 1.22.15
+Date: Sun, 16 Mar 2025 18:15:26 +0000
+Message-ID: <390265.c2727575151@nixpkgs.nixlore.dev>
+In-Reply-To: <390265@nixpkgs.nixlore.dev>
+References: <390265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390278#issuecomment-2727574087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390265#issuecomment-2727575151
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 390278`
+Command: `nixpkgs-review pr 390265`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- rabtap
+- trunk-cli

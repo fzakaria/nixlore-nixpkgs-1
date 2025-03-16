@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] pop-wallpapers: init at 1.0.5
-Date: Sun, 16 Mar 2025 15:02:53 +0000
-Message-ID: <388624.merged.1742137373@nixpkgs.nixlore.dev>
-In-Reply-To: <388624@nixpkgs.nixlore.dev>
-References: <388624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] opensc: 0.26.0 -> 0.26.1
+Date: Sun, 16 Mar 2025 15:03:25 +0000
+Message-ID: <388636.merged.1742137405@nixpkgs.nixlore.dev>
+In-Reply-To: <388636@nixpkgs.nixlore.dev>
+References: <388636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388636
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0a6a68e6df29e67d0251e07cc28177bc95d02727.
+Merged into release-24.11 as c3b55877d446fd285023a74e9ca0c5aa53212e80.

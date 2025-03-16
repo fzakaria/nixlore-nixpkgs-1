@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termshot: use finalAttrs pattern
-Date: Sun, 16 Mar 2025 17:48:44 +0000
-Message-ID: <390438.c2727562867@nixpkgs.nixlore.dev>
-In-Reply-To: <390438@nixpkgs.nixlore.dev>
-References: <390438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ztools: init at 7/3.1
+Date: Sun, 16 Mar 2025 17:50:43 +0000
+Message-ID: <390419.c2727563788@nixpkgs.nixlore.dev>
+In-Reply-To: <390419@nixpkgs.nixlore.dev>
+References: <390419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390438#issuecomment-2727562867
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390419#issuecomment-2727563788
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, however since I only maintain two go packages that are affected by this change (all other packages either already use the finalAttrs pattern or don't support it yet), I figured a "treewide" PR wouldn't be necessary here
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+ztools

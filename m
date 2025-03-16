@@ -1,49 +1,81 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] buildBazelPackage: unify bazel binary across deps and build derivations
-Date: Sun, 16 Mar 2025 20:04:18 +0000
-Message-ID: <390472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] buildBazelPackage: unify bazel binary across deps and build derivations
+Date: Sun, 16 Mar 2025 20:04:19 +0000
+Message-ID: <390472.patch.33e99896581f@nixpkgs.nixlore.dev>
+In-Reply-To: <390472@nixpkgs.nixlore.dev>
+References: <390472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390472/commits/33e99896581f05a511da31bf24271f197f02ebc4
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Previously the deps and build derivations used different bazel builds: one vanilla and one with an override for enableNixHacks. This change unifies them to use the enableNixHacks override version in both.
-
-cc bazel maintainers @mboes @uri-canva @cbley @olebedev @groodt @aherrmann @ylecornec
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../build-bazel-package/default.nix              | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390472
-base-commit: a8ea00c07020c15d6a161378154df8461f648e1f
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index becda0c2867b..274ab4e99e4a 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -66,12 +66,16 @@ let
+   };
+   fBuildAttrs = fArgs // buildAttrs;
+   fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "hash" "sha256" ];
++  # Only reference bazel' from this point forward so that we only depend on a 
++  # single bazel derivation.
++  bazel' = bazel.override { enableNixHacks = true; };
++  bazelName = bazel'.name;
+   bazelCmd = { cmd, additionalFlags, targets, targetRunFlags ? [ ] }:
+     lib.optionalString (targets != [ ]) ''
+       # See footnote called [USER and BAZEL_USE_CPP_ONLY_TOOLCHAIN variables]
+       BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 \
+       USER=homeless-shelter \
+-      bazel \
++      ${lib.getExe bazel'} \
+         --batch \
+         --output_base="$bazelOut" \
+         --output_user_root="$bazelUserRoot" \
+@@ -116,7 +120,7 @@ stdenv.mkDerivation (fBuildAttrs // {
+ 
+     impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ fFetchAttrs.impureEnvVars or [];
+ 
+-    nativeBuildInputs = fFetchAttrs.nativeBuildInputs or [] ++ [ bazel ];
++    nativeBuildInputs = fFetchAttrs.nativeBuildInputs or [];
+ 
+     preHook = fFetchAttrs.preHook or "" + ''
+       export bazelOut="$(echo ''${NIX_BUILD_TOP}/output | sed -e 's,//,/,g')"
+@@ -194,7 +198,7 @@ stdenv.mkDerivation (fBuildAttrs // {
+     '' + ''
+       done
+ 
+-      echo '${bazel.name}' > $bazelOut/external/.nix-bazel-version
++      echo '${bazelName}' > $bazelOut/external/.nix-bazel-version
+ 
+       (cd $bazelOut/ && tar czf $out --sort=name --mtime='@1' --owner=0 --group=0 --numeric-owner external/)
+ 
+@@ -210,7 +214,7 @@ stdenv.mkDerivation (fBuildAttrs // {
+     ;
+   });
+ 
+-  nativeBuildInputs = fBuildAttrs.nativeBuildInputs or [] ++ [ (bazel.override { enableNixHacks = true; }) ];
++  nativeBuildInputs = fBuildAttrs.nativeBuildInputs or [];
+ 
+   preHook = fBuildAttrs.preHook or "" + ''
+     export bazelOut="$NIX_BUILD_TOP/output"
+@@ -223,10 +227,10 @@ stdenv.mkDerivation (fBuildAttrs // {
+ 
+     (cd $bazelOut && tar xfz $deps)
+ 
+-    test "${bazel.name}" = "$(<$bazelOut/external/.nix-bazel-version)" || {
++    test "${bazelName}" = "$(<$bazelOut/external/.nix-bazel-version)" || {
+       echo "fixed output derivation was built for a different bazel version" >&2
+       echo "     got: $(<$bazelOut/external/.nix-bazel-version)" >&2
+-      echo "expected: ${bazel.name}" >&2
++      echo "expected: ${bazelName}" >&2
+       exit 1
+     }
+ 

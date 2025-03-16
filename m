@@ -1,15 +1,30 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mattermost: 9.11.11 -> 10.5.2; use formats.json; squash systemd-tmpfiles warning
-Date: Fri, 14 Mar 2025 05:56:02 +0000
-Message-ID: <376838.c2723686110@nixpkgs.nixlore.dev>
-In-Reply-To: <376838@nixpkgs.nixlore.dev>
-References: <376838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confluent-cli: 3.60.0 -> 4.16.0
+Date: Sun, 16 Mar 2025 22:11:06 +0000
+Message-ID: <376796.c2727675852@nixpkgs.nixlore.dev>
+In-Reply-To: <376796@nixpkgs.nixlore.dev>
+References: <376796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376838#issuecomment-2723686110
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376796#issuecomment-2727675852
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same failure as https://github.com/NixOS/nixpkgs/pull/389563/checks?check_run_id=38752816065
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376796`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 1 package built:
+
+- confluent-cli

@@ -1,69 +1,27 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maple-mono: 6.4 -> 7.0
-Date: Sun, 16 Mar 2025 17:19:02 +0000
-Message-ID: <390400.c2727550049@nixpkgs.nixlore.dev>
-In-Reply-To: <390400@nixpkgs.nixlore.dev>
-References: <390400@nixpkgs.nixlore.dev>
+Date: Sun, 16 Mar 2025 17:19:10 +0000
+Message-ID: <390400.rc1997665661@nixpkgs.nixlore.dev>
+In-Reply-To: <390400.patch.c7fc4ae81b36@nixpkgs.nixlore.dev>
+References: <390400@nixpkgs.nixlore.dev> <390400.patch.c7fc4ae81b36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#issuecomment-2727550049
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#discussion_r1997665661
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/data/fonts/maple-font/default.nix b/pkgs/data/fonts/maple-font/default.nix
+> @@ -41,41 +46,111 @@ let
+> [...]
+> +        in
+> +        {
+> +          hash = versions.${pname};
+> +          inherit (value) desc;
+> +          inherit pname;
+> +        }
+> +      )
+> +    ) typeVariants);
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390400`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 44 packages built:
-
-- maple-mono
-- maple-mono-CN
-- maple-mono-CN-unhinted
-- maple-mono-NF
-- maple-mono-NF-CN
-- maple-mono-NF-CN-unhinted
-- maple-mono-NF-unhinted
-- maple-mono-NL-CN
-- maple-mono-NL-CN-unhinted
-- maple-mono-NL-NF
-- maple-mono-NL-NF-CN
-- maple-mono-NL-NF-CN-unhinted
-- maple-mono-NL-NF-unhinted
-- maple-mono-NL-OTF
-- maple-mono-NL-TTF
-- maple-mono-NL-TTF-AutoHint
-- maple-mono-NL-Variable
-- maple-mono-NL-Woff2
-- maple-mono-Normal-CN
-- maple-mono-Normal-CN-unhinted
-- maple-mono-Normal-NF
-- maple-mono-Normal-NF-CN
-- maple-mono-Normal-NF-CN-unhinted
-- maple-mono-Normal-NF-unhinted
-- maple-mono-Normal-OTF
-- maple-mono-Normal-TTF
-- maple-mono-autohint (maple-mono-Normal-TTF-AutoHint)
-- maple-mono-Normal-Variable
-- maple-mono-Normal-Woff2
-- maple-mono-NormalNL-CN
-- maple-mono-NormalNL-CN-unhinted
-- maple-mono-NormalNL-NF
-- maple-mono-NormalNL-NF-CN
-- maple-mono-NormalNL-NF-CN-unhinted
-- maple-mono-NormalNL-NF-unhinted
-- maple-mono-NormalNL-OTF
-- maple-mono-NormalNL-TTF
-- maple-mono-NormalNL-TTF-AutoHint
-- maple-mono-NormalNL-Variable
-- maple-mono-NormalNL-Woff2
-- maple-mono-otf
-- maple-mono-truetype-autohint
-- maple-mono-variable
-- maple-mono-woff2
+I could see this being reduced into something like `concatMapAttrs` but otherwise this is well and good.

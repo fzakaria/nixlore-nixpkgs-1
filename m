@@ -1,37 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libidn2: 2.3.7 -> 2.3.8
-Date: Sun, 16 Mar 2025 06:28:38 +0000
-Message-ID: <390306.patch.7685e93f517e@nixpkgs.nixlore.dev>
-In-Reply-To: <390306@nixpkgs.nixlore.dev>
-References: <390306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/flarum: restart on package update
+Date: Sun, 16 Mar 2025 06:29:24 +0000
+Message-ID: <390307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390306/commits/7685e93f517e23a3e49cc11dcad5b551820be81e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390307
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.gnu.org/archive/html/info-gnu/2025-03/msg00000.html
----
- pkgs/development/libraries/libidn2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #389453.
 
-diff --git a/pkgs/development/libraries/libidn2/default.nix b/pkgs/development/libraries/libidn2/default.nix
-index 03bed5005db2..542c36cddd26 100644
---- a/pkgs/development/libraries/libidn2/default.nix
-+++ b/pkgs/development/libraries/libidn2/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libidn2";
--  version = "2.3.7";
-+  version = "2.3.8";
- 
-   src = fetchurl {
-     url = "https://ftp.gnu.org/gnu/libidn/${pname}-${version}.tar.gz";
--    hash = "sha256-TCGnkbYQuVGbnQ4SuAl78vNZsS+N2SZHYRqSnmv9fWQ=";
-+    hash = "sha256-9VeRG/YXFiHh9y/zX1sYJbs1tS7UUyXc3ukx5dPAeHo=";
-   };
- 
-   strictDeps = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390307
+base-commit: 3bb8be6995f3904aaeb12522242da9dcb7f75b0e

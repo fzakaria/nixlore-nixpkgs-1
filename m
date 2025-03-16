@@ -1,48 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.200.9 -> 0.201.0
-Date: Sun, 16 Mar 2025 23:34:57 +0000
-Message-ID: <390530.patch.f017f115e5a8@nixpkgs.nixlore.dev>
-In-Reply-To: <390530@nixpkgs.nixlore.dev>
-References: <390530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminer: 4.17.1 -> 5.0.5
+Date: Sun, 16 Mar 2025 23:50:17 +0000
+Message-ID: <390451.c2727723753@nixpkgs.nixlore.dev>
+In-Reply-To: <390451@nixpkgs.nixlore.dev>
+References: <390451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390530/commits/f017f115e5a84a009a43a7a79dc852424464b21b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390451#issuecomment-2727723753
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.201.0
----
- pkgs/by-name/ev/evcc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@JohnRTitor once again, I am asking for more time for maintainers to review the changes before merging, especially in major version bumps like this.
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 912878808595..029308c6633f 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,13 +17,13 @@
- }:
- 
- let
--  version = "0.200.9";
-+  version = "0.201.0";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-HIqehST3H4shxEdDyGYLkUXZVbHjHfdzyZ0vCGslozU=";
-+    hash = "sha256-Hw2TIMcKkeSUEKtTwJezCRMUvicrZUjT9UmTvDgKy2s=";
-   };
- 
-   vendorHash = "sha256-zWHysXjBNAAZfrVGzn39pdDqQrLUc1uYVLO/U7q0g04=";
-@@ -52,7 +52,7 @@ buildGo124Module rec {
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-VYAJO2HeswhBlCVKi08frkvhKc/AFepmrSGY4JccBZE=";
-+    hash = "sha256-IOpT7YH85iHCK9UqKoomdKQBsPFm4MJ0bbEFbIIxVTc=";
-   };
- 
-   nativeBuildInputs = [
+Skimmed through [upstream diff](https://github.com/vrana/adminer/compare/v4.17.1...v5.0.5), looks okay.
+
+Release announcements:
+
+- https://php.vrana.cz/adminer-5-0-0.php
+- https://php.vrana.cz/adminer-5-0-3.php
+- https://php.vrana.cz/adminer-5-0-5.php
+
+Notable changes:
+
+- Switched to using namespaces. Out-of-tree plug-ins will need to be updated.
+- `enum-types` plug-in functionality is now built-in, the plug-in was [removed](https://github.com/vrana/adminer/commit/edd7c67797fe27899a1745689015c51057bda4db)
+- Dark mode enabled if `adminer.css` is missing, `adminer-dark.css` now supported https://php.vrana.cz/tmavy-vzhled-v-css.php

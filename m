@@ -1,56 +1,77 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/15]_gst=5Fall=5F1.gst-libav:_1.24.10_=E2=86=92_1.26.0?=
-Date: Sun, 16 Mar 2025 01:21:16 +0000
-Message-ID: <390268.patch.9bda87979090@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/15]_gst=5Fall=5F1.gst-plugins-ugly:_1.24.10_=E2=86=92?= =?utf-8?q?_1.26.0?=
+Date: Sun, 16 Mar 2025 01:21:17 +0000
+Message-ID: <390268.patch.3c02b1743b0c@nixpkgs.nixlore.dev>
 In-Reply-To: <390268@nixpkgs.nixlore.dev>
 References: <390268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390268/commits/9bda879790905589d483c6ff4f3179cd53d98643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390268/commits/3c02b1743b0ce4c494bb7576d5deb40833e02d40
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+gst_all_1.gst-libav: 1.24.10 → 1.26.0
+
 - Update https://gstreamer.freedesktop.org/releases/1.26/
 - Format expression
 - Use `finalAttrs` pattern
-- Move `outputs` above `src` for consistency with other GStreamer packages
 - Add `updateScript`
 ---
- .../libraries/gstreamer/libav/default.nix     | 50 +++++++++++--------
- 1 file changed, 30 insertions(+), 20 deletions(-)
+ .../libraries/gstreamer/ugly/default.nix      | 68 +++++++++++--------
+ 1 file changed, 39 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
-index 1b9668677405..63b05d2b0286 100644
---- a/pkgs/development/libraries/gstreamer/libav/default.nix
-+++ b/pkgs/development/libraries/gstreamer/libav/default.nix
-@@ -1,29 +1,35 @@
+diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
+index 374500f9a708..7d0684dcdcfd 100644
+--- a/pkgs/development/libraries/gstreamer/ugly/default.nix
++++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
+@@ -1,37 +1,43 @@
 -{ stdenv
--, lib
 -, fetchurl
 -, meson
 -, ninja
 -, pkg-config
 -, python3
--, gstreamer
 -, gst-plugins-base
+-, orc
 -, gettext
--, ffmpeg-headless
+-, a52dec
+-, libcdio
+-, libdvdread
+-, libmad
+-, libmpeg2
+-, x264
+-, libintl
+-, lib
+-, IOKit
+-, CoreFoundation
+-, DiskArbitration
+-, enableGplPlugins ? true
 -# Checks meson.is_cross_build(), so even canExecute isn't enough.
 -, enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
 +{
 +  stdenv,
-+  lib,
 +  fetchurl,
 +  meson,
 +  ninja,
 +  pkg-config,
 +  python3,
-+  gstreamer,
 +  gst-plugins-base,
++  orc,
 +  gettext,
-+  ffmpeg-headless,
++  a52dec,
++  libcdio,
++  libdvdread,
++  libmad,
++  libmpeg2,
++  x264,
++  libintl,
++  lib,
++  IOKit,
++  CoreFoundation,
++  DiskArbitration,
++  enableGplPlugins ? true,
 +  # Checks meson.is_cross_build(), so even canExecute isn't enough.
 +  enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
 +  hotdoc,
@@ -59,10 +80,11 @@ index 1b9668677405..63b05d2b0286 100644
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-libav";
+   pname = "gst-plugins-ugly";
 -  version = "1.24.10";
 +  version = "1.26.0";
-+
+ 
+-  outputs = [ "out" "dev" ];
 +  outputs = [
 +    "out"
 +    "dev"
@@ -70,17 +92,13 @@ index 1b9668677405..63b05d2b0286 100644
  
    src = fetchurl {
 -    url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-TPLi2CBOVLqK+VGai5t/+m6VGnCHr6Df6DwSXUm7tfs=";
-+    url = "https://gstreamer.freedesktop.org/src/gst-libav/gst-libav-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-cHqLaH/1/dzuWwJBXi7JtxtKxE0Leuw7R3Nkzuy/Hs8=";
+-    hash = "sha256-nfb9haclYkHvuyX4SzN1deOzRSZvXas4STceRpR3nxg=";
++    url = "https://gstreamer.freedesktop.org/src/gst-plugins-ugly/gst-plugins-ugly-${finalAttrs.version}.tar.xz";
++    hash = "sha256-qGtRyEVKgTEghIyANCHzJ9jAeqvK5GHgWXzEk5jA/N4=";
    };
  
--  outputs = [ "out" "dev" ];
--
    nativeBuildInputs = [
-     meson
-     ninja
-@@ -49,6 +55,10 @@ stdenv.mkDerivation rec {
+@@ -80,6 +86,10 @@ stdenv.mkDerivation rec {
        scripts/extract-release-date-from-doap-file.py
    '';
  
@@ -89,11 +107,11 @@ index 1b9668677405..63b05d2b0286 100644
 +  };
 +
    meta = with lib; {
-     description = "FFmpeg plugin for GStreamer";
+     description = "Gstreamer Ugly Plugins";
      homepage = "https://gstreamer.freedesktop.org";
-@@ -56,4 +66,4 @@ stdenv.mkDerivation rec {
+@@ -93,4 +103,4 @@ stdenv.mkDerivation rec {
      platforms = platforms.unix;
-     maintainers = [ ];
+     maintainers = with maintainers; [ matthewbauer ];
    };
 -}
 +})

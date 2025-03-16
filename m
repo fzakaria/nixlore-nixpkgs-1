@@ -1,15 +1,93 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [24.11] factorio, factorio-experimental: update to 2.0.41
-Date: Sun, 16 Mar 2025 17:19:45 +0000
-Message-ID: <390392.c2727550320@nixpkgs.nixlore.dev>
-In-Reply-To: <390392@nixpkgs.nixlore.dev>
-References: <390392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: reenable tests for red-knot on darwin
+Date: Sun, 16 Mar 2025 17:20:22 +0000
+Message-ID: <390409.c2727550549@nixpkgs.nixlore.dev>
+In-Reply-To: <390409@nixpkgs.nixlore.dev>
+References: <390409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390392#issuecomment-2727550320
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390409#issuecomment-2727550549
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested factorio-headless and factorio-space-age. The experimental versions of both are the same, so no extra tests needed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390409`
+
+---
+### `x86_64-linux`
+
+  :x: 11 packages failed to build:
+
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- ruff
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vscode-extensions.charliermarsh.ruff
+
+---
+### `aarch64-linux`
+
+  :x: 11 packages failed to build:
+
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- ruff
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vscode-extensions.charliermarsh.ruff
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+  :white_check_mark: 6 packages built:
+
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- ruff
+- vscode-extensions.charliermarsh.ruff
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+
+  :white_check_mark: 6 packages built:
+
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- ruff
+- vscode-extensions.charliermarsh.ruff

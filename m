@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openmpi: fix wrapperData on darwin platform
-Date: Sun, 16 Mar 2025 07:17:12 +0000
-Message-ID: <389036.c2727237450@nixpkgs.nixlore.dev>
-In-Reply-To: <389036@nixpkgs.nixlore.dev>
-References: <389036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.9+tod1
+Date: Sun, 16 Mar 2025 07:32:32 +0000
+Message-ID: <388905.c2727242456@nixpkgs.nixlore.dev>
+In-Reply-To: <388905@nixpkgs.nixlore.dev>
+References: <388905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389036#issuecomment-2727237450
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388905#issuecomment-2727242456
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @doronbehar can you check how many packages are built success with this pr when it was failed on hydra
-
-I'm sorry but I don't understand this sentence :).
+I had a brief look and it seems the upstream maintainer is generally active, so I'll look into opening an issue upstream.

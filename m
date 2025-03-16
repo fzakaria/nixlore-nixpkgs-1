@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.launchdarkly: 2.23.1 -> 2.24.0
-Date: Sun, 16 Mar 2025 16:17:41 +0000
-Message-ID: <390244.merged.1742141861@nixpkgs.nixlore.dev>
-In-Reply-To: <390244@nixpkgs.nixlore.dev>
-References: <390244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-siphash: add meta.platform
+Date: Sun, 16 Mar 2025 16:18:36 +0000
+Message-ID: <390259.c2727524988@nixpkgs.nixlore.dev>
+In-Reply-To: <390259@nixpkgs.nixlore.dev>
+References: <390259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390244
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390259#issuecomment-2727524988
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f76cf16b17c51ae0cc8e55488069593f6dab645.
+It does if you pass `--eval local`

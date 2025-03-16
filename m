@@ -1,32 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
-Date: Sun, 16 Mar 2025 11:05:56 +0000
-Message-ID: <386513.rc1997560571@nixpkgs.nixlore.dev>
-In-Reply-To: <386513.patch.e1e072bf0395@nixpkgs.nixlore.dev>
-References: <386513@nixpkgs.nixlore.dev> <386513.patch.e1e072bf0395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: fix database leak when serving media
+Date: Sun, 16 Mar 2025 11:31:27 +0000
+Message-ID: <386167.rc1997565338@nixpkgs.nixlore.dev>
+In-Reply-To: <386167.rc1997270601@nixpkgs.nixlore.dev>
+References: <386167@nixpkgs.nixlore.dev> <386167.rc1997270601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r1997560571
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386167#discussion_r1997565338
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-> @@ -10,7 +10,33 @@ function pytestCheckPhase() {
+> diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
+> @@ -7,14 +7,24 @@
 > [...]
-> +    concatTo _pathsArray enabledTestPaths
-> +    for path in "${_pathsArray[@]}"; do
-> +        if [[ "$path" =~ "::" ]]; then
-> +            flagsArray+=("$path")
-> +        else
-> +            # The `|| kill "$$"` trick propagates the errors from the process substitutiton subshell,
-> +            # which is suggested by a StackOverflow answer: https://unix.stackexchange.com/a/217643
-> +            readarray -t -O"${#flagsArray[@]}" flagsArray < <(@pythonCheckInterpreter@ - "$path" <<EOF || kill "$$")
+>    pkg = cfg.package;
+> +  stateDir = "/var/lib/tandoor-recipes";
+> +  mediaRoot =
+> +    if lib.versionAtLeast config.system.stateVersion "25.05" then
+> +      "${stateDir}/media"
+> +    else
+> +      lib.warn ''
+> +        Starting at NixOS 25.05 the default MEDIA_ROOT will be set to
 
-Why do we need to use a process substitution subshell at all, wouldn't something like this work instead?
-```bash
-@pythonCheckInterpreter@ - "$path" <<EOF | readarray -t -O"${#flagsArray[@]}" flagsArray
-import glob
-....
-```
+Thanks for the review! Good point. It is possible to opt in by setting `MEDIA_ROOT` via the `extraConfig` option. This would override the default value in a pretty simple way. Wouldn't this be enough already? 
+
+We could extend the option description a bit to make it clear that `MEDIA_ROOT` is set by default and that it can be overridden. Additionally, we could make the warning also disappear if `MEDIA_ROOT` is already set in `extraConfig`.

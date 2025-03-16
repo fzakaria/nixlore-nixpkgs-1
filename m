@@ -1,47 +1,80 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] glance: 0.7.3 -> 0.7.6, fix version in footer
-Date: Sun, 16 Mar 2025 16:40:17 +0000
-Message-ID: <390430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] glance: fix version in footer
+Date: Sun, 16 Mar 2025 16:40:18 +0000
+Message-ID: <390430.patch.70444d670559@nixpkgs.nixlore.dev>
+In-Reply-To: <390430@nixpkgs.nixlore.dev>
+References: <390430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390430/commits/70444d67055901304d7214c343ccb2dded727756
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/glanceapp/glance/releases/tag/v0.7.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/glance.nix             | 14 +++++++++++++-
+ pkgs/by-name/gl/glance/package.nix |  8 +++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390430
-base-commit: 934eb3658291741cf51b87aa0b7adb9e54154e10
+diff --git a/nixos/tests/glance.nix b/nixos/tests/glance.nix
+index daa3d9a4a816..83cc5fc5bd1d 100644
+--- a/nixos/tests/glance.nix
++++ b/nixos/tests/glance.nix
+@@ -1,4 +1,4 @@
+-{ lib, ... }:
++{ config, lib, ... }:
+ 
+ {
+   name = "glance";
+@@ -22,7 +22,15 @@
+       };
+   };
+ 
++  extraPythonPackages =
++    p: with p; [
++      beautifulsoup4
++      types-beautifulsoup4
++    ];
++
+   testScript = ''
++    from bs4 import BeautifulSoup
++
+     machine_default.start()
+     machine_default.wait_for_unit("glance.service")
+     machine_default.wait_for_open_port(8080)
+@@ -30,6 +38,10 @@
+     machine_custom_port.start()
+     machine_custom_port.wait_for_unit("glance.service")
+     machine_custom_port.wait_for_open_port(5678)
++
++    soup = BeautifulSoup(machine_default.succeed("curl http://localhost:8080"))
++    expected_version = "${config.nodes.machine_default.services.glance.package.version}"
++    assert any(a.text == expected_version for a in soup.select(".footer a"))
+   '';
+ 
+   meta.maintainers = [ lib.maintainers.drupol ];
+diff --git a/pkgs/by-name/gl/glance/package.nix b/pkgs/by-name/gl/glance/package.nix
+index 7918696593eb..0b11a83299f0 100644
+--- a/pkgs/by-name/gl/glance/package.nix
++++ b/pkgs/by-name/gl/glance/package.nix
+@@ -13,12 +13,18 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "glanceapp";
+     repo = "glance";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-kQ4XVO6sotsIjIhkECn6FYik3ITYOZcDKyzk3I8JvkU=";
+   };
+ 
+   vendorHash = "sha256-lURRHlZoxbuW1SXxrxy2BkMndcEllGFmVCB4pXBad8Q=";
+ 
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/glanceapp/glance/internal/glance.buildVersion=${version}"
++  ];
++
+   excludedPackages = [ "scripts/build-and-ship" ];
+ 
+   passthru = {

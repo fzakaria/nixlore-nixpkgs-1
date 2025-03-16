@@ -1,88 +1,56 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] yara-x: build with buildCAPI
-Date: Sun, 16 Mar 2025 23:26:22 +0000
-Message-ID: <390528.patch.d259e97bd754@nixpkgs.nixlore.dev>
-In-Reply-To: <390528@nixpkgs.nixlore.dev>
-References: <390528@nixpkgs.nixlore.dev>
+Subject: Package request: guile-emacs
+Date: Sun, 16 Mar 2025 23:26:44 +0000
+Message-ID: <390529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390528/commits/d259e97bd75464f544369dcf496138befa1b80f3
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390529
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yara-x/package.nix | 34 +++++++++++++-----------------
- 1 file changed, 15 insertions(+), 19 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
-index 4d6766cb0b5d..23ac0fc4e98d 100644
---- a/pkgs/by-name/ya/yara-x/package.nix
-+++ b/pkgs/by-name/ya/yara-x/package.nix
-@@ -1,11 +1,9 @@
- {
-   lib,
--  rust,
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-   installShellFiles,
--  cargo-c,
-   testers,
-   yara-x,
- }:
-@@ -14,6 +12,12 @@ rustPlatform.buildRustPackage rec {
-   pname = "yara-x";
-   version = "0.13.0";
- 
-+  outputs = [
-+    "out"
-+    "bin"
-+    "dev"
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-@@ -24,25 +28,16 @@ rustPlatform.buildRustPackage rec {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-pD4qyw+TTpmcoX1N3C65VelYszYifm9sFOsEkXEysvo=";
- 
--  nativeBuildInputs = [
--    installShellFiles
--    cargo-c
--  ];
-+  buildCAPI = true;
- 
--  postBuild = ''
--    ${rust.envVars.setEnv} cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--  '';
-+  nativeBuildInputs = [ installShellFiles ];
- 
--  postInstall =
--    ''
--      ${rust.envVars.setEnv} cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${stdenv.hostPlatform.rust.rustcTarget}
--    ''
--    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--      installShellCompletion --cmd yr \
--        --bash <($out/bin/yr completion bash) \
--        --fish <($out/bin/yr completion fish) \
--        --zsh <($out/bin/yr completion zsh)
--    '';
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd yr \
-+      --bash <($bin/bin/yr completion bash) \
-+      --fish <($bin/bin/yr completion fish) \
-+      --zsh <($bin/bin/yr completion zsh)
-+  '';
- 
-   passthru.tests.version = testers.testVersion {
-     package = yara-x;
-@@ -58,5 +53,6 @@ rustPlatform.buildRustPackage rec {
-       lesuisse
-     ];
-     mainProgram = "yr";
-+    pkgConfigModules = [ "yara_x_capi" ];
-   };
- }
+The Guile-Emacs project seeks to develop new foundations for Emacs, building on forty years of development to prepare the way for the next forty. Guile-Emacs brings Emacs and Guile together by providing a new Elisp implementation based on Guile's compiler technology, serving as the basis for a more expressive and extensible version of Elisp. We envision Guile and Emacs being co-developed in a sort of mutualism, with Emacs becoming the heart of a "Lisp machine for the 21st century" and with Guile fulfilling the promised role of Lisp from the GNU Manifesto.
+
+### Upstream homepage
+
+https://guile-emacs.org/
+
+### Source URL
+
+https://codeberg.org/guile-emacs/guile-emacs
+
+### License
+
+GPL-3.0-or-later
+
+### Platforms
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390529

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.108.0 -> 1.109.0
-Date: Mon, 17 Mar 2025 09:20:23 +0000
-Message-ID: <390415.c2728734218@nixpkgs.nixlore.dev>
-In-Reply-To: <390415@nixpkgs.nixlore.dev>
-References: <390415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2025-03-04 -> 0-unstable-2025-03-16
+Date: Mon, 17 Mar 2025 09:27:14 +0000
+Message-ID: <390516.merged.1742203634@nixpkgs.nixlore.dev>
+In-Reply-To: <390516@nixpkgs.nixlore.dev>
+References: <390516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390415#issuecomment-2728734218
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390516
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 5b1653553b01a76b33607bc9d73d47f423233b43.

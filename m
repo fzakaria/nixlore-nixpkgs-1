@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlrc: 1.10.0 -> 1.11.0
-Date: Mon, 17 Mar 2025 19:09:10 +0000
-Message-ID: <390506.merged.1742238550@nixpkgs.nixlore.dev>
-In-Reply-To: <390506@nixpkgs.nixlore.dev>
-References: <390506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maple-mono: 6.4 -> 7.0
+Date: Mon, 17 Mar 2025 19:10:50 +0000
+Message-ID: <390400.rc1999452242@nixpkgs.nixlore.dev>
+In-Reply-To: <390400.patch.c7fc4ae81b36@nixpkgs.nixlore.dev>
+References: <390400@nixpkgs.nixlore.dev> <390400.patch.c7fc4ae81b36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390506
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#discussion_r1999452242
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67074dadf9e3e403e23f18a07503d657610454be.
+> diff --git a/pkgs/data/fonts/maple-font/default.nix b/pkgs/data/fonts/maple-font/default.nix
+> @@ -6,18 +6,22 @@
+>  }:
+>  
+>  let
+> +  inherit (lib) importJSON;
+> +
+> +  hashes = importJSON ./hashes.json;
+
+```suggestion
+  hashes = lib.importJSON ./hashes.json;
+```

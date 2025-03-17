@@ -1,33 +1,418 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/clatd: allow AF_UNIX communication
-Date: Mon, 17 Mar 2025 20:53:31 +0000
-Message-ID: <390764.patch.300efce1810b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.clatd: use runTest and drop unneeded config from client
+Date: Mon, 17 Mar 2025 20:53:32 +0000
+Message-ID: <390764.patch.ec19e7420c52@nixpkgs.nixlore.dev>
 In-Reply-To: <390764@nixpkgs.nixlore.dev>
 References: <390764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390764/commits/300efce1810bc30dbb6798232ae54b1f979fad0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390764/commits/ec19e7420c5247c22e502956cd912b3cb1430bc3
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed since clatd will use networkctl to attempt to obtain the
-PLAT prefix, and networkctl uses UNIX domain sockets to communicate with
-the systemd-networkd daemon over DBus.
 ---
- nixos/modules/services/networking/clatd.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/clatd.nix     | 334 ++++++++++++++++++--------------------
+ 2 files changed, 159 insertions(+), 177 deletions(-)
 
-diff --git a/nixos/modules/services/networking/clatd.nix b/nixos/modules/services/networking/clatd.nix
-index 8ddeb51479e4..573d77e71d71 100644
---- a/nixos/modules/services/networking/clatd.nix
-+++ b/nixos/modules/services/networking/clatd.nix
-@@ -75,6 +75,7 @@ in
-           "AF_INET"
-           "AF_INET6"
-           "AF_NETLINK"
-+          "AF_UNIX"
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0526d9d361a3..9ad8df556274 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -264,7 +264,7 @@ in {
+   cinnamon = handleTest ./cinnamon.nix {};
+   cinnamon-wayland = handleTest ./cinnamon-wayland.nix {};
+   cjdns = handleTest ./cjdns.nix {};
+-  clatd = handleTest ./clatd.nix {};
++  clatd = runTest ./clatd.nix;
+   clickhouse = handleTest ./clickhouse.nix {};
+   cloud-init = handleTest ./cloud-init.nix {};
+   cloud-init-hostname = handleTest ./cloud-init-hostname.nix {};
+diff --git a/nixos/tests/clatd.nix b/nixos/tests/clatd.nix
+index d6aff7c09595..d5241eb646ab 100644
+--- a/nixos/tests/clatd.nix
++++ b/nixos/tests/clatd.nix
+@@ -26,160 +26,160 @@
+ #        |         Route:   192.0.2.0/24 via 100.64.0.1
+ #        +------
+ 
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-
+-  {
+-    name = "clatd";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [
+-        hax404
+-        jmbaur
++{ lib, ... }:
++
++{
++  name = "clatd";
++
++  meta.maintainers = with lib.maintainers; [
++    hax404
++    jmbaur
++  ];
++
++  nodes = {
++    # The server is configured with static IPv4 addresses. RFC 6052 Section 3.1
++    # disallows the mapping of non-global IPv4 addresses like RFC 1918 into the
++    # Well-Known Prefix 64:ff9b::/96. TAYGA also does not allow the mapping of
++    # documentation space (RFC 5737). To circumvent this, 100.64.0.2/24 from
++    # RFC 6589 (Carrier Grade NAT) is used here.
++    # To reach the IPv4 address pool of the NAT64 gateway, there is a static
++    # route configured. In normal cases, where the router would also source NAT
++    # the pool addresses to one IPv4 addresses, this would not be needed.
++    server = {
++      virtualisation.vlans = [
++        2 # towards router
+       ];
++      networking = {
++        useDHCP = false;
++        interfaces.eth1 = lib.mkForce { };
++      };
++      systemd.network = {
++        enable = true;
++        networks."vlan1" = {
++          matchConfig.Name = "eth1";
++          address = [
++            "100.64.0.2/24"
++          ];
++          routes = [
++            {
++              Destination = "192.0.2.0/24";
++              Gateway = "100.64.0.1";
++            }
++          ];
++        };
++      };
+     };
+ 
+-    nodes = {
+-      # The server is configured with static IPv4 addresses. RFC 6052 Section 3.1
+-      # disallows the mapping of non-global IPv4 addresses like RFC 1918 into the
+-      # Well-Known Prefix 64:ff9b::/96. TAYGA also does not allow the mapping of
+-      # documentation space (RFC 5737). To circumvent this, 100.64.0.2/24 from
+-      # RFC 6589 (Carrier Grade NAT) is used here.
+-      # To reach the IPv4 address pool of the NAT64 gateway, there is a static
+-      # route configured. In normal cases, where the router would also source NAT
+-      # the pool addresses to one IPv4 addresses, this would not be needed.
+-      server = {
+-        virtualisation.vlans = [
+-          2 # towards router
+-        ];
+-        networking = {
+-          useDHCP = false;
+-          interfaces.eth1 = lib.mkForce { };
+-        };
+-        systemd.network = {
+-          enable = true;
+-          networks."vlan1" = {
+-            matchConfig.Name = "eth1";
+-            address = [
+-              "100.64.0.2/24"
++    # The router is configured with static IPv4 addresses towards the server
++    # and IPv6 addresses towards the client. DNS64 is exposed towards the
++    # client so clatd is able to auto-discover the PLAT prefix. For NAT64, the
++    # Well-Known prefix 64:ff9b::/96 is used. NAT64 is done with TAYGA which
++    # provides the tun-interface nat64 and does the translation over it. The
++    # IPv6 packets are sent to this interfaces and received as IPv4 packets and
++    # vice versa. As TAYGA only translates IPv6 addresses to dedicated IPv4
++    # addresses, it needs a pool of IPv4 addresses which must be at least as
++    # big as the expected amount of clients. In this test, the packets from the
++    # pool are directly routed towards the client. In normal cases, there would
++    # be a second source NAT44 to map all clients behind one IPv4 address.
++    router = {
++      boot.kernel.sysctl = {
++        "net.ipv4.conf.all.forwarding" = 1;
++        "net.ipv6.conf.all.forwarding" = 1;
++      };
++
++      virtualisation.vlans = [
++        2 # towards server
++        3 # towards client
++      ];
++
++      networking = {
++        useDHCP = false;
++        useNetworkd = true;
++        firewall.enable = false;
++        interfaces.eth1 = lib.mkForce {
++          ipv4 = {
++            addresses = [
++              {
++                address = "100.64.0.1";
++                prefixLength = 24;
++              }
+             ];
+-            routes = [
++          };
++        };
++        interfaces.eth2 = lib.mkForce {
++          ipv6 = {
++            addresses = [
+               {
+-                Destination = "192.0.2.0/24";
+-                Gateway = "100.64.0.1";
++                address = "2001:db8::1";
++                prefixLength = 64;
+               }
+             ];
+           };
+         };
+       };
+ 
+-      # The router is configured with static IPv4 addresses towards the server
+-      # and IPv6 addresses towards the client. DNS64 is exposed towards the
+-      # client so clatd is able to auto-discover the PLAT prefix. For NAT64, the
+-      # Well-Known prefix 64:ff9b::/96 is used. NAT64 is done with TAYGA which
+-      # provides the tun-interface nat64 and does the translation over it. The
+-      # IPv6 packets are sent to this interfaces and received as IPv4 packets and
+-      # vice versa. As TAYGA only translates IPv6 addresses to dedicated IPv4
+-      # addresses, it needs a pool of IPv4 addresses which must be at least as
+-      # big as the expected amount of clients. In this test, the packets from the
+-      # pool are directly routed towards the client. In normal cases, there would
+-      # be a second source NAT44 to map all clients behind one IPv4 address.
+-      router = {
+-        boot.kernel.sysctl = {
+-          "net.ipv4.conf.all.forwarding" = 1;
+-          "net.ipv6.conf.all.forwarding" = 1;
++      systemd.network.networks."40-eth2" = {
++        networkConfig.IPv6SendRA = true;
++        ipv6Prefixes = [ { Prefix = "2001:db8::/64"; } ];
++        ipv6PREF64Prefixes = [ { Prefix = "64:ff9b::/96"; } ];
++        ipv6SendRAConfig = {
++          EmitDNS = true;
++          DNS = "_link_local";
+         };
++      };
+ 
+-        virtualisation.vlans = [
+-          2 # towards server
+-          3 # towards client
+-        ];
++      services.resolved.extraConfig = ''
++        DNSStubListener=no
++      '';
++
++      networking.extraHosts = ''
++        192.0.0.171 ipv4only.arpa
++        192.0.0.170 ipv4only.arpa
++      '';
++
++      services.coredns = {
++        enable = true;
++        config = ''
++          .:53 {
++            bind ::
++            hosts /etc/hosts
++            dns64 64:ff9b::/96
++          }
++        '';
++      };
+ 
+-        networking = {
+-          useDHCP = false;
+-          useNetworkd = true;
+-          firewall.enable = false;
+-          interfaces.eth1 = lib.mkForce {
+-            ipv4 = {
+-              addresses = [
+-                {
+-                  address = "100.64.0.1";
+-                  prefixLength = 24;
+-                }
+-              ];
+-            };
++      services.tayga = {
++        enable = true;
++        ipv4 = {
++          address = "192.0.2.0";
++          router = {
++            address = "192.0.2.1";
+           };
+-          interfaces.eth2 = lib.mkForce {
+-            ipv6 = {
+-              addresses = [
+-                {
+-                  address = "2001:db8::1";
+-                  prefixLength = 64;
+-                }
+-              ];
+-            };
++          pool = {
++            address = "192.0.2.0";
++            prefixLength = 24;
+           };
+         };
+-
+-        systemd.network.networks."40-eth2" = {
+-          networkConfig.IPv6SendRA = true;
+-          ipv6Prefixes = [ { Prefix = "2001:db8::/64"; } ];
+-          ipv6PREF64Prefixes = [ { Prefix = "64:ff9b::/96"; } ];
+-          ipv6SendRAConfig = {
+-            EmitDNS = true;
+-            DNS = "_link_local";
++        ipv6 = {
++          address = "2001:db8::1";
++          router = {
++            address = "64:ff9b::1";
+           };
+-        };
+-
+-        services.resolved.extraConfig = ''
+-          DNSStubListener=no
+-        '';
+-
+-        networking.extraHosts = ''
+-          192.0.0.171 ipv4only.arpa
+-          192.0.0.170 ipv4only.arpa
+-        '';
+-
+-        services.coredns = {
+-          enable = true;
+-          config = ''
+-            .:53 {
+-              bind ::
+-              hosts /etc/hosts
+-              dns64 64:ff9b::/96
+-            }
+-          '';
+-        };
+-
+-        services.tayga = {
+-          enable = true;
+-          ipv4 = {
+-            address = "192.0.2.0";
+-            router = {
+-              address = "192.0.2.1";
+-            };
+-            pool = {
+-              address = "192.0.2.0";
+-              prefixLength = 24;
+-            };
+-          };
+-          ipv6 = {
+-            address = "2001:db8::1";
+-            router = {
+-              address = "64:ff9b::1";
+-            };
+-            pool = {
+-              address = "64:ff9b::";
+-              prefixLength = 96;
+-            };
++          pool = {
++            address = "64:ff9b::";
++            prefixLength = 96;
+           };
+         };
+       };
++    };
+ 
+-      # The client uses SLAAC to assign IPv6 addresses. To reach the IPv4-only
+-      # server, the client starts the clat daemon which starts and configures the
+-      # local IPv4 -> IPv6 translation via Tayga after discovering the PLAT
+-      # prefix via DNS64.
+-      client = {
++    # The client uses SLAAC to assign IPv6 addresses. To reach the IPv4-only
++    # server, the client starts the clat daemon which starts and configures the
++    # local IPv4 -> IPv6 translation via Tayga after discovering the PLAT
++    # prefix via DNS64.
++    client =
++      { pkgs, ... }:
++      {
+         virtualisation.vlans = [
+           3 # towards router
          ];
-         RestrictNamespaces = true;
-         RestrictRealtime = true;
+@@ -193,62 +193,44 @@ import ./make-test-python.nix (
+           enable = true;
+           networks."vlan1" = {
+             matchConfig.Name = "eth1";
+-
+-            # NOTE: clatd does not actually use the PREF64 prefix discovered by
+-            # systemd-networkd (nor does systemd-networkd do anything with it,
+-            # yet), but we set this to confirm it works. See the test script
+-            # below.
+             ipv6AcceptRAConfig.UsePREF64 = true;
+           };
+         };
+ 
+-        services.clatd = {
+-          enable = true;
+-          # NOTE: Perl's Net::DNS resolver does not seem to work well querying
+-          # for AAAA records to systemd-resolved's default IPv4 bind address
+-          # (127.0.0.53), so we add an IPv6 listener address to systemd-resolved
+-          # and tell clatd to use that instead.
+-          settings.dns64-servers = "::1";
+-        };
+-
+-        # Allow clatd to find dns server. See comment above.
+-        services.resolved.extraConfig = ''
+-          DNSStubListenerExtra=::1
+-        '';
++        services.clatd.enable = true;
+ 
+         environment.systemPackages = [ pkgs.mtr ];
+       };
+-    };
++  };
+ 
+-    testScript = ''
+-      import json
++  testScript = ''
++    import json
+ 
+-      start_all()
++    start_all()
+ 
+-      # wait for all machines to start up
+-      for machine in client, router, server:
+-        machine.wait_for_unit("network-online.target")
++    # wait for all machines to start up
++    for machine in client, router, server:
++      machine.wait_for_unit("network.target")
+ 
+-      with subtest("Wait for tayga and clatd"):
+-        router.wait_for_unit("tayga.service")
+-        client.wait_for_unit("clatd.service")
+-        # clatd checks if this system has IPv4 connectivity for 10 seconds
+-        client.wait_until_succeeds(
+-          'journalctl -u clatd -e | grep -q "Starting up TAYGA, using config file"'
+-        )
++    with subtest("Wait for tayga and clatd"):
++      router.wait_for_unit("tayga.service")
++      client.wait_for_unit("clatd.service")
++      # clatd checks if this system has IPv4 connectivity for 10 seconds
++      client.wait_until_succeeds(
++        'journalctl -u clatd -e | grep -q "Starting up TAYGA, using config file"'
++      )
+ 
+-      with subtest("networkd exports PREF64 prefix"):
+-        assert json.loads(client.succeed("networkctl status eth1 --json=short"))[
+-            "NDisc"
+-        ]["PREF64"][0]["Prefix"] == [0x0, 0x64, 0xFF, 0x9B] + ([0] * 12)
++    with subtest("networkd exports PREF64 prefix"):
++      assert json.loads(client.succeed("networkctl status eth1 --json=short"))[
++          "NDisc"
++      ]["PREF64"][0]["Prefix"] == [0x0, 0x64, 0xFF, 0x9B] + ([0] * 12)
+ 
+-      with subtest("Test ICMP"):
+-        client.wait_until_succeeds("ping -c 3 100.64.0.2 >&2")
++    with subtest("Test ICMP"):
++      client.wait_until_succeeds("ping -c3 100.64.0.2 >&2")
+ 
+-      with subtest("Test ICMP and show a traceroute"):
+-        client.wait_until_succeeds("mtr --show-ips --report-wide 100.64.0.2 >&2")
++    with subtest("Test ICMP and show a traceroute"):
++      client.wait_until_succeeds("mtr --show-ips --report-wide 100.64.0.2 >&2")
+ 
+-      client.log(client.execute("systemd-analyze security clatd.service")[1])
+-    '';
+-  }
+-)
++    client.log(client.execute("systemd-analyze security clatd.service")[1])
++  '';
++}

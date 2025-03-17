@@ -1,87 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/77] zellij: 0.41.2 -> 0.42.0
-Date: Mon, 17 Mar 2025 14:19:39 +0000
-Message-ID: <390686.patch.b2ffd3b7b3ce@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_48/77]_universal-android-debloater:_1.1.0_->_1.1.2;_mode?= =?utf-8?q?rnize_derivation_(#3=E2=80=A6?=
+Date: Mon, 17 Mar 2025 14:19:40 +0000
+Message-ID: <390686.patch.20b8cddd0fe2@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/b2ffd3b7b3ce032c1eafb355546e00164af8b99f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/20b8cddd0fe2cd705c9821639ec4b6e2d9ceb8de
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zellij-org/zellij/compare/refs/tags/v0.41.2...v0.42.0
-
-Changelog: https://github.com/zellij-org/zellij/blob/v0.42.0/CHANGELOG.md
----
- pkgs/by-name/ze/zellij/package.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
-index 1f3f447ab691..3ba274737a82 100644
---- a/pkgs/by-name/ze/zellij/package.nix
-+++ b/pkgs/by-name/ze/zellij/package.nix
-@@ -8,19 +8,20 @@
-   pkg-config,
-   curl,
-   openssl,
-+  writableTmpDirAsHomeHook,
-   versionCheckHook,
-   nix-update-script,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zellij";
--  version = "0.41.2";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
--    tag = "v${version}";
--    hash = "sha256-xdWfaXWmqFJuquE7n3moUjGuFqKB90OE6lqPuC3onOg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qvm8mRm/YYcuNX2Rv0tYjcIXjaF9dkwd7wpL++ho3t0=";
-   };
- 
-   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
-@@ -31,7 +32,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-nfk+4vf9toPwWcAgNtK9uy263g+j/Km1v8SJexlHhNg=";
-+  cargoHash = "sha256-cAO8A/e6tkUY7pm/T4Riz4UPIc22oj5FFC6sQL1QIuc=";
- 
-   env.OPENSSL_NO_VENDOR = 1;
- 
-@@ -47,9 +48,9 @@ rustPlatform.buildRustPackage rec {
-     openssl
-   ];
- 
--  preCheck = ''
--    HOME=$(mktemp -d)
--  '';
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
-@@ -83,7 +84,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Terminal workspace with batteries included";
-     homepage = "https://zellij.dev/";
--    changelog = "https://github.com/zellij-org/zellij/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/zellij-org/zellij/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [
-       therealansh
-@@ -94,4 +95,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     mainProgram = "zellij";
-   };
--}
-+})
+[nixlore: commit 20b8cddd0fe2cd705c9821639ec4b6e2d9ceb8de is a merge and has no patch of its own.]

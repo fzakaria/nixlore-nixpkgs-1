@@ -1,45 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] syn2mas: 0.13.0 -> 0.14.0
-Date: Mon, 17 Mar 2025 20:55:24 +0000
-Message-ID: <390765.patch.65956b234273@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] prusa-slicer: patch curl version checks
+Date: Mon, 17 Mar 2025 20:55:25 +0000
+Message-ID: <390765.patch.f0c873447637@nixpkgs.nixlore.dev>
 In-Reply-To: <390765@nixpkgs.nixlore.dev>
 References: <390765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/65956b234273ef1763b8d25d6c213e78c8d22e31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/f0c8734476374697e2a4de24dd78fa72f982b28c
 X-GitHub-Login: StoppingBuck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 69ff4131e14d21bb6b894a969e9bc8da4d5902a3)
----
- pkgs/by-name/sy/syn2mas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add patch from upstream PR to fix curl version checks that result in the
+Printables integration failing.
 
-diff --git a/pkgs/by-name/sy/syn2mas/package.nix b/pkgs/by-name/sy/syn2mas/package.nix
-index 5a34dacab26e..e38573bc1dd1 100644
---- a/pkgs/by-name/sy/syn2mas/package.nix
-+++ b/pkgs/by-name/sy/syn2mas/package.nix
-@@ -6,18 +6,18 @@
- 
- buildNpmPackage rec {
-   pname = "syn2mas";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "matrix-authentication-service";
-     rev = "v${version}";
--    hash = "sha256-rFex6stw++xNrcCYnYn3N0HrUQd91DAw9QU0R2MUzyQ=";
-+    hash = "sha256-k+om7LfHcVr5ugJAXicFIcz2CNGGEzVb+O8uXdVukpE=";
-   };
- 
-   sourceRoot = "${src.name}/tools/syn2mas";
- 
--  npmDepsHash = "sha256-liwFM3HkZtZTJmaqF/7WvYxf2EKgjNF5xCHP/OxFK/k=";
-+  npmDepsHash = "sha256-n/YkWm4JoXAY6smULQNQDTHGtYkPBXsxfo3BU05zIbA=";
- 
-   dontBuild = true;
- 
+Fixes #246261
+
+(cherry picked from commit 705289bf705f5edb1d1065e1a98227cb401c1983)
+---
+ pkgs/applications/misc/prusa-slicer/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index eb58f2f0c2f6..cc73ad2c14dc 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -76,6 +76,11 @@ let
+       url = "https://raw.githubusercontent.com/gentoo/gentoo/master/media-gfx/prusaslicer/files/prusaslicer-2.8.0-fixed-linking.patch";
+       hash = "sha256-G1JNdVH+goBelag9aX0NctHFVqtoYFnqjwK/43FVgvM=";
+     })
++    # https://github.com/prusa3d/PrusaSlicer/pull/14010
++    (fetchpatch {
++      url = "https://github.com/prusa3d/PrusaSlicer/commit/cdc3db58f9002778a0ca74517865527f50ade4c3.patch";
++      hash = "sha256-zgpGg1jtdnCBaWjR6oUcHo5sGuZx5oEzpux3dpRdMAM=";
++    })
+   ];
+ in
+ stdenv.mkDerivation (finalAttrs: {

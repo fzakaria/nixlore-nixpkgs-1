@@ -1,48 +1,49 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podman: use serviceConfig.ExecStart instead of script
-Date: Mon, 17 Mar 2025 18:40:51 +0000
-Message-ID: <390731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman: use serviceConfig.ExecStart instead of script
+Date: Mon, 17 Mar 2025 18:40:52 +0000
+Message-ID: <390731.patch.ccdfb91b4824@nixpkgs.nixlore.dev>
+In-Reply-To: <390731@nixpkgs.nixlore.dev>
+References: <390731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390731/commits/ccdfb91b4824eb17384ad4323abf33e462909aaa
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of using `script` to run `podman prune`, the podman module now uses `serviceConfig.ExecStart`. This has the benefit of not shelling out to bash
-which is the case for `script`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/podman/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390731
-base-commit: b0e62b658244f0bdb9acf8f503476652b0e076b7
+diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+index bfaefb0eecf6..51a9dee6efa6 100644
+--- a/nixos/modules/virtualisation/podman/default.nix
++++ b/nixos/modules/virtualisation/podman/default.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, utils, pkgs, ... }:
+ let
+   cfg = config.virtualisation.podman;
+   json = pkgs.formats.json { };
+@@ -202,11 +202,15 @@ in
+         restartIfChanged = false;
+         unitConfig.X-StopOnRemoval = false;
+ 
+-        serviceConfig.Type = "oneshot";
+-
+-        script = ''
+-          ${cfg.package}/bin/podman system prune -f ${toString cfg.autoPrune.flags}
+-        '';
++        serviceConfig = {
++          Type = "oneshot";
++          ExecStart = utils.escapeSystemdExecArgs ([
++            (lib.getExe cfg.package)
++            "system"
++            "prune"
++            "-f"
++          ] ++ cfg.autoPrune.flags);
++        };
+ 
+         startAt = lib.optional cfg.autoPrune.enable cfg.autoPrune.dates;
+         after = [ "podman.service" ];

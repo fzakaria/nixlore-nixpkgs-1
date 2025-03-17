@@ -1,12 +1,12 @@
 From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/77] haskell.compiler.ghc96{3,4}: fix builds on aarch64-linux
-Date: Mon, 17 Mar 2025 14:20:21 +0000
-Message-ID: <390686.c2729697453@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 14:20:35 +0000
+Message-ID: <390686.c2729698125@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686#issuecomment-2729697453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686#issuecomment-2729698125
 X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

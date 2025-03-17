@@ -1,52 +1,37 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vrcadvert: 1.0.0 -> 1.0.1
-Date: Mon, 17 Mar 2025 18:22:32 +0000
-Message-ID: <390726.patch.83b94cd3b3dd@nixpkgs.nixlore.dev>
-In-Reply-To: <390726@nixpkgs.nixlore.dev>
-References: <390726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edirect: init at 23.6.20250307
+Date: Mon, 17 Mar 2025 18:23:07 +0000
+Message-ID: <390723.rc1999380086@nixpkgs.nixlore.dev>
+In-Reply-To: <390723.patch.66ee88f1d31d@nixpkgs.nixlore.dev>
+References: <390723@nixpkgs.nixlore.dev> <390723.patch.66ee88f1d31d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390726/commits/83b94cd3b3dd2c9a7718674c7f31c67c86fc2d56
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390723#discussion_r1999380086
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vr/vrcadvert/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/by-name/ed/edirect/package.nix b/pkgs/by-name/ed/edirect/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +  '';
+> +  meta = with lib; {
+> +    description = "NCBI Entrez Direct (EDirect) Utility for accessing the NCBI's set of databases";
+> +    homepage = "https://www.ncbi.nlm.nih.gov/books/NBK179288/";
+> +    license = licenses.publicDomain;
+> +    maintainers = with maintainers; [ mulatta ];
+> +    platforms = platforms.all;
+> +  };
 
-diff --git a/pkgs/by-name/vr/vrcadvert/package.nix b/pkgs/by-name/vr/vrcadvert/package.nix
-index 90d9f0bf2ba4..5e814c114d90 100644
---- a/pkgs/by-name/vr/vrcadvert/package.nix
-+++ b/pkgs/by-name/vr/vrcadvert/package.nix
-@@ -9,13 +9,13 @@
- 
- buildDotnetModule rec {
-   pname = "vrcadvert";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "galister";
-     repo = "VrcAdvert";
-     tag = "v${version}";
--    hash = "sha256-noIu5LV0yva94Kmdr39zb0kKXDaIrQ8DIplCj3aTIbQ=";
-+    hash = "sha256-lrRH+BBeVpYVAdFdlsYVxsBOENZseBVoAxb5v9+E7g8=";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_8_0;
-@@ -26,13 +26,6 @@ buildDotnetModule rec {
- 
-   executables = [ "VrcAdvert" ];
- 
--  postPatch = ''
--    substituteInPlace VrcAdvert.csproj \
--      --replace-fail 'net6.0' 'net8.0'
--    substituteInPlace global.json \
--      --replace-fail '6.0.0' '8.0.0'
--  '';
--
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [
-     versionCheckHook
+- #208242 
+
+```suggestion
+  meta = {
+    description = "NCBI Entrez Direct (EDirect) Utility for accessing the NCBI's set of databases";
+    homepage = "https://www.ncbi.nlm.nih.gov/books/NBK179288/";
+    license = lib.licenses.publicDomain;
+    maintainers = with lib.maintainers; [ mulatta ];
+    platforms = lib.platforms.all;
+  };
+```

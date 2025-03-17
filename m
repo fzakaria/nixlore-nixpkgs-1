@@ -1,27 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/searx: add option for favicons settings
-Date: Mon, 17 Mar 2025 12:34:14 +0000
-Message-ID: <389428.rc1998635501@nixpkgs.nixlore.dev>
-In-Reply-To: <389428.rc1998620415@nixpkgs.nixlore.dev>
-References: <389428@nixpkgs.nixlore.dev> <389428.rc1998620415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] limine: 9.0.1 -> 9.2.0, update licenses, enable BIOS, run NixOS tests, migrate to finalAttrs
+Date: Mon, 17 Mar 2025 13:00:02 +0000
+Message-ID: <389272.c2729419099@nixpkgs.nixlore.dev>
+In-Reply-To: <389272@nixpkgs.nixlore.dev>
+References: <389272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389428#discussion_r1998635501
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389272#issuecomment-2729419099
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-> @@ -143,6 +144,35 @@ in
-> [...]
-> +        type = types.attrsOf settingType;
-> +        default = { };
-> +        example = literalExpression ''
-> +          {
-> +            favicons = {
-> +              cfg_schema = 1;
-> +              cache = {
-> +                db_url = "/run/searx/faviconcache.db";
+>  - NVME primary disk with a separate /boot on ext4 as the first partition
 
-Ooh thank you !!!
+Yep, as programmerlexi pointed out Limine doesn't support ext2/3/4 (only FAT and ISO9660 or whatever the CD file system was is supported)
+
+> IIRC Limine is larger than GRUB and requires some extra space before the boot partition to work correctly? But this is just a theory. I can test this some more tomorrow.
+
+I doubt Limine is larger, or rather large enough to make a difference. This probably happens because it can't find `limine-bios.sys` as there is no FAT file system to read from.

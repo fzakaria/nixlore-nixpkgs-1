@@ -1,17 +1,21 @@
 From: "dje4321" <dje4321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/fprintd: add elanmoc2 support
-Date: Sun, 16 Mar 2025 20:20:11 +0000
-Message-ID: <363609.c2727629671@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 01:34:45 +0000
+Message-ID: <363609.r2688523265@nixpkgs.nixlore.dev>
 In-Reply-To: <363609@nixpkgs.nixlore.dev>
 References: <363609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363609#issuecomment-2727629671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363609#pullrequestreview-2688523265
 X-GitHub-Login: dje4321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ive applied the required changes and uploaded the repo to github since the freedesktop gitlab is under going maintenance. 
+Changes requested.
 
-https://github.com/dje4321/elanmoc2
+At a minimum in the current state, the overlay would need to be removed, and the fprint module/package modified to allow the libfprint package to be overridden and the appropriate options added.
+
+Ideally the cause for the test suites should be found, and marked for future reference whether or not its even fixable
+
+There is also the issue of maintainability that needs to be addressed but I dont see it being a hard roadblock

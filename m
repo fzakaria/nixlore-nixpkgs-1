@@ -1,23 +1,27 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] legcord: refactor; 1.1.0 -> 1.1.1
-Date: Mon, 17 Mar 2025 10:48:13 +0000
-Message-ID: <390517.c2729043419@nixpkgs.nixlore.dev>
-In-Reply-To: <390517@nixpkgs.nixlore.dev>
-References: <390517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarlint-ls: update 3.14.1 -> 3.17.0 and fix test
+Date: Mon, 17 Mar 2025 10:49:56 +0000
+Message-ID: <390097.rc1998475800@nixpkgs.nixlore.dev>
+In-Reply-To: <390097.rc1998405957@nixpkgs.nixlore.dev>
+References: <390097@nixpkgs.nixlore.dev> <390097.rc1998405957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390517#issuecomment-2729043419
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390097#discussion_r1998475800
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-Command: `nixpkgs-review pr 390517`
----
-### `x86_64-linux`
+> diff --git a/pkgs/by-name/so/sonarlint-ls/package.nix b/pkgs/by-name/so/sonarlint-ls/package.nix
+> @@ -65,11 +59,11 @@ maven.buildMavenPackage rec {
+> [...]
+> -        ${sonarlint-ls}/bin/sonarlint-ls > $out
+> -        cat $out | grep "SonarLint backend started"
+> -      '';
+> +
+> +    tests.version = testers.testVersion {
+> +      package = sonarlint-ls;
+> +      command = "sonarlint-ls -V";
+> +      version = builtins.substring 0 4 version;
 
-  :white_check_mark: 1 package built:
-
-- legcord
+Though I am not sure this will allow you to override the expected version

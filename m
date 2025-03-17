@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprutils: 0.5.1 -> 0.5.2
-Date: Mon, 17 Mar 2025 13:48:03 +0000
-Message-ID: <390673.patch.68d6daa07a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <390673@nixpkgs.nixlore.dev>
-References: <390673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.41 -> 0.2.45
+Date: Mon, 17 Mar 2025 13:50:25 +0000
+Message-ID: <390618.c2729589867@nixpkgs.nixlore.dev>
+In-Reply-To: <390618@nixpkgs.nixlore.dev>
+References: <390618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390673/commits/68d6daa07a2dd953833075026e454daa403542d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390618#issuecomment-2729589867
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyprutils/package.nix b/pkgs/by-name/hy/hyprutils/package.nix
-index 66896bf076d1..a818df4cdef6 100644
---- a/pkgs/by-name/hy/hyprutils/package.nix
-+++ b/pkgs/by-name/hy/hyprutils/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprutils";
--  version = "0.5.1";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprutils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h8HOCZ/rw2Buzku+GKF77VXxrGjCSOQkLhptiEKMYg0=";
-+    hash = "sha256-EV3945SnjOCuRVbGRghsWx/9D89FyshnSO1Q6/TuQ14=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390618`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code

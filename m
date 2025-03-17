@@ -1,25 +1,15 @@
-From: "silvanshade" <silvanshade@users.noreply.github.com>
+From: "michaelvl" <michaelvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libblake3: 1.6.1 -> 1.7.0; enable TBB multi-threading support
-Date: Mon, 17 Mar 2025 17:02:48 +0000
-Message-ID: <390458.rc1999250370@nixpkgs.nixlore.dev>
-In-Reply-To: <390458.rc1999246775@nixpkgs.nixlore.dev>
-References: <390458@nixpkgs.nixlore.dev> <390458.rc1999246775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ko: 0.15.4 -> 0.17.1
+Date: Mon, 17 Mar 2025 17:04:56 +0000
+Message-ID: <390325.c2730262347@nixpkgs.nixlore.dev>
+In-Reply-To: <390325@nixpkgs.nixlore.dev>
+References: <390325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390458#discussion_r1999250370
-X-GitHub-Login: silvanshade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390325#issuecomment-2730262347
+X-GitHub-Login: michaelvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-> @@ -33,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
->        asl20
->        cc0
->      ];
-> -    maintainers = with lib.maintainers; [ fgaz ];
-> +    maintainers = with lib.maintainers; [
-> +      fgaz
-> +      silvanshade
-
-Oops, yeah I missed that. Will fix.
+Hi @NickCao , unfortunately `ko` tests does not pass using `buildGoModule` - and that may also be what the comment in line 3 hints at. I'm not sure what the problem might be, however, since `ko` invokes `go` as part of a build it might be related to that.

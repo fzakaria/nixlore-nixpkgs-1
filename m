@@ -1,15 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: inherit lua & node packages before overrides
-Date: Mon, 17 Mar 2025 16:49:30 +0000
-Message-ID: <390702.merged.1742230170@nixpkgs.nixlore.dev>
-In-Reply-To: <390702@nixpkgs.nixlore.dev>
-References: <390702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler-audit: 0.9.1 -> 0.9.2
+Date: Mon, 17 Mar 2025 16:50:43 +0000
+Message-ID: <390712.c2730219178@nixpkgs.nixlore.dev>
+In-Reply-To: <390712@nixpkgs.nixlore.dev>
+References: <390712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390702
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390712#issuecomment-2730219178
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f80da4f5e0dbe1f917f6f3643a262bae7dbb34e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390712`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bundler-audit

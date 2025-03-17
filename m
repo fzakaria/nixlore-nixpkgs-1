@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbit: unbreak the package
-Date: Mon, 17 Mar 2025 20:31:03 +0000
-Message-ID: <390659.merged.1742243463@nixpkgs.nixlore.dev>
-In-Reply-To: <390659@nixpkgs.nixlore.dev>
-References: <390659@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gimp_2.10.38_=E2=86=92_3.0?=
+Date: Mon, 17 Mar 2025 20:33:21 +0000
+Message-ID: <390754.c2730808218@nixpkgs.nixlore.dev>
+In-Reply-To: <390754@nixpkgs.nixlore.dev>
+References: <390754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390659
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390754#issuecomment-2730808218
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ccfe3afa0fd77f6678c7a912ca03696ea10305c.
+I have second to last RFC packaged here https://github.com/NixOS/nixpkgs/pull/67576, might be able to work on it later in the week.
+
+cc @ixxie who wanted to take a stab at it.
+
+**Edit:** Rebased the PR to resolve conflicts.

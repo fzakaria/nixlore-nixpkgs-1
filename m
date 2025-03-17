@@ -1,13 +1,13 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.infercnv: fixed build
-Date: Wed, 12 Mar 2025 07:08:33 +0000
-Message-ID: <300536.closed.1741763313@nixpkgs.nixlore.dev>
-In-Reply-To: <300536@nixpkgs.nixlore.dev>
-References: <300536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] daisyUI: Init at 4.9.0
+Date: Mon, 17 Mar 2025 03:34:03 +0000
+Message-ID: <300231.closed.1742182443@nixpkgs.nixlore.dev>
+In-Reply-To: <300231@nixpkgs.nixlore.dev>
+References: <300231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300536
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300231
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

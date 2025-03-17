@@ -1,48 +1,76 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "Daniel Poelzleithner" <poelzleithner@b1-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add supermicro fan control
-Date: Mon, 17 Mar 2025 22:53:37 +0000
-Message-ID: <390801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] smfc: init at 4.2.1
+Date: Mon, 17 Mar 2025 22:53:38 +0000
+Message-ID: <390801.patch.79e23a7c3722@nixpkgs.nixlore.dev>
+In-Reply-To: <390801@nixpkgs.nixlore.dev>
+References: <390801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390801/commits/79e23a7c3722c924218e16973999d9c8fbacf417
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add smfc (supermicro fan control) + module for configuration.
-Runs on my NAS for some month now and keeps the fans quiet.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sm/smfc/package.nix | 51 ++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smfc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390801
-base-commit: f3093f6ab5987f82aacd85771930a61cb5bcf4c1
+diff --git a/pkgs/by-name/sm/smfc/package.nix b/pkgs/by-name/sm/smfc/package.nix
+new file mode 100644
+index 000000000000..ae17941a6abe
+--- /dev/null
++++ b/pkgs/by-name/sm/smfc/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  python3Packages,
++  bash,
++  ipmitool,
++  smartmontools,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "smfc";
++  version = "4.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "petersulyok";
++    repo = "smfc";
++    tag = "v${version}";
++    hash = "sha256-z5SYjo6c8gXaG4Ez/Fd6RzTnGj5EloRa3NbFfKh8+qw=";
++  };
++
++  build-system = [ python3Packages.setuptools ];
++
++  dependencies = [ python3Packages.pyudev ];
++
++  postInstall = ''
++    cp ipmi/*.sh $out/bin
++    substituteInPlace $out/bin/fan_measurement.sh \
++      --replace-fail "./set_ipmi_fan_level.sh" "$out/bin/set_ipmi_fan_level.sh"
++    for fn in $out/bin/*.sh; do
++      substituteInPlace $fn \
++        --replace-fail "ipmitool" "${lib.getExe ipmitool}"
++    done
++  '';
++
++  nativeCheckInputs = [
++    bash
++    ipmitool
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Super Micro Fan Control";
++    homepage = "https://github.com/petersulyok/smfc";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ poelzi ];
++    mainProgram = "smfc";
++  };
++}

@@ -1,58 +1,38 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/77] cannelloni: 1.1.0 -> 1.2.0
-Date: Mon, 17 Mar 2025 14:18:57 +0000
-Message-ID: <390686.patch.a035b2244312@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/77] sirius: 7.6.1 -> 7.6.2
+Date: Mon, 17 Mar 2025 14:18:58 +0000
+Message-ID: <390686.patch.df1ccc6c1db0@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/a035b224431261f45b12092aa3124778c645c428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/df1ccc6c1db044b367348232ab0ee273c4b7ca33
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cannelloni/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/sirius/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cannelloni/package.nix b/pkgs/by-name/ca/cannelloni/package.nix
-index d86ea862d935..b0e5a9395a8e 100644
---- a/pkgs/by-name/ca/cannelloni/package.nix
-+++ b/pkgs/by-name/ca/cannelloni/package.nix
-@@ -5,16 +5,18 @@
-   cmake,
-   lksctp-tools,
-   sctpSupport ? true,
-+  versionCheckHook,
-+  nix-update-script,
- }:
+diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+index b657df3504fe..df4a5a6af8a8 100644
+--- a/pkgs/by-name/si/sirius/package.nix
++++ b/pkgs/by-name/si/sirius/package.nix
+@@ -46,13 +46,13 @@ assert enablePython -> pythonPackages != null;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cannelloni";
--  version = "1.1.0";
-+  version = "1.2.0";
+ stdenv.mkDerivation rec {
+   pname = "SIRIUS";
+-  version = "7.6.1";
++  version = "7.6.2";
+ 
    src = fetchFromGitHub {
-     owner = "mguentner";
-     repo = "cannelloni";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-pAXHo9NCXMFKYcIJogytBiPkQE0nK6chU5TKiDNCKA8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Qvmb3w0yv5BQqS/taV7BbZxjvcmWlHsdnzk00a6G1ZU=";
+     owner = "electronic-structure";
+     repo = "SIRIUS";
+     rev = "v${version}";
+-    hash = "sha256-JvI75AbthNThXep2jcriLTPC8GGiPgrg5nYCCbCi+EI=";
++    hash = "sha256-A3WiEzo2ianxdF9HMZN9cT0lFosToGEHh0o6uBSAYqU=";
    };
  
-   nativeBuildInputs = [
-@@ -27,6 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DSCTP_SUPPORT=${lib.boolToString sctpSupport}"
-   ];
- 
-+  nativeInstallInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "SocketCAN over Ethernet tunnel";
-     mainProgram = "cannelloni";
+   outputs = [

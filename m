@@ -1,19 +1,15 @@
-From: "Nerglej" <Nerglej@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Request: Add ID mapping option to `containers.<name>.bindMounts`
-Date: Sun, 16 Mar 2025 23:25:43 +0000
-Message-ID: <329530.c2727711613@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 06:54:42 +0000
+Message-ID: <329530.c2728381749@nixpkgs.nixlore.dev>
 In-Reply-To: <329530@nixpkgs.nixlore.dev>
 References: <329530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329530#issuecomment-2727711613
-X-GitHub-Login: Nerglej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329530#issuecomment-2728381749
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbgi Hi there
-
-I don't quite understand your described workaround. What is the `:idmap` in the mountPoint, and how does it help the issue?
-
-Best regards
+@Nerglej `idmap` is one of the bind mount options, and my example shows how it can be inserted, in the generated commandline, at the expected position by nspawn.

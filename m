@@ -1,27 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-outdated: 0.16.0 -> 0.17.0
-Date: Mon, 17 Mar 2025 06:59:46 +0000
-Message-ID: <390536.rc1998058757@nixpkgs.nixlore.dev>
-In-Reply-To: <390536.patch.39b360abb94c@nixpkgs.nixlore.dev>
-References: <390536@nixpkgs.nixlore.dev> <390536.patch.39b360abb94c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-open-api: init at 0.7.0
+Date: Mon, 17 Mar 2025 07:02:55 +0000
+Message-ID: <390504.c2728396048@nixpkgs.nixlore.dev>
+In-Reply-To: <390504@nixpkgs.nixlore.dev>
+References: <390504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390536#discussion_r1998058757
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390504#issuecomment-2728396048
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-outdated/default.nix b/pkgs/development/tools/rust/cargo-outdated/default.nix
-> @@ -1,40 +1,27 @@
-> [...]
-> -    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> -      curl
-> -      CoreFoundation
-> -      CoreServices
-> -      Security
-> -      SystemConfiguration
-> -    ];
-> +  buildInputs = [ openssl ];
+yes there are regressions both already existing and some potential which might delay merge of this PR.
 
-Is this no longer required on darwin? :eyes:
+I think it would be better to introduce this new package using buildNpmPackage.

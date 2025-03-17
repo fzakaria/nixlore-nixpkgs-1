@@ -1,34 +1,26 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pnpm_10: 10.6.3 -> 10.6.5
-Date: Mon, 17 Mar 2025 14:23:03 +0000
-Message-ID: <390687.patch.b171b5490db3@nixpkgs.nixlore.dev>
-In-Reply-To: <390687@nixpkgs.nixlore.dev>
-References: <390687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-landscape: 0.2.1 -> 0.3.4
+Date: Mon, 17 Mar 2025 14:24:01 +0000
+Message-ID: <390683.c2729710051@nixpkgs.nixlore.dev>
+In-Reply-To: <390683@nixpkgs.nixlore.dev>
+References: <390683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687/commits/b171b5490db3a5f8975a0474ca5e09333efaecf7
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390683#issuecomment-2729710051
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 5a8d6e5769c3..0900ec9f01b1 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
-     };
-     "10" = {
--      version = "10.6.3";
--      hash = "sha256-vB7+ku5NQLGnpkTlyp4YVcXF6vxrFRL5AXsxuSRUGds=";
-+      version = "10.6.5";
-+      hash = "sha256-R8i8pCtLSFNLWxso1XPFBnc5N7AvaOUpkvvYJpExxcg=";
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390683`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraform-landscape

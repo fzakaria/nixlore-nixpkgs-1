@@ -1,71 +1,73 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump cachix/cachix-action from 15 to 16
-Date: Mon, 17 Mar 2025 11:37:32 +0000
-Message-ID: <390646.patch.2f2a95ddcc33@nixpkgs.nixlore.dev>
-In-Reply-To: <390646@nixpkgs.nixlore.dev>
-References: <390646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 30 to 31
+Date: Mon, 17 Mar 2025 11:39:47 +0000
+Message-ID: <390647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390646/commits/2f2a95ddcc33e069d188d68c79407b8a12e0d185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390647
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 15 to 16.
-- [Release notes](https://github.com/cachix/cachix-action/releases)
-- [Commits](https://github.com/cachix/cachix-action/compare/ad2ddac53f961de1989924296a1f236fcfbaa4fc...0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 30 to 31.
+
+Release notes
+*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
+<blockquote>
+<h2>v31</h2>
+<h2>What's Changed</h2>
+
+- nix: 2.24.9 -&gt; 2.25.2 by `@​Mic92` <https://github.com/Mic92> in cachix/install-nix-action#218 <https://redirect.github.com/cachix/install-nix-action/pull/218>
+- ci: fix latest installer tests by `@​sandydoo` <https://github.com/sandydoo> in cachix/install-nix-action#220 <https://redirect.github.com/cachix/install-nix-action/pull/220>
+- ci: add ubuntu-24.04-arm to matrix by `@​msgilligan` <https://github.com/msgilligan> in cachix/install-nix-action#221 <https://redirect.github.com/cachix/install-nix-action/pull/221>
+- nix: 2.25.2 -&gt; 2.26.2 by `@​Mic92` <https://github.com/Mic92> in cachix/install-nix-action#226 <https://redirect.github.com/cachix/install-nix-action/pull/226>
+- nix: 2.26.2 -&gt; 2.26.3 by `@​sandydoo` <https://github.com/sandydoo> in cachix/install-nix-action#228 <https://redirect.github.com/cachix/install-nix-action/pull/228>
+
+<h2>New Contributors</h2>
+
+- `@​msgilligan` <https://github.com/msgilligan> made their first contribution in cachix/install-nix-action#221 <https://redirect.github.com/cachix/install-nix-action/pull/221>
+
+**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v30...v31 <https://github.com/cachix/install-nix-action/compare/v30...v31>
+</blockquote>
+
+Commits
+
+- `02a151a` <https://github.com/cachix/install-nix-action/commit/02a151ada4993995686f9ed4f1be7cfbb229e56f> Merge pull request #228 <https://redirect.github.com/cachix/install-nix-action/issues/228> from cachix/bump-nix
+- `0660042` <https://github.com/cachix/install-nix-action/commit/066004291cc7638382c409f632f7e0b113fb4daa> nix: 2.26.2 -&gt; 2.26.3
+- `e8dbd0c` <https://github.com/cachix/install-nix-action/commit/e8dbd0c99268f4acbb432e443018da10b7ed9bdc> docs: update readme with latest version
+- `91a0719` <https://github.com/cachix/install-nix-action/commit/91a071959513ca103b54280ac0bef5b825791d4d> Merge pull request #226 <https://redirect.github.com/cachix/install-nix-action/issues/226> from Mic92/nix-update
+- `d81eadf` <https://github.com/cachix/install-nix-action/commit/d81eadf041318952daecfb82fe8d7b4538067642> nix: 2.25.2 -&gt; 2.26.2
+- `3d69a1d` <https://github.com/cachix/install-nix-action/commit/3d69a1d4d262a7fb63731d2bc0d081544705e3d5> Merge pull request #221 <https://redirect.github.com/cachix/install-nix-action/issues/221> from msgilligan/msgilligan/github-test-aarch64-linux
+- `265a04a` <https://github.com/cachix/install-nix-action/commit/265a04a520d4a95357365b3a9c2e73135a8e9830> GitHub test.yml: add ubuntu-24.04-arm to matrix
+- `89fd1e9` <https://github.com/cachix/install-nix-action/commit/89fd1e98db16430dad3d6595e0f6d30718059e4e> Merge pull request #220 <https://redirect.github.com/cachix/install-nix-action/issues/220> from cachix/fix-master-tests
+- `a76df16` <https://github.com/cachix/install-nix-action/commit/a76df16350261308addb51d2386f28f5f0975987> ci: bump nixpkgs channel
+- `a49b703` <https://github.com/cachix/install-nix-action/commit/a49b703498f43e1426a1b820f27cf12cad57143f> ci: fix act test
+- Additional commits viewable in compare view <https://github.com/cachix/install-nix-action/compare/08dcb3a5e62fa31e2da3d490afc4176ef55ecd72...02a151ada4993995686f9ed4f1be7cfbb229e56f>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=30&new-version=31)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
-updated-dependencies:
-- dependency-name: cachix/cachix-action
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
 ---
- .github/workflows/codeowners-v2.yml     | 2 +-
- .github/workflows/manual-nixos-v2.yml   | 2 +-
- .github/workflows/manual-nixpkgs-v2.yml | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
-index 3de5b90203c3..ac6fbac74b90 100644
---- a/.github/workflows/codeowners-v2.yml
-+++ b/.github/workflows/codeowners-v2.yml
-@@ -47,7 +47,7 @@ jobs:
-     steps:
-       - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
- 
--      - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
-+      - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
-         with:
-           # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
-           name: nixpkgs-ci
-diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
-index 687dc6eaf64e..d9687774da19 100644
---- a/.github/workflows/manual-nixos-v2.yml
-+++ b/.github/workflows/manual-nixos-v2.yml
-@@ -26,7 +26,7 @@ jobs:
-         with:
-           extra_nix_config: sandbox = true
- 
--      - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
-+      - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
-         if: github.repository_owner == 'NixOS'
-         with:
-           # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
-diff --git a/.github/workflows/manual-nixpkgs-v2.yml b/.github/workflows/manual-nixpkgs-v2.yml
-index 2eb84dfd327e..d8516fb8de4f 100644
---- a/.github/workflows/manual-nixpkgs-v2.yml
-+++ b/.github/workflows/manual-nixpkgs-v2.yml
-@@ -24,7 +24,7 @@ jobs:
-         with:
-           extra_nix_config: sandbox = true
- 
--      - uses: cachix/cachix-action@ad2ddac53f961de1989924296a1f236fcfbaa4fc # v15
-+      - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
-         if: github.repository_owner == 'NixOS'
-         with:
-           # This cache is for the nixpkgs repo checks and should not be trusted or used elsewhere.
+GitHub: https://github.com/NixOS/nixpkgs/pull/390647
+base-commit: 844ac1d72c1e68fdd0e8c99101e64bf67227060e

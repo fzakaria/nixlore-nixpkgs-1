@@ -1,26 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oils-for-unix: 0.27.0 -> 0.28.0
-Date: Mon, 17 Mar 2025 01:14:42 +0000
-Message-ID: <390547.c2727789839@nixpkgs.nixlore.dev>
-In-Reply-To: <390547@nixpkgs.nixlore.dev>
-References: <390547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk-cli: init at 1.22.15
+Date: Mon, 17 Mar 2025 01:16:19 +0000
+Message-ID: <390265.c2727791202@nixpkgs.nixlore.dev>
+In-Reply-To: <390265@nixpkgs.nixlore.dev>
+References: <390265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390547#issuecomment-2727789839
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390265#issuecomment-2727791202
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390547`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oils-for-unix
+@NickCao trunk-io is a launcher for Trunk CLI. See https://docs.trunk.io/cli/install.

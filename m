@@ -1,36 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/77] angular-language-server: 19.2.0 -> 19.2.1
-Date: Mon, 17 Mar 2025 14:19:10 +0000
-Message-ID: <390686.patch.c5fa7a5938fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/77] rstudioWrapper: don't create dangling symlink on darwin
+Date: Mon, 17 Mar 2025 14:19:11 +0000
+Message-ID: <390686.patch.508b581122bb@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/c5fa7a5938fdda8d3896a299bc062907e5a126ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/508b581122bb37ae75f1956c938893d42e4fbb93
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/angular-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/r-modules/wrapper-rstudio.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
-index 5e36dc977099..95acc02577b0 100644
---- a/pkgs/by-name/an/angular-language-server/package.nix
-+++ b/pkgs/by-name/an/angular-language-server/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "angular-language-server";
--  version = "19.2.0";
-+  version = "19.2.1";
-   src = fetchurl {
-     name = "angular-language-server-${finalAttrs.version}.zip";
-     url = "https://github.com/angular/vscode-ng-language-service/releases/download/v${finalAttrs.version}/ng-template.vsix";
--    hash = "sha256-Xf2ziPU3JWbmjoNy4ufaJHgnbxAw1fwuw+nH6r/8oTA=";
-+    hash = "sha256-3piEpVwcRiL3lqu67y81var3N0sxKMCm1TQg77CUSmQ=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
+index 35bfcbb99f7b..fdba8b6f5255 100644
+--- a/pkgs/development/r-modules/wrapper-rstudio.nix
++++ b/pkgs/development/r-modules/wrapper-rstudio.nix
+@@ -1,4 +1,6 @@
+ {
++  lib,
++  stdenv,
+   runCommand,
+   R,
+   rstudio,
+@@ -54,7 +56,13 @@ runCommand (rstudio.name + "-wrapper")
+         ''
+       else
+         ''
+-          ln -s ${rstudio}/share $out
++          ${lib.optionalString stdenv.hostPlatform.isLinux ''
++            # symlink files from unwrapped rstudio so that the desktop file and the icons
++            # are also installed when using the wrapped version
++            # TODO: figure out how to handle darwin .app structures
++            ln -s ${rstudio}/share $out
++          ''}
++
+           makeWrapper ${rstudio}/bin/rstudio $out/bin/rstudio \
+             --set R_PROFILE_USER $out/$fixLibsR
+         ''

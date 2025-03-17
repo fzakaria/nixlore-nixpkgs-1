@@ -1,19 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hlad" <hlad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
-Date: Mon, 17 Mar 2025 12:17:40 +0000
-Message-ID: <390602.r2690251928@nixpkgs.nixlore.dev>
-In-Reply-To: <390602@nixpkgs.nixlore.dev>
-References: <390602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gajim: 2.0.2 -> 2.0.3, nbxmpp: 6.0.0 -> 6.0.2
+Date: Mon, 17 Mar 2025 12:17:52 +0000
+Message-ID: <390654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#pullrequestreview-2690251928
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390654
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://dev.gajim.org/gajim/gajim/-/blob/2.0.3/ChangeLog?ref_type=tags
 
-:100: ! Thanks for updating the optional stuff :)
+https://dev.gajim.org/gajim/python-nbxmpp/-/blob/6.0.2/ChangeLog?ref_type=tags
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390654
+base-commit: e77290ae696327a0ce801332204465a84351f9b5

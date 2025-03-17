@@ -1,37 +1,33 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] firefox-beta-unwrapped: 135.0b9 -> 137.0b2
-Date: Mon, 17 Mar 2025 20:56:11 +0000
-Message-ID: <390765.patch.1a8b93ecace6@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] linux_testing: 6.14-rc5 -> 6.14-rc6
+Date: Mon, 17 Mar 2025 20:56:12 +0000
+Message-ID: <390765.patch.ecb78797723f@nixpkgs.nixlore.dev>
 In-Reply-To: <390765@nixpkgs.nixlore.dev>
 References: <390765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/1a8b93ecace62e7d26b2981fa1bde69dda052541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/ecb78797723f9754ec9555d45d027b6c44b4b0eb
 X-GitHub-Login: StoppingBuck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2e2cc5afe9fd96c55225ce64876efad73b5cf7a)
+(cherry picked from commit 928cf2a3956aa0fc4374050be98148dfb8b0da90)
 ---
- .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-index 72c63727cf2c..6ed995b70a90 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox-beta";
--  version = "135.0b9";
-+  version = "137.0b2";
-   applicationName = "Mozilla Firefox Beta";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "3007c2a8743e4444226e66f0c11f53f01255c09702deda7de83bbe134a19c324b8b49de78d3211b20bb82c7b2040127145d2e39ed8aa81c653ac4397c46476f6";
-+    sha512 = "ac9d9635ede14506bf579735768cc643843c658122be89bb223f1c08702ee570757fbf091cf8191ad614688fff2330964ce728e51ea2519a801b838df94cc5d2";
-   };
- 
-   meta = {
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 7d58c818025f..09f09116e66d 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.14-rc5",
+-        "hash": "sha256:18lwpf9z45dfvcbnfrbkl5s2m00cb7r9anxlr2kmwf11xmxg5pax"
++        "version": "6.14-rc6",
++        "hash": "sha256:01fzqqb32aazyg4jayiphzqy0y3q7k8545i7p940gdah8ck017vc"
+     },
+     "6.1": {
+         "version": "6.1.130",

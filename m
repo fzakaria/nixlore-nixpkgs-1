@@ -1,34 +1,34 @@
 From: "trollmii" <trollmii@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/36] IsoBiscuit - Register package to top-level/all-packages.nix
-Date: Mon, 17 Mar 2025 13:58:03 +0000
-Message-ID: <390678.patch.86acf31cf121@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/36] IsoBiscuit - Register package to top-level/all-packages.nix
+Date: Mon, 17 Mar 2025 13:58:04 +0000
+Message-ID: <390678.patch.c3ef72b194a2@nixpkgs.nixlore.dev>
 In-Reply-To: <390678@nixpkgs.nixlore.dev>
 References: <390678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390678/commits/86acf31cf121e7360e5f1403c9eaba0d9f22f4ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390678/commits/c3ef72b194a246b23893323cfff30363cec099e8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/is/isobiscuit/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/is/isobiscuit/package.nix b/pkgs/by-name/is/isobiscuit/package.nix
-index 2c10690418a6..c797bf63002e 100644
---- a/pkgs/by-name/is/isobiscuit/package.nix
-+++ b/pkgs/by-name/is/isobiscuit/package.nix
-@@ -1,4 +1,10 @@
--{ lib, buildPythonPackage, fetchPypi, python3Packages, ... }:
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  python3Packages,
-+  ...
-+}:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e2ff61057314..718d03b4ba8e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -964,8 +964,9 @@ with pkgs;
+   };
  
- buildPythonPackage rec {
-   pname = "isobiscuit";
+   alice-tools-qt5 = libsForQt5.callPackage ../tools/games/alice-tools { };
+-
+-  isobiscuit = callPackage ../by-name/is/isobiscuit/package.nix { };
++  isobiscuit = callPackage ../tools/virtualization/isobiscuit {
++    buildPythonPackage = python3Packages.buildPythonPackage;
++  };
+ 
+   alice-tools-qt6 = qt6Packages.callPackage ../tools/games/alice-tools { };
+ 

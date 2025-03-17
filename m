@@ -1,19 +1,35 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk-cli: init at 1.22.15
-Date: Mon, 17 Mar 2025 21:36:57 +0000
-Message-ID: <390265.c2730987243@nixpkgs.nixlore.dev>
-In-Reply-To: <390265@nixpkgs.nixlore.dev>
-References: <390265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dolphin-emu[-primehack]: cleanup, move to by-name
+Date: Mon, 17 Mar 2025 21:52:20 +0000
+Message-ID: <390208.c2731017755@nixpkgs.nixlore.dev>
+In-Reply-To: <390208@nixpkgs.nixlore.dev>
+References: <390208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390265#issuecomment-2730987243
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390208#issuecomment-2731017755
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The launcher is a bash script that downloads the appropriate Trunk CLI version and runs it.
-> 
-> Trunk CLI downloaded by launcher can not be run on NixOS. So I added this package for NixOS specifically. The launcher is recommended officially if it's available.
+## `nixpkgs-review` result
 
-My opinion is we should drop the launcher in favor of this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390208`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dolphin-emu
+- dolphin-emu-primehack
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dolphin-emu
+- dolphin-emu-primehack

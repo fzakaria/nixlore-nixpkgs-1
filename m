@@ -1,35 +1,17 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] universal-android-debloater: 1.1.0 -> 1.1.2; modernize derivation
-Date: Mon, 17 Mar 2025 07:56:27 +0000
-Message-ID: <390269.c2728495337@nixpkgs.nixlore.dev>
-In-Reply-To: <390269@nixpkgs.nixlore.dev>
-References: <390269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshoptimizer: 0.22 -> 0.23
+Date: Mon, 17 Mar 2025 08:02:57 +0000
+Message-ID: <390550.r2689448029@nixpkgs.nixlore.dev>
+In-Reply-To: <390550@nixpkgs.nixlore.dev>
+References: <390550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390269#issuecomment-2728495337
-X-GitHub-Login: KSJ2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390550#pullrequestreview-2689448029
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 390269`
-
-Logs: https://github.com/KSJ2000/nixpkgs-review-gha/actions/runs/13894088920
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- universal-android-debloater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- universal-android-debloater
+Reviewed-by: bouk <bouk@users.noreply.github.com>

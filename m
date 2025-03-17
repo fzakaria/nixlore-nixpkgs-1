@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sqliteschema: 1.4.0 -> 2.0.1
-Date: Mon, 17 Mar 2025 07:07:40 +0000
-Message-ID: <385216.merged.1742195260@nixpkgs.nixlore.dev>
-In-Reply-To: <385216@nixpkgs.nixlore.dev>
-References: <385216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Git: 2.48.1 -> 2.49.0
+Date: Mon, 17 Mar 2025 08:52:02 +0000
+Message-ID: <385402.c2728630594@nixpkgs.nixlore.dev>
+In-Reply-To: <385402@nixpkgs.nixlore.dev>
+References: <385402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385216
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385402#issuecomment-2728630594
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4da35306c9072556846baf3127db00c5e812ba6.
+> Isn't leaveDotGit considered an impurity?
+
+The point of fixed-output derivations is that they're the product of things other than their formal inputs. I don't think using `leaveDotGit` is any more or less impure than relying on, say, downloading a repository from the network in general.
+
+It's clearly _fragile_ – as we see here, using `leaveDotGit` makes it much more likely that the hash of the derivation will be changed in circumstances where that's (presumably) not desirable – but that doesn't make it impure.

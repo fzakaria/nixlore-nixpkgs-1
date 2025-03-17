@@ -1,57 +1,18 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "YvanDaSilva" <YvanDaSilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hdr10plus: init at 2.1.3
-Date: Mon, 17 Mar 2025 06:39:01 +0000
-Message-ID: <389935.c2728358131@nixpkgs.nixlore.dev>
-In-Reply-To: <389935@nixpkgs.nixlore.dev>
-References: <389935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento: 1.5.1 -> 1.5.2
+Date: Mon, 17 Mar 2025 07:14:32 +0000
+Message-ID: <389557.c2728415983@nixpkgs.nixlore.dev>
+In-Reply-To: <389557@nixpkgs.nixlore.dev>
+References: <389557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389935#issuecomment-2728358131
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389557#issuecomment-2728415983
+X-GitHub-Login: YvanDaSilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@genga898 Yes, thanks, I didn't want to do so without prior approval, I do not know how the "maintainer process" works in nixpkgs.
+So I'll do so for next version bumpb, or feel free to add it you too if you do the bump.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 389935`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/13893056116
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- hdr10plus
-- hdr10plus.dev
-- svt-av1-psy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- hdr10plus
-- hdr10plus.dev
-- svt-av1-psy
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- hdr10plus
-- hdr10plus.dev
-- svt-av1-psy
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- hdr10plus
-- hdr10plus.dev
-- svt-av1-psy
+🙇 🙏

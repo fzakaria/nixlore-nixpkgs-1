@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sonarlint-ls: update 3.14.1 -> 3.17.0 and fix test
-Date: Mon, 17 Mar 2025 10:18:21 +0000
-Message-ID: <390097.rc1998406427@nixpkgs.nixlore.dev>
-In-Reply-To: <390097.patch.ac8dacb4f63a@nixpkgs.nixlore.dev>
-References: <390097@nixpkgs.nixlore.dev> <390097.patch.ac8dacb4f63a@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 10:39:24 +0000
+Message-ID: <390097.rc1998458599@nixpkgs.nixlore.dev>
+In-Reply-To: <390097.rc1998406427@nixpkgs.nixlore.dev>
+References: <390097@nixpkgs.nixlore.dev> <390097.rc1998406427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390097#discussion_r1998406427
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390097#discussion_r1998458599
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  # merged.
 > -  patches = [ ./sonar-analyzers-versions.patch ];
 
-Please also remove the patch file :)
+Ah, good catch thanks😃.

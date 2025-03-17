@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erigon: 2.61.2 -> 2.61.3
-Date: Mon, 17 Mar 2025 08:55:31 +0000
-Message-ID: <390610.patch.0aa5968ce227@nixpkgs.nixlore.dev>
-In-Reply-To: <390610@nixpkgs.nixlore.dev>
-References: <390610@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal: Update 1.20.0 breaks screensharing
+Date: Mon, 17 Mar 2025 08:59:18 +0000
+Message-ID: <390558.c2728654842@nixpkgs.nixlore.dev>
+In-Reply-To: <390558@nixpkgs.nixlore.dev>
+References: <390558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390610/commits/0aa5968ce22709ee749d9e89a35e6b8984d789e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390558#issuecomment-2728654842
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/er/erigon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for reporting.
 
-diff --git a/pkgs/by-name/er/erigon/package.nix b/pkgs/by-name/er/erigon/package.nix
-index 34b22d9936ed..1056a7faf2a7 100644
---- a/pkgs/by-name/er/erigon/package.nix
-+++ b/pkgs/by-name/er/erigon/package.nix
-@@ -7,7 +7,7 @@
- 
- let
-   pname = "erigon";
--  version = "2.61.2";
-+  version = "2.61.3";
- in
- buildGoModule {
-   inherit pname version;
-@@ -16,7 +16,7 @@ buildGoModule {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-r9BAhoQn51IUPAWDxcc19LHWNyxf5aj/uoDzpdy2GUA=";
-+    hash = "sha256-VGLuPaGYx/DQc3Oc9wAbELXAtkuxr8cbePVBExlZikk=";
-     fetchSubmodules = true;
-   };
- 
+I was unable to reproduce it in a fresh VM with GNOME Shell Wayland session at c80f6a7e10b39afcc1894e02ef785b1ad0b0d7e5 – the test page screen casting triggers the XDP prompt and then shares screen just fine.
+
+cc niri maintainers @iogamaster, @foo-dogsquared, @sodiboo, @getchoo

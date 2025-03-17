@@ -1,48 +1,90 @@
-From: "KarlEricsson" <KarlEricsson@users.noreply.github.com>
+From: "Karl Ericsson" <git@services.karlericsson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-outdated: 0.16.0 -> 0.17.0
-Date: Mon, 17 Mar 2025 00:17:54 +0000
-Message-ID: <390536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-outdated: 0.16.0 -> 0.17.0
+Date: Mon, 17 Mar 2025 00:17:55 +0000
+Message-ID: <390536.patch.39b360abb94c@nixpkgs.nixlore.dev>
+In-Reply-To: <390536@nixpkgs.nixlore.dev>
+References: <390536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390536/commits/39b360abb94cf5991831b6094826d97e31f372ee
 X-GitHub-Login: KarlEricsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Switch to fetchFromGithub
-- Use new darwin SDK pattern
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Switch to fetchFromGithub
+Use new darwin SDK pattern
 ---
+ .../tools/rust/cargo-outdated/default.nix     | 31 ++++++-------------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 10 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390536
-base-commit: 5d9b5431f967007b3952c057fc92af49a4c5f3b2
+diff --git a/pkgs/development/tools/rust/cargo-outdated/default.nix b/pkgs/development/tools/rust/cargo-outdated/default.nix
+index 56f6e258638a..d76f344a63a6 100644
+--- a/pkgs/development/tools/rust/cargo-outdated/default.nix
++++ b/pkgs/development/tools/rust/cargo-outdated/default.nix
+@@ -1,40 +1,27 @@
+ {
+   lib,
+   rustPlatform,
+-  fetchCrate,
++  fetchFromGitHub,
+   pkg-config,
+   openssl,
+-  stdenv,
+-  curl,
+-  CoreFoundation,
+-  CoreServices,
+-  Security,
+-  SystemConfiguration,
+ }:
+-
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-outdated";
+-  version = "0.16.0";
++  version = "0.17.0";
+ 
+-  src = fetchCrate {
+-    inherit pname version;
+-    hash = "sha256-bAo3098QxepKbvBb9uF6iGNW0+RAKCCMyWfuG5WyREo=";
++  src = fetchFromGitHub {
++    owner = "kbknapp";
++    repo = "cargo-outdated";
++    rev = "v${version}";
++    hash = "sha256-ey11ANSflWGnCsn6M9GupgC4DE5mWww6vw5pK0CFdLo=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-h+sxnTAJ1uhPUk5dRiYPgPoxvbpVggnCn0TQ6kRCzO4=";
++  cargoHash = "sha256-PYlVXGfitsjEGiw07L5b+L8pfxvtkHshIjTXeuPUTdk=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs =
+-    [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      curl
+-      CoreFoundation
+-      CoreServices
+-      Security
+-      SystemConfiguration
+-    ];
++  buildInputs = [ openssl ];
+ 
+   meta = with lib; {
+     description = "Cargo subcommand for displaying when Rust dependencies are out of date";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 414488dbf1e9..d76bccc6f653 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6576,9 +6576,7 @@ with pkgs;
+   cargo-edit = callPackage ../development/tools/rust/cargo-edit {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+-  cargo-outdated = callPackage ../development/tools/rust/cargo-outdated {
+-    inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Security SystemConfiguration;
+-  };
++  cargo-outdated = callPackage ../development/tools/rust/cargo-outdated { };
+   inherit (callPackages ../development/tools/rust/cargo-pgrx { })
+     cargo-pgrx_0_12_0_alpha_1
+     cargo-pgrx_0_12_5

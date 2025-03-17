@@ -1,37 +1,63 @@
 From: "Jonathan Berrisch" <Jonathan@Berrisch.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/77] maintainers: add berrij
-Date: Mon, 17 Mar 2025 14:19:45 +0000
-Message-ID: <390686.patch.98eaeec45fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/77] code-nautilus: init at 0-unstable-2024-09-11
+Date: Mon, 17 Mar 2025 14:19:46 +0000
+Message-ID: <390686.patch.fdf6cff147a6@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/98eaeec45fa2a86b853d3e05b78da05b05d0a847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/fdf6cff147a6cb19497caa203014bec75b4b26c9
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/co/code-nautilus/package.nix | 38 +++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/co/code-nautilus/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2a3b5a1f2b08..961661aecd1e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2887,6 +2887,14 @@
-     githubId = 727571;
-     keys = [ { fingerprint = "AAD4 3B70 A504 9675 CFC8  B101 BAFD 205D 5FA2 B329"; } ];
-   };
-+  berrij = {
-+    email = "jonathan@berrisch.biz";
-+    matrix = "@berrij:fairydust.space";
-+    name = "Jonathan Berrisch";
-+    github = "BerriJ";
-+    githubId = 37799358;
-+    keys = [ { fingerprint = "42 B6 CC90 6 A91 EA4F 8 A7E 315 B 30 DC 5398 152 C 5310"; } ];
+diff --git a/pkgs/by-name/co/code-nautilus/package.nix b/pkgs/by-name/co/code-nautilus/package.nix
+new file mode 100644
+index 000000000000..91925d5d9d40
+--- /dev/null
++++ b/pkgs/by-name/co/code-nautilus/package.nix
+@@ -0,0 +1,38 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  nautilus-python,
++  python3,
++}:
++stdenv.mkDerivation rec {
++  pname = "code-nautilus";
++  version = "0-unstable-2024-09-11";
++
++  src = fetchFromGitHub {
++    owner = "harry-cpp";
++    repo = "code-nautilus";
++    rev = "8ea0ce78f3f1f7a6af5f9e9cf93fc3e70015f61e";
++    sha256 = "u10laS3BwUVCJYlQ6WivU7o/sFFv6cTeV+uxBEdD7oA=";
 +  };
-   berryp = {
-     email = "berryphillips@gmail.com";
-     github = "berryp";
++
++  buildInputs = [
++    nautilus-python
++    python3.pkgs.pygobject3
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm555 ./code-nautilus.py -t $out/share/nautilus-python/extensions
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "VSCode extension for Nautilus: 'Open in Code'";
++    homepage = "https://github.com/harry-cpp/code-nautilus";
++    license = licenses.unlicense;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ berrij ];
++  };
++
++}

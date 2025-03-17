@@ -1,28 +1,39 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "StefanoDeVuono" <StefanoDeVuono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnix: init at 1.0.3
-Date: Mon, 17 Mar 2025 21:53:34 +0000
-Message-ID: <385761.c2731019875@nixpkgs.nixlore.dev>
-In-Reply-To: <385761@nixpkgs.nixlore.dev>
-References: <385761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xeus: 3.2.0 -> 5.2.0
+Date: Mon, 17 Mar 2025 21:56:36 +0000
+Message-ID: <385730.c2731024480@nixpkgs.nixlore.dev>
+In-Reply-To: <385730@nixpkgs.nixlore.dev>
+References: <385730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385761#issuecomment-2731019875
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385730#issuecomment-2731024480
+X-GitHub-Login: StefanoDeVuono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` fails:
+@antonmosich 
 
-```sh
-… while calling the 'import' builtin
-       >          at /nix/store/aa3ga5hqmr6k2gyhmikm87mcnkb84sxi-source/pkgs/by-name/om/omnix/package.nix:33:9:
-       >            32|
-       >            33|   env = import "${src}/nix/envs" {
-       >              |         ^
-       >            34|     inherit
-       >
-       >        … while realising the context of path '/nix/store/3p76lh7b5aikmmlliyaj2b33lajicv9b-source/nix/envs'
-       >
-       >        error: path '/nix/store/f0nfgkfxf5azxhc8rkjfn7dczqswv48p-source.drv' is not valid
+I only see `with lib` in the `meta` block. Does this change look appropriate
+```diff
+  meta = {
+    description = "ZeroMQ-based middleware for xeus";
+    homepage = "https://github.com/jupyter-xeus/xeus-zmq";
+    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ thomasjm ];
++    maintainers = [ lib.maintainers.thomasjm ];
+    platforms = lib.platforms.all;
+  };
 ```
+Is there another
+
+Also, would you like me to add the following line?
+```diff
+  propagatedBuildInputs = [ nlohmann_json ];
+
++  passthru.updateScript = nix-update-script { };
+
+  meta = {
+```
+
+Thanks!

@@ -1,67 +1,27 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotools: goimports depends on go in some cases
-Date: Mon, 17 Mar 2025 21:18:06 +0000
-Message-ID: <390770.patch.6138dca06f32@nixpkgs.nixlore.dev>
-In-Reply-To: <390770@nixpkgs.nixlore.dev>
-References: <390770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix #385012
+Date: Mon, 17 Mar 2025 21:19:28 +0000
+Message-ID: <390699.rc1999689426@nixpkgs.nixlore.dev>
+In-Reply-To: <390699.patch.ec75707ce851@nixpkgs.nixlore.dev>
+References: <390699@nixpkgs.nixlore.dev> <390699.patch.ec75707ce851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390770/commits/6138dca06f3290c7d25a563621582b741306ebb1
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390699#discussion_r1999689426
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotools/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/coq-modules/jasmin/default.nix b/pkgs/development/coq-modules/jasmin/default.nix
+> @@ -16,11 +16,12 @@ mkCoqDerivation {
+> [...]
+> -      { cases = [ (range "8.19" "8.20") (range "2.2" "2.3") ]; out = "2024.07.3"; }
+> +      { cases = [ (range "8.19" "9.0") (range "2.2" "2.3") ]; out = "2025.02.0"; }
+>        { cases = [ (isEq "8.18") (isEq "2.2") ]; out = "2024.07.2"; }
+>      ] null;
+>    releaseRev = v: "v${v}";
+>  
+> +  release."2025.02.0".sha256 = "sha256-Jlf0+VPuYWXdWyKHKHSp7h/HuCCp4VkcrgDAmh7pi5s=";
+>    release."2024.07.3".sha256 = "sha256-n/X8d7ILuZ07l24Ij8TxbQzAG7E8kldWFcUI65W4r+c=";
 
-diff --git a/pkgs/by-name/go/gotools/package.nix b/pkgs/by-name/go/gotools/package.nix
-index 51bfc88b689c..ab00c3f10ef6 100644
---- a/pkgs/by-name/go/gotools/package.nix
-+++ b/pkgs/by-name/go/gotools/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  makeWrapper,
-+  go,
- }:
- 
- buildGoModule rec {
-@@ -16,16 +18,19 @@ buildGoModule rec {
-     hash = "sha256-yUkdZSe/GV0w1qK8aQjcFE4tNKYC8f4JeFgPiv8GlQc=";
-   };
- 
-+  allowGoReference = true;
-+  doCheck = false;
-+
-+  vendorHash = "sha256-+jhCNi7bGkRdI1Ywfe3q4i+zcm3UJ0kbQalsDD3WkS4=";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   postPatch = ''
-     # The gopls folder contains a Go submodule which causes a build failure
-     # and lives in its own package named gopls.
-     rm -r gopls
-   '';
- 
--  vendorHash = "sha256-+jhCNi7bGkRdI1Ywfe3q4i+zcm3UJ0kbQalsDD3WkS4=";
--
--  doCheck = false;
--
-   # Set GOTOOLDIR for derivations adding this to buildInputs
-   postInstall = ''
-     mkdir -p $out/nix-support
-@@ -33,6 +38,11 @@ buildGoModule rec {
-       --subst-var-by bin $out
-   '';
- 
-+  postFixup = ''
-+    wrapProgram $out/bin/goimports \
-+      --suffix PATH : ${lib.makeBinPath [ go ]}
-+  '';
-+
-   meta = with lib; {
-     description = "Additional tools for Go development";
-     longDescription = ''
+Do you still need 2024.07.3 in here after updating to 2025.02.0 in the last commit?

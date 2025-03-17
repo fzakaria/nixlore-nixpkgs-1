@@ -1,34 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: Refactor update.sh to decrease manual work burden
-Date: Mon, 17 Mar 2025 13:45:51 +0000
-Message-ID: <387535.c2729570293@nixpkgs.nixlore.dev>
-In-Reply-To: <387535@nixpkgs.nixlore.dev>
-References: <387535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] countryguess: init at 0-unstable-2025-03-04
+Date: Mon, 17 Mar 2025 14:55:18 +0000
+Message-ID: <387174.rc1998945494@nixpkgs.nixlore.dev>
+In-Reply-To: <387174.rc1986153011@nixpkgs.nixlore.dev>
+References: <387174@nixpkgs.nixlore.dev> <387174.rc1986153011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387535#issuecomment-2729570293
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387174#discussion_r1998945494
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been unable to get updater to work on my desktop or macbook. Not seeing the version file get detected.
-```bash
-./pkgs/applications/misc/1password-gui/update.sh
-jq: error: Could not open file versions.json: No such file or directory
-jq: error: Could not open file versions.json: No such file or directory
-gpg: WARNING: unsafe permissions on homedir '/home/khaneliman/.gnupg'
-gpg: key AC2D62742012EA22: public key "Code signing for 1Password <codesign@1password.com>" imported
-gpg: Total number processed: 1
-gpg:               imported: 1
-error: unable to download 'https://downloads.1password.com/linux/tar/stable/x86_64/1password-.x64.tar.gz': HTTP error 404
+> diff --git a/pkgs/by-name/co/countryguess/package.nix b/pkgs/by-name/co/countryguess/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  dependencies = with python3Packages; [
+> +    art
+> +    colorama
+> +  ];
+> +
+> +  # upstream python file lacks shebang
+> +  prePatch = ''
 
-       response body:
+Are we not always using gnused in nix? I am not sure.
 
-       <html>
-       <head><title>404 Not Found</title></head>
-       <body>
-       <center><h1>404 Not Found</h1></center>
-       </body>
-       </html>
-```
+prePatch is run before applying any patches and is only useful to eg move files or prepare files. If we do changes in prePatch then patches can break.

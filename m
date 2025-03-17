@@ -1,22 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "L-Trump" <ltrump@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] playonlinux: add python dependency pyasyncore
-Date: Mon, 17 Mar 2025 22:41:55 +0000
-Message-ID: <390797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playonlinux: add python dependency pyasyncore
+Date: Mon, 17 Mar 2025 22:41:56 +0000
+Message-ID: <390797.patch.604e688dc45e@nixpkgs.nixlore.dev>
+In-Reply-To: <390797@nixpkgs.nixlore.dev>
+References: <390797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390797/commits/604e688dc45eef535b0a6f8c94de366d9652afff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #349576.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
-fixes https://github.com/NixOS/nixpkgs/issues/390616
-
+(cherry picked from commit 77650561723637cce4e1ae3eeb784825828792ab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/390797
-base-commit: 34042055a2c4b22d40926b4b5b544f32cf07e7fc
+ pkgs/applications/misc/playonlinux/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/playonlinux/default.nix b/pkgs/applications/misc/playonlinux/default.nix
+index 92b29ee71736..747a6eb4fd2a 100644
+--- a/pkgs/applications/misc/playonlinux/default.nix
++++ b/pkgs/applications/misc/playonlinux/default.nix
+@@ -64,6 +64,7 @@ let
+     wxpython
+     setuptools
+     natsort
++    pyasyncore
+   ]);
+ 
+ in stdenv.mkDerivation {

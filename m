@@ -1,15 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-*: update
-Date: Mon, 17 Mar 2025 07:53:51 +0000
-Message-ID: <390274.c2728489918@nixpkgs.nixlore.dev>
-In-Reply-To: <390274@nixpkgs.nixlore.dev>
-References: <390274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] universal-android-debloater: 1.1.0 -> 1.1.2; modernize derivation
+Date: Mon, 17 Mar 2025 07:56:27 +0000
+Message-ID: <390269.c2728495337@nixpkgs.nixlore.dev>
+In-Reply-To: <390269@nixpkgs.nixlore.dev>
+References: <390269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390274#issuecomment-2728489918
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390269#issuecomment-2728495337
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libreoffice-still
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 390269`
+
+Logs: https://github.com/KSJ2000/nixpkgs-review-gha/actions/runs/13894088920
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- universal-android-debloater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- universal-android-debloater

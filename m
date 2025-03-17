@@ -1,19 +1,17 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird: change alias to throw to avoid confusion
-Date: Sun, 16 Mar 2025 18:41:18 +0000
-Message-ID: <380102.r2688767024@nixpkgs.nixlore.dev>
-In-Reply-To: <380102@nixpkgs.nixlore.dev>
-References: <380102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_image: 2.8.4 -> 2.8.5
+Date: Mon, 17 Mar 2025 06:54:04 +0000
+Message-ID: <380306.c2728380722@nixpkgs.nixlore.dev>
+In-Reply-To: <380306@nixpkgs.nixlore.dev>
+References: <380306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380102#pullrequestreview-2688767024
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380306#issuecomment-2728380722
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Removing the ambiguity makes sense here, I've run into it on other distributions not knowing if it was bird1 or bird2 installed (and praying it was 2). With the various config changes and beast that is multithreading in bird3 it makes sense imo to require explicitly naming if you're using bird2 or 3
-
-Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5290

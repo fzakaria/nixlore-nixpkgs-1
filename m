@@ -1,19 +1,24 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazzy: 0.15.1 -> 0.15.3
-Date: Mon, 17 Mar 2025 20:57:15 +0000
-Message-ID: <390762.c2730909140@nixpkgs.nixlore.dev>
-In-Reply-To: <390762@nixpkgs.nixlore.dev>
-References: <390762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skim: 0.16.0 -> 0.16.1
+Date: Mon, 17 Mar 2025 20:59:04 +0000
+Message-ID: <390733.c2730914059@nixpkgs.nixlore.dev>
+In-Reply-To: <390733@nixpkgs.nixlore.dev>
+References: <390733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390762#issuecomment-2730909140
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390733#issuecomment-2730914059
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390762`
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-390733-to-release-24.11 origin/release-24.11
+cd .worktree/backport-390733-to-release-24.11
+git switch --create backport-390733-to-release-24.11
+git cherry-pick -x 06210b25bfbe5e35c9136127f6a3d51e4bb560d3
+```

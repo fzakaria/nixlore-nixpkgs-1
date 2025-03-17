@@ -1,15 +1,17 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monophony: 2.15.0 -> 3.3.0
-Date: Mon, 17 Mar 2025 15:33:25 +0000
-Message-ID: <390076.c2729972200@nixpkgs.nixlore.dev>
-In-Reply-To: <390076@nixpkgs.nixlore.dev>
-References: <390076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
+Date: Mon, 17 Mar 2025 15:35:27 +0000
+Message-ID: <390310.r2691052209@nixpkgs.nixlore.dev>
+In-Reply-To: <390310@nixpkgs.nixlore.dev>
+References: <390310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390076#issuecomment-2729972200
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310#pullrequestreview-2691052209
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll test this tonight.
+Approved.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

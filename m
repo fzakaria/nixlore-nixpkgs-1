@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 0.16.0 -> 0.16.1
-Date: Mon, 17 Mar 2025 20:59:04 +0000
-Message-ID: <390733.c2730914059@nixpkgs.nixlore.dev>
-In-Reply-To: <390733@nixpkgs.nixlore.dev>
-References: <390733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/syncthing: add missing `--fail` to `curl`
+Date: Mon, 17 Mar 2025 20:59:41 +0000
+Message-ID: <390742.r2692073654@nixpkgs.nixlore.dev>
+In-Reply-To: <390742@nixpkgs.nixlore.dev>
+References: <390742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390733#issuecomment-2730914059
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390742#pullrequestreview-2692073654
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-390733-to-release-24.11 origin/release-24.11
-cd .worktree/backport-390733-to-release-24.11
-git switch --create backport-390733-to-release-24.11
-git cherry-pick -x 06210b25bfbe5e35c9136127f6a3d51e4bb560d3
-```
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

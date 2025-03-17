@@ -1,28 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "CherryKitten" <CherryKitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarlint-ls: update 3.14.1 -> 3.17.0 and fix test
-Date: Mon, 17 Mar 2025 11:19:28 +0000
-Message-ID: <390097.rc1998520754@nixpkgs.nixlore.dev>
-In-Reply-To: <390097.rc1998405957@nixpkgs.nixlore.dev>
-References: <390097@nixpkgs.nixlore.dev> <390097.rc1998405957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: fix missing opencl kernels
+Date: Mon, 17 Mar 2025 11:23:22 +0000
+Message-ID: <390398.c2729131616@nixpkgs.nixlore.dev>
+In-Reply-To: <390398@nixpkgs.nixlore.dev>
+References: <390398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390097#discussion_r1998520754
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390398#issuecomment-2729131616
+X-GitHub-Login: CherryKitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sonarlint-ls/package.nix b/pkgs/by-name/so/sonarlint-ls/package.nix
-> @@ -65,11 +59,11 @@ maven.buildMavenPackage rec {
-> [...]
-> -        ${sonarlint-ls}/bin/sonarlint-ls > $out
-> -        cat $out | grep "SonarLint backend started"
-> -      '';
-> +
-> +    tests.version = testers.testVersion {
-> +      package = sonarlint-ls;
-> +      command = "sonarlint-ls -V";
-> +      version = builtins.substring 0 4 version;
+## `nixpkgs-review` result
 
-The hook runs during installCheck, after install.
-To override the expected version I would suggest `preVersionCheck = "export version=${lib.versions.majorMinor version}";`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390398`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- adenum
+- john
+- johnny
+- wifite2
+- wifite2.dist

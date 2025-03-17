@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "wilhelmines" <wilhelmines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix various blocking haskell packages
-Date: Mon, 17 Mar 2025 08:56:55 +0000
-Message-ID: <388510.merged.1742201815@nixpkgs.nixlore.dev>
-In-Reply-To: <388510@nixpkgs.nixlore.dev>
-References: <388510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 0.14.5 -> 0.15.2
+Date: Mon, 17 Mar 2025 10:16:58 +0000
+Message-ID: <388512.r2689892599@nixpkgs.nixlore.dev>
+In-Reply-To: <388512@nixpkgs.nixlore.dev>
+References: <388512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388510
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388512#pullrequestreview-2689892599
+X-GitHub-Login: wilhelmines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 474c1da11a1714b2ce2834cc3d0be37414497a15.
+Approved.
+
+Reviewed-by: wilhelmines <wilhelmines@users.noreply.github.com>

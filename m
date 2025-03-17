@@ -1,30 +1,33 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ztools: init at 7/3.1
-Date: Mon, 17 Mar 2025 18:37:25 +0000
-Message-ID: <390419.rc1999400207@nixpkgs.nixlore.dev>
-In-Reply-To: <390419.patch.2a3b95357c0f@nixpkgs.nixlore.dev>
-References: <390419@nixpkgs.nixlore.dev> <390419.patch.2a3b95357c0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.lxmf: 0.6.2 -> 0.6.3
+Date: Mon, 17 Mar 2025 18:38:35 +0000
+Message-ID: <390359.c2730500870@nixpkgs.nixlore.dev>
+In-Reply-To: <390359@nixpkgs.nixlore.dev>
+References: <390359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390419#discussion_r1999400207
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390359#issuecomment-2730500870
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zt/ztools/package.nix b/pkgs/by-name/zt/ztools/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    groff
-> +    unixtools.col
-> +  ];
-> +
-> +  # compiler flags as defaults have changed
-> +  NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
+## `nixpkgs-review` result
 
-```suggestion
-  # compiler flags as defaults have changed
-  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390359`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.lxmf
+- python312Packages.lxmf.dist
+- python312Packages.nomadnet
+- python312Packages.nomadnet.dist
+- python313Packages.lxmf
+- python313Packages.lxmf.dist
+- python313Packages.nomadnet
+- python313Packages.nomadnet.dist

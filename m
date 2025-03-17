@@ -1,31 +1,36 @@
 From: =?utf-8?q?Dawid_Ci=C4=99=C5=BCarkiewicz?= <dpc@dpc.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/syncthing: missing `--fail` to `curl`
-Date: Mon, 17 Mar 2025 19:55:47 +0000
-Message-ID: <390742.patch.f9d58804bba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/syncthing: make it easier to debug incorrect IDs
+Date: Mon, 17 Mar 2025 19:55:48 +0000
+Message-ID: <390742.patch.6df92865b111@nixpkgs.nixlore.dev>
 In-Reply-To: <390742@nixpkgs.nixlore.dev>
 References: <390742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390742/commits/f9d58804bba321585d47b7c89938761bad946882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390742/commits/6df92865b1119031947c82898e99a8297538a76d
 X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In case of an incorrect ID, the behavior of this script
+is quite tricky. See:
+
+https://github.com/NixOS/nixpkgs/issues/326704#issuecomment-2730819822
+
+for more info.
 ---
- nixos/modules/services/networking/syncthing.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/syncthing.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 49ab48e3a15d..91aa7f59cf96 100644
+index 91aa7f59cf96..fdf38ac75539 100644
 --- a/nixos/modules/services/networking/syncthing.nix
 +++ b/nixos/modules/services/networking/syncthing.nix
-@@ -62,7 +62,7 @@ let
-                 >"$RUNTIME_DIRECTORY/api_key"
-         do sleep 1; done
-         (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
--        ${pkgs.curl}/bin/curl -sSLk -H "@$RUNTIME_DIRECTORY/headers" \
-+        ${pkgs.curl}/bin/curl --fail -sSLk -H "@$RUNTIME_DIRECTORY/headers" \
-             --retry 1000 --retry-delay 1 --retry-all-errors \
-             "$@"
-     }
+@@ -121,6 +121,7 @@ let
+           '[.[].${s.GET_IdAttrName}] - $new_ids | .[]'
+         )"
+         for id in ''${stale_${conf_type}_ids}; do
++          >&2 echo "Deleting stale device: $id"
+           curl -X DELETE ${s.baseAddress}/$id
+         done
+       ''

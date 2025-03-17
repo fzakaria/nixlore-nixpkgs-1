@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langchain*: fix automatic updates
-Date: Mon, 17 Mar 2025 17:59:29 +0000
-Message-ID: <390196.c2730411421@nixpkgs.nixlore.dev>
-In-Reply-To: <390196@nixpkgs.nixlore.dev>
-References: <390196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsukimi: 0.19.3 -> 0.19.4
+Date: Mon, 17 Mar 2025 18:01:44 +0000
+Message-ID: <390361.merged.1742234504@nixpkgs.nixlore.dev>
+In-Reply-To: <390361@nixpkgs.nixlore.dev>
+References: <390361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196#issuecomment-2730411421
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390361
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok for me, but I think that `passthru.updateScript` is set to `nix-update-script {}` by default for all python packages.
-
-If so, I'll have to finish up the alternate updater. The default `nix-update-script` calls the python update script and it generates incorrect updates for this.
+Merged into master as 83b4051e4e4f1459c6e648796b353bd2715558c6.

@@ -1,17 +1,27 @@
-From: "cything" <cything@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
-Date: Mon, 17 Mar 2025 14:08:08 +0000
-Message-ID: <374771.c2729649210@nixpkgs.nixlore.dev>
-In-Reply-To: <374771@nixpkgs.nixlore.dev>
-References: <374771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
+Date: Mon, 17 Mar 2025 15:41:36 +0000
+Message-ID: <374647.rc1999058814@nixpkgs.nixlore.dev>
+In-Reply-To: <374647.patch.2fcd77b3af07@nixpkgs.nixlore.dev>
+References: <374647@nixpkgs.nixlore.dev> <374647.patch.2fcd77b3af07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2729649210
-X-GitHub-Login: cything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1999058814
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is `hwdata` still needed in `buildInputs` if it's in `nativeBuildInputs`?
+> diff --git a/pkgs/by-name/fi/firezone-server/package.nix b/pkgs/by-name/fi/firezone-server/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +      rev = "09fb5f927410503b0d6e7fc6cf6a2ba06cb5a281";
+> +      hash = "sha256-1CZBFhOwX0DfXykPQ9tzn4tHg2tSnByXEPtlZleHK5k=";
+> +
+> +      # This is necessary to allow sending mails via SMTP, as the default
+> +      # SMTP adapter is current broken: https://github.com/swoosh/swoosh/issues/785
+> +      postFetch = ''
+> +        ${lib.getExe gitMinimal} -C $out apply ${./0000-add-mua.patch}
+> +      '';
 
-Yes, `lact-daemon/src/server/handler.rs` uses it. I got it to run too but can't get the new AMD tests to pass. Haven't tried upgrading `hwdata` yet though. Maybe that will do the trick.
+Does this need to be done in the fetcher? e.g. could it be a regular patch instead?

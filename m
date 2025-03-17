@@ -1,35 +1,51 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edirect: init at 23.6.20250307
-Date: Mon, 17 Mar 2025 18:15:59 +0000
-Message-ID: <390723.rc1999371136@nixpkgs.nixlore.dev>
-In-Reply-To: <390723.patch.66ee88f1d31d@nixpkgs.nixlore.dev>
-References: <390723@nixpkgs.nixlore.dev> <390723.patch.66ee88f1d31d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libreoffice-fresh: 25.2.0.3 -> 25.2.1.2
+Date: Mon, 17 Mar 2025 18:16:55 +0000
+Message-ID: <390724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390723#discussion_r1999371136
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390724
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edirect/package.nix b/pkgs/by-name/ed/edirect/package.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +            "0q193h6w193qrbbqscvshs66diykg71s4mpfn8xv88z0c3jicf2j"
-> +          else if name == "rchive" && platform == "ARM64" then
-> +            "08bpgyg925w1gdgf665qi6xi76gwr98zpq1wpg6mn6alyhsxzvar"
-> +          else if name == "transmute" && platform == "ARM64" then
-> +            "0xqs1w6k0rqfrxl5fj0yxdnyrlfgryijvvnjiq0np8rc22y0cir3"
-> +          else
-> +            throw "Unsupported System";
-> +      };
+Cutting #390274 into mergeable pieces…
 
-I think it would be nice to regroup this in a set to simplify the maintenance:
-```nix
-sources = {
-  "xtract-silicon" = ...;
-  "rchive-silicon" = ...;
-  ...
-};
-```
-Use access it directly with `"${name}-{platform}"` (or using `hasAttr`).
+In particular, CVE-2025-1080 fixes
+
+Will see how the build goes in CI; will self-merge if no reaction/no CI problem
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390724
+base-commit: 83b4051e4e4f1459c6e648796b353bd2715558c6

@@ -1,47 +1,30 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bign-handheld-thumbnailer: 1.1.1 -> 1.1.2
-Date: Mon, 17 Mar 2025 22:51:21 +0000
-Message-ID: <390800.patch.b48eaa06ae39@nixpkgs.nixlore.dev>
-In-Reply-To: <390800@nixpkgs.nixlore.dev>
-References: <390800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
+Date: Mon, 17 Mar 2025 22:53:25 +0000
+Message-ID: <390624.rc1999791213@nixpkgs.nixlore.dev>
+In-Reply-To: <390624.patch.51ff9d88b968@nixpkgs.nixlore.dev>
+References: <390624@nixpkgs.nixlore.dev> <390624.patch.51ff9d88b968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390800/commits/b48eaa06ae39f5ae42d7ed5fff9225bea774ab5e
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#discussion_r1999791213
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MateusRodCosta/bign-handheld-thumbnailer/compare/v1.1.1...v1.1.2
+> diff --git a/doc/redirects.json b/doc/redirects.json
+> @@ -1950,21 +1983,6 @@
+> [...]
+> -  ],
+> -  "ssec-pkgs-ociTools-buildContainer-inputs": [
+> -    "index.html#ssec-pkgs-ociTools-buildContainer-inputs"
+> -  ],
+> -  "ssec-pkgs-ociTools-buildContainer-examples": [
+> -    "index.html#ssec-pkgs-ociTools-buildContainer-examples"
+> -  ],
+> -  "ex-ociTools-buildContainer-bash": [
 
-Changelog: https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v1.1.2
-(cherry picked from commit cf2ffff09a1e644e13a1a1c8b4d068bfddbcc3ee)
----
- pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Please don't delete anchors but create redirects by moving those old locations into the lists of the new identifiers. That way users who have bookmarked these will automatically be pointed to the new thing instead of to nowhere.
 
-diff --git a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-index 4e01e22af5e0..c8a82da9e1b1 100644
---- a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-+++ b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-@@ -11,16 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bign-handheld-thumbnailer";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "MateusRodCosta";
-     repo = "bign-handheld-thumbnailer";
-     tag = "v${version}";
--    hash = "sha256-rRKMIkeTBb16GF8DgQ36Vdx/1I6zuzpuL/jusFJ0OZw=";
-+    hash = "sha256-DJbJ4l1QqaEuBI5lja3iCEq0QnlAgwPXg2N4MBPBvUY=";
-   };
- 
--  cargoHash = "sha256-e6KuE6tlBfTfqTW4oyNIchB3/1tsl8CbR0x4ZUTKDVA=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-cnl8H4+rqIS0sfwq+breJSuabX3vT16xLtaVnK96Q/4=";
- 
-   strictDeps = true;
- 
+
+Also for such a substantial change, please add a release note. I'd even consider leaving the old interface in place with a deprecation warning, because simply removing it will break setups that rely on it.

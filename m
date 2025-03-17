@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc96{3,4}: fix builds on aarch64-linux
-Date: Mon, 17 Mar 2025 15:33:55 +0000
-Message-ID: <390688.c2729973730@nixpkgs.nixlore.dev>
-In-Reply-To: <390688@nixpkgs.nixlore.dev>
-References: <390688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_{8,9,10}: add updateScript; pnpm_10: 10.6.3 -> 10.6.5
+Date: Mon, 17 Mar 2025 15:38:04 +0000
+Message-ID: <390687.r2691041437@nixpkgs.nixlore.dev>
+In-Reply-To: <390687@nixpkgs.nixlore.dev>
+References: <390687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390688#issuecomment-2729973730
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687#pullrequestreview-2691041437
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we need this fix? Couldn’t we just drop those ghc versions?
+Changes requested.
+
+Thanks for adding an update script!

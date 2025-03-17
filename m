@@ -1,15 +1,15 @@
 From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/77] nextcloud-talk-desktop: 1.0.1 -> 1.1.5 (#390461)
-Date: Mon, 17 Mar 2025 14:19:29 +0000
-Message-ID: <390686.patch.765ddecb17e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/77] python312Packages.sqliteschema: 1.4.0 -> 2.0.1 (#385216)
+Date: Mon, 17 Mar 2025 14:19:30 +0000
+Message-ID: <390686.patch.f4da35306c90@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/765ddecb17e5b0253158f0a0a5d2d582fcf8cf11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/f4da35306c9072556846baf3127db00c5e812ba6
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 765ddecb17e5b0253158f0a0a5d2d582fcf8cf11 is a merge and has no patch of its own.]
+[nixlore: commit f4da35306c9072556846baf3127db00c5e812ba6 is a merge and has no patch of its own.]

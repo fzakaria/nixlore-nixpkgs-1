@@ -1,33 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelflasher: init at 7.11.1.0
-Date: Mon, 17 Mar 2025 19:21:54 +0000
-Message-ID: <387750.c2730596073@nixpkgs.nixlore.dev>
-In-Reply-To: <387750@nixpkgs.nixlore.dev>
-References: <387750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskflow: 1.19.0 -> 1.20.1
+Date: Mon, 17 Mar 2025 19:24:44 +0000
+Message-ID: <387884.c2730601791@nixpkgs.nixlore.dev>
+In-Reply-To: <387884@nixpkgs.nixlore.dev>
+References: <387884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387750#issuecomment-2730596073
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387884#issuecomment-2730601791
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387750`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pixelflasher
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pixelflasher
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2305

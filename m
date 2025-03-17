@@ -1,46 +1,145 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Sergei Zimmerman" <xokdvium@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/77] sus-compiler: move to finalAttrs
-Date: Mon, 17 Mar 2025 14:19:19 +0000
-Message-ID: <390686.patch.15e23ec702ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/77] rathole: migrate to runTest
+Date: Mon, 17 Mar 2025 14:19:20 +0000
+Message-ID: <390686.patch.6f7caa580d3e@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/15e23ec702ecbb7147804b6f70c23f4de8d2df74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/6f7caa580d3e00b87e661b40fdbba407c70f1f35
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+Part of #386873
 ---
- pkgs/by-name/su/sus-compiler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/rathole.nix   | 90 +++++++++++++++++++--------------------
+ 2 files changed, 46 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/by-name/su/sus-compiler/package.nix b/pkgs/by-name/su/sus-compiler/package.nix
-index 75c60400c66f..1a2857c8e657 100644
---- a/pkgs/by-name/su/sus-compiler/package.nix
-+++ b/pkgs/by-name/su/sus-compiler/package.nix
-@@ -6,14 +6,14 @@
-   nix-update-script,
- }:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 55c0cbd8ce1a..1eda3377c0ae 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1005,7 +1005,7 @@ in {
+   radicle = runTest ./radicle.nix;
+   ragnarwm = handleTest ./ragnarwm.nix {};
+   rasdaemon = handleTest ./rasdaemon.nix {};
+-  rathole = handleTest ./rathole.nix {};
++  rathole = runTest ./rathole.nix;
+   readarr = handleTest ./readarr.nix {};
+   realm = handleTest ./realm.nix {};
+   readeck = runTest ./readeck.nix;
+diff --git a/nixos/tests/rathole.nix b/nixos/tests/rathole.nix
+index 56d7a0129f80..a6c11af62888 100644
+--- a/nixos/tests/rathole.nix
++++ b/nixos/tests/rathole.nix
+@@ -1,43 +1,44 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
++{ lib, ... }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sus-compiler";
-   version = "0.2.0";
+-  let
+-    successMessage = "Success 3333115147933743662";
+-  in
+-  {
+-    name = "rathole";
+-    meta.maintainers = with lib.maintainers; [ xokdvium ];
+-    nodes = {
+-      server = {
+-        networking = {
+-          useNetworkd = true;
+-          useDHCP = false;
+-          firewall.enable = false;
+-        };
++let
++  successMessage = "Success 3333115147933743662";
++in
++{
++  name = "rathole";
++  meta.maintainers = with lib.maintainers; [ xokdvium ];
++  nodes = {
++    server = {
++      networking = {
++        useNetworkd = true;
++        useDHCP = false;
++        firewall.enable = false;
++      };
  
-   src = fetchFromGitHub {
-     owner = "pc2";
-     repo = "sus-compiler";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-0OZPBdilNknGCjWzXjyUAW57cpyyyV80EEo6pDlpG3g=";
-     fetchSubmodules = true;
-   };
-@@ -42,4 +42,4 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with lib.maintainers; [ pbsds ];
-     mainProgram = "sus_compiler";
-   };
--}
-+})
+-        systemd.network.networks."01-eth1" = {
+-          name = "eth1";
+-          networkConfig.Address = "10.0.0.1/24";
+-        };
++      systemd.network.networks."01-eth1" = {
++        name = "eth1";
++        networkConfig.Address = "10.0.0.1/24";
++      };
+ 
+-        services.rathole = {
+-          enable = true;
+-          role = "server";
+-          settings = {
+-            server = {
+-              bind_addr = "0.0.0.0:2333";
+-              services = {
+-                success-message = {
+-                  bind_addr = "0.0.0.0:80";
+-                  token = "hunter2";
+-                };
++      services.rathole = {
++        enable = true;
++        role = "server";
++        settings = {
++          server = {
++            bind_addr = "0.0.0.0:2333";
++            services = {
++              success-message = {
++                bind_addr = "0.0.0.0:80";
++                token = "hunter2";
+               };
+             };
+           };
+         };
+       };
++    };
+ 
+-      client = {
++    client =
++      { pkgs, ... }:
++      {
+         networking = {
+           useNetworkd = true;
+           useDHCP = false;
+@@ -72,18 +73,17 @@ import ./make-test-python.nix (
+           };
+         };
+       };
+-    };
++  };
+ 
+-    testScript = ''
+-      start_all()
+-      server.wait_for_unit("rathole.service")
+-      server.wait_for_open_port(2333)
+-      client.wait_for_unit("rathole.service")
+-      server.wait_for_open_port(80)
+-      response = server.succeed("curl http://127.0.0.1/success-message.txt")
+-      assert "${successMessage}" in response, "Got invalid response"
+-      response = client.succeed("curl http://10.0.0.1/success-message.txt")
+-      assert "${successMessage}" in response, "Got invalid response"
+-    '';
+-  }
+-)
++  testScript = ''
++    start_all()
++    server.wait_for_unit("rathole.service")
++    server.wait_for_open_port(2333)
++    client.wait_for_unit("rathole.service")
++    server.wait_for_open_port(80)
++    response = server.succeed("curl http://127.0.0.1/success-message.txt")
++    assert "${successMessage}" in response, "Got invalid response"
++    response = client.succeed("curl http://10.0.0.1/success-message.txt")
++    assert "${successMessage}" in response, "Got invalid response"
++  '';
++}

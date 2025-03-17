@@ -1,50 +1,305 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "mulatta" <67085791+mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edirect: init at 23.6.20250307
-Date: Mon, 17 Mar 2025 17:55:52 +0000
-Message-ID: <390723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edirect: init at 23.6.20250307
+Date: Mon, 17 Mar 2025 17:55:53 +0000
+Message-ID: <390723.patch.66ee88f1d31d@nixpkgs.nixlore.dev>
+In-Reply-To: <390723@nixpkgs.nixlore.dev>
+References: <390723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390723/commits/66ee88f1d31d9b5f499c5877e4249dbba9186f74
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Added Package: NCBI Entrez Direct (EDirect) Utility
-
-EDirect is a set of command-line utilities for accessing NCBI databases (PubMed, GenBank, etc.). It enables bioinformaticians and researchers to efficiently search and download biological information from the command line.
-
-Key features:
-- Search and retrieve data from multiple NCBI databases (esearch, efetch, etc.)
-- Process biological sequence data
-- Platform-specific optimized binaries (Linux, macOS, ARM)
-
-Website: https://www.ncbi.nlm.nih.gov/books/NBK179288/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [ ] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - [x] and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) (added basic command execution test)
-  - [ ] or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - [ ] made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - Tested all major commands including esearch, efetch, einfo, elink, etc.
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This adds the NCBI Entrez Direct (EDirect) utilities for accessing
+NCBI's set of databases. These tools allow for efficient command-line
+access to biological databases and sequence data retrieval.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/390723
-base-commit: 0830a0bb3aa85c88c01f8a01238856d884273e25
+ maintainers/maintainer-list.nix     |   6 +
+ pkgs/by-name/ed/edirect/package.nix | 259 ++++++++++++++++++++++++++++
+ 2 files changed, 265 insertions(+)
+ create mode 100644 pkgs/by-name/ed/edirect/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fcca32211fbe..c7371f59cff3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16244,6 +16244,12 @@
+     githubId = 220262;
+     name = "Ion Mudreac";
+   };
++  mulatta = {
++    email = "lsw1167@gmail.com";
++    github = "mulatta";
++    githubId = 67085791;
++    name = "Seungwon Lee";
++  };
+   multisn8 = {
+     email = "all-things-nix@multisamplednight.com";
+     github = "MultisampledNight";
+diff --git a/pkgs/by-name/ed/edirect/package.nix b/pkgs/by-name/ed/edirect/package.nix
+new file mode 100644
+index 000000000000..7ceee21de186
+--- /dev/null
++++ b/pkgs/by-name/ed/edirect/package.nix
+@@ -0,0 +1,259 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  gnutar,
++  gzip,
++  perl,
++  curl,
++  which,
++  makeWrapper,
++  runCommand,
++}:
++let
++  version = "23.6.20250307";
++  baseUrl = "https://ftp.ncbi.nlm.nih.gov/entrez/entrezdirect/versions/${version}";
++
++  platformMapping = {
++    "x86_64-linux" = "Linux";
++    "aarch64-linux" = "ARM64";
++    "x86_64-darwin" = "Darwin";
++    "aarch64-darwin" = "Silicon";
++  };
++
++  currentPlatform =
++    platformMapping.${stdenv.hostPlatform.system}
++      or (throw "Unsupported System: ${stdenv.hostPlatform.system}");
++
++  # hash attribute set for binary tools
++  hashes = {
++    # main edirect binary zip
++    "edirect.tar.gz" = "sha256-nkb2NbsXvrRDHS5TK1YWwd1QyDWEGP4xMbrYH6qItE8=";
++    # tool hashes - organized by tool then platform
++    "xtract" = {
++      "Linux" = "sha256-zUmHB5CYWaWCchIHBkZ+BEohGBSy8wB9LyVKqgTs5uM=";
++      "ARM64" = "sha256-UjgW5WDgI7Q7su5WosN508dmjIZ6M43XynikwA0cKWA=";
++      "Darwin" = "sha256-ignbBwvIf7YRDrBjlq+mQa4NA2BPs/IXdlkOX6wINlI=";
++      "Silicon" = "sha256-D+u3VANaPAm1G0CBl1rdprgadftDHC87sus08F5ngdY=";
++    };
++    "rchive" = {
++      "Linux" = "sha256-YgXgitvfb/fr7AVANygQTbrClV3RlQD8AvRn2N+Xr2Y=";
++      "ARM64" = "sha256-We3fNfRUGVvNuzzg+1HK/JkTu4m4GONee4EXkZ5/dyE=";
++      "Darwin" = "sha256-LA42ph41CwhCUGU6/pfp+0jDuyF5F5B2sqxRc7qWXyE=";
++      "Silicon" = "sha256-kYig4y0lA16sX3wxQgfK4B6vc0fVjAHxgol8/y0cOUY=";
++    };
++    "transmute" = {
++      "Linux" = "sha256-tHqzIj2NL1OZLZphPmf/t6dCAc3SdWFPDqeqPSdUe2g=";
++      "ARM64" = "sha256-I0cGvBAso2sBjtLuLaPPz9HsbeseSFdozw5nMA0PGnc=";
++      "Darwin" = "sha256-RSEZGvoOQ/ZzZd3B086dVDUX0Q9U7P5+OKLilFvD8KY=";
++      "Silicon" = "sha256-FIxKoWGlg8pGVHz8YQ1G1Hz4e1BaHOS760knHG52fNQ=";
++    };
++  };
++
++  mainArchive = fetchurl {
++    url = "${baseUrl}/edirect.tar.gz";
++    hash = hashes."edirect.tar.gz";
++  };
++
++  # List of binary tools to install
++  tools = [
++    "xtract"
++    "rchive"
++    "transmute"
++  ];
++
++  # List of essential edirect tools to install
++  essentialCommands = [
++    "nquire"
++    "esearch"
++    "efetch"
++    "elink"
++    "efilter"
++    "einfo"
++    "xtract"
++    "transmute"
++    "rchive"
++    "xfetch"
++    "xinfo"
++    "xsearch"
++    "xfilter"
++    "xlink"
++    "custom-index"
++    "xy-plot"
++    "epost"
++  ];
++
++  # List of commands to test (excludes custom-index)
++  commandsToTest = [
++    "nquire"
++    "esearch"
++    "efetch"
++    "elink"
++    "efilter"
++    "einfo"
++    "xtract"
++    "transmute"
++    "rchive"
++    "xfetch"
++    "xinfo"
++    "xsearch"
++    "xfilter"
++    "xlink"
++    "xy-plot"
++    "epost"
++  ];
++
++  # Common path additions for wrappers
++  commonPath = lib.makeBinPath [
++    perl
++    curl
++    which
++  ];
++
++  # Function to fetch a binary tool for current platform
++  fetchTool =
++    name:
++    fetchurl {
++      url = "${baseUrl}/${name}.${currentPlatform}.gz";
++      hash = hashes.${name}.${currentPlatform};
++    };
++
++  # Common wrapper environment settings
++  makeCommonWrapper = source: target: extraArgs: ''
++    makeWrapper ${source} ${target} \
++      --prefix PATH : "${commonPath}:$out/bin" \
++      ${extraArgs}
++  '';
++
++  # Wrapper for Perl scripts
++  makePerlWrapper = script: name: ''
++    ${makeCommonWrapper script "$out/bin/${name}" ''
++      --prefix PERL5LIB : "$out/edirect" \
++      --set EDIRECT_PUBMED_MASTER "1" \
++      --set EDIRECT_TOOLSET_MASTER "1"
++    ''}
++  '';
++
++  # Wrapper for shell scripts
++  makeShellWrapper = script: name: ''
++    ${makeCommonWrapper script "$out/bin/${name}" ""}
++  '';
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "edirect";
++  inherit version;
++
++  src = mainArchive;
++
++  nativeBuildInputs = [
++    makeWrapper
++    gzip
++    perl
++    curl
++    which
++    gnutar
++  ];
++
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    # Create directories
++    mkdir -p $out/{bin,edirect}
++
++    # Extract main archive
++    tar xzf $src -C $out
++
++    # Process and install binary tools with their correct names
++    cd $out/edirect
++    mkdir -p bins
++
++    # Process each binary tool
++    ${lib.concatMapStrings (tool: ''
++      # Unzip the binary for ${tool}
++      gunzip -c ${fetchTool tool} > bins/${tool}
++      chmod +x bins/${tool}
++
++      # Create direct wrapper for the binary in bin directory
++      ${makeShellWrapper "$out/edirect/bins/${tool}" tool}
++    '') tools}
++
++    # Process Perl and Shell scripts with extensions
++    for scriptType in "pl" "sh"; do
++      find $out/edirect -name "*.$scriptType" -type f -executable | while read script; do
++        name=$(basename "$script" .$scriptType)
++
++        if [[ "$scriptType" == "pl" ]]; then
++          ${makePerlWrapper "$script" "$name"}
++        else
++          ${makeShellWrapper "$script" "$name"}
++        fi
++      done
++    done
++
++    # Process scripts without extensions (based on shebang)
++    find $out/edirect -type f -executable -not -path "*/\.*" -not -path "$out/edirect/bins/*" | \
++    grep -v "\.pl$\|\.sh$" | while read script; do
++      name=$(basename "$script")
++
++      # Skip if we've already created a wrapper for this name
++      if [ -f "$out/bin/$name" ]; then
++        echo "Skipping duplicate command: $name"
++        continue
++      fi
++
++      # Create appropriate wrapper based on shebang
++      if head -n 1 "$script" | grep -q "perl"; then
++        echo "Creating wrapper for Perl script: $name"
++        ${makePerlWrapper "$script" "$name"}
++      elif head -n 1 "$script" | grep -q "bash\|sh"; then
++        echo "Creating wrapper for shell script: $name"
++        ${makeShellWrapper "$script" "$name"}
++      elif head -n 1 "$script" | grep -q "^#!"; then
++        echo "Creating wrapper for other script: $name"
++        ${makeShellWrapper "$script" "$name"}
++      fi
++    done
++
++    # Ensure all essential commands are available
++    for cmd in ${lib.concatStringsSep " " essentialCommands}; do
++      if [ ! -f "$out/bin/$cmd" ] && [ -f "$out/edirect/$cmd" ]; then
++        echo "Creating wrapper for essential command: $cmd"
++        ${makePerlWrapper "$out/edirect/$cmd" "$cmd"}
++      fi
++    done
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    tests = {
++      basic =
++        runCommand "edirect-basic-test"
++          {
++            buildInputs = [ finalAttrs.finalPackage ];
++          }
++          ''
++            # Test commands, excluding custom-index
++            for cmd in ${lib.concatStringsSep " " commandsToTest}; do
++              echo "Testing $cmd..."
++              $cmd --help >/dev/null 2>&1 || { echo "$cmd failed"; exit 1; }
++            done
++
++            echo "All commands responded to --help" > $out
++          '';
++    };
++  };
++
++  meta = {
++    description = "NCBI Entrez Direct (EDirect) Utility for accessing the NCBI's set of databases";
++    homepage = "https://www.ncbi.nlm.nih.gov/books/NBK179288/";
++    license = lib.licenses.publicDomain;
++    platforms = builtins.attrNames platformMapping;
++    maintainers = with lib.maintainers; [ mulatta ];
++    mainProgram = "esearch";
++  };
++})

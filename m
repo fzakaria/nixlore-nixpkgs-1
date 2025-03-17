@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: volunteer for maintenance
-Date: Sun, 16 Mar 2025 20:47:56 +0000
-Message-ID: <389289.merged.1742158076@nixpkgs.nixlore.dev>
-In-Reply-To: <389289@nixpkgs.nixlore.dev>
-References: <389289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wakapi: harden systemd service
+Date: Mon, 17 Mar 2025 00:28:56 +0000
+Message-ID: <389534.r2688887036@nixpkgs.nixlore.dev>
+In-Reply-To: <389534@nixpkgs.nixlore.dev>
+References: <389534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389289
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389534#pullrequestreview-2688887036
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c5b913dde072dbe41d87ec262b27c9f406a3ca1.
+Approved.
+
+Seems to be working as per my testing. LGTM.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

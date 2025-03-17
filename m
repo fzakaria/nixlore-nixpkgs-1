@@ -1,19 +1,27 @@
 From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
-Date: Mon, 17 Mar 2025 10:41:32 +0000
-Message-ID: <388939.c2729025872@nixpkgs.nixlore.dev>
-In-Reply-To: <388939@nixpkgs.nixlore.dev>
-References: <388939@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 10:48:55 +0000
+Message-ID: <388939.rc1998474264@nixpkgs.nixlore.dev>
+In-Reply-To: <388939.rc1996981442@nixpkgs.nixlore.dev>
+References: <388939@nixpkgs.nixlore.dev> <388939.rc1996981442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#issuecomment-2729025872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r1998474264
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you like to be added back in the maintainers for the pkg/module/tests?
+> diff --git a/nixos/modules/services/mail/postal.md b/nixos/modules/services/mail/postal.md
+> @@ -0,0 +1,108 @@
+> [...]
+> +    aQIhALHQuRQc52ecljm/wbFJ7HNvsM3mFYl5xrzfxMLPyZVBAiBLaPHzo36GNv7K
+> +    m7Exco997mq9jJrfn3VhFtwbJmRE0QIhAM7fzud2xue48DlTvvD7TsrjyGGw+Tha
+> +    Vn45rvYNYAyq
+> +    -----END PRIVATE KEY-----
+> +  '';
+> +
+> +in {
+> +  networking.firewall.allowedTCPPorts = [ 443 465 ];
 
-If you don't feel up to the task of maintaining this yourself, then go ahead and add me as a maintainer. Either way you can always request my review on any change to postal and I'll merge it after the review ^^.
-
-On other thing, you should add a release note entry about postal!
+Quite a good question, let's skip this and document which ports one should open.

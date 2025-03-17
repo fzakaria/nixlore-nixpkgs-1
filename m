@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarlint-ls: update 3.14.1 -> 3.17.0 and fix test
-Date: Mon, 17 Mar 2025 10:49:56 +0000
-Message-ID: <390097.rc1998475800@nixpkgs.nixlore.dev>
-In-Reply-To: <390097.rc1998405957@nixpkgs.nixlore.dev>
-References: <390097@nixpkgs.nixlore.dev> <390097.rc1998405957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.yandex-station: init at 3.18.3
+Date: Mon, 17 Mar 2025 10:57:33 +0000
+Message-ID: <390463.c2729066908@nixpkgs.nixlore.dev>
+In-Reply-To: <390463@nixpkgs.nixlore.dev>
+References: <390463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390097#discussion_r1998475800
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390463#issuecomment-2729066908
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sonarlint-ls/package.nix b/pkgs/by-name/so/sonarlint-ls/package.nix
-> @@ -65,11 +59,11 @@ maven.buildMavenPackage rec {
-> [...]
-> -        ${sonarlint-ls}/bin/sonarlint-ls > $out
-> -        cat $out | grep "SonarLint backend started"
-> -      '';
-> +
-> +    tests.version = testers.testVersion {
-> +      package = sonarlint-ls;
-> +      command = "sonarlint-ls -V";
-> +      version = builtins.substring 0 4 version;
-
-Though I am not sure this will allow you to override the expected version
+@mweinelt thanks for quick feedback, I've applied the suggestions and put myself as a maintainer

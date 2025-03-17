@@ -1,14 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fractal-l" <fractal-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-Date: Mon, 17 Mar 2025 20:46:33 +0000
-Message-ID: <390760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: 5.11.1 -> 5.12.3
+Date: Mon, 17 Mar 2025 20:47:11 +0000
+Message-ID: <390758.r2692041612@nixpkgs.nixlore.dev>
+In-Reply-To: <390758@nixpkgs.nixlore.dev>
+References: <390758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390760
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390758#pullrequestreview-2692041612
+X-GitHub-Login: fractal-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/390760
+Approved.
+
+Reviewed-by: fractal-l <fractal-l@users.noreply.github.com>

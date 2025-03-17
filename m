@@ -1,15 +1,56 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Isobiscuit package
-Date: Mon, 17 Mar 2025 13:56:29 +0000
-Message-ID: <390605.closed.1742219789@nixpkgs.nixlore.dev>
-In-Reply-To: <390605@nixpkgs.nixlore.dev>
-References: <390605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_misskey_2024.11.0_=E2=86=92_2025.3.1?=
+Date: Mon, 17 Mar 2025 13:56:38 +0000
+Message-ID: <390677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390605
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390677
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+### Nixpkgs version
+
+- Unstable (25.05)
+
+### Package name
+
+misskey
+
+### Upstream version
+https://github.com/misskey-dev/misskey/releases/tag/2025.3.1
+2025.3.1
+
+### Nixpkgs version
+
+2024.11.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@feathecutie 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390677

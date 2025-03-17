@@ -1,57 +1,49 @@
-From: "musjj" <72612857+musjj@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] defold: inline defold license
-Date: Mon, 17 Mar 2025 22:56:02 +0000
-Message-ID: <390803.patch.785ee2d81731@nixpkgs.nixlore.dev>
-In-Reply-To: <390803@nixpkgs.nixlore.dev>
-References: <390803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xcode-install: 2.6.8 -> 2.8.1
+Date: Mon, 17 Mar 2025 22:56:30 +0000
+Message-ID: <390805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390803/commits/785ee2d817314d4fee01558336803b7c7af2f35b
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390805
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/licenses.nix                   | 7 -------
- pkgs/by-name/de/defold/package.nix | 9 ++++++++-
- 2 files changed, 8 insertions(+), 8 deletions(-)
+Upgrade xcode-install from 2.6.8 to 2.8.1 and upgrade rouge gem to fix ReDos vulnerability.
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index d60178ee0501..44fca61afbbd 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -445,13 +445,6 @@ lib.mapAttrs mkLicense ({
-     fullName = "curl License";
-   };
- 
--  defold = {
--    fullName = "Defold License";
--    url = "https://defold.com/license";
--    free = false;
--    redistributable = true;
--  };
--
-   doc = {
-     spdxId = "DOC";
-     fullName = "DOC License";
-diff --git a/pkgs/by-name/de/defold/package.nix b/pkgs/by-name/de/defold/package.nix
-index f4b0d57442fa..056e33245e32 100644
---- a/pkgs/by-name/de/defold/package.nix
-+++ b/pkgs/by-name/de/defold/package.nix
-@@ -78,7 +78,14 @@ buildFHSEnv {
-     description = "Game engine for development of desktop, mobile and web games";
-     homepage = "https://github.com/defold/defold";
-     mainProgram = "Defold";
--    license = with lib.licenses; [ defold ];
-+    license = [
-+      {
-+        fullName = "Defold License";
-+        url = "https://defold.com/license";
-+        free = false;
-+        redistributable = true;
-+      }
-+    ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     maintainers = with lib.maintainers; [ musjj ];
+[Rouge 2.0.7 Vulnerability](https://github.com/fastlane/fastlane/issues/21192)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390805
+base-commit: 5996243e793c19a0933c8df5869b79088279343d

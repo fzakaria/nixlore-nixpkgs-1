@@ -1,38 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarlint-ls: update 3.14.1 -> 3.17.0 and fix test
-Date: Mon, 17 Mar 2025 12:30:46 +0000
-Message-ID: <390097.r2690303092@nixpkgs.nixlore.dev>
-In-Reply-To: <390097@nixpkgs.nixlore.dev>
-References: <390097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamrs-pro: init at 2.33.0
+Date: Mon, 17 Mar 2025 12:32:55 +0000
+Message-ID: <390482.rc1998633552@nixpkgs.nixlore.dev>
+In-Reply-To: <390482.rc1997891507@nixpkgs.nixlore.dev>
+References: <390482@nixpkgs.nixlore.dev> <390482.rc1997891507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390097#pullrequestreview-2690303092
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390482#discussion_r1998633552
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ha/hamrs-pro/package.nix b/pkgs/by-name/ha/hamrs-pro/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  meta = {
+> +    homepage = "https://hamrs.app/";
+> +    description = "Simple, portable logger tailored for activities like
+> +Parks on the Air, Field Day, and more";
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    license = lib.licenses.unfree;
+> +    maintainers = with lib.maintainers; [ ethancedwards8 ];
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390097`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sonarlint-ls
-
-Think we try to avoid bundling formatting changes with updates.
-Suggestion:
-```
-  passthru = {
-    updateScript = ...;
-  };
-```
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Will do. Thanks!

@@ -1,15 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rubymarshal: 1.2.8 -> 1.2.9
-Date: Mon, 17 Mar 2025 23:10:24 +0000
-Message-ID: <388919.closed.1742253024@nixpkgs.nixlore.dev>
-In-Reply-To: <388919@nixpkgs.nixlore.dev>
-References: <388919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nexusmods-app: 0.7.3 -> 0.8.2
+Date: Mon, 17 Mar 2025 23:30:35 +0000
+Message-ID: <388999.c2731185068@nixpkgs.nixlore.dev>
+In-Reply-To: <388999@nixpkgs.nixlore.dev>
+References: <388999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388919
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388999#issuecomment-2731185068
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388999`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- nexusmods-app
+- nexusmods-app-unfree
+- nixpkgs-manual

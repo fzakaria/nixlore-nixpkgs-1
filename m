@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
-Date: Mon, 17 Mar 2025 15:35:27 +0000
-Message-ID: <390310.r2691052209@nixpkgs.nixlore.dev>
-In-Reply-To: <390310@nixpkgs.nixlore.dev>
-References: <390310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-24.11] nixVersions.nix_2_26: Update and improve packaging
+Date: Mon, 17 Mar 2025 15:45:23 +0000
+Message-ID: <390479.merged.1742226323@nixpkgs.nixlore.dev>
+In-Reply-To: <390479@nixpkgs.nixlore.dev>
+References: <390479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310#pullrequestreview-2691052209
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390479
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Merged into release-24.11 as fac50af06d532bbbfabe7779e13f1a64099f265a.

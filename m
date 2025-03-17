@@ -1,68 +1,31 @@
-From: "Corbin Wunderlich" <corbin.wunderlich@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] [24.11] xpra: add a few missing dependencies
-Date: Mon, 17 Mar 2025 13:28:18 +0000
-Message-ID: <390668.patch.096550a7028b@nixpkgs.nixlore.dev>
-In-Reply-To: <390668@nixpkgs.nixlore.dev>
-References: <390668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tlsrouter: init
+Date: Mon, 17 Mar 2025 13:28:26 +0000
+Message-ID: <390619.rc1998733905@nixpkgs.nixlore.dev>
+In-Reply-To: <390619.patch.1275cec70089@nixpkgs.nixlore.dev>
+References: <390619@nixpkgs.nixlore.dev> <390619.patch.1275cec70089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390668/commits/096550a7028b0c63e021d9e8884b8c79dc86a4b7
-X-GitHub-Login: corbinwunderlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390619#discussion_r1998733905
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xpra/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> diff --git a/pkgs/by-name/tl/tlsrouter/package.nix b/pkgs/by-name/tl/tlsrouter/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  fetchFromGitHub,
+> +  lib,
+> +}:
+> +
+> +buildGo124Module rec {
+> +  pname = "tlsrouter";
+> +  rev = "c4b9df066048ad2ab5c32235362fa94444a24ebe";
+> +  version = "${builtins.substring 0 6 rev}";
 
-diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
-index 4e483188f8fa..41f2494d88cb 100644
---- a/pkgs/tools/X11/xpra/default.nix
-+++ b/pkgs/tools/X11/xpra/default.nix
-@@ -35,6 +35,10 @@
-   which,
-   x264,
-   x265,
-+  libavif,
-+  libspng,
-+  openh264,
-+  libyuv,
-   xauth,
-   xdg-utils,
-   xorg,
-@@ -127,6 +131,8 @@ buildPythonApplication rec {
-     ]
-     ++ (with gst_all_1; [
-       gst-libav
-+      gst-vaapi
-+      gst-plugins-ugly
-       gst-plugins-bad
-       gst-plugins-base
-       gst-plugins-good
-@@ -149,6 +155,10 @@ buildPythonApplication rec {
-       pango
-       x264
-       x265
-+      libavif
-+      libspng
-+      openh264
-+      libyuv
-       xxHash
-     ]
-     ++ lib.optional withNvenc nvencHeaders;
-@@ -174,10 +184,14 @@ buildPythonApplication rec {
-         pygobject3
-         pyinotify
-         pyopengl
-+        pyopengl-accelerate
-         python-uinput
-         pyxdg
-         rencode
-         invoke
-+        aioquic
-+        uvloop
-+        pyopenssl
-       ]
-       ++ lib.optionals withNvenc [
-         pycuda
+```suggestion
+  rev = "c4b9df066048ad2ab5c32235362fa94444a24ebe";
+  version = "${builtins.substring 0 6 rev}";
+```
+don't do this. Use version = "version-unstable-date"

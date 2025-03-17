@@ -1,33 +1,32 @@
 From: "Peter Kling" <1018801+pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] multivolumefile: init at 0.2.3
-Date: Mon, 17 Mar 2025 22:49:59 +0000
-Message-ID: <390799.patch.a93e368fe9d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pybcj: init at 1.0.3
+Date: Mon, 17 Mar 2025 22:50:00 +0000
+Message-ID: <390799.patch.4325cf1cd53f@nixpkgs.nixlore.dev>
 In-Reply-To: <390799@nixpkgs.nixlore.dev>
 References: <390799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390799/commits/a93e368fe9d5e0508c90e974d499c66f4d0792a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390799/commits/4325cf1cd53fbebd8834034d7bb66122f1f217a0
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: ByteSudoer <ByteSudoer@users.noreply.github.com>
-Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
 Co-authored-by: PopeRigby <poperigby@mailbox.org>
-(cherry picked from commit 3e0553a4c99469ee86574c17ae4b3f814d5d1e5d)
+(cherry picked from commit ad3973d6770ba34221219e9d931180d9696aa917)
 ---
- .../multivolumefile/default.nix               | 58 +++++++++++++++++++
+ .../python-modules/pybcj/default.nix          | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/multivolumefile/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pybcj/default.nix
 
-diff --git a/pkgs/development/python-modules/multivolumefile/default.nix b/pkgs/development/python-modules/multivolumefile/default.nix
+diff --git a/pkgs/development/python-modules/pybcj/default.nix b/pkgs/development/python-modules/pybcj/default.nix
 new file mode 100644
-index 000000000000..5ae5bacb33f4
+index 000000000000..c82a9bff2a95
 --- /dev/null
-+++ b/pkgs/development/python-modules/multivolumefile/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/pybcj/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -35,30 +34,21 @@ index 000000000000..5ae5bacb33f4
 +  setuptools,
 +  setuptools-scm,
 +  hypothesis,
-+  pytest-timeout,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "multivolumefile";
-+  version = "0.2.3";
++  pname = "pybcj";
++  version = "1.0.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitea {
 +    domain = "codeberg.org";
 +    owner = "miurahr";
-+    repo = "multivolume";
++    repo = "pybcj";
 +    tag = "v${version}";
-+    hash = "sha256-7gjfF7biQZOcph2dfwi2ouDn/uIYik/KBQ0k6u5Ne+Q=";
++    hash = "sha256-ExSt7E7ZaVEa0NwAQHU0fOaXJW9jYmEUUy/1iUilGz8=";
 +  };
-+
-+  postPatch =
-+    # Fix typo: `tools` -> `tool`
-+    # upstream PR: https://codeberg.org/miurahr/multivolume/pulls/9
-+    ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail 'tools.setuptools_scm' 'tool.setuptools_scm'
-+    '';
 +
 +  build-system = [
 +    setuptools
@@ -67,18 +57,17 @@ index 000000000000..5ae5bacb33f4
 +
 +  nativeCheckInputs = [
 +    hypothesis
-+    pytest-timeout
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "multivolumefile"
++    "bcj"
 +  ];
 +
 +  meta = {
-+    description = "Library to provide a file-object wrapping multiple files as virtually like as a single file";
-+    homepage = "https://codeberg.org/miurahr/multivolume";
-+    changelog = "https://codeberg.org/miurahr/multivolume/src/tag/v${version}/Changelog.rst#v${version}";
++    description = "BCJ (Branch-Call-Jump) filter for Python";
++    homepage = "https://codeberg.org/miurahr/pybcj";
++    changelog = "https://codeberg.org/miurahr/pybcj/src/tag/v${version}/Changelog.rst#v${version}";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [
 +      pitkling
@@ -87,15 +76,15 @@ index 000000000000..5ae5bacb33f4
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f0f6207a909..fbc6aa36e9fa 100644
+index fbc6aa36e9fa..0ba4fe6021af 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8454,6 +8454,8 @@ self: super: with self; {
+@@ -10400,6 +10400,8 @@ self: super: with self; {
  
-   multitasking = callPackage ../development/python-modules/multitasking { };
+   pyatome = callPackage ../development/python-modules/pyatome { };
  
-+  multivolumefile = callPackage ../development/python-modules/multivolumefile { };
++  pybcj = callPackage ../development/python-modules/pybcj { };
 +
-   munch = callPackage ../development/python-modules/munch { };
+   pycketcasts = callPackage ../development/python-modules/pycketcasts { };
  
-   mung = callPackage ../development/python-modules/mung { };
+   pycomm3 = callPackage ../development/python-modules/pycomm3 { };

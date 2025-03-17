@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsukimi: 0.19.3 -> 0.19.4
-Date: Mon, 17 Mar 2025 18:01:44 +0000
-Message-ID: <390361.merged.1742234504@nixpkgs.nixlore.dev>
-In-Reply-To: <390361@nixpkgs.nixlore.dev>
-References: <390361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.langchain*: fix automatic updates
+Date: Mon, 17 Mar 2025 18:02:36 +0000
+Message-ID: <390196.c2730419802@nixpkgs.nixlore.dev>
+In-Reply-To: <390196@nixpkgs.nixlore.dev>
+References: <390196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390361
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196#issuecomment-2730419802
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83b4051e4e4f1459c6e648796b353bd2715558c6.
+Would it be better to keep in the `skipBulkUpdates`?

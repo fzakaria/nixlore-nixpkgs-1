@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maple-mono: 6.4 -> 7.0
-Date: Mon, 17 Mar 2025 19:10:57 +0000
-Message-ID: <390400.rc1999452375@nixpkgs.nixlore.dev>
-In-Reply-To: <390400.patch.c7fc4ae81b36@nixpkgs.nixlore.dev>
-References: <390400@nixpkgs.nixlore.dev> <390400.patch.c7fc4ae81b36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.array-api-compat: 1.11 -> 1.11.1
+Date: Mon, 17 Mar 2025 19:11:18 +0000
+Message-ID: <390505.r2691724146@nixpkgs.nixlore.dev>
+In-Reply-To: <390505@nixpkgs.nixlore.dev>
+References: <390505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#discussion_r1999452375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390505#pullrequestreview-2691724146
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/maple-font/default.nix b/pkgs/data/fonts/maple-font/default.nix
-> @@ -6,18 +6,22 @@
->  }:
->  
->  let
-> +  inherit (lib) importJSON;
+Approved.
 
-```suggestion
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infnoise: 0.3.2 -> 0.3.3
-Date: Mon, 17 Mar 2025 20:32:40 +0000
-Message-ID: <388608.r2691964948@nixpkgs.nixlore.dev>
-In-Reply-To: <388608@nixpkgs.nixlore.dev>
-References: <388608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.latest: 2.25 -> 2.26
+Date: Mon, 17 Mar 2025 21:07:19 +0000
+Message-ID: <388965.merged.1742245639@nixpkgs.nixlore.dev>
+In-Reply-To: <388965@nixpkgs.nixlore.dev>
+References: <388965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388608#pullrequestreview-2691964948
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zhaofengli <zhaofengli@users.noreply.github.com>
+Merged into master as ca1f2261d4649a864d58a868c959fcad21d9cd9a.

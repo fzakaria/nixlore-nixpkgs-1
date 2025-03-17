@@ -1,15 +1,47 @@
-From: "StoppingBuck" <StoppingBuck@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] [Backport release-24.11] finamp: 0.9.13-beta -> 0.9.14-beta (#388706)
-Date: Mon, 17 Mar 2025 20:56:31 +0000
-Message-ID: <390765.patch.aa05e2d41a9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] bundlerUpdateScript: format `gemset.nix` with nixfmt
+Date: Mon, 17 Mar 2025 20:56:32 +0000
+Message-ID: <390765.patch.1cbcf830c3e2@nixpkgs.nixlore.dev>
 In-Reply-To: <390765@nixpkgs.nixlore.dev>
 References: <390765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/aa05e2d41a9f8a0824b8a50c5e9643b2ee84356c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/1cbcf830c3e2e60e855aa90ee1971c0338fbe729
 X-GitHub-Login: StoppingBuck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit aa05e2d41a9f8a0824b8a50c5e9643b2ee84356c is a merge and has no patch of its own.]
+(cherry picked from commit 3c85958fdc1b8cdd0976902b8e386dde5844690f)
+---
+ .../development/ruby-modules/bundler-update-script/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/bundler-update-script/default.nix b/pkgs/development/ruby-modules/bundler-update-script/default.nix
+index 037aeef4a0e7..2135e42a2279 100644
+--- a/pkgs/development/ruby-modules/bundler-update-script/default.nix
++++ b/pkgs/development/ruby-modules/bundler-update-script/default.nix
+@@ -7,6 +7,7 @@
+   coreutils,
+   git,
+   nix,
++  nixfmt-rfc-style,
+ }:
+ 
+ attrPath:
+@@ -21,6 +22,7 @@ let
+         coreutils
+         git
+         nix
++        nixfmt-rfc-style
+       ]
+     }
+     set -o errexit
+@@ -39,6 +41,7 @@ let
+     export BUNDLE_FORCE_RUBY_PLATFORM=1
+     bundler lock --update
+     bundix
++    nixfmt gemset.nix
+   '';
+ in
+ [

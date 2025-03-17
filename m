@@ -1,36 +1,15 @@
-From: "Alexander Foremny" <aforemny@posteo.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/modules/image: fix error message
-Date: Mon, 17 Mar 2025 12:46:43 +0000
-Message-ID: <390658.patch.33a3522fd88c@nixpkgs.nixlore.dev>
-In-Reply-To: <390658@nixpkgs.nixlore.dev>
-References: <390658@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal: Update 1.20.0 breaks screensharing
+Date: Mon, 17 Mar 2025 12:48:37 +0000
+Message-ID: <390558.c2729374721@nixpkgs.nixlore.dev>
+In-Reply-To: <390558@nixpkgs.nixlore.dev>
+References: <390558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390658/commits/33a3522fd88c952cb17775bbae1471b617401346
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390558#issuecomment-2729374721
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a module is not found, it did not show the intended error message
-`The module ... does not exist`, but rather `path ... does not exist`.
----
- nixos/modules/image/images.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
-index 3f57b2dcf606..f3cdde327d36 100644
---- a/nixos/modules/image/images.nix
-+++ b/nixos/modules/image/images.nix
-@@ -47,7 +47,10 @@ let
-         let
-           module = ../. + "/installer/sd-card/sd-image-${pkgs.targetPlatform.qemuArch}.nix";
-         in
--        if builtins.pathExists module then [ module ] else throw "The module ${module} does not exist.";
-+        if builtins.pathExists module then
-+          [ module ]
-+        else
-+          throw "The module ${toString module} does not exist.";
-     };
-     kexec = ../installer/netboot/netboot-minimal.nix;
-   };
+Not a decision I'd make, but uh, sure?

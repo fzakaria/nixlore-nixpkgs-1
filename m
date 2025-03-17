@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/snips-sh: init
-Date: Mon, 17 Mar 2025 12:30:32 +0000
-Message-ID: <390655.c2729316840@nixpkgs.nixlore.dev>
-In-Reply-To: <390655@nixpkgs.nixlore.dev>
-References: <390655@nixpkgs.nixlore.dev>
+Subject: Re: firefox-devedition: Dev edition now use the default profile
+Date: Mon, 17 Mar 2025 12:30:51 +0000
+Message-ID: <390600.c2729318520@nixpkgs.nixlore.dev>
+In-Reply-To: <390600@nixpkgs.nixlore.dev>
+References: <390600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390655#issuecomment-2729316840
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390600#issuecomment-2729318520
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would appreciate if you had given me a heads-up before opening a new PR.
-
-Will keep it in mind in future.
+This should be fixed by #389712

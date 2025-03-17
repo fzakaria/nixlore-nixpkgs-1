@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.11.1_=E2=86=92_5.12.0?=
-Date: Mon, 17 Mar 2025 20:24:03 +0000
-Message-ID: <390714.c2730753657@nixpkgs.nixlore.dev>
-In-Reply-To: <390714@nixpkgs.nixlore.dev>
-References: <390714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stratis-cli: 3.7.0 -> 3.8.0
+Date: Mon, 17 Mar 2025 20:25:17 +0000
+Message-ID: <390748.c2730758311@nixpkgs.nixlore.dev>
+In-Reply-To: <390748@nixpkgs.nixlore.dev>
+References: <390748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390714#issuecomment-2730753657
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390748#issuecomment-2730758311
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that we might want to wait for electron 35.0.1 to be packaged in nixpkgs
+https://github.com/NixOS/nixpkgs/pull/389415

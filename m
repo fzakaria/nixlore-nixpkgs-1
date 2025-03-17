@@ -1,186 +1,202 @@
 From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/doc: add OCI rework to release notes
-Date: Mon, 17 Mar 2025 10:13:20 +0000
-Message-ID: <390624.patch.51ff9d88b968@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/tests: add an OCI image test
+Date: Mon, 17 Mar 2025 10:13:21 +0000
+Message-ID: <390624.patch.568ee61a95b0@nixpkgs.nixlore.dev>
 In-Reply-To: <390624@nixpkgs.nixlore.dev>
 References: <390624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624/commits/51ff9d88b968882c188de36ada71241aeefec144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624/commits/568ee61a95b0fdbd0b4fb74f13945dd8409ea9c8
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This adds a NixOS test that exercises the reworked OCI functionality by
+executing OCI images via Docker.
 ---
- doc/build-helpers/images/ocitools.section.md | 104 +++++++++++++++++++
- doc/redirects.json                           |  12 +++
- doc/release-notes/rl-2511.section.md         |   6 ++
- 3 files changed, 122 insertions(+)
+ doc/release-notes/rl-2511.section.md |  2 +-
+ nixos/tests/all-tests.nix            |  3 +-
+ nixos/tests/oci-tools.nix            | 64 ++++++++++++++++++++++++++++
+ pkgs/build-support/oci/default.nix   | 28 ++++++++----
+ 4 files changed, 85 insertions(+), 12 deletions(-)
+ create mode 100644 nixos/tests/oci-tools.nix
 
-diff --git a/doc/build-helpers/images/ocitools.section.md b/doc/build-helpers/images/ocitools.section.md
-index 0f3a27c8b901..35ca069e0f13 100644
---- a/doc/build-helpers/images/ocitools.section.md
-+++ b/doc/build-helpers/images/ocitools.section.md
-@@ -111,3 +111,107 @@ ociTools.toOCIImage {
- }
- ```
- :::
-+
-+## buildContainer {#ssec-pkgs-ociTools-buildContainer}
-+
-+:::{.note}
-+The `buildContainer` interface is deprecated and will be removed in the 25.11 release.
-+
-+Please use the [](#ssec-pkgs-ociTools-buildImage) interface instead.
-+:::
-+
-+This function creates an OCI runtime container (consisting of a `config.json` and a root filesystem directory) that runs a single command inside of it.
-+The nix store of the container will contain all referenced dependencies of the given command.
-+
-+This function has an assumption that the container will run on POSIX platforms, and sets configurations (such as the user running the process or certain mounts) according to this assumption.
-+Because of this, a container built with `buildContainer` will not work on Windows or other non-POSIX platforms without modifications to the container configuration.
-+These modifications aren't supported by `buildContainer`.
-+
-+For `linux` platforms, `buildContainer` also configures the following namespaces (see {manpage}`unshare(1)`) to isolate the OCI container from the global namespace:
-+PID, network, mount, IPC, and UTS.
-+
-+Note that no user namespace is created, which means that you won't be able to run the container unless you are the `root` user.
-+
-+### Inputs {#ssec-pkgs-ociTools-buildContainer-inputs}
-+
-+`buildContainer` expects an argument with the following attributes:
-+
-+`args` (List of String)
-+
-+: Specifies a set of arguments to run inside the container.
-+  Any packages referenced by `args` will be made available inside the container.
-+
-+`mounts` (Attribute Set; _optional_)
-+
-+: Would specify additional mounts that the runtime must make available to the container.
-+
-+  :::{.warning}
-+  As explained in [issue #290879](https://github.com/NixOS/nixpkgs/issues/290879), this attribute is currently ignored.
-+  :::
-+
-+  :::{.note}
-+  `buildContainer` includes a minimal set of necessary filesystems to be mounted into the container, and this set can't be changed with the `mounts` attribute.
-+  :::
-+
-+  _Default value:_ `{}`.
-+
-+`readonly` (Boolean; _optional_)
-+
-+: If `true`, sets the container's root filesystem as read-only.
-+
-+  _Default value:_ `false`.
-+
-+`os` **DEPRECATED**
-+
-+: Specifies the operating system on which the container filesystem is based on.
-+  If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties).
-+  According to the linked specification, all possible values for `$GOOS` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `darwin` or `linux`.
-+
-+  _Default value:_ `"linux"`.
-+
-+`arch` **DEPRECATED**
-+
-+: Used to specify the architecture for which the binaries in the container filesystem have been compiled.
-+  If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties).
-+  According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
-+
-+  _Default value:_ `x86_64`.
-+
-+### Examples {#ssec-pkgs-ociTools-buildContainer-examples}
-+
-+::: {.example #ex-ociTools-buildContainer-bash}
-+# Creating an OCI runtime container that runs `bash`
-+
-+This example uses `ociTools.buildContainer` to create a simple container that runs `bash`.
-+
-+```nix
-+{
-+  ociTools,
-+  lib,
-+  bash,
-+}:
-+ociTools.buildContainer {
-+  args = [
-+    (lib.getExe bash)
-+  ];
-+
-+  readonly = false;
-+}
-+```
-+
-+As an example of how to run the container generated by this package, we'll use `runc` to start the container.
-+Any other tool that supports OCI containers could be used instead.
-+
-+```shell
-+$ nix-build
-+(some output removed for clarity)
-+/nix/store/7f9hgx0arvhzp2a3qphp28rxbn748l25-join
-+
-+$ cd /nix/store/7f9hgx0arvhzp2a3qphp28rxbn748l25-join
-+$ nix-shell -p runc
-+[nix-shell:/nix/store/7f9hgx0arvhzp2a3qphp28rxbn748l25-join]$ sudo runc run ocitools-example
-+help
-+GNU bash, version 5.2.26(1)-release (x86_64-pc-linux-gnu)
-+(some output removed for clarity)
-+```
-+:::
-diff --git a/doc/redirects.json b/doc/redirects.json
-index f9f743e81d78..e917ebcb7bab 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -104,6 +104,9 @@
-   "ex-pkgs-replace-vars-with": [
-     "index.html#ex-pkgs-replace-vars-with"
-   ],
-+  "ex-ociTools-buildContainer-bash": [
-+    "index.html#ex-ociTools-buildContainer-bash"
-+  ],
-   "ex-ociTools-buildImage": [
-     "index.html#ex-ociTools-buildImage"
-   ],
-@@ -629,6 +632,15 @@
-   "ssec-cosmic-settings-fallback": [
-     "index.html#ssec-cosmic-settings-fallback"
-   ],
-+  "ssec-pkgs-ociTools-buildContainer": [
-+    "index.html#ssec-pkgs-ociTools-buildContainer"
-+  ],
-+  "ssec-pkgs-ociTools-buildContainer-examples": [
-+    "index.html#ssec-pkgs-ociTools-buildContainer-examples"
-+  ],
-+  "ssec-pkgs-ociTools-buildContainer-inputs": [
-+    "index.html#ssec-pkgs-ociTools-buildContainer-inputs"
-+  ],
-   "ssec-pkgs-ociTools-buildImage": [
-     "index.html#ssec-pkgs-ociTools-buildImage"
-   ],
 diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 5192f7a7d48b..ccd55884ea4c 100644
+index ccd55884ea4c..8a8b17f19071 100644
 --- a/doc/release-notes/rl-2511.section.md
 +++ b/doc/release-notes/rl-2511.section.md
-@@ -263,6 +263,10 @@
+@@ -263,7 +263,7 @@
  - `python3Packages.duckduckgo-search` has been updated to v9+ and therefore has been renamed to ddgs.
    Use `python3Packages.ddgs` instead.
    See [release note for v9.0.0](https://github.com/deedy5/ddgs/releases/tag/v9.0.0)
-+  
-+- The `ociTools` builder set has been reworked to support building OCI images according to the [v1.2 runtime specification](https://opencontainers.org/posts/blog/2024-02-18-oci-runtime-spec-v1-2/).
-+  The interface of the new `ociTools.buildImage` and `ociTools.buildLayeredImage` are drop-in-compatible with their `dockerTools` counterparts. Additionally, a generic `ociTools.toOCIImage` builder
-+  has been added that converts Docker-style tarball images to OCI directories or tarballs.
- 
- ## Other Notable Changes {#sec-nixpkgs-release-25.11-notable-changes}
- 
-@@ -394,6 +398,8 @@
- 
- - `lib.options.mkAliasOptionModuleMD` is now obsolete; use the identical [`lib.options.mkAliasOptionModule`] instead.
- 
-+- `ociTools.buildContainer` has been deprecated in favor of `ociTools.buildImage`.
+-  
 +
- - `types.either` silently accepted mismatching types when used in `freeformType`. Module maintainers should fix the used type
-   In most cases wrapping `either` with `attrsOf` should be sufficient.
+ - The `ociTools` builder set has been reworked to support building OCI images according to the [v1.2 runtime specification](https://opencontainers.org/posts/blog/2024-02-18-oci-runtime-spec-v1-2/).
+   The interface of the new `ociTools.buildImage` and `ociTools.buildLayeredImage` are drop-in-compatible with their `dockerTools` counterparts. Additionally, a generic `ociTools.toOCIImage` builder
+   has been added that converts Docker-style tarball images to OCI directories or tarballs.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 80b652004d52..4fab9ef4708f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1,11 +1,9 @@
+ {
+   system,
+   pkgs,
+-
+   # Projects the test configuration into a the desired value; usually
+   # the test runner: `config: config.test`.
+   callTest,
+-
+ }:
+ # The return value of this function will be an attrset with arbitrary depth and
+ # the `anything` returned by callTest at its test leaves.
+@@ -1108,6 +1106,7 @@ in
+   nzbhydra2 = runTest ./nzbhydra2.nix;
+   obs-studio = runTest ./obs-studio.nix;
+   oci-containers = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./oci-containers.nix { };
++  oci-tools = handleTest ./oci-tools.nix { };
+   ocis = runTest ./ocis.nix;
+   ocsinventory-agent = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./ocsinventory-agent.nix { };
+   octoprint = runTest ./octoprint.nix;
+diff --git a/nixos/tests/oci-tools.nix b/nixos/tests/oci-tools.nix
+new file mode 100644
+index 000000000000..629e504f4796
+--- /dev/null
++++ b/nixos/tests/oci-tools.nix
+@@ -0,0 +1,64 @@
++# This test creates a simple image with `ociTools` and sees if it executes.
++
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
++  let
++    basicImage = pkgs.ociTools.buildImage {
++      name = "bash";
++      tag = "latest";
++      copyToRoot = [ pkgs.bash ];
++      extraOCIArgs.outputFormat = "tarball";
++    };
++
++    layeredImage = pkgs.ociTools.buildLayeredImage rec {
++      name = "layered-animals";
++      tag = "latest";
++      contents = [
++        pkgs.cowsay
++        pkgs.ponysay
++      ];
++      extraOCIArgs.name = name;
++    };
++
++    convertedImage = pkgs.ociTools.toOCIImage {
++      # runs `hello`.
++      docker-tarball = pkgs.dockerTools.examples.layered-image;
++    };
++  in
++  {
++    name = "oci-tools";
++    meta.maintainers = [ pkgs.lib.maintainers.msanft ];
++
++    nodes.machine =
++      { pkgs, ... }:
++      {
++        virtualisation = {
++          diskSize = 3072;
++          docker.enable = true;
++        };
++        environment.systemPackages = [ pkgs.skopeo ];
++      };
++
++    testScript = ''
++      machine.wait_for_unit("sockets.target")
++
++      with subtest("Image conversion works"):
++          with subtest("assumption"):
++              machine.succeed("skopeo copy oci:${convertedImage} docker-daemon:hello:latest --insecure-policy")
++              machine.succeed("docker run --rm hello | grep -i hello")
++              machine.succeed("docker image rm hello:latest")
++
++      with subtest("Basic image building works"):
++          with subtest("assumption"):
++              machine.succeed("skopeo copy oci-archive:${basicImage} docker-daemon:bash:latest --insecure-policy")
++              machine.succeed("docker run --rm bash ${lib.getExe pkgs.bash} -c 'echo hello' | grep -i hello")
++              machine.succeed("docker image rm bash:latest")
++
++      with subtest("Layered image building works"):
++          with subtest("assumption"):
++              machine.succeed("skopeo copy oci:${layeredImage} docker-daemon:layered-animals:latest --insecure-policy")
++              machine.succeed("docker run --rm layered-animals ${lib.getExe pkgs.cowsay} 'hello' | grep -i hello")
++              machine.succeed("docker image rm layered-animals:latest")
++    '';
++  }
++)
+diff --git a/pkgs/build-support/oci/default.nix b/pkgs/build-support/oci/default.nix
+index 91c448b5bc5e..77fb931926ad 100644
+--- a/pkgs/build-support/oci/default.nix
++++ b/pkgs/build-support/oci/default.nix
+@@ -6,6 +6,7 @@
+   writeText,
+   writeClosure,
+   runCommand,
++  nixosTests,
+ }:
  
+ rec {
+@@ -29,24 +30,24 @@ rec {
+       outputFormat ? "directory",
+     }:
+     let
+-      pname =
++      outputName =
+         if name != null then
+           name
+         else if lib.hasAttr "name" docker-tarball then
+           "${lib.strings.removeSuffix ".tar.gz" docker-tarball.name}-oci"
+         else
+-          throw "name must be provided if the `docker-tarball` input does not have a name attribute";
++          throw "The `name` argument attribute must be provided if the `docker-tarball` input does not have a `name` attribute";
+ 
+       skopeoOutputFormats = {
+         directory = "oci";
+         tarball = "oci-archive";
+       };
+       skopeoOutputFormat =
+-        skopeoOutputFormats."${outputFormat}" or throw
+-          "`outputFormat` must be one of: ${lib.concatStringsSep ", " (lib.attrNames skopeoOutputFormats)}";
++        skopeoOutputFormats."${outputFormat}"
++          or (throw "`outputFormat` must be one of: ${lib.concatStringsSep ", " (lib.attrNames skopeoOutputFormats)}");
+     in
+     stdenvNoCC.mkDerivation {
+-      inherit pname;
++      name = outputName;
+       src = docker-tarball;
+       dontUnpack = true;
+       nativeBuildInputs = [ skopeo ];
+@@ -62,10 +63,15 @@ rec {
+   # Convenience bindings for drop-in compatibility with `dockerTools`.
+   mkDockerToolsDropin =
+     target: args:
+-    toOCIImage {
+-      docker-tarball = (dockerTools."${target}" args);
+-    }
+-    // args.extraOCIArgs or { };
++    let
++      dockerToolsArgs = lib.removeAttrs args [ "extraOCIArgs" ];
++    in
++    toOCIImage (
++      {
++        docker-tarball = (dockerTools."${target}" dockerToolsArgs);
++      }
++      // (args.extraOCIArgs or { })
++    );
+ 
+   buildImage = mkDockerToolsDropin "buildImage";
+   buildLayeredImage = mkDockerToolsDropin "buildLayeredImage";
+@@ -212,4 +218,8 @@ rec {
+           xargs tar c < ${writeClosure args} | tar -xC $out/rootfs/
+         ''
+       );
++
++  tests = {
++    inherit (nixosTests) oci-tools;
++  };
+ }

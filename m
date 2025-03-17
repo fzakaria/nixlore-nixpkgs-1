@@ -1,79 +1,45 @@
-From: "giggio" <giggio@users.noreply.github.com>
+From: "icyrockcom" <icyrockcom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mqttx: Error to start (error with `libxshmfence.so.1`)
-Date: Mon, 17 Mar 2025 00:26:30 +0000
-Message-ID: <390537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citrix-workspace: 24.8.0.98 -> 24.11.0.85
+Date: Mon, 17 Mar 2025 00:27:05 +0000
+Message-ID: <390538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390537
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390538
+X-GitHub-Login: icyrockcom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
-
-### Describe the bug
-
-When launching mqttx it fails.
-
-
-### Steps to reproduce
-
-Install mqttx with latest unstable.
-
-### Expected behaviour
-
-App starts
-
-### Screenshots
-
-N/A.
-
-### Relevant log output
-
-Command line log after running `mqttx`:
-
-```console
-/nix/store/anmavv1r0v726padxmj18syjwa3iv59i-mqttx-1.10.1-extracted/mqttx: error while loading shared libraries: libxshmfence.so.1: cannot open shared object file: No such file or directory
-```
-
-### Additional context
-
-The package from stable (24.11) works.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.0-55-generic, Ubuntu, 24.04.2 LTS (Noble Numbat), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.22.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/home/giggio/.nix-defexpr/channels/nixpkgs`
-
-### Notify maintainers
-
-@gaelreyrol 
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/390537
+GitHub: https://github.com/NixOS/nixpkgs/pull/390538
+base-commit: 5d9b5431f967007b3952c057fc92af49a4c5f3b2

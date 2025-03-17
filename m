@@ -1,63 +1,47 @@
-From: "Casey Link" <unnamedrambler@gmail.com>
+From: "xsteadfastx" <xsteadfastx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: 0.2.41 -> 0.2.45
-Date: Mon, 17 Mar 2025 09:37:53 +0000
-Message-ID: <390618.patch.e1a08961c59b@nixpkgs.nixlore.dev>
-In-Reply-To: <390618@nixpkgs.nixlore.dev>
-References: <390618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tlsrouter: init
+Date: Mon, 17 Mar 2025 09:42:13 +0000
+Message-ID: <390619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390618/commits/e1a08961c59bd4a02f8fee1f6304cf6499b5e5a0
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390619
+X-GitHub-Login: xsteadfastx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-code/package-lock.json | 8 ++++----
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Inits new package [tlsrouter](https://github.com/inetaf/tcpproxy). This is my first public nix package. So im happy about every input.
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 6fee01ede239..d9a124da6442 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -5,13 +5,13 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "@anthropic-ai/claude-code": "^0.2.41"
-+        "@anthropic-ai/claude-code": "^0.2.45"
-       }
-     },
-     "node_modules/@anthropic-ai/claude-code": {
--      "version": "0.2.41",
--      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-0.2.41.tgz",
--      "integrity": "sha512-tbzmDPsD+WQ/KnA92kKpxb3/PEYk1FDbpIMvbzXFuXDONXW66o4seTl4JcpBVtb9zk5wv6srTlB7M9Nn7Tel1A==",
-+      "version": "0.2.45",
-+      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-0.2.45.tgz",
-+      "integrity": "sha512-r8uSA59wuNUHjlU+snwkZBHGsuv7z5+sxDFhLxI+1wz6PU9CU2/V37k26c7YpN9OFfeRmt9hk7gb3KaIlTH2ZA==",
-       "hasInstallScript": true,
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index ca18675130ae..efc80b22a1a5 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -6,14 +6,14 @@
- 
- buildNpmPackage rec {
-   pname = "claude-code";
--  version = "0.2.41";
-+  version = "0.2.45";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
--    hash = "sha256-HxPdULdggaFeNkRnrqIU2Y7HC6F8UdqRLTl8QiLV8wg=";
-+    hash = "sha256-N0ZJ+DxjT4Xtmd+zE/AXJTaj8c+RnR4umepgWUTh2XE=";
-   };
- 
--  npmDepsHash = "sha256-VcB39pBEVF0PFOPDZVS6FH2UpSrIATjGueoZAxb33DA=";
-+  npmDepsHash = "sha256-agHCUnVCyqOF85x5tECPlQnV5wNmzIo5gipnVVMKnZE=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390619
+base-commit: b87e23e726f59c687e20d17190da2bff93abbfd1

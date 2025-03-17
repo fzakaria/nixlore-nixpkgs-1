@@ -1,49 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxkbcommon: 1.7.0 -> 1.8.1
-Date: Mon, 17 Mar 2025 22:55:56 +0000
-Message-ID: <390804@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] defold: smaller "with lib" scope
+Date: Mon, 17 Mar 2025 22:55:57 +0000
+Message-ID: <390803.patch.59e72930b429@nixpkgs.nixlore.dev>
+In-Reply-To: <390803@nixpkgs.nixlore.dev>
+References: <390803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390804
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390803/commits/59e72930b429aac69f0eae4bd428a0ca00b8598f
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://lists.freedesktop.org/archives/wayland-devel/2025-February/043969.html
-- https://lists.freedesktop.org/archives/wayland-devel/2025-March/044021.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/defold/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390804
-base-commit: 3e0abe92350a9864ef67d4c9106b484125d47f37
+diff --git a/pkgs/by-name/de/defold/package.nix b/pkgs/by-name/de/defold/package.nix
+index d2c58298ed99..8fcfffadc4c6 100644
+--- a/pkgs/by-name/de/defold/package.nix
++++ b/pkgs/by-name/de/defold/package.nix
+@@ -82,13 +82,13 @@ buildFHSEnv {
+   executableName = "Defold";
+   runScript = "Defold";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Game engine for development of desktop, mobile and web games";
+     homepage = "https://github.com/defold/defold";
+     mainProgram = "Defold";
+-    license = with licenses; [ defold ];
++    license = with lib.licenses; [ defold ];
+     platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [ musjj ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ musjj ];
+   };
+ }

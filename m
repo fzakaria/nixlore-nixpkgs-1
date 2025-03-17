@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "meatcar" <meatcar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2c: 4.0.2 -> 4.1
-Date: Mon, 17 Mar 2025 06:54:08 +0000
-Message-ID: <382641.c2728380847@nixpkgs.nixlore.dev>
-In-Reply-To: <382641@nixpkgs.nixlore.dev>
-References: <382641@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 6.x: Hardware Acceleration fails on Wayland on Electron apps and Chromium browsers
+Date: Mon, 17 Mar 2025 17:31:14 +0000
+Message-ID: <382612.c2730340831@nixpkgs.nixlore.dev>
+In-Reply-To: <382612@nixpkgs.nixlore.dev>
+References: <382612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382641#issuecomment-2728380847
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382612#issuecomment-2730340831
+X-GitHub-Login: meatcar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+For clarity, the workaround for 6.12+ kernels is to force chromium/electron apps to run in X11 mode.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5290
+You can do that by making sure `NIXOS_OZONE_WL` isn't set anywhere in your environment. Setting `NIXOS_OZONE_WL=0` is insufficient as [the `:+` parameter expansion](https://github.com/NixOS/nixpkgs/blob/0f80da4f5e0dbe1f917f6f3643a262bae7dbb34e/pkgs/applications/networking/browsers/chromium/default.nix#L176) is a null-check and still triggers ([per bash manual](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html).)

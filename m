@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.numpy: 2.2.3 -> 2.2.4
-Date: Mon, 17 Mar 2025 16:27:42 +0000
-Message-ID: <390468.c2730140980@nixpkgs.nixlore.dev>
-In-Reply-To: <390468@nixpkgs.nixlore.dev>
-References: <390468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.aw-watcher-nvim: init at 2025-03-06
+Date: Mon, 17 Mar 2025 16:27:43 +0000
+Message-ID: <390520.c2730141061@nixpkgs.nixlore.dev>
+In-Reply-To: <390520@nixpkgs.nixlore.dev>
+References: <390520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390468#issuecomment-2730140980
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390520#issuecomment-2730141061
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the build against branch master.
+Sorry, I used an older vimPluginsUpdater and didn't think of the massive changes that much.

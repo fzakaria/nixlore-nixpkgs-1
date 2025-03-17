@@ -1,19 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "build(deps): bump cachix/install-nix-action from 30 to 31"
-Date: Mon, 17 Mar 2025 15:27:56 +0000
-Message-ID: <390695.c2729954737@nixpkgs.nixlore.dev>
-In-Reply-To: <390695@nixpkgs.nixlore.dev>
-References: <390695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_{8,9,10}: add updateScript; pnpm_10: 10.6.3 -> 10.6.5
+Date: Mon, 17 Mar 2025 15:28:18 +0000
+Message-ID: <390687.rc1999024646@nixpkgs.nixlore.dev>
+In-Reply-To: <390687.rc1998998488@nixpkgs.nixlore.dev>
+References: <390687@nixpkgs.nixlore.dev> <390687.rc1998998488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390695#issuecomment-2729954737
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687#discussion_r1999024646
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Because builtins.readFile is not creating a derivation, it's not allowed to have store path references.
-> 
-> Is this a Nix bug or do we need to fix the comparison script?
+> diff --git a/pkgs/development/tools/pnpm/generic.nix b/pkgs/development/tools/pnpm/generic.nix
+> @@ -75,6 +79,28 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +        curl_github() {
+> +            curl -L ''${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "$@"
+> +        }
+> +
+> +        majorVersion=""
+> +
+> +        latestTag=$(curl_github https://api.github.com/repos/pnpm/pnpm/releases?per_page=100 | jq -r --arg major "${majorVersion}" '[.[].tag_name | select(startswith("v" + $major))][0]')
 
-I think it's intentional that the string argument cannot contain store path references: https://github.com/NixOS/nix/blob/2cfd0315113edebefc38dd7f9d7dd57599629dc6/src/libexpr/primops.cc#L2308
+I think this makes it harder to read

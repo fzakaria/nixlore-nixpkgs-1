@@ -1,56 +1,17 @@
-From: "waynevanson" <waynevanson@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: certbot-ngnix
-Date: Mon, 17 Mar 2025 22:30:35 +0000
-Message-ID: <390793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: add 'draw.io' to description to improve search discoverability
+Date: Mon, 17 Mar 2025 22:30:39 +0000
+Message-ID: <390639.r2692242110@nixpkgs.nixlore.dev>
+In-Reply-To: <390639@nixpkgs.nixlore.dev>
+References: <390639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390793
-X-GitHub-Login: waynevanson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390639#pullrequestreview-2692242110
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+Approved.
 
-The Nginx plugin for Certbot.
-
-### Upstream homepage
-
-https://github.com/certbot/certbot/tree/main/certbot-nginx
-
-### Source URL
-
-https://github.com/certbot/certbot/tree/main/certbot-nginx
-
-### License
-
-Apache 2
-
-### Platforms
-
-x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
-
-### Additional context
-
-This is a python package, which the Certbot CLI can consume.
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/390793
+Reviewed-by: drupol <drupol@users.noreply.github.com>

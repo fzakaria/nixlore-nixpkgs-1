@@ -1,22 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] intel-compute-runtime: 24.52.32224.5 -> 25.09.32961.5
-Date: Mon, 17 Mar 2025 14:12:17 +0000
-Message-ID: <390376.rc1998827376@nixpkgs.nixlore.dev>
-In-Reply-To: <390376.patch.2c99c270d309@nixpkgs.nixlore.dev>
-References: <390376@nixpkgs.nixlore.dev> <390376.patch.2c99c270d309@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 14:13:19 +0000
+Message-ID: <390376.rc1998829781@nixpkgs.nixlore.dev>
+In-Reply-To: <390376.patch.0c9c88073d52@nixpkgs.nixlore.dev>
+References: <390376@nixpkgs.nixlore.dev> <390376.patch.0c9c88073d52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390376#discussion_r1998827376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390376#discussion_r1998829781
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
-> @@ -69,16 +71,21 @@ stdenv.mkDerivation rec {
->        $out/lib/intel-opencl/libigdrcl.so
->    '';
->  
-> +  passthru.updateScript = nix-update-script { };
+> diff --git a/pkgs/by-name/in/intel-graphics-compiler/package.nix b/pkgs/by-name/in/intel-graphics-compiler/package.nix
+> @@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
+>    cmakeFlags = [
+>      "-DVC_INTRINSICS_SRC=${vc_intrinsics_src}"
+>      "-DCCLANG_BUILD_PREBUILDS=ON"
+> -    "-DCCLANG_BUILD_PREBUILDS_DIR=${prebuilds}"
+> +    "-DCCLANG_BUILD_PREBUILDS_DIR=${finalAttrs.prebuilds}"
 
-This will generate some false positives as we only update to releases and never to tags.
+We should probably move prebuilds into the let in

@@ -1,15 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jackett: fix hardening for custom dataDir
-Date: Mon, 17 Mar 2025 16:20:15 +0000
-Message-ID: <390609.c2730118253@nixpkgs.nixlore.dev>
-In-Reply-To: <390609@nixpkgs.nixlore.dev>
-References: <390609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-sqv: 1.2.1 -> 1.3.0
+Date: Mon, 17 Mar 2025 16:21:34 +0000
+Message-ID: <390560.c2730122250@nixpkgs.nixlore.dev>
+In-Reply-To: <390560@nixpkgs.nixlore.dev>
+References: <390560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390609#issuecomment-2730118253
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390560#issuecomment-2730122250
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind that, the hardening PR did not reach 24.11
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390560`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sequoia-sqv

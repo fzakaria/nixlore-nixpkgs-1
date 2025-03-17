@@ -1,49 +1,128 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "Joshua Peek" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llm-gemini: init at 0.15
-Date: Mon, 17 Mar 2025 17:10:12 +0000
-Message-ID: <390715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llm-gemini: init at 0.15
+Date: Mon, 17 Mar 2025 17:10:13 +0000
+Message-ID: <390715.patch.08f2d90be4c1@nixpkgs.nixlore.dev>
+In-Reply-To: <390715@nixpkgs.nixlore.dev>
+References: <390715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390715/commits/08f2d90be4c18169c4bb819621b2efb59463197f
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Joins the family of other `llm` plugins along with `llm-anthropic`, `llm-cmd`, `llm-jq`, `llm-gguf` and `llm-ollama`.
-
-<https://github.com/simonw/llm-gemini>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/llm-gemini/default.nix     | 59 +++++++++++++++++++
+ .../llm-gemini/tests/llm-plugin.nix           | 22 +++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-gemini/default.nix
+ create mode 100644 pkgs/development/python-modules/llm-gemini/tests/llm-plugin.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390715
-base-commit: 0f80da4f5e0dbe1f917f6f3643a262bae7dbb34e
+diff --git a/pkgs/development/python-modules/llm-gemini/default.nix b/pkgs/development/python-modules/llm-gemini/default.nix
+new file mode 100644
+index 000000000000..636b71b7cff6
+--- /dev/null
++++ b/pkgs/development/python-modules/llm-gemini/default.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  callPackage,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  llm,
++  httpx,
++  ijson,
++  pytestCheckHook,
++  pytest-recording,
++  pytest-asyncio,
++  nest-asyncio,
++  writableTmpDirAsHomeHook,
++}:
++buildPythonPackage rec {
++  pname = "llm-gemini";
++  version = "0.15";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "simonw";
++    repo = "llm-gemini";
++    tag = version;
++    hash = "sha256-NNzorEb3dVoKef+9eXzStcFAkQhnhMBVnwLBc2lA2+o=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    llm
++    httpx
++    ijson
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-recording
++    pytest-asyncio
++    nest-asyncio
++    writableTmpDirAsHomeHook
++  ];
++
++  pythonImportsCheck = [ "llm_gemini" ];
++
++  passthru.tests = {
++    llm-plugin = callPackage ./tests/llm-plugin.nix { };
++  };
++
++  meta = {
++    description = "LLM plugin to access Google's Gemini family of models";
++    homepage = "https://github.com/simonw/llm-gemini";
++    changelog = "https://github.com/simonw/llm-gemini/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ josh ];
++  };
++}
+diff --git a/pkgs/development/python-modules/llm-gemini/tests/llm-plugin.nix b/pkgs/development/python-modules/llm-gemini/tests/llm-plugin.nix
+new file mode 100644
+index 000000000000..d1f2f6ffbe67
+--- /dev/null
++++ b/pkgs/development/python-modules/llm-gemini/tests/llm-plugin.nix
+@@ -0,0 +1,22 @@
++{
++  runCommand,
++  python,
++  yq,
++}:
++let
++  venv = python.withPackages (ps: [
++    ps.llm
++    ps.llm-gemini
++  ]);
++in
++runCommand "llm-gemini-test-llm-plugin"
++  {
++    nativeBuildInputs = [
++      venv
++      yq
++    ];
++  }
++  ''
++    llm plugins | yq --exit-status 'any(.name == "llm-gemini")'
++    touch "$out"
++  ''
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 459ee752b591..25a805de2148 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7816,6 +7816,8 @@ self: super: with self; {
+ 
+   llm-cmd = callPackage ../development/python-modules/llm-cmd { };
+ 
++  llm-gemini = callPackage ../development/python-modules/llm-gemini { };
++
+   llm-gguf = callPackage ../development/python-modules/llm-gguf { };
+ 
+   llm-jq = callPackage ../development/python-modules/llm-jq { };

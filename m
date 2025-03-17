@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] consul: 1.20.4 -> 1.20.5
-Date: Mon, 17 Mar 2025 15:15:25 +0000
-Message-ID: <390657.merged.1742224525@nixpkgs.nixlore.dev>
-In-Reply-To: <390657@nixpkgs.nixlore.dev>
-References: <390657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "build(deps): bump cachix/install-nix-action from 30 to 31"
+Date: Mon, 17 Mar 2025 15:16:39 +0000
+Message-ID: <390695.c2729916679@nixpkgs.nixlore.dev>
+In-Reply-To: <390695@nixpkgs.nixlore.dev>
+References: <390695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390657
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390695#issuecomment-2729916679
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as acfa209a5fda032c3c0d684fb6ee7f8c48d7f791.
+Can see the error in this file.

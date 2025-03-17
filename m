@@ -1,27 +1,30 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.8.2 -> 0.9.1
-Date: Mon, 17 Mar 2025 17:28:42 +0000
-Message-ID: <387600.rc1999297653@nixpkgs.nixlore.dev>
-In-Reply-To: <387600.patch.2b77c05accc2@nixpkgs.nixlore.dev>
-References: <387600@nixpkgs.nixlore.dev> <387600.patch.2b77c05accc2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: init at 7.11.1.0
+Date: Mon, 17 Mar 2025 17:29:46 +0000
+Message-ID: <387750.rc1999300272@nixpkgs.nixlore.dev>
+In-Reply-To: <387750.patch.213e90413c02@nixpkgs.nixlore.dev>
+References: <387750@nixpkgs.nixlore.dev> <387750.patch.213e90413c02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387600#discussion_r1999297653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387750#discussion_r1999300272
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llm-ollama/default.nix b/pkgs/development/python-modules/llm-ollama/default.nix
-> @@ -41,16 +42,13 @@ buildPythonPackage rec {
->      pydantic
->    ];
->  
-> +  preCheck = ''
-> +    export HOME="$(mktemp -d)"
-> +  '';
+> diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-1h0rHiYi3buLZjWFjJoTDWckeEBtZwFVRNscS3wsD3o=";
+> +  };
 > +
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "PixelFlasher";
+> +      exec = "${pname}";
 
 ```suggestion
+      exec = "pixelflasher";
 ```
-Add `writableTmpDirAsHomeHook` to `nativeCheckInputs` instead.
+Last nit! (avoid using `pname` in the derivation).

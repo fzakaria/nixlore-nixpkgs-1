@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statping-ng: init at 0.92.0
-Date: Sat, 15 Mar 2025 19:26:51 +0000
-Message-ID: <371906.merged.1742066811@nixpkgs.nixlore.dev>
-In-Reply-To: <371906@nixpkgs.nixlore.dev>
-References: <371906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/snips-sh: init
+Date: Mon, 17 Mar 2025 12:34:40 +0000
+Message-ID: <372029.c2729330060@nixpkgs.nixlore.dev>
+In-Reply-To: <372029@nixpkgs.nixlore.dev>
+References: <372029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371906
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372029#issuecomment-2729330060
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b33a31e3ef633600ee5a36cf2d0b5a88fed26e43.
+Superseded by https://github.com/NixOS/nixpkgs/pull/390655

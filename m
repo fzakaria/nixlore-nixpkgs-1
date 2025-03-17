@@ -1,27 +1,24 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/snips-sh: init
-Date: Mon, 17 Mar 2025 15:19:20 +0000
-Message-ID: <390655.rc1998997405@nixpkgs.nixlore.dev>
-In-Reply-To: <390655.patch.3ad01858c5e0@nixpkgs.nixlore.dev>
-References: <390655@nixpkgs.nixlore.dev> <390655.patch.3ad01858c5e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_{8,9,10}: add updateScript; pnpm_10: 10.6.3 -> 10.6.5
+Date: Mon, 17 Mar 2025 15:19:26 +0000
+Message-ID: <390687.rc1998997580@nixpkgs.nixlore.dev>
+In-Reply-To: <390687.patch.69151f761be3@nixpkgs.nixlore.dev>
+References: <390687@nixpkgs.nixlore.dev> <390687.patch.69151f761be3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390655#discussion_r1998997405
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687#discussion_r1998997580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/snips-sh.nix b/nixos/modules/services/web-apps/snips-sh.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +          PrivateDevices = "true";
-> +          ProtectHome = "true";
-> +          ProtectSystem = "strict";
-> +          AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-> +          WorkingDirectory = cfg.stateDir;
-> +          StateDirectory = "snips-sh";
-> +          StateDirectoryMode = "0700";
-> +          Restart = "always";
+> diff --git a/pkgs/development/tools/pnpm/generic.nix b/pkgs/development/tools/pnpm/generic.nix
+> @@ -75,6 +79,28 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>        tests.version = lib.optionalAttrs withNode (
+>          testers.testVersion { package = finalAttrs.finalPackage; }
+>        );
+> +      updateScript = writeScript "discord-update-script" ''
 
-Some further hardening may be possible here, similar to the Wakapi module. Can't think of anything rn, but I'm sure snips can run with stricter permissions due to its scope.
+```suggestion
+      updateScript = writeScript "pnpm-update-script" ''
+```

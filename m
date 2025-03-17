@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glance: 0.7.6 -> 0.7.7, use finalAttrs pattern
-Date: Mon, 17 Mar 2025 18:37:20 +0000
-Message-ID: <390711.r2691643894@nixpkgs.nixlore.dev>
-In-Reply-To: <390711@nixpkgs.nixlore.dev>
-References: <390711@nixpkgs.nixlore.dev>
+Subject: Re: ironicclient: test failures currently breaking openstackclient installation on unstable
+Date: Mon, 17 Mar 2025 18:38:11 +0000
+Message-ID: <390730.c2730499989@nixpkgs.nixlore.dev>
+In-Reply-To: <390730@nixpkgs.nixlore.dev>
+References: <390730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390711#pullrequestreview-2691643894
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390730#issuecomment-2730499989
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Hey !
+Thanks for the report. 
+Isn't it fixed by https://github.com/NixOS/nixpkgs/pull/389878 ?

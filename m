@@ -1,10 +1,12 @@
-From: "aabccd021" <aabccd021@users.noreply.github.com>
+From: "aabccd021" <aabccd021@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/i18n.inputMethod.ibus: fix panel option type
-Date: Mon, 17 Mar 2025 04:55:44 +0000
-Message-ID: <390572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/i18n.inputMethod.ibus: fix panel option type
+Date: Mon, 17 Mar 2025 04:55:45 +0000
+Message-ID: <390572.patch.41d96eebe394@nixpkgs.nixlore.dev>
+In-Reply-To: <390572@nixpkgs.nixlore.dev>
+References: <390572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390572/commits/41d96eebe394c9d71ee41d8531ea665abe14516b
 X-GitHub-Login: aabccd021
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Enable setting 'disable' as panel type for ibus-daemon command.
 
-From `ibus-daemon --help`:
-```
--p, --panel=cmdline specify the cmdline of panel program. pass 'disable' not to start a panel program.
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+From 'ibus-daemon --help':
+'-p, --panel=cmdline specify the cmdline of panel program. pass 'disable' not to start a panel program.'
 ---
+ nixos/modules/i18n/input-method/ibus.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390572
-base-commit: 3baa62be4461ad49f8418e64b99cd23c05b41eb0
+diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
+index 7665b83e0f95..6f74c60ade13 100644
+--- a/nixos/modules/i18n/input-method/ibus.nix
++++ b/nixos/modules/i18n/input-method/ibus.nix
+@@ -43,7 +43,7 @@ in
+           in "Enabled IBus engines. Available engines are: ${engines}.";
+       };
+       panel = lib.mkOption {
+-        type = with lib.types; nullOr path;
++        type = with lib.types; nullOr (oneOf [ path str ]);
+         default = null;
+         example = lib.literalExpression ''"''${pkgs.plasma5Packages.plasma-desktop}/libexec/kimpanel-ibus-panel"'';
+         description = "Replace the IBus panel with another panel.";

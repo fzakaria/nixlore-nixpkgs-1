@@ -1,37 +1,38 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] pnpm_10: 10.6.1 -> 10.6.2
-Date: Mon, 17 Mar 2025 20:56:19 +0000
-Message-ID: <390765.patch.fa6bb1f2d68a@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] mopidy-jellyfin: 1.0.5 -> 1.0.6 (#385274)
+Date: Mon, 17 Mar 2025 20:56:20 +0000
+Message-ID: <390765.patch.bdd6a8c6ee4d@nixpkgs.nixlore.dev>
 In-Reply-To: <390765@nixpkgs.nixlore.dev>
 References: <390765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/fa6bb1f2d68a69de7a54453f4aef6e6f5e0dc0b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/bdd6a8c6ee4d4e91715d90b90955913ab500ae44
 X-GitHub-Login: StoppingBuck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pnpm/pnpm/releases/tag/v10.6.2
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit af4bce0a5e685b748b6c8f6e012a4ec302eba362)
 ---
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/mopidy/jellyfin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index e9bd67529eac..5807b44c5c5f 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -16,8 +16,8 @@ let
-       hash = "sha256-HBjZi6W/BzT8fij2yPG0OxvNhmd33s3igdFIWTkGA/w=";
-     };
-     "10" = {
--      version = "10.6.1";
--      hash = "sha256-gSBIRaOWliqcS0nMLWyvu0mnWGUtPCQ/ISjLxjgIT+I=";
-+      version = "10.6.2";
-+      hash = "sha256-IAcqH27dF2RuqSNL8yxC1WPa03spc+l6Ld5cF3dKgk0=";
-     };
+diff --git a/pkgs/applications/audio/mopidy/jellyfin.nix b/pkgs/applications/audio/mopidy/jellyfin.nix
+index 9a2e7fe34c7b..2fa97278fc96 100644
+--- a/pkgs/applications/audio/mopidy/jellyfin.nix
++++ b/pkgs/applications/audio/mopidy/jellyfin.nix
+@@ -7,12 +7,12 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "mopidy-jellyfin";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src = fetchPypi {
+     inherit version;
+-    pname = "Mopidy-Jellyfin";
+-    hash = "sha256-cZliraTxTAJ2dXaxttWI3x4wCkmEhEo33GTNtAYwgTc=";
++    pname = "mopidy_jellyfin";
++    hash = "sha256-IKCPypMuluR0+mMALp8lB1oB1pSw4rN4rOl/eKn+Qvo=";
    };
  
+   propagatedBuildInputs = [

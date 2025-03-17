@@ -1,27 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mjolnir: add configuration options for native encryption
-Date: Mon, 10 Mar 2025 17:44:13 +0000
-Message-ID: <358219.rc1987756090@nixpkgs.nixlore.dev>
-In-Reply-To: <358219.rc1986175874@nixpkgs.nixlore.dev>
-References: <358219@nixpkgs.nixlore.dev> <358219.rc1986175874@nixpkgs.nixlore.dev>
+Subject: Re: Jetbrains Rider 2024.3 can not resolve the dotnet sdk
+Date: Mon, 17 Mar 2025 20:05:47 +0000
+Message-ID: <358171.c2730712961@nixpkgs.nixlore.dev>
+In-Reply-To: <358171@nixpkgs.nixlore.dev>
+References: <358171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358219#discussion_r1987756090
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358171#issuecomment-2730712961
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/mjolnir.nix b/nixos/modules/services/matrix/mjolnir.nix
-> @@ -81,6 +88,17 @@ in
-> [...]
-> +    };
-> +    passwordFile = lib.mkOption {
-> +      type = with lib.types; nullOr path;
-> +      default = null;
-> +      description = ''
-> +        File containing the matrix password for the `mjolnir` user.
-> +
-> +        Required when encryption or pantalaimon is enabled.
-
-oh right, good catch
+The original issue was fixed by https://github.com/NixOS/nixpkgs/pull/358178, and the the eval error about insecure dotnet sdk was fixed by https://github.com/NixOS/nixpkgs/pull/360383

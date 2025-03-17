@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tests/lua-5: fix checkPropogatedBuildInputs test; cleanup naming; cleanup lint messages
-Date: Mon, 17 Mar 2025 02:42:09 +0000
-Message-ID: <390140.merged.1742179329@nixpkgs.nixlore.dev>
-In-Reply-To: <390140@nixpkgs.nixlore.dev>
-References: <390140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email address for danth
+Date: Mon, 17 Mar 2025 02:43:24 +0000
+Message-ID: <390554.r2688997434@nixpkgs.nixlore.dev>
+In-Reply-To: <390554@nixpkgs.nixlore.dev>
+References: <390554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390140
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390554#pullrequestreview-2688997434
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da8f90bae0980c05f3159d6f0bfcdabc83d17efc.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] limine: 9.0.1 -> 9.2.0, update licenses, enable BIOS, run NixOS tests, migrate to finalAttrs
-Date: Mon, 17 Mar 2025 11:49:28 +0000
-Message-ID: <389272.c2729195430@nixpkgs.nixlore.dev>
-In-Reply-To: <389272@nixpkgs.nixlore.dev>
-References: <389272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/searx: add option for favicons settings
+Date: Mon, 17 Mar 2025 12:24:49 +0000
+Message-ID: <389428.rc1998620415@nixpkgs.nixlore.dev>
+In-Reply-To: <389428.patch.461be7d8c880@nixpkgs.nixlore.dev>
+References: <389428@nixpkgs.nixlore.dev> <389428.patch.461be7d8c880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389272#issuecomment-2729195430
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389428#discussion_r1998620415
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I did notice a bug in the `boot.loader.limine` module, in that the indentation of the python script doing the install seems to be indented too far for the `subprocess.Popen` to run, unless the `forceMbr` option is true. This seems like a bug, and as a result, I could only get Limine to install in a BIOS mode if I set `forceMbr`.
+> diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
+> @@ -143,6 +144,35 @@ in
+> [...]
+> +        type = types.attrsOf settingType;
+> +        default = { };
+> +        example = literalExpression ''
+> +          {
+> +            favicons = {
+> +              cfg_schema = 1;
+> +              cache = {
+> +                db_url = "/run/searx/faviconcache.db";
 
-This is fixed in #389899
+This is not a good example. We should place it under ``/var/cache/searxng/faviconcache.db`` like upstream has written in the example config.

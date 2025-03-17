@@ -1,27 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "ningw42" <ningw42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
-Date: Mon, 17 Mar 2025 10:48:55 +0000
-Message-ID: <388939.rc1998474264@nixpkgs.nixlore.dev>
-In-Reply-To: <388939.rc1996981442@nixpkgs.nixlore.dev>
-References: <388939@nixpkgs.nixlore.dev> <388939.rc1996981442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_{2_3,unstable}: 2.3.0 -> 2.3.1
+Date: Mon, 17 Mar 2025 11:23:40 +0000
+Message-ID: <388821.c2729132224@nixpkgs.nixlore.dev>
+In-Reply-To: <388821@nixpkgs.nixlore.dev>
+References: <388821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r1998474264
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388821#issuecomment-2729132224
+X-GitHub-Login: ningw42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postal.md b/nixos/modules/services/mail/postal.md
-> @@ -0,0 +1,108 @@
-> [...]
-> +    aQIhALHQuRQc52ecljm/wbFJ7HNvsM3mFYl5xrzfxMLPyZVBAiBLaPHzo36GNv7K
-> +    m7Exco997mq9jJrfn3VhFtwbJmRE0QIhAM7fzud2xue48DlTvvD7TsrjyGGw+Tha
-> +    Vn45rvYNYAyq
-> +    -----END PRIVATE KEY-----
-> +  '';
-> +
-> +in {
-> +  networking.firewall.allowedTCPPorts = [ 443 465 ];
-
-Quite a good question, let's skip this and document which ports one should open.
+Sorry for the notification, I just want to share that `zfs-zed.service` successfully starts after a reboot on 6.12.18, as the NixOS user in that upstream thread.

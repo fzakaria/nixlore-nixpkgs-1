@@ -1,35 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-polkit-agent: 0.1 -> 0.2
-Date: Mon, 17 Mar 2025 13:34:15 +0000
-Message-ID: <390248.c2729532667@nixpkgs.nixlore.dev>
-In-Reply-To: <390248@nixpkgs.nixlore.dev>
-References: <390248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dolphin-emu[-primehack]: cleanup, move to by-name
+Date: Mon, 17 Mar 2025 13:38:44 +0000
+Message-ID: <390208.rc1998753468@nixpkgs.nixlore.dev>
+In-Reply-To: <390208.patch.5fe07e658060@nixpkgs.nixlore.dev>
+References: <390208@nixpkgs.nixlore.dev> <390208.patch.5fe07e658060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390248#issuecomment-2729532667
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390208#discussion_r1998753468
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/do/dolphin-emu-primehack/package.nix b/pkgs/by-name/do/dolphin-emu-primehack/package.nix
+> @@ -131,11 +132,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -      substituteInPlace CMakeLists.txt --replace 'DISTRIBUTOR "None"' 'DISTRIBUTOR "NixOS"'
+> +      substituteInPlace CMakeLists.txt --replace-fail 'DISTRIBUTOR "None"' 'DISTRIBUTOR "NixOS"'
+>      ''
+>      + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> -      substituteInPlace CMakeLists.txt --replace 'if(NOT APPLE)' 'if(true)'
+> -      substituteInPlace CMakeLists.txt --replace 'if(LIBUSB_FOUND AND NOT APPLE)' 'if(LIBUSB_FOUND)'
+> +      substituteInPlace CMakeLists.txt --replace-fail 'if(NOT APPLE)' 'if(true)'
+> +      substituteInPlace CMakeLists.txt --replace-fail 'if(LIBUSB_FOUND AND NOT APPLE)' 'if(LIBUSB_FOUND)'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390248`
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- lomiri.lomiri-polkit-agent
-
----
-
-`.passthru.tests` pass on my RPi, I blame weak infra.
+```suggestion
+      substituteInPlace CMakeLists.txt \
+        --replace-fail 'if(NOT APPLE)' 'if(true)' \
+        --replace-fail 'if(LIBUSB_FOUND AND NOT APPLE)' 'if(LIBUSB_FOUND)'
+```

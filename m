@@ -1,15 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langchain*: fix automatic updates
-Date: Mon, 17 Mar 2025 18:02:36 +0000
-Message-ID: <390196.c2730419802@nixpkgs.nixlore.dev>
-In-Reply-To: <390196@nixpkgs.nixlore.dev>
-References: <390196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ztools: init at 7/3.1
+Date: Mon, 17 Mar 2025 18:15:16 +0000
+Message-ID: <390419.rc1999370185@nixpkgs.nixlore.dev>
+In-Reply-To: <390419.patch.2a3b95357c0f@nixpkgs.nixlore.dev>
+References: <390419@nixpkgs.nixlore.dev> <390419.patch.2a3b95357c0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196#issuecomment-2730419802
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390419#discussion_r1999370185
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be better to keep in the `skipBulkUpdates`?
+> diff --git a/pkgs/by-name/zt/ztools/package.nix b/pkgs/by-name/zt/ztools/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  stdenv,
+> +  fetchurl,
+> +  unixtools,
+> +  groff,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "ztools";
+> +  version = "7/3.1";
+
+I didn't think it would, but it looks like this does indeed work for [the versioning rules](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning).

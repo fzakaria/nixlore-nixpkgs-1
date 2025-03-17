@@ -1,55 +1,27 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: Cut off virtualisation.vmVariant.virtualisation.vmVariant
-Date: Mon, 17 Mar 2025 17:25:03 +0000
-Message-ID: <390717.patch.9aab8b86c708@nixpkgs.nixlore.dev>
-In-Reply-To: <390717@nixpkgs.nixlore.dev>
-References: <390717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-gemini: init at 0.15
+Date: Mon, 17 Mar 2025 17:25:10 +0000
+Message-ID: <390715.rc1999291350@nixpkgs.nixlore.dev>
+In-Reply-To: <390715.rc1999287536@nixpkgs.nixlore.dev>
+References: <390715@nixpkgs.nixlore.dev> <390715.rc1999287536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390717/commits/9aab8b86c708f7e0e2b5e83a18c304e83a227b92
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390715#discussion_r1999291350
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This produced an unnecessarily infinitely deep config tree.
+> diff --git a/pkgs/development/python-modules/llm-gemini/default.nix b/pkgs/development/python-modules/llm-gemini/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  '';
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-recording
+> +    pytest-asyncio
+> +    nest-asyncio
+> +  ];
 
-The "cut off" option can be written to, but not read from.
-Being written to is important, because it allows users to
-conveniently define vmVariant config without having to check
-isVmVariant.
-
-There's a small chance that someone *reads* from vmVariant config
-in their normal config, and for them it will not be possible
-to evaluate with `nixos-rebuild build-vm` anymore.
-
-If this is a problem, we could perhaps make the vmVariant root
-appear instead of the `throw` error.
-This could also be done using mkOption apply.
----
- nixos/modules/virtualisation/build-vm.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/nixos/modules/virtualisation/build-vm.nix b/nixos/modules/virtualisation/build-vm.nix
-index b9db26b78c23..76b9c1b6227a 100644
---- a/nixos/modules/virtualisation/build-vm.nix
-+++ b/nixos/modules/virtualisation/build-vm.nix
-@@ -58,6 +58,18 @@ in
-       vmWithBootLoader = lib.mkDefault config.virtualisation.vmVariantWithBootLoader.system.build.vm;
-     };
- 
-+    virtualisation.vmVariant = {
-+      options = {
-+        virtualisation.vmVariant = lib.mkOption {
-+          apply = _: throw "virtualisation.vmVariant*.virtualisation.vmVariant is not supported";
-+        };
-+        virtualisation.vmVariantWithBootLoader = lib.mkOption {
-+          apply =
-+            _: throw "virtualisation.vmVariant*.virtualisation.vmVariantWithBootloader is not supported";
-+        };
-+      };
-+    };
-+
-   };
- 
-   # uses extendModules
+@GaetanLepage always teaching me new things! I think #387600 could probably use this as well.

@@ -1,17 +1,19 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk-cli: init at 1.22.15
-Date: Mon, 17 Mar 2025 02:47:38 +0000
-Message-ID: <390265.c2727898801@nixpkgs.nixlore.dev>
-In-Reply-To: <390265@nixpkgs.nixlore.dev>
-References: <390265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss: 0-unstable-2025-02-26 -> 0-unstable-2025-03-14
+Date: Mon, 17 Mar 2025 02:50:56 +0000
+Message-ID: <390297.r2689003624@nixpkgs.nixlore.dev>
+In-Reply-To: <390297@nixpkgs.nixlore.dev>
+References: <390297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390265#issuecomment-2727898801
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390297#pullrequestreview-2689003624
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The launcher is a bash script that downloads the appropriate Trunk CLI version and runs it.
+Approved.
 
-Trunk CLI downloaded  by launcher can not be run on NixOS. So I added this package for NixOS specifically. The launcher is recommended officially if it's available.
+It works well on my server.
+
+Reviewed-by: wrvsrx <wrvsrx@users.noreply.github.com>

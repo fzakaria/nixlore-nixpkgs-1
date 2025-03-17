@@ -1,30 +1,27 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mako: 1.9.0 -> 1.10.0
-Date: Mon, 17 Mar 2025 20:22:06 +0000
-Message-ID: <390544.r2691890554@nixpkgs.nixlore.dev>
-In-Reply-To: <390544@nixpkgs.nixlore.dev>
-References: <390544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ztools: init at 7/3.1
+Date: Mon, 17 Mar 2025 20:42:45 +0000
+Message-ID: <390419.rc1999638324@nixpkgs.nixlore.dev>
+In-Reply-To: <390419.rc1999370185@nixpkgs.nixlore.dev>
+References: <390419@nixpkgs.nixlore.dev> <390419.rc1999370185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390544#pullrequestreview-2691890554
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390419#discussion_r1999638324
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/zt/ztools/package.nix b/pkgs/by-name/zt/ztools/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  stdenv,
+> +  fetchurl,
+> +  unixtools,
+> +  groff,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "ztools";
+> +  version = "7/3.1";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390544`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mako
-
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+I too was shocked when I realized it was allowed under the versioning rules

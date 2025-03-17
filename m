@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreoffice-fresh: 25.2.0.3 -> 25.2.1.2
-Date: Mon, 17 Mar 2025 18:26:21 +0000
-Message-ID: <390724.c2730473835@nixpkgs.nixlore.dev>
-In-Reply-To: <390724@nixpkgs.nixlore.dev>
-References: <390724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edirect: init at 23.6.20250307
+Date: Mon, 17 Mar 2025 18:26:46 +0000
+Message-ID: <390723.rc1999385260@nixpkgs.nixlore.dev>
+In-Reply-To: <390723.patch.66ee88f1d31d@nixpkgs.nixlore.dev>
+References: <390723@nixpkgs.nixlore.dev> <390723.patch.66ee88f1d31d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390724#issuecomment-2730473835
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390723#discussion_r1999385260
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libreoffice-fresh
+> diff --git a/pkgs/by-name/ed/edirect/package.nix b/pkgs/by-name/ed/edirect/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +      chmod +x xtract.$altPlatform
+> +      gunzip -c ${passthru.getBinary "rchive" altPlatform} > rchive.$altPlatform
+> +      chmod +x rchive.$altPlatform
+> +      gunzip -c ${passthru.getBinary "transmute" altPlatform} > transmute.$altPlatform
+> +      chmod +x transmute.$altPlatform
+> +    ''}
+> +  '';
+> +  installPhase = ''
+
+Can you add `runHook preInstall` and `runHook postInstall` to the `installPhase`?

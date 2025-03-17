@@ -1,15 +1,15 @@
 From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/77] rocq-core: 9.0+rc1 -> 9.0.0 (#389454)
-Date: Mon, 17 Mar 2025 14:20:03 +0000
-Message-ID: <390686.patch.6b776fde8357@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/77] cannelloni: 1.1.0 -> 1.2.1 (#389567)
+Date: Mon, 17 Mar 2025 14:20:04 +0000
+Message-ID: <390686.patch.297523cc0706@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/6b776fde835711ce50f172ecd1758ffe552a077d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/297523cc070628bf37d4b56972e91c748048fdd6
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6b776fde835711ce50f172ecd1758ffe552a077d is a merge and has no patch of its own.]
+[nixlore: commit 297523cc070628bf37d4b56972e91c748048fdd6 is a merge and has no patch of its own.]

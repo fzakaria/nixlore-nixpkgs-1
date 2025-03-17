@@ -1,31 +1,15 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godot: fix eval on Nix 2.3
-Date: Mon, 17 Mar 2025 19:46:26 +0000
-Message-ID: <390740.patch.4d1a26b2ad34@nixpkgs.nixlore.dev>
-In-Reply-To: <390740@nixpkgs.nixlore.dev>
-References: <390740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2025-02-20 -> sioyek3-alpha0-unstable-2025-03-14
+Date: Mon, 17 Mar 2025 19:47:10 +0000
+Message-ID: <390739.c2730662304@nixpkgs.nixlore.dev>
+In-Reply-To: <390739@nixpkgs.nixlore.dev>
+References: <390739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390740/commits/4d1a26b2ad34b3ae7f812c65978c24cd48506222
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390739#issuecomment-2730662304
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/godot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-index c81d2762d5f4..d434e29bc4ab 100644
---- a/pkgs/development/tools/godot/default.nix
-+++ b/pkgs/development/tools/godot/default.nix
-@@ -7,7 +7,7 @@ let
-   mkGodotPackages =
-     versionPrefix:
-     let
--      attrs = import ./${versionPrefix};
-+      attrs = import (./. + "/${versionPrefix}/default.nix");
-       inherit (attrs)
-         version
-         hash
+Closing due to incorrect version (see [this comment](https://github.com/NixOS/nixpkgs/pull/358123#issuecomment-2503063412) for more context). Automatic updates should be fixed when #388866 lands.

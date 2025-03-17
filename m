@@ -1,79 +1,118 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] linux: verify that make oldconfig doesn't change the config
-Date: Mon, 17 Mar 2025 10:34:51 +0000
-Message-ID: <390631.patch.d96513538abb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] linux: un-simplify toolchain selection
+Date: Mon, 17 Mar 2025 10:34:52 +0000
+Message-ID: <390631.patch.2a8c0d79742c@nixpkgs.nixlore.dev>
 In-Reply-To: <390631@nixpkgs.nixlore.dev>
 References: <390631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390631/commits/d96513538abb6a7c1ef917110b8fb799085926ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390631/commits/2a8c0d79742c9cc91b89216f3d48e8ab6d2ff75a
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the build environment for the configuration and the kernel
-building differ, make oldconfig might actually change the
-configuration. This happens for example when the kernel build picks up
-GCC instead of clang in pkgsLLVM.
----
- pkgs/os-specific/linux/kernel/generic.nix       |  6 +++++-
- pkgs/os-specific/linux/kernel/manual-config.nix | 14 ++++++++++++--
- 2 files changed, 17 insertions(+), 3 deletions(-)
+This reverts commit 70cc251554d883130ae1a94ffd3508c2d521db6a.
 
+This commit caused gcc to be pulled in as a target compiler for
+pkgsLLVM.
+---
+ .../linux/kernel/generate-config.pl           |  3 ++-
+ pkgs/os-specific/linux/kernel/generic.nix     | 22 +++++++++++++---
+ .../linux/kernel/manual-config.nix            | 25 ++++++++++++++-----
+ 3 files changed, 40 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
+index 57d3ab739cb6..ee6686ee1aaf 100644
+--- a/pkgs/os-specific/linux/kernel/generate-config.pl
++++ b/pkgs/os-specific/linux/kernel/generate-config.pl
+@@ -46,7 +46,8 @@ sub runConfig {
+     # required to get clang LTO working, among other things.
+     my $pid = open2(\*IN, \*OUT,
+                     "make -C $ENV{SRC} O=$buildRoot config"
+-                    . " SHELL=bash ARCH=$ENV{ARCH} CROSS_COMPILE=$ENV{CROSS_COMPILE}"
++                    . " SHELL=bash ARCH=$ENV{ARCH} CC=$ENV{CC} HOSTCC=$ENV{HOSTCC} HOSTCXX=$ENV{HOSTCXX}"
++                    . " LD=$ENV{LD} NM=$ENV{NM} AR=$ENV{AR} OBJCOPY=$ENV{OBJCOPY}"
+                     . " $makeFlags");
+ 
+     # Parse the output, look for questions and then send an
 diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index b63982372c21..73a98e6fa103 100644
+index 73a98e6fa103..cd879958316b 100644
 --- a/pkgs/os-specific/linux/kernel/generic.nix
 +++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -234,7 +234,11 @@ let
-     };
-   }; # end of configfile derivation
+@@ -168,18 +168,34 @@ let
  
--  kernel = (callPackage ./manual-config.nix { inherit lib stdenv buildPackages; }) (basicArgs // {
-+  kernel = (callPackage ./manual-config.nix {
-+    inherit lib stdenv buildPackages;
+     buildPhase = ''
+       export buildRoot="''${buildRoot:-build}"
++      export HOSTCC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc
++      export HOSTCXX=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}c++
++      export HOSTAR=${buildPackages.stdenv.cc.bintools}/bin/${buildPackages.stdenv.cc.targetPrefix}ar
++      export HOSTLD=${buildPackages.stdenv.cc.bintools}/bin/${buildPackages.stdenv.cc.targetPrefix}ld
 +
-+    allowConfigChanges = false;
-+  }) (basicArgs // {
-     inherit kernelPatches randstructSeed extraMakeFlags extraMeta configfile modDirVersion;
-     pos = builtins.unsafeGetAttrPos "version" args;
++      # Absolute paths for tools avoid any PATH-clobbering issues.
++      export CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc
++      export LD=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ld
++      export AR=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ar
++      export NM=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}nm
++      export STRIP=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}strip
++      export OBJCOPY=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}objcopy
++      export OBJDUMP=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}objdump
++      export READELF=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}readelf
+ 
+       # Get a basic config file for later refinement with $generateConfig.
+       make $makeFlags \
+           -C . O="$buildRoot" $kernelBaseConfig \
+-          ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
++          ARCH=$kernelArch \
++          HOSTCC=$HOSTCC HOSTCXX=$HOSTCXX HOSTAR=$HOSTAR HOSTLD=$HOSTLD \
++          CC=$CC OBJCOPY=$OBJCOPY OBJDUMP=$OBJDUMP READELF=$READELF \
++          LD=$LD AR=$AR NM=$NM STRIP=$STRIP \
+           $makeFlags
+ 
+       # Create the config file.
+       echo "generating kernel configuration..."
+       ln -s "$kernelConfigPath" "$buildRoot/kernel-config"
+-      DEBUG=1 ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
+-        KERNEL_CONFIG="$buildRoot/kernel-config" AUTO_MODULES=$autoModules \
++      DEBUG=1 ARCH=$kernelArch KERNEL_CONFIG="$buildRoot/kernel-config" AUTO_MODULES=$autoModules \
+         PREFER_BUILTIN=$preferBuiltin BUILD_ROOT="$buildRoot" SRC=. MAKE_FLAGS="$makeFlags" \
+         perl -w $generateConfig
  
 diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index e7f9f38537b2..2d6747e0a929 100644
+index 2d6747e0a929..804b2893d6f1 100644
 --- a/pkgs/os-specific/linux/kernel/manual-config.nix
 +++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -1,7 +1,11 @@
- { lib, stdenv, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
- , cpio, elfutils, hexdump, zstd, python3Minimal, zlib, pahole, kmod, ubootTools
- , fetchpatch
--, rustc, rust-bindgen, rustPlatform
-+, rustc, rust-bindgen, rustPlatform, diffutils, strace
-+# We run make oldconfig as part of the build. When this flag is set to false, we will die when make oldconfig
-+# changes the configuration. This is useful for debugging the derivation, as configs generated by generic.nix
-+# should not be modified by make oldconfig.
-+, allowConfigChanges ? true
- }:
+@@ -438,14 +438,27 @@ let
  
- let
-@@ -160,7 +164,8 @@ let
-         hexdump
-       ] ++ optional  needsUbootTools ubootTools
-         ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
--        ++ optionals withRust [ rustc rust-bindgen ];
-+        ++ optionals withRust [ rustc rust-bindgen ]
-+        ++ optional  (!allowConfigChanges) diffutils;
- 
-       RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
- 
-@@ -236,6 +241,11 @@ let
-         make $makeFlags "''${makeFlagsArray[@]}" oldconfig
-         runHook postConfigure
- 
-+      '' + lib.optionalString (!allowConfigChanges) ''
-+        # Fail the build if the config file was modified.
-+        diff -u ${configfile} $buildRoot/.config
-+      '' + ''
-+
-         make $makeFlags "''${makeFlagsArray[@]}" prepare
-         actualModDirVersion="$(cat $buildRoot/include/config/kernel.release)"
-         if [ "$actualModDirVersion" != "${modDirVersion}" ]; then
+   # Absolute paths for compilers avoid any PATH-clobbering issues.
+   commonMakeFlags = [
++    "O=$(buildRoot)"
++    "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
++    "LD=${if stdenv.isx86_64 && stdenv.cc.bintools.isLLVM
++          then
++            # The wrapper for ld.lld breaks linking the kernel. We use the unwrapped linker as workaround. See:
++            # https://github.com/NixOS/nixpkgs/issues/321667
++            stdenv.cc.bintools.bintools
++          else stdenv.cc}/bin/${stdenv.cc.targetPrefix}ld"
++    "AR=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ar"
++    "NM=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}nm"
++    "STRIP=${stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip"
++    "OBJCOPY=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}objcopy"
++    "OBJDUMP=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}objdump"
++    "READELF=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}readelf"
++    "HOSTCC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
++    "HOSTCXX=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}c++"
++    "HOSTAR=${buildPackages.stdenv.cc.bintools}/bin/${buildPackages.stdenv.cc.targetPrefix}ar"
++    "HOSTLD=${buildPackages.stdenv.cc.bintools}/bin/${buildPackages.stdenv.cc.targetPrefix}ld"
+     "ARCH=${stdenv.hostPlatform.linuxArch}"
++  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+-  ] ++ lib.optionals (stdenv.isx86_64 && stdenv.cc.bintools.isLLVM) [
+-    # The wrapper for ld.lld breaks linking the kernel. We use the
+-    # unwrapped linker as workaround. See:
+-    #
+-    # https://github.com/NixOS/nixpkgs/issues/321667
+-    "LD=${stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ld"
+   ] ++ (stdenv.hostPlatform.linux-kernel.makeFlags or [])
+     ++ extraMakeFlags;
+ in

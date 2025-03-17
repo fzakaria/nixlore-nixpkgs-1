@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapybladerf: 0.4.1 -> 0.4.2
-Date: Mon, 17 Mar 2025 09:02:51 +0000
-Message-ID: <390382.merged.1742202171@nixpkgs.nixlore.dev>
-In-Reply-To: <390382@nixpkgs.nixlore.dev>
-References: <390382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: add rorosen as maintainer
+Date: Mon, 17 Mar 2025 09:19:40 +0000
+Message-ID: <390377.c2728731090@nixpkgs.nixlore.dev>
+In-Reply-To: <390377@nixpkgs.nixlore.dev>
+References: <390377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390382
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390377#issuecomment-2728731090
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccfa5055206a7fb12a328fb6ecd4e9531d6b1388.
+@rorosen sounds good!

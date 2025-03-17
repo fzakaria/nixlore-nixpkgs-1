@@ -1,19 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "TheStachelfisch" <TheStachelfisch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mautrix-discord: init
-Date: Wed, 05 Feb 2025 03:03:01 +0000
-Message-ID: <284421.c2635597885@nixpkgs.nixlore.dev>
-In-Reply-To: <284421@nixpkgs.nixlore.dev>
-References: <284421@nixpkgs.nixlore.dev>
+Subject: Re: colord hardcodes FHS paths
+Date: Mon, 17 Mar 2025 13:16:27 +0000
+Message-ID: <284338.c2729472911@nixpkgs.nixlore.dev>
+In-Reply-To: <284338@nixpkgs.nixlore.dev>
+References: <284338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284421#issuecomment-2635597885
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284338#issuecomment-2729472911
+X-GitHub-Login: TheStachelfisch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like a new PR was opened: #355025. It has more options defined, but it's missing a test.
-
-I'd normally give preference to this PR since it was opened first, but @robintown it looks like you haven't been responding to any of the latest comments and there are merge conflicts.
-
-@robintown Are you still interested in maintaining this? I'll go ahead with merging #355025 if I don't hear anything back within the next week.
+Maybe this should be picked up again, now that the Wayland color management protocol is merged and this is starting to become more important. Especially for people using standalone compositors without a full desktop.

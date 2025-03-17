@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python312Packages.smolagents
-Date: Mon, 17 Mar 2025 18:43:30 +0000
-Message-ID: <384664.closed.1742237010@nixpkgs.nixlore.dev>
-In-Reply-To: <384664@nixpkgs.nixlore.dev>
-References: <384664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux/common-config: Adjust some options unavailable on i686
+Date: Mon, 17 Mar 2025 20:27:07 +0000
+Message-ID: <384588.rc1999575807@nixpkgs.nixlore.dev>
+In-Reply-To: <384588.rc1990407583@nixpkgs.nixlore.dev>
+References: <384588@nixpkgs.nixlore.dev> <384588.rc1990407583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384664
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384588#discussion_r1999575807
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -43,14 +43,22 @@ let
+> [...]
+> +      || stdenv.hostPlatform.isAarch64
+> +      || (stdenv.hostPlatform.isRiscV64 && !stdenv.cc.isGNU)
+> +    )
+> +  );
+>  
+>    # Currently only enabling Rust by default on kernel 6.12+,
+>    # which actually has features that use Rust that we want.
+>    defaultRust = lib.versionAtLeast version "6.12" && rustAvailable;
+
+Done, and I tried making the surrounding bits a bit nicer as well.
+
+(Not really happy with the formatting though, but what can you do.)

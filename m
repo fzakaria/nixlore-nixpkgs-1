@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: canaille
-Date: Mon, 17 Mar 2025 10:07:58 +0000
-Message-ID: <389861.closed.1742206078@nixpkgs.nixlore.dev>
-In-Reply-To: <389861@nixpkgs.nixlore.dev>
-References: <389861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune3d: 1.2.0 -> 1.3.0
+Date: Mon, 17 Mar 2025 10:08:51 +0000
+Message-ID: <389988.r2689863356@nixpkgs.nixlore.dev>
+In-Reply-To: <389988@nixpkgs.nixlore.dev>
+References: <389988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389861
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389988#pullrequestreview-2689863356
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: jue89 <jue89@users.noreply.github.com>

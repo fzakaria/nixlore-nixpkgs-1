@@ -1,26 +1,17 @@
-From: "KarlEricsson" <KarlEricsson@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-outdated: 0.16.0 -> 0.17.0
-Date: Mon, 17 Mar 2025 11:47:02 +0000
-Message-ID: <390536.c2729189026@nixpkgs.nixlore.dev>
-In-Reply-To: <390536@nixpkgs.nixlore.dev>
-References: <390536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfabric: 2.0.0 -> 2.1.0
+Date: Mon, 17 Mar 2025 11:49:45 +0000
+Message-ID: <390241.r2690168859@nixpkgs.nixlore.dev>
+In-Reply-To: <390241@nixpkgs.nixlore.dev>
+References: <390241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390536#issuecomment-2729189026
-X-GitHub-Login: KarlEricsson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390241#pullrequestreview-2690168859
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390536`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cargo-outdated
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>

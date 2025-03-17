@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.kubernetes-validate: init at 1.31.0
-Date: Sat, 15 Mar 2025 09:26:57 +0000
-Message-ID: <356174.rc1996691314@nixpkgs.nixlore.dev>
-In-Reply-To: <356174.patch.720170e06206@nixpkgs.nixlore.dev>
-References: <356174@nixpkgs.nixlore.dev> <356174.patch.720170e06206@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 15:55:05 +0000
+Message-ID: <356174.rc1999084195@nixpkgs.nixlore.dev>
+In-Reply-To: <356174.rc1996691314@nixpkgs.nixlore.dev>
+References: <356174@nixpkgs.nixlore.dev> <356174.rc1996691314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174#discussion_r1996691314
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174#discussion_r1999084195
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    packaging
 > +    referencing
 
-nit: sort alphabetically.
-Otherwise, LGTM!
+they should be sorted correctly [now](https://github.com/NixOS/nixpkgs/compare/e88538c2aa8dd81504833bbbeb277479ecc629b0..626497088ac878abab32014561b73004eb3acf04)

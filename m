@@ -1,90 +1,139 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.eigenpy: clean
-Date: Mon, 17 Mar 2025 18:28:04 +0000
-Message-ID: <390728.patch.5c3fcb8e2f17@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pycppad: init at 1.2.4
+Date: Mon, 17 Mar 2025 18:28:05 +0000
+Message-ID: <390728.patch.bffc2b2229ff@nixpkgs.nixlore.dev>
 In-Reply-To: <390728@nixpkgs.nixlore.dev>
 References: <390728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390728/commits/5c3fcb8e2f17c91db617c57655c2708f6c7c88c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390728/commits/bffc2b2229ffebf06712d66f68ae005d7a367b77
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eigenpy/default.nix        | 25 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ .../python-modules/pycppad/default.nix        | 100 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 102 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycppad/default.nix
 
-diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index 181d89e03864..a3fe5601dfdd 100644
---- a/pkgs/development/python-modules/eigenpy/default.nix
-+++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -15,12 +15,16 @@
-   # propagatedBuildInputs
-   eigen,
-   numpy,
+diff --git a/pkgs/development/python-modules/pycppad/default.nix b/pkgs/development/python-modules/pycppad/default.nix
+new file mode 100644
+index 000000000000..11821ba23951
+--- /dev/null
++++ b/pkgs/development/python-modules/pycppad/default.nix
+@@ -0,0 +1,100 @@
++{
++  lib,
++
++  buildPythonPackage,
++  fetchFromGitHub,
++  fontconfig,
++
++  # buildInputs
++  boost,
++  jrl-cmakemodules,
++
++  # propagatedBuildInputs
++  cppad,
++  cppadcodegen,
++  eigen,
++  eigenpy,
++  numpy,
 +
 +  # nativeCheckInputs
 +  ctestCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "eigenpy";
-   version = "3.13.0";
-   pyproject = false; # Built with cmake
++
++  nix-update-script,
++
++  codegenSupport ? true,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pycppad";
++  version = "1.2.4";
++  pyproject = false; # Built with cmake
++
 +  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "stack-of-tasks";
-@@ -30,15 +34,15 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   outputs = [
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "simple-robotics";
++    repo = "pycppad";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-f+Wz1w4hW2k2ZRrsBV0eVwxsdDGKlEUud6+YWNZbCHw=";
++    fetchSubmodules = true; # remove after next release
++  };
++
++  outputs = [
 +    "out"
-     "dev"
-     "doc"
--    "out"
-   ];
- 
-   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
--    "-DINSTALL_DOCUMENTATION=ON"
--    "-DBUILD_TESTING=ON"
--    "-DBUILD_TESTING_SCIPY=ON"
-+    (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
-+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doInstallCheck)
-+    (lib.cmakeBool "BUILD_TESTING_SCIPY" finalAttrs.finalPackage.doInstallCheck)
-   ];
- 
-   # Fontconfig error: Cannot load default config file: No such file: (null)
-@@ -58,12 +62,21 @@ buildPythonPackage (finalAttrs: {
-     numpy
-   ];
- 
++    "dev"
++    "doc"
++  ];
++
++  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
++
++  buildInputs = [
++    boost
++    jrl-cmakemodules
++  ];
++
++  propagatedBuildInputs = [
++    cppad
++    eigen
++    eigenpy
++    numpy
++  ]
++  ++ lib.optional codegenSupport cppadcodegen;
++
 +  nativeCheckInputs = [
 +    ctestCheckHook
 +  ];
 +
-   preInstallCheck = ''
--    make test
++  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
++    (lib.cmakeBool "BUILD_WITH_CPPAD_CODEGEN_BINDINGS" codegenSupport)
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doInstallCheck)
++  ];
++
++  preInstallCheck = ''
 +    ctestCheckHook
-   '';
- 
-   pythonImportsCheck = [ "eigenpy" ];
- 
-+  postFixup = ''
-+    moveToOutput share/ament_index "$dev"
-+    moveToOutput share/eigenpy "$dev"
 +  '';
 +
-   meta = {
-     description = "Bindings between Numpy and Eigen using Boost.Python";
-     homepage = "https://github.com/stack-of-tasks/eigenpy";
-@@ -73,6 +86,6 @@ buildPythonPackage (finalAttrs: {
-       nim65s
-       wegank
-     ];
--    platforms = lib.platforms.unix;
++  pythonImportsCheck = [ "pycppad" ];
++
++  postFixup = ''
++    moveToOutput share/ament_index "$dev"
++    moveToOutput share/pycppad "$dev"
++  '';
++
++  passthru = {
++    inherit codegenSupport;
++    updateScript = nix-update-script { };
++  };
++
++  # Fontconfig error: Cannot load default config file: No such file: (null)
++  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
++
++  meta = {
++    description = "Python bindings for CppAD and CppADCodeGen using Boost.Python";
++    homepage = "https://github.com/simple-robotics/pycppad";
++    changelog = "https://github.com/simple-robotics/pycppad/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ nim65s ];
 +    platforms = lib.platforms.unix ++ lib.platforms.windows;
-   };
- })
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 33447fd4ffaa..e892ed7fed42 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14670,6 +14670,8 @@ self: super: with self; {
+ 
+   pycparser = callPackage ../development/python-modules/pycparser { };
+ 
++  pycppad = callPackage ../development/python-modules/pycppad { };
++
+   pycrashreport = callPackage ../development/python-modules/pycrashreport { };
+ 
+   pycrate = callPackage ../development/python-modules/pycrate { };

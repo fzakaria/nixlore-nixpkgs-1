@@ -1,69 +1,39 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] vencord: use latest pnpm_10
-Date: Mon, 17 Mar 2025 20:55:46 +0000
-Message-ID: <390765.patch.c1bdc0ead70f@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] mpd: 0.23.15 -> 0.23.16
+Date: Mon, 17 Mar 2025 20:55:47 +0000
+Message-ID: <390765.patch.ee16269b4771@nixpkgs.nixlore.dev>
 In-Reply-To: <390765@nixpkgs.nixlore.dev>
 References: <390765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/c1bdc0ead70f08fc3259fb04c81935eb9897c961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390765/commits/ee16269b477129e65aed2a2db55ff7c45c77fe96
 X-GitHub-Login: StoppingBuck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a0418c1534434e8ac262d487ab0fad9f2df3847)
+(cherry picked from commit e24b70c2833669e55cb92706128b44a84b4e63c9)
 ---
- pkgs/by-name/ve/vencord/package.nix | 21 ++++-----------------
- 1 file changed, 4 insertions(+), 17 deletions(-)
+ pkgs/servers/mpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 8f6b58bfbf4b..6c1dc3119ee9 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -7,25 +7,12 @@
-   lib,
-   nix-update,
-   nodejs,
--  pnpm,
--  fetchurl,
-+  pnpm_10,
-   stdenv,
-   writeShellScript,
-   buildWebExtension ? false,
- }:
--let
--  # Credit to: @ScarsTRF (https://github.com/ScarsTRF/nixcord/blob/652dc8067b8004517ea43ebcc8d93a64f95d4327/vencord.nix#L28-L37)
--  # Due to pnpm package 10.5.2 there is a issue when building.
--  # Substituting pnpm with version 10.4.1 fixes this issue.
--  # This should be fixed in a newer version of pnpm.
--  pnpm_10-4 = pnpm.overrideAttrs (oldAttrs: {
--    version = "10.4.1";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/pnpm/-/pnpm-10.4.1.tgz";
--      sha256 = "sha256-S3Aoh5hplZM9QwCDawTW0CpDvHK1Lk9+k6TKYIuVkZc=";
--    };
--  });
--in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
-   version = "1.11.6";
-@@ -37,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8KAt7yFGT/DBlg2VJ7ejsOJ67Sp5cuuaKEWK3+VpL4E=";
-   };
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index c66dfeff3e08..84c8d7ce74bb 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -201,13 +201,13 @@ let
+     in
+     stdenv.mkDerivation rec {
+       pname = "mpd";
+-      version = "0.23.15";
++      version = "0.23.16";
  
--  pnpmDeps = pnpm_10-4.fetchDeps {
-+  pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname src;
-     hash = "sha256-g9BSVUKpn74D9eIDj/lS1Y6w/+AnhCw++st4s4REn+A=";
-   };
-@@ -45,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     git
-     nodejs
--    pnpm_10-4.configHook
-+    pnpm_10.configHook
-   ];
+       src = fetchFromGitHub {
+         owner = "MusicPlayerDaemon";
+         repo = "MPD";
+         rev = "v${version}";
+-        sha256 = "sha256-QURq7ysSsxmBOtoBlPTPWiloXQpjEdxnM0L1fLwXfpw=";
++        sha256 = "sha256-0To+V+4xLjymGpRSpsyE/Une5uUpCEiAg+d041guPA0=";
+       };
  
-   env = {
+       buildInputs =

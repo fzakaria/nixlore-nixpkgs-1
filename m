@@ -1,16 +1,33 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] glibc: 2.40-66 -> 2.42-47
-Date: Sun, 16 Mar 2025 22:19:41 +0000
-Message-ID: <379542.c2727680024@nixpkgs.nixlore.dev>
-In-Reply-To: <379542@nixpkgs.nixlore.dev>
-References: <379542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-sqlalchemy: init at 0.50b0
+Date: Mon, 17 Mar 2025 21:42:54 +0000
+Message-ID: <379424.r2692157593@nixpkgs.nixlore.dev>
+In-Reply-To: <379424@nixpkgs.nixlore.dev>
+References: <379424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542#issuecomment-2727680024
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379424#pullrequestreview-2692157593
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`webkitgtk` also fails the build against `glibc-2.41`. That is fixed by a `gobject-introspection` backport:
-- https://github.com/NixOS/nixpkgs/pull/390512
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379424`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.opentelemetry-instrumentation-sqlalchemy
+- python312Packages.opentelemetry-instrumentation-sqlalchemy.dist
+- python313Packages.opentelemetry-instrumentation-sqlalchemy
+- python313Packages.opentelemetry-instrumentation-sqlalchemy.dist
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

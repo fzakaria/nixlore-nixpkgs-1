@@ -1,15 +1,121 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snx-rs: 3.1.0 -> 3.1.1
-Date: Mon, 17 Mar 2025 03:52:46 +0000
-Message-ID: <390287.c2728058590@nixpkgs.nixlore.dev>
-In-Reply-To: <390287@nixpkgs.nixlore.dev>
-References: <390287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbigkit: disable parallel tests
+Date: Mon, 17 Mar 2025 03:58:27 +0000
+Message-ID: <390518.c2728063742@nixpkgs.nixlore.dev>
+In-Reply-To: <390518@nixpkgs.nixlore.dev>
+References: <390518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390287#issuecomment-2728058590
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390518#issuecomment-2728063742
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please `useFetchCargoVendor`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390518`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- spring
+- springLobby
+
+  :x: 5 packages failed to build:
+
+- cqrlog
+- denemo
+- pynac
+- sage
+- sageWithDoc
+
+  :white_check_mark: 83 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- auto-multiple-choice
+- bicgl
+- bicpl
+- canon-cups-ufr2
+- cantor
+- clevis
+- clevis.man
+- conglomerate
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- disorderfs
+- dosbox-x
+- ezminc
+- fbcat
+- foomatic-db-ppds
+- foomatic-db-ppds-withNonfreeDb
+- fped
+- frescobaldi
+- frescobaldi.dist
+- geeqie
+- hylafaxplus
+- img2pdf (python312Packages.img2pdf)
+- img2pdf.dist (python312Packages.img2pdf.dist)
+- jbigkit
+- kakounePlugins.rep
+- kstars
+- labplot
+- latex2html
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- luksmeta
+- manga-cli
+- mpvScripts.convert
+- mup
+- netpbm
+- netpbm.bin
+- netpbm.dev
+- nhentai
+- nhentai.dist
+- ocrmypdf (python312Packages.ocrmypdf)
+- ocrmypdf.dist (python312Packages.ocrmypdf.dist)
+- oobicpl
+- paperless-ngx
+- pcb
+- pdfarranger
+- pdfarranger.dist
+- pnglatex (python312Packages.pnglatex)
+- pnglatex.dist (python312Packages.pnglatex.dist)
+- polymake
+- protontricks
+- protontricks.dist
+- python312Packages.jianpu-ly
+- python312Packages.jianpu-ly.dist
+- python313Packages.img2pdf
+- python313Packages.img2pdf.dist
+- python313Packages.jianpu-ly
+- python313Packages.jianpu-ly.dist
+- python313Packages.ocrmypdf
+- python313Packages.ocrmypdf.dist
+- python313Packages.pnglatex
+- python313Packages.pnglatex.dist
+- singular
+- sng
+- sng.man
+- solfege
+- splix
+- steamtinkerlaunch
+- steamtinkerlaunch.steamcompattool
+- tang
+- tang.man
+- tuxpaint
+- xplanet
+- yad

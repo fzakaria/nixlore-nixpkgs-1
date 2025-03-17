@@ -1,46 +1,31 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meowlnir: 0.2.0 -> 0.3.0
-Date: Mon, 17 Mar 2025 14:16:43 +0000
-Message-ID: <390684.patch.669dc234ba4d@nixpkgs.nixlore.dev>
-In-Reply-To: <390684@nixpkgs.nixlore.dev>
-References: <390684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tlsrouter: init
+Date: Mon, 17 Mar 2025 14:18:17 +0000
+Message-ID: <390619.rc1998841264@nixpkgs.nixlore.dev>
+In-Reply-To: <390619.patch.1275cec70089@nixpkgs.nixlore.dev>
+References: <390619@nixpkgs.nixlore.dev> <390619.patch.1275cec70089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390684/commits/669dc234ba4d0b962cfd992f974214661d1adb67
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390619#discussion_r1998841264
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maunium/meowlnir/releases/tag/v0.3.0
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/by-name/me/meowlnir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/tl/tlsrouter/package.nix b/pkgs/by-name/tl/tlsrouter/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  buildGo124Module,
+> +  fetchFromGitHub,
+> +  lib,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGo124Module {
 
-diff --git a/pkgs/by-name/me/meowlnir/package.nix b/pkgs/by-name/me/meowlnir/package.nix
-index 505f65621dfe..13e23aa57f11 100644
---- a/pkgs/by-name/me/meowlnir/package.nix
-+++ b/pkgs/by-name/me/meowlnir/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule rec {
-   pname = "meowlnir";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "maunium";
-     repo = "meowlnir";
-     tag = "v${version}";
--    hash = "sha256-Fzi9KI6bPrmKMku176rAnLpfVcAjYlKUQ8MiSQB9hpU=";
-+    hash = "sha256-ig803e4onU3E4Nj5aJo2+QfwZt12iKIJ7fS/BjXsojc=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-G1+KDssamPRFlGs/moBk0qJDT/IctiKgnM+mVfCDMwg=";
-+  vendorHash = "sha256-+P7tlpGTo9N+uSn22uAlzyB36hu3re+KfOe3a/uzLZE=";
- 
-   doCheck = true;
-   doInstallCheck = true;
+```suggestion
+buildGoModule {
+```
+Unless you want to manually keep changing to newer version of go each time / unless on the lastest version of go it doesn't work, this should be `buildGoModule`  to default to the latest available.
+
+Also, the title needs to have the version at which the package is inited at, just like the commit name.

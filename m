@@ -1,56 +1,38 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Sun, 16 Mar 2025 15:36:18 +0000
-Message-ID: <367406.c2727504213@nixpkgs.nixlore.dev>
-In-Reply-To: <367406@nixpkgs.nixlore.dev>
-References: <367406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imager: init at 4.4-01
+Date: Mon, 17 Mar 2025 15:26:29 +0000
+Message-ID: <367248.r2691016651@nixpkgs.nixlore.dev>
+In-Reply-To: <367248@nixpkgs.nixlore.dev>
+References: <367248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2727504213
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#pullrequestreview-2691016651
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM.
+I just have some warnings about GTK when launching imager:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-367248-5]$ imager 
+IMAGER specific GILDAS Version: Version 4.4-01 30-Nov-2024 () executable tree
+Gtk-Message: 16:24:11.381: Failed to load module "atk-bridge": 'gtk_module_display_init': /nix/store/43dhm5mmv6gnm8is328x3raa1wd49xls-gtk+-2.24.33/lib/gtk-2.0/modules/libgail.so: undefined symbol: gtk_module_display_init
 
-Command: `nixpkgs-review pr 367406`
+(imager:250025): Gtk-WARNING **: 16:24:11.388: Unable to locate theme engine in module_path: "adwaita",
 
----
-### `x86_64-linux`
+(imager:250025): Gtk-WARNING **: 16:24:11.392: Unable to locate theme engine in module_path: "murrine",
 
-  :white_check_mark: 31 packages built:
+(imager:250025): Gtk-WARNING **: 16:24:11.392: Unable to locate theme engine in module_path: "murrine",
 
-- ansel
-- cinelerra
-- darktable
-- exrtools
-- gimp-with-plugins
-- gimpPlugins.gmic
-- gmic
-- gmic-qt
-- gmic.dev
-- gmic.lib
-- gmic.man
-- gwyddion
-- hikounomizu
-- libsForQt5.kimageformats
-- libyafaray
-- nomacs
-- nomacs.man
-- nzportable
-- openexr
-- openexr.bin
-- openexr.dev
-- openexr.doc
-- openexr_2
-- openexr_2.bin
-- openexr_2.dev
-- openexr_2.doc
-- openexrid-unstable
-- openexrid-unstable.dev
-- openexrid-unstable.lib
-- photoprism
-- synfigstudio
+(imager:250025): Gtk-WARNING **: 16:24:11.393: Unable to locate theme engine in module_path: "adwaita",
+Gtk-Message: 16:24:11.394: Failed to load module "canberra-gtk-module"
+W-GREG,  Defining VIEWER mode
+
+I-IMAGER,  Program version is 4.4-01  30-Nov-2024 
+[...]
+```
+
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>

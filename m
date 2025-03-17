@@ -1,28 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cppadcodegen: init at 2.5.0, python3Packages.pycppad: init at 1.2.4, pinocchio: add cppadcodegen support, eigenpy: clean, coal: clean
-Date: Mon, 17 Mar 2025 18:51:32 +0000
-Message-ID: <390728.rc1999419084@nixpkgs.nixlore.dev>
-In-Reply-To: <390728.rc1999397200@nixpkgs.nixlore.dev>
-References: <390728@nixpkgs.nixlore.dev> <390728.rc1999397200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dissect-archive: 1.4 -> 1.5
+Date: Mon, 17 Mar 2025 18:52:56 +0000
+Message-ID: <390634.r2691678154@nixpkgs.nixlore.dev>
+In-Reply-To: <390634@nixpkgs.nixlore.dev>
+References: <390634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390728#discussion_r1999419084
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390634#pullrequestreview-2691678154
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cp/cppadcodegen/package.nix b/pkgs/by-name/cp/cppadcodegen/package.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-na8o+bqzign2nSk5AQdkIVQm3CIb0oFqEneGnYKQDyg=";
-> +  };
-> +
-> +  patches = [
-> +    # Use gtest from nixpkgs instead of downloading it from github
-> +    # ref https://github.com/joaoleal/CppADCodeGen/pull/90
-> +    ./90.patch
+Approved.
 
-I must admit I just `wget https://github.com/joaoleal/CppADCodeGen/pull/90.patch`.
-I am open to suggestions. Name is a good one.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

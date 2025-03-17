@@ -1,15 +1,15 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Edirect package
-Date: Mon, 17 Mar 2025 16:20:14 +0000
-Message-ID: <390442.closed.1742228414@nixpkgs.nixlore.dev>
-In-Reply-To: <390442@nixpkgs.nixlore.dev>
-References: <390442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numpy: 2.2.3 -> 2.2.4
+Date: Mon, 17 Mar 2025 16:27:42 +0000
+Message-ID: <390468.c2730140980@nixpkgs.nixlore.dev>
+In-Reply-To: <390468@nixpkgs.nixlore.dev>
+References: <390468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390442
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390468#issuecomment-2730140980
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested the build against branch master.

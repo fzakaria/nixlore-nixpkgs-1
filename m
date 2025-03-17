@@ -1,27 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudioWrapper: don't create dangling symlink on darwin
-Date: Mon, 17 Mar 2025 07:53:30 +0000
-Message-ID: <388779.rc1998129430@nixpkgs.nixlore.dev>
-In-Reply-To: <388779.patch.508b581122bb@nixpkgs.nixlore.dev>
-References: <388779@nixpkgs.nixlore.dev> <388779.patch.508b581122bb@nixpkgs.nixlore.dev>
+Subject: Re: nixos/iso-image: rEFInd is not shown
+Date: Mon, 17 Mar 2025 08:29:16 +0000
+Message-ID: <389050.c2728571065@nixpkgs.nixlore.dev>
+In-Reply-To: <389050@nixpkgs.nixlore.dev>
+References: <389050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388779#discussion_r1998129430
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389050#issuecomment-2728571065
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
-> @@ -54,7 +56,13 @@ runCommand (rstudio.name + "-wrapper")
-> [...]
->        else
->          ''
-> -          ln -s ${rstudio}/share $out
-> +          ${lib.optionalString stdenv.hostPlatform.isLinux ''
-> +            # symlink files from unwrapped rstudio so that the desktop file and the icons
-> +            # are also installed when using the wrapped version
-> +            # TODO: figure out how to handle darwin .app structures
-> +            ln -s ${rstudio}/share $out
+So, we've long had a problem where grub won't chainload when it thinks of the boot drive as a CD. So in that case, our grub menu just disables rEFInd. https://github.com/NixOS/nixpkgs/blob/70df90174fd936ea5b425880a7f7cab7fcfdd665/nixos/modules/installer/cd-dvd/iso-image.nix#L410-L418
 
-@NickCao shouldn't we use `install` instead of `ln` here?
+It seems some version of grub in the past year has started making itself believe the boot drive is a CD in more situations. I have absolutely no idea why. Rufus would get around this because, IIUC, Rufus basically just copies the files out of the ISO and puts it on a basic ESP, rather than trying to have a full el-torito style image like our ISO does.
+
+> btw this is not a ventoy issue
+
+btw, I would be *shocked* if a rEFInd entry from our ISO ever worked when using Ventoy. My understanding is that it basically re-interprets your ISO's grub menu, and there's no way it would be able to chainload a file *out of the ISO*.

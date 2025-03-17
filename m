@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.200.9 -> 0.201.0
-Date: Mon, 17 Mar 2025 01:11:59 +0000
-Message-ID: <390530.merged.1742173919@nixpkgs.nixlore.dev>
-In-Reply-To: <390530@nixpkgs.nixlore.dev>
-References: <390530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oils-for-unix: 0.27.0 -> 0.28.0
+Date: Mon, 17 Mar 2025 01:14:42 +0000
+Message-ID: <390547.c2727789839@nixpkgs.nixlore.dev>
+In-Reply-To: <390547@nixpkgs.nixlore.dev>
+References: <390547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390530
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390547#issuecomment-2727789839
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8490862820028f5c371ac0a7fde471990ff6ad80.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390547`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oils-for-unix

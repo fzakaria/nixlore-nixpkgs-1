@@ -1,78 +1,53 @@
-From: "uku" <hi@uku.moe>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: update cloudflare-go to 1.22.5
-Date: Mon, 17 Mar 2025 23:18:16 +0000
-Message-ID: <390807.patch.434f2a0fd57e@nixpkgs.nixlore.dev>
-In-Reply-To: <390807@nixpkgs.nixlore.dev>
-References: <390807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libreoffice-still: 24.8.4.2 -> 24.8.5.2
+Date: Mon, 17 Mar 2025 23:20:50 +0000
+Message-ID: <390808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390807/commits/434f2a0fd57eeb7c666bc337850311110a0d15f2
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390808
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes QUIC errors in recent cloudflared versions
----
- .../networking/cloudflared/default.nix        | 22 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  6 ++---
- 2 files changed, 17 insertions(+), 11 deletions(-)
+Continuing to cut #390274, now Still
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index a01d1f1399b0..63e74fdae317 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -1,11 +1,11 @@
--{ lib
--, stdenv
--, buildGoModule
--, fetchFromGitHub
--, callPackage
--, gitUpdater
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  callPackage,
-+  gitUpdater,
- }:
--
- buildGoModule rec {
-   pname = "cloudflared";
-   version = "2025.2.1";
-@@ -82,7 +82,13 @@ buildGoModule rec {
-     changelog = "https://github.com/cloudflare/cloudflared/releases/tag/${version}";
-     license = licenses.asl20;
-     platforms = platforms.unix ++ platforms.windows;
--    maintainers = with maintainers; [ bbigras enorris thoughtpolice piperswe qjoly ];
-+    maintainers = with maintainers; [
-+      bbigras
-+      enorris
-+      thoughtpolice
-+      piperswe
-+      qjoly
-+    ];
-     mainProgram = "cloudflared";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ea15c45003e..6e7806f9e813 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2080,12 +2080,12 @@ with pkgs;
-     buildGoModule = buildGoModule.override {
-       go = buildPackages.go_1_22.overrideAttrs {
-         pname = "cloudflare-go";
--        version = "1.22.2-devel-cf";
-+        version = "1.22.5-devel-cf";
-         src = fetchFromGitHub {
-           owner = "cloudflare";
-           repo = "go";
--          rev = "ec0a014545f180b0c74dfd687698657a9e86e310";
--          sha256 = "sha256-oQQ9Jyh8TphZSCaHqaugTL7v0aeZjyOdVACz86I2KvU=";
-+          rev = "af19da5605ca11f85776ef7af3384a02a315a52b";
-+          hash = "sha256-6VT9CxlHkja+mdO1DeFoOTq7gjb3T5jcf2uf9TB/CkU=";
-         };
-       };
-     };
+In particular, CVE-2025-1080 fixes
+
+Will probably keep support for debug logging but switch it off for all variants before merging.
+
+Inclined to self-merge once it builds.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390808
+base-commit: a4b9e3c0d3dbd52f917352eaee833cf7f89737a2

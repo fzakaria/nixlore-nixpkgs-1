@@ -1,12 +1,12 @@
 From: "addict3d" <addict3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradle: add toolchain paths to gradle.properties
-Date: Mon, 17 Mar 2025 15:21:39 +0000
-Message-ID: <366929.rc1999001819@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 16:01:39 +0000
+Message-ID: <366929.rc1999096498@nixpkgs.nixlore.dev>
 In-Reply-To: <366929.rc1947499292@nixpkgs.nixlore.dev>
 References: <366929@nixpkgs.nixlore.dev> <366929.rc1947499292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366929#discussion_r1999001819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366929#discussion_r1999096498
 X-GitHub-Login: addict3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >              varNames = lib.imap0 (i: x: prefix i) javaToolchains;
 >              property = " -Porg.gradle.java.installations.fromEnv='${concatStringsSep "," varNames}'";
 
-The encoding as `JAVA_TOOLCHAIN_NIX_` does not seem to be documented as a user-facing aspect of the gradle wrapper.
-
-We still want to set `JAVA_HOME` in the wrapper, right?
+I've removed the toolchain environment vars

@@ -1,17 +1,15 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
-Date: Mon, 17 Mar 2025 02:28:33 +0000
-Message-ID: <390310.c2727869065@nixpkgs.nixlore.dev>
-In-Reply-To: <390310@nixpkgs.nixlore.dev>
-References: <390310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tests/lua-5: fix checkPropogatedBuildInputs test; cleanup naming; cleanup lint messages
+Date: Mon, 17 Mar 2025 02:42:09 +0000
+Message-ID: <390140.merged.1742179329@nixpkgs.nixlore.dev>
+In-Reply-To: <390140@nixpkgs.nixlore.dev>
+References: <390140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310#issuecomment-2727869065
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390140
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems to build on both aarch64-linux and x86_64-linux. Set the platforms as marcin requested, and maybe wait for someone with a darwin machine to build this. Other than that, this seems about ready.
-
-I tested build on aarch64-darwin, it works well.
+Merged into master as da8f90bae0980c05f3159d6f0bfcdabc83d17efc.

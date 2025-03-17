@@ -1,47 +1,75 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pnpm_{8,9,10}: add updateScript; pnpm_10: 10.6.3 -> 10.6.5
-Date: Mon, 17 Mar 2025 14:23:01 +0000
-Message-ID: <390687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pnpm_{8,9,10}: add updateScript
+Date: Mon, 17 Mar 2025 14:23:02 +0000
+Message-ID: <390687.patch.69151f761be3@nixpkgs.nixlore.dev>
+In-Reply-To: <390687@nixpkgs.nixlore.dev>
+References: <390687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687/commits/69151f761be398850b32d31cc2449d9f4c6d5480
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pnpm/pnpm/releases/tag/v10.6.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/development/tools/pnpm/generic.nix | 27 ++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390687
-base-commit: bb3980abc0e39900c8d8e9e5f3a13ceaf859ef0c
+diff --git a/pkgs/development/tools/pnpm/generic.nix b/pkgs/development/tools/pnpm/generic.nix
+index 0eb8467a4274..d1048a25da42 100644
+--- a/pkgs/development/tools/pnpm/generic.nix
++++ b/pkgs/development/tools/pnpm/generic.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenvNoCC,
++  writeScript,
+   callPackages,
+   fetchurl,
+   installShellFiles,
+@@ -10,7 +11,9 @@
+   version,
+   hash,
+ }:
+-
++let
++  majorVersion = lib.versions.major version;
++in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "pnpm";
+   inherit version;
+@@ -71,10 +74,32 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     in
+     {
+       inherit (fetchDepsAttrs) fetchDeps configHook;
++      inherit majorVersion;
+ 
+       tests.version = lib.optionalAttrs withNode (
+         testers.testVersion { package = finalAttrs.finalPackage; }
+       );
++      updateScript = writeScript "pnpm-update-script" ''
++        #!/usr/bin/env nix-shell
++        #!nix-shell -i bash -p curl jq common-updater-scripts
++        set -eou pipefail
++
++        curl_github() {
++            curl -L ''${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "$@"
++        }
++
++        latestTag=$(curl_github https://api.github.com/repos/pnpm/pnpm/releases?per_page=100 | jq -r --arg major "v${majorVersion}" '[.[].tag_name | select(startswith($major))][0]')
++
++        # Exit if there is no tag with this major version
++        if [ "$latestTag" = "null" ]; then
++          echo "No releases starting with v${majorVersion}"
++          exit 0
++        fi
++
++        latestVersion="''${latestTag#v}"
++
++        update-source-version pnpm_${majorVersion} "$latestVersion" --file=./pkgs/development/tools/pnpm/default.nix
++      '';
+     };
+ 
+   meta = {

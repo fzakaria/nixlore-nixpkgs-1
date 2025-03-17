@@ -1,19 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manta: drop
-Date: Mon, 17 Mar 2025 21:05:33 +0000
-Message-ID: <390757.r2692084847@nixpkgs.nixlore.dev>
-In-Reply-To: <390757@nixpkgs.nixlore.dev>
-References: <390757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-stakeholder: init at 2025-03-17
+Date: Mon, 17 Mar 2025 21:06:32 +0000
+Message-ID: <390752.c2730929322@nixpkgs.nixlore.dev>
+In-Reply-To: <390752@nixpkgs.nixlore.dev>
+References: <390752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390757#pullrequestreview-2692084847
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390752#issuecomment-2730929322
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/actions/runs/13909718044/job/38921126586?pr=390752#step:6:605
 
-doing a package clean-up round?
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Need to add myself as a maintainer...

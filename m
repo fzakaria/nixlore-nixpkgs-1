@@ -1,57 +1,336 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ociTools: rework OCI image building
-Date: Mon, 17 Mar 2025 10:13:16 +0000
-Message-ID: <390624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ociTools: move to `oci` directory
+Date: Mon, 17 Mar 2025 10:13:17 +0000
+Message-ID: <390624.patch.c01d2fa61e47@nixpkgs.nixlore.dev>
+In-Reply-To: <390624@nixpkgs.nixlore.dev>
+References: <390624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624/commits/c01d2fa61e47231446bdf58a9231938e6fc4e12c
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OCI support in nixpkgs has been lacking, with only the long-obsolete [v1 runtime specification](https://opencontainers.org/release-notices/v1-0-0/), dated 2017, being supported.
-
-This PR changes the OCI interface in nixpkgs completely, introducing 100%-`pkgs.dockerTools`-compatible `buildImage` and `buildLayeredImage` functions to build OCI directories or tarballs by transforming Docker images via `skopeo` into OCI images that conform to the [v1.2 runtime specification](https://opencontainers.org/posts/blog/2024-02-18-oci-runtime-spec-v1-2/).
-
-It might not be the most efficient implementation (see commit descriptions for further rationale behind this), but the sheer complexity of `dockerTools` has lead me to believe that this is the best solution to get some kind of OCI image building support into nixpkgs in the short to mid term, and it removes the ugly footguns and incompatibilities of `ociTools.buildContainer` (the symptoms of which can be seen in the linked issues) in favor of a more coherent interface.
-
-Closes #290879
-Closes #290881
-Closes #290882
-Closes #293849
-Closes #316652
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This aligns `ociTools` with `dockerTools` (and all other
+language-specific build support tools) in the nixpkgs tree by moving it
+from the `oci-tools` subdirectory to an `oci` subdirectory.
 ---
+ pkgs/build-support/oci-tools/default.nix | 143 -----------------------
+ pkgs/build-support/oci/default.nix       | 143 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |   2 +-
+ 3 files changed, 144 insertions(+), 144 deletions(-)
+ delete mode 100644 pkgs/build-support/oci-tools/default.nix
+ create mode 100644 pkgs/build-support/oci/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390624
-base-commit: 61f4f2abd289d6e47f357b04e95273c1f86af04a
+diff --git a/pkgs/build-support/oci-tools/default.nix b/pkgs/build-support/oci-tools/default.nix
+deleted file mode 100644
+index a9b67878d791..000000000000
+--- a/pkgs/build-support/oci-tools/default.nix
++++ /dev/null
+@@ -1,143 +0,0 @@
+-{
+-  lib,
+-  writeText,
+-  runCommand,
+-  writeClosure,
+-}:
+-
+-{
+-  buildContainer =
+-    {
+-      args,
+-      mounts ? { },
+-      os ? "linux",
+-      arch ? "x86_64",
+-      readonly ? false,
+-    }:
+-    let
+-      sysMounts = {
+-        "/proc" = {
+-          type = "proc";
+-          source = "proc";
+-        };
+-        "/dev" = {
+-          type = "tmpfs";
+-          source = "tmpfs";
+-          options = [
+-            "nosuid"
+-            "strictatime"
+-            "mode=755"
+-            "size=65536k"
+-          ];
+-        };
+-        "/dev/pts" = {
+-          type = "devpts";
+-          source = "devpts";
+-          options = [
+-            "nosuid"
+-            "noexec"
+-            "newinstance"
+-            "ptmxmode=0666"
+-            "mode=755"
+-            "gid=5"
+-          ];
+-        };
+-        "/dev/shm" = {
+-          type = "tmpfs";
+-          source = "shm";
+-          options = [
+-            "nosuid"
+-            "noexec"
+-            "nodev"
+-            "mode=1777"
+-            "size=65536k"
+-          ];
+-        };
+-        "/dev/mqueue" = {
+-          type = "mqueue";
+-          source = "mqueue";
+-          options = [
+-            "nosuid"
+-            "noexec"
+-            "nodev"
+-          ];
+-        };
+-        "/sys" = {
+-          type = "sysfs";
+-          source = "sysfs";
+-          options = [
+-            "nosuid"
+-            "noexec"
+-            "nodev"
+-            "ro"
+-          ];
+-        };
+-        "/sys/fs/cgroup" = {
+-          type = "cgroup";
+-          source = "cgroup";
+-          options = [
+-            "nosuid"
+-            "noexec"
+-            "nodev"
+-            "relatime"
+-            "ro"
+-          ];
+-        };
+-      };
+-      config = writeText "config.json" (
+-        builtins.toJSON {
+-          ociVersion = "1.0.0";
+-          platform = {
+-            inherit os arch;
+-          };
+-
+-          linux = {
+-            namespaces = map (type: { inherit type; }) [
+-              "pid"
+-              "network"
+-              "mount"
+-              "ipc"
+-              "uts"
+-            ];
+-          };
+-
+-          root = {
+-            path = "rootfs";
+-            inherit readonly;
+-          };
+-
+-          process = {
+-            inherit args;
+-            user = {
+-              uid = 0;
+-              gid = 0;
+-            };
+-            cwd = "/";
+-          };
+-
+-          mounts = lib.mapAttrsToList (
+-            destination:
+-            {
+-              type,
+-              source,
+-              options ? null,
+-            }:
+-            {
+-              inherit
+-                destination
+-                type
+-                source
+-                options
+-                ;
+-            }
+-          ) sysMounts;
+-        }
+-      );
+-    in
+-    runCommand "join" { } ''
+-      set -o pipefail
+-      mkdir -p $out/rootfs/{dev,proc,sys}
+-      cp ${config} $out/config.json
+-      xargs tar c < ${writeClosure args} | tar -xC $out/rootfs/
+-    '';
+-}
+diff --git a/pkgs/build-support/oci/default.nix b/pkgs/build-support/oci/default.nix
+new file mode 100644
+index 000000000000..a9b67878d791
+--- /dev/null
++++ b/pkgs/build-support/oci/default.nix
+@@ -0,0 +1,143 @@
++{
++  lib,
++  writeText,
++  runCommand,
++  writeClosure,
++}:
++
++{
++  buildContainer =
++    {
++      args,
++      mounts ? { },
++      os ? "linux",
++      arch ? "x86_64",
++      readonly ? false,
++    }:
++    let
++      sysMounts = {
++        "/proc" = {
++          type = "proc";
++          source = "proc";
++        };
++        "/dev" = {
++          type = "tmpfs";
++          source = "tmpfs";
++          options = [
++            "nosuid"
++            "strictatime"
++            "mode=755"
++            "size=65536k"
++          ];
++        };
++        "/dev/pts" = {
++          type = "devpts";
++          source = "devpts";
++          options = [
++            "nosuid"
++            "noexec"
++            "newinstance"
++            "ptmxmode=0666"
++            "mode=755"
++            "gid=5"
++          ];
++        };
++        "/dev/shm" = {
++          type = "tmpfs";
++          source = "shm";
++          options = [
++            "nosuid"
++            "noexec"
++            "nodev"
++            "mode=1777"
++            "size=65536k"
++          ];
++        };
++        "/dev/mqueue" = {
++          type = "mqueue";
++          source = "mqueue";
++          options = [
++            "nosuid"
++            "noexec"
++            "nodev"
++          ];
++        };
++        "/sys" = {
++          type = "sysfs";
++          source = "sysfs";
++          options = [
++            "nosuid"
++            "noexec"
++            "nodev"
++            "ro"
++          ];
++        };
++        "/sys/fs/cgroup" = {
++          type = "cgroup";
++          source = "cgroup";
++          options = [
++            "nosuid"
++            "noexec"
++            "nodev"
++            "relatime"
++            "ro"
++          ];
++        };
++      };
++      config = writeText "config.json" (
++        builtins.toJSON {
++          ociVersion = "1.0.0";
++          platform = {
++            inherit os arch;
++          };
++
++          linux = {
++            namespaces = map (type: { inherit type; }) [
++              "pid"
++              "network"
++              "mount"
++              "ipc"
++              "uts"
++            ];
++          };
++
++          root = {
++            path = "rootfs";
++            inherit readonly;
++          };
++
++          process = {
++            inherit args;
++            user = {
++              uid = 0;
++              gid = 0;
++            };
++            cwd = "/";
++          };
++
++          mounts = lib.mapAttrsToList (
++            destination:
++            {
++              type,
++              source,
++              options ? null,
++            }:
++            {
++              inherit
++                destination
++                type
++                source
++                options
++                ;
++            }
++          ) sysMounts;
++        }
++      );
++    in
++    runCommand "join" { } ''
++      set -o pipefail
++      mkdir -p $out/rootfs/{dev,proc,sys}
++      cp ${config} $out/config.json
++      xargs tar c < ${writeClosure args} | tar -xC $out/rootfs/
++    '';
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b166db126cb..9c192b081e2a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -771,7 +771,7 @@ with pkgs;
+ 
+   nix-gitignore = callPackage ../build-support/nix-gitignore { };
+ 
+-  ociTools = callPackage ../build-support/oci-tools { };
++  ociTools = callPackage ../build-support/oci { };
+ 
+   inherit (callPackages ../build-support/setup-hooks/patch-rc-path-hooks { })
+     patchRcPathBash

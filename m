@@ -1,26 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlTestHook: shutdown on failure
-Date: Sun, 16 Mar 2025 23:38:52 +0000
-Message-ID: <389938.rc1997768580@nixpkgs.nixlore.dev>
-In-Reply-To: <389938.patch.065fefd97565@nixpkgs.nixlore.dev>
-References: <389938@nixpkgs.nixlore.dev> <389938.patch.065fefd97565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.46.0 -> 0.47.4
+Date: Mon, 17 Mar 2025 01:43:05 +0000
+Message-ID: <389877.r2688947228@nixpkgs.nixlore.dev>
+In-Reply-To: <389877@nixpkgs.nixlore.dev>
+References: <389877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389938#discussion_r1997768580
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389877#pullrequestreview-2688947228
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh b/pkgs/by-name/po/postgresqlTestHook/postgresql-test-hook.sh
-> @@ -1,8 +1,9 @@
-> -preCheckHooks+=('postgresqlStart')
-> -postCheckHooks+=('postgresqlStop')
-> +preCheckHooks+=(postgresqlStart)
-> +postCheckHooks+=(postgresqlStop)
->  
->  
->  postgresqlStart() {
-> +  PATH="@postgresqlDev@/bin:@postgresql@/bin:$PATH"
+Approved.
 
-Using `propagatedBuildInputs` from the setup hook should also work in principle, shouldn't it? This would alleviate the burden of reimplementing existing logic here.
+Reviewed-by: nokazn <nokazn@users.noreply.github.com>

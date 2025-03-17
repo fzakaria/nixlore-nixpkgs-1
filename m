@@ -1,47 +1,98 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yay: init at 12.4.2
-Date: Mon, 17 Mar 2025 14:30:45 +0000
-Message-ID: <390689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yay: init at 12.4.2
+Date: Mon, 17 Mar 2025 14:30:46 +0000
+Message-ID: <390689.patch.56d31751e3b8@nixpkgs.nixlore.dev>
+In-Reply-To: <390689@nixpkgs.nixlore.dev>
+References: <390689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390689/commits/56d31751e3b83368db571f75351b52e46288150a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yet another Yogurt - An AUR Helper written in Go. https://github.com/Jguer/yay
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yay/package.nix | 73 +++++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yay/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390689
-base-commit: c5ae2c1f10e24f6fce1e8cc9172e8bd5992128b4
+diff --git a/pkgs/by-name/ya/yay/package.nix b/pkgs/by-name/ya/yay/package.nix
+new file mode 100644
+index 000000000000..27e454f6bc6d
+--- /dev/null
++++ b/pkgs/by-name/ya/yay/package.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  pacman,
++  libarchive,
++  installShellFiles,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "yay";
++  version = "12.4.2";
++
++  src = fetchFromGitHub {
++    owner = "Jguer";
++    repo = "yay";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-QLkqpeHVdR9dxhSGl2wQ7WL1mX6JJm3z6pLeI37z3oM=";
++  };
++
++  vendorHash = "sha256-BKxhRa2y/liBDtMLg0Rlf/ysjQOgIaFjXbPWYBw53Po=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = [
++    pacman
++    libarchive
++  ];
++
++  env.CGO_ENABLED = 1;
++
++  checkFlags =
++    let
++      skippedTests = [
++        # need fhs
++        "TestAlpmExecutor"
++        "TestBuildRuntime"
++        "TestPacmanConf"
++        # need su/sudo/doas
++        "TestNewConfig"
++        "TestNewConfigAURDEST"
++        "TestNewConfigAURDESTTildeExpansion"
++        "TestConfiguration_setPrivilegeElevator"
++        "TestConfiguration_setPrivilegeElevator_su"
++        "TestConfiguration_setPrivilegeElevator_no_path"
++        "TestConfiguration_setPrivilegeElevator_doas"
++        "TestConfiguration_setPrivilegeElevator_pacman_auth_doas"
++        "TestConfiguration_setPrivilegeElevator_custom_script"
++        "TestConfiguration_setPrivilegeElevator_pacman_auth_sudo"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++
++  postInstall =
++    ''
++      installManPage doc/yay.8
++    ''
++    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --name yay.bash --bash completions/bash
++      installShellCompletion --name yay.fish --fish completions/fish
++      installShellCompletion --name _yay --zsh completions/zsh
++    '';
++
++  meta = {
++    description = "AUR Helper written in Go";
++    homepage = "https://github.com/Jguer/yay";
++    mainProgram = "yay";
++    platforms = lib.platforms.linux;
++    license = with lib.licenses; [ gpl3Plus ];
++    maintainers = with lib.maintainers; [ emaryn ];
++  };
++})

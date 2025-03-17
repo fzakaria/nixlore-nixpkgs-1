@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ayatana-indicator-power: 24.5.1 -> 24.5.2
-Date: Mon, 17 Mar 2025 11:57:34 +0000
-Message-ID: <390651.patch.402a8fcc3c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <390651@nixpkgs.nixlore.dev>
-References: <390651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tlsrouter: init
+Date: Mon, 17 Mar 2025 11:58:46 +0000
+Message-ID: <390619.c2729221160@nixpkgs.nixlore.dev>
+In-Reply-To: <390619@nixpkgs.nixlore.dev>
+References: <390619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390651/commits/402a8fcc3c7e4cacfced86771e48f52fc76d7f83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390619#issuecomment-2729221160
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ay/ayatana-indicator-power/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```nix
+{
+  buildGoModule,
+  fetchFromGitHub,
+  lib,
+  nix-update-script,
+}:
 
-diff --git a/pkgs/by-name/ay/ayatana-indicator-power/package.nix b/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-index 1b9b16d5bc3b..00385980367d 100644
---- a/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-+++ b/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ayatana-indicator-power";
--  version = "24.5.1";
-+  version = "24.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "AyatanaIndicators";
-     repo = "ayatana-indicator-power";
-     tag = finalAttrs.version;
--    hash = "sha256-M7BzyQRPKyXMEY0FTMBXsCemC3+w8upjTHApWkRf71I=";
-+    hash = "sha256-A9Kbs+qH01rkuLt8GINdPI2vCu0bCO+/g4kZhDj8GsY=";
-   };
- 
-   postPatch = ''
+buildGoModule {
+  pname = "tlsrouter";
+  version = "0-unstable-2025-02-22";
+
+  src = fetchFromGitHub {
+    owner = "inetaf";
+    repo = "tcpproxy";
+    rev = "c4b9df066048ad2ab5c32235362fa94444a24ebe";
+    hash = "sha256-N/kdZ1esDnEaboDLU/WjXftA0a2PcOFnxDfojSYXyNQ=";
+  };
+
+  vendorHash = "sha256-AFgBQsufrJhfMnbSAOyfgSK6StMix0zKvsRJJx4jmtY=";
+
+  subPackages = [ "cmd/tlsrouter" ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+
+  meta = {
+    description = "TLS proxy that routes connections to backends based on the TLS SNI";
+    homepage = "https://github.com/inetaf/tcpproxy";
+    license = lib.licenses.asl20;
+    mainProgram = "tlsrouter";
+    maintainers = with lib.maintainers; [ xsteadfastx ];
+    platforms = lib.platforms.unix;
+  };
+}
+```

@@ -1,13 +1,13 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/firezone: init module and packages
-Date: Mon, 17 Mar 2025 19:10:50 +0000
-Message-ID: <374647.rc1999452237@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 19:15:58 +0000
+Message-ID: <374647.rc1999459058@nixpkgs.nixlore.dev>
 In-Reply-To: <374647.rc1999065204@nixpkgs.nixlore.dev>
 References: <374647@nixpkgs.nixlore.dev> <374647.rc1999065204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1999452237
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374647#discussion_r1999459058
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    mixReleaseName = "api";
 > +  };
 
-I tried to achieve this in by-name only, but wasn't sure how I can force hydra to build all three of these without adding them to all-packages. What would I have to do to achieve that? I previously tried to import `../firezone-server/generic.nix` in `firezone-server-api/package.nix` and the others, but apparently this is not something one should do (according to the CI)
+Yeah, you can't import across by-name directories by the rules. Adding a package file as indicated in my example should be sufficient to create another top-level attribute for building, at least that's my understanding.

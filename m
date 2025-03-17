@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheAwesome98-Real" <TheAwesome98-Real@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ibm: 1.76.0 -> 1.76.1
-Date: Mon, 17 Mar 2025 20:27:46 +0000
-Message-ID: <390753.patch.b7a126f742a8@nixpkgs.nixlore.dev>
-In-Reply-To: <390753@nixpkgs.nixlore.dev>
-References: <390753@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gimp_2.10.38_=E2=86=92_3.0?=
+Date: Mon, 17 Mar 2025 20:29:50 +0000
+Message-ID: <390754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390753/commits/b7a126f742a8fa4e2f1dc5a9bdfaeea82d1269ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390754
+X-GitHub-Login: TheAwesome98-Real
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2decc3af75d5..6a3121e2cf09 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -642,11 +642,11 @@
-     "vendorHash": null
-   },
-   "ibm": {
--    "hash": "sha256-VMiTOItbL8GV3gUlUu68WCzWgGLTh6Lk6S/fUkuMI68=",
-+    "hash": "sha256-enisQ1DOrA4HBi0Sr+6ZNIKnbUoH3LCXBN11J03hPhc=",
-     "homepage": "https://registry.terraform.io/providers/IBM-Cloud/ibm",
-     "owner": "IBM-Cloud",
-     "repo": "terraform-provider-ibm",
--    "rev": "v1.76.0",
-+    "rev": "v1.76.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-YUCyq1GiFnXSmx9VvhYc3MGnrMXdnOuAVx9BKp1R2N8="
-   },
+- Stable (24.11)
+
+### Package name
+
+gimp
+
+### Upstream version
+
+3.0
+
+### Nixpkgs version
+
+2.10.38
+
+### Changelog
+
+https://www.gimp.org/release-notes/gimp-3.0.html
+
+### Notify maintainers
+
+@jtojnar
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).[/+]
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390754

@@ -1,47 +1,168 @@
-From: "Ciflire" <Ciflire@users.noreply.github.com>
+From: =?utf-8?q?VESSE_L=C3=A9o?= <leovesse@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fancy-cat: init at 0.4.0
-Date: Mon, 17 Mar 2025 20:46:11 +0000
-Message-ID: <390759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fancy-cat: init at 0.4.0
+Date: Mon, 17 Mar 2025 20:46:12 +0000
+Message-ID: <390759.patch.6f025b12a29b@nixpkgs.nixlore.dev>
+In-Reply-To: <390759@nixpkgs.nixlore.dev>
+References: <390759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390759/commits/6f025b12a29b5649e2cb59250d88a7e53505ecec
 X-GitHub-Login: Ciflire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added myself as a contributor in #389162 which is not yet merged
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fix: license name tag
 ---
+ pkgs/by-name/fa/fancy-cat/0001-changes.patch | 22 +++++++
+ pkgs/by-name/fa/fancy-cat/build.zig.zon.nix  | 44 ++++++++++++++
+ pkgs/by-name/fa/fancy-cat/package.nix        | 60 ++++++++++++++++++++
+ 3 files changed, 126 insertions(+)
+ create mode 100644 pkgs/by-name/fa/fancy-cat/0001-changes.patch
+ create mode 100644 pkgs/by-name/fa/fancy-cat/build.zig.zon.nix
+ create mode 100644 pkgs/by-name/fa/fancy-cat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390759
-base-commit: e6d927fcfdc83d09abf2a73afefa36728f7eb579
+diff --git a/pkgs/by-name/fa/fancy-cat/0001-changes.patch b/pkgs/by-name/fa/fancy-cat/0001-changes.patch
+new file mode 100644
+index 000000000000..87bfc8e149d7
+--- /dev/null
++++ b/pkgs/by-name/fa/fancy-cat/0001-changes.patch
+@@ -0,0 +1,22 @@
++diff --git a/build.zig b/build.zig
++index 5a16b8a..3c36c20 100755
++--- a/build.zig
+++++ b/build.zig
++@@ -5,7 +5,7 @@ fn addMupdfStatic(exe: *std.Build.Step.Compile, b: *std.Build, prefix: []const u
++     exe.addLibraryPath(.{ .cwd_relative = b.fmt("{s}/lib", .{prefix}) });
++ 
++     exe.addObjectFile(.{ .cwd_relative = b.fmt("{s}/lib/libmupdf.a", .{prefix}) });
++-    exe.addObjectFile(.{ .cwd_relative = b.fmt("{s}/lib/libmupdf-third.a", .{prefix}) });
+++    exe.addObjectFile(.{ .cwd_relative = b.fmt("{s}/lib/libmupdf.a", .{prefix}) });
++ 
++     exe.linkLibC();
++ }
++@@ -22,7 +22,7 @@ fn addMupdfDynamic(exe: *std.Build.Step.Compile, target: std.Target) void {
++         exe.addLibraryPath(.{ .cwd_relative = "/home/linuxbrew/.linuxbrew/lib" });
++ 
++         const linux_libs = [_][]const u8{
++-            "mupdf-third", "harfbuzz",
+++            "mupdf", "harfbuzz",
++             "freetype",    "jbig2dec",
++             "jpeg",        "openjp2",
++             "gumbo",       "mujs",
+diff --git a/pkgs/by-name/fa/fancy-cat/build.zig.zon.nix b/pkgs/by-name/fa/fancy-cat/build.zig.zon.nix
+new file mode 100644
+index 000000000000..0a1c36bb8b96
+--- /dev/null
++++ b/pkgs/by-name/fa/fancy-cat/build.zig.zon.nix
+@@ -0,0 +1,44 @@
++# generated by zon2nix (https://github.com/nix-community/zon2nix)
++
++{
++  linkFarm,
++  fetchzip,
++}:
++
++linkFarm "zig-packages" [
++  {
++    name = "fastb64z-1.0.0-AAAAAPufAAC1oOmqjUybDgnEHsOlgJKIjnUWwFy3i3TJ";
++    path = fetchzip {
++      url = "https://github.com/freref/fastb64z/archive/fa3f34a4528609a8778124641b080e90d93c357a.tar.gz";
++      hash = "sha256-yz1XRRsX0Uh7lmPBKSkzDJIxValM5VvbI5avpa530nE=";
++    };
++  }
++  {
++    name = "fzwatch-0.1.0-AAAAAFwxAACmGB7IN0835JkUIEuY_0zDJr_KGkZZQ2SI";
++    path = fetchzip {
++      url = "https://github.com/freref/fzwatch/archive/6d5b49ed5a8ee3ed08f0e80b8f340cc3c8c8ac6e.tar.gz";
++      hash = "sha256-rBbCdwTaq0DVBiUMzq2q72jgtaTIdjqivMI8dq+BaPM=";
++    };
++  }
++  {
++    name = "vaxis-0.1.0-BWNV_K3yCACrTy3A5cbZElLyICx5a2O2EzPxmgVRcbKJ";
++    path = fetchzip {
++      url = "https://github.com/freref/libvaxis/archive/6a37605dde55898dcca4769dd3eb1e333959c209.tar.gz";
++      hash = "sha256-5DW2V2bVsHtSw7UMGvJ+P0FpXIf5kTNjrq2SMqU6FIk=";
++    };
++  }
++  {
++    name = "zg-0.13.4-AAAAAGiZ7QLz4pvECFa_wG4O4TP4FLABHHbemH2KakWM";
++    path = fetchzip {
++      url = "https://codeberg.org/atman/zg/archive/4a002763419a34d61dcbb1f415821b83b9bf8ddc.tar.gz";
++      hash = "sha256-fo3l6cjkrr/godElTGnQzalBsasN7J73IDIRmw7v1gA=";
++    };
++  }
++  {
++    name = "zigimg-0.1.0-lly-O-NTEABwkjg9_WM4uLQr_TtL-7jp375PsZJyugGN";
++    path = fetchzip {
++      url = "https://github.com/TUSF/zigimg/archive/5102e09be233d372e9e05f4cb2ffbefba30bc1c0.tar.gz";
++      hash = "sha256-0HYK5A8Jlx1WD1hdU07r+m2AXl6UuazFiZd7P3uh/wY=";
++    };
++  }
++]
+diff --git a/pkgs/by-name/fa/fancy-cat/package.nix b/pkgs/by-name/fa/fancy-cat/package.nix
+new file mode 100644
+index 000000000000..8757b21d0e9b
+--- /dev/null
++++ b/pkgs/by-name/fa/fancy-cat/package.nix
+@@ -0,0 +1,60 @@
++{
++  callPackage,
++  fetchFromGitHub,
++  freetype,
++  gumbo,
++  harfbuzz,
++  jbig2dec,
++  lib,
++  libjpeg,
++  libz,
++  mujs,
++  mupdf,
++  openjpeg,
++  stdenv,
++  zig,
++}:
++stdenv.mkDerivation rec {
++  pname = "fancy-cat";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "freref";
++    repo = "fancy-cat";
++    tag = "v${version}";
++    hash = "sha256-ziHtPfK9GOxKF800kk+kh12Fwh91xbjDYx9wv2pLZWI=";
++  };
++
++  patches = [ ./0001-changes.patch ];
++
++  nativeBuildInputs = [
++    zig.hook
++  ];
++
++  zigBuildFlags = [ "--release=fast" ];
++
++  buildInputs = [
++    mupdf
++    harfbuzz
++    freetype
++    jbig2dec
++    libjpeg
++    openjpeg
++    gumbo
++    mujs
++    libz
++  ];
++
++  postPatch = ''
++    ln -s ${callPackage ./build.zig.zon.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
++  '';
++
++  meta = {
++    description = "PDF viewer for terminals using the Kitty image protocol";
++    homepage = "https://github.com/freref/fancy-cat";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ ciflire ];
++    mainProgram = "fancy-cat";
++    inherit (zig.meta) platforms;
++  };
++}

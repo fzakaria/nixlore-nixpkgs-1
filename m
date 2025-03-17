@@ -1,68 +1,59 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] linux: disable Rust support by default for clang
-Date: Mon, 17 Mar 2025 10:34:53 +0000
-Message-ID: <390631.patch.4748ced4ec9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] linux: avoid warnings by the clang wrapper
+Date: Mon, 17 Mar 2025 10:34:54 +0000
+Message-ID: <390631.patch.fbc5923fb30c@nixpkgs.nixlore.dev>
 In-Reply-To: <390631@nixpkgs.nixlore.dev>
 References: <390631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390631/commits/4748ced4ec9ced8ab4df05a4aa7908084b08ef27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390631/commits/fbc5923fb30c7e1957a729f19f22968083fb473f
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cargo is currently broken for cross-compilation setups like pkgsLLVM.
-There is also some sadness with the bindgen wrapper that isn't solved
-yet:
+We get lots of these from the clang-wrapper:
 
->   BINDGEN rust/bindings/bindings_generated.rs
-> Unable to generate bindings: clang diagnosed error: error: argument unused during compilation: '-nostdlibinc' [-Wunused-command-line-argument]
->
-> make[3]: *** [../rust/Makefile:311: rust/bindings/bindings_generated.rs] Error 1
-> make[3]: *** Deleting file 'rust/bindings/bindings_generated.rs'
-> make[2]: *** [/build/linux-6.13.7/Makefile:1274: prepare] Error 2
-> make[1]: *** [/build/linux-6.13.7/Makefile:251: __sub-make] Error 2
-> make[1]: Leaving directory '/build/linux-6.13.7/build'
-> make: *** [Makefile:251: __sub-make] Error 2
+  Warning: supplying the --target argument to a nix-wrapped compiler
+  may not work correctly - cc-wrapper is currently not designed with
+  multi-target compilers in mind. You may want to use an un-wrapped
+  compiler instead.
 
-Opt-out of Rust support for now to be able to build the Linux kernel
-with clang at all.
+Let's follow its advice.
 ---
- pkgs/development/compilers/rust/cargo.nix | 4 ++++
- pkgs/os-specific/linux/kernel/generic.nix | 7 ++++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/generic.nix       | 6 +++++-
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 +++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 4461d87f0853..ab3230f81d91 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -75,6 +75,10 @@ rustPlatform.buildRustPackage.override {
-     license = [ licenses.mit licenses.asl20 ];
-     platforms = platforms.unix;
-     # https://github.com/alexcrichton/nghttp2-rs/issues/2
-+    #
-+    # If you fix this, please also re-enable Rust in the Linux kernel
-+    # or ping @blitz. Look for cargo here:
-+    # pkgs/os-specific/linux/kernel/generic.nix
-     broken = stdenv.hostPlatform.isx86 && stdenv.buildPlatform != stdenv.hostPlatform;
-   };
- }
 diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index cd879958316b..5e894570c98a 100644
+index 5e894570c98a..77bebfa4a9e9 100644
 --- a/pkgs/os-specific/linux/kernel/generic.nix
 +++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -109,7 +109,12 @@ let
+@@ -179,7 +179,11 @@ let
+       export HOSTLD=${buildPackages.stdenv.cc.bintools}/bin/${buildPackages.stdenv.cc.targetPrefix}ld
  
-   commonStructuredConfig = import ./common-config.nix {
-     inherit lib stdenv version;
--    rustAvailable = lib.meta.availableOn stdenv.hostPlatform rustc;
-+    rustAvailable = lib.meta.availableOn stdenv.hostPlatform rustc
-+      # Cargo is broken for cross-compilation. See here for context:
-+      # pkgs/development/compilers/rust/cargo.nix
-+      && !(stdenv.hostPlatform.isx86 && stdenv.buildPlatform != stdenv.hostPlatform)
-+      # Bindgen and clang don't get along right now.
-+      && !stdenv.cc.isClang;
- 
-     features = kernelFeatures; # Ensure we know of all extra patches, etc.
-   };
+       # Absolute paths for tools avoid any PATH-clobbering issues.
+-      export CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc
++      #
++      # We use the unwrapped clang, because the clang-wrapper doesn't like -target.
++      export CC=${if stdenv.cc.isClang
++                  then "${stdenv.cc.cc}/bin/clang"
++                  else "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"}
+       export LD=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ld
+       export AR=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}ar
+       export NM=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}nm
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 804b2893d6f1..0b590ad798dd 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -439,7 +439,9 @@ let
+   # Absolute paths for compilers avoid any PATH-clobbering issues.
+   commonMakeFlags = [
+     "O=$(buildRoot)"
+-    "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
++    "CC=${if stdenv.cc.isClang
++                  then "${stdenv.cc.cc}/bin/clang"
++                  else "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"}"
+     "LD=${if stdenv.isx86_64 && stdenv.cc.bintools.isLLVM
+           then
+             # The wrapper for ld.lld breaks linking the kernel. We use the unwrapped linker as workaround. See:

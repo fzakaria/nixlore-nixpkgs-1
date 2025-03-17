@@ -1,27 +1,36 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: init at 1.0.0
-Date: Mon, 17 Mar 2025 00:49:53 +0000
-Message-ID: <389030.rc1997797914@nixpkgs.nixlore.dev>
-In-Reply-To: <389030.rc1997733312@nixpkgs.nixlore.dev>
-References: <389030@nixpkgs.nixlore.dev> <389030.rc1997733312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] homebox: 0.17.0 -> 0.18.0; nixos/homebox: update defaults
+Date: Mon, 17 Mar 2025 01:00:00 +0000
+Message-ID: <388655.r2688913960@nixpkgs.nixlore.dev>
+In-Reply-To: <388655@nixpkgs.nixlore.dev>
+References: <388655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389030#discussion_r1997797914
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388655#pullrequestreview-2688913960
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgram = "${placeholder "out"}/bin/spacetime";
-> +  versionCheckProgramArg = "--version";
-> +
-> +  postInstall = ''
-> +    mv $out/bin/spacetimedb-cli $out/bin/spacetime
+Approved.
 
-After some further testing, I feel like we can just avoid packaging spacetimedb-update and just use the current version of spacetimedb-cli directly. This way we avoid having to manage versions through spacetimedb-update and just use the installed version.
+I see that output includes a `migrations` binary. Shouldn't that be included in nixos module?
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388655`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 1 package built:
+
+- homebox
+
+Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>

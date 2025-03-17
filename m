@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
-Date: Mon, 17 Mar 2025 22:36:36 +0000
-Message-ID: <390624.rc1999773588@nixpkgs.nixlore.dev>
-In-Reply-To: <390624.patch.69308a87138a@nixpkgs.nixlore.dev>
-References: <390624@nixpkgs.nixlore.dev> <390624.patch.69308a87138a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amazon-q-cli: init at 1.7.2
+Date: Mon, 17 Mar 2025 22:36:48 +0000
+Message-ID: <390746.rc1999773790@nixpkgs.nixlore.dev>
+In-Reply-To: <390746@nixpkgs.nixlore.dev>
+References: <390746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#discussion_r1999773588
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390746#discussion_r1999773790
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/oci/default.nix b/pkgs/build-support/oci/default.nix
-> @@ -0,0 +1,81 @@
+> diff --git a/pkgs/by-name/q_/q_cli/package.nix b/pkgs/by-name/q_/q_cli/package.nix
+> @@ -0,0 +1,88 @@
 > [...]
-> +      be the output of a `dockerTools.buildImage` call.
-> +    - `name` (string): The name of the resulting OCI image. If not provided, the name of the
-> +      Docker-style tarball will be used (with the `.tar.gz` suffix removed).
-> +    - `outputFormat` (string): The format of the resulting OCI image. Must be one of:
-> +      - `directory`: The output will be an OCI directory.
-> +      - `tarball`: The output will be a tarball of an OCI directory.
-> +  */
-> +  toOCIImage =
+> +  gtk3,
+> +  webkitgtk_4_1,
+> +  libsoup_3,
+> +  protobuf_26,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "q_cli";
 
-I guess we can use the new stuff here https://github.com/NixOS/nixpkgs/pull/234651 to make this builder be overridable using finalAttrs pattern?
+Maybe this should be `amazon-q-cli` (there is a Q Desktop app which I haven't Nix'd yet so putting `cli` in the package name seems like a good idea)

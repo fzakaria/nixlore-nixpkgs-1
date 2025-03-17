@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcbor: 0.11.0 -> 0.12.0
-Date: Mon, 17 Mar 2025 07:36:08 +0000
-Message-ID: <390593.patch.e05482509412@nixpkgs.nixlore.dev>
-In-Reply-To: <390593@nixpkgs.nixlore.dev>
-References: <390593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octoprint.plugins.bgcode: init at 0.2.0
+Date: Mon, 17 Mar 2025 07:36:22 +0000
+Message-ID: <390591.rc1998103453@nixpkgs.nixlore.dev>
+In-Reply-To: <390591.patch.4c8f16320891@nixpkgs.nixlore.dev>
+References: <390591@nixpkgs.nixlore.dev> <390591.patch.4c8f16320891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390593/commits/e05482509412524036ce8903f83fb765987860f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390591#discussion_r1998103453
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcbor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pybgcode/default.nix b/pkgs/development/python-modules/pybgcode/default.nix
+> @@ -0,0 +1,33 @@
+> +{boost, cmake, heatshrink, libbgcode, buildPythonPackage, zlib, pybind11, py-build-cmake, pytest, git }:
+> +
+> +buildPythonPackage {
+> +  inherit (libbgcode) version src meta buildInputs;
 
-diff --git a/pkgs/by-name/li/libcbor/package.nix b/pkgs/by-name/li/libcbor/package.nix
-index 96481722474c..a5e1585e8489 100644
---- a/pkgs/by-name/li/libcbor/package.nix
-+++ b/pkgs/by-name/li/libcbor/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcbor";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "PJK";
-     repo = "libcbor";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-N1xYkZw/6lX/nX/TE6/pVuEFgSyDiUJ50msK42NrKwI=";
-+    hash = "sha256-13iwjc1vrTgBhWRg4vpLmlrEoxA9DSuXIOz4R9cXXEc=";
-   };
- 
-   outputs = [
+Technically, buildInputs shouldn't be included here, but cmake wants to find them even when using dymamic linking (PyBGCode_LINK_SYSTEM_LIBBGCODE)

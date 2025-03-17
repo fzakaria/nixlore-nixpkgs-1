@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_{8,9,10}: add updateScript; pnpm_10: 10.6.3 -> 10.6.5
+Subject: Re: [PATCH 0/1] llm-gemini: init at 0.15
 Date: Mon, 17 Mar 2025 17:18:20 +0000
-Message-ID: <390687.c2730304214@nixpkgs.nixlore.dev>
-In-Reply-To: <390687@nixpkgs.nixlore.dev>
-References: <390687@nixpkgs.nixlore.dev>
+Message-ID: <390715.c2730304159@nixpkgs.nixlore.dev>
+In-Reply-To: <390715@nixpkgs.nixlore.dev>
+References: <390715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687#issuecomment-2730304214
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390715#issuecomment-2730304159
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,34 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 390687`
+Command: `nixpkgs-review pr 390715`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 4 packages built:
 
-- aonsoku
-- authelia
-- fedistar
-- pnpm (pnpm_10)
-- renovate
-- vencord
-- vencord-web-extension
-- webcord-vencord
-- youtube-music
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
 
-(I started this before you added the update script, hence the lower rebuild number)
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist

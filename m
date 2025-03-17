@@ -1,31 +1,97 @@
 From: "trollmii" <trollmii@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/36] IsoBiscuit - Register package to top-level/all-packages.nix
-Date: Mon, 17 Mar 2025 13:58:05 +0000
-Message-ID: <390678.patch.72eaafc82bf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/36] IsoBiscuit - Register package to top-level/all-packages.nix
+Date: Mon, 17 Mar 2025 13:58:06 +0000
+Message-ID: <390678.patch.60362de6e372@nixpkgs.nixlore.dev>
 In-Reply-To: <390678@nixpkgs.nixlore.dev>
 References: <390678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390678/commits/72eaafc82bf2596ef19ff94c1289deb58a35485a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390678/commits/60362de6e372cdf147a6d703f25c2c6a32a9062c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/is/isobiscuit/default.nix | 32 ++++++++++++++++++++++++++
+ pkgs/by-name/is/isobiscuit/package.nix | 32 --------------------------
+ 2 files changed, 32 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/is/isobiscuit/default.nix
+ delete mode 100644 pkgs/by-name/is/isobiscuit/package.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 718d03b4ba8e..eb570c8384fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -964,7 +964,7 @@ with pkgs;
-   };
- 
-   alice-tools-qt5 = libsForQt5.callPackage ../tools/games/alice-tools { };
--  isobiscuit = callPackage ../tools/virtualization/isobiscuit {
-+  isobiscuit = callPackage ../by-name/is/isobiscuit {
-     buildPythonPackage = python3Packages.buildPythonPackage;
-   };
- 
+diff --git a/pkgs/by-name/is/isobiscuit/default.nix b/pkgs/by-name/is/isobiscuit/default.nix
+new file mode 100644
+index 000000000000..c797bf63002e
+--- /dev/null
++++ b/pkgs/by-name/is/isobiscuit/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  python3Packages,
++  ...
++}:
++
++buildPythonPackage rec {
++  pname = "isobiscuit";
++  version = "0.8.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1mjd2zks63d16hdcpj1dn85p44vx9xd8b4zyalgzbn0nj82223wn";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    requests
++    grpcio
++    grpcio-tools
++    pyyaml
++    colorama
++    poetry-core
++  ];
++
++  meta = with lib; {
++    description = "IsoBiscuit is a tool for virtualization, where processes are running in biscuits.";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ TrollMii ];
++  };
++}
+diff --git a/pkgs/by-name/is/isobiscuit/package.nix b/pkgs/by-name/is/isobiscuit/package.nix
+deleted file mode 100644
+index c797bf63002e..000000000000
+--- a/pkgs/by-name/is/isobiscuit/package.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  python3Packages,
+-  ...
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "isobiscuit";
+-  version = "0.8.1";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1mjd2zks63d16hdcpj1dn85p44vx9xd8b4zyalgzbn0nj82223wn";
+-  };
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    requests
+-    grpcio
+-    grpcio-tools
+-    pyyaml
+-    colorama
+-    poetry-core
+-  ];
+-
+-  meta = with lib; {
+-    description = "IsoBiscuit is a tool for virtualization, where processes are running in biscuits.";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ TrollMii ];
+-  };
+-}

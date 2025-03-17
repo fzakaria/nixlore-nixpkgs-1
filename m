@@ -1,49 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 1.20.4 -> 1.20.5
-Date: Mon, 17 Mar 2025 10:23:18 +0000
-Message-ID: <390629.patch.d931324e3992@nixpkgs.nixlore.dev>
-In-Reply-To: <390629@nixpkgs.nixlore.dev>
-References: <390629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-container-registry: disable flaky test
+Date: Mon, 17 Mar 2025 10:27:18 +0000
+Message-ID: <390626.r2689939668@nixpkgs.nixlore.dev>
+In-Reply-To: <390626@nixpkgs.nixlore.dev>
+References: <390626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390629/commits/d931324e39927ee7eca3fda78b932f23d03c7035
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390626#pullrequestreview-2689939668
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/consul/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
-index 1f44d2542749..89ba5a817b3b 100644
---- a/pkgs/by-name/co/consul/package.nix
-+++ b/pkgs/by-name/co/consul/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.20.4";
-+  version = "1.20.5";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-   # vendored. See
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-pvTHrFrnRSprsbIPenVPVnnmU59OQCZc9DF+8wcWJ3A=";
-+    hash = "sha256-dBx/WHi+qFrOyA0lIjvARcAZ96WvHCjVs94XicSL5L0=";
-   };
- 
-   # This corresponds to paths with package main - normally unneeded but consul
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     "connect/certgen"
-   ];
- 
--  vendorHash = "sha256-hAnIKuFtS6l4nhq8bTcHkvW43FT6K8+0FglRRNfDtPg=";
-+  vendorHash = "sha256-rQDVXMLXI2/D4SNLfs3CT4chDnzhh1aU5xuMMBDMhLI=";
- 
-   doCheck = false;
- 
+I'm currently running `nixpkgs-review` and going to merge this after it passes.
+
+IMO `skippedTests` should be an abstraction provided by `buildGoModule`, but this is totally out of scope here.
+
+Reviewed-by: xanderio <xanderio@users.noreply.github.com>

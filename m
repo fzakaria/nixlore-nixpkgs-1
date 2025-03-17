@@ -1,10 +1,12 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-signal: 0.8.0 -> 0.8.1
-Date: Mon, 17 Mar 2025 14:12:12 +0000
-Message-ID: <390682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-signal: 0.8.0 -> 0.8.1
+Date: Mon, 17 Mar 2025 14:12:13 +0000
+Message-ID: <390682.patch.fb3734856296@nixpkgs.nixlore.dev>
+In-Reply-To: <390682@nixpkgs.nixlore.dev>
+References: <390682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390682/commits/fb373485629648370d820cfe228416f13f522685
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,217 @@ https://github.com/mautrix/signal/releases/tag/v0.8.1
 Also moved mautrix-signal to pkgs/by-name
 
 Signed-off-by: Sumner Evans <me@sumnerevans.com>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libsignal-ffi/package.nix  |  6 +-
+ pkgs/by-name/ma/mautrix-signal/package.nix | 75 ++++++++++++++++++++++
+ pkgs/servers/mautrix-signal/default.nix    | 75 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 -
+ 4 files changed, 78 insertions(+), 80 deletions(-)
+ create mode 100644 pkgs/by-name/ma/mautrix-signal/package.nix
+ delete mode 100644 pkgs/servers/mautrix-signal/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390682
-base-commit: d1983226a05fd11159de5ce947c45223f495ecb1
+diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
+index 441622494ecd..c474a86bfdfe 100644
+--- a/pkgs/by-name/li/libsignal-ffi/package.nix
++++ b/pkgs/by-name/li/libsignal-ffi/package.nix
+@@ -22,14 +22,14 @@ rustPlatform.buildRustPackage rec {
+   pname = "libsignal-ffi";
+   # must match the version used in mautrix-signal
+   # see https://github.com/mautrix/signal/issues/401
+-  version = "0.66.2";
++  version = "0.67.4";
+ 
+   src = fetchFromGitHub {
+     fetchSubmodules = true;
+     owner = "signalapp";
+     repo = "libsignal";
+     tag = "v${version}";
+-    hash = "sha256-V7w+77X1a2Uga/RUCqppY3THbAktaPN+DLrze4UwfHM=";
++    hash = "sha256-s7vTzAOWKvGCkrWcxDcKptsmxvW5VxrF5X9Vfkjj1jA=";
+   };
+ 
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage rec {
+   env.NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-a3Xb37gFs7GWk8/9cFdaC9tsYCv/MQGJ78r5YCQ0DOo=";
++  cargoHash = "sha256-wxBbq4WtqzHbdro+tm2hU6JVwTgC2X/Cx9po+ndgECg=";
+ 
+   cargoBuildFlags = [
+     "-p"
+diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
+new file mode 100644
+index 000000000000..86d66e59c493
+--- /dev/null
++++ b/pkgs/by-name/ma/mautrix-signal/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  olm,
++  libsignal-ffi,
++  versionCheckHook,
++  # This option enables the use of an experimental pure-Go implementation of
++  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
++  # is not recommended by the mautrix developers, but they are interested in
++  # people trying it out in non-production-critical environments and reporting
++  # any issues they run into.
++  withGoolm ? false,
++}:
++
++let
++  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
++in
++buildGoModule rec {
++  pname = "mautrix-signal";
++  version = "0.8.1";
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "signal";
++    tag = "v${version}";
++    hash = "sha256-w27e+gOnKsjYVSDAk8Wp7fx32igSg3sKqYyM6yUX088=";
++  };
++
++  buildInputs =
++    (lib.optional (!withGoolm) olm)
++    ++ (lib.optional withGoolm stdenv.cc.cc.lib)
++    ++ [
++      # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
++      # see https://github.com/mautrix/signal/issues/401
++      libsignal-ffi
++    ];
++
++  tags = lib.optional withGoolm "goolm";
++
++  CGO_LDFLAGS = lib.optional withGoolm [ cppStdLib ];
++
++  vendorHash = "sha256-UXloMc9XaJe096zwdHup2DiIoXqimNjSgQRuVXbV080=";
++
++  doCheck = true;
++  preCheck =
++    ''
++      # Needed by the tests to be able to find libstdc++
++      export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
++    ''
++    + (lib.optionalString (!withGoolm) ''
++      # When using libolm, the tests need explicit linking to libstdc++
++      export CGO_LDFLAGS="${cppStdLib}"
++    '');
++
++  postCheck = ''
++    unset LD_LIBRARY_PATH
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = [ "--version" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/mautrix/signal";
++    description = "Matrix-Signal puppeting bridge";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [
++      niklaskorz
++      ma27
++    ];
++    mainProgram = "mautrix-signal";
++  };
++}
+diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+deleted file mode 100644
+index 2559b4f1f47d..000000000000
+--- a/pkgs/servers/mautrix-signal/default.nix
++++ /dev/null
+@@ -1,75 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  olm,
+-  libsignal-ffi,
+-  versionCheckHook,
+-  # This option enables the use of an experimental pure-Go implementation of
+-  # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
+-  # is not recommended by the mautrix developers, but they are interested in
+-  # people trying it out in non-production-critical environments and reporting
+-  # any issues they run into.
+-  withGoolm ? false,
+-}:
+-
+-let
+-  cppStdLib = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+-in
+-buildGoModule rec {
+-  pname = "mautrix-signal";
+-  version = "0.8.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "mautrix";
+-    repo = "signal";
+-    tag = "v${version}";
+-    hash = "sha256-/x71et9lqx8VTOz6G4R5Rz54vjZT7CzXy72m9Mc6pUI=";
+-  };
+-
+-  buildInputs =
+-    (lib.optional (!withGoolm) olm)
+-    ++ (lib.optional withGoolm stdenv.cc.cc.lib)
+-    ++ [
+-      # must match the version used in https://github.com/mautrix/signal/tree/main/pkg/libsignalgo
+-      # see https://github.com/mautrix/signal/issues/401
+-      libsignal-ffi
+-    ];
+-
+-  tags = lib.optional withGoolm "goolm";
+-
+-  CGO_LDFLAGS = lib.optional withGoolm [ cppStdLib ];
+-
+-  vendorHash = "sha256-nulCcnnQD3cgk4ntWeUwY/+izTxhJCLV0XJRx1h8emY=";
+-
+-  doCheck = true;
+-  preCheck =
+-    ''
+-      # Needed by the tests to be able to find libstdc++
+-      export LD_LIBRARY_PATH="${stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
+-    ''
+-    + (lib.optionalString (!withGoolm) ''
+-      # When using libolm, the tests need explicit linking to libstdc++
+-      export CGO_LDFLAGS="${cppStdLib}"
+-    '');
+-
+-  postCheck = ''
+-    unset LD_LIBRARY_PATH
+-  '';
+-
+-  doInstallCheck = true;
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  versionCheckProgramArg = [ "--version" ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/mautrix/signal";
+-    description = "Matrix-Signal puppeting bridge";
+-    license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [
+-      niklaskorz
+-      ma27
+-    ];
+-    mainProgram = "mautrix-signal";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ea15c45003e..c37db70eeac2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3943,8 +3943,6 @@ with pkgs;
+ 
+   maubot = with python3Packages; toPythonApplication maubot;
+ 
+-  mautrix-signal = recurseIntoAttrs (callPackage ../servers/mautrix-signal { });
+-
+   mautrix-telegram = recurseIntoAttrs (callPackage ../servers/mautrix-telegram { });
+ 
+   m2r = with python3Packages; toPythonApplication m2r;

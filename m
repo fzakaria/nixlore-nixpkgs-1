@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/36] Isobiscuit package
-Date: Mon, 17 Mar 2025 18:42:36 +0000
-Message-ID: <390678.rc1999407035@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 18:43:10 +0000
+Message-ID: <390678.rc1999407783@nixpkgs.nixlore.dev>
 In-Reply-To: <390678.patch.a2274f541283@nixpkgs.nixlore.dev>
 References: <390678@nixpkgs.nixlore.dev> <390678.patch.a2274f541283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390678#discussion_r1999407035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390678#discussion_r1999407783
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/is/isobiscuit/package.nix b/pkgs/by-name/is/isobiscuit/package.nix
 > @@ -0,0 +1,37 @@
-> +{
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchPypi,
-> +  python3Packages,
-> +  ...
+> [...]
+> +  version = "0.3.13";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "03ivhmh9ikc51mi2547m0my2fvgicgnnc40lqjgc8g276imfhq13";
+> +  };
+> +
+> +  format = "pyproject";
 
 ```suggestion
+  pyproject = true;
 ```

@@ -1,21 +1,19 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Ytermusic: return cargo.lock to git version
-Date: Sun, 16 Mar 2025 23:59:46 +0000
-Message-ID: <390235.c2727728432@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 00:05:51 +0000
+Message-ID: <390235.c2727732481@nixpkgs.nixlore.dev>
 In-Reply-To: <390235@nixpkgs.nixlore.dev>
 References: <390235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#issuecomment-2727728432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#issuecomment-2727732481
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there ^^
-In order for this PR to be considered for review, you will need to fixup your commits, as this PR should only contain one commit per task completed. Here these are the `ytermusic` and the `maintainer-list` changes.
+As for the merge bot, that can only be used by maintainers of a package (found under `meta.maintainers` in a `default.nix` / `package.nix`) on a PR that modifies said package. As you do not maintain `ytermusic`, this failed for you.
 
-The commits labelled `updating ytermusic` and `updating` should be combined into a singular commit with the message `ytermusic: remove Cargo.lock`.
+Once you have fixed your commits, your PR can be reviewed and other contributors can offer feedback and / or approve your PR after having built your package using `nix`. Once enough approving reviews have come in (usually 2), someone with merge permissions will merge your changes and close your PR for you.
 
-The other commit (`adding maintainer details`) should be reworded into `maintainer-list: add Lite5h4dow`. 
-This assumes you intend to actually maintain packages in nixpkgs. If this is not the case, then you can remove that commit from this PR, and it will still be eligible for acceptance.
+I hope that has made things clearer 😄

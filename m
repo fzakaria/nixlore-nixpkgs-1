@@ -1,15 +1,17 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "f0x52" <f0x52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Mon, 17 Mar 2025 14:27:10 +0000
-Message-ID: <354032.c2729723076@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 14:47:38 +0000
+Message-ID: <354032.c2729798445@nixpkgs.nixlore.dev>
 In-Reply-To: <354032@nixpkgs.nixlore.dev>
 References: <354032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-2729723076
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-2729798445
+X-GitHub-Login: f0x52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like motivate you to finalise this PR, as the new relay function is very important for all self-hosted installations...
+Agreed, I've been using the patches from this PR for the last month now (with the small fix I reviewed), and it's worked really well on a combination of aarch64 and x86 systems.
+
+Without the relay server / using the old module I could not get netbird to connect peers reliably at all

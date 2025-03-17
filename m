@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: add 'draw.io' to description to improve search discoverability
-Date: Mon, 17 Mar 2025 22:31:37 +0000
-Message-ID: <390639.merged.1742250697@nixpkgs.nixlore.dev>
-In-Reply-To: <390639@nixpkgs.nixlore.dev>
-References: <390639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amazon-q-cli: init at 1.7.2
+Date: Mon, 17 Mar 2025 22:35:30 +0000
+Message-ID: <390746.rc1999772321@nixpkgs.nixlore.dev>
+In-Reply-To: <390746.rc1999757077@nixpkgs.nixlore.dev>
+References: <390746@nixpkgs.nixlore.dev> <390746.rc1999757077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390639
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390746#discussion_r1999772321
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ed9cb1b5fab54fcf125d967a5c603183e71d6c1.
+> diff --git a/pkgs/by-name/q_/q_cli/package.nix b/pkgs/by-name/q_/q_cli/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    glib
+> +    gtk3
+> +    webkitgtk_4_1
+> +    libsoup_3
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/q_cli $out/bin/q
+
+Gotcha. Alternative option: `amazon-q` WDYT?

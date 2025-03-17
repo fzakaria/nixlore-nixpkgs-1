@@ -1,49 +1,106 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [24.11] py7zr: init at 0.22.0; pyppmd: init at 1.1.1; pybcj: init at 1.0.3; multivolumefile: init at 0.2.3; inflate64: init at 1.0.1; pyzstd: init at 0.16.2
-Date: Mon, 17 Mar 2025 22:49:56 +0000
-Message-ID: <390799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pyzstd: init at 0.16.2
+Date: Mon, 17 Mar 2025 22:49:57 +0000
+Message-ID: <390799.patch.3e541fcf6bde@nixpkgs.nixlore.dev>
+In-Reply-To: <390799@nixpkgs.nixlore.dev>
+References: <390799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390799/commits/3e541fcf6bde5a9f5f4f51626e4df5ba35fdae6c
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual (partial) backport of https://github.com/NixOS/nixpkgs/pull/381975 and https://github.com/NixOS/nixpkgs/pull/384329
-
-This is required to backport https://github.com/NixOS/nixpkgs/pull/356882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: PopeRigby <poperigby@mailbox.org>
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+(cherry picked from commit 656aeb87bf55e5c9e4d286354d57a5bce692a2fa)
 ---
+ .../python-modules/pyzstd/default.nix         | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyzstd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390799
-base-commit: edc7ccb7b03dd25ecf489743e4b9ead46307efc5
+diff --git a/pkgs/development/python-modules/pyzstd/default.nix b/pkgs/development/python-modules/pyzstd/default.nix
+new file mode 100644
+index 000000000000..62e77d821d08
+--- /dev/null
++++ b/pkgs/development/python-modules/pyzstd/default.nix
+@@ -0,0 +1,62 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  setuptools,
++  zstd-c,
++}:
++buildPythonPackage rec {
++  pname = "pyzstd";
++  version = "0.16.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Rogdham";
++    repo = "pyzstd";
++    tag = version;
++    hash = "sha256-Az+0m1XUFxExBZK8bcjK54Zt2d5ZlAKRMZRdr7rPcss=";
++  };
++
++  postPatch = ''
++    # pyzst specifies setuptools<74 because 74+ drops `distutils.msvc9compiler`,
++    # required for Python 3.9 under Windows
++    substituteInPlace pyproject.toml \
++        --replace-fail '"setuptools>=64,<74"' '"setuptools"'
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  build-system = [
++    setuptools
++  ];
++
++  buildInputs = [
++    zstd-c
++  ];
++
++  pypaBuildFlags = [
++    "--config-setting=--global-option=--dynamic-link-zstd"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "pyzstd"
++  ];
++
++  meta = {
++    description = "Python bindings to Zstandard (zstd) compression library";
++    homepage = "https://pyzstd.readthedocs.io";
++    changelog = "https://github.com/Rogdham/pyzstd/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      MattSturgeon
++      PopeRigby
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 96af9ef7c1d6..d50e935b02c3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10686,6 +10686,10 @@ self: super: with self; {
+ 
+   pyzipper = callPackage ../development/python-modules/pyzipper { };
+ 
++  pyzstd = callPackage ../development/python-modules/pyzstd {
++    zstd-c = pkgs.zstd;
++  };
++
+   plac = callPackage ../development/python-modules/plac { };
+ 
+   plaid-python = callPackage ../development/python-modules/plaid-python { };

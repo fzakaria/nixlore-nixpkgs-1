@@ -1,27 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_rundir: init at 1.0.0
-Date: Mon, 17 Mar 2025 20:20:17 +0000
-Message-ID: <390489.rc1999550399@nixpkgs.nixlore.dev>
-In-Reply-To: <390489.rc1997747191@nixpkgs.nixlore.dev>
-References: <390489@nixpkgs.nixlore.dev> <390489.rc1997747191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mako: 1.9.0 -> 1.10.0
+Date: Mon, 17 Mar 2025 20:22:06 +0000
+Message-ID: <390544.r2691890554@nixpkgs.nixlore.dev>
+In-Reply-To: <390544@nixpkgs.nixlore.dev>
+References: <390544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390489#discussion_r1999550399
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390544#pullrequestreview-2691890554
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pam_rundir/package.nix b/pkgs/by-name/pa/pam_rundir/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    "--securedir=/lib/security"
-> +    "--with-parentdir=/run/user"
-> +  ];
-> +
-> +  installFlags = [
-> +    "DESTDIR=$(out)"
-> +  ];
-> +
+Approved.
 
-anyways, it occurs to me that these scripts won't even work given this is a random download
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390544`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mako
+
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>

@@ -1,33 +1,48 @@
-From: "wattmto" <93639059+wattmto@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/77] chatgpt: 1.2025.057 -> 1.2025.063
-Date: Mon, 17 Mar 2025 14:19:14 +0000
-Message-ID: <390686.patch.363dcfa80eb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/77] radicale: 3.4.1 -> 3.5.0
+Date: Mon, 17 Mar 2025 14:19:15 +0000
+Message-ID: <390686.patch.3154e2f51ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <390686@nixpkgs.nixlore.dev>
 References: <390686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/363dcfa80eb25bfe3831fcd112ec3151e07a5860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390686/commits/3154e2f51ce9b27f1ea744bbee63395d7e4dc7a8
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chatgpt/source.nix | 6 +++---
+ pkgs/by-name/ra/radicale/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chatgpt/source.nix b/pkgs/by-name/ch/chatgpt/source.nix
-index fd12c3680b26..d39eb64fc21f 100644
---- a/pkgs/by-name/ch/chatgpt/source.nix
-+++ b/pkgs/by-name/ch/chatgpt/source.nix
-@@ -1,7 +1,7 @@
- {
--  version = "1.2025.057";
-+  version = "1.2025.063";
-   src = {
--    url = "https://persistent.oaistatic.com/sidekick/public/ChatGPT_Desktop_public_1.2025.057_1741115522.dmg";
--    hash = "sha256-aVPBYPr1tMRBEvKgooVIzgiqClCIN8tWERjIcgP0UUk=";
-+    url = "https://persistent.oaistatic.com/sidekick/public/ChatGPT_Desktop_public_1.2025.063_1741403068.dmg";
-+    hash = "sha256-ZqQZtrN+t6C5BRCHh8iqA/e11EA2GCvVTcxAAjK7Vq0=";
+diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
+index eb088074a237..c38563550262 100644
+--- a/pkgs/by-name/ra/radicale/package.nix
++++ b/pkgs/by-name/ra/radicale/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "radicale";
+-  version = "3.4.1";
++  version = "3.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Kozea";
+     repo = "Radicale";
+     tag = "v${version}";
+-    hash = "sha256-4GnSd1kkUbOMhUwIi8ac3dMNFAzhr7tj0RKNdZElMsw=";
++    hash = "sha256-OWOCwioW0TPVk6vIkfVuAaYJdIWJ6Do4NcYWR/b3sQs=";
    };
- }
+ 
+   build-system = with python3.pkgs; [
+@@ -47,7 +47,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   meta = {
+     homepage = "https://radicale.org/v3.html";
+-    changelog = "https://github.com/Kozea/Radicale/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/Kozea/Radicale/blob/${src.tag}/CHANGELOG.md";
+     description = "CalDAV and CardDAV server";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [

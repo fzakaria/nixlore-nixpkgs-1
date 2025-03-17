@@ -1,27 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rstudioWrapper: don't create dangling symlink on darwin
-Date: Mon, 17 Mar 2025 08:45:33 +0000
-Message-ID: <388779.rc1998219028@nixpkgs.nixlore.dev>
-In-Reply-To: <388779.rc1998129430@nixpkgs.nixlore.dev>
-References: <388779@nixpkgs.nixlore.dev> <388779.rc1998129430@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 08:45:40 +0000
+Message-ID: <388779.merged.1742201140@nixpkgs.nixlore.dev>
+In-Reply-To: <388779@nixpkgs.nixlore.dev>
+References: <388779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388779#discussion_r1998219028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388779
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
-> @@ -54,7 +56,13 @@ runCommand (rstudio.name + "-wrapper")
-> [...]
->        else
->          ''
-> -          ln -s ${rstudio}/share $out
-> +          ${lib.optionalString stdenv.hostPlatform.isLinux ''
-> +            # symlink files from unwrapped rstudio so that the desktop file and the icons
-> +            # are also installed when using the wrapped version
-> +            # TODO: figure out how to handle darwin .app structures
-> +            ln -s ${rstudio}/share $out
-
-I was just wondering. You are right, let's not block this PR for this.
+Merged into master as ecfbc3e4f2de34ed49a1e827959683f4c1513fff.

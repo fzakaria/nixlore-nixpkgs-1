@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: fix database leak when serving media
-Date: Mon, 17 Mar 2025 13:58:21 +0000
-Message-ID: <386167.rc1998795264@nixpkgs.nixlore.dev>
-In-Reply-To: <386167.patch.e63f075ad8e7@nixpkgs.nixlore.dev>
-References: <386167@nixpkgs.nixlore.dev> <386167.patch.e63f075ad8e7@nixpkgs.nixlore.dev>
+Date: Mon, 17 Mar 2025 14:18:21 +0000
+Message-ID: <386167.rc1998841380@nixpkgs.nixlore.dev>
+In-Reply-To: <386167.rc1998795264@nixpkgs.nixlore.dev>
+References: <386167@nixpkgs.nixlore.dev> <386167.rc1998795264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386167#discussion_r1998795264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386167#discussion_r1998841380
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,31 +24,16 @@ Content-Transfer-Encoding: 8bit
 > -      MEDIA_ROOT = "/var/lib/tandoor-recipes";
 > +      MEDIA_ROOT = mediaRoot;
 
-This might get overriden by `cfg.extraConfig` config
+Forgot to add this to my example above: We can also use the `warnings` interface of NixOS modules instead of `lib.warn`.
 
-I think an elegant way to handle this is to set the env var like this in `config`:
+i.e.
 
 ```nix
-let
-  ...
-
-  useNewMediaRoot = lib.versionAtLeast config.system.stateVersion "25.05";
-in
-  {
-  ...
+{
   config = {
-    ...
-
-    services.tandoor-recipes.extraConfig.MEDIA_ROOT = lib.mkDefault (lib.mkMerge [
-      (lib.mkIf useNewMediaRoot "${stateDir}/media")
-      (lib.mkIf (!useNewMediaRoot) "${stateDir}")
-    ]);
+    warnings = lib.mkIf (cfg.extraConfig.MEDIA_ROOT != stateDir) [
+      "Setting MEDIA_ROOT to ${stateDir} is a security risk. In NixOS 25.05 this value defaults to ${stateDir}/media. See https://github.com/NixOS/nixpkgs/issues/338339"
+    ];
   };
 }
 ```
-
-Then you could document this behavior in the `default` value of `services.tandoor-recipes.extraConfig`
-
-By doing it this way, we fully rely on the module system to do its job and won't have to deal with variables ourselves.
-
-I think the mkDefault + mkMerge + mkIf combo doesn't look the greatest here, but I don't think we can make it much nicer

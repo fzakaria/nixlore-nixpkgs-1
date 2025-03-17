@@ -1,61 +1,74 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcpretty: 0.3.0 -> 0.4.0
-Date: Mon, 17 Mar 2025 22:22:51 +0000
-Message-ID: <390791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcpretty: 0.3.0 -> 0.4.0
+Date: Mon, 17 Mar 2025 22:22:52 +0000
+Message-ID: <390791.patch.296764507846@nixpkgs.nixlore.dev>
+In-Reply-To: <390791@nixpkgs.nixlore.dev>
+References: <390791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390791/commits/296764507846eac7e009194162a7c088d6213867
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update xcpretty from 0.3.0 to 0.4.0 to keep up with the latest features and fixes and upgrade vulnerable rouge package.
-
-# Changelog
-
-## 0.4.0
-
-###### Enhancements
-
-* Fix unescaped HTML not being rendered properly
-  | [iulianOnofrei (U-lee-aan)](https://github.com/revolter)
-  | [#313](https://github.com/xcpretty/xcpretty/pull/313)
-
-* Bump rouge and bundler
-  | [Owen Hart](https://github.com/owjsub)
-  | [#383](https://github.com/xcpretty/xcpretty/pull/383)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/xcpretty/Gemfile.lock |  8 ++++----
+ pkgs/development/tools/xcpretty/gemset.nix   | 12 ++++++++----
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390791
-base-commit: 4ea673672c0da249de1e8a064f38b4598be5d41a
+diff --git a/pkgs/development/tools/xcpretty/Gemfile.lock b/pkgs/development/tools/xcpretty/Gemfile.lock
+index c0b9676d27bd..d56a9587d70d 100644
+--- a/pkgs/development/tools/xcpretty/Gemfile.lock
++++ b/pkgs/development/tools/xcpretty/Gemfile.lock
+@@ -1,9 +1,9 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    rouge (2.0.7)
+-    xcpretty (0.3.0)
+-      rouge (~> 2.0.7)
++    rouge (3.28.0)
++    xcpretty (0.4.0)
++      rouge (~> 3.28.0)
+ 
+ PLATFORMS
+   ruby
+@@ -12,4 +12,4 @@ DEPENDENCIES
+   xcpretty
+ 
+ BUNDLED WITH
+-   2.1.4
++   2.6.2
+diff --git a/pkgs/development/tools/xcpretty/gemset.nix b/pkgs/development/tools/xcpretty/gemset.nix
+index 97dffa3040fd..b9dd45abfbbb 100644
+--- a/pkgs/development/tools/xcpretty/gemset.nix
++++ b/pkgs/development/tools/xcpretty/gemset.nix
+@@ -1,19 +1,23 @@
+ {
+   rouge = {
++    groups = [ "default" ];
++    platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "0sfikq1q8xyqqx690iiz7ybhzx87am4w50w8f2nq36l3asw4x89d";
++      sha256 = "080fswzii68wnbsg7pgq55ba7p289sqjlxwp4vch0h32qy1f8v8d";
+       type = "gem";
+     };
+-    version = "2.0.7";
++    version = "3.28.0";
+   };
+   xcpretty = {
+     dependencies = [ "rouge" ];
++    groups = [ "default" ];
++    platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1xq47q2h5llj7b54rws4796904vnnjz7qqnacdv7wlp3gdbwrivm";
++      sha256 = "1lbwk77g28jjhin3qjrh7ldfsgf7aszi9j60mp8yz10i3wyqgvqj";
+       type = "gem";
+     };
+-    version = "0.3.0";
++    version = "0.4.0";
+   };
+ }

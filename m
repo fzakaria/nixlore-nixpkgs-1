@@ -1,40 +1,66 @@
-From: "musjj" <72612857+musjj@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] defold: smaller "with lib" scope
+Subject: [PATCH 1/1] libxkbcommon: 1.7.0 -> 1.8.1
 Date: Mon, 17 Mar 2025 22:55:57 +0000
-Message-ID: <390803.patch.59e72930b429@nixpkgs.nixlore.dev>
-In-Reply-To: <390803@nixpkgs.nixlore.dev>
-References: <390803@nixpkgs.nixlore.dev>
+Message-ID: <390804.patch.838c851126eb@nixpkgs.nixlore.dev>
+In-Reply-To: <390804@nixpkgs.nixlore.dev>
+References: <390804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390803/commits/59e72930b429aac69f0eae4bd428a0ca00b8598f
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390804/commits/838c851126ebdff865dfaa8206accfcbc81b90d8
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes:
+- https://lists.freedesktop.org/archives/wayland-devel/2025-February/043969.html
+- https://lists.freedesktop.org/archives/wayland-devel/2025-March/044021.html
 ---
- pkgs/by-name/de/defold/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/libxkbcommon_8/disable-x11com.patch |  2 +-
+ pkgs/by-name/li/libxkbcommon_8/package.nix          | 12 +++++++-----
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/de/defold/package.nix b/pkgs/by-name/de/defold/package.nix
-index d2c58298ed99..8fcfffadc4c6 100644
---- a/pkgs/by-name/de/defold/package.nix
-+++ b/pkgs/by-name/de/defold/package.nix
-@@ -82,13 +82,13 @@ buildFHSEnv {
-   executableName = "Defold";
-   runScript = "Defold";
+diff --git a/pkgs/by-name/li/libxkbcommon_8/disable-x11com.patch b/pkgs/by-name/li/libxkbcommon_8/disable-x11com.patch
+index fb5c8458b5dd..b962ade00a4e 100644
+--- a/pkgs/by-name/li/libxkbcommon_8/disable-x11com.patch
++++ b/pkgs/by-name/li/libxkbcommon_8/disable-x11com.patch
+@@ -8,7 +8,7 @@ test fails.
+      )
+ -    test(
+ -        'x11comp',
+--        executable('test-x11comp', 'test/x11comp.c', dependencies: x11_test_dep),
++-        executable('test-x11comp', 'test/x11comp.c', dependencies: x11_xvfb_test_dep),
+ -        env: test_env,
+ -        is_parallel : false,
+ -    )
+diff --git a/pkgs/by-name/li/libxkbcommon_8/package.nix b/pkgs/by-name/li/libxkbcommon_8/package.nix
+index 88e3830d150c..53cb92844de2 100644
+--- a/pkgs/by-name/li/libxkbcommon_8/package.nix
++++ b/pkgs/by-name/li/libxkbcommon_8/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   meson,
+   ninja,
+   pkg-config,
+@@ -24,11 +24,13 @@
  
--  meta = with lib; {
-+  meta = {
-     description = "Game engine for development of desktop, mobile and web games";
-     homepage = "https://github.com/defold/defold";
-     mainProgram = "Defold";
--    license = with licenses; [ defold ];
-+    license = with lib.licenses; [ defold ];
-     platforms = [ "x86_64-linux" ];
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; [ musjj ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ musjj ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxkbcommon";
+-  version = "1.7.0";
++  version = "1.8.1";
+ 
+-  src = fetchurl {
+-    url = with finalAttrs; "https://xkbcommon.org/download/${pname}-${version}.tar.xz";
+-    hash = "sha256-ZXgvChCktFWvnGuqtwQOL1N1IMqi7CCSgFzf02hjskc=";
++  src = fetchFromGitHub {
++    owner = "xkbcommon";
++    repo = "libxkbcommon";
++    tag = "xkbcommon-${finalAttrs.version}";
++    hash = "sha256-MnegPisAtev69pNV6cR4a/oLIQhijG2e6ed6mpKr5js=";
    };
- }
+ 
+   patches = [

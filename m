@@ -1,27 +1,47 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beets-unstable: 2024-12-02 -> 2025-03-12
-Date: Tue, 18 Mar 2025 15:10:51 +0000
-Message-ID: <390984.rc2001291845@nixpkgs.nixlore.dev>
-In-Reply-To: <390984.patch.25b6ffb800c1@nixpkgs.nixlore.dev>
-References: <390984@nixpkgs.nixlore.dev> <390984.patch.25b6ffb800c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conduit: init at 0.9.3
+Date: Tue, 18 Mar 2025 15:11:48 +0000
+Message-ID: <390967.c2733614841@nixpkgs.nixlore.dev>
+In-Reply-To: <390967@nixpkgs.nixlore.dev>
+References: <390967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390984#discussion_r2001291845
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390967#issuecomment-2733614841
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-> @@ -46,13 +57,20 @@ lib.makeExtensible (self: {
->    beets-minimal = self.beets.override { disableAllPlugins = true; };
->  
->    beets-unstable = callPackage ./common.nix {
-> -    inherit python3Packages extraPatches;
-> -    version = "2.2.0-unstable-2024-12-02";
-> +    inherit python3Packages;
-> +    extraPatches = [];
+## `nixpkgs-review` result
 
-preventing the `extraPatches` from above from applying.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-❓❓ Should I do this another way ❓❓
+Command: `nixpkgs-review pr 390967`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- conduit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- conduit
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- conduit
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- conduit

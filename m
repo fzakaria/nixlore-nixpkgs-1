@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Joseph-DiGiovanni" <Joseph-DiGiovanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: package failing with GCC 14
-Date: Tue, 18 Mar 2025 20:28:51 +0000
-Message-ID: <388196.c2734639787@nixpkgs.nixlore.dev>
-In-Reply-To: <388196@nixpkgs.nixlore.dev>
-References: <388196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-unwrapped: restore patch application
+Date: Tue, 18 Mar 2025 22:55:43 +0000
+Message-ID: <388153.c2734911143@nixpkgs.nixlore.dev>
+In-Reply-To: <388153@nixpkgs.nixlore.dev>
+References: <388153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196#issuecomment-2734639787
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388153#issuecomment-2734911143
+X-GitHub-Login: Joseph-DiGiovanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by the looks of it, ecryptfs is failing on staging-next and also caused by gcc 14? it is complaining about "implicit declaration", see log: https://hydra.nixos.org/build/292468814/log
+> Synchronized our patch process roughly with what upstream is doing
+
+@fpletz In settings Firefox Labs is still not renamed to Experimental features as it is in the official release. I know its a superficial thing but it seems we are still missing patches somehow.

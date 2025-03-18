@@ -1,26 +1,17 @@
 From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dwarfs: 0.10.2 -> 0.11.0
-Date: Tue, 18 Mar 2025 14:35:26 +0000
-Message-ID: <390957.c2733484465@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 14:35:41 +0000
+Message-ID: <390957.r2694836537@nixpkgs.nixlore.dev>
 In-Reply-To: <390957@nixpkgs.nixlore.dev>
 References: <390957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390957#issuecomment-2733484465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390957#pullrequestreview-2694836537
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390957`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dwarfs
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

@@ -1,276 +1,120 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.extendMkDerivation: init
-Date: Tue, 18 Mar 2025 12:21:44 +0000
-Message-ID: <390950.patch.af1308e37111@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc: add chapter Fixed-point arguments of build helpers
+Date: Tue, 18 Mar 2025 12:21:45 +0000
+Message-ID: <390950.patch.4db55d485bcc@nixpkgs.nixlore.dev>
 In-Reply-To: <390950@nixpkgs.nixlore.dev>
 References: <390950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390950/commits/af1308e37111bab0de399e0db84d7ffcb320bfc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390950/commits/4db55d485bccf7c31c84e132e1967654ca39d725
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add function extendMkDerivation to lib.customisation.
+Adds "Fixed-point arguments of build helpers" chapter to the "Build helpers" section.
 
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
+Co-authored-by: nicoo <nicoo@mur.at>
+Co-authored-by: Silvan Mosberger <github@infinisil.com>
 Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
 Co-authored-by: Lin Jian <me@linj.tech>
 Co-authored-by: Philip Taron <philip.taron@gmail.com>
-(cherry picked from commit 2439ead79150130e48f6c45409337125f4250685)
+(cherry picked from commit bbdf8601bcf2a7e733d5ef2552109a5d8d5a44ce)
 ---
- lib/customisation.nix    | 124 ++++++++++++++++++++++++++++++++++++++-
- lib/default.nix          |   3 +-
- pkgs/test/overriding.nix |  70 +++++++++++++++++++++-
- 3 files changed, 194 insertions(+), 3 deletions(-)
+ doc/build-helpers.md                          |  1 +
+ .../fixed-point-arguments.chapter.md          | 74 +++++++++++++++++++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 doc/build-helpers/fixed-point-arguments.chapter.md
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index bcdc94f3c4c3..f3dda7bed31f 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -7,7 +7,7 @@ let
-     functionArgs isFunction mirrorFunctionArgs isAttrs setFunctionArgs
-     optionalAttrs attrNames filter elemAt concatStringsSep sortOn take length
-     filterAttrs optionalString flip pathIsDirectory head pipe isDerivation listToAttrs
--    mapAttrs seq flatten deepSeq warnIf isInOldestRelease extends
-+    mapAttrs seq flatten deepSeq warnIf isInOldestRelease extends toFunction id
-     ;
-   inherit (lib.strings) levenshtein levenshteinAtMost;
+diff --git a/doc/build-helpers.md b/doc/build-helpers.md
+index 010665484cfd..a9df144bacbf 100644
+--- a/doc/build-helpers.md
++++ b/doc/build-helpers.md
+@@ -17,6 +17,7 @@ There is no uniform interface for build helpers.
+ [Language- or framework-specific build helpers](#chap-language-support) usually follow the style of `stdenv.mkDerivation`, which accepts an attribute set or a fixed-point function taking an attribute set.
  
-@@ -661,4 +661,126 @@ rec {
-       };
-     in self;
- 
-+  /**
-+    Define a `mkDerivation`-like function based on another `mkDerivation`-like function.
+ ```{=include=} chapters
++build-helpers/fixed-point-arguments.chapter.md
+ build-helpers/fetchers.chapter.md
+ build-helpers/trivial-build-helpers.chapter.md
+ build-helpers/testers.chapter.md
+diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
+new file mode 100644
+index 000000000000..948473acd48b
+--- /dev/null
++++ b/doc/build-helpers/fixed-point-arguments.chapter.md
+@@ -0,0 +1,74 @@
++# Fixed-point arguments of build helpers {#chap-build-helpers-finalAttrs}
 +
-+    [`stdenv.mkDerivation`](#part-stdenv) gives access to
-+    its final set of derivation attributes when it is passed a function,
-+    or when it is passed an overlay-style function in `overrideAttrs`.
++As mentioned in the beginning of this part, `stdenv.mkDerivation` could alternatively accept a fixed-point function. The input of such function, typically named `finalAttrs`, is expected to be the final state of the attribute set.
++A build helper like this is said to accept **fixed-point arguments**.
 +
-+    Instead of composing new `stdenv.mkDerivation`-like build helpers
-+    using normal function composition,
-+    `extendMkDerivation` makes sure that the returned build helper
-+    supports such first class recursion like `mkDerivation` does.
++Build helpers don't always support fixed-point arguments yet, as support in [`stdenv.mkDerivation`](#mkderivation-recursive-attributes) was first included in Nixpkgs 22.05.
 +
-+    `extendMkDerivation` takes an extra attribute set to configure its behaviour.
-+    One can optionally specify
-+    `transformDrv` to specify a function to apply to the result derivation,
-+    or `inheritFunctionArgs` to decide whether to inherit the `__functionArgs`
-+    from the base build helper.
++## Defining a build helper with `lib.extendMkDerivation` {#sec-build-helper-extendMkDerivation}
 +
-+    # Inputs
++Developers can use the Nixpkgs library function [`lib.customisation.extendMkDerivation`](#function-library-lib.customisation.extendMkDerivation) to define a build helper supporting fixed-point arguments from an existing one with such support, with an attribute overlay similar to the one taken by [`<pkg>.overrideAttrs`](#sec-pkg-overrideAttrs).
 +
-+    `extendMkDerivation`-specific configurations
-+    : `constructDrv`: Base build helper, the `mkDerivation`-like build helper to extend.
-+    : `excludeDrvArgNames`: Argument names not to pass from the input fixed-point arguments to `constructDrv`. Note: It doesn't apply to the updating arguments returned by `extendDrvArgs`.
-+    : `extendDrvArgs` : An extension (overlay) of the argument set, like the one taken by [overrideAttrs](#sec-pkg-overrideAttrs) but applied before passing to `constructDrv`.
-+    : `inheritFunctionArgs`: Whether to inherit `__functionArgs` from the base build helper (default to `true`).
-+    : `transformDrv`: Function to apply to the result derivation (default to `lib.id`).
++Beside overriding, `lib.extendMkDerivation` also supports `excludeDrvArgNames` to optionally exclude some arguments in the input fixed-point argumnts from passing down the base build helper (specified as `constructDrv`).
 +
-+    # Type
++:::{.example #ex-build-helpers-extendMkDerivation}
 +
-+    ```
-+    extendMkDerivation ::
-+      {
-+        constructDrv :: ((FixedPointArgs | AttrSet) -> a)
-+        excludeDrvArgNames :: [ String ],
-+        extendDrvArgs :: (AttrSet -> AttrSet -> AttrSet)
-+        inheritFunctionArgs :: Bool,
-+        transformDrv :: a -> a,
-+      }
-+      -> (FixedPointArgs | AttrSet) -> a
++# Example definition of `mkLocalDerivation` extended from `stdenv.mkDerivation` with `lib.extendMkDerivation`
 +
-+    FixedPointArgs = AttrSet -> AttrSet
-+    a = Derivation when defining a build helper
-+    ```
++We want to define a build helper named `mkLocalDerivation` that builds locally without using substitutes by default.
 +
-+    # Examples
++Instead of taking a plain attribute set,
 +
-+    :::{.example}
-+    ## `lib.customisation.extendMkDerivation` usage example
-+    ```nix-repl
-+    mkLocalDerivation = lib.extendMkDerivation {
-+      constructDrv = pkgs.stdenv.mkDerivation;
-+      excludeDrvArgNames = [ "specialArg" ];
-+      extendDrvArgs =
-+        finalAttrs: args@{ preferLocalBuild ? true, allowSubstitute ? false, specialArg ? (_: false), ... }:
-+        { inherit preferLocalBuild allowSubstitute; passthru = { inherit specialArg; } // args.passthru or { }; };
-+    }
++```nix
++{
++  preferLocalBuild ? true,
++  allowSubstitute ? false,
++  specialArg ? (_: false),
++  ...
++}@args:
 +
-+    mkLocalDerivation.__functionArgs
-+    => { allowSubstitute = true; preferLocalBuild = true; specialArg = true; }
++stdenv.mkDerivation (
++  removeAttrs [
++    # Don't pass specialArg into mkDerivation.
++    "specialArg"
++  ] args
++  // {
++    # Arguments to pass
++    inherit preferLocalBuild allowSubstitute;
++    # Some expressions involving specialArg
++    greeting = if specialArg "hi" then "hi" else "hello";
++  }
++)
++```
 +
-+    mkLocalDerivation { inherit (pkgs.hello) pname version src; specialArg = _: false; }
-+    => «derivation /nix/store/xirl67m60ahg6jmzicx43a81g635g8z8-hello-2.12.1.drv»
++we could define with `lib.extendMkDerivation` an attribute overlay to make the result build helper also accepts the the attribute set's fixed point passing to the underlying `stdenv.mkDerivation`, named `finalAttrs` here:
 +
-+    mkLocalDerivation (finalAttrs: { inherit (pkgs.hello) pname version src; specialArg = _: false; })
-+    => «derivation /nix/store/xirl67m60ahg6jmzicx43a81g635g8z8-hello-2.12.1.drv»
-+
-+    (mkLocalDerivation (finalAttrs: { inherit (pkgs.hello) pname version src; passthru = { foo = "a"; bar = "${finalAttrs.passthru.foo}b"; }; })).bar
-+    => "ab"
-+    ```
-+    :::
-+
-+    :::{.note}
-+    If `transformDrv` is specified,
-+    it should take care of existing attributes that perform overriding
-+    (e.g., [`overrideAttrs`](#sec-pkg-overrideAttrs))
-+    to ensure that the overriding functionality of the result derivation
-+    work as expected.
-+    Modifications that breaks the overriding include
-+    direct [attribute set update](https://nixos.org/manual/nix/stable/language/operators#update)
-+    and [`lib.extendDerivation`](#function-library-lib.customisation.extendDerivation).
-+    :::
-+  */
-+  extendMkDerivation =
-+    let
-+      extendsWithExclusion =
-+        excludedNames: g: f: final:
-+        let
-+          previous = f final;
-+        in
-+        removeAttrs previous excludedNames // g final previous;
-+    in
++```nix
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
++  excludeDrvArgNames = [
++    # Don't pass specialArg into mkDerivation.
++    "specialArg"
++  ];
++  extendDrvArgs =
++    finalAttrs:
 +    {
-+      constructDrv,
-+      excludeDrvArgNames ? [ ],
-+      extendDrvArgs,
-+      inheritFunctionArgs ? true,
-+      transformDrv ? id,
-+    }:
-+    setFunctionArgs
-+      # Adds the fixed-point style support
-+      (
-+        fpargs:
-+        transformDrv (
-+          constructDrv (extendsWithExclusion excludeDrvArgNames extendDrvArgs (toFunction fpargs))
-+        )
-+      )
-+      # Add __functionArgs
-+      (
-+        # Inherit the __functionArgs from the base build helper
-+        optionalAttrs inheritFunctionArgs (removeAttrs (functionArgs constructDrv) excludeDrvArgNames)
-+        # Recover the __functionArgs from the derived build helper
-+        // functionArgs (extendDrvArgs { })
-+      )
-+    // {
++      preferLocalBuild ? true,
++      allowSubstitute ? false,
++      specialArg ? (_: false),
++      ...
++    }@args:
++    {
++      # Arguments to pass
 +      inherit
-+        # Expose to the result build helper.
-+        constructDrv
-+        excludeDrvArgNames
-+        extendDrvArgs
-+        transformDrv
++        preferLocalBuild
++        allowSubstitute
 +        ;
++      # Some expressions involving specialArg
++      greeting = if specialArg "hi" then "hi" else "hello";
 +    };
- }
-diff --git a/lib/default.nix b/lib/default.nix
-index eeb4e4645f84..c394677b02c9 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -121,7 +121,8 @@ let
-       noDepEntry fullDepEntry packEntry stringAfter;
-     inherit (self.customisation) overrideDerivation makeOverridable
-       callPackageWith callPackagesWith extendDerivation hydraJob
--      makeScope makeScopeWithSplicing makeScopeWithSplicing';
-+      makeScope makeScopeWithSplicing makeScopeWithSplicing'
-+      extendMkDerivation;
-     inherit (self.derivations) lazyDerivation optionalDrvAttr warnOnInstantiate;
-     inherit (self.meta) addMetaAttrs dontDistribute setName updateName
-       appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
-diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index f268b1064c8d..9b86593ea502 100644
---- a/pkgs/test/overriding.nix
-+++ b/pkgs/test/overriding.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  tests = tests-stdenv // tests-go // tests-python;
-+  tests = tests-stdenv // test-extendMkDerivation // tests-go // tests-python;
- 
-   tests-stdenv =
-     let
-@@ -64,6 +64,73 @@ let
-       };
-     };
- 
-+  test-extendMkDerivation =
-+    let
-+      mkLocalDerivation = lib.extendMkDerivation {
-+        constructDrv = pkgs.stdenv.mkDerivation;
-+        excludeDrvArgNames = [
-+          "specialArg"
-+        ];
-+        extendDrvArgs =
-+          finalAttrs:
-+          {
-+            preferLocalBuild ? true,
-+            allowSubstitute ? false,
-+            specialArg ? (_: false),
-+            ...
-+          }@args:
-+          {
-+            inherit preferLocalBuild allowSubstitute;
-+            passthru = args.passthru or { } // {
-+              greeting = if specialArg "Hi!" then "Hi!" else "Hello!";
-+            };
-+          };
-+      };
++}
++```
++:::
 +
-+      helloLocalPlainAttrs = {
-+        inherit (pkgs.hello) pname version src;
-+        specialArg = throw "specialArg is broken.";
-+      };
-+
-+      helloLocalPlain = mkLocalDerivation helloLocalPlainAttrs;
-+
-+      helloLocal = mkLocalDerivation (
-+        finalAttrs:
-+        helloLocalPlainAttrs
-+        // {
-+          passthru = pkgs.hello.passthru or { } // {
-+            foo = "a";
-+            bar = "${finalAttrs.passthru.foo}b";
-+          };
-+        }
-+      );
-+
-+      hiLocal = mkLocalDerivation (
-+        helloLocalPlainAttrs
-+        // {
-+          specialArg = s: lib.stringLength s == 3;
-+        }
-+      );
-+    in
-+    {
-+      extendMkDerivation-helloLocal-imp-arguments = {
-+        expr = helloLocal.preferLocalBuild;
-+        expected = true;
-+      };
-+      extendMkDerivation-helloLocal-plain-equivalence = {
-+        expr = helloLocal.drvPath == helloLocalPlain.drvPath;
-+        expected = true;
-+      };
-+      extendMkDerivation-helloLocal-finalAttrs = {
-+        expr = helloLocal.bar == "ab";
-+        expected = true;
-+      };
-+      extendMkDerivation-helloLocal-specialArg = {
-+        expr = hiLocal.greeting == "Hi!";
-+        expected = true;
-+      };
-+    };
-+
-   tests-go =
-     let
-       pet_0_3_4 = pkgs.buildGoModule rec {
-@@ -194,6 +261,7 @@ let
-         expected = true;
-       };
-     };
-+
- in
- 
- stdenvNoCC.mkDerivation {
++If one needs to apply extra changes to the result derivation, pass the derivation transformation function to `lib.extendMkDerivation` as `lib.customisation.extendMkDerivation { transformDrv = drv: ...; }`.

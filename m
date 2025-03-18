@@ -1,29 +1,26 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
-Date: Tue, 18 Mar 2025 14:18:23 +0000
-Message-ID: <390624.rc2001168356@nixpkgs.nixlore.dev>
-In-Reply-To: <390624.rc1999791213@nixpkgs.nixlore.dev>
-References: <390624@nixpkgs.nixlore.dev> <390624.rc1999791213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radio-cli: 2.3.1 -> 2.3.2
+Date: Tue, 18 Mar 2025 14:21:51 +0000
+Message-ID: <390912.c2733440223@nixpkgs.nixlore.dev>
+In-Reply-To: <390912@nixpkgs.nixlore.dev>
+References: <390912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#discussion_r2001168356
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390912#issuecomment-2733440223
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/redirects.json b/doc/redirects.json
-> @@ -1950,21 +1983,6 @@
-> [...]
-> -  ],
-> -  "ssec-pkgs-ociTools-buildContainer-inputs": [
-> -    "index.html#ssec-pkgs-ociTools-buildContainer-inputs"
-> -  ],
-> -  "ssec-pkgs-ociTools-buildContainer-examples": [
-> -    "index.html#ssec-pkgs-ociTools-buildContainer-examples"
-> -  ],
-> -  "ex-ociTools-buildContainer-bash": [
+## `nixpkgs-review` result
 
-> You've added an error not a warning, which forces users to migrate on update rather than giving a release cycle worth of advance time, which we typically do with changes of such scope.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Fair. I'll re-introduce the `buildContainer` interface with a warning and reinstantiate the relevant old doc sections, also with a warning. In that case, I'd not even add a relocation for these yet. Are you fine with this? Or would you not keep the old documentation at all and instead have relocations?
+Command: `nixpkgs-review pr 390912`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radio-cli

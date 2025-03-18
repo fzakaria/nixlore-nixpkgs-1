@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubevpn: 2.3.13 -> 2.4.1
-Date: Tue, 18 Mar 2025 22:52:52 +0000
-Message-ID: <391104.patch.239620618768@nixpkgs.nixlore.dev>
-In-Reply-To: <391104@nixpkgs.nixlore.dev>
-References: <391104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-pairs: init at 0.2.0
+Date: Tue, 18 Mar 2025 22:53:39 +0000
+Message-ID: <391102.rc2002133709@nixpkgs.nixlore.dev>
+In-Reply-To: <391102.patch.42cea0791ee6@nixpkgs.nixlore.dev>
+References: <391102@nixpkgs.nixlore.dev> <391102.patch.42cea0791ee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391104/commits/239620618768ab6268e2875575f3b65978bb9e7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391102#discussion_r2002133709
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubevpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    cargoHash = "sha256-vkybRuym1yibaw943Gs9luYLdYEp4tgvA8e4maATiTY=";
+> +
+> +    nativeBuildInputs = [
+> +      pkg-config
+> +    ];
+> +  };
+> +
+> +  ext = stdenv.hostPlatform.extensions.sharedLibrary;
 
-diff --git a/pkgs/by-name/ku/kubevpn/package.nix b/pkgs/by-name/ku/kubevpn/package.nix
-index 8d6325c45723..84ebe5b2e068 100644
---- a/pkgs/by-name/ku/kubevpn/package.nix
-+++ b/pkgs/by-name/ku/kubevpn/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "kubevpn";
--  version = "2.3.13";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "KubeNetworks";
-     repo = "kubevpn";
-     rev = "v${version}";
--    hash = "sha256-/b4JOWU4WZgkUUiOSox/ly3t8Ehp1dAY6kVyDabjMFE=";
-+    hash = "sha256-IZna+DOavIkhGuNfVq31Hvuq5J0rylCAmNActjbA/io=";
-   };
- 
-   vendorHash = null;
+I would prefer these closer to usages when only used once. But not a blocker.

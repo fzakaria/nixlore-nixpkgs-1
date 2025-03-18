@@ -1,47 +1,78 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/modules: disallow setting config in specialArgs of evalModules
-Date: Tue, 18 Mar 2025 22:36:55 +0000
-Message-ID: <391101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/modules: disallow setting config in specialArgs of evalModules
+Date: Tue, 18 Mar 2025 22:36:56 +0000
+Message-ID: <391101.patch.962ed94e1e43@nixpkgs.nixlore.dev>
+In-Reply-To: <391101@nixpkgs.nixlore.dev>
+References: <391101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391101/commits/962ed94e1e4371ad53606e1b884b8f643f819401
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #391017, #388834
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix                          |  2 ++
+ lib/tests/modules.sh                     |  2 ++
+ lib/tests/modules/specialArgs-config.nix | 18 ++++++++++++++++++
+ 3 files changed, 22 insertions(+)
+ create mode 100644 lib/tests/modules/specialArgs-config.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391101
-base-commit: 9cf693092f4b8052a4c60864e9f7666c839b7115
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 935ef4baabad..1ee52a255a98 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -5,6 +5,7 @@ let
+     addErrorContext
+     all
+     any
++    assertMsg
+     attrByPath
+     attrNames
+     catAttrs
+@@ -101,6 +102,7 @@ let
+                 , # This would be remove in the future, Prefer _module.check option instead.
+                   check ? true
+                 }:
++    assert assertMsg (!specialArgs?config) "Do not set config in the specialArgs argument to evalModules.";
+     let
+       withWarnings = x:
+         warnIf (evalModulesArgs?args) "The args argument to evalModules is deprecated. Please set config._module.args instead."
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 1505782547f5..554d509adc3d 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -137,6 +137,8 @@ checkConfigOutput '^true$' config.result ./module-argument-default.nix
+ # gvariant
+ checkConfigOutput '^true$' config.assertion ./gvariant.nix
+ 
++# specialArgs checks for evalModules
++checkConfigError 'Do not set config in the specialArgs argument to evalModules\.' config.fail.config ./specialArgs-config.nix
+ checkConfigOutput '"ok"' config.result ./specialArgs-lib.nix
+ 
+ # https://github.com/NixOS/nixpkgs/pull/131205
+diff --git a/lib/tests/modules/specialArgs-config.nix b/lib/tests/modules/specialArgs-config.nix
+new file mode 100644
+index 000000000000..a392a870a1ee
+--- /dev/null
++++ b/lib/tests/modules/specialArgs-config.nix
+@@ -0,0 +1,18 @@
++{ lib, ... }:
++{
++  config = {
++    _module.freeformType = lib.types.anything;
++
++    fail = lib.evalModules {
++      specialArgs = {
++        config = { };
++      };
++      modules = [
++        {
++          options.a = lib.mkEnableOption "a";
++          config.a = true;
++        }
++      ];
++    };
++  };
++}

@@ -1,17 +1,29 @@
-From: "siphc" <siphc@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] pyfa: 2.60.2 -> 2.61.3
-Date: Tue, 18 Mar 2025 01:39:14 +0000
-Message-ID: <385471.c2731364915@nixpkgs.nixlore.dev>
-In-Reply-To: <385471@nixpkgs.nixlore.dev>
-References: <385471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sasmodels: 1.0.8 -> 1.0.9
+Date: Tue, 18 Mar 2025 09:35:08 +0000
+Message-ID: <385462.c2732308572@nixpkgs.nixlore.dev>
+In-Reply-To: <385462@nixpkgs.nixlore.dev>
+References: <385462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385471#issuecomment-2731364915
-X-GitHub-Login: siphc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385462#issuecomment-2732308572
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There also is a new pyfa version, but i wanna wait for this to be merged first
+## `nixpkgs-review` result
 
-@ToasterUwU feel free to update it upstream, I can backport it again when I have the time, it's good practice. :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385462`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist
+- python313Packages.sasmodels
+- python313Packages.sasmodels.dist

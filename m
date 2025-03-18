@@ -1,17 +1,39 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions-update: init
-Date: Tue, 18 Mar 2025 12:51:36 +0000
-Message-ID: <389585.rc2000978619@nixpkgs.nixlore.dev>
-In-Reply-To: <389585.patch.7267da65b7ae@nixpkgs.nixlore.dev>
-References: <389585@nixpkgs.nixlore.dev> <389585.patch.7267da65b7ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] slepc: init at 3.22.2
+Date: Tue, 18 Mar 2025 12:56:05 +0000
+Message-ID: <389678.c2733126094@nixpkgs.nixlore.dev>
+In-Reply-To: <389678@nixpkgs.nixlore.dev>
+References: <389678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389585#discussion_r2000978619
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678#issuecomment-2733126094
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vscode-extensions-update/package.nix b/pkgs/by-name/vs/vscode-extensions-update/package.nix
+## `nixpkgs-review` result
 
-These tend to be located in `maintainers/scripts/update-*`. I'm not opposed to putting them in the tree, but this isn't the "normal" location for them.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389678`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- getdp
+- petsc
+- pflotran
+- precice
+- python312Packages.petsc4py
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist
+- python312Packages.slepc4py
+- python313Packages.petsc4py
+- python313Packages.pyprecice
+- python313Packages.pyprecice.dist
+- python313Packages.slepc4py
+- slepc
+- sowing

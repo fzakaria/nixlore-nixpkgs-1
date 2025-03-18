@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
-Date: Tue, 18 Mar 2025 14:39:29 +0000
-Message-ID: <390310.merged.1742308769@nixpkgs.nixlore.dev>
-In-Reply-To: <390310@nixpkgs.nixlore.dev>
-References: <390310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.47.5 -> 2.4.0
+Date: Tue, 18 Mar 2025 15:05:00 +0000
+Message-ID: <390165.c2733590063@nixpkgs.nixlore.dev>
+In-Reply-To: <390165@nixpkgs.nixlore.dev>
+References: <390165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390165#issuecomment-2733590063
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48eb2dcd9e5816909722b58f9db6ecbbdd513dea.
+Thank you for working on this!
+I got it up and running (with cloud UI) with minimal configuration changes (had to adjust sensors config). It seems like everything is working, but I'll update in a day or two.

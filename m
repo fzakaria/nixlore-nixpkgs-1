@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] slepc: init at 3.22.2
-Date: Tue, 18 Mar 2025 13:23:21 +0000
-Message-ID: <389678.r2694522915@nixpkgs.nixlore.dev>
-In-Reply-To: <389678@nixpkgs.nixlore.dev>
-References: <389678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.klayout: 0.29.8 -> 0.29.12
+Date: Tue, 18 Mar 2025 13:23:35 +0000
+Message-ID: <389722.c2733209965@nixpkgs.nixlore.dev>
+In-Reply-To: <389722@nixpkgs.nixlore.dev>
+References: <389722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678#pullrequestreview-2694522915
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389722#issuecomment-2733209965
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Very well written, thanks again!
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

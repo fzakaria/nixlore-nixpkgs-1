@@ -1,53 +1,26 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] immich: fix cross build for FreeBSD
-Date: Tue, 18 Mar 2025 21:40:37 +0000
-Message-ID: <391089.patch.1916f27171b3@nixpkgs.nixlore.dev>
-In-Reply-To: <391089@nixpkgs.nixlore.dev>
-References: <391089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quakespasm: fix build
+Date: Tue, 18 Mar 2025 21:41:42 +0000
+Message-ID: <391088.c2734807679@nixpkgs.nixlore.dev>
+In-Reply-To: <391088@nixpkgs.nixlore.dev>
+References: <391088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391089/commits/1916f27171b3ed092591a466485784061b00a762
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391088#issuecomment-2734807679
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55061b066dc50ca1b01e3d953f982750733dcb65)
----
- pkgs/by-name/im/immich/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index ba07d913e755..14753fbc706c 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildNpmPackage,
-   fetchFromGitHub,
-   fetchpatch2,
-@@ -168,6 +169,13 @@ buildNpmPackage' {
-     # see https://github.com/immich-app/immich/issues/13971
-     substituteInPlace src/services/backup.service.ts \
-       --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/pg_dumpall`' '`pg_dump`'
-+
-+    # some part of the build wants to use un-prefixed binaries. let them.
-+    mkdir -p $TMP/bin
-+    ln -s "$(type -p ${stdenv.cc.targetPrefix}pkg-config)" $TMP/bin/pkg-config
-+    ln -s "$(type -p ${stdenv.cc.targetPrefix}c++filt)" $TMP/bin/c++filt
-+    ln -s "$(type -p ${stdenv.cc.targetPrefix}readelf)" $TMP/bin/readelf
-+    export PATH="$TMP/bin:$PATH"
-   '';
- 
-   nativeBuildInputs = [
-@@ -256,7 +264,7 @@ buildNpmPackage' {
-       Scrumplex
-       titaniumtown
-     ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-     mainProgram = "server";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391088`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- quakespasm

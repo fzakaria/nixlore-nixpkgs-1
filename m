@@ -1,78 +1,78 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] cudaPackages.gpus: disable Compute Capability 10.0a, 10.1, 10.1a and 12.0a to save space
-Date: Tue, 18 Mar 2025 08:19:41 +0000
-Message-ID: <390885.patch.9cf78b87eafe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cudaPackages.cudnn_9_8: init at 9.8.0.87
+Date: Tue, 18 Mar 2025 08:19:42 +0000
+Message-ID: <390885.patch.c47502dada55@nixpkgs.nixlore.dev>
 In-Reply-To: <390885@nixpkgs.nixlore.dev>
 References: <390885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885/commits/9cf78b87eafe30ff303a6a46a3ad7c3b9341caf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885/commits/c47502dada55c907ccdf46b86906264d032f5adf
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RTX 50{7,8,9}0 is Compute Capability 12.0
 ---
- pkgs/development/cuda-modules/gpus.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../cuda-modules/cudnn/releases.nix           | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/gpus.nix b/pkgs/development/cuda-modules/gpus.nix
-index e2b6b34b4c3d..a5466a2ef15f 100644
---- a/pkgs/development/cuda-modules/gpus.nix
-+++ b/pkgs/development/cuda-modules/gpus.nix
-@@ -26,6 +26,9 @@
- # Many thanks to Arnon Shimoni for maintaining a list of these architectures and capabilities.
- # Without your work, this would have been much more difficult.
- # https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/
-+#
-+# https://en.wikipedia.org/wiki/CUDA#GPUs_supported
-+
- [
-   {
-     # Tesla K40
-@@ -55,7 +58,7 @@
-     maxCudaVersion = null;
-   }
-   {
--    # Quadro M6000 , GeForce 900, GTX-970, GTX-980, GTX Titan X
-+    # Quadro M6000, GeForce 900, GTX-970, GTX-980, GTX Titan X
-     archName = "Maxwell";
-     computeCapability = "5.2";
-     isJetson = false;
-@@ -199,7 +202,7 @@
-     computeCapability = "10.0a";
-     isJetson = false;
-     minCudaVersion = "12.8";
--    dontDefaultAfter = null;
-+    dontDefaultAfter = "12.0"; # disable to reduce size of OnnxRuntime and Torch CUDA binaries
-     maxCudaVersion = null;
-   }
-   {
-@@ -208,7 +211,7 @@
-     computeCapability = "10.1";
-     isJetson = false;
-     minCudaVersion = "12.8";
--    dontDefaultAfter = null;
-+    dontDefaultAfter = "12.0"; # disable to reduce size of OnnxRuntime and Torch CUDA binaries
-     maxCudaVersion = null;
-   }
-   {
-@@ -217,7 +220,7 @@
-     computeCapability = "10.1a";
-     isJetson = false;
-     minCudaVersion = "12.8";
--    dontDefaultAfter = null;
-+    dontDefaultAfter = "12.0"; # disable to reduce size of OnnxRuntime and Torch CUDA binaries
-     maxCudaVersion = null;
-   }
-   {
-@@ -235,7 +238,7 @@
-     computeCapability = "12.0a";
-     isJetson = false;
-     minCudaVersion = "12.8";
--    dontDefaultAfter = null;
-+    dontDefaultAfter = "12.0"; # disable to reduce size of OnnxRuntime and Torch CUDA binaries
-     maxCudaVersion = null;
-   }
- ]
+diff --git a/pkgs/development/cuda-modules/cudnn/releases.nix b/pkgs/development/cuda-modules/cudnn/releases.nix
+index 6c9f9a73fb92..2912df74cd87 100644
+--- a/pkgs/development/cuda-modules/cudnn/releases.nix
++++ b/pkgs/development/cuda-modules/cudnn/releases.nix
+@@ -28,6 +28,13 @@
+         url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-aarch64/cudnn-linux-aarch64-9.7.1.26_cuda12-archive.tar.xz";
+         hash = "sha256-jDPWAXKOiJYpblPwg5FUSh7F0Dgg59LLnd+pX9y7r1w=";
+       }
++      {
++        version = "9.8.0.87";
++        minCudaVersion = "12.0";
++        maxCudaVersion = "12.8";
++        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-aarch64/cudnn-linux-aarch64-9.8.0.87_cuda12-archive.tar.xz";
++        hash = "sha256-8D7OP/B9FxnwYhiXOoeXzsG+OHzDF7qrW7EY3JiBmec=";
++      }
+     ];
+     # powerpc
+     linux-ppc64le = [ ];
+@@ -117,6 +124,20 @@
+         url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-9.7.1.26_cuda11-archive.tar.xz";
+         hash = "sha256-JcpY/ylUAaj37bzrJlerSDxO5KgPmpL40Mvl8VquHN4=";
+       }
++      {
++        version = "9.8.0.87";
++        minCudaVersion = "12.0";
++        maxCudaVersion = "12.8";
++        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-9.8.0.87_cuda12-archive.tar.xz";
++        hash = "sha256-IvYvR08MuzW+9UCtsdhB2mPJzT33azxOQwEPQ2ss2Fw=";
++      }
++      {
++        version = "9.8.0.87";
++        minCudaVersion = "11.8";
++        maxCudaVersion = "11.8";
++        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-sbsa/cudnn-linux-sbsa-9.8.0.87_cuda11-archive.tar.xz";
++        hash = "sha256-j/EXcV+zMjAy0bSJiAEXVWrYteV6kGAUPwy3I4TbdxA=";
++      }
+     ];
+     # x86_64
+     linux-x86_64 = [
+@@ -239,6 +260,20 @@
+         url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.7.1.26_cuda11-archive.tar.xz";
+         hash = "sha256-c6rfLRtyGjS9e5CQjQKQYlfyrdvSRs+NtY4h1o2FXqI=";
+       }
++      {
++        version = "9.8.0.87";
++        minCudaVersion = "12.0";
++        maxCudaVersion = "12.8";
++        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.8.0.87_cuda12-archive.tar.xz";
++        hash = "sha256-MhubM7sSh0BNk9VnLTUvFv6rxLIgrGrguG5LJ/JX3PQ=";
++      }
++      {
++        version = "9.8.0.87";
++        minCudaVersion = "11.8";
++        maxCudaVersion = "11.8";
++        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.8.0.87_cuda11-archive.tar.xz";
++        hash = "sha256-z03674MR2YfWQKMi9mjNUkCsPlMCq+lhfdmRtbJTJ1g=";
++      }
+     ];
+   };
+ }

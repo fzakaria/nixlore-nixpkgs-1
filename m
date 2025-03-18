@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pocket-id: init, pocket-id: init at 0.45.0
-Date: Mon, 17 Mar 2025 07:13:19 +0000
-Message-ID: <381867.c2728413918@nixpkgs.nixlore.dev>
-In-Reply-To: <381867@nixpkgs.nixlore.dev>
-References: <381867@nixpkgs.nixlore.dev>
+Subject: Re: Discussion about the use of `sudo` and `--use-remote-sudo` with `nixos-rebuild` (`switch`)
+Date: Tue, 18 Mar 2025 11:40:23 +0000
+Message-ID: <381814.c2732900702@nixpkgs.nixlore.dev>
+In-Reply-To: <381814@nixpkgs.nixlore.dev>
+References: <381814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381867#issuecomment-2728413918
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381814#issuecomment-2732900702
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only rebased in the last force push
+This was fixed with `nixos-rebuild-ng`.

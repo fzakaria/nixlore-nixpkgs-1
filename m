@@ -1,72 +1,53 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] vscode-extensions: set pname
-Date: Tue, 18 Mar 2025 20:48:29 +0000
-Message-ID: <391077.patch.e47edd6f1875@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vscode-extensions: make `pname` optional
+Date: Tue, 18 Mar 2025 20:48:30 +0000
+Message-ID: <391077.patch.6db5a533dff3@nixpkgs.nixlore.dev>
 In-Reply-To: <391077@nixpkgs.nixlore.dev>
 References: <391077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391077/commits/e47edd6f18752c5072e6bd8278cc125d75bb1f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391077/commits/6db5a533dff331c201e81a9a8504e960acf50f86
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b47ad2dfd84863fb3a8d4f83e8b93ddd892fa16)
----
- .../extensions/rust-lang.rust-analyzer/default.nix    |  3 +--
- .../editors/vscode/extensions/vscode-utils.nix        | 11 +++++++----
- 2 files changed, 8 insertions(+), 6 deletions(-)
+Many code in the wild still use `vscode-utils.buildVscodeExtension`
+with the `name` argument, so it would be better to make it optional.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-index e937da9c44b3..bcb076135ae1 100644
---- a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-@@ -72,8 +72,7 @@ let
-   };
- in
- vscode-utils.buildVscodeExtension {
--  inherit version vsix;
--  name = "${pname}-${version}";
-+  inherit version vsix pname;
-   src = "${vsix}/${pname}.zip";
-   vscodeExtUniqueId = "${publisher}.${pname}";
-   vscodeExtPublisher = publisher;
+For example, a github code search of `buildVscodeExtension` returns 100+
+results, most of them uses the `name` argument:
+
+  https://github.com/search?q=buildVscodeExtension+language%3ANix&type=code&l=Nix
+
+(cherry picked from commit 09801c985b4449de0736603b1c2d8652bfab4b93)
+---
+ .../editors/vscode/extensions/vscode-utils.nix             | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
 diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-index d457b156aa97..bd0390eaa84b 100644
+index bd0390eaa84b..74d674dced92 100644
 --- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
 +++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
 @@ -11,7 +11,7 @@
  let
    buildVscodeExtension =
      a@{
--      name,
-+      pname,
+-      pname,
++      pname ? null, # Only optional for backward compatibility.
        src,
        # Same as "Unique Identifier" on the extension's web page.
        # For the moment, only serve as unique extension dir.
-@@ -33,10 +33,13 @@ let
-       ...
-     }:
-     stdenv.mkDerivation (
--      (removeAttrs a [ "vscodeExtUniqueId" ])
-+      (removeAttrs a [
-+        "vscodeExtUniqueId"
-+        "pname"
-+      ])
-       // {
- 
--        name = "vscode-extension-${name}";
-+        pname = "vscode-extension-${pname}";
+@@ -37,9 +37,10 @@ let
+         "vscodeExtUniqueId"
+         "pname"
+       ])
+-      // {
+-
++      // (lib.optionalAttrs (pname != null) {
+         pname = "vscode-extension-${pname}";
++      })
++      // {
  
          passthru = passthru // {
            inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
-@@ -88,7 +91,7 @@ let
-         "vsix"
-       ])
-       // {
--        name = "${mktplcRef.publisher}-${mktplcRef.name}-${mktplcRef.version}";
-+        pname = "${mktplcRef.publisher}-${mktplcRef.name}";
-         version = mktplcRef.version;
-         src = if (vsix != null) then vsix else fetchVsixFromVscodeMarketplace mktplcRef;
-         vscodeExtPublisher = mktplcRef.publisher;

@@ -1,16 +1,27 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: {pipewire,alsa-ucm-conf}: UCM profiles don't get loaded nor detected
-Date: Tue, 18 Mar 2025 12:19:41 +0000
-Message-ID: <390939.c2733020014@nixpkgs.nixlore.dev>
-In-Reply-To: <390939@nixpkgs.nixlore.dev>
-References: <390939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipxe: correct licensing information
+Date: Tue, 18 Mar 2025 12:20:19 +0000
+Message-ID: <390934.rc2000924351@nixpkgs.nixlore.dev>
+In-Reply-To: <390934.patch.2b4700159d21@nixpkgs.nixlore.dev>
+References: <390934@nixpkgs.nixlore.dev> <390934.patch.2b4700159d21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390939#issuecomment-2733020014
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390934#discussion_r2000924351
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 
-I can try a kernel downgrade on the new patch?
+> diff --git a/pkgs/by-name/ip/ipxe/package.nix b/pkgs/by-name/ip/ipxe/package.nix
+> @@ -144,7 +144,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      description = "Network boot firmware";
+>      homepage = "https://ipxe.org/";
+> -    license = lib.licenses.gpl2Only;
+> +    license = with lib.licenses; [
+> +      bsd2
+> +      bsd3
+> +      gpl2Only
+> +      gpl2Plus # with UBDL exception.
+
+gpl2Only, then gpl2Plus sounds contradictory

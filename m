@@ -1,18 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: fix AGPL issues
+Subject: Re: [PATCH 0/2] [Backport release-24.11] lib.extendMkDerivation: init
 Date: Tue, 18 Mar 2025 12:46:06 +0000
-Message-ID: <390944.r2694395927@nixpkgs.nixlore.dev>
-In-Reply-To: <390944@nixpkgs.nixlore.dev>
-References: <390944@nixpkgs.nixlore.dev>
+Message-ID: <390950.c2733099759@nixpkgs.nixlore.dev>
+In-Reply-To: <390950@nixpkgs.nixlore.dev>
+References: <390950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390944#pullrequestreview-2694395927
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390950#issuecomment-2733099759
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> As a member of the honorary judiciary, I also direct the commiter in action (CIA) to also backport commits that enable finalAttrs support in individual builders.
 
-https://github.com/NixOS/nixpkgs/actions/runs/13922832734/job/38959941508?pr=390944 (nixfmt) failed.
-by the way, can we add withGhostscript or something on package like [this](https://github.com/NixOS/nixpkgs/blob/88a55dffa4d44d294c74c298daf75824dc0aafb5/pkgs/by-name/te/tetrio-desktop/package.nix#L9)?
+Your righteous honor, the humble committer in action finds that multiple PRs allow the risk profile to be distributed and understood in ways that a single PR might not be, and so humbly defers to the ones who have the power to edit or merge this PR as to the right course of action.

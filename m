@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomino: 1.6.0 -> 1.6.1
-Date: Tue, 18 Mar 2025 19:19:33 +0000
-Message-ID: <390815.merged.1742325573@nixpkgs.nixlore.dev>
-In-Reply-To: <390815@nixpkgs.nixlore.dev>
-References: <390815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-snoo: 0.6.1 -> 0.6.3
+Date: Tue, 18 Mar 2025 19:20:40 +0000
+Message-ID: <390868.r2695979897@nixpkgs.nixlore.dev>
+In-Reply-To: <390868@nixpkgs.nixlore.dev>
+References: <390868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390868#pullrequestreview-2695979897
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b554daddb32f22e33ef563cf9a2479c944f826d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

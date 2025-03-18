@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] findomain: 9.0.3 -> 9.0.4
-Date: Tue, 18 Mar 2025 19:11:22 +0000
-Message-ID: <390798.r2695947172@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 19:11:26 +0000
+Message-ID: <390798.merged.1742325086@nixpkgs.nixlore.dev>
 In-Reply-To: <390798@nixpkgs.nixlore.dev>
 References: <390798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390798#pullrequestreview-2695947172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390798
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 4e17f1771d23c0b08ab5f41f923318cb8134fa9d.

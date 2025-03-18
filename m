@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions-update: init
-Date: Tue, 18 Mar 2025 05:38:22 +0000
-Message-ID: <389585.rc2000243792@nixpkgs.nixlore.dev>
-In-Reply-To: <389585.patch.7267da65b7ae@nixpkgs.nixlore.dev>
-References: <389585@nixpkgs.nixlore.dev> <389585.patch.7267da65b7ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] turbo: 2.4.2 -> 2.4.5-canary.4
+Date: Tue, 18 Mar 2025 07:21:27 +0000
+Message-ID: <389948.rc2000363450@nixpkgs.nixlore.dev>
+In-Reply-To: <389948.rc1999868049@nixpkgs.nixlore.dev>
+References: <389948@nixpkgs.nixlore.dev> <389948.rc1999868049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389585#discussion_r2000243792
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389948#discussion_r2000363450
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vscode-extensions-update/vscode_extensions_update.py b/pkgs/by-name/vs/vscode-extensions-update/vscode_extensions_update.py
-> @@ -0,0 +1,327 @@
+> diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
+> @@ -63,20 +63,20 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +        self.allow_pre_release = self.args.pre_release
-> +        self.commit = self.args.commit
-> +        self.extension_publisher = self._get_nix_vscode_extension_publisher()
-> +        self.extension_name = self._get_nix_vscode_extension_name()
-> +        self.extension_marketplace_id = (
-> +            f"{self.extension_publisher}.{self.extension_name}"
-> +        )
-> +        if not self.attribute_path:
+>      };
+>    };
+>  
+>    meta = {
+>      description = "High-performance build system for JavaScript and TypeScript codebases";
+>      homepage = "https://turbo.build/";
+> -    changelog = "https://github.com/vercel/turbo/releases/tag/v${version}";
+> +    changelog = "https://github.com/vercel/turborepo/releases/tag/${toString finalAttrs.src.tag}";
 
-This can be moved earlier in the script.
+now that i think about it, referring to src seems wrong. Why not use `finalAttrs.version` directly?

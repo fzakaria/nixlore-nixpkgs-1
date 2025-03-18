@@ -1,33 +1,35 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zabbix50.server: fix the build with GCC14
-Date: Tue, 18 Mar 2025 19:02:16 +0000
-Message-ID: <391050.patch.0fe9b3909125@nixpkgs.nixlore.dev>
-In-Reply-To: <391050@nixpkgs.nixlore.dev>
-References: <391050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Audiobookshelf: 2.19.5 -> 2.20.0
+Date: Tue, 18 Mar 2025 19:03:11 +0000
+Message-ID: <390834.c2734430841@nixpkgs.nixlore.dev>
+In-Reply-To: <390834@nixpkgs.nixlore.dev>
+References: <390834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391050/commits/0fe9b39091252452f1d2160b4b0cc5f56d578f48
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390834#issuecomment-2734430841
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/server.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
-index d3edb9d1b733..c68e1bb44a0e 100644
---- a/pkgs/servers/monitoring/zabbix/server.nix
-+++ b/pkgs/servers/monitoring/zabbix/server.nix
-@@ -91,6 +91,10 @@ import ./versions.nix (
-       ++ optional postgresqlSupport "--with-postgresql"
-       ++ optional ipmiSupport "--with-openipmi=${openipmi.dev}";
- 
-+    env.NIX_CFLAGS_COMPILE = lib.optionalString (
-+      lib.versions.major version <= "5"
-+    ) "-Wno-error=incompatible-pointer-types";
-+
-     prePatch = ''
-       find database -name data.sql -exec sed -i 's|/usr/bin/||g' {} +
-     '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 390834`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/13930867163
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- audiobookshelf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- audiobookshelf

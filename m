@@ -1,63 +1,53 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] immich: 1.128.0 -> 1.129.0
-Date: Tue, 18 Mar 2025 21:40:36 +0000
-Message-ID: <391089.patch.13e093c25a90@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] immich: fix cross build for FreeBSD
+Date: Tue, 18 Mar 2025 21:40:37 +0000
+Message-ID: <391089.patch.1916f27171b3@nixpkgs.nixlore.dev>
 In-Reply-To: <391089@nixpkgs.nixlore.dev>
 References: <391089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391089/commits/13e093c25a906dedda093e4d2b31c57782f9666a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391089/commits/1916f27171b3ed092591a466485784061b00a762
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit a764bd4a0ba05042cb32568296f8072ecd94f82f)
+(cherry picked from commit 55061b066dc50ca1b01e3d953f982750733dcb65)
 ---
- pkgs/by-name/im/immich/sources.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/by-name/im/immich/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index 80100a86c5b1..9ee7d455a446 100644
---- a/pkgs/by-name/im/immich/sources.json
-+++ b/pkgs/by-name/im/immich/sources.json
-@@ -1,26 +1,26 @@
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index ba07d913e755..14753fbc706c 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -1,5 +1,6 @@
  {
--  "version": "1.128.0",
--  "hash": "sha256-g/lDI8/ap+CfoXH6dZKKt6xQJ79YqvWD44qW/HpOwFg=",
-+  "version": "1.129.0",
-+  "hash": "sha256-cBTWmbJLbpUPLCfa0WsO87p79mZycS/vxPD55gdEYI4=",
-   "components": {
-     "cli": {
--      "npmDepsHash": "sha256-hQlCvMkUJNUJ2QkXuQ6w7U/P3EjgYdd+qG40cKKeSzw=",
--      "version": "2.2.52"
-+      "npmDepsHash": "sha256-dMa0ZcLu2oU9jpYl3EEXTz0mY0YoK41mm6o0AGNaroU=",
-+      "version": "2.2.53"
-     },
-     "server": {
--      "npmDepsHash": "sha256-s5T/IAcpW3u7Gb37dCuIY8PR9CbR/gjye9PbQ+eLQeo=",
--      "version": "1.128.0"
-+      "npmDepsHash": "sha256-VoY+/nUtjHcgeD66DHoRR53eTLqLsGrI3V3LCO1H934=",
-+      "version": "1.129.0"
-     },
-     "web": {
--      "npmDepsHash": "sha256-/CCemxeHiitcRF2r4RWSkHHZ5BU54SjShnv4AE0l7sM=",
--      "version": "1.128.0"
-+      "npmDepsHash": "sha256-xRKKRDq0T321tbAGIrVojiVVtjYmg2p2RjoXteRIVoQ=",
-+      "version": "1.129.0"
-     },
-     "open-api/typescript-sdk": {
--      "npmDepsHash": "sha256-tLj6Wd8i1NGC5Udbd/Or4FK1IXHDMVXY6QZkkg1Ixys=",
--      "version": "1.128.0"
-+      "npmDepsHash": "sha256-ZcsVTxmMzy3fGlnHMUIzZxyXw9rDgWMcfeqqkYuF7hQ=",
-+      "version": "1.129.0"
-     },
-     "geonames": {
--      "timestamp": "20250228235146",
--      "hash": "sha256-hCnM/JjRMYolv6k8vxK3kwn6XCnUJxv/xSo2w8CWpHM="
-+      "timestamp": "20250306005539",
-+      "hash": "sha256-2JYoUVF2w4RCyPn/PRoJ0/bv/hADwoLhrwY1K/51c64="
-     }
-   }
+   lib,
++  stdenv,
+   buildNpmPackage,
+   fetchFromGitHub,
+   fetchpatch2,
+@@ -168,6 +169,13 @@ buildNpmPackage' {
+     # see https://github.com/immich-app/immich/issues/13971
+     substituteInPlace src/services/backup.service.ts \
+       --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/pg_dumpall`' '`pg_dump`'
++
++    # some part of the build wants to use un-prefixed binaries. let them.
++    mkdir -p $TMP/bin
++    ln -s "$(type -p ${stdenv.cc.targetPrefix}pkg-config)" $TMP/bin/pkg-config
++    ln -s "$(type -p ${stdenv.cc.targetPrefix}c++filt)" $TMP/bin/c++filt
++    ln -s "$(type -p ${stdenv.cc.targetPrefix}readelf)" $TMP/bin/readelf
++    export PATH="$TMP/bin:$PATH"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -256,7 +264,7 @@ buildNpmPackage' {
+       Scrumplex
+       titaniumtown
+     ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
+     mainProgram = "server";
+   };
  }

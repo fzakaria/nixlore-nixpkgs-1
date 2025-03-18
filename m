@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.12-wasmer-1.1.1 marked as broken
-Date: Tue, 18 Mar 2025 16:45:38 +0000
-Message-ID: <390963.c2733983195@nixpkgs.nixlore.dev>
-In-Reply-To: <390963@nixpkgs.nixlore.dev>
-References: <390963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ircd-hybrid: fix bug in which fails to substitute iproute2
+Date: Tue, 18 Mar 2025 16:46:56 +0000
+Message-ID: <390833.merged.1742316416@nixpkgs.nixlore.dev>
+In-Reply-To: <390833@nixpkgs.nixlore.dev>
+References: <390833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390963#issuecomment-2733983195
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390833
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And Wasmer is required for one of the Python packages you listed. Probably your best option is to use Python 3.11
+Merged into master as 437ae0fb4ec8678769296a3cf01a4dd9ac01342a.

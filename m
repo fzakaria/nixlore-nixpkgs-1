@@ -1,26 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caprice32: fix build
-Date: Tue, 18 Mar 2025 14:28:59 +0000
-Message-ID: <390972.c2733463428@nixpkgs.nixlore.dev>
-In-Reply-To: <390972@nixpkgs.nixlore.dev>
-References: <390972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.3.0 -> 2.3.1
+Date: Tue, 18 Mar 2025 14:29:42 +0000
+Message-ID: <390941.r2694813191@nixpkgs.nixlore.dev>
+In-Reply-To: <390941@nixpkgs.nixlore.dev>
+References: <390941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390972#issuecomment-2733463428
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390941#pullrequestreview-2694813191
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390972`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- caprice32
+Reviewed-by: B4dM4n <B4dM4n@users.noreply.github.com>

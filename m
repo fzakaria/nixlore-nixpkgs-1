@@ -1,56 +1,33 @@
-From: "keirlawson" <keirlawson@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: llm-mlx
-Date: Tue, 18 Mar 2025 15:44:20 +0000
-Message-ID: <390995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu_top: 0.10.3 -> 0.10.4
+Date: Tue, 18 Mar 2025 15:45:23 +0000
+Message-ID: <390825.c2733746556@nixpkgs.nixlore.dev>
+In-Reply-To: <390825@nixpkgs.nixlore.dev>
+References: <390825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390995
-X-GitHub-Login: keirlawson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390825#issuecomment-2733746556
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+## `nixpkgs-review` result
 
-Adds support for mlx models to `llm`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Upstream homepage
-
-https://github.com/simonw/llm-mlx
-
-### Source URL
-
-https://github.com/simonw/llm-mlx
-
-### License
-
-apache
-
-### Platforms
-
-aarch64-darwin
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Command: `nixpkgs-review pr 390825`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 1 package built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- amdgpu_top
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/390995
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- amdgpu_top

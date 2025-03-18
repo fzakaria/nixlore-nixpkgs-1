@@ -1,48 +1,71 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clubhouse-cli: remove
-Date: Tue, 18 Mar 2025 19:24:27 +0000
-Message-ID: <391055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clubhouse-cli: remove
+Date: Tue, 18 Mar 2025 19:24:28 +0000
+Message-ID: <391055.patch.d596c89e1558@nixpkgs.nixlore.dev>
+In-Reply-To: <391055@nixpkgs.nixlore.dev>
+References: <391055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391055/commits/d596c89e1558e8f3368947009d68c77c378e46b2
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't actually maintained this in a long time it has been failing to build for a while as well. Upstream has renamed to shortcut years ago but nobody complained about this package.
-Altogether that is pretty strong evidence that this package doesn't have any users and it that it is best to remove it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I haven't actually maintained this in a long time it has been failing
+to build for a while as well. Upstream has renamed to shortcut years
+ago but nobody complained about this package.
+Altogether that is pretty strong evidence that this package doesn't
+have any users and it that it is best to remove it.
 ---
+ pkgs/by-name/cl/clubhouse-cli/package.nix | 28 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ 2 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/by-name/cl/clubhouse-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391055
-base-commit: 17293cd076002e486812a7c824c554b75351a872
+diff --git a/pkgs/by-name/cl/clubhouse-cli/package.nix b/pkgs/by-name/cl/clubhouse-cli/package.nix
+deleted file mode 100644
+index f77b9419988b..000000000000
+--- a/pkgs/by-name/cl/clubhouse-cli/package.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  lib,
+-  buildNpmPackage,
+-  fetchFromGitHub,
+-}:
+-
+-buildNpmPackage rec {
+-  pname = "clubhouse-cli";
+-  version = "2.7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "andjosh";
+-    repo = "clubhouse-cli";
+-    rev = "v${version}";
+-    hash = "sha256-OGUEPWKL3GBIQHEDljX1gXMRDEztIrJT5ivAIcyW91k=";
+-  };
+-
+-  npmDepsHash = "sha256-QlCLEvmqLVkWwgTVlToYD6bptLp/MVfQ10Wdfr3PIr4=";
+-
+-  meta = {
+-    description = "Command line tool for viewing, creating and updating clubhouse.io stories";
+-    homepage = "https://github.com/andjosh/clubhouse-cli";
+-    changelog = "https://github.com/andjosh/clubhouse-cli/blob/${src.rev}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    mainProgram = "club";
+-    maintainers = with lib.maintainers; [ tobim ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 88249e9ca3d3..5a20dad38b58 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -445,6 +445,7 @@ mapAliases {
+   clash-verge = throw "'clash-verge' has been removed, as it was broken and unmaintained. Consider using 'clash-verge-rev' or 'clash-nyanpasu' instead"; # Added 2024-09-17
+   clasp = clingo; # added 2022-12-22
+   claws-mail-gtk3 = throw "'claws-mail-gtk3' has been renamed to/replaced by 'claws-mail'"; # Converted to throw 2024-10-17
++  clubhouse-cli = throw "'clubhouse-cli' has been removed due to lack of interest to maintain it in Nixpkgs and failing to build."; # added 2025-04-21
+   cockroachdb-bin = cockroachdb; # 2024-03-15
+   codimd = throw "'codimd' has been renamed to/replaced by 'hedgedoc'"; # Converted to throw 2024-10-17
+   inherit (libsForQt5.mauiPackages) communicator; # added 2022-05-17

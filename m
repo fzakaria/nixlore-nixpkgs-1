@@ -1,29 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.click-option-group: cleanup & skip failing test
-Date: Tue, 18 Mar 2025 16:06:34 +0000
-Message-ID: <391003.rc2001411094@nixpkgs.nixlore.dev>
-In-Reply-To: <391003.patch.5d51ccaf7d29@nixpkgs.nixlore.dev>
-References: <391003@nixpkgs.nixlore.dev> <391003.patch.5d51ccaf7d29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/modules: Init lib.mkDefinition
+Date: Tue, 18 Mar 2025 16:06:50 +0000
+Message-ID: <390983.rc2001411578@nixpkgs.nixlore.dev>
+In-Reply-To: <390983.patch.33daa3f4b910@nixpkgs.nixlore.dev>
+References: <390983@nixpkgs.nixlore.dev> <390983.patch.33daa3f4b910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391003#discussion_r2001411094
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390983#discussion_r2001411578
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/click-option-group/default.nix b/pkgs/development/python-modules/click-option-group/default.nix
-> @@ -1,32 +1,40 @@
+> diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
+> @@ -123,3 +123,47 @@ they were declared in separate modules. This can be done using
 > [...]
-> -  format = "setuptools";
-> -  disabled = pythonOlder "3.6";
-> +  pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "click-contrib";
-> -    repo = pname;
-> +    repo = "click-option-group";
+> +Usually the file location of a definition is implicit and equal to the file it came from.
+> +However, when manipulating definitions, it may be useful for them to be completely self-contained (or "free-floating").
+> +
+> +A free-floating definition is created with `mkDefinition { file = ...; value = ...; }`.
+> +
+> +Preserving the file location creates better error messages, for example when copying definitions from one option to another.
+> +
+> +Other properties like `mkOverride` `mkMerge` `mkAfter` can be used in the `value` attribute but not the other way around.
 
-This change seems unnecessary, since the variable happens to be the same.
-
-Re-using `pname` via `rec` is not like using `finalAttrs.pname`, which _would_ change when overridden. Getting the binding via `rec` is effectively constant.
+What do you mean by "the other way around"?

@@ -1,27 +1,15 @@
-From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/nbfc-linux: init
+Subject: Re: {pipewire,alsa-ucm-conf}: UCM profiles don't get loaded nor detected
 Date: Tue, 18 Mar 2025 12:13:02 +0000
-Message-ID: <390869.rc2000910920@nixpkgs.nixlore.dev>
-In-Reply-To: <390869.rc2000588968@nixpkgs.nixlore.dev>
-References: <390869@nixpkgs.nixlore.dev> <390869.rc2000588968@nixpkgs.nixlore.dev>
+Message-ID: <390939.c2733001225@nixpkgs.nixlore.dev>
+In-Reply-To: <390939@nixpkgs.nixlore.dev>
+References: <390939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390869#discussion_r2000910920
-X-GitHub-Login: YodaDaCoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390939#issuecomment-2733001225
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/nbfc-linux.nix b/nixos/modules/services/hardware/nbfc-linux.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    systemd.services.nbfc-linux = {
-> +      enable = true;
-> +      description = "NoteBook FanControl";
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig.Type = "simple";
-> +      path = [ pkgs.kmod ];
-> +      script = "${pkgs.nbfc-linux}/bin/nbfc_service --config-file /etc/nbfc-linux/config.json";
-> +    };
-
-aight so... now not passing the config directly but it is using the `nbfc` exe like upstream. thoughts?
+That smells like a kernel bug to me, but I'll run it by upstream.

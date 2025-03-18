@@ -1,15 +1,26 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3: 1.0.8 -> 1.0.9
-Date: Tue, 18 Mar 2025 14:55:53 +0000
-Message-ID: <386944.c2733560158@nixpkgs.nixlore.dev>
-In-Reply-To: <386944@nixpkgs.nixlore.dev>
-References: <386944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2_1_31: 1.31.5+rke2r1 -> 1.31.6+rke2r1
+Date: Tue, 18 Mar 2025 16:15:12 +0000
+Message-ID: <386837.c2733862646@nixpkgs.nixlore.dev>
+In-Reply-To: <386837@nixpkgs.nixlore.dev>
+References: <386837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386944#issuecomment-2733560158
-X-GitHub-Login: limeytexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386837#issuecomment-2733862646
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386837`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rke2

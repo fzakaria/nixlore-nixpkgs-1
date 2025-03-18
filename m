@@ -1,32 +1,36 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] immich: update geonames hash
-Date: Tue, 18 Mar 2025 21:40:33 +0000
-Message-ID: <391089.patch.7b31f3f616c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] immich: allow overriding of sourcesJSON
+Date: Tue, 18 Mar 2025 21:40:34 +0000
+Message-ID: <391089.patch.657ac7404194@nixpkgs.nixlore.dev>
 In-Reply-To: <391089@nixpkgs.nixlore.dev>
 References: <391089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391089/commits/7b31f3f616c44bc7859bd315112293b4cda50d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391089/commits/657ac7404194273b827d385f2f65fd34a20dc15a
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9bf27e2442bd061cb8b8e15ce29c908d5a2469fb)
+(cherry picked from commit 4ce5a83623568b4ae5878f38969d60d021edc761)
 ---
- pkgs/by-name/im/immich/sources.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/im/immich/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index 031cb33bd394..d3a300e3fb73 100644
---- a/pkgs/by-name/im/immich/sources.json
-+++ b/pkgs/by-name/im/immich/sources.json
-@@ -20,7 +20,7 @@
-     },
-     "geonames": {
-       "timestamp": "20250228235146",
--      "hash": "sha256-ljkYXqotHYkJOWRYIGHUhEWN0hVb2ELBAsZnTxLm2tU="
-+      "hash": "sha256-ACwhGe9506EIlClEVAj0yjy8PcooMscuLgZBjI2xWa8="
-     }
-   }
- }
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index 17370fc1abfe..ba07d913e755 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -31,10 +31,11 @@
+   perl,
+   pixman,
+   vips,
++  sourcesJSON ? ./sources.json,
+ }:
+ let
+   buildNpmPackage' = buildNpmPackage.override { inherit nodejs; };
+-  sources = lib.importJSON ./sources.json;
++  sources = lib.importJSON sourcesJSON;
+   inherit (sources) version;
+ 
+   buildLock = {

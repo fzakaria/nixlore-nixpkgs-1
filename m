@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgedit-gtksourceview: 299.4.0 -> 299.5.0
-Date: Tue, 18 Mar 2025 16:05:18 +0000
-Message-ID: <391005.patch.4cb534bc6856@nixpkgs.nixlore.dev>
-In-Reply-To: <391005@nixpkgs.nixlore.dev>
-References: <391005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: fix unicode support
+Date: Tue, 18 Mar 2025 16:05:41 +0000
+Message-ID: <390887.c2733827566@nixpkgs.nixlore.dev>
+In-Reply-To: <390887@nixpkgs.nixlore.dev>
+References: <390887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391005/commits/4cb534bc68567b28d5204f9885fdbd031ec75ef9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390887#issuecomment-2733827566
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgedit-gtksourceview/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@trofi pinging you ... this package has no maintainer but you made the last change.
 
-diff --git a/pkgs/by-name/li/libgedit-gtksourceview/package.nix b/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-index 722c0d19d0a4..68a47e60bfcc 100644
---- a/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-+++ b/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgedit-gtksourceview";
--  version = "299.4.0";
-+  version = "299.5.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "gedit";
-     repo = "libgedit-gtksourceview";
-     rev = finalAttrs.version;
--    hash = "sha256-befm5UIXh2aCpKN2NH0aJhCYLf9j/ug0kVDAD5xNt4k=";
-+    hash = "sha256-3HnlYLa1Zy1GRpX5fjEoXUzfB9X6nydpVjZTzJyhvIs=";
-   };
- 
-   patches = [
+Updating from version 6.4 to 6.5 introduced this change. Maybe you could have look and review this PR?
+
+The problem becomes visible when building `nix build github:NixOS/nixpkgs/d1983226a05fd11159de5ce947c45223f495ecb1#libtinfo` on the latest master. It depends on ncurses without unicode support.
+
+Since this patch triggers many rebuilds, I made this PR against staging.

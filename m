@@ -1,52 +1,83 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] cosmic-greeter: 1.0.0-alpha.2 -> 1.0.0-alpha.6
-Date: Tue, 18 Mar 2025 22:05:42 +0000
-Message-ID: <391093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cosmic-greeter: refactor
+Date: Tue, 18 Mar 2025 22:05:43 +0000
+Message-ID: <391093.patch.045224f91399@nixpkgs.nixlore.dev>
+In-Reply-To: <391093@nixpkgs.nixlore.dev>
+References: <391093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391093/commits/045224f9139951ec68d1b4922acb754bd1348904
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updates `cosmic-greeter` from `1.0.0-alpha.2` to `1.0.0-alpha.6`
-- Added myself as a package maintainer
-- Added a updateScript
-- Add X11 xkb rules paths to wrapper, because the default paths used by xkb-data crate are not compatible with Nix.
-- Use libcosmicAppHook
-- etc
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/cosmic-greeter/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391093
-base-commit: 1bab4cb2145de103e5d909c133d90210c9a71a9e
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index b6c1d204c40e..dd2c7cbb6952 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -14,23 +14,21 @@
+   wayland,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-greeter";
+   version = "1.0.0-alpha.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-greeter";
+-    rev = "epoch-${version}";
++    tag = "epoch-${finalAttrs.version}";
+     hash = "sha256-5BSsiGgL369/PePS0FmuE42tktK2bpgJziYuUEnZ2jY=";
+   };
+ 
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-5TXFE/pIeIOvy8x8c5sR3YaI8R2RTA8fzloguIpE4TM=";
+ 
+-  cargoBuildFlags = [
+-    "--all"
+-  ];
++  cargoBuildFlags = [ "--all" ];
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+@@ -38,6 +36,7 @@ rustPlatform.buildRustPackage rec {
+     just
+     pkg-config
+   ];
++
+   buildInputs = [
+     libinput
+     libxkbcommon
+@@ -47,6 +46,7 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   dontUseJustBuild = true;
++  dontUseJustCheck = true;
+ 
+   justFlags = [
+     "--set"
+@@ -64,12 +64,12 @@ rustPlatform.buildRustPackage rec {
+     substituteInPlace src/greeter.rs --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pop-os/cosmic-greeter";
+     description = "Greeter for the COSMIC Desktop Environment";
+     mainProgram = "cosmic-greeter";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ nyabinary ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ nyabinary ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

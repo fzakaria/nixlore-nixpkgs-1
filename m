@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conduit: init at 0.9.3
-Date: Tue, 18 Mar 2025 17:08:35 +0000
-Message-ID: <390967.rc2001541253@nixpkgs.nixlore.dev>
-In-Reply-To: <390967.rc2001524909@nixpkgs.nixlore.dev>
-References: <390967@nixpkgs.nixlore.dev> <390967.rc2001524909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.38.19 -> 4.39.1
+Date: Tue, 18 Mar 2025 17:09:49 +0000
+Message-ID: <390729.c2734070012@nixpkgs.nixlore.dev>
+In-Reply-To: <390729@nixpkgs.nixlore.dev>
+References: <390729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390967#discussion_r2001541253
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390729#issuecomment-2734070012
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/conduit/package.nix b/pkgs/by-name/co/conduit/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +
-> +    make test
-> +
-> +    runHook postInstallCheck
-> +  '';
-> +  doInstallCheck = true;
-
-Apparently not. If I remove the explicit definition of the phase, then the tests are not run.
+Hmm, any idea what's upsetting the manual build?

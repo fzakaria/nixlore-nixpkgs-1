@@ -1,15 +1,17 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gancio: 1.24.0 -> 1.24.4
-Date: Tue, 18 Mar 2025 18:55:56 +0000
-Message-ID: <391027.c2734413063@nixpkgs.nixlore.dev>
-In-Reply-To: <391027@nixpkgs.nixlore.dev>
-References: <391027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: init at 3.8.6
+Date: Tue, 18 Mar 2025 18:56:19 +0000
+Message-ID: <391039.rc2001789045@nixpkgs.nixlore.dev>
+In-Reply-To: <391039.rc2001730482@nixpkgs.nixlore.dev>
+References: <391039@nixpkgs.nixlore.dev> <391039.rc2001730482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391027#issuecomment-2734413063
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391039#discussion_r2001789045
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
+
+It will prevent automatic update.

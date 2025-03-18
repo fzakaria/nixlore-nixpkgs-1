@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circom: 2.2.1 -> 2.2.2
-Date: Tue, 18 Mar 2025 09:38:04 +0000
-Message-ID: <389048.merged.1742290684@nixpkgs.nixlore.dev>
-In-Reply-To: <389048@nixpkgs.nixlore.dev>
-References: <389048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmpi: fix wrapperData on darwin platform
+Date: Tue, 18 Mar 2025 10:43:53 +0000
+Message-ID: <389036.merged.1742294633@nixpkgs.nixlore.dev>
+In-Reply-To: <389036@nixpkgs.nixlore.dev>
+References: <389036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389048
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389036
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44704a02653c51a65633c1098c6769c9e4d4c94e.
+Merged into master as 403ba1850db225002eaf2380ef13147300a18097.

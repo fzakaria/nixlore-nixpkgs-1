@@ -1,19 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: init at 3.8.6
-Date: Tue, 18 Mar 2025 18:58:33 +0000
-Message-ID: <391039.rc2001792703@nixpkgs.nixlore.dev>
-In-Reply-To: <391039.rc2001730482@nixpkgs.nixlore.dev>
-References: <391039@nixpkgs.nixlore.dev> <391039.rc2001730482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] perlPackages.CryptRandom: 1.54 -> 1.57
+Date: Tue, 18 Mar 2025 18:59:40 +0000
+Message-ID: <391049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391039#discussion_r2001792703
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391049
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
+Bot-based backport to `release-24.11`, triggered by a label in #389082.
 
-TBH, just like the gnome update script, I wish there was an update script that could update all of these extensions in one go.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-They are mostly in one file, and all we need to do is fetch a file and hash it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391049
+base-commit: 9cc0c726d6d2c3d555eee9230c7683e944407068

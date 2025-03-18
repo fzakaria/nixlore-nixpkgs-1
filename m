@@ -1,73 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytest-notebook: skip failing tests, modernize
-Date: Tue, 18 Mar 2025 16:35:02 +0000
-Message-ID: <391008.c2733943703@nixpkgs.nixlore.dev>
-In-Reply-To: <391008@nixpkgs.nixlore.dev>
-References: <391008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-03-05 -> 0-unstable-2025-03-18
+Date: Tue, 18 Mar 2025 16:35:28 +0000
+Message-ID: <390997.merged.1742315728@nixpkgs.nixlore.dev>
+In-Reply-To: <390997@nixpkgs.nixlore.dev>
+References: <390997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391008#issuecomment-2733943703
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390997
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391008`
-
----
-### `x86_64-linux`
-
-  :x: 6 packages failed to build:
-
-- python312Packages.spsdk
-- python312Packages.spsdk.dist
-- python313Packages.pytest-notebook
-- python313Packages.pytest-notebook.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.pytest-notebook
-- python312Packages.pytest-notebook.dist
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.pytest-notebook
-- python313Packages.pytest-notebook.dist
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.pytest-notebook
-- python312Packages.pytest-notebook.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.pytest-notebook
-- python312Packages.pytest-notebook.dist
-- python313Packages.pytest-notebook
-- python313Packages.pytest-notebook.dist
-
----
-### `aarch64-darwin`
-
-  :x: 8 packages failed to build:
-
-- python312Packages.pytest-notebook
-- python312Packages.pytest-notebook.dist
-- python312Packages.spsdk
-- python312Packages.spsdk.dist
-- python313Packages.pytest-notebook
-- python313Packages.pytest-notebook.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
+Merged into master as b428721237ec609091a41cff5a211b4af59aedad.

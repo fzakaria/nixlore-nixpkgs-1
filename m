@@ -1,15 +1,15 @@
-From: "sokai" <sokai@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Betterbird
-Date: Mon, 17 Mar 2025 15:52:18 +0000
-Message-ID: <375417.c2730031632@nixpkgs.nixlore.dev>
-In-Reply-To: <375417@nixpkgs.nixlore.dev>
-References: <375417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: standardize JDKs on darwin
+Date: Tue, 18 Mar 2025 16:49:03 +0000
+Message-ID: <375212.merged.1742316543@nixpkgs.nixlore.dev>
+In-Reply-To: <375212@nixpkgs.nixlore.dev>
+References: <375212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375417#issuecomment-2730031632
-X-GitHub-Login: sokai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375212
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tonypachino Have you seen https://github.com/NixOS/nixpkgs/pull/351205 (+ https://github.com/NixOS/nixpkgs/issues/374952)? #JFYI
+Merged into staging as c2f78a95625af3f7e75733a44a21ff5680078dae.

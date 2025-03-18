@@ -1,24 +1,23 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "fractalbeauty" <fractalbeauty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.emojis: init at 0.7.0
-Date: Tue, 18 Mar 2025 01:23:48 +0000
-Message-ID: <390828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] senpai: 0.3.0 -> 0.4.0
+Date: Tue, 18 Mar 2025 01:47:12 +0000
+Message-ID: <390829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390828
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390829
+X-GitHub-Login: fractalbeauty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excerpt from the README:
-> This library allows you to emojify content such as: `This is a message with emojis :smile: :snake:`
+https://git.sr.ht/~delthas/senpai/refs/v0.4.0
 
-Homepage: https://github.com/alexandrevicenzi/emojis
+Removed the patch since it was merged upstream.
 
 ## Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -31,7 +30,7 @@ Homepage: https://github.com/alexandrevicenzi/emojis
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
@@ -46,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/390828
-base-commit: 965f2f0e46e8cc0efa0d400fd2fcbd40e6d8fac7
+GitHub: https://github.com/NixOS/nixpkgs/pull/390829
+base-commit: 317736b1556fc50cffc6462f47ce6d40501a1103

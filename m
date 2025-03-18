@@ -1,15 +1,17 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speechd: 0.11.5 -> 0.12.1
-Date: Tue, 18 Mar 2025 15:08:18 +0000
-Message-ID: <375043.c2733601920@nixpkgs.nixlore.dev>
-In-Reply-To: <375043@nixpkgs.nixlore.dev>
-References: <375043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lact: 0.6.0 -> 0.7.4
+Date: Tue, 18 Mar 2025 17:09:17 +0000
+Message-ID: <374771.c2734067540@nixpkgs.nixlore.dev>
+In-Reply-To: <374771@nixpkgs.nixlore.dev>
+References: <374771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375043#issuecomment-2733601920
-X-GitHub-Login: pitkling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374771#issuecomment-2734067540
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar: Just a friendly reminder to check whether my update fixed your Orca issue, in case it slipped through your inbox. Don't worry if you still do not have time to recheck.
+> `hwdata` no longer needs that `configureFlags` starting with `0.393`.
+
+Thanks. Fixed!

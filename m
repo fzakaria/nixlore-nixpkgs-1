@@ -1,72 +1,118 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "samos667" <samos667@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] closureInfo: write a doc comment
-Date: Tue, 18 Mar 2025 20:59:31 +0000
-Message-ID: <391079.patch.8215ed02154c@nixpkgs.nixlore.dev>
-In-Reply-To: <391079@nixpkgs.nixlore.dev>
-References: <391079@nixpkgs.nixlore.dev>
+Subject: nixos/kanidm: unixd support v2 config
+Date: Tue, 18 Mar 2025 21:02:36 +0000
+Message-ID: <391080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391079/commits/8215ed02154c3df42f98196e1198184536efa578
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391080
+X-GitHub-Login: samos667
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To see it, run `:doc closureInfo `nix repl -f.` on Nix 2.26+.
----
- pkgs/build-support/closure-info.nix | 39 ++++++++++++++++++++++++-----
- 1 file changed, 33 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
-index 4ccc2b799415..c255d2feaf13 100644
---- a/pkgs/build-support/closure-info.nix
-+++ b/pkgs/build-support/closure-info.nix
-@@ -1,15 +1,42 @@
--# This derivation builds two files containing information about the
--# closure of 'rootPaths': $out/store-paths contains the paths in the
--# closure, and $out/registration contains a file suitable for use with
--# "nix-store --load-db" and "nix-store --register-validity
--# --hash-given".
--
- {
-   stdenvNoCC,
-   coreutils,
-   jq,
- }:
- 
-+/**
-+  Produces metadata about the closure of the given root paths.
-+
-+  1. Total NAR size in `$out/total-nar-size`.
-+  2. Registration, suitable for `nix-store --load-db`, in `$out/registration`.
-+     Can also be used with `nix-store --register-validity --hash-given`.
-+  3. All store paths for the closure in `$out/store-paths`.
-+
-+  # Inputs
-+
-+  `rootPaths` ([Path])
-+
-+  : List of root paths to include in the closure information.
-+
-+  # Type
-+
-+  ```
-+  closureInfo :: { rootPaths :: [Path]; } -> Derivation
-+  ```
-+
-+  # Examples
-+  :::{.example}
-+  ## `pkgs.closureInfo` usage example
-+  ```
-+  pkgs.closureInfo {
-+    rootPaths = [ pkgs.hello pkgs.bc pkgs.dwarf2json ];
-+  }
-+  =>
-+  «derivation /nix/store/...-closure-info.drv»
-+  ```
-+
-+  :::
-+*/
- { rootPaths }:
- 
- assert builtins.langVersion >= 5;
+- Unstable (25.05)
+
+### Describe the bug
+
+Kanidm unixd have a new format version that provide more capabilities (notably map_group). But come with a breaking change on v1 config (pam_allowed_login_groups)
+
+v1:
+```toml
+gid_attr_map = "name"
+home_alias = "name"
+hsm_pin_path = "/var/cache/kanidm-unixd/hsm-pin"
+uid_attr_map = "name"
+pam_allowed_login_groups = ["posix-users"]
+```
+v2:
+```toml
+version = "2"
+gid_attr_map = "name"
+home_alias = "name"
+hsm_pin_path = "/var/cache/kanidm-unixd/hsm-pin"
+uid_attr_map = "name"
+
+[kanidm]
+pam_allowed_login_groups = ["posix-users"]
+[[kanidm.map_group]]
+local = "wheel"
+with = "posix-admins"
+```
+
+The issue is that nixos module explicity require services.kanidm.unixSettings.pam_allowed_login_groups to be set. Making no compatible to v2 format
+
+### Steps to reproduce
+
+```nix
+services.kanidm.unixSettings = {
+        version = "2";
+        hsm_pin_path = "/var/cache/kanidm-unixd/hsm-pin";
+        uid_attr_map = "name";
+        gid_attr_map = "name";
+        home_alias = "name";
+        kanidm = {
+          pam_allowed_login_groups = ["posix"];
+          map_group = [
+            {
+              local = "wheel";
+              "with" = "sudo";
+            }
+          ];
+        };
+      };
+```
+result in something like "require services.kanidm.unixSettings.pam_allowed_login_groups to be set" due to https://github.com/NixOS/nixpkgs/blob/c80f6a7e10b39afcc1894e02ef785b1ad0b0d7e5/nixos/modules/services/security/kanidm.nix#L371-L375
+
+### Expected behaviour
+
+Should support either v1 or v2 config
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.13.6, NixOS, 25.05 (Warbler), 25.05.20250318.f5d806a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.25.5`
+ - nixpkgs: `/nix/store/i6ihdhrnw5viahvr04wadyjsq12l1bln-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/391080

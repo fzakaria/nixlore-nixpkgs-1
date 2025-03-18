@@ -1,16 +1,15 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-rebuild: Support `system.nix` by default
-Date: Thu, 13 Mar 2025 12:02:09 +0000
-Message-ID: <333788.c2721019109@nixpkgs.nixlore.dev>
-In-Reply-To: <333788@nixpkgs.nixlore.dev>
-References: <333788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: 2.10.38 -> 2.99.10
+Date: Tue, 18 Mar 2025 10:41:13 +0000
+Message-ID: <333800.c2732626464@nixpkgs.nixlore.dev>
+In-Reply-To: <333800@nixpkgs.nixlore.dev>
+References: <333800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333788#issuecomment-2721019109
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333800#issuecomment-2732626464
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created https://github.com/NixOS/nixpkgs/pull/389487 that addresses issues pointed out in this pull request.
-_For anyone subscribed to this pull request_
+Closing as stale in favor of the linke PR

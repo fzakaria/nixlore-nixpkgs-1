@@ -1,47 +1,100 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.blink-pairs: init at 0.2.0
-Date: Tue, 18 Mar 2025 22:48:03 +0000
-Message-ID: <391102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.blink-pairs: init at 0.2.0
+Date: Tue, 18 Mar 2025 22:48:04 +0000
+Message-ID: <391102.patch.42cea0791ee6@nixpkgs.nixlore.dev>
+In-Reply-To: <391102@nixpkgs.nixlore.dev>
+References: <391102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391102/commits/42cea0791ee6fa504d1c7955c4ebdea8e8e86b0c
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds https://github.com/Saghen/blink.pairs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../non-generated/blink-pairs/default.nix     | 61 +++++++++++++++++++
+ .../editors/vim/plugins/overrides.nix         |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391102
-base-commit: eb77049c9abb1197c5a176a6966463f6ad71b321
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
+new file mode 100644
+index 000000000000..d469e1ee8dbd
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  vimUtils,
++  stdenv,
++  nix-update-script,
++}:
++let
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "Saghen";
++    repo = "blink.pairs";
++    tag = "v${version}";
++    hash = "sha256-fOOo+UnrbQJFWyqjpiFwhytlPoPRnUlGswQdZb3/ws0=";
++  };
++
++  blink-pairs-lib = rustPlatform.buildRustPackage {
++    pname = "blink-pairs";
++    inherit version src;
++
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-vkybRuym1yibaw943Gs9luYLdYEp4tgvA8e4maATiTY=";
++
++    nativeBuildInputs = [
++      pkg-config
++    ];
++  };
++in
++vimUtils.buildVimPlugin {
++  pname = "blink.pairs";
++  inherit version src;
++
++  preInstall =
++    let
++      ext = stdenv.hostPlatform.extensions.sharedLibrary;
++    in
++    ''
++      mkdir -p target/release
++      ln -s ${blink-pairs-lib}/lib/libblink_pairs${ext} target/release/
++    '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "vimPlugins.blink-pairs.blink-pairs-lib";
++    };
++
++    # needed for the update script
++    inherit blink-pairs-lib;
++  };
++
++  meta = {
++    description = "Rainbow highlighting and intelligent auto-pairs for Neovim";
++    homepage = "https://github.com/Saghen/blink.pairs";
++    changelog = "https://github.com/Saghen/blink.pairs/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ isabelroses ];
++  };
++}
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index a78d1b5c4699..c81e450df2e7 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -308,6 +308,8 @@ in
+     dependencies = [ self.plenary-nvim ];
+   };
+ 
++  blink-pairs = callPackage ./non-generated/blink-pairs { };
++
+   bluloco-nvim = super.bluloco-nvim.overrideAttrs {
+     dependencies = [ self.lush-nvim ];
+   };

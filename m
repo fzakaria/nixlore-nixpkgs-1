@@ -1,19 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] roc: init at alpha3
-Date: Tue, 18 Mar 2025 10:03:24 +0000
-Message-ID: <387308.r2693779419@nixpkgs.nixlore.dev>
-In-Reply-To: <387308@nixpkgs.nixlore.dev>
-References: <387308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openscad-unstable: add darwin specific tweaks
+Date: Tue, 18 Mar 2025 10:58:40 +0000
+Message-ID: <387525.rc2000769519@nixpkgs.nixlore.dev>
+In-Reply-To: <387525.rc1983093484@nixpkgs.nixlore.dev>
+References: <387525@nixpkgs.nixlore.dev> <387525.rc1983093484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387308#pullrequestreview-2693779419
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387525#discussion_r2000769519
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+> @@ -124,9 +125,20 @@ clangStdenv.mkDerivation rec {
+> [...]
+> -  doCheck = true;
+> +  # tests rely on sysprof which is not available on darwin
+> +  doCheck = !stdenv.hostPlatform.isDarwin;
+> +
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    mkdir $out/Applications
+> +    mv $out/bin/*.app $out/Applications
+> +    rmdir $out/bin || true
 
-Seems good to me! There may be a couple of issues in the future regarding `strictDeps`, but those can be fixed in a treewide by someone else or by you in the future. Thanks for contributing.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+This looks more like a need for rebase than a build failure.

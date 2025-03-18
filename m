@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labwc-menu-generator: 0.1.0-unstable-2025-02-12 -> 0.1.0-unstable-2025-03-08
-Date: Tue, 18 Mar 2025 19:27:06 +0000
-Message-ID: <391056.patch.28281ab3f471@nixpkgs.nixlore.dev>
-In-Reply-To: <391056@nixpkgs.nixlore.dev>
-References: <391056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dokuwiki: Remove unused enable option
+Date: Tue, 18 Mar 2025 19:39:56 +0000
+Message-ID: <391057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391056/commits/28281ab3f471d38bbd0ebd17ee1ed8ac1fddef64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391057
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labwc-menu-generator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The option has been added in 50029ed89ce5e38f0b893689762c7ead26c2f678 but never had any effect. As far as I could tell, it was only added for backward compatibility. I think it's safe to remove this after 3+ years.
 
-diff --git a/pkgs/by-name/la/labwc-menu-generator/package.nix b/pkgs/by-name/la/labwc-menu-generator/package.nix
-index 7d6b30f66adc..a9599d1eeb24 100644
---- a/pkgs/by-name/la/labwc-menu-generator/package.nix
-+++ b/pkgs/by-name/la/labwc-menu-generator/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "labwc-menu-generator";
--  version = "0.1.0-unstable-2025-02-12";
-+  version = "0.1.0-unstable-2025-03-08";
- 
-   src = fetchFromGitHub {
-     owner = "labwc";
-     repo = "labwc-menu-generator";
--    rev = "a6e96b496aff6b54bcdaacfcd24720d46d6a683a";
--    hash = "sha256-Ju/lH7mZuIsulkQ5lpgfBl9BUs0mAOobS9aBuVlMIqI=";
-+    rev = "f1aa43d776b702f29b7d1e32440f233927a1dfa9";
-+    hash = "sha256-tjfFE2RJVOhJFw29+CZkLApVS4BTjGpT3cI2WStYAOo=";
-   };
- 
-   nativeBuildInputs = [
+I opted for removal instead of implementing it since the module will just do nothing if no site is configure, thus no enable / disable switch is needed. Especially on a per-site level.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391057
+base-commit: 791ad4fd2abbea68473d551feca324c0dae69e7f

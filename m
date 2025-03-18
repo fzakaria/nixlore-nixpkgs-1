@@ -1,15 +1,19 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gradle: Drop init-deps.gradle script
-Date: Mon, 17 Mar 2025 12:45:19 +0000
-Message-ID: <383115.c2729364705@nixpkgs.nixlore.dev>
-In-Reply-To: <383115@nixpkgs.nixlore.dev>
-References: <383115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper-reapack-extension: init at 1.2.5
+Date: Tue, 18 Mar 2025 23:17:42 +0000
+Message-ID: <383221.c2734936653@nixpkgs.nixlore.dev>
+In-Reply-To: <383221@nixpkgs.nixlore.dev>
+References: <383221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383115#issuecomment-2729364705
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383221#issuecomment-2734936653
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently blocked by https://github.com/gradle/gradle/issues/32739
+Nice 👍
+I attempted packaging this but didn't get far :)
+
+I built this pr and it works for me 👍
+Is there anything needed to get this merged?

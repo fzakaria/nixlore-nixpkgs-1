@@ -1,58 +1,52 @@
-From: "jonocodes" <jonocodes@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ticktick (ARM)
-Date: Tue, 18 Mar 2025 01:51:04 +0000
-Message-ID: <390831@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zotero_7.0.11_=E2=86=92_7.0.15?=
+Date: Tue, 18 Mar 2025 01:52:02 +0000
+Message-ID: <390832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390831
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390832
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+### Nixpkgs version
 
-ticktick x86 is already in the repo.
+- Unstable (25.05)
 
-I would like an arm build to use in asahi. ticktick distributes an arm app image, and it runs fine.
+### Package name
 
-here's how arch packages it from deb
-https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=ticktick
+zotero
 
-Man, I really got to learn how to package these things myself.
+### Upstream version
 
-### Upstream homepage
+7.0.15
 
-ticktick.com
+### Nixpkgs version
 
-### Source URL
+7.0.11
 
-https://ticktick.com/download
+### Changelog
 
-### License
+https://www.zotero.org/support/changelog
 
-unfree
+### Notify maintainers
 
-### Platforms
+@AtilaSaraiva  
+@justanotherariel
 
-aarch64-linux
+---
 
-### Additional context
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-_No response_
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
+### Is this issue important to you?
 
 Add a :+1: [reaction] to [issues you find important].
 
@@ -60,4 +54,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/390831
+GitHub: https://github.com/NixOS/nixpkgs/issues/390832

@@ -1,29 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-idle: init at 0-unstable-2024-03-11
-Date: Tue, 18 Mar 2025 16:58:18 +0000
-Message-ID: <390851.rc2001523780@nixpkgs.nixlore.dev>
-In-Reply-To: <390851.patch.b01c98086cf9@nixpkgs.nixlore.dev>
-References: <390851@nixpkgs.nixlore.dev> <390851.patch.b01c98086cf9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conduit: init at 0.9.3
+Date: Tue, 18 Mar 2025 16:58:55 +0000
+Message-ID: <390967.rc2001524909@nixpkgs.nixlore.dev>
+In-Reply-To: <390967.patch.8701d7668458@nixpkgs.nixlore.dev>
+References: <390967@nixpkgs.nixlore.dev> <390967.patch.8701d7668458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390851#discussion_r2001523780
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390967#discussion_r2001524909
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-idle/package.nix b/pkgs/by-name/wl/wl-idle/package.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/by-name/co/conduit/package.nix b/pkgs/by-name/co/conduit/package.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +  };
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
 > +
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-d5OviYSAW9HFsWzO2Z+XRXsrfOhCdZLwArQrXWiypNI=";
-> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
+> +    make test
 > +
-> +  meta = {
-> +    description = "The simplest idle daemon for wayland";
+> +    runHook postInstallCheck
+> +  '';
+> +  doInstallCheck = true;
 
-```suggestion
-    description = "Simple idle daemon for wayland using the ext_idle_notify_v1 protocol";
-```
+Isn't that the default installCheckPhase?

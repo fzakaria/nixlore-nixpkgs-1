@@ -1,59 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ultralytics: 8.3.86 -> 8.3.92
-Date: Tue, 18 Mar 2025 09:44:41 +0000
-Message-ID: <390905.c2732359864@nixpkgs.nixlore.dev>
-In-Reply-To: <390905@nixpkgs.nixlore.dev>
-References: <390905@nixpkgs.nixlore.dev>
+Subject: Re: gridtracker: Crashes on launch (nw.js)
+Date: Tue, 18 Mar 2025 09:45:38 +0000
+Message-ID: <390904.c2732364432@nixpkgs.nixlore.dev>
+In-Reply-To: <390904@nixpkgs.nixlore.dev>
+References: <390904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390905#issuecomment-2732359864
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390904#issuecomment-2732364432
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Looks related to: #387111
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390905`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
+I'm tracking this issue, but haven't been on my Linux machine lately to fix it.

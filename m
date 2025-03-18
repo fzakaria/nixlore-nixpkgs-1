@@ -1,22 +1,17 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ynetd.hardened: add pow-solver binary
-Date: Tue, 18 Mar 2025 14:24:27 +0000
-Message-ID: <390843.rc2001181325@nixpkgs.nixlore.dev>
-In-Reply-To: <390843.rc2000954099@nixpkgs.nixlore.dev>
-References: <390843@nixpkgs.nixlore.dev> <390843.rc2000954099@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 14:25:12 +0000
+Message-ID: <390843.r2694795345@nixpkgs.nixlore.dev>
+In-Reply-To: <390843@nixpkgs.nixlore.dev>
+References: <390843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390843#discussion_r2001181325
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390843#pullrequestreview-2694795345
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yn/ynetd/hardened.nix b/pkgs/by-name/yn/ynetd/hardened.nix
-> @@ -12,9 +13,16 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-hUEZZEulmaV3KfKOqE1wl7y4SRUn2/HoOjVDabk5+YA=";
->    };
->  
-> +  buildInputs = [ pkgs.openssl ];
+Approved.
 
-doh
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

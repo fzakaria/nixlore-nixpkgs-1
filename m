@@ -1,40 +1,27 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixd: 2.6.0 -> 2.6.1
-Date: Tue, 18 Mar 2025 07:19:56 +0000
-Message-ID: <390879.patch.51f86fd5b9db@nixpkgs.nixlore.dev>
-In-Reply-To: <390879@nixpkgs.nixlore.dev>
-References: <390879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
+Date: Tue, 18 Mar 2025 07:21:40 +0000
+Message-ID: <390624.rc2000363763@nixpkgs.nixlore.dev>
+In-Reply-To: <390624.rc1999773588@nixpkgs.nixlore.dev>
+References: <390624@nixpkgs.nixlore.dev> <390624.rc1999773588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390879/commits/51f86fd5b9dbbd53834db956629d3ec1363b8bf0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#discussion_r2000363763
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4f4624cc81f094782c9ab645462d8a01d96ae87)
----
- pkgs/development/tools/language-servers/nixd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/oci/default.nix b/pkgs/build-support/oci/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      be the output of a `dockerTools.buildImage` call.
+> +    - `name` (string): The name of the resulting OCI image. If not provided, the name of the
+> +      Docker-style tarball will be used (with the `.tar.gz` suffix removed).
+> +    - `outputFormat` (string): The format of the resulting OCI image. Must be one of:
+> +      - `directory`: The output will be an OCI directory.
+> +      - `tarball`: The output will be a tarball of an OCI directory.
+> +  */
+> +  toOCIImage =
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index ad6aa33bf4a7..730acae29865 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -21,13 +21,13 @@
- 
- let
-   common = rec {
--    version = "2.6.0";
-+    version = "2.6.1";
- 
-     src = fetchFromGitHub {
-       owner = "nix-community";
-       repo = "nixd";
--      rev = version;
--      hash = "sha256-gYC7nbZsTDOA1cJIw9JRjwjgkvSzrlQonGTT21EZeWM=";
-+      tag = version;
-+      hash = "sha256-HbHqog4Ct8qWJegAHcEcIVNbSyzrmrFspdOk+SVUaHI=";
-     };
- 
-     nativeBuildInputs = [
+Using `lib.mkExtendDerivation`? I'm not exactly sure which the base build helper would be in that case. But I can't say I understood that linked PR a 100% yet.

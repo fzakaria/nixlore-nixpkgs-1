@@ -1,39 +1,19 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] slepc: init at 3.22.2
-Date: Tue, 18 Mar 2025 13:18:07 +0000
-Message-ID: <389678.c2733191240@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 13:23:21 +0000
+Message-ID: <389678.r2694522915@nixpkgs.nixlore.dev>
 In-Reply-To: <389678@nixpkgs.nixlore.dev>
 References: <389678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678#issuecomment-2733191240
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389678#pullrequestreview-2694522915
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Very well written, thanks again!
 
-Command: `nixpkgs-review pr 389678`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- getdp
-- petsc
-- pflotran
-- precice
-- python312Packages.petsc4py
-- python312Packages.pyprecice
-- python312Packages.pyprecice.dist
-- python312Packages.slepc4py
-- python313Packages.petsc4py
-- python313Packages.pyprecice
-- python313Packages.pyprecice.dist
-- python313Packages.slepc4py
-- slepc
-- sowing
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

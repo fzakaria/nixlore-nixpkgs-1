@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] armagetronad: fix build
-Date: Tue, 18 Mar 2025 08:21:06 +0000
-Message-ID: <390883.c2732077879@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 08:21:20 +0000
+Message-ID: <390883.c2732078698@nixpkgs.nixlore.dev>
 In-Reply-To: <390883@nixpkgs.nixlore.dev>
 References: <390883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390883#issuecomment-2732077879
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390883#issuecomment-2732078698
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 390883`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 

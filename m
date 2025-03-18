@@ -1,17 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuget-to-json: fix silent error after curl update
-Date: Tue, 18 Mar 2025 11:14:37 +0000
-Message-ID: <390928.r2694092919@nixpkgs.nixlore.dev>
-In-Reply-To: <390928@nixpkgs.nixlore.dev>
-References: <390928@nixpkgs.nixlore.dev>
+Subject: Re: Package request: YeetMouse
+Date: Tue, 18 Mar 2025 11:15:08 +0000
+Message-ID: <390861.c2732797148@nixpkgs.nixlore.dev>
+In-Reply-To: <390861@nixpkgs.nixlore.dev>
+References: <390861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390928#pullrequestreview-2694092919
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390861#issuecomment-2732797148
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Upstream gives instructions for use on NixOS: https://github.com/AndyFilter/YeetMouse/tree/master/nix

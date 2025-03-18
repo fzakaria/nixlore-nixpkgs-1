@@ -1,15 +1,37 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/navidrome: Add environmentFile config option
-Date: Tue, 18 Mar 2025 10:01:31 +0000
-Message-ID: <389471.c2732460107@nixpkgs.nixlore.dev>
-In-Reply-To: <389471@nixpkgs.nixlore.dev>
-References: <389471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.schemdraw: 0.19 -> 0.20, update dependencies
+Date: Tue, 18 Mar 2025 10:53:30 +0000
+Message-ID: <389122.c2732679396@nixpkgs.nixlore.dev>
+In-Reply-To: <389122@nixpkgs.nixlore.dev>
+References: <389122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389471#issuecomment-2732460107
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389122#issuecomment-2732679396
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @fsnkty, might you be able to have a look at this and lmk if you'd like any changes made?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389122`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.schemdraw
+- python312Packages.schemdraw.dist
+- python312Packages.ziafont
+- python312Packages.ziafont.dist
+- python312Packages.ziamath
+- python312Packages.ziamath.dist
+- python313Packages.schemdraw
+- python313Packages.schemdraw.dist
+- python313Packages.ziafont
+- python313Packages.ziafont.dist
+- python313Packages.ziamath
+- python313Packages.ziamath.dist

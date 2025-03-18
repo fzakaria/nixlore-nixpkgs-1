@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-displays: 0.3.22 -> 0.3.25
-Date: Tue, 18 Mar 2025 09:41:50 +0000
-Message-ID: <390907.patch.799b7568a42a@nixpkgs.nixlore.dev>
-In-Reply-To: <390907@nixpkgs.nixlore.dev>
-References: <390907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ultralytics: 8.3.86 -> 8.3.92
+Date: Tue, 18 Mar 2025 09:44:41 +0000
+Message-ID: <390905.c2732359864@nixpkgs.nixlore.dev>
+In-Reply-To: <390905@nixpkgs.nixlore.dev>
+References: <390905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390907/commits/799b7568a42acd4723db7890f595f0fff25eda81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390905#issuecomment-2732359864
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwg-displays/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nw/nwg-displays/package.nix b/pkgs/by-name/nw/nwg-displays/package.nix
-index a79a98919b75..9292e72dc269 100644
---- a/pkgs/by-name/nw/nwg-displays/package.nix
-+++ b/pkgs/by-name/nw/nwg-displays/package.nix
-@@ -15,13 +15,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nwg-displays";
--  version = "0.3.22";
-+  version = "0.3.25";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-displays";
-     tag = "v${version}";
--    hash = "sha256-lTFei4NR8eu5/5V9MEc/k6qQYRRZkQ5m6B7Bx9xIS6c=";
-+    hash = "sha256-Om5kz3mtrQPd5aHZwf/9BBDnPfSzMhyRp05MqX+7XzQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390905`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist

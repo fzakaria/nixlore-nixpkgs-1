@@ -1,15 +1,47 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ignite-cli: 28.8.1 -> 28.8.2
-Date: Tue, 18 Mar 2025 22:58:10 +0000
-Message-ID: <391029.c2734914048@nixpkgs.nixlore.dev>
-In-Reply-To: <391029@nixpkgs.nixlore.dev>
-References: <391029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202501: init at 20250127.1
+Date: Tue, 18 Mar 2025 23:01:57 +0000
+Message-ID: <391042.c2734918308@nixpkgs.nixlore.dev>
+In-Reply-To: <391042@nixpkgs.nixlore.dev>
+References: <391042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391029#issuecomment-2734914048
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391042#issuecomment-2734918308
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391042`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- abseil-cpp_202501
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- abseil-cpp_202501
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- abseil-cpp_202501
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- abseil-cpp_202501

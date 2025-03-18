@@ -1,38 +1,32 @@
-From: "Raagh" <Raagh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.74.1 -> 0.74.2
-Date: Tue, 18 Mar 2025 08:11:55 +0000
-Message-ID: <388683.c2732046836@nixpkgs.nixlore.dev>
-In-Reply-To: <388683@nixpkgs.nixlore.dev>
-References: <388683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apktool: 2.11.0 -> 2.11.1
+Date: Tue, 18 Mar 2025 09:22:54 +0000
+Message-ID: <388873.c2732264965@nixpkgs.nixlore.dev>
+In-Reply-To: <388873@nixpkgs.nixlore.dev>
+References: <388873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388683#issuecomment-2732046836
-X-GitHub-Login: Raagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388873#issuecomment-2732264965
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @kilianar sorry to bother you maybe you have an idea.
+## `nixpkgs-review` result
 
-I am trying to run `portfolio` on wayland but I am encountering some extreme flickering in the UI. The fix mentioned [here](https://github.com/portfolio-performance/portfolio/issues/4504) does work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I am trying to wrap the package with an environment variable so GDK_BACKEND always gets set when launching `portfolio` but failing to do so. Maybe you have an idea? 
+Command: `nixpkgs-review pr 388873`
 
+---
+### `aarch64-darwin`
 
-```nix
-  nixpkgs.overlays = [
-    (final: prev: {
-      portfolio = prev.portfolio.overrideAttrs (old: {
-        postInstall =
-          (old.postInstall or "")
-          + ''
-            wrapProgram $out/bin/portfolio --set GDK_BACKEND x11
-          '';
-      });
-    })
-  ];
-```
+  :fast_forward: 3 packages marked as broken and skipped:
 
-when launching the app from rofi it still flickers, if I launch it from the terminal with the env variable manually set it does work.
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
 
-[here](https://github.com/Raagh/dotfiles/blob/main/personal/home-manager/programs.nix) are my dotfiles in case you need them
+  :white_check_mark: 1 package built:
+
+- apktool

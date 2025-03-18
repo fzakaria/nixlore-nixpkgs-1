@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] postgresqlPackages: housekeeping
-Date: Tue, 18 Mar 2025 13:50:34 +0000
-Message-ID: <390487.c2733328897@nixpkgs.nixlore.dev>
-In-Reply-To: <390487@nixpkgs.nixlore.dev>
-References: <390487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: sync kernel settings with upstream package
+Date: Tue, 18 Mar 2025 13:59:07 +0000
+Message-ID: <390364.merged.1742306347@nixpkgs.nixlore.dev>
+In-Reply-To: <390364@nixpkgs.nixlore.dev>
+References: <390364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487#issuecomment-2733328897
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390364
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IIRC, that's the nix-bug we hit a while ago. @Ma27 were you able to fix that, btw?
-
-It should be fixed in Lix, no idea about the state in Nix.
+Merged into master as 238422191b718da91f2ccf363ea2e314a72bdfde.

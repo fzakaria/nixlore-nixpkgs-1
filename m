@@ -1,105 +1,32 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.semchunk: 3.1.2 -> 3.1.3
-Date: Tue, 18 Mar 2025 22:23:02 +0000
-Message-ID: <391016.c2734869609@nixpkgs.nixlore.dev>
-In-Reply-To: <391016@nixpkgs.nixlore.dev>
-References: <391016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/module-system: Introduce concepts
+Date: Tue, 18 Mar 2025 22:26:05 +0000
+Message-ID: <390993.c2734873645@nixpkgs.nixlore.dev>
+In-Reply-To: <390993@nixpkgs.nixlore.dev>
+References: <390993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391016#issuecomment-2734869609
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390993#issuecomment-2734873645
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+In order to further reduce scope of each PR (and also to avoid an eternal construction site) I recommend to splice out smaller chunks:
+- glossary (currently called "concepts", which is probably an okay name)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  This can be fairly standalone, with bonus points for linking a few occurrences to the new definitions
 
-Command: `nixpkgs-review pr 391016`
+- conceptual introduction (it's an eDSL adding types, etc.)
 
----
-### `aarch64-linux`
+  This can be fairly easy since we already have some places where we put serious work into boiling down concise descriptions. Again as a bonus, that change can also remove redundant occurrences and link to the new subsection from where it makes sense.
 
-  :white_check_mark: 20 packages built:
+- syntax
 
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python312Packages.semchunk
-- python312Packages.semchunk.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.semchunk
-- python313Packages.semchunk.dist
+  Most of the stuff is already in the "writing modules" section but in tutorial form. This change may as well dismantle the tutorial, and if there are valuable bits that aren't examples those can be used as inspiration to improve the tutorial on nix.dev.
 
----
-### `x86_64-darwin`
+- library
 
-  :white_check_mark: 24 packages built:
+  This should be done programmatically anyway, please let's not start another pile of unstructured characters now that we have docstrings.
 
-- docling (python312Packages.docling)
-- docling.dist (python312Packages.docling.dist)
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python312Packages.semchunk
-- python312Packages.semchunk.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.docling.dist
-- python313Packages.semchunk
-- python313Packages.semchunk.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 24 packages built:
-
-- docling (python312Packages.docling)
-- docling.dist (python312Packages.docling.dist)
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.docling-parse
-- python312Packages.docling-parse.dist
-- python312Packages.semchunk
-- python312Packages.semchunk.dist
-- python313Packages.deepsearch-toolkit
-- python313Packages.deepsearch-toolkit.dist
-- python313Packages.docling
-- python313Packages.docling-core
-- python313Packages.docling-core.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python313Packages.docling.dist
-- python313Packages.semchunk
-- python313Packages.semchunk.dist
+This is essentially what the tracking issue also says, but what I want to say is that I see no reason to splat out everything at once and leave each piece incomplete for an indefinite amount of time.

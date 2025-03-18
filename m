@@ -1,27 +1,30 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treefmt: add configuration wrappers
-Date: Tue, 18 Mar 2025 07:09:49 +0000
-Message-ID: <390147.rc2000348967@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 07:15:55 +0000
+Message-ID: <390147.rc2000356859@nixpkgs.nixlore.dev>
 In-Reply-To: <390147.patch.447f275222a9@nixpkgs.nixlore.dev>
 References: <390147@nixpkgs.nixlore.dev> <390147.patch.447f275222a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390147#discussion_r2000348967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390147#discussion_r2000356859
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treefmt/build-config.nix b/pkgs/by-name/tr/treefmt/build-config.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/by-name/tr/treefmt/package.nix b/pkgs/by-name/tr/treefmt/package.nix
+> @@ -27,13 +29,46 @@ buildGoModule rec {
 > [...]
-> +  settingsFormat = formats.toml { };
-> +  configuration = lib.evalModules {
-> +    modules = [
-> +      {
-> +        freeformType = settingsFormat.type;
-> +      }
-> +      {
-> +        _file = "<treefmt2.buildConfig args>";
+> +
+> +      # Inputs
+> +
+> +      - `name`: `String` (default `"treefmt-configured"`)
+> +      - `settings`: `Module` (default `{ }`)
+> +      - `runtimeInputs`: `[Derivation]` (default `[ ]`)
+> +    */
+> +    wrapWithConfig = callPackage ./wrap-config.nix { };
 
-Best to use ./build-config.nix to provide the actual context.
+```suggestion
+    withConfig = callPackage ./wrap-config.nix { };
+```
+`treefmt.withConfig` flows a bit better and is consisdtent with other packages such as `terraform.withPlugins`. But it's a matter of preference.

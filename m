@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ci: add keep-sorted workflow
-Date: Tue, 18 Mar 2025 21:28:26 +0000
-Message-ID: <391087.patch.60b30dd3164e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python-packages: configure keep-sorted
+Date: Tue, 18 Mar 2025 21:28:27 +0000
+Message-ID: <391087.patch.3b0f56da6197@nixpkgs.nixlore.dev>
 In-Reply-To: <391087@nixpkgs.nixlore.dev>
 References: <391087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391087/commits/60b30dd3164e656eb5ca049064781d14999fc77c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391087/commits/3b0f56da6197c20bbd56132654a9a1a424ddf743
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .github/workflows/keep-sorted.yml | 40 +++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 .github/workflows/keep-sorted.yml
+ pkgs/top-level/python-packages.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/.github/workflows/keep-sorted.yml b/.github/workflows/keep-sorted.yml
-new file mode 100644
-index 000000000000..fbc39889b87b
---- /dev/null
-+++ b/.github/workflows/keep-sorted.yml
-@@ -0,0 +1,40 @@
-+name: Check that files are sorted
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a154681c1cbf..9c9e64cab997 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -27,6 +27,8 @@ self: super: with self; {
+ 
+   setuptools = callPackage ../development/python-modules/setuptools { };
+ 
++  # keep-sorted start block=yes newline_separated=yes
 +
-+on:
-+  pull_request_target:
-+    types: [opened, synchronize, reopened]
+   a2wsgi = callPackage ../development/python-modules/a2wsgi { };
+ 
+   aafigure = callPackage ../development/python-modules/aafigure { };
+@@ -13095,11 +13097,9 @@ self: super: with self; {
+ 
+   pyqt5-multimedia = self.pyqt5.override { withMultimedia = true; };
+ 
+-  /*
+-    `pyqt5-webkit` should not be used by python libraries in
+-    pkgs/development/python-modules/*. Putting this attribute in
+-    `propagatedBuildInputs` may cause collisions.
+-  */
++  # `pyqt5-webkit` should not be used by python libraries in
++  # pkgs/development/python-modules/*. Putting this attribute in
++  # `propagatedBuildInputs` may cause collisions.
+   pyqt5-webkit = self.pyqt5.override { withWebKit = true; };
+ 
+   pyqt6 = callPackage ../development/python-modules/pyqt/6.x.nix { };
+@@ -19507,4 +19507,6 @@ self: super: with self; {
+   zxcvbn-rs-py = callPackage ../development/python-modules/zxcvbn-rs-py { };
+ 
+   zxing-cpp = callPackage ../development/python-modules/zxing-cpp { libzxing-cpp = pkgs.zxing-cpp; };
 +
-+permissions: {}
-+
-+jobs:
-+  get-merge-commit:
-+    uses: ./.github/workflows/get-merge-commit.yml
-+
-+  nixos:
-+    name: keep-sorted
-+    runs-on: ubuntu-24.04
-+    needs: get-merge-commit
-+    if: "needs.get-merge-commit.outputs.mergedSha && !contains(github.event.pull_request.title, '[skip treewide]')"
-+    steps:
-+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        with:
-+          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
-+
-+      - name: Get Nixpkgs revision for keep-sorted
-+        run: |
-+          # Pin to a commit from nixpkgs-unstable to avoid e.g. building nixfmt from staging.
-+          # This should not be a URL, because it would allow PRs to run arbitrary code in CI!
-+          rev=$(jq -r .rev ci/pinned-nixpkgs.json)
-+          echo "url=https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" >> "$GITHUB_ENV"
-+
-+      - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
-+        with:
-+          extra_nix_config: sandbox = true
-+          nix_path: nixpkgs=${{ env.url }}
-+
-+      - name: Install keep-sorted
-+        run: "nix-env -f '<nixpkgs>' -iAP keep-sorted"
-+
-+      - name: Check that Nix files are sorted
-+        run: |
-+          git ls-files | xargs keep-sorted --mode lint
++  # keep-sorted end
+ }

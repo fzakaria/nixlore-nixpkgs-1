@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netcat: Add `meta.description`
-Date: Tue, 18 Mar 2025 18:19:23 +0000
-Message-ID: <391033.c2734311758@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 18:19:30 +0000
+Message-ID: <391033.c2734312443@nixpkgs.nixlore.dev>
 In-Reply-To: <391033@nixpkgs.nixlore.dev>
 References: <391033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391033#issuecomment-2734311758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391033#issuecomment-2734312443
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

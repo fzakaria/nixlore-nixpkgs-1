@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steel: 0.6.0-unstable-2025-02-27 -> 0.6.0-unstable-2025-03-17
-Date: Tue, 18 Mar 2025 19:21:24 +0000
-Message-ID: <390859.merged.1742325684@nixpkgs.nixlore.dev>
-In-Reply-To: <390859@nixpkgs.nixlore.dev>
-References: <390859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.h5netcdf: 1.5.0 -> 1.6.1
+Date: Tue, 18 Mar 2025 19:21:52 +0000
+Message-ID: <390858.r2695983402@nixpkgs.nixlore.dev>
+In-Reply-To: <390858@nixpkgs.nixlore.dev>
+References: <390858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390858#pullrequestreview-2695983402
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8b525324ef10fd557283b895e4ac46159196d52.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

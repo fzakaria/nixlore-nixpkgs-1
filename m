@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ynetd.hardened: add pow-solver binary
-Date: Tue, 18 Mar 2025 14:38:35 +0000
-Message-ID: <390843.merged.1742308715@nixpkgs.nixlore.dev>
-In-Reply-To: <390843@nixpkgs.nixlore.dev>
-References: <390843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: improve README.md
+Date: Tue, 18 Mar 2025 14:40:42 +0000
+Message-ID: <390953.rc2001216978@nixpkgs.nixlore.dev>
+In-Reply-To: <390953.rc2000988329@nixpkgs.nixlore.dev>
+References: <390953@nixpkgs.nixlore.dev> <390953.rc2000988329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390843
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390953#discussion_r2001216978
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd564c5a2c014a6469b7ef85d18de4057e5d53d7.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/README.md b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
+> @@ -73,22 +73,22 @@ all tools that expect it in that location should work.
+> [...]
+>  ```
+>  
+>  The command above will build, run the unit tests and linters, and also check if
+>  the code is formatted. However, sometimes is more convenient to run just a few
+>  tests to debug, in this case you can run:
+>  
+> -```console
+> +```sh
+
+This also should be `console`, I just missed it.

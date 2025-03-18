@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librenms: 25.2.0 -> 25.3.0
-Date: Tue, 18 Mar 2025 14:41:12 +0000
-Message-ID: <390978.patch.67c690a70903@nixpkgs.nixlore.dev>
-In-Reply-To: <390978@nixpkgs.nixlore.dev>
-References: <390978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: improve README.md
+Date: Tue, 18 Mar 2025 14:42:21 +0000
+Message-ID: <390953.rc2001220480@nixpkgs.nixlore.dev>
+In-Reply-To: <390953.rc2000988329@nixpkgs.nixlore.dev>
+References: <390953@nixpkgs.nixlore.dev> <390953.rc2000988329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390978/commits/67c690a709038495506e83027fad6a7a4544e258
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390953#discussion_r2001220480
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librenms/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/README.md b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
+> @@ -73,22 +73,22 @@ all tools that expect it in that location should work.
+> [...]
+>  ```
+>  
+>  The command above will build, run the unit tests and linters, and also check if
+>  the code is formatted. However, sometimes is more convenient to run just a few
+>  tests to debug, in this case you can run:
+>  
+> -```console
+> +```sh
 
-diff --git a/pkgs/by-name/li/librenms/package.nix b/pkgs/by-name/li/librenms/package.nix
-index 609fd9d8e283..4fc0dd740df2 100644
---- a/pkgs/by-name/li/librenms/package.nix
-+++ b/pkgs/by-name/li/librenms/package.nix
-@@ -27,16 +27,16 @@ let
- in
- phpPackage.buildComposerProject2 rec {
-   pname = "librenms";
--  version = "25.2.0";
-+  version = "25.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "librenms";
-     repo = pname;
-     tag = version;
--    sha256 = "sha256-BzMtUYIKbfyap8TNmGy5RReKraOoafC0Jrnq8L5URtM=";
-+    sha256 = "sha256-iCcBP/BDHdTxlzgDGZzBdT0tFL26oCvMI+q2UuEg5jw=";
-   };
- 
--  vendorHash = "sha256-Dkoq84E9zP7lrvZ9P5hSIeVJf1hjuhebGxEhBkYNWDM=";
-+  vendorHash = "sha256-0YBXORA647IfR0Fes2q4lbJsgrkpcvRj1aIHJ/Te/zU=";
- 
-   php = phpPackage;
- 
+Say no more.

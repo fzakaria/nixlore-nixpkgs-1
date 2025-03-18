@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pytorch-pfn-extras: disable failing test on python 3.13
-Date: Tue, 18 Mar 2025 12:33:07 +0000
-Message-ID: <390911.merged.1742301187@nixpkgs.nixlore.dev>
-In-Reply-To: <390911@nixpkgs.nixlore.dev>
-References: <390911@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fish
+Date: Tue, 18 Mar 2025 12:34:55 +0000
+Message-ID: <390901.c2733062555@nixpkgs.nixlore.dev>
+In-Reply-To: <390901@nixpkgs.nixlore.dev>
+References: <390901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390901#issuecomment-2733062555
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ce721a80ad42a51423666fbe471fd2d8cbfde48.
+Would agree, but an underpowered phone isn’t something I can feasibly build on & QEMU is too slow :\

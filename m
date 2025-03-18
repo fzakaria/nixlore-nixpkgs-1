@@ -1,27 +1,26 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/modules: Init lib.mkDefinition
-Date: Tue, 18 Mar 2025 16:06:50 +0000
-Message-ID: <390983.rc2001411578@nixpkgs.nixlore.dev>
-In-Reply-To: <390983.patch.33daa3f4b910@nixpkgs.nixlore.dev>
-References: <390983@nixpkgs.nixlore.dev> <390983.patch.33daa3f4b910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
+Date: Tue, 18 Mar 2025 16:07:42 +0000
+Message-ID: <390624.rc2001413935@nixpkgs.nixlore.dev>
+In-Reply-To: <390624@nixpkgs.nixlore.dev>
+References: <390624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390983#discussion_r2001411578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#discussion_r2001413935
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
-> @@ -123,3 +123,47 @@ they were declared in separate modules. This can be done using
-> [...]
-> +Usually the file location of a definition is implicit and equal to the file it came from.
-> +However, when manipulating definitions, it may be useful for them to be completely self-contained (or "free-floating").
-> +
-> +A free-floating definition is created with `mkDefinition { file = ...; value = ...; }`.
-> +
-> +Preserving the file location creates better error messages, for example when copying definitions from one option to another.
-> +
-> +Other properties like `mkOverride` `mkMerge` `mkAfter` can be used in the `value` attribute but not the other way around.
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -506,6 +506,8 @@
+>    [Prisma ORM upgrade guide](https://www.prisma.io/docs/orm/more/upgrade-guides/upgrading-versions/upgrading-to-prisma-6)
+>    for more information.
+>  
+> +- `ociTools.buildContainer` has been removed in favor of `ociTools.buildImage`.
 
-What do you mean by "the other way around"?
+```suggestion
+- []{#ociTools-removed} `ociTools.buildContainer` has been removed in favor of `ociTools.buildImage`.
+```
+
+This needs to live in the Nixpkgs release notes for the redirect to work, and this makes sense because it's a Nixpkgs library.

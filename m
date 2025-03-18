@@ -1,47 +1,102 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.pytest-notebook: skip failing tests, modernize
-Date: Tue, 18 Mar 2025 16:18:59 +0000
-Message-ID: <391008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pytest-notebook: modernize
+Date: Tue, 18 Mar 2025 16:19:00 +0000
+Message-ID: <391008.patch.c5c9572f0d52@nixpkgs.nixlore.dev>
+In-Reply-To: <391008@nixpkgs.nixlore.dev>
+References: <391008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391008/commits/c5c9572f0d527656de8828d1e7cfd148552a415e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @dotlambda
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pytest-notebook/default.nix               | 28 +++++++++++--------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391008
-base-commit: b428721237ec609091a41cff5a211b4af59aedad
+diff --git a/pkgs/development/python-modules/pytest-notebook/default.nix b/pkgs/development/python-modules/pytest-notebook/default.nix
+index 69529207feac..73ed812f4c31 100644
+--- a/pkgs/development/python-modules/pytest-notebook/default.nix
++++ b/pkgs/development/python-modules/pytest-notebook/default.nix
+@@ -2,19 +2,28 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   flit-core,
++
++  # dependencies
+   attrs,
+   jsonschema,
+   nbclient,
+   nbdime,
+   nbformat,
++
++  # buildInputs
+   pytest,
++
++  # tests
+   black,
+   coverage,
+   ipykernel,
+   pytest-cov-stub,
+   pytest-regressions,
+   pytestCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,7 +38,7 @@ buildPythonPackage rec {
+     hash = "sha256-LoK0wb7rAbVbgyURCbSfckWvJDef3tPY+7V4YU1IBRU=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     flit-core
+   ];
+ 
+@@ -38,7 +47,7 @@ buildPythonPackage rec {
+     "nbclient"
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     attrs
+     jsonschema
+     nbclient
+@@ -57,26 +66,23 @@ buildPythonPackage rec {
+     pytest-cov-stub
+     pytest-regressions
+     pytestCheckHook
++    writableTmpDirAsHomeHook
+   ];
+ 
+-  preCheck = ''
+-    export HOME="$TEMP"
+-  '';
+-
+   disabledTests = [
++    # AssertionError: FILES DIFFER:
+     "test_diff_to_string"
++
++    # pytest_notebook.execution.CoverageError: An error occurred while executing coverage start-up
++    # TypeError: expected str, bytes or os.PathLike object, not NoneType
+     "test_execute_notebook_with_coverage"
+     "test_regression_coverage"
+-    "test_collection"
+-    "test_setup_with_skip_meta"
+-    "test_run_fail"
+-    "test_run_pass_with_meta"
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = {
+-    changelog = "https://github.com/chrisjsewell/pytest-notebook/blob/${src.rev}/docs/source/changelog.md";
++    changelog = "https://github.com/chrisjsewell/pytest-notebook/blob/${src.tag}/docs/source/changelog.md";
+     description = "Pytest plugin for regression testing and regenerating Jupyter Notebooks";
+     homepage = "https://github.com/chrisjsewell/pytest-notebook";
+     license = lib.licenses.bsd3;

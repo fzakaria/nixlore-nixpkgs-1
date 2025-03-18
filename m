@@ -1,95 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: 0.7.2 -> 0.8.0
-Date: Tue, 18 Mar 2025 05:58:57 +0000
-Message-ID: <390830.c2731762915@nixpkgs.nixlore.dev>
-In-Reply-To: <390830@nixpkgs.nixlore.dev>
-References: <390830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
+Date: Tue, 18 Mar 2025 06:00:20 +0000
+Message-ID: <390602.rc2000267482@nixpkgs.nixlore.dev>
+In-Reply-To: <390602.rc1998476296@nixpkgs.nixlore.dev>
+References: <390602@nixpkgs.nixlore.dev> <390602.rc1998476296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390830#issuecomment-2731762915
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#discussion_r2000267482
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/jb/jbigkit/package.nix b/pkgs/by-name/jb/jbigkit/package.nix
+> @@ -68,19 +75,28 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +    ${lib.optionalString (stdenv.hostPlatform.isDarwin) ''
+> +      install -vDm 755 libjbig/*.dylib.* -t "$out/lib/"
+> +      for lib in libjbig.dylib libjbig85.dylib; do
+> +        ln -sv "$lib.${finalAttrs.version}" "$out/lib/$lib"
+> +        ln -sv "$out/lib/$lib.${finalAttrs.version}" "$out/lib/$lib.0"
+> +      done
+> +    ''}
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 390830`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/13916221929
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- hyprlandPlugins.hycov
-- hyprlandPlugins.hyprfocus
-
-  :white_check_mark: 26 packages built:
-
-- aquamarine
-- aquamarine.dev
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscroller
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- waybar
-- xdg-desktop-portal-hyprland
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- hyprlandPlugins.hycov
-- hyprlandPlugins.hyprfocus
-
-  :white_check_mark: 26 packages built:
-
-- aquamarine
-- aquamarine.dev
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscroller
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- waybar
-- xdg-desktop-portal-hyprland
+Fair enough, let's merge this then?

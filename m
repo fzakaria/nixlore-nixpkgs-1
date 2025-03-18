@@ -1,31 +1,73 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.click-option-group: cleanup & skip failing test
-Date: Tue, 18 Mar 2025 16:34:42 +0000
-Message-ID: <391003.rc2001480298@nixpkgs.nixlore.dev>
-In-Reply-To: <391003.rc2001411094@nixpkgs.nixlore.dev>
-References: <391003@nixpkgs.nixlore.dev> <391003.rc2001411094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytest-notebook: skip failing tests, modernize
+Date: Tue, 18 Mar 2025 16:35:02 +0000
+Message-ID: <391008.c2733943703@nixpkgs.nixlore.dev>
+In-Reply-To: <391008@nixpkgs.nixlore.dev>
+References: <391008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391003#discussion_r2001480298
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391008#issuecomment-2733943703
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/click-option-group/default.nix b/pkgs/development/python-modules/click-option-group/default.nix
-> @@ -1,32 +1,40 @@
-> [...]
-> -  format = "setuptools";
-> -  disabled = pythonOlder "3.6";
-> +  pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "click-contrib";
-> -    repo = pname;
-> +    repo = "click-option-group";
+## `nixpkgs-review` result
 
-It is discouraged to inherit it from `finalAttrs`, since that could cause issues when _overriding_ the `pname` attr.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I can't see how inheriting via `rec` would ever lead to silent errors; you would get a 404 and/or hash mismatch if the `repo` argument became invalid.
+Command: `nixpkgs-review pr 391008`
 
-Either way, not a big deal.
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python313Packages.pytest-notebook
+- python313Packages.pytest-notebook.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pytest-notebook
+- python312Packages.pytest-notebook.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.pytest-notebook
+- python313Packages.pytest-notebook.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.pytest-notebook
+- python312Packages.pytest-notebook.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.pytest-notebook
+- python312Packages.pytest-notebook.dist
+- python313Packages.pytest-notebook
+- python313Packages.pytest-notebook.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.pytest-notebook
+- python312Packages.pytest-notebook.dist
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python313Packages.pytest-notebook
+- python313Packages.pytest-notebook.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist

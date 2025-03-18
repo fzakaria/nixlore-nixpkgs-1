@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Git: 2.48.1 -> 2.49.0
-Date: Mon, 17 Mar 2025 23:57:53 +0000
-Message-ID: <385402.c2731220302@nixpkgs.nixlore.dev>
-In-Reply-To: <385402@nixpkgs.nixlore.dev>
-References: <385402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: 0.18.5 -> 0.19.0
+Date: Tue, 18 Mar 2025 00:57:50 +0000
+Message-ID: <385083.merged.1742259470@nixpkgs.nixlore.dev>
+In-Reply-To: <385083@nixpkgs.nixlore.dev>
+References: <385083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385402#issuecomment-2731220302
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385083
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/runs/38862526394 indeed it did come up roses.
+Merged into master as fcd099251655af6f7c935df9baf72b5963f33e86.

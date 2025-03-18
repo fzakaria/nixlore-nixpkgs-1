@@ -1,50 +1,74 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] etcd: 3.5.16 -> 3.5.19
-Date: Tue, 18 Mar 2025 14:57:22 +0000
-Message-ID: <390981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etcd: 3.5.16 -> 3.5.19
+Date: Tue, 18 Mar 2025 14:57:23 +0000
+Message-ID: <390981.patch.8c3af1b67166@nixpkgs.nixlore.dev>
+In-Reply-To: <390981@nixpkgs.nixlore.dev>
+References: <390981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390981/commits/8c3af1b67166056d33dece63f595fc947b7c82a4
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #390588
-
-Updates the package but *downgrades* go to make the go tests pass.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-    I ran `nixosTests.etcd`
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/etcd/3.5/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390981
-base-commit: f3565357d48e8755f0c0dc14b77b1f9d65eaa115
+diff --git a/pkgs/servers/etcd/3.5/default.nix b/pkgs/servers/etcd/3.5/default.nix
+index aee1cc8892c8..5fdd4a33382c 100644
+--- a/pkgs/servers/etcd/3.5/default.nix
++++ b/pkgs/servers/etcd/3.5/default.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo123Module,
+   fetchFromGitHub,
+   symlinkJoin,
+   nixosTests,
+@@ -8,11 +8,11 @@
+ }:
+ 
+ let
+-  version = "3.5.16";
+-  etcdSrcHash = "sha256-Y70wWwd+ErRyw6n/8FXNxWM2xcQgJGfnXytdfanfzF8=";
+-  etcdServerVendorHash = "sha256-nKwaB2zcrjDArjaOnvGFQndlB0HiOaKH4rY2VsQzfOc=";
+-  etcdUtlVendorHash = "sha256-i6EQSMyH89DJItC2n8lEinqJyZ0ACruH/nRSRIGETCk=";
+-  etcdCtlVendorHash = "sha256-xEySxidbBpfycKKTg+l5WExnZjhqg2mXbnLueUZOVKc=";
++  version = "3.5.19";
++  etcdSrcHash = "sha256-UulUIjl4HS1UHJnlamhtgVqzyH+UroCQ9zarxO5Hp6M=";
++  etcdServerVendorHash = "sha256-0AXw44BpMlDQMML4HFQwdORetNrAZHlN2QG9aZwq5Ks=";
++  etcdUtlVendorHash = "sha256-RZEsk79wQJnv/8W7tVCehNsqK2awkycd6gV/4OwqdFM=";
++  etcdCtlVendorHash = "sha256-RESLrpgsWQV1Fm0vkQedlDowo+yWS4KipiwIcsCB34Y=";
+ 
+   src = fetchFromGitHub {
+     owner = "etcd-io";
+@@ -33,7 +33,7 @@ let
+     platforms = platforms.darwin ++ platforms.linux;
+   };
+ 
+-  etcdserver = buildGoModule {
++  etcdserver = buildGo123Module {
+     pname = "etcdserver";
+ 
+     inherit
+@@ -58,7 +58,7 @@ let
+     ldflags = [ "-X go.etcd.io/etcd/api/v3/version.GitSHA=GitNotFound" ];
+   };
+ 
+-  etcdutl = buildGoModule rec {
++  etcdutl = buildGo123Module rec {
+     pname = "etcdutl";
+ 
+     inherit
+@@ -73,7 +73,7 @@ let
+     modRoot = "./etcdutl";
+   };
+ 
+-  etcdctl = buildGoModule rec {
++  etcdctl = buildGo123Module rec {
+     pname = "etcdctl";
+ 
+     inherit

@@ -1,26 +1,15 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btanks: fix build on linux
-Date: Tue, 18 Mar 2025 15:18:02 +0000
-Message-ID: <390986.c2733636984@nixpkgs.nixlore.dev>
-In-Reply-To: <390986@nixpkgs.nixlore.dev>
-References: <390986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-stakeholder: init at 2025-03-17
+Date: Tue, 18 Mar 2025 15:24:21 +0000
+Message-ID: <390752.c2733661409@nixpkgs.nixlore.dev>
+In-Reply-To: <390752@nixpkgs.nixlore.dev>
+References: <390752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390986#issuecomment-2733636984
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390752#issuecomment-2733661409
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390986`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- btanks
+Closing this as duplicate of #390236, I think I forgot to check.

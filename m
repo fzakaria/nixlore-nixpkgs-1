@@ -1,15 +1,47 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: 4.18.19 -> 4.39.0
-Date: Tue, 18 Mar 2025 19:39:57 +0000
-Message-ID: <390462.closed.1742326797@nixpkgs.nixlore.dev>
-In-Reply-To: <390462@nixpkgs.nixlore.dev>
-References: <390462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamrs: add darwin support
+Date: Tue, 18 Mar 2025 19:43:39 +0000
+Message-ID: <390502.c2734529753@nixpkgs.nixlore.dev>
+In-Reply-To: <390502@nixpkgs.nixlore.dev>
+References: <390502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390462
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390502#issuecomment-2734529753
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 390502`
+
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/13931965631
+
+Download packages from cache:
+
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-390502-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/5d85zkifarjd17yhrbyza6jrd34dwwzg-hamrs-1.0.7
+```
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hamrs
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- hamrs

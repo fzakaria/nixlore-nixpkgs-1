@@ -1,27 +1,39 @@
-From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/nbfc-linux: init
-Date: Tue, 18 Mar 2025 11:01:49 +0000
-Message-ID: <390869.rc2000777065@nixpkgs.nixlore.dev>
-In-Reply-To: <390869.rc2000577862@nixpkgs.nixlore.dev>
-References: <390869@nixpkgs.nixlore.dev> <390869.rc2000577862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initrd: implement panic-on-fail interpreterless
+Date: Tue, 18 Mar 2025 11:02:29 +0000
+Message-ID: <390698.c2732725155@nixpkgs.nixlore.dev>
+In-Reply-To: <390698@nixpkgs.nixlore.dev>
+References: <390698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390869#discussion_r2000777065
-X-GitHub-Login: YodaDaCoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390698#issuecomment-2732725155
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/nbfc-linux.nix b/nixos/modules/services/hardware/nbfc-linux.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    removeSuffix "\n" (
-> +      builtins.readFile (
-> +        pkgs.runCommand "nbfc-config-list" { } ''
-> +          ${pkgs.nbfc-linux}/bin/nbfc config --list > $out
-> +        ''
-> +      )
-> +    )
-> +  );
+> In order to have initrd not depend on an interpreter like bash being present.
 
-Not sure what you mean by IFD. I'm doing this to validate that the provided `configName` is available in `nbfc-linux` (used in the assertions). Is there a better/nicer way of doing this?
+For the record, there are other script-based services in systemd initrd. But yea this is a step in that direction :)
+
+I think the `dd` output summary will be a bit of log spam. It'll probably output something like this to the journal.
+
+```
+0+1 records in
+0+1 records out
+1 byte copied, 2.017e-05 s, 49.6 kB/s
+```
+
+We could instead do something like this maybe:
+
+```
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.coreutils}/bin/echo c";
+          StandardOutput = "file:/proc/sysrq-trigger";
+        };
+```
+
+Haven't tested it, but I assume it would work.
+
+EDIT: I just realized how silly it is to worry about log spam in a service that crashes the kernel...

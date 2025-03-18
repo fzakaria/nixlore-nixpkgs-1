@@ -1,73 +1,65 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] build-support/php: enable support for `dontCheckForBrokenSymlinks` set to `true` by default
-Date: Tue, 18 Mar 2025 20:01:29 +0000
-Message-ID: <391063.patch.cdcd9fc8da6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] phpdocumentor: 3.6.0 -> 3.7.1
+Date: Tue, 18 Mar 2025 20:01:30 +0000
+Message-ID: <391063.patch.152749ea6b80@nixpkgs.nixlore.dev>
 In-Reply-To: <391063@nixpkgs.nixlore.dev>
 References: <391063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391063/commits/cdcd9fc8da6d2c9f4d658ba1dabc7b200f442ca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391063/commits/152749ea6b8024c116ce678c9b4d687e98735a10
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64b246657df86cde5a8ff8f713fbd3721cb6b598)
+(cherry picked from commit c0999f435e35bbee0968af460bc4db84bf9f6b11)
 ---
- .../php/builders/v2/build-composer-project.nix             | 3 +++
- .../php/builders/v2/build-composer-vendor.nix              | 7 ++++++-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/ph/phpdocumentor/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-index 8ba512866fda..dfa855691f91 100644
---- a/pkgs/build-support/php/builders/v2/build-composer-project.nix
-+++ b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-@@ -23,6 +23,7 @@ let
-       patches ? [ ],
-       doCheck ? true,
-       doInstallCheck ? true,
-+      dontCheckForBrokenSymlinks ? true,
-       passthru ? { },
-       meta ? { },
-       ...
-@@ -33,6 +34,7 @@ let
-         strictDeps
-         doCheck
-         doInstallCheck
-+        dontCheckForBrokenSymlinks
-         ;
+diff --git a/pkgs/by-name/ph/phpdocumentor/package.nix b/pkgs/by-name/ph/phpdocumentor/package.nix
+index d1e7603079b4..a719be228576 100644
+--- a/pkgs/by-name/ph/phpdocumentor/package.nix
++++ b/pkgs/by-name/ph/phpdocumentor/package.nix
+@@ -3,23 +3,21 @@
+   php,
+   fetchFromGitHub,
+   makeBinaryWrapper,
++  versionCheckHook,
+ }:
  
-       nativeBuildInputs = nativeBuildInputs ++ [
-@@ -95,6 +97,7 @@ let
-             composerNoPlugins
-             composerNoScripts
-             composerStrictValidation
-+            dontCheckForBrokenSymlinks
-             ;
-         });
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "phpdocumentor";
+-  version = "3.6.0";
++  version = "3.7.1";
  
-diff --git a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
-index 2bbc1311e656..6aac194e23b0 100644
---- a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
-+++ b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
-@@ -22,6 +22,7 @@ let
-       strictDeps ? true,
-       doCheck ? true,
-       doInstallCheck ? false,
-+      dontCheckForBrokenSymlinks ? true,
-       ...
-     }@args:
-     assert (lib.assertMsg (args ? pname) "mkComposerVendor expects pname argument.");
-@@ -33,7 +34,11 @@ let
-       # See https://github.com/NixOS/nix/issues/6660
-       inherit dontPatchShebangs;
+   src = fetchFromGitHub {
+     owner = "phpDocumentor";
+     repo = "phpDocumentor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8TQlqXhZ3rHmOAuxsBYa+7JD+SxMQY0NZgCyElStFag=";
++    hash = "sha256-ylwv+tW5Lyx1rooUy7wjinsutGpbLvIvXuLDGWLv24g=";
+   };
  
--      inherit buildInputs strictDeps doCheck;
-+      inherit
-+        buildInputs
-+        strictDeps
-+        doCheck
-+        ;
+-  vendorHash = "sha256-LESUhPjpj1KkFkB+JEOCGU9c6LuDQJB5Dtc/q5Bt3Og=";
+-
+-  # Needed because of the unbound version constraint on phpdocumentor/json-path
+-  composerStrictValidation = false;
++  vendorHash = "sha256-oPhe4yfOdsguXS3dF62mTr0+J1pfphsVJkMKR++c8go=";
  
-       nativeBuildInputs = nativeBuildInputs ++ [
-         composer
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+@@ -29,6 +27,13 @@ php.buildComposerProject2 (finalAttrs: {
+       --set-default APP_LOG_DIR /tmp/log
+   '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
+   meta = {
+     changelog = "https://github.com/phpDocumentor/phpDocumentor/releases/tag/v${finalAttrs.version}";
+     description = "PHP documentation generator";

@@ -1,33 +1,15 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CI: fix nixos manual should rebuild on 'lib/**' changes
-Date: Tue, 18 Mar 2025 18:53:10 +0000
-Message-ID: <391046.patch.abb0983ee988@nixpkgs.nixlore.dev>
-In-Reply-To: <391046@nixpkgs.nixlore.dev>
-References: <391046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goimports from gotools seems to depend on go at runtime in some cases.
+Date: Tue, 18 Mar 2025 18:53:59 +0000
+Message-ID: <390770.c2734407407@nixpkgs.nixlore.dev>
+In-Reply-To: <390770@nixpkgs.nixlore.dev>
+References: <390770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391046/commits/abb0983ee9883691cbefe0c40031453dacc4be2c
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390770#issuecomment-2734407407
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6c908b2c517919e97d4592197a8be1674ef293b)
----
- .github/workflows/manual-nixos-v2.yml | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
-index d9687774da19..362a73e4bb57 100644
---- a/.github/workflows/manual-nixos-v2.yml
-+++ b/.github/workflows/manual-nixos-v2.yml
-@@ -10,6 +10,9 @@ on:
-       # the release notes and some css and js files from there.
-       # See nixos/doc/manual/default.nix
-       - "doc/**"
-+      # Build when something in lib changes
-+      # Since the lib functions are used to 'massage' the options before producing the manual
-+      - "lib/**"
- 
- permissions: {}
- 
+I actually asked in NixOs Matrix chat about this, and the consensus was that gotools cannot know the go version, thats why this PR is probably not ideal. But I am unsure as well. Otherwise it looks good.

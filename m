@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glycin-loaders: enable strictDeps
-Date: Tue, 18 Mar 2025 08:51:38 +0000
-Message-ID: <390882.merged.1742287898@nixpkgs.nixlore.dev>
-In-Reply-To: <390882@nixpkgs.nixlore.dev>
-References: <390882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Tue, 18 Mar 2025 08:52:09 +0000
+Message-ID: <390856.merged.1742287929@nixpkgs.nixlore.dev>
+In-Reply-To: <390856@nixpkgs.nixlore.dev>
+References: <390856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390856
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 934ec201ddeab949f9eb6020c97319bd768e3f39.
+Merged into master as ad574c3b841f8f03c5c70255e672e99bac5e252e.

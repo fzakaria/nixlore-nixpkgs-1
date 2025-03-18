@@ -1,65 +1,166 @@
-From: "Berk D. Demir" <bdd@mindcast.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] _1password-gui: 8.10.60 -> 8.10.68
-Date: Tue, 18 Mar 2025 06:44:07 +0000
-Message-ID: <390872.patch.b958615808bc@nixpkgs.nixlore.dev>
-In-Reply-To: <390872@nixpkgs.nixlore.dev>
-References: <390872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.orbax-checkpoint: 0.11.8 -> 0.11.9
+Date: Tue, 18 Mar 2025 06:45:37 +0000
+Message-ID: <390775.c2731852580@nixpkgs.nixlore.dev>
+In-Reply-To: <390775@nixpkgs.nixlore.dev>
+References: <390775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390872/commits/b958615808bcec0c08d9d16666ccb83979c04fb6
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390775#issuecomment-2731852580
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/misc/1password-gui/sources.json | 16 ++++++++--------
- .../misc/1password-gui/versions.json             |  4 ++--
- 2 files changed, 10 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/1password-gui/sources.json b/pkgs/applications/misc/1password-gui/sources.json
-index e6f70a4e3f01..18c27f4d62fe 100644
---- a/pkgs/applications/misc/1password-gui/sources.json
-+++ b/pkgs/applications/misc/1password-gui/sources.json
-@@ -1,20 +1,20 @@
- {
-   "stable": {
-     "x86_64-linux": {
--      "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.60.x64.tar.gz",
--      "hash": "sha256-QCoV66LvGo6vA5fjuE3fG+LwehKVMPmgaDghh9YEvmA="
-+      "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.10.68.x64.tar.gz",
-+      "hash": "sha256-6MekdtKnjvrP0dai6VfBEFJ+oKf2WvPp+sU/kVIzCTw="
-     },
-     "aarch64-linux": {
--      "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.10.60.arm64.tar.gz",
--      "hash": "sha256-E5TniXur9ATJ3ER/zTFc6EiBrH/kbNvIao0ADLyBZZE="
-+      "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.10.68.arm64.tar.gz",
-+      "hash": "sha256-2SpfkLu/4K1t2ILwOBMVAXeW7rbEzsjofn8naM1Szfc="
-     },
-     "x86_64-darwin": {
--      "url": "https://downloads.1password.com/mac/1Password-8.10.60-x86_64.zip",
--      "hash": "sha256-2Nv4CHKLgCFbU1TeJQhIq8YdkJSQJXtUw2S17B8cS4s="
-+      "url": "https://downloads.1password.com/mac/1Password-8.10.68-x86_64.zip",
-+      "hash": "sha256-t/glPvEGJH+IcYyrnW0fMSEeLB8mKqGqmZ8wnVFCJpo="
-     },
-     "aarch64-darwin": {
--      "url": "https://downloads.1password.com/mac/1Password-8.10.60-aarch64.zip",
--      "hash": "sha256-drJiM8EiUM3M54+KPQdLvAmSfBH5YPqQk14yjHzoBtM="
-+      "url": "https://downloads.1password.com/mac/1Password-8.10.68-aarch64.zip",
-+      "hash": "sha256-bhmuy8gUVCv+hYSIpYXgm8a0f1+JtyKb4g5cUIJCb28="
-     }
-   },
-   "beta": {
-diff --git a/pkgs/applications/misc/1password-gui/versions.json b/pkgs/applications/misc/1password-gui/versions.json
-index 33de9068577c..95dfd6b9078d 100644
---- a/pkgs/applications/misc/1password-gui/versions.json
-+++ b/pkgs/applications/misc/1password-gui/versions.json
-@@ -1,6 +1,6 @@
- {
--  "stable-linux": "8.10.60",
--  "stable-darwin": "8.10.60",
-+  "stable-linux": "8.10.68",
-+  "stable-darwin": "8.10.68",
-   "beta-linux":"8.10.68-12.BETA",
-   "beta-darwin": "8.10.68-12.BETA"
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390775`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 42 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 42 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist

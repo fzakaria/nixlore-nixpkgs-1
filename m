@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libui-ng: 4.1-unstable-2024-12-14 -> 4.1-unstable-2025-03-15
-Date: Tue, 18 Mar 2025 19:39:44 +0000
-Message-ID: <391007.merged.1742326784@nixpkgs.nixlore.dev>
-In-Reply-To: <391007@nixpkgs.nixlore.dev>
-References: <391007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: init at 3.8.6
+Date: Tue, 18 Mar 2025 19:40:02 +0000
+Message-ID: <391039.r2696039993@nixpkgs.nixlore.dev>
+In-Reply-To: <391039@nixpkgs.nixlore.dev>
+References: <391039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391007
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391039#pullrequestreview-2696039993
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 791ad4fd2abbea68473d551feca324c0dae69e7f.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

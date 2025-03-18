@@ -1,15 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "Tygo-van-den-Hurk" <Tygo-van-den-Hurk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.74.1 -> 0.74.2
-Date: Tue, 18 Mar 2025 12:09:26 +0000
-Message-ID: <388683.c2732991275@nixpkgs.nixlore.dev>
-In-Reply-To: <388683@nixpkgs.nixlore.dev>
-References: <388683@nixpkgs.nixlore.dev>
+Subject: Re: Package request: locust
+Date: Tue, 18 Mar 2025 12:40:25 +0000
+Message-ID: <388660.c2733076277@nixpkgs.nixlore.dev>
+In-Reply-To: <388660@nixpkgs.nixlore.dev>
+References: <388660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388683#issuecomment-2732991275
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388660#issuecomment-2733076277
+X-GitHub-Login: Tygo-van-den-Hurk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using portfolio with wayland under sway without experiencing flickering issues. I tested your overlay approach, and it successfully launches portfolio in an XWayland window.
+Closing because of #388942.

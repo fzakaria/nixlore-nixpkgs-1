@@ -1,45 +1,56 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Backport 390099 to release 24.11
-Date: Tue, 18 Mar 2025 20:39:13 +0000
-Message-ID: <391074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildNpmPackage: restructure with lib.extendMkDerivation
+Date: Tue, 18 Mar 2025 20:39:14 +0000
+Message-ID: <391074.patch.e82ac2e71454@nixpkgs.nixlore.dev>
+In-Reply-To: <391074@nixpkgs.nixlore.dev>
+References: <391074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391074/commits/e82ac2e71454df6d25b68e135040c125b7320084
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+This allows using finalAttrs pattern.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 70ae16e6bff005ab5ab40090a0dae4b92fad6a57)
 ---
+ .../node/build-npm-package/default.nix              | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391074
-base-commit: 12610ada935e5ef8372a6906bf99ab822c0d4645
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index cef4de9f98f7..6e31d2536e15 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -7,6 +7,11 @@
+   cctools,
+ }@topLevelArgs:
+ 
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
++
++  extendDrvArgs =
++    finalAttrs:
+ {
+   name ? "${args.pname}-${args.version}",
+   src ? null,
+@@ -77,9 +82,7 @@ let
+     inherit nodejs;
+   };
+ in
+-stdenv.mkDerivation (
+-  args
+-  // {
++{
+     inherit npmDeps npmBuildScript;
+ 
+     nativeBuildInputs =
+@@ -103,5 +106,5 @@ stdenv.mkDerivation (
+     meta = (args.meta or { }) // {
+       platforms = args.meta.platforms or nodejs.meta.platforms;
+     };
+-  }
+-)
++  };
++}

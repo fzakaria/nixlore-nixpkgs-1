@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] naev: fix the build after luajit update
-Date: Tue, 18 Mar 2025 21:05:34 +0000
-Message-ID: <391082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] naev: fix the build after luajit update
+Date: Tue, 18 Mar 2025 21:05:35 +0000
+Message-ID: <391082.patch.f768c2db63b8@nixpkgs.nixlore.dev>
+In-Reply-To: <391082@nixpkgs.nixlore.dev>
+References: <391082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391082/commits/f768c2db63b80d9f208bb5cc03a11342b4365c59
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,38 +19,27 @@ On `staging-next` `naev` fails the build as:
       421 |   if (pose - posi >= INT_MAX)  /* (lua_Integer -> int) overflow? */
           |                      ^~~~~~~
 
-It started after commit a69699eff "luajit_2_1: 2.1.1713773202 -> 2.1.1741730670" which exposed missing include. It's already fixed upstream, but the change is a bit invasive. Let's settle on header injection.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It started after commit a69699eff "luajit_2_1: 2.1.1713773202 -> 2.1.1741730670"
+which exposed missing include. It's already fixed upstream, but the change is
+a bit invasive. Let's settle on header injection.
 ---
+ pkgs/by-name/na/naev/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391082
-base-commit: 7a546f3018ba2f3764a13c032e6fac98ce408afd
+diff --git a/pkgs/by-name/na/naev/package.nix b/pkgs/by-name/na/naev/package.nix
+index 9f52a1b623cb..e94414ba8bc2 100644
+--- a/pkgs/by-name/na/naev/package.nix
++++ b/pkgs/by-name/na/naev/package.nix
+@@ -77,6 +77,12 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs --build dat/outfits/bioship/generate.py utils/build/*.py utils/*.py
++
++    # Add a missing include to fix the build against luajit-2.1.1741730670.
++    # Otherwise the build fails as:
++    #   src/lutf8lib.c:421:22: error: 'INT_MAX' undeclared (first use in this function)
++    # TODO: drop after 0.12.3 release
++    sed -i '1i#include <limits.h>' src/lutf8lib.c
+   '';
+ 
+   meta = {

@@ -1,221 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
-Date: Tue, 18 Mar 2025 15:49:57 +0000
-Message-ID: <390602.c2733767459@nixpkgs.nixlore.dev>
-In-Reply-To: <390602@nixpkgs.nixlore.dev>
-References: <390602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] servo: 0-unstable-2025-03-05 -> 0-unstable-2025-03-18
+Date: Tue, 18 Mar 2025 15:53:35 +0000
+Message-ID: <390997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#issuecomment-2733767459
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390997
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390602`
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- conglomerate
-- frescobaldi
-- frescobaldi.dist
-
-  :x: 84 packages failed to build:
-
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- auto-multiple-choice
-- bicgl
-- bicpl
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- img2pdf (python312Packages.img2pdf)
-- img2pdf.dist (python312Packages.img2pdf.dist)
-- rep (kakounePlugins.rep)
-- latex2html
-- lilypond
-- lilypond-unstable
-- lilypond-unstable-with-fonts
-- lilypond-with-fonts
-- manga-cli
-- netpbm
-- netpbm.bin
-- netpbm.dev
-- nhentai
-- nhentai.dist
-- ocrmypdf (python312Packages.ocrmypdf)
-- ocrmypdf.dist (python312Packages.ocrmypdf.dist)
-- oobicpl
-- paperless-ngx
-- pdfarranger
-- pdfarranger.dist
-- pnglatex (python312Packages.pnglatex)
-- pnglatex.dist (python312Packages.pnglatex.dist)
-- pynac
-- python312Packages.jianpu-ly
-- python312Packages.jianpu-ly.dist
-- python313Packages.img2pdf
-- python313Packages.img2pdf.dist
-- python313Packages.jianpu-ly
-- python313Packages.jianpu-ly.dist
-- python313Packages.ocrmypdf
-- python313Packages.ocrmypdf.dist
-- python313Packages.pnglatex
-- python313Packages.pnglatex.dist
-- singular
-- sng
-- sng.man
-- tests.devShellTools.nixos
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.references
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- xplanet
-
-  :white_check_mark: 1 package built:
-
-- jbigkit
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- conglomerate
-- frescobaldi
-- frescobaldi.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 86 packages failed to build:
-
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- auto-multiple-choice
-- bicgl
-- bicpl
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- img2pdf (python312Packages.img2pdf)
-- img2pdf.dist (python312Packages.img2pdf.dist)
-- rep (kakounePlugins.rep)
-- latex2html
-- lilypond
-- lilypond-unstable
-- lilypond-unstable-with-fonts
-- lilypond-with-fonts
-- manga-cli
-- netpbm
-- netpbm.bin
-- netpbm.dev
-- nhentai
-- nhentai.dist
-- ocrmypdf (python312Packages.ocrmypdf)
-- ocrmypdf.dist (python312Packages.ocrmypdf.dist)
-- oobicpl
-- paperless-ngx
-- pdfarranger
-- pdfarranger.dist
-- pnglatex (python312Packages.pnglatex)
-- pnglatex.dist (python312Packages.pnglatex.dist)
-- pynac
-- python312Packages.jianpu-ly
-- python312Packages.jianpu-ly.dist
-- python313Packages.img2pdf
-- python313Packages.img2pdf.dist
-- python313Packages.jianpu-ly
-- python313Packages.jianpu-ly.dist
-- python313Packages.ocrmypdf
-- python313Packages.ocrmypdf.dist
-- python313Packages.pnglatex
-- python313Packages.pnglatex.dist
-- sage
-- sageWithDoc
-- singular
-- sng
-- sng.man
-- tests.devShellTools.nixos
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.references
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- xplanet
-
-  :white_check_mark: 1 package built:
-
-- jbigkit
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390997
+base-commit: 8cdd95d72121a8180664b91e11280383d6d4e272

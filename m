@@ -1,40 +1,60 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-escpr2: 1.2.27 -> 1.2.28
-Date: Tue, 18 Mar 2025 19:12:34 +0000
-Message-ID: <391052.patch.fb51d4a7526a@nixpkgs.nixlore.dev>
-In-Reply-To: <391052@nixpkgs.nixlore.dev>
-References: <391052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Cut off virtualisation.vmVariant.virtualisation.vmVariant
+Date: Tue, 18 Mar 2025 19:12:45 +0000
+Message-ID: <390717.r2695634670@nixpkgs.nixlore.dev>
+In-Reply-To: <390717@nixpkgs.nixlore.dev>
+References: <390717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391052/commits/fb51d4a7526a45fc8fae4a604237912912ca5ac1
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390717#pullrequestreview-2695634670
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ep/epson-escpr2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-index 958a2314713a..7861ad96ceb3 100644
---- a/pkgs/by-name/ep/epson-escpr2/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr2/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.2.27";
-+  version = "1.2.28";
- 
-   src = fetchurl {
-     # To find the most recent version go to
-     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
-     # and retrieve the download link for source package for arm CPU for the tar.gz (the x86 link targets to rpm source files)
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/77/53/1540531c6f47c62d3846d9a8943b1ecec7f825a1/epson-inkjet-printer-escpr2-1.2.27-1.tar.gz";
--    hash = "sha256-h1RaqkN+hdVGVy0ancqfYoeNp/TTfJYy5oRxhPizO2Q=";
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/80/15/8bd63ccd14a1966e9c3658d374686c5bb104bb04/epson-inkjet-printer-escpr2-1.2.28-1.tar.gz";
-+    hash = "sha256-lv8Hgo7JzT4igY8ek7EXdyFO34l735dpMC+gWkO5rvY=";
-   };
- 
-   buildInputs = [ cups ];
+LGTM!
+
+The following tests were successful to my expectation:
+
+```
+nix-build $(nix-instantiate --expr 'let inherit ((import ./nixos {
+  configuration = { modulesPath, ... }: {
+    imports = [ "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix" ];
+    config = {
+      virtualisation.vmVariant.networking.hostName = "vm";
+    };
+  };
+}).config.system.build) toplevel vm vmWithBootLoader; in [ toplevel vm vmWithBootLoader ]')
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/sfr7grrdh5v4y978q492qvphvgd828d4-nixos-system-nixos-25.05pre-git
+/nix/store/ihxssrwczgqnrr2x69illciai2d3j8ws-nixos-vm
+/nix/store/zps0bk3wk24nx474ddm8sfw8cqp4ax99-nixos-vm
+```
+
+```
+nix-instantiate --eval --strict --expr 'let inherit (import ./nixos {
+  configuration = { modulesPath, ... }: {
+    config = {
+      virtualisation.vmVariant.networking.hostName = "vm";
+    };
+  };
+}) config; in [ config.networking.hostName config.virtualisation.vmVariant.networking.hostName ]'
+[ "nixos" "vm" ]
+```
+
+```
+nix-instantiate --eval --strict --expr 'let inherit (import ./nixos {
+  configuration = { modulesPath, ... }: {
+    config = {
+      virtualisation.vmVariant.networking.hostName = "vm";
+    };
+  };
+}) config; in config.virtualisation.vmVariant.virtualisation.vmVariant'
+error: virtualisation.vmVariant*.virtualisation.vmVariant is not supported
+```
+
+PS. I rebased onto master before testing.
+
+Reviewed-by: aforemny <aforemny@users.noreply.github.com>

@@ -1,17 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: sync kernel settings with upstream package
+Subject: Re: Make `fetchNpmDeps` recursively look into all `package-lock.json` files in a project's root directory?
 Date: Tue, 18 Mar 2025 10:47:59 +0000
-Message-ID: <390364.rc2000741835@nixpkgs.nixlore.dev>
-In-Reply-To: <390364.rc2000712076@nixpkgs.nixlore.dev>
-References: <390364@nixpkgs.nixlore.dev> <390364.rc2000712076@nixpkgs.nixlore.dev>
+Message-ID: <390507.c2732657709@nixpkgs.nixlore.dev>
+In-Reply-To: <390507@nixpkgs.nixlore.dev>
+References: <390507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390364#discussion_r2000741835
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390507#issuecomment-2732657709
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+> The [build script](https://github.com/zotero/zotero/blob/7.0.13/js-build/build.js?rgh-link-date=2025-03-17T22%3A50%3A39.000Z) calls [another script](https://github.com/zotero/zotero/blob/7.0.13/js-build/pdf-worker.js?rgh-link-date=2025-03-17T22%3A50%3A39.000Z#L36) which runs `npm ci` within pdf-worker.
 
-Should be working now (I am building the kernel in my machine right now, so it means at least the configuration part is correctly). I also did some refactor to make it easier to override the options correctly in the future.
+Thanks for this info! I tried to trace that `npm ci` execution myself and failed to do that. 
+
+> You probably have to write separate expressions for those subpackages and then copy the build result into the tree.
+
+Indeed that's possible, and I might figure out a way to do that elegantly. I still think though that it'd be very nice if `fetchNpmDeps` would have descended to all directories containing a `package-lock.json` file.

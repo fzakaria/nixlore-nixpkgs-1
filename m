@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.hikari-crescent: 1.1.0 -> 1.2.0
-Date: Tue, 18 Mar 2025 10:42:54 +0000
-Message-ID: <390921.patch.090ab43ceb97@nixpkgs.nixlore.dev>
-In-Reply-To: <390921@nixpkgs.nixlore.dev>
-References: <390921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: init at 0.0.86, nixos/paretosecurity: init
+Date: Tue, 18 Mar 2025 10:42:55 +0000
+Message-ID: <390920.rc2000732419@nixpkgs.nixlore.dev>
+In-Reply-To: <390920.patch.75773b77be2c@nixpkgs.nixlore.dev>
+References: <390920@nixpkgs.nixlore.dev> <390920.patch.75773b77be2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390921/commits/090ab43ceb978ec9c06d16f4b7444d9cc7c785c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390920#discussion_r2000732419
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hikari-crescent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  # tests do network access, fix pending
+> +  doCheck = false;
+> +
+> +  vendorHash = "sha256-XK5ma3c84OakVYEVkEropiNU1KaZsdPpiYw0dkTdfdY=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-diff --git a/pkgs/development/python-modules/hikari-crescent/default.nix b/pkgs/development/python-modules/hikari-crescent/default.nix
-index f3a296d12712..abaa5c0d1373 100644
---- a/pkgs/development/python-modules/hikari-crescent/default.nix
-+++ b/pkgs/development/python-modules/hikari-crescent/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "hikari-crescent";
--  version = "1.1.0";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hikari-crescent";
-     repo = "hikari-crescent";
-     tag = "v${version}";
--    hash = "sha256-37QA/yBBDo7w/e7SvgXnzfxeCulyYgB+xtJY25HJ9FM=";
-+    hash = "sha256-aQjT5sAaqConUtRGcqddzwcbBJkbwYOCxvnNJpKu3yI=";
-   };
- 
-   build-system = [ poetry-core ];
+-s implies -w

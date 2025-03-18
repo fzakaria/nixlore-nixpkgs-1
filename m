@@ -1,17 +1,17 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 11.10.0 -> 11.10.1
-Date: Tue, 18 Mar 2025 07:49:35 +0000
-Message-ID: <382598.r2693339449@nixpkgs.nixlore.dev>
-In-Reply-To: <382598@nixpkgs.nixlore.dev>
-References: <382598@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 6.x: Hardware Acceleration fails on Wayland on Electron apps and Chromium browsers
+Date: Tue, 18 Mar 2025 19:57:16 +0000
+Message-ID: <382612.c2734556441@nixpkgs.nixlore.dev>
+In-Reply-To: <382612@nixpkgs.nixlore.dev>
+References: <382612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382598#pullrequestreview-2693339449
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382612#issuecomment-2734556441
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The issue is related to multiple GPU systems. Disabling integrated graphics seems to be a decent workaround, if you don't need them.
 
-Reviewed-by: beeb <beeb@users.noreply.github.com>
+According to the chromium bug tracker the patch for this issue will make it to chromium canary today. I assume it will take some time before the patch reaches electron, and that old electron versions probably won't use it.

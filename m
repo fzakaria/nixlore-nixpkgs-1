@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] posting: 2.3.0 -> 2.5.4
-Date: Tue, 18 Mar 2025 18:19:13 +0000
-Message-ID: <389665.c2734310952@nixpkgs.nixlore.dev>
-In-Reply-To: <389665@nixpkgs.nixlore.dev>
-References: <389665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery: 2.52.1 -> 2.53.2, terragrunt: 0.75.10 -> 0.76.1
+Date: Tue, 18 Mar 2025 18:27:44 +0000
+Message-ID: <389836.c2734331497@nixpkgs.nixlore.dev>
+In-Reply-To: <389836@nixpkgs.nixlore.dev>
+References: <389836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389665#issuecomment-2734310952
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389836#issuecomment-2734331497
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5295
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389836`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- git-team
+- go-mockery
+- terragrunt

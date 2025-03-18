@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp_202501: init at 20250127.1
-Date: Tue, 18 Mar 2025 19:52:07 +0000
-Message-ID: <391042.rc2001881815@nixpkgs.nixlore.dev>
-In-Reply-To: <391042@nixpkgs.nixlore.dev>
-References: <391042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/doc: recommend usage of `--use-remote-sudo` when switching configurations"
+Date: Tue, 18 Mar 2025 19:54:33 +0000
+Message-ID: <390935.merged.1742327673@nixpkgs.nixlore.dev>
+In-Reply-To: <390935@nixpkgs.nixlore.dev>
+References: <390935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391042#discussion_r2001881815
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390935
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8388,6 +8388,7 @@ with pkgs;
->        then overrideSDK stdenv { darwinMinVersion = "10.13"; }
->        else stdenv;
->    };
-> +  abseil-cpp_202501 = callPackage ../development/libraries/abseil-cpp/202501.nix { };
-
-We can drop the stdenv condition?
+Merged into master as 720efefbc0e74ffaed753c3cb1271acb5b933fae.

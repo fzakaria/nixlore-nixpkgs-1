@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fortls: 3.1.2 -> 3.2.2
-Date: Tue, 18 Mar 2025 09:56:28 +0000
-Message-ID: <390910.patch.668bcd75015f@nixpkgs.nixlore.dev>
-In-Reply-To: <390910@nixpkgs.nixlore.dev>
-References: <390910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ultralytics: 8.3.86 -> 8.3.92
+Date: Tue, 18 Mar 2025 09:57:34 +0000
+Message-ID: <390905.c2732434158@nixpkgs.nixlore.dev>
+In-Reply-To: <390905@nixpkgs.nixlore.dev>
+References: <390905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390910/commits/668bcd75015fed8d6aef28adee5192f8a817041b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390905#issuecomment-2732434158
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/fortls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/language-servers/fortls/default.nix b/pkgs/development/tools/language-servers/fortls/default.nix
-index 7f43ffe95f5d..e0b970181b57 100644
---- a/pkgs/development/tools/language-servers/fortls/default.nix
-+++ b/pkgs/development/tools/language-servers/fortls/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonApplication rec {
-   pname = "fortls";
--  version = "3.1.2";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "fortran-lang";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-mOYPtysPj+JczRPTeM1DUckAH0XC9cO1ssP8pviYa0E=";
-+    hash = "sha256-cUZBr+dtTFbd68z6ts4quIPp9XYMikUBrCq+icrZ1KU=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390905`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ultralytics
+- python312Packages.ultralytics.dist
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist

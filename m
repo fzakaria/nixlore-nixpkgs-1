@@ -1,17 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: filter out reference to `apple-sdk` package
-Date: Tue, 18 Mar 2025 13:30:43 +0000
-Message-ID: <386700.r2694554717@nixpkgs.nixlore.dev>
-In-Reply-To: <386700@nixpkgs.nixlore.dev>
-References: <386700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3: 1.0.8 -> 1.0.9
+Date: Tue, 18 Mar 2025 14:55:53 +0000
+Message-ID: <386944.c2733560158@nixpkgs.nixlore.dev>
+In-Reply-To: <386944@nixpkgs.nixlore.dev>
+References: <386944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386700#pullrequestreview-2694554717
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386944#issuecomment-2733560158
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

@@ -1,51 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] robo: update hash, add `installCheck`
-Date: Tue, 18 Mar 2025 20:01:26 +0000
-Message-ID: <391063.patch.63482fb9537a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] laravel: update hash
+Date: Tue, 18 Mar 2025 20:01:27 +0000
+Message-ID: <391063.patch.aa2914ed0c88@nixpkgs.nixlore.dev>
 In-Reply-To: <391063@nixpkgs.nixlore.dev>
 References: <391063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391063/commits/63482fb9537a86933d0f1c4d37d2f030ff8f5a34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391063/commits/aa2914ed0c8893501257c140b17bd6fe6831a097
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e8e6c413d7a189f85d3319b9e0ade14296eda53)
+(cherry picked from commit 1de8208e4a542d10b5fdfd52c35f6f2221f2df24)
 ---
- pkgs/by-name/ro/robo/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/by-name/la/laravel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ro/robo/package.nix b/pkgs/by-name/ro/robo/package.nix
-index e1713b90b5a6..5ceb4eae6bb0 100644
---- a/pkgs/by-name/ro/robo/package.nix
-+++ b/pkgs/by-name/ro/robo/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   php82,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- php82.buildComposerProject2 (finalAttrs: {
-@@ -11,11 +12,17 @@ php82.buildComposerProject2 (finalAttrs: {
+diff --git a/pkgs/by-name/la/laravel/package.nix b/pkgs/by-name/la/laravel/package.nix
+index 47aeb6210865..d6f6379fb74a 100644
+--- a/pkgs/by-name/la/laravel/package.nix
++++ b/pkgs/by-name/la/laravel/package.nix
+@@ -11,14 +11,14 @@ php.buildComposerProject2 (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "consolidation";
-     repo = "robo";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-bAT4jHvqWeYcACeyGtBwVBA2Rz+AvkZcUGLDwSf+fLg=";
+     owner = "laravel";
+     repo = "installer";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-XE1KYOlWehj1peSNj3sKNr6CKchCxRNpIjXHq7slVME=";
    };
  
--  vendorHash = "sha256-PYtZy6c/Z1GTcYyfU77uJjXCzQSfBaNkon8kqGyVq+o=";
-+  vendorHash = "sha256-vketnTu5VEgt3HBbtnTppWl3+sSSIsCB2MpvL27bxv4=";
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
+   nativeBuildInputs = [ makeWrapper ];
  
-   meta = {
-     changelog = "https://github.com/consolidation/robo/blob/${finalAttrs.version}/CHANGELOG.md";
+   composerLock = ./composer.lock;
+-  vendorHash = "sha256-jUg0hmkShzK1CAO3+Btqe3/5GFKVxRKDtIxmUuU3EdU=";
++  vendorHash = "sha256-Kid5Vp42Pme1AO9fI9e/f24Cdzi1uV8qEULFEvQDKnE=";
+ 
+   postInstall = ''
+     wrapProgram $out/bin/laravel \

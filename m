@@ -1,15 +1,27 @@
-From: "izelnakri" <izelnakri@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
-Date: Tue, 18 Mar 2025 19:52:58 +0000
-Message-ID: <387888.c2734547956@nixpkgs.nixlore.dev>
-In-Reply-To: <387888@nixpkgs.nixlore.dev>
-References: <387888@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 19:56:18 +0000
+Message-ID: <387888.rc2001887034@nixpkgs.nixlore.dev>
+In-Reply-To: <387888.patch.cc4e46284299@nixpkgs.nixlore.dev>
+References: <387888@nixpkgs.nixlore.dev> <387888.patch.cc4e46284299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#issuecomment-2734547956
-X-GitHub-Login: izelnakri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#discussion_r2001887034
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @JohnRTitor @ambroisie Can we get this PR merged? All the requested changes are made and I've 2 approvals already. Let me know if anything else is missing but I suppose this PR is ready to be merged.
+> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  pkg-config,
+> +  libudev-zero,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+Please migrate to the new finalAttrs pattern, consider rebasing to latest master first, as finalAttrs support got merged a while ago.

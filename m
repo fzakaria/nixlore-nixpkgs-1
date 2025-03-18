@@ -1,18 +1,17 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.manim: fix build
-Date: Tue, 18 Mar 2025 23:48:03 +0000
-Message-ID: <391025.c2734968877@nixpkgs.nixlore.dev>
-In-Reply-To: <391025@nixpkgs.nixlore.dev>
-References: <391025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.30 -> 0.16.32
+Date: Tue, 18 Mar 2025 23:48:13 +0000
+Message-ID: <390945.r2696535488@nixpkgs.nixlore.dev>
+In-Reply-To: <390945@nixpkgs.nixlore.dev>
+References: <390945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391025#issuecomment-2734968877
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390945#pullrequestreview-2696535488
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bpeetz
+Approved.
 
-Hey i can also apply the same fix to the manim-slides package.  Do you want me to add it to the PR?
-I also realized simply removing the `av` dependency from the `manim-slides` derivation fixes the issue. (it gets the correct version of `av` from the manim package)
+Reviewed-by: DanielSidhion <DanielSidhion@users.noreply.github.com>

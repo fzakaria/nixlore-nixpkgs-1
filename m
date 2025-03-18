@@ -1,72 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.meross-iot: 0.4.7.5 -> 0.4.9.0
-Date: Tue, 18 Mar 2025 19:53:55 +0000
-Message-ID: <391060.patch.77b99de1d065@nixpkgs.nixlore.dev>
-In-Reply-To: <391060@nixpkgs.nixlore.dev>
-References: <391060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages.rocfft: remove myself as maintainer
+Date: Tue, 18 Mar 2025 19:56:58 +0000
+Message-ID: <391061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391060/commits/77b99de1d06578938c593ffdad636b7f94948bba
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391061
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/albertogeniola/MerossIot/compare/refs/tags/0.4.7.5...0.4.9.0
+The workarounds I originally added to support building in hydra are no longer necessary and have been removed, so I'm no longer interested in maintaining this.
 
-Changelog: https://github.com/albertogeniola/MerossIot/releases/tag/0.4.9.0
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/meross-iot/default.nix           | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meross-iot/default.nix b/pkgs/development/python-modules/meross-iot/default.nix
-index 02f953c0ac8a..37d088234c92 100644
---- a/pkgs/development/python-modules/meross-iot/default.nix
-+++ b/pkgs/development/python-modules/meross-iot/default.nix
-@@ -4,25 +4,21 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   paho-mqtt,
--  pythonOlder,
-   pycryptodomex,
-   requests,
--  retrying,
-   setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "meross-iot";
--  version = "0.4.7.5";
-+  version = "0.4.9.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "albertogeniola";
-     repo = "MerossIot";
-     tag = version;
--    hash = "sha256-CEBZVbUkRMWw95imL1k3q7Z3Nkyzwleh5C/s0XxfhfQ=";
-+    hash = "sha256-EBsWEsP7SzhDbMayD2903T5Q2WDJKboVtyYY4xP8AOE=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -32,8 +28,7 @@ buildPythonPackage rec {
-     paho-mqtt
-     pycryptodomex
-     requests
--    retrying
--  ];
-+  ] ++ aiohttp.optional-dependencies.speedups;
- 
-   # Test require network access
-   doCheck = false;
-@@ -41,8 +36,6 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "meross_iot" ];
- 
-   meta = with lib; {
--    # https://github.com/albertogeniola/MerossIot/pull/413
--    broken = lib.versionAtLeast paho-mqtt.version "2";
-     description = "Python library to interact with Meross devices";
-     homepage = "https://github.com/albertogeniola/MerossIot";
-     changelog = "https://github.com/albertogeniola/MerossIot/releases/tag/${version}";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391061
+base-commit: 9795ce3743544492e1824fff393343262fe083ca

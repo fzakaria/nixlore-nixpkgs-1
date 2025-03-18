@@ -1,59 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.8.2 -> 0.9.1
-Date: Tue, 18 Mar 2025 13:01:17 +0000
-Message-ID: <387600.c2733139720@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 13:01:27 +0000
+Message-ID: <387600.r2694439585@nixpkgs.nixlore.dev>
 In-Reply-To: <387600@nixpkgs.nixlore.dev>
 References: <387600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387600#issuecomment-2733139720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387600#pullrequestreview-2694439585
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM!
 
-Command: `nixpkgs-review pr 387600`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.llm-ollama
-- python312Packages.llm-ollama.dist
-- python313Packages.llm-ollama
-- python313Packages.llm-ollama.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.llm-ollama
-- python312Packages.llm-ollama.dist
-- python313Packages.llm-ollama
-- python313Packages.llm-ollama.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.llm-ollama
-- python312Packages.llm-ollama.dist
-- python313Packages.llm-ollama
-- python313Packages.llm-ollama.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.llm-ollama
-- python312Packages.llm-ollama.dist
-- python313Packages.llm-ollama
-- python313Packages.llm-ollama.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

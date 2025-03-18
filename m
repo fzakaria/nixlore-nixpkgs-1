@@ -1,49 +1,182 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ultralytics: 8.3.86 -> 8.3.92
-Date: Tue, 18 Mar 2025 09:33:56 +0000
-Message-ID: <390905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ultralytics: 8.3.86 -> 8.3.92
+Date: Tue, 18 Mar 2025 09:33:57 +0000
+Message-ID: <390905.patch.c24d54a7739a@nixpkgs.nixlore.dev>
+In-Reply-To: <390905@nixpkgs.nixlore.dev>
+References: <390905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390905/commits/c24d54a7739abd8032b8af0fa692eed19b032305
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/ultralytics/ultralytics/compare/refs/tags/v8.3.86...v8.3.92
 
 Changelog: https://github.com/ultralytics/ultralytics/releases/tag/v8.3.92
-
-cc @osbm
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ultralytics/default.nix    | 98 +++++++++++--------
+ 1 file changed, 57 insertions(+), 41 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390905
-base-commit: 7cea7baacaddb493ca2cd4502582b25b7bf10ab3
+diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
+index 6b4067fa1f2c..6d6cc711c2cc 100644
+--- a/pkgs/development/python-modules/ultralytics/default.nix
++++ b/pkgs/development/python-modules/ultralytics/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -7,19 +8,19 @@
+   setuptools,
+ 
+   # dependencies
+-  scipy,
+   matplotlib,
+   opencv-python,
++  pandas,
+   pillow,
++  psutil,
++  py-cpuinfo,
+   pyyaml,
+   requests,
++  scipy,
++  seaborn,
+   torch,
+   torchvision,
+   tqdm,
+-  psutil,
+-  py-cpuinfo,
+-  pandas,
+-  seaborn,
+   ultralytics-thop,
+ 
+   # tests
+@@ -30,38 +31,37 @@
+ 
+ buildPythonPackage rec {
+   pname = "ultralytics";
+-  version = "8.3.86";
++  version = "8.3.92";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ultralytics";
+     repo = "ultralytics";
+     tag = "v${version}";
+-    hash = "sha256-9z6f/48jQVCR744ojNH+T22+JDg31+WEKWi48k5/GoY=";
++    hash = "sha256-+SwhQVEl7tLrhwuCruVLAtVS3U/RJb0ysIKG3bmuZk4=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "numpy>=1.23.0,<=2.1.1" "numpy"
+-  '';
+-
+   build-system = [ setuptools ];
+ 
++  pythonRelaxDeps = [
++    "numpy"
++  ];
++
+   dependencies = [
+-    scipy
+     matplotlib
+     opencv-python
++    pandas
+     pillow
++    psutil
++    py-cpuinfo
+     pyyaml
+     requests
+     scipy
++    scipy
++    seaborn
+     torch
+     torchvision
+     tqdm
+-    psutil
+-    py-cpuinfo
+-    pandas
+-    seaborn
+     ultralytics-thop
+   ];
+ 
+@@ -73,34 +73,50 @@ buildPythonPackage rec {
+     onnxruntime
+   ];
+ 
+-  # rest of the tests require internet access
+-  pytestFlagsArray = [ "tests/test_python.py" ];
+-
+-  disabledTests = [
+-    # also remove the individual tests that require internet
+-    "test_model_methods"
+-    "test_predict_txt"
+-    "test_predict_img"
+-    "test_predict_visualize"
+-    "test_predict_grey_and_4ch"
+-    "test_val"
+-    "test_train_scratch"
+-    "test_train_pretrained"
+-    "test_all_model_yamls"
+-    "test_workflow"
+-    "test_predict_callback_and_setup"
+-    "test_results"
+-    "test_labels_and_crops"
+-    "test_data_annotator"
+-    "test_model_embeddings"
+-    "test_yolov10"
+-    "test_utils_torchutils"
+-    "test_yolo_world"
++  pytestFlagsArray = [
++    # rest of the tests require internet access
++    "tests/test_python.py"
+   ];
+ 
++  disabledTests =
++    [
++      # also remove the individual tests that require internet
++      "test_all_model_yamls"
++      "test_data_annotator"
++      "test_labels_and_crops"
++      "test_model_embeddings"
++      "test_model_methods"
++      "test_predict_callback_and_setup"
++      "test_predict_grey_and_4ch"
++      "test_predict_img"
++      "test_predict_txt"
++      "test_predict_visualize"
++      "test_results"
++      "test_train_pretrained"
++      "test_train_scratch"
++      "test_utils_torchutils"
++      "test_val"
++      "test_workflow"
++      "test_yolo_world"
++      "test_yolov10"
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++      # Fatal Python error: Aborted
++      # onnxruntime/capi/_pybind_state.py", line 32 in <module>
++      "test_utils_benchmarks"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # Fatal Python error: Aborted
++      # ultralytics/utils/checks.py", line 598 in check_imshow
++      "test_utils_checks"
++
++      # RuntimeError: required keyword attribute 'value' has the wrong type
++      "test_utils_benchmarks"
++    ];
++
+   meta = {
+     homepage = "https://github.com/ultralytics/ultralytics";
+-    changelog = "https://github.com/ultralytics/ultralytics/releases/tag/${src.tag}";
++    changelog = "https://github.com/ultralytics/ultralytics/releases/tag/v${version}";
+     description = "Train YOLO models for computer vision tasks";
+     mainProgram = "yolo";
+     license = lib.licenses.agpl3Only;

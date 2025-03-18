@@ -1,17 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s2n-tls: 1.5.11 -> 1.5.12
-Date: Tue, 18 Mar 2025 22:08:29 +0000
-Message-ID: <381660.r2696431750@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 22:08:36 +0000
+Message-ID: <381660.merged.1742335716@nixpkgs.nixlore.dev>
 In-Reply-To: <381660@nixpkgs.nixlore.dev>
 References: <381660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381660#pullrequestreview-2696431750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381660
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Merged into staging as 867c5f5bc7aba045ed212d291e3d86db971b77f7.

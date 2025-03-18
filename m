@@ -1,34 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pies: add sigmanificient to maintainers
-Date: Tue, 18 Mar 2025 14:13:02 +0000
-Message-ID: <390968.patch.28cd3f49fbbe@nixpkgs.nixlore.dev>
-In-Reply-To: <390968@nixpkgs.nixlore.dev>
-References: <390968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] eza: 0.20.18 -> 0.20.24
+Date: Tue, 18 Mar 2025 14:13:34 +0000
+Message-ID: <390940.c2733413132@nixpkgs.nixlore.dev>
+In-Reply-To: <390940@nixpkgs.nixlore.dev>
+References: <390940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390968/commits/28cd3f49fbbe50dd0a46857bc490543397b4f148
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390940#issuecomment-2733413132
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pies/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pies/package.nix b/pkgs/by-name/pi/pies/package.nix
-index c544583ae473..b495f229af4d 100644
---- a/pkgs/by-name/pi/pies/package.nix
-+++ b/pkgs/by-name/pi/pies/package.nix
-@@ -53,10 +53,8 @@ stdenv.mkDerivation rec {
-     '';
- 
-     license = lib.licenses.gpl3Plus;
--
-     homepage = "https://www.gnu.org/software/pies/";
--
-     platforms = lib.platforms.gnu ++ lib.platforms.linux;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390940`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- eza
+- eza.man

@@ -1,17 +1,35 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: init at 3.8.6
-Date: Tue, 18 Mar 2025 18:59:59 +0000
-Message-ID: <391039.rc2001795128@nixpkgs.nixlore.dev>
-In-Reply-To: <391039.rc2001730482@nixpkgs.nixlore.dev>
-References: <391039@nixpkgs.nixlore.dev> <391039.rc2001730482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] below: 0.8.1 -> 0.9.0
+Date: Tue, 18 Mar 2025 19:01:52 +0000
+Message-ID: <390925.c2734427388@nixpkgs.nixlore.dev>
+In-Reply-To: <390925@nixpkgs.nixlore.dev>
+References: <390925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391039#discussion_r2001795128
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390925#issuecomment-2734427388
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
+## `nixpkgs-review` result
 
-It's being worked on, but still, IMO, one extension, one file.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 390925`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/13930858946
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- below
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- below

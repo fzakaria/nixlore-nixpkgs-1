@@ -1,33 +1,27 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tooling-language-server: fix aarch64-linux build failing
-Date: Tue, 18 Mar 2025 15:09:50 +0000
-Message-ID: <390985.patch.440478ffb5dc@nixpkgs.nixlore.dev>
-In-Reply-To: <390985@nixpkgs.nixlore.dev>
-References: <390985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beets-unstable: 2024-12-02 -> 2025-03-12
+Date: Tue, 18 Mar 2025 15:09:57 +0000
+Message-ID: <390984.rc2001290100@nixpkgs.nixlore.dev>
+In-Reply-To: <390984.patch.25b6ffb800c1@nixpkgs.nixlore.dev>
+References: <390984@nixpkgs.nixlore.dev> <390984.patch.25b6ffb800c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390985/commits/440478ffb5dc998a2ec6e083f0306214b40028ba
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390984#discussion_r2001290100
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tooling-language-server/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
+> @@ -82,17 +82,6 @@ python3Packages.buildPythonApplication {
+> [...]
+> -      # PR: https://github.com/beetbox/beets/pull/5650
+> -      name = "fix-im-backend";
+> -      url = "https://github.com/beetbox/beets/commit/1f938674015ee71431fe9bd97c2214f58473efd2.patch";
+> -      hash = "sha256-koCYeiUhk1ifo6CptOSu3p7Nz0FFUeiuArTknM/tpVQ=";
+> -      excludes = [
+> -        "docs/changelog.rst"
+> -      ];
+> -    })
 
-diff --git a/pkgs/by-name/to/tooling-language-server/package.nix b/pkgs/by-name/to/tooling-language-server/package.nix
-index 3a90b7ea2433..617555e4f72c 100644
---- a/pkgs/by-name/to/tooling-language-server/package.nix
-+++ b/pkgs/by-name/to/tooling-language-server/package.nix
-@@ -20,6 +20,10 @@ rustPlatform.buildRustPackage rec {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-L7LfnF9C6JNjY9pGJb0uuj38H9KI3vkkvtx7QCB1GO0=";
- 
-+  postPatch = ''
-+    rm .cargo/config.toml
-+  '';
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = [ "--version" ];
-   doInstallCheck = true;
+doesn't apply to new version so I moved it to `default.nix` `extraPatches`

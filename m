@@ -1,74 +1,33 @@
-From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llm-anthropic: 0.14.1 -> 0.15.1
-Date: Tue, 18 Mar 2025 15:57:02 +0000
-Message-ID: <391000.patch.97d154dbdabd@nixpkgs.nixlore.dev>
-In-Reply-To: <391000@nixpkgs.nixlore.dev>
-References: <391000@nixpkgs.nixlore.dev>
+Subject: Tracking module system documentation
+Date: Tue, 18 Mar 2025 15:57:11 +0000
+Message-ID: <391001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391000/commits/97d154dbdabd7111d2a77906496d986cce84bc92
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391001
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/simonw/llm-anthropic/compare/0.14.1...0.15.1
-Changelog: https://github.com/simonw/llm-anthropic/releases/tag/0.15.1
+This issue is intended to communicate remaining work specifically on the module system documentation.
 
-Also remove the explicit updateScript and use the
-writableTmpDirAsHomeHook hook for the tmp home directory.
+This was mainly created out of #240531 and  #390993 once merged this is some remaining work.
+ 
+- [ ] More code examples
+- [ ] Glossary that defines the often used terms (`definitions` `module syntax` ... )
+- [ ] Clarify the target audience of module system documentation
+- [ ] Place references between the tutorials, introduction and reference docs
+- [ ] Link used terminology references to the glossary  
+- [ ] In code reference documentation for functions in:
+  - [ ] modules.nix (i.e. `evalModules` )
+  - [ ] options.nix (i.e. `mkOption` )
+  - [ ] types.nix   (i.e `types.attrsOf` )
+- [ ] in code reference documention for everything that is not a function such as:
+  - [ ] option-types (i.e `types.int` )
+  - [ ] options ( i.e. `unknownModule` )
+  - [ ] other object "classes" (i.e. `definitions`, `declarations`, `option-type` )
+  - [ ] split out `definition modifiers` (`mkIf` `mkForce`, ... ) into a seperate file and automatically link them.
+
 ---
- .../python-modules/llm-anthropic/default.nix      | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llm-anthropic/default.nix b/pkgs/development/python-modules/llm-anthropic/default.nix
-index 3b8751ba0607..a7377833ff54 100644
---- a/pkgs/development/python-modules/llm-anthropic/default.nix
-+++ b/pkgs/development/python-modules/llm-anthropic/default.nix
-@@ -9,19 +9,19 @@
-   pytestCheckHook,
-   pytest-asyncio,
-   pytest-recording,
--  nix-update-script,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "llm-anthropic";
--  version = "0.14.1";
-+  version = "0.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "simonw";
-     repo = "llm-anthropic";
-     tag = version;
--    hash = "sha256-tKgcag8sBJA4QWunaFyZxkZH0mtc0SS17104YuX1Kac=";
-+    hash = "sha256-8bVs3MJteOTCiw7n/4pMf+oXMhsQbCSzUFVQqm2ezcE=";
-   };
- 
-   build-system = [
-@@ -30,22 +30,15 @@ buildPythonPackage rec {
-   ];
-   dependencies = [ anthropic ];
- 
--  # Otherwise tests will fail to create directory
--  # Permission denied: '/homeless-shelter'
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
--
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-asyncio
-     pytest-recording
-+    writableTmpDirAsHomeHook
-   ];
- 
-   pythonImportsCheck = [ "llm_anthropic" ];
- 
--  passthru.updateScript = nix-update-script { };
--
-   passthru.tests = {
-     llm-plugin = callPackage ./tests/llm-plugin.nix { };
-   };
+GitHub: https://github.com/NixOS/nixpkgs/issues/391001

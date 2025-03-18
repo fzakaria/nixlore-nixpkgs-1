@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langchain*: fix automatic updates
-Date: Tue, 18 Mar 2025 20:38:14 +0000
-Message-ID: <390196.c2734667183@nixpkgs.nixlore.dev>
-In-Reply-To: <390196@nixpkgs.nixlore.dev>
-References: <390196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] build-support/go: support `finalAttrs` through `lib.extendMkDerivation`
+Date: Tue, 18 Mar 2025 20:42:51 +0000
+Message-ID: <390220.c2734678060@nixpkgs.nixlore.dev>
+In-Reply-To: <390220@nixpkgs.nixlore.dev>
+References: <390220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196#issuecomment-2734667183
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390220#issuecomment-2734678060
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying explicitly supplying `versionRegex` to the update script per module. The last time I had a mass update script, it supplied this value so I'm not entirely sure it will work. 
-
-If it fails, we need to look upstream to either the python updater or the generic update script (the latter seems *very* unlikely).
+Verily, there be other commits that must needs be backported ere this (e.g., https://github.com/NixOS/nixpkgs/pull/359641), yet mine wisdom in the arcane arts of Go is but scarce. Might there be a sage among thee to lend their counsel?

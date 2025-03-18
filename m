@@ -1,47 +1,37 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "Jack Maloney" <jmmaloney4@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nbstripout: 0.6.1 -> 0.8.1 and fix broken tests
-Date: Tue, 18 Mar 2025 00:04:42 +0000
-Message-ID: <390811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nbstripout: 0.6.1 -> 0.8.1
+Date: Tue, 18 Mar 2025 00:04:43 +0000
+Message-ID: <390811.patch.fb62115dc93f@nixpkgs.nixlore.dev>
+In-Reply-To: <390811@nixpkgs.nixlore.dev>
+References: <390811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390811/commits/fb62115dc93fcb1aafce759881dd1ccf563fcf49
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Previously, there was a similar open PR here: https://github.com/NixOS/nixpkgs/pull/297772. It's stale and
-
 ---
+ pkgs/applications/version-management/nbstripout/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390811
-base-commit: 7bff569ce4aeb5646cc2ddd4b0df0cd75e6b4981
+diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
+index 6ce5b2919bb4..ca8224a5aa62 100644
+--- a/pkgs/applications/version-management/nbstripout/default.nix
++++ b/pkgs/applications/version-management/nbstripout/default.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+-  version = "0.6.1";
++  version = "0.8.1";
+   pname = "nbstripout";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-kGW83RSIs4bk88CB/8HUj0UTovjYv00NmiggjF2v6dM=";
++    hash = "sha256-6qyLa05yno3+Hl3ywPi6RKvFoXplRI8EgBQfgL4jC7E=";
+   };
+ 
+   # for some reason, darwin uses /bin/sh echo native instead of echo binary, so

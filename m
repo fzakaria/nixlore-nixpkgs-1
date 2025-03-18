@@ -1,17 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.click-option-group: cleanup & skip failing test
-Date: Tue, 18 Mar 2025 16:37:13 +0000
-Message-ID: <391003.c2733951724@nixpkgs.nixlore.dev>
-In-Reply-To: <391003@nixpkgs.nixlore.dev>
-References: <391003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeberg-pages: 6.2 -> 6.2.1
+Date: Tue, 18 Mar 2025 16:38:37 +0000
+Message-ID: <390761.c2733956454@nixpkgs.nixlore.dev>
+In-Reply-To: <390761@nixpkgs.nixlore.dev>
+References: <390761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391003#issuecomment-2733951724
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390761#issuecomment-2733956454
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not a huge fan of having fixes _and_ cleanup together in the same commit, but the diff looks good overall. Thanks
+## `nixpkgs-review` result
 
-You are right, I have split the changes in two separate commits.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390761`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codeberg-pages
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codeberg-pages
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codeberg-pages
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codeberg-pages

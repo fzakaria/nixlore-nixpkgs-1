@@ -1,27 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] postgresqlPackages: housekeeping
-Date: Tue, 18 Mar 2025 17:18:13 +0000
-Message-ID: <390487.rc2001565420@nixpkgs.nixlore.dev>
-In-Reply-To: <390487.rc2000687533@nixpkgs.nixlore.dev>
-References: <390487@nixpkgs.nixlore.dev> <390487.rc2000687533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] colmap: 3.9.1 -> 3.11.1, poselib: init at 2.0.4
+Date: Tue, 18 Mar 2025 17:19:09 +0000
+Message-ID: <390412.rc2001567010@nixpkgs.nixlore.dev>
+In-Reply-To: <390412@nixpkgs.nixlore.dev>
+References: <390412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390487#discussion_r2001565420
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390412#discussion_r2001567010
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix b/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix
-> @@ -15,20 +15,20 @@ let
-> [...]
->      hash = "sha256-W41uAs3W4V7c9O/wBw3rut65bcmY8EdQS1/tPszMGqA=";
->    };
+> diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
+> @@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
+>        substituteInPlace Makefile.osx --replace "x86_64" "arm64"
+>      '';
 >  
->    cpp_src = fetchFromGitHub {
->      name = "datasketches-cpp";
->      owner = "apache";
->      repo = "datasketches-cpp";
-> -    rev = "refs/tags/5.0.2";
+> +  NIX_LDFLAGS = "-headerpad_max_install_names";
 
-I dropped the datasketches-cpp update as we can update that whenever datasketches-postgresql 1.8 is released.
+What does this do? Add comment maybe?

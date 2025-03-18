@@ -1,15 +1,15 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: {pipewire,alsa-ucm-conf}: UCM profiles don't get loaded nor detected
-Date: Tue, 18 Mar 2025 13:05:34 +0000
-Message-ID: <390939.c2733151330@nixpkgs.nixlore.dev>
-In-Reply-To: <390939@nixpkgs.nixlore.dev>
-References: <390939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] lib.extendMkDerivation: init
+Date: Tue, 18 Mar 2025 13:05:41 +0000
+Message-ID: <390950.merged.1742303141@nixpkgs.nixlore.dev>
+In-Reply-To: <390950@nixpkgs.nixlore.dev>
+References: <390950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390939#issuecomment-2733151330
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390950
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfect! Thank you for the help!
+Merged into release-24.11 as 9c13a534e28fd5e67f880343bca1cf43cda7ede8.

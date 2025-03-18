@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.11 -> 4.11.1
-Date: Tue, 18 Mar 2025 19:14:33 +0000
-Message-ID: <390790.merged.1742325273@nixpkgs.nixlore.dev>
-In-Reply-To: <390790@nixpkgs.nixlore.dev>
-References: <390790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.40.5 -> 0.40.10
+Date: Tue, 18 Mar 2025 19:15:23 +0000
+Message-ID: <390755.r2695961606@nixpkgs.nixlore.dev>
+In-Reply-To: <390755@nixpkgs.nixlore.dev>
+References: <390755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390755#pullrequestreview-2695961606
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4205cc0de5045f450892178cb522e8d477277390.
+Approved.
+
+Works with kind.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

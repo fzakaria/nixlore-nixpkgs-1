@@ -1,26 +1,25 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] beets-unstable: 2024-12-02 -> 2025-03-12
-Date: Tue, 18 Mar 2025 17:25:03 +0000
-Message-ID: <390984.rc2001580803@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 17:25:35 +0000
+Message-ID: <390984.rc2001582144@nixpkgs.nixlore.dev>
 In-Reply-To: <390984.patch.25b6ffb800c1@nixpkgs.nixlore.dev>
 References: <390984@nixpkgs.nixlore.dev> <390984.patch.25b6ffb800c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390984#discussion_r2001580803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390984#discussion_r2001582144
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-> @@ -154,10 +144,11 @@ python3Packages.buildPythonApplication {
->    nativeCheckInputs =
->      with python3Packages;
->      [
-> -      pytestCheckHook
-> -      pytest-cov
->        mock
-> +      pytest-cov
-> +      pytestCheckHook
+> diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
+> @@ -46,13 +57,20 @@ lib.makeExtensible (self: {
+>    beets-minimal = self.beets.override { disableAllPlugins = true; };
+>  
+>    beets-unstable = callPackage ./common.nix {
+> -    inherit python3Packages extraPatches;
+> -    version = "2.2.0-unstable-2024-12-02";
+> +    inherit python3Packages;
+> +    extraPatches = [ ];
 
-I don't mind too much changes of order in inputs, but I'd like these to be minimized if they were random, or if they are justified then be put in a separate commit.
+This is the default right? If it is, then it can be removed?

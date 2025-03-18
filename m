@@ -1,17 +1,19 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: use serviceConfig.ExecStart instead of script
-Date: Tue, 18 Mar 2025 20:52:45 +0000
-Message-ID: <390681.r2696247357@nixpkgs.nixlore.dev>
-In-Reply-To: <390681@nixpkgs.nixlore.dev>
-References: <390681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.semchunk: 3.1.2 -> 3.1.3
+Date: Tue, 18 Mar 2025 20:53:10 +0000
+Message-ID: <391016.r2696248416@nixpkgs.nixlore.dev>
+In-Reply-To: <391016@nixpkgs.nixlore.dev>
+References: <391016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390681#pullrequestreview-2696247357
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391016#pullrequestreview-2696248416
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Could you please squash the changes into a single commit? :)
+The change in this version is cosmetic, I don't expect anything to break (though I will post nixpkgs-review result later).
+
+Reviewed-by: booxter <booxter@users.noreply.github.com>

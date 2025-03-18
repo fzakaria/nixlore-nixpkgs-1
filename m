@@ -1,50 +1,129 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.nbdime: modernize, skip failing test on darwin
-Date: Tue, 18 Mar 2025 16:34:24 +0000
-Message-ID: <391012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.nbdime: modernize, fix failing tests on darwin
+Date: Tue, 18 Mar 2025 16:34:25 +0000
+Message-ID: <391012.patch.9dcfa743e4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <391012@nixpkgs.nixlore.dev>
+References: <391012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391012/commits/9dcfa743e4fae45dc35529f15fb62862608b0401
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.nbdime: modernize, fix failing tests on darwin**
-- **python312Packages.nbdime: skip failing test on darwin**
-
-cc @tbenst
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/nbdime/default.nix         | 47 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391012
-base-commit: babad4e1b472643b7694cca4017d5995f716dd15
+diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
+index 9ccb1a257b88..581e7463ff78 100644
+--- a/pkgs/development/python-modules/nbdime/default.nix
++++ b/pkgs/development/python-modules/nbdime/default.nix
+@@ -1,23 +1,29 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchPypi,
++
++  # build-system
+   hatch-jupyter-builder,
+   hatchling,
+   jupyterlab,
+-  nbformat,
++
++  # dependencies
+   colorama,
+-  pygments,
+-  tornado,
+-  requests,
+   gitpython,
++  jinja2,
+   jupyter-server,
+   jupyter-server-mathjax,
+-  jinja2,
++  nbformat,
++  pygments,
++  requests,
++  tornado,
++
++  # tests
+   gitMinimal,
+   pytest-tornado,
+   pytestCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,8 +31,6 @@ buildPythonPackage rec {
+   version = "4.0.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
+-
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-2Cefj0sjbAslOyDWDEgxu2eEPtjb1uCfI06wEdNvG/I=";
+@@ -39,32 +43,39 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    nbformat
+     colorama
+-    pygments
+-    tornado
+-    requests
+     gitpython
++    jinja2
+     jupyter-server
+     jupyter-server-mathjax
+-    jinja2
++    nbformat
++    pygments
++    requests
++    tornado
+   ];
+ 
+   nativeCheckInputs = [
+     gitMinimal
+     pytest-tornado
+     pytestCheckHook
++    writableTmpDirAsHomeHook
+   ];
+ 
+   disabledTests = [
++    # subprocess.CalledProcessError: Command '['git', 'diff', 'base', 'diff.ipynb']' returned non-zero exit status 128.
++    # git-nbdiffdriver diff: line 1: git-nbdiffdriver: command not found
++    # fatal: external diff died, stopping at diff.ipynb
+     "test_git_diffdriver"
+-    "test_git_difftool"
++
++    # subprocess.CalledProcessError: Command '['git', 'merge', 'remote-no-conflict']' returned non-zero exit status 1.
+     "test_git_mergedriver"
++
++    # Require network access
++    "test_git_difftool"
+     "test_git_mergetool"
+   ];
+ 
+   preCheck = ''
+-    export HOME="$TEMP"
+     git config --global user.email "janedoe@example.com"
+     git config --global user.name "Jane Doe"
+   '';
+@@ -73,11 +84,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "nbdime" ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/jupyter/nbdime";
+     changelog = "https://github.com/jupyter/nbdime/blob/${version}/CHANGELOG.md";
+     description = "Tools for diffing and merging of Jupyter notebooks";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ tbenst ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ tbenst ];
+   };
+ }

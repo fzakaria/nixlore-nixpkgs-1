@@ -1,399 +1,119 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: {pipewire,alsa-ucm-conf}: UCM profiles don't get loaded nor detected
-Date: Tue, 18 Mar 2025 13:00:28 +0000
-Message-ID: <390939.c2733137573@nixpkgs.nixlore.dev>
-In-Reply-To: <390939@nixpkgs.nixlore.dev>
-References: <390939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwarfs: 0.10.2 -> 0.11.0
+Date: Tue, 18 Mar 2025 13:01:12 +0000
+Message-ID: <390957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390939#issuecomment-2733137573
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390957
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the output now: 
-```
-card 2: profiles:3 devices:10 ports:8
-    properties: (11)
-        use-ucm = "true"
-        verbose = "true"
-        alsa.card = "2"
-        alsa.card_name = "GoXLRMini"
-        alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-        alsa.driver_name = "snd_usb_audio"
-        alsa.mixer_name = "USB Mixer"
-        alsa.components = "USB1220:8fe4"
-        alsa.id = "GoXLRMini"
-        device.string = "2"
-        device.description = "GoXLRMini"
-    profile 0: name:"off" prio:0 (available: yes)
-        description:"Off"
-        devices: (0)
-    profile 1: name:"HiFi" prio:10100 (available: unknown)
-        description:"Default Alsa Profile"
-        devices: (8)
-            device 2: direction:playback name:"HiFi: Line3: sink" prio:500 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,8,9" 
-            device 3: direction:playback name:"HiFi: Headphones: sink" prio:200 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,4,5" 
-            device 4: direction:playback name:"HiFi: Line2: sink" prio:400 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,6,7" 
-            device 5: direction:playback name:"HiFi: Line1: sink" prio:300 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,2,3" 
-            device 6: direction:playback name:"HiFi: Speaker: sink" prio:100 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,0,1" 
-            device 7: direction:capture name:"HiFi: Line5: source" prio:300 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,4,5" 
-            device 8: direction:capture name:"HiFi: Headset: source" prio:100 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,2,3" 
-            device 9: direction:capture name:"HiFi: Line4: source" prio:200 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,0,1" 
-  * profile 2: name:"pro-audio" prio:1 (available: yes)
-        description:"Pro Audio"
-        devices: (2)
-          * device 0: direction:playback name:"pro-output-0" prio:0 flags:00000001 devices: "hw:2,0" 
-          * device 1: direction:capture name:"pro-input-0" prio:0 flags:00000001 devices: "hw:2,0" 
-    port 0: name:"[Out] Line3" direction:playback prio:500 (available: unknown)
-        properties: (3)
-            port.type = "line"
-            device.icon_name = "audio-speakers"
-            card.profile.port = "0"
-        profiles: (1)
-            profile 1: name:"HiFi" prio:10100 (available: unknown)
-        devices: (1)
-            device 2: direction:playback name:"HiFi: Line3: sink" prio:500 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,8,9" 
-    port 1: name:"[Out] Headphones" direction:playback prio:200 (available: unknown)
-        properties: (3)
-            port.type = "headphones"
-            device.icon_name = "audio-headphones"
-            card.profile.port = "1"
-        profiles: (1)
-            profile 1: name:"HiFi" prio:10100 (available: unknown)
-        devices: (1)
-            device 3: direction:playback name:"HiFi: Headphones: sink" prio:200 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,4,5" 
-    port 2: name:"[Out] Line2" direction:playback prio:400 (available: unknown)
-        properties: (3)
-            port.type = "line"
-            device.icon_name = "audio-speakers"
-            card.profile.port = "2"
-        profiles: (1)
-            profile 1: name:"HiFi" prio:10100 (available: unknown)
-        devices: (1)
-            device 4: direction:playback name:"HiFi: Line2: sink" prio:400 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,6,7" 
-    port 3: name:"[Out] Line1" direction:playback prio:300 (available: unknown)
-        properties: (3)
-            port.type = "line"
-            device.icon_name = "audio-speakers"
-            card.profile.port = "3"
-        profiles: (1)
-            profile 1: name:"HiFi" prio:10100 (available: unknown)
-        devices: (1)
-            device 5: direction:playback name:"HiFi: Line1: sink" prio:300 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,2,3" 
-    port 4: name:"[Out] Speaker" direction:playback prio:100 (available: unknown)
-        properties: (3)
-            port.type = "speaker"
-            device.icon_name = "audio-speakers"
-            card.profile.port = "4"
-        profiles: (1)
-            profile 1: name:"HiFi" prio:10100 (available: unknown)
-        devices: (1)
-            device 6: direction:playback name:"HiFi: Speaker: sink" prio:100 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,0,1" 
-    port 5: name:"[In] Line5" direction:capture prio:300 (available: unknown)
-        properties: (3)
-            port.type = "line"
-            device.icon_name = "audio-input-microphone"
-            card.profile.port = "5"
-        profiles: (1)
-            profile 1: name:"HiFi" prio:10100 (available: unknown)
-        devices: (1)
-            device 7: direction:capture name:"HiFi: Line5: source" prio:300 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,4,5" 
-    port 6: name:"[In] Headset" direction:capture prio:100 (available: unknown)
-        properties: (3)
-            port.type = "headset"
-            device.icon_name = "audio-headset"
-            card.profile.port = "6"
-        profiles: (1)
-            profile 1: name:"HiFi" prio:10100 (available: unknown)
-        devices: (1)
-            device 8: direction:capture name:"HiFi: Headset: source" prio:100 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,2,3" 
-    port 7: name:"[In] Line4" direction:capture prio:200 (available: unknown)
-        properties: (3)
-            port.type = "line"
-            device.icon_name = "audio-input-microphone"
-            card.profile.port = "7"
-        profiles: (1)
-            profile 1: name:"HiFi" prio:10100 (available: unknown)
-        devices: (1)
-            device 9: direction:capture name:"HiFi: Line4: source" prio:200 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,0,1" 
-  * device 0: direction:playback name:"pro-output-0" prio:0 flags:00000001 devices: "hw:2,0" 
-        rate:48000 channels:10
-        properties: (26)
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            clock.name = "api.alsa.2"
-            device.profile.pro = "true"
-            node.group = "pro-audio-2"
-            node.link-group = "pro-audio-2"
-            api.alsa.auto-link = "true"
-            api.alsa.disable-tsched = "true"
-            device.profile.name = "pro-output-0"
-            device.profile.description = "Pro"
-            card.profile.device = "0"
-        ports: (0)
-  * device 1: direction:capture name:"pro-input-0" prio:0 flags:00000001 devices: "hw:2,0" 
-        rate:48000 channels:21
-        properties: (26)
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            clock.name = "api.alsa.2"
-            device.profile.pro = "true"
-            node.group = "pro-audio-2"
-            node.link-group = "pro-audio-2"
-            api.alsa.auto-link = "true"
-            api.alsa.disable-tsched = "true"
-            device.profile.name = "pro-input-0"
-            device.profile.description = "Pro"
-            card.profile.device = "1"
-        ports: (0)
-    device 2: direction:playback name:"HiFi: Line3: sink" prio:500 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,8,9" 
-        rate:0 channels:2
-        properties: (22)
-            device.icon_name = "audio-speakers"
-            alsa.mixer_device = "_ucm0001.hw:GoXLRMini"
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            device.profile.name = "HiFi: Line3: sink"
-            device.profile.description = "Sample"
-            card.profile.device = "2"
-        ports: (1)
-            port 0: name:"[Out] Line3" direction:playback prio:500 (available: unknown)
-    device 3: direction:playback name:"HiFi: Headphones: sink" prio:200 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,4,5" 
-        rate:0 channels:2
-        properties: (22)
-            device.icon_name = "audio-headphones"
-            alsa.mixer_device = "_ucm0001.hw:GoXLRMini"
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            device.profile.name = "HiFi: Headphones: sink"
-            device.profile.description = "Chat"
-            card.profile.device = "3"
-        ports: (1)
-            port 1: name:"[Out] Headphones" direction:playback prio:200 (available: unknown)
-    device 4: direction:playback name:"HiFi: Line2: sink" prio:400 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,6,7" 
-        rate:0 channels:2
-        properties: (22)
-            device.icon_name = "audio-speakers"
-            alsa.mixer_device = "_ucm0001.hw:GoXLRMini"
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            device.profile.name = "HiFi: Line2: sink"
-            device.profile.description = "Music"
-            card.profile.device = "4"
-        ports: (1)
-            port 2: name:"[Out] Line2" direction:playback prio:400 (available: unknown)
-    device 5: direction:playback name:"HiFi: Line1: sink" prio:300 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,2,3" 
-        rate:0 channels:2
-        properties: (22)
-            device.icon_name = "audio-speakers"
-            alsa.mixer_device = "_ucm0001.hw:GoXLRMini"
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            device.profile.name = "HiFi: Line1: sink"
-            device.profile.description = "Game"
-            card.profile.device = "5"
-        ports: (1)
-            port 3: name:"[Out] Line1" direction:playback prio:300 (available: unknown)
-    device 6: direction:playback name:"HiFi: Speaker: sink" prio:100 flags:00000008 devices: "goxlr_stereo_out:GoXLRMini,0,0,1" 
-        rate:0 channels:2
-        properties: (22)
-            device.icon_name = "audio-speakers"
-            alsa.mixer_device = "_ucm0001.hw:GoXLRMini"
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            device.profile.name = "HiFi: Speaker: sink"
-            device.profile.description = "System"
-            card.profile.device = "6"
-        ports: (1)
-            port 4: name:"[Out] Speaker" direction:playback prio:100 (available: unknown)
-    device 7: direction:capture name:"HiFi: Line5: source" prio:300 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,4,5" 
-        rate:0 channels:2
-        properties: (22)
-            device.icon_name = "audio-input-microphone"
-            alsa.mixer_device = "_ucm0001.hw:GoXLRMini"
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            device.profile.name = "HiFi: Line5: source"
-            device.profile.description = "Sampler"
-            card.profile.device = "7"
-        ports: (1)
-            port 5: name:"[In] Line5" direction:capture prio:300 (available: unknown)
-    device 8: direction:capture name:"HiFi: Headset: source" prio:100 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,2,3" 
-        rate:0 channels:2
-        properties: (22)
-            device.icon_name = "audio-headset"
-            alsa.mixer_device = "_ucm0001.hw:GoXLRMini"
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            device.profile.name = "HiFi: Headset: source"
-            device.profile.description = "Chat Mic"
-            card.profile.device = "8"
-        ports: (1)
-            port 6: name:"[In] Headset" direction:capture prio:100 (available: unknown)
-    device 9: direction:capture name:"HiFi: Line4: source" prio:200 flags:00000008 devices: "goxlr_stereo_in:GoXLRMini,0,0,1" 
-        rate:0 channels:2
-        properties: (22)
-            device.icon_name = "audio-input-microphone"
-            alsa.mixer_device = "_ucm0001.hw:GoXLRMini"
-            alsa.resolution_bits = "32"
-            alsa.card = "2"
-            alsa.card_name = "GoXLRMini"
-            alsa.long_card_name = "TC-Helicon GoXLRMini at usb-0000:00:14.0-8, high speed"
-            alsa.driver_name = "snd_usb_audio"
-            alsa.mixer_name = "USB Mixer"
-            alsa.components = "USB1220:8fe4"
-            alsa.id = "USB Audio"
-            device.api = "alsa"
-            device.class = "sound"
-            alsa.class = "generic"
-            alsa.subclass = "generic-mix"
-            alsa.name = "USB Audio"
-            alsa.subdevice = "0"
-            alsa.subdevice_name = "subdevice #0"
-            alsa.device = "0"
-            alsa.sync.id = "00000000:00000000:00000000:00000000"
-            device.profile.name = "HiFi: Line4: source"
-            device.profile.description = "Broadcast Stream Mix"
-            card.profile.device = "9"
-        ports: (1)
-            port 7: name:"[In] Line4" direction:capture prio:200 (available: unknown)
-```
+Automatic update generated by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update) tools. This update was made based on information from https://repology.org/project/dwarfs/versions.
 
-And the device seems to work. So the current workaround is just going back to the working commit and wait for nixpkgs-next to merge into unstable? Or is there any way to get pipewire merged earlier to resolve this bug?
+meta.description for dwarfs is: Fast high compression read-only file system
+
+meta.homepage for dwarfs is: https://github.com/mhx/dwarfs
+
+meta.changelog for dwarfs is: https://github.com/mhx/dwarfs/blob/v0.11.0/CHANGES.md
+
+###### Updates performed
+- Version update
+
+###### To inspect upstream changes
+
+###### Impact
+
+**Checks done**
+
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 0.11.0 with grep in /nix/store/wksq95qiqp0gsklmnx1zwa64iw656hw6-dwarfs-0.11.0
+- found 0.11.0 in filename of file in /nix/store/wksq95qiqp0gsklmnx1zwa64iw656hw6-dwarfs-0.11.0
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+2 total rebuild path(s)
+
+2 package rebuild(s)
+
+First fifty rebuilds by attrpath
+
+dwarfs
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from the cache**:
+```
+nix-store -r /nix/store/wksq95qiqp0gsklmnx1zwa64iw656hw6-dwarfs-0.11.0 \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
+  --option trusted-public-keys '
+  nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The nixpkgs-update cache is only trusted for this store-path realization.)
+For the cached download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A dwarfs https://github.com/r-ryantm/nixpkgs/archive/0e5dbcfc15bd07b032a4d1937bf07293c9df5a93.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/0e5dbcfc15bd07b032a4d1937bf07293c9df5a93#dwarfs
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/wksq95qiqp0gsklmnx1zwa64iw656hw6-dwarfs-0.11.0
+ls -la /nix/store/wksq95qiqp0gsklmnx1zwa64iw656hw6-dwarfs-0.11.0/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dwarfs
+
+---
+
+###### Maintainer pings
+
+cc @luftmensch-luftmensch for [testing](https://github.com/ryantm/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+> [!TIP]
+> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs-merge-bot).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390957
+base-commit: 6f74c1cd106081c69154d732f6ae50fa5cb9c525

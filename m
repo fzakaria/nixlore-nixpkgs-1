@@ -1,36 +1,32 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] immich: allow overriding of sourcesJSON
-Date: Tue, 18 Mar 2025 21:40:34 +0000
-Message-ID: <391089.patch.657ac7404194@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] immich.geodata: fix hash
+Date: Tue, 18 Mar 2025 21:40:35 +0000
+Message-ID: <391089.patch.56fdc0eb8854@nixpkgs.nixlore.dev>
 In-Reply-To: <391089@nixpkgs.nixlore.dev>
 References: <391089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391089/commits/657ac7404194273b827d385f2f65fd34a20dc15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391089/commits/56fdc0eb8854447996a409091d2b03582e8b062a
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ce5a83623568b4ae5878f38969d60d021edc761)
+(cherry picked from commit e900029fd433d997dda1f54ef0db4b349d196fb3)
 ---
- pkgs/by-name/im/immich/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/im/immich/sources.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index 17370fc1abfe..ba07d913e755 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -31,10 +31,11 @@
-   perl,
-   pixman,
-   vips,
-+  sourcesJSON ? ./sources.json,
- }:
- let
-   buildNpmPackage' = buildNpmPackage.override { inherit nodejs; };
--  sources = lib.importJSON ./sources.json;
-+  sources = lib.importJSON sourcesJSON;
-   inherit (sources) version;
- 
-   buildLock = {
+diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
+index d3a300e3fb73..80100a86c5b1 100644
+--- a/pkgs/by-name/im/immich/sources.json
++++ b/pkgs/by-name/im/immich/sources.json
+@@ -20,7 +20,7 @@
+     },
+     "geonames": {
+       "timestamp": "20250228235146",
+-      "hash": "sha256-ACwhGe9506EIlClEVAj0yjy8PcooMscuLgZBjI2xWa8="
++      "hash": "sha256-hCnM/JjRMYolv6k8vxK3kwn6XCnUJxv/xSo2w8CWpHM="
+     }
+   }
+ }

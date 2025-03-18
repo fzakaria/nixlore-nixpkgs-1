@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: fix update
-Date: Tue, 18 Mar 2025 23:05:23 +0000
-Message-ID: <390174.merged.1742339123@nixpkgs.nixlore.dev>
-In-Reply-To: <390174@nixpkgs.nixlore.dev>
-References: <390174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.47.5 -> 2.4.0
+Date: Tue, 18 Mar 2025 23:13:35 +0000
+Message-ID: <390165.r2696504376@nixpkgs.nixlore.dev>
+In-Reply-To: <390165@nixpkgs.nixlore.dev>
+References: <390165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390174
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390165#pullrequestreview-2696504376
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e60ea467dc1fce3c0a39a7c49f1ad8dfcc6416cc.
+Approved.
+
+lgtm, thank you :tada:
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>

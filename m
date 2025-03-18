@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fish
-Date: Tue, 18 Mar 2025 17:01:07 +0000
-Message-ID: <390901.c2734038266@nixpkgs.nixlore.dev>
-In-Reply-To: <390901@nixpkgs.nixlore.dev>
-References: <390901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-idle: init at 0-unstable-2024-03-11
+Date: Tue, 18 Mar 2025 17:02:10 +0000
+Message-ID: <390851.rc2001530613@nixpkgs.nixlore.dev>
+In-Reply-To: <390851.rc2001522690@nixpkgs.nixlore.dev>
+References: <390851@nixpkgs.nixlore.dev> <390851.rc2001522690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390901#issuecomment-2734038266
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390851#discussion_r2001530613
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've run this build a handful of times today on my rpi4 and have yet to reproduce a build failure.
+> diff --git a/pkgs/by-name/wl/wl-idle/package.nix b/pkgs/by-name/wl/wl-idle/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
+> +  pname = "wl-idle";
+> +  version = "0-unstable-2025-03-17";
+
+Good catch

@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonocodes" <jonocodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aquamarine: 0.7.2 -> 0.8.0
-Date: Tue, 18 Mar 2025 01:47:58 +0000
-Message-ID: <390830.patch.0d88b7fc0127@nixpkgs.nixlore.dev>
-In-Reply-To: <390830@nixpkgs.nixlore.dev>
-References: <390830@nixpkgs.nixlore.dev>
+Subject: Package request: ticktick (ARM)
+Date: Tue, 18 Mar 2025 01:51:04 +0000
+Message-ID: <390831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390830/commits/0d88b7fc0127168124920298884edcab514e4dc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390831
+X-GitHub-Login: jonocodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aq/aquamarine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/aq/aquamarine/package.nix b/pkgs/by-name/aq/aquamarine/package.nix
-index 66197c162d8d..80a34de0a0e7 100644
---- a/pkgs/by-name/aq/aquamarine/package.nix
-+++ b/pkgs/by-name/aq/aquamarine/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aquamarine";
--  version = "0.7.2";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "aquamarine";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ldWD4ci3LcBIfUN41qlBO/oR5chcsRLejMbSW8eH628=";
-+    hash = "sha256-ybpV2+yNExdHnMhhhmtxqgBCgI+nRr8gi/D+VVb9lQY=";
-   };
- 
-   nativeBuildInputs = [
+ticktick x86 is already in the repo.
+
+I would like an arm build to use in asahi. ticktick distributes an arm app image, and it runs fine.
+
+here's how arch packages it from deb
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=ticktick
+
+Man, I really got to learn how to package these things myself.
+
+### Upstream homepage
+
+ticktick.com
+
+### Source URL
+
+https://ticktick.com/download
+
+### License
+
+unfree
+
+### Platforms
+
+aarch64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390831

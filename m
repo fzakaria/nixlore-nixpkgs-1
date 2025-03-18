@@ -1,16 +1,19 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.47.5 -> 2.4.0
-Date: Tue, 18 Mar 2025 15:05:00 +0000
-Message-ID: <390165.c2733590063@nixpkgs.nixlore.dev>
-In-Reply-To: <390165@nixpkgs.nixlore.dev>
-References: <390165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ko: 0.15.4 -> 0.17.1
+Date: Tue, 18 Mar 2025 15:28:24 +0000
+Message-ID: <390325.c2733678562@nixpkgs.nixlore.dev>
+In-Reply-To: <390325@nixpkgs.nixlore.dev>
+References: <390325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390165#issuecomment-2733590063
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390325#issuecomment-2733678562
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for working on this!
-I got it up and running (with cloud UI) with minimal configuration changes (had to adjust sensors config). It seems like everything is working, but I'll update in a day or two.
+       > --- FAIL: TestGoBuildWithKOCACHE (5.82s)
+       >     gobuild_test.go:1062: Build() = build: go build: exit status 1: # runtime/cgo
+       >         gcc: error: unrecognized command-line option '-m64'
+
+`TestGoBuildWithKOCACHE` tries to build for "all arch" from ko. This fails on aarch64 it seems because it's not the "correct" gcc (or something is missing), not sure how to tell nixpkgs to add it during the tests. (see https://github.com/confluentinc/confluent-kafka-go/issues/898#issuecomment-1704003644 or https://forum.golangbridge.org/t/cross-compiling-go/34372 maybe ?)

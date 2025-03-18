@@ -1,19 +1,17 @@
-From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] nixos/nbfc-linux: init
-Date: Tue, 18 Mar 2025 06:25:41 +0000
-Message-ID: <390869@nixpkgs.nixlore.dev>
+Subject: Re: pipewire-rs: Cannot find Git revision
+Date: Tue, 18 Mar 2025 06:28:56 +0000
+Message-ID: <390652.c2731823265@nixpkgs.nixlore.dev>
+In-Reply-To: <390652@nixpkgs.nixlore.dev>
+References: <390652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390869
-X-GitHub-Login: YodaDaCoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390652#issuecomment-2731823265
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows for running the nbfc-linux service using configName specified in nix, rather than the stuff that's required otherwise.
+for anyone whose system is broken due to this, I maintain a package for niri that currently works: https://github.com/sodiboo/niri-flake/commit/4d0ba35e3301c1adbf468fa60d0b1aa67be07572. `github:sodiboo/niri-flake#niri-stable` should be a drop-in replacement for `nixpkgs#niri`. just make sure to load via the overlay to ensure mesa doesn't shit itself.
 
-https://github.com/nbfc-linux/nbfc-linux/blob/main/nixos-installation-new.md
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390869
-base-commit: cf4a71fd5cfeb147978e6761e79f083a80aace26
+theoretically this same fix could be merged into nixpkgs, but given the delay in propagating merged PRs in nixpkgs I think it's likely to not even reach users before the repo is back.

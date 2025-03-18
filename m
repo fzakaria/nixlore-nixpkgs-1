@@ -1,12 +1,12 @@
 From: "Peter Kling" <1018801+pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pybcj: init at 1.0.3
-Date: Tue, 18 Mar 2025 06:39:19 +0000
-Message-ID: <390871.patch.94536ceae69a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pyppmd: init at 1.1.1
+Date: Tue, 18 Mar 2025 06:39:20 +0000
+Message-ID: <390871.patch.f3d5ab2d8d0a@nixpkgs.nixlore.dev>
 In-Reply-To: <390871@nixpkgs.nixlore.dev>
 References: <390871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390871/commits/94536ceae69a41976acbed8ffa51d3b0c7260e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390871/commits/f3d5ab2d8d0a8a75e69dff9f4927bc0bbd1082c2
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: ByteSudoer <ByteSudoer@users.noreply.github.com>
 Co-authored-by: PopeRigby <poperigby@mailbox.org>
-(cherry picked from commit ad3973d6770ba34221219e9d931180d9696aa917)
+(cherry picked from commit 612dfe65a789a8d3ab0ba4dcea149a8cbe6179d9)
 ---
- .../python-modules/pybcj/default.nix          | 48 +++++++++++++++++++
+ .../python-modules/pyppmd/default.nix         | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybcj/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyppmd/default.nix
 
-diff --git a/pkgs/development/python-modules/pybcj/default.nix b/pkgs/development/python-modules/pybcj/default.nix
+diff --git a/pkgs/development/python-modules/pyppmd/default.nix b/pkgs/development/python-modules/pyppmd/default.nix
 new file mode 100644
-index 000000000000..c82a9bff2a95
+index 000000000000..511b696e17d6
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybcj/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/pyppmd/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,20 +34,22 @@ index 000000000000..c82a9bff2a95
 +  setuptools,
 +  setuptools-scm,
 +  hypothesis,
++  pytest-benchmark,
++  pytest-timeout,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pybcj";
-+  version = "1.0.3";
++  pname = "pyppmd";
++  version = "1.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitea {
 +    domain = "codeberg.org";
 +    owner = "miurahr";
-+    repo = "pybcj";
++    repo = "pyppmd";
 +    tag = "v${version}";
-+    hash = "sha256-ExSt7E7ZaVEa0NwAQHU0fOaXJW9jYmEUUy/1iUilGz8=";
++    hash = "sha256-0t1vyVMtmhb38C2teJ/Lq7dx4usm4Bzx+k7Zalf/nXE=";
 +  };
 +
 +  build-system = [
@@ -57,17 +59,19 @@ index 000000000000..c82a9bff2a95
 +
 +  nativeCheckInputs = [
 +    hypothesis
++    pytest-benchmark
++    pytest-timeout
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "bcj"
++    "pyppmd"
 +  ];
 +
 +  meta = {
-+    description = "BCJ (Branch-Call-Jump) filter for Python";
-+    homepage = "https://codeberg.org/miurahr/pybcj";
-+    changelog = "https://codeberg.org/miurahr/pybcj/src/tag/v${version}/Changelog.rst#v${version}";
++    description = "PPMd compression/decompression library";
++    homepage = "https://codeberg.org/miurahr/pyppmd";
++    changelog = "https://codeberg.org/miurahr/pyppmd/src/tag/v${version}/Changelog.rst#v${version}";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [
 +      pitkling
@@ -76,15 +80,15 @@ index 000000000000..c82a9bff2a95
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fbc6aa36e9fa..0ba4fe6021af 100644
+index 0ba4fe6021af..787d4b31ea13 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10400,6 +10400,8 @@ self: super: with self; {
+@@ -10519,6 +10519,8 @@ self: super: with self; {
  
-   pyatome = callPackage ../development/python-modules/pyatome { };
+   pypoolstation = callPackage ../development/python-modules/pypoolstation { };
  
-+  pybcj = callPackage ../development/python-modules/pybcj { };
++  pyppmd = callPackage ../development/python-modules/pyppmd { };
 +
-   pycketcasts = callPackage ../development/python-modules/pycketcasts { };
+   pyrdfa3 = callPackage ../development/python-modules/pyrdfa3 { };
  
-   pycomm3 = callPackage ../development/python-modules/pycomm3 { };
+   pyre-extensions = callPackage ../development/python-modules/pyre-extensions { };

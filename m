@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pablodraw: 3.3.13-beta -> 3.1.14-beta, .NET 7 -> .NET 9
-Date: Tue, 18 Mar 2025 11:33:35 +0000
-Message-ID: <390735.merged.1742297615@nixpkgs.nixlore.dev>
-In-Reply-To: <390735@nixpkgs.nixlore.dev>
-References: <390735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/doc: recommend usage of `--use-remote-sudo` when switching configurations"
+Date: Tue, 18 Mar 2025 11:35:05 +0000
+Message-ID: <390935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390735
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390935
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37aabe886f68ec07c75c0d5b55c15091fa1e60f7.
+Reverts NixOS/nixpkgs#342338, due to an unresolved discussion regarding `--use-remote-sudo`'s need, and the fact `nixos-rebuild-ng` has deprecated the flag.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390935
+base-commit: 37aabe886f68ec07c75c0d5b55c15091fa1e60f7

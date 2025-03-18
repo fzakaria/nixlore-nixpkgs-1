@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
-Date: Tue, 18 Mar 2025 07:52:58 +0000
-Message-ID: <389441.rc2000406020@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 07:53:36 +0000
+Message-ID: <389441.rc2000406946@nixpkgs.nixlore.dev>
 In-Reply-To: <389441.patch.3e9bf474d456@nixpkgs.nixlore.dev>
 References: <389441@nixpkgs.nixlore.dev> <389441.patch.3e9bf474d456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389441#discussion_r2000406020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389441#discussion_r2000406946
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,16 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,63 @@
 > [...]
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "theRealCarneiro";
-> +    repo = "pulsemeeter";
-> +    tag = "v${version}";
-> +    hash = "sha256-QTXVE5WvunsjLS8I1rgX34BW1mT1UY+cRxURwXiQp5A=";
-> +  };
+> +  nativeBuildInputs = [
+> +    gobject-introspection
+> +    wrapGAppsHook4
+> +  ];
 > +
+> +  buildInputs = [
+> +    libappindicator
 
 ```suggestion
-  postPatch = ''
-    substituteInPlace scripts/pmctl \
-      --replace-fail '/usr/lib/ladspa' '${ladspaPlugins}/lib/ladspa' \
-      --replace-fail " '/usr/local/lib/ladspa'" ""
-  '';
+    bash
+    libappindicator
 ```
-This ensures the script finds nixpkgs' ladspaPlugins, not some system installation.
+`pmctl` is a bash script. At the moment it runs via `#!/usr/bin/env bash`. Put bash here to use nixpkgs' bash instead.

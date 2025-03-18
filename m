@@ -1,15 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib/modules: disallow setting config, options in specialArgs of evalModules"
-Date: Tue, 18 Mar 2025 17:06:33 +0000
-Message-ID: <391017.merged.1742317593@nixpkgs.nixlore.dev>
-In-Reply-To: <391017@nixpkgs.nixlore.dev>
-References: <391017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.emojis: init at 0.7.0
+Date: Tue, 18 Mar 2025 17:06:58 +0000
+Message-ID: <390828.rc2001538608@nixpkgs.nixlore.dev>
+In-Reply-To: <390828.rc2001528214@nixpkgs.nixlore.dev>
+References: <390828@nixpkgs.nixlore.dev> <390828.rc2001528214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391017
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390828#discussion_r2001538608
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 539ef0fee79ba89bf3f992510f5db9a1afb8895b.
+> diff --git a/pkgs/development/python-modules/emojis/default.nix b/pkgs/development/python-modules/emojis/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  setuptools,
+> +  pythonOlder,
+> +  pandoc,
+> +  lib,
+> +}:
+> +buildPythonPackage {
+> +  pname = "emojis";
+> +  version = "0.7.0";
+
+ I have chosen to omit the pyproject flag because it doesn't use pyproject.

@@ -1,37 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.schemdraw: 0.19 -> 0.20, update dependencies
-Date: Tue, 18 Mar 2025 10:53:30 +0000
-Message-ID: <389122.c2732679396@nixpkgs.nixlore.dev>
-In-Reply-To: <389122@nixpkgs.nixlore.dev>
-References: <389122@nixpkgs.nixlore.dev>
+Subject: Re: build-support, nuget-to-json: `--netrc` passed to curl and no .netrc in $HOME causing fetch-deps failure
+Date: Tue, 18 Mar 2025 11:06:42 +0000
+Message-ID: <389194.c2732749726@nixpkgs.nixlore.dev>
+In-Reply-To: <389194@nixpkgs.nixlore.dev>
+References: <389194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389122#issuecomment-2732679396
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389194#issuecomment-2732749726
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> This took me several hours to debug, because no error message whatsoever is shown and it's not clear where the error is coming from.
+> 
+> @corngood what's the ETA on #389338 ? Would you mind if we fix this issue in a separate PR already, since it's pretty annoying and hard to debug for end-users.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389122`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.schemdraw
-- python312Packages.schemdraw.dist
-- python312Packages.ziafont
-- python312Packages.ziafont.dist
-- python312Packages.ziamath
-- python312Packages.ziamath.dist
-- python313Packages.schemdraw
-- python313Packages.schemdraw.dist
-- python313Packages.ziafont
-- python313Packages.ziafont.dist
-- python313Packages.ziamath
-- python313Packages.ziamath.dist
+https://github.com/NixOS/nixpkgs/pull/390928

@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.4.4 -> 3.4.5
-Date: Tue, 18 Mar 2025 13:17:36 +0000
-Message-ID: <390962.patch.8c23be07ee93@nixpkgs.nixlore.dev>
-In-Reply-To: <390962@nixpkgs.nixlore.dev>
-References: <390962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1oom: fix build
+Date: Tue, 18 Mar 2025 13:18:40 +0000
+Message-ID: <390959.c2733193662@nixpkgs.nixlore.dev>
+In-Reply-To: <390959@nixpkgs.nixlore.dev>
+References: <390959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390962/commits/8c23be07ee93256e7ca09c2e3373e9e0eec41c04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390959#issuecomment-2733193662
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kn/knot-dns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
-index 14c73156648f..a0cee0a2722d 100644
---- a/pkgs/by-name/kn/knot-dns/package.nix
-+++ b/pkgs/by-name/kn/knot-dns/package.nix
-@@ -33,11 +33,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.4.4";
-+  version = "3.4.5";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "sha256-59nW3pfyG/M+kHvZhqQDgCXzlIea8KX9GXhyA6w7ITE=";
-+    sha256 = "sha256-NZr3Cvr6fMqhhDmnwes1Jw/57s6B0HVq5MpxaxQzy0s=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390959`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- _1oom
+- _1oom.doc

@@ -1,61 +1,19 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.4.43 -> 6.4.53
-Date: Tue, 18 Mar 2025 18:58:23 +0000
-Message-ID: <391022.c2734419396@nixpkgs.nixlore.dev>
-In-Reply-To: <391022@nixpkgs.nixlore.dev>
-References: <391022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: init at 3.8.6
+Date: Tue, 18 Mar 2025 18:58:33 +0000
+Message-ID: <391039.rc2001792703@nixpkgs.nixlore.dev>
+In-Reply-To: <391039.rc2001730482@nixpkgs.nixlore.dev>
+References: <391039@nixpkgs.nixlore.dev> <391039.rc2001730482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391022#issuecomment-2734419396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391039#discussion_r2001792703
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+TBH, just like the gnome update script, I wish there was an update script that could update all of these extensions in one go.
 
-Command: `nixpkgs-review pr 391022`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/13930793173
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
+They are mostly in one file, and all we need to do is fetch a file and hash it.

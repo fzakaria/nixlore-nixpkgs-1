@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] build-support/php: support `lib.extendMkDerivation` for `php.buildComposerProject2`
-Date: Tue, 18 Mar 2025 19:42:43 +0000
-Message-ID: <391058.patch.da8506773cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build-support/php: support `lib.extendMkDerivation` for `php.mkComposerVendor`
+Date: Tue, 18 Mar 2025 19:42:44 +0000
+Message-ID: <391058.patch.b2ed58ead2c3@nixpkgs.nixlore.dev>
 In-Reply-To: <391058@nixpkgs.nixlore.dev>
 References: <391058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391058/commits/da8506773cb7893a47ce255cfc70e49a80490afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391058/commits/b2ed58ead2c3646a63fe5fc79128de4f43571c35
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 Inspired from https://github.com/NixOS/nixpkgs/pull/382550
 
 Context: https://github.com/NixOS/nixpkgs/pull/234651
-(cherry picked from commit 862a3e90a063cdfd4f6ef06c7c9087eb8ad03c18)
+(cherry picked from commit cd850d57e0df12812af9fdb060671ff9873714b8)
 ---
- .../builders/v2/build-composer-project.nix    | 94 +++++++++++--------
- 1 file changed, 54 insertions(+), 40 deletions(-)
+ .../php/builders/v2/build-composer-vendor.nix | 84 +++++++++----------
+ 1 file changed, 39 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-index bfbd2327812b..a777b8a830e2 100644
---- a/pkgs/build-support/php/builders/v2/build-composer-project.nix
-+++ b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-@@ -3,100 +3,114 @@
+diff --git a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
+index 75f93d066f83..c66dedb614da 100644
+--- a/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
++++ b/pkgs/build-support/php/builders/v2/build-composer-vendor.nix
+@@ -2,86 +2,77 @@
    stdenvNoCC,
    lib,
    php,
@@ -32,62 +32,78 @@ index bfbd2327812b..a777b8a830e2 100644
 +}@toplevel:
  
  let
-   buildComposerProjectOverride =
--    finalAttrs: previousAttrs:
--
--    let
--      phpDrv = finalAttrs.php or php;
--      composer = finalAttrs.composer or phpDrv.packages.composer;
--    in
+   mkComposerVendorOverride =
+-    /*
+-      We cannot destruct finalAttrs since the attrset below is used to construct it
+-      and Nix currently does not support lazy attribute names.
+-      {
+-      php ? null,
+-      composer ? null,
+-      composerLock ? "composer.lock",
+-      src,
+-      vendorHash,
 +    finalAttrs:
-     {
--      composerLock = previousAttrs.composerLock or null;
--      composerNoDev = previousAttrs.composerNoDev or true;
--      composerNoPlugins = previousAttrs.composerNoPlugins or true;
--      composerNoScripts = previousAttrs.composerNoScripts or true;
--      composerStrictValidation = previousAttrs.composerStrictValidation or true;
--
--      nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
++    {
 +      php ? toplevel.php,
 +      composer ? toplevel.php.packages.composer,
-+      composerVendor ? null,
++      composerLock,
 +      vendorHash ? null,
-+      composerLock ? null,
 +      composerNoDev ? true,
 +      composerNoPlugins ? true,
 +      composerNoScripts ? true,
 +      composerStrictValidation ? true,
 +      buildInputs ? [ ],
 +      nativeBuildInputs ? [ ],
++      dontPatchShebangs ? true,
 +      strictDeps ? true,
-+      patches ? [ ],
 +      doCheck ? true,
-+      doInstallCheck ? true,
-+      passthru ? { },
-+      meta ? { },
-+      ...
++      doInstallCheck ? false,
+       ...
+-      }@finalAttrs:
+-    */
+-    finalAttrs: previousAttrs:
+-
+-    let
+-      phpDrv = finalAttrs.php or php;
+-      composer = finalAttrs.composer or phpDrv.packages.composer;
+-    in
+-    assert (lib.assertMsg (previousAttrs ? src) "mkComposerVendor expects src argument.");
+-    assert (lib.assertMsg (previousAttrs ? vendorHash) "mkComposerVendor expects vendorHash argument.");
+-    assert (lib.assertMsg (previousAttrs ? version) "mkComposerVendor expects version argument.");
+-    assert (lib.assertMsg (previousAttrs ? pname) "mkComposerVendor expects pname argument.");
 +    }@args:
-+    {
-+      inherit
-+        patches
-+        strictDeps
-+        doCheck
-+        doInstallCheck
-+        ;
++    assert (lib.assertMsg (args ? src) "mkComposerVendor expects src argument.");
++    assert (lib.assertMsg (args ? vendorHash) "mkComposerVendor expects vendorHash argument.");
++    assert (lib.assertMsg (args ? version) "mkComposerVendor expects version argument.");
++    assert (lib.assertMsg (args ? pname) "mkComposerVendor expects pname argument.");
+     {
+-      composerNoDev = previousAttrs.composerNoDev or true;
+-      composerNoPlugins = previousAttrs.composerNoPlugins or true;
+-      composerNoScripts = previousAttrs.composerNoScripts or true;
+-      composerStrictValidation = previousAttrs.composerStrictValidation or true;
+-
+-      name = "${previousAttrs.pname}-composer-repository-${previousAttrs.version}";
++      name = "${args.pname}-composer-vendor-${args.version}";
+ 
+       # See https://github.com/NixOS/nix/issues/6660
+-      dontPatchShebangs = previousAttrs.dontPatchShebangs or true;
++      inherit dontPatchShebangs;
+ 
+-      nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
++      inherit buildInputs strictDeps doCheck;
++
 +      nativeBuildInputs = nativeBuildInputs ++ [
          composer
 -        phpDrv
--        phpDrv.composerHooks2.composerInstallHook
+-        phpDrv.composerHooks2.composerVendorHook
 +        php
-+        php.composerHooks2.composerInstallHook
++        php.composerHooks2.composerVendorHook
        ];
  
--      buildInputs = (previousAttrs.buildInputs or [ ]) ++ [ phpDrv ];
+-      buildInputs = previousAttrs.buildInputs or [ ];
 -
--      patches = previousAttrs.patches or [ ];
 -      strictDeps = previousAttrs.strictDeps or true;
-+      buildInputs = buildInputs ++ [ php ];
- 
+-
        # Should we keep these empty phases?
        configurePhase =
 -        previousAttrs.configurePhase or ''
@@ -129,53 +145,16 @@ index bfbd2327812b..a777b8a830e2 100644
            runHook preInstallCheck
  
            runHook postInstallCheck
-         '';
- 
-       composerVendor =
--        previousAttrs.composerVendor or (phpDrv.mkComposerVendor {
--          inherit composer;
-+        args.composerVendor or (php.mkComposerVendor {
-+          inherit
-+            composer
-+            composerLock
-+            composerNoDev
-+            composerNoPlugins
-+            composerNoScripts
-+            composerStrictValidation
-+            vendorHash
-+            ;
-           inherit (finalAttrs)
-             patches
-             pname
-             src
--            vendorHash
-             version
-             ;
--
--          composerLock = previousAttrs.composerLock or null;
--          composerNoDev = previousAttrs.composerNoDev or true;
--          composerNoPlugins = previousAttrs.composerNoPlugins or true;
--          composerNoScripts = previousAttrs.composerNoScripts or true;
--          composerStrictValidation = previousAttrs.composerStrictValidation or true;
-         });
- 
-       # Projects providing a lockfile from upstream can be automatically updated.
--      passthru = previousAttrs.passthru or { } // {
-+      passthru = passthru // {
-         updateScript =
--          previousAttrs.passthru.updateScript
-+          args.passthru.updateScript
-             or (if finalAttrs.composerVendor.composerLock == null then nix-update-script { } else null);
-       };
- 
--      meta = previousAttrs.meta or { } // {
-+      meta = meta // {
-         platforms = lib.platforms.all;
-       };
+@@ -90,7 +81,10 @@ let
+       outputHashMode = "recursive";
+       outputHashAlgo =
+         if (finalAttrs ? vendorHash && finalAttrs.vendorHash != "") then null else "sha256";
+-      outputHash = finalAttrs.vendorHash or "";
++      outputHash = vendorHash;
      };
  in
--args: (stdenvNoCC.mkDerivation args).overrideAttrs buildComposerProjectOverride
+-args: (stdenvNoCC.mkDerivation args).overrideAttrs mkComposerVendorOverride
 +lib.extendMkDerivation {
 +  constructDrv = stdenvNoCC.mkDerivation;
-+  extendDrvArgs = buildComposerProjectOverride;
++  extendDrvArgs = mkComposerVendorOverride;
 +}

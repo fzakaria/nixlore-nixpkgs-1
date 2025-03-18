@@ -1,47 +1,63 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mqttx: 1.10.1 -> 1.11.1
-Date: Tue, 18 Mar 2025 13:05:54 +0000
-Message-ID: <390958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mqttx: 1.10.1 -> 1.11.1
+Date: Tue, 18 Mar 2025 13:05:55 +0000
+Message-ID: <390958.patch.72600ae5e323@nixpkgs.nixlore.dev>
+In-Reply-To: <390958@nixpkgs.nixlore.dev>
+References: <390958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390958/commits/72600ae5e32361ff01942c344b1dfe365de2dee4
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates MQTTx to its latest version and should fix the issue #390537.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mq/mqttx/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390958
-base-commit: cd6d14a3a001b403d8400dcad9fcd1b3ac3f50fb
+diff --git a/pkgs/by-name/mq/mqttx/package.nix b/pkgs/by-name/mq/mqttx/package.nix
+index 838d8aedf374..a7fdd5940e1f 100644
+--- a/pkgs/by-name/mq/mqttx/package.nix
++++ b/pkgs/by-name/mq/mqttx/package.nix
+@@ -8,7 +8,7 @@
+ 
+ let
+   pname = "mqttx";
+-  version = "1.10.1";
++  version = "1.11.1";
+ 
+   suffixedUrl =
+     suffix:
+@@ -16,11 +16,11 @@ let
+   sources = {
+     "aarch64-linux" = fetchurl {
+       url = suffixedUrl "-arm64";
+-      hash = "sha256-QumOqOOFXOXf0oqXWVaz0+69kHDk3HQKvNcQl8X7Fp8=";
++      hash = "sha256-gRR0gFHqIPXOrSytqERAi7msfrrYXm2xP84Jy+UhrKg=";
+     };
+     "x86_64-linux" = fetchurl {
+       url = suffixedUrl "";
+-      hash = "sha256-+TyZnx3/qraoA3rcpIDKedGyTzFvdaAE/v4pzXrB0zU=";
++      hash = "sha256-rqzh4whp8NaeQb98mKTu+hL3RXQBEOKgvJKwLhzu+hg=";
+     };
+   };
+ 
+@@ -35,6 +35,8 @@ in
+ appimageTools.wrapType2 {
+   inherit pname version src;
+ 
++  extraPkgs = pkgs: [ pkgs.xorg.libxshmfence ];
++
+   extraInstallCommands = ''
+     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+     install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/1024x1024/apps/${pname}.png
+@@ -43,7 +45,7 @@ appimageTools.wrapType2 {
+     install -m 444 -D ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+ 
+     substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
++      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+   '';
+ 
+   meta = with lib; {

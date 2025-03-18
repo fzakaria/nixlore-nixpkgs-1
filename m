@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fittrackee: 0.9.2 -> 0.9.3
-Date: Tue, 18 Mar 2025 20:54:32 +0000
-Message-ID: <391078.patch.41d29f20c382@nixpkgs.nixlore.dev>
-In-Reply-To: <391078@nixpkgs.nixlore.dev>
-References: <391078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] closureInfo: write a doc comment
+Date: Tue, 18 Mar 2025 20:59:30 +0000
+Message-ID: <391079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391078/commits/41d29f20c382dc66bddc877112b05772d99673e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391079
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fittrackee/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+To see it, run `:doc (closureInfo.__functor closureInfo)` in `nix repl -f.` on Nix before 2.256 and `:doc closureInfo` on Nix 2.26+.
 
-diff --git a/pkgs/by-name/fi/fittrackee/package.nix b/pkgs/by-name/fi/fittrackee/package.nix
-index f1ca35d1e177..b9406b492a2d 100644
---- a/pkgs/by-name/fi/fittrackee/package.nix
-+++ b/pkgs/by-name/fi/fittrackee/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "fittrackee";
--  version = "0.9.2";
-+  version = "0.9.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SamR1";
-     repo = "FitTrackee";
-     tag = "v${version}";
--    hash = "sha256-O5dtices32EV/G9cefhewvr+OGnvq598YmwtwWaI3FI=";
-+    hash = "sha256-ofFQJqBKGavXatlpm1bsM2+A1My/9dSzl9X/o9lVDb8=";
-   };
- 
-   build-system = [
+~This is how I discovered that `:doc` doesn't work on build helpers that are brought into the top level with `callPackage`.~
+
+This is also how I discovered that Nix 2.26 does the right thing and sees through that!
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391079
+base-commit: 62ee197f6a32a49ce75c691d2f570147904657bc

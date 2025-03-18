@@ -1,15 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rdrview
-Date: Tue, 18 Mar 2025 18:08:54 +0000
-Message-ID: <380221.c2734279311@nixpkgs.nixlore.dev>
-In-Reply-To: <380221@nixpkgs.nixlore.dev>
-References: <380221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] cinelerra: 2.3-unstable-2024-03-20 -> 2.3-unstable-2025-01-25
+Date: Tue, 18 Mar 2025 19:08:35 +0000
+Message-ID: <380460.c2734442343@nixpkgs.nixlore.dev>
+In-Reply-To: <380460@nixpkgs.nixlore.dev>
+References: <380460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380221#issuecomment-2734279311
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380460#issuecomment-2734442343
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpk.gs/pr-tracker.html?pr=368800
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 380460`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cinelerra

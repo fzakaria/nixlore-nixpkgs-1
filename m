@@ -1,17 +1,25 @@
-From: "Joseph-DiGiovanni" <Joseph-DiGiovanni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] librewolf-unwrapped: restore patch application
-Date: Tue, 18 Mar 2025 22:55:43 +0000
-Message-ID: <388153.c2734911143@nixpkgs.nixlore.dev>
-In-Reply-To: <388153@nixpkgs.nixlore.dev>
-References: <388153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .editorconfig: unify free-standing bash indent with Nix-embedded bash indent
+Date: Tue, 18 Mar 2025 23:06:55 +0000
+Message-ID: <388089.rc2002143311@nixpkgs.nixlore.dev>
+In-Reply-To: <388089.rc1986072360@nixpkgs.nixlore.dev>
+References: <388089@nixpkgs.nixlore.dev> <388089.rc1986072360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388153#issuecomment-2734911143
-X-GitHub-Login: Joseph-DiGiovanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388089#discussion_r2002143311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Synchronized our patch process roughly with what upstream is doing
+> diff --git a/.editorconfig b/.editorconfig
+> @@ -35,8 +35,12 @@ indent_size = 1
+>  [*.{json,lock,md,nix,rb}]
+>  indent_size = 2
+>  
+> -# Match perl/python/shell scripts, set indent width of four
+> -[*.{bash,pl,pm,py,sh}]
+> +# Match all the Bash code in Nix files, set indent width of two
+> +[*.{bash,sh}]
 
-@fpletz In settings Firefox Labs is still not renamed to Experimental features as it is in the official release. I know its a superficial thing but it seems we are still missing patches somehow.
+oh, that was never working for me as I set arguments via an alias.

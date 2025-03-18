@@ -1,18 +1,22 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btanks: fix build on linux
-Date: Tue, 18 Mar 2025 19:50:49 +0000
-Message-ID: <390986.c2734543868@nixpkgs.nixlore.dev>
-In-Reply-To: <390986@nixpkgs.nixlore.dev>
-References: <390986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202501: init at 20250127.1
+Date: Tue, 18 Mar 2025 19:52:07 +0000
+Message-ID: <391042.rc2001881815@nixpkgs.nixlore.dev>
+In-Reply-To: <391042@nixpkgs.nixlore.dev>
+References: <391042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390986#issuecomment-2734543868
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391042#discussion_r2001881815
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> configure: error: in '/nix/var/nix-build-smpeg-0.4.5.drv-0/source':
-2025-03-18T18:33:55.3170400Z smpeg> configure: error: C compiler cannot create executables
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8388,6 +8388,7 @@ with pkgs;
+>        then overrideSDK stdenv { darwinMinVersion = "10.13"; }
+>        else stdenv;
+>    };
+> +  abseil-cpp_202501 = callPackage ../development/libraries/abseil-cpp/202501.nix { };
 
-@emilazy
+We can drop the stdenv condition?

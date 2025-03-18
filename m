@@ -1,51 +1,92 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] beets-unstable: 2024-12-02 -> 2025-03-12
-Date: Tue, 18 Mar 2025 15:08:04 +0000
-Message-ID: <390984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.lap: init at 0.5.12
+Date: Tue, 18 Mar 2025 15:08:05 +0000
+Message-ID: <390984.patch.ee1e417d8846@nixpkgs.nixlore.dev>
+In-Reply-To: <390984@nixpkgs.nixlore.dev>
+References: <390984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390984/commits/ee1e417d88469317acbde0756831aa6c2ce3b693
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update the `unstable` package to the latest commit (from 2025-03-12).
-- Introduce `python-packages.lap` which is a new dependency for beets.
-`pkgs/top-level/python-packages.nix` [which I modified to add a package to] wasn't nixfmt'd so I did that as I was editing the file. If this is a bad idea (due to merge conflicts, history, etc) I'm happy to back that change out.
-
-I'm new to packaging python in nixos, please provide any feedback, happy to alter! Comments inline for reasoning.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Doron Behar <doron.behar@gmail.com>
 ---
+ .../python-modules/lap/default.nix            | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lap/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/390984
-base-commit: cbee7f2f097f8c6ab83cd7e455c54fb56fad5495
+diff --git a/pkgs/development/python-modules/lap/default.nix b/pkgs/development/python-modules/lap/default.nix
+new file mode 100644
+index 000000000000..eb18a1f4bdb2
+--- /dev/null
++++ b/pkgs/development/python-modules/lap/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  cython,
++  fetchPypi,
++  numpy,
++  pytestCheckHook,
++  python-utils,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "lap";
++  version = "0.5.12";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-VwtBTqeubAS9SdDsjNrB3FY0c3dVeE1E43+fZourRP0=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeBuildInputs = [ cython ];
++
++  dependencies = [
++    numpy
++    python-utils
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "lap" ];
++  # See https://github.com/NixOS/nixpkgs/issues/255262
++  preCheck = ''
++    cd "$out"
++  '';
++
++  meta = {
++    description = "Linear Assignment Problem solver (LAPJV/LAPMOD)";
++    homepage = "https://github.com/gatagat/lap";
++    changelog = "https://github.com/gatagat/lap/releases/tag/v${version}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [
++      doronbehar
++      tebriel
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 04261021c475..be5072d7403b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7317,6 +7317,8 @@ self: super: with self; {
+     inherit (pkgs.__splicedPackages) laszip;
+   };
+ 
++  lap = callPackage ../development/python-modules/lap { };
++
+   latex2mathml = callPackage ../development/python-modules/latex2mathml { };
+ 
+   latex2pydata = callPackage ../development/python-modules/latex2pydata { };

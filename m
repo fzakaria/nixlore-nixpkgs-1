@@ -1,17 +1,30 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treefmt: add configuration wrappers
-Date: Tue, 18 Mar 2025 07:18:09 +0000
-Message-ID: <390147.r2693242789@nixpkgs.nixlore.dev>
-In-Reply-To: <390147@nixpkgs.nixlore.dev>
-References: <390147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-ttf: init at 3.2.0, maintainers: add charain
+Date: Tue, 18 Mar 2025 07:26:23 +0000
+Message-ID: <390310.rc2000370404@nixpkgs.nixlore.dev>
+In-Reply-To: <390310.patch.27dfabde2abc@nixpkgs.nixlore.dev>
+References: <390310@nixpkgs.nixlore.dev> <390310.patch.27dfabde2abc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390147#pullrequestreview-2693242789
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390310#discussion_r2000370404
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that looks like a great addition to treefmt.
+> diff --git a/pkgs/by-name/sd/sdl3-ttf/package.nix b/pkgs/by-name/sd/sdl3-ttf/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    repo = "SDL_ttf";
+> +    tag = "release-${finalAttrs.version}";
+> +    hash = "sha256-eq7yWw7PWIeXWjuNHaQUiV+x0qng4FJNscsYRALK40I=";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/libsdl-org/SDL_ttf/commit/ad2ffa8.patch?full_index=1";
 
-We can't have nixpkgs depend on treefmt-nix so it makes sense to have a liteweight version in nixpkgs directly.
+```suggestion
+      url = "https://github.com/libsdl-org/SDL_ttf/commit/ad2ffa825d4535ddfb57861a7e33dff4a9bc6a94.patch?full_index=1";
+```
+Full commit hash to avoid future collisions.

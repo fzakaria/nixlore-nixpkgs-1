@@ -1,26 +1,35 @@
-From: "henningphan" <henningphan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feat: support providing a secret file to frp service
-Date: Tue, 18 Mar 2025 23:03:45 +0000
-Message-ID: <391108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.6 -> 1.4.0
+Date: Tue, 18 Mar 2025 23:07:25 +0000
+Message-ID: <391099.c2734924732@nixpkgs.nixlore.dev>
+In-Reply-To: <391099@nixpkgs.nixlore.dev>
+References: <391099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391108
-X-GitHub-Login: henningphan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391099#issuecomment-2734924732
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Background:
-services.frp sometimes require a secret token to be set in services.frp.settings."auth.token". Auth.token can either be a string, which is insecure, or a file, by using frps include directive which will read an external file.
+## `nixpkgs-review` result
 
-Problem with using the frps include directive is; to read the file the frps'user needs permissions, which is difficult to provide because its a systemd dynamicuser.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Potential solution 1: use systemd loadcredentials, believes it provides the secret file to the dynamicUser
-https://discourse.nixos.org/t/better-way-to-get-secrets-into-systemd-units/34173/9
-
-potential solution 2: set the User in systemd service, then I assume we can create a matching user and therefore know which user to set as owner to the secret file
-
-Relevant to: @zaldnoay
+Command: `nixpkgs-review pr 391099`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/391108
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apptainer
+- apptainer-overriden-nixos

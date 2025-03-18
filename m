@@ -1,27 +1,27 @@
 From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Tue, 18 Mar 2025 12:18:08 +0000
-Message-ID: <367695.rc2000918856@nixpkgs.nixlore.dev>
-In-Reply-To: <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev> <367695.patch.b03b26488c8d@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 12:19:58 +0000
+Message-ID: <367695.rc2000923502@nixpkgs.nixlore.dev>
+In-Reply-To: <367695.rc1976208469@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev> <367695.rc1976208469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r2000918856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r2000923502
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/hipblas/default.nix b/pkgs/development/rocm-modules/6/hipblas/default.nix
-> @@ -63,13 +85,16 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/rocm-modules/6/miopen/default.nix b/pkgs/development/rocm-modules/6/miopen/default.nix
+> @@ -122,11 +136,11 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      # Upstream is migrating to amdclang++, it is likely this will be correct in next version bump
-> +      #"-DCMAKE_CXX_COMPILER=${lib.getBin clr}/bin/amdclang++"
->        # Manually define CMAKE_INSTALL_<DIR>
->        # See: https://github.com/NixOS/nixpkgs/pull/197838
->        "-DCMAKE_INSTALL_BINDIR=bin"
->        "-DCMAKE_INSTALL_LIBDIR=lib"
->        "-DCMAKE_INSTALL_INCLUDEDIR=include"
-> +      "-DAMDGPU_TARGETS=${rocblas.amdgpu_targets}" # FIXME:
+>        hash = "sha256-ST4snUcTmmSI1Ogx815KEX9GdMnmubsavDzXCGJkiKs=";
+>      })
+> -    (fetchpatch {
+> -      name = "Extend-MIOpen-ISA-compatibility.patch";
+> -      url = "https://github.com/GZGavinZhao/MIOpen/commit/416088b534618bd669a765afce59cfc7197064c1.patch";
+> -      hash = "sha256-OwONCA68y8s2GqtQj+OtotXwUXQ5jM8tpeM92iaD4MU=";
+> -    })
+> +    # (fetchpatch {
 
-Was there a comment supposed to go after the FIXME?
+A comment is still missing here (or removing the commented out patch)

@@ -1,24 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ynetd.hardened: add pow-solver binary
-Date: Tue, 18 Mar 2025 12:38:38 +0000
-Message-ID: <390843.rc2000954099@nixpkgs.nixlore.dev>
-In-Reply-To: <390843.patch.3bd9ca0e3bce@nixpkgs.nixlore.dev>
-References: <390843@nixpkgs.nixlore.dev> <390843.patch.3bd9ca0e3bce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] lib.extendMkDerivation: init
+Date: Tue, 18 Mar 2025 12:39:31 +0000
+Message-ID: <390950.r2694368440@nixpkgs.nixlore.dev>
+In-Reply-To: <390950@nixpkgs.nixlore.dev>
+References: <390950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390843#discussion_r2000954099
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390950#pullrequestreview-2694368440
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yn/ynetd/hardened.nix b/pkgs/by-name/yn/ynetd/hardened.nix
-> @@ -12,9 +13,16 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-hUEZZEulmaV3KfKOqE1wl7y4SRUn2/HoOjVDabk5+YA=";
->    };
->  
-> +  buildInputs = [ pkgs.openssl ];
+Approved.
 
-```suggestion
-  buildInputs = [ openssl ];
-```
+Reviewed-by: drupol <drupol@users.noreply.github.com>

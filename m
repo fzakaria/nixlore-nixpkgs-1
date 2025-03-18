@@ -1,44 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] netbird: add `versionCheckHook`
-Date: Tue, 18 Mar 2025 15:17:11 +0000
-Message-ID: <390989.patch.62fa6ca7997a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] netbird: use `buildGoModule`
+Date: Tue, 18 Mar 2025 15:17:12 +0000
+Message-ID: <390989.patch.ef0b46b491ed@nixpkgs.nixlore.dev>
 In-Reply-To: <390989@nixpkgs.nixlore.dev>
 References: <390989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390989/commits/62fa6ca7997ae6739aed4b1f178695ee880939c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390989/commits/ef0b46b491ed021cec739de47c488d0672f20520
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/netbird/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 818263cfc23c..359a6c46ff91 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -19,6 +19,7 @@
-   WebKit,
-   ui ? false,
-   netbird-ui,
-+  versionCheckHook,
- }:
- let
-   modules =
-@@ -107,6 +108,13 @@ buildGoModule rec {
-         --replace-fail "Exec=/usr/bin/netbird-ui" "Exec=$out/bin/netbird-ui"
-     '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ea15c45003e..5feed11bda55 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2819,7 +2819,7 @@ with pkgs;
  
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-   passthru = {
-     tests.netbird = nixosTests.netbird;
-     tests.netbird-ui = netbird-ui;
+   netbird = callPackage ../tools/networking/netbird {
+     inherit (darwin.apple_sdk_11_0.frameworks) Cocoa IOKit Kernel UserNotifications WebKit;
+-    buildGoModule = buildGo123Module;
++    inherit buildGoModule;
+   };
+ 
+   netbird-ui = netbird.override {

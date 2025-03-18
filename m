@@ -1,58 +1,18 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "mgord9518" <mgord9518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heisenbridge: 1.15.0 -> 1.15.2
-Date: Tue, 18 Mar 2025 16:24:28 +0000
-Message-ID: <391009.patch.17c326eef2b7@nixpkgs.nixlore.dev>
-In-Reply-To: <391009@nixpkgs.nixlore.dev>
-References: <391009@nixpkgs.nixlore.dev>
+Subject: [enhancement] zig.hook build printing
+Date: Tue, 18 Mar 2025 16:24:31 +0000
+Message-ID: <391010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391009/commits/17c326eef2b71220e854134754eeb3d69312e755
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391010
+X-GitHub-Login: mgord9518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hifi/heisenbridge/releases/tag/v1.15.2
+As it is currently, zig.hook spams hundreds of newlines while building due to its build graph, this leads to a subpar build output. To prevent this, `TERM=dumb` should be set, and `--verbose` should be appended to the `zig build` command
 
-Also adds an update script to make automatic updates easier.
+I've tested this on a local derivation but I'm unsure how to actually apply it to the existing hook, which is why I haven't sent a PR
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
 ---
- pkgs/by-name/he/heisenbridge/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/he/heisenbridge/package.nix b/pkgs/by-name/he/heisenbridge/package.nix
-index e6c8ca91c379..dcd4526ef5ce 100644
---- a/pkgs/by-name/he/heisenbridge/package.nix
-+++ b/pkgs/by-name/he/heisenbridge/package.nix
-@@ -1,18 +1,19 @@
- {
-   lib,
-   fetchFromGitHub,
-+  nix-update-script,
-   python3,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "heisenbridge";
--  version = "1.15.0";
-+  version = "1.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "hifi";
-     repo = pname;
-     tag = "v${version}";
--    sha256 = "sha256-4K6Sffu/yKHkcoNENbgpci2dbJVAH3vVkogcw/IYpnw=";
-+    sha256 = "sha256-7zOpjIRYm+F8my+Gk/SXFIpzXMublPuzo93GpD8SxvU=";
-   };
- 
-   postPatch = ''
-@@ -30,6 +31,8 @@ python3.pkgs.buildPythonApplication rec {
-     pytestCheckHook
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Bouncer-style Matrix-IRC bridge";
-     homepage = "https://github.com/hifi/heisenbridge";
+GitHub: https://github.com/NixOS/nixpkgs/issues/391010

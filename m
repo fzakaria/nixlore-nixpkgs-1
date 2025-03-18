@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langchain*: fix automatic updates
-Date: Tue, 18 Mar 2025 21:20:46 +0000
-Message-ID: <390196.c2734758455@nixpkgs.nixlore.dev>
-In-Reply-To: <390196@nixpkgs.nixlore.dev>
-References: <390196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libblake3: 1.6.1 -> 1.7.0; enable TBB multi-threading support
+Date: Tue, 18 Mar 2025 21:33:26 +0000
+Message-ID: <390458.c2734786010@nixpkgs.nixlore.dev>
+In-Reply-To: <390458@nixpkgs.nixlore.dev>
+References: <390458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196#issuecomment-2734758455
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390458#issuecomment-2734786010
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a reproducible test case for the bad updates and verified this fix works.
-
-Assume `langchain` updates `langchain-core` and `langchain-openai` in that order such that `langchain-core` is the newest. Before (without package-specific version regexes), the common update would have searched for the latest tag and updated both packages to `langchain-core`. With the version regex set, the common update script grabs the latest tag from a filtered set.
-
-One more fix to do: I need to relax the dependency on `langchain-core` as every component depends *exactly* on the latest core whether necessary or not.
+@fgaz Release `1.7.0` is published which enables this feature.

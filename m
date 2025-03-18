@@ -1,13 +1,13 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.kubernetes-validate: init at 1.31.0
-Date: Tue, 18 Mar 2025 13:30:39 +0000
-Message-ID: <356174.rc2001055493@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2025 13:37:25 +0000
+Message-ID: <356174.rc2001071416@nixpkgs.nixlore.dev>
 In-Reply-To: <356174.rc2000960115@nixpkgs.nixlore.dev>
 References: <356174@nixpkgs.nixlore.dev> <356174.rc2000960115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174#discussion_r2001055493
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174#discussion_r2001071416
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +  ''
 
-No specific reason. When I moved the package to by-name as suggested, I copied the [pattern from xonsh](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/xo/xonsh/package.nix). I guess instead I could just do
-
 ```nix
 {
-  python3,
+  python3Packages,
 }:
-python3.pkgs.toPythonApplication python3.pkgs.kubernetes-validate
+python3Packages.toPythonApplication python3Packages.kubernetes-validate
 ```
-
-in `package.nix`.
+This to be slightly more accurate.

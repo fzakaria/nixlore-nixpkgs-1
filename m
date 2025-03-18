@@ -1,17 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gajim: 2.0.2 -> 2.0.3, nbxmpp: 6.0.0 -> 6.0.2
-Date: Tue, 18 Mar 2025 05:16:29 +0000
-Message-ID: <390654.r2692989713@nixpkgs.nixlore.dev>
-In-Reply-To: <390654@nixpkgs.nixlore.dev>
-References: <390654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.38.19 -> 4.39.1
+Date: Tue, 18 Mar 2025 05:27:07 +0000
+Message-ID: <390729.r2693014881@nixpkgs.nixlore.dev>
+In-Reply-To: <390729@nixpkgs.nixlore.dev>
+References: <390729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390654#pullrequestreview-2692989713
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390729#pullrequestreview-2693014881
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Working for me, including the new passkey support.
+
+Reviewed-by: mjm <mjm@users.noreply.github.com>

@@ -1,64 +1,64 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "satler-git" <satler-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armagetronad: fix build
-Date: Tue, 18 Mar 2025 08:13:15 +0000
-Message-ID: <390883.patch.cde5248a1efb@nixpkgs.nixlore.dev>
-In-Reply-To: <390883@nixpkgs.nixlore.dev>
-References: <390883@nixpkgs.nixlore.dev>
+Subject: Package request: bencher cli
+Date: Tue, 18 Mar 2025 08:19:21 +0000
+Message-ID: <390884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390883/commits/cde5248a1efb30f2f27c21974656776dbc8e7216
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390884
+X-GitHub-Login: satler-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit 7aeac03f40021f4b213d460ef5813e52184368db (PR 386495) dropped libX11 and libGLU from propagatedBuildInputs in SDL, which broke this build
----
- pkgs/games/armagetronad/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### Describe the package
 
-diff --git a/pkgs/games/armagetronad/default.nix b/pkgs/games/armagetronad/default.nix
-index 5bab46e5b7c3..51cf2829be7f 100644
---- a/pkgs/games/armagetronad/default.nix
-+++ b/pkgs/games/armagetronad/default.nix
-@@ -19,7 +19,10 @@
-   SDL2,
-   SDL2_image,
-   SDL2_mixer,
-+  libGL,
-+  libGLU,
-   libpng,
-+  libX11,
-   libxml2,
-   protobuf,
-   xvfb-run,
-@@ -54,6 +57,9 @@ let
-           inherit version;
-           src = fetchArmagetron rev hash;
-           extraBuildInputs = lib.optionals (!dedicatedServer) [
-+            libGL
-+            libGLU
-+            libX11
-             libpng
-             SDL
-             SDL_image
-@@ -79,6 +85,9 @@ let
-               glew
-               ftgl
-               freetype
-+              libGL
-+              libGLU
-+              libX11
-               SDL2
-               SDL2_image
-               SDL2_mixer
-@@ -96,6 +105,9 @@ let
-           version = "${latestVersionMajor}-sty+ct+ap-${builtins.substring 0 8 rev}";
-           src = fetchArmagetron rev hash;
-           extraBuildInputs = lib.optionals (!dedicatedServer) [
-+            libGL
-+            libGLU
-+            libX11
-             libpng
-             SDL
-             SDL_image
+Quote from https://bencher.dev/docs/tutorial/quick-start/#what-is-bencher
+
+> [Bencher](https://bencher.dev/pricing) is a suite of continuous benchmarking tools. Have you ever had a performance regression impact your users? Bencher could have prevented that from happening. Bencher allows you to detect and prevent performance regressions before they make it to production.
+>
+> - Run: Run your benchmarks locally or in CI using your favorite benchmarking tools. The `bencher` CLI simply wraps your existing benchmark harness and stores its results.
+> - Track: Track the results of your benchmarks over time. Monitor, query, and graph the results using the Bencher web console based on the source branch, testbed, benchmark, and measure.
+> - Catch: Catch performance regressions in CI. Bencher uses state of the art, customizable analytics to detect performance regressions before they make it to production.
+>
+> For the same reasons that unit tests are run in CI to prevent feature regressions, benchmarks should be run in CI with Bencher to prevent performance regressions. Performance bugs are bugs!
+
+### Upstream homepage
+
+https://bencher.dev
+
+### Source URL
+
+https://github.com/bencherdev/bencher
+
+### License
+
+Apache License, Version 2.0 or MIT License, Partially unfree(Bencher Plus License)
+
+### Platforms
+
+x86_64-linux, aarch64-linux, x86_64-darwin, aarch64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/390884

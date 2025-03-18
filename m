@@ -1,15 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fish
-Date: Tue, 18 Mar 2025 22:05:31 +0000
-Message-ID: <390901.c2734844935@nixpkgs.nixlore.dev>
-In-Reply-To: <390901@nixpkgs.nixlore.dev>
-References: <390901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/modules: Init lib.mkDefinition
+Date: Tue, 18 Mar 2025 22:13:53 +0000
+Message-ID: <390983.rc2002102256@nixpkgs.nixlore.dev>
+In-Reply-To: <390983.rc2001411578@nixpkgs.nixlore.dev>
+References: <390983@nixpkgs.nixlore.dev> <390983.rc2001411578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390901#issuecomment-2734844935
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390983#discussion_r2002102256
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that link is to the nixos test for fish. The build failure is from https://hydra.nixos.org/build/292778434 and I just re-ran it. I moved to the nix-community aarch64 builder and fish failed to build first time.
+> diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
+> @@ -123,3 +123,47 @@ they were declared in separate modules. This can be done using
+> [...]
+> +Usually the file location of a definition is implicit and equal to the file it came from.
+> +However, when manipulating definitions, it may be useful for them to be completely self-contained (or "free-floating").
+> +
+> +A free-floating definition is created with `mkDefinition { file = ...; value = ...; }`.
+> +
+> +Preserving the file location creates better error messages, for example when copying definitions from one option to another.
+> +
+> +Other properties like `mkOverride` `mkMerge` `mkAfter` can be used in the `value` attribute but not the other way around.
+
+"... but not on the entire definition."
+
+And then add exactly that example.

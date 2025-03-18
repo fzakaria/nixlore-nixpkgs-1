@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion about the use of `sudo` and `--use-remote-sudo` with `nixos-rebuild` (`switch`)
-Date: Tue, 18 Mar 2025 11:41:42 +0000
-Message-ID: <381814.reopened.1742298102@nixpkgs.nixlore.dev>
-In-Reply-To: <381814@nixpkgs.nixlore.dev>
-References: <381814@nixpkgs.nixlore.dev>
+Subject: Re: Package request: zvm
+Date: Tue, 18 Mar 2025 12:14:32 +0000
+Message-ID: <381756.closed.1742300072@nixpkgs.nixlore.dev>
+In-Reply-To: <381756@nixpkgs.nixlore.dev>
+References: <381756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381814
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381756
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

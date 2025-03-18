@@ -1,48 +1,60 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.rooveterinaryinc.roo-cline: init at 3.8.6
-Date: Tue, 18 Mar 2025 18:23:28 +0000
-Message-ID: <391039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.rooveterinaryinc.roo-cline: init at 3.8.6
+Date: Tue, 18 Mar 2025 18:23:29 +0000
+Message-ID: <391039.patch.af2d668e7d44@nixpkgs.nixlore.dev>
+In-Reply-To: <391039@nixpkgs.nixlore.dev>
+References: <391039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391039/commits/af2d668e7d4448df43c13f028b370c14e8781a6c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #390776
-Roo Code (prev. Roo Cline) gives you a whole dev team of AI agents in your code editor. https://github.com/RooVetGit/Roo-Code
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../rooveterinaryinc.roo-cline/default.nix    | 21 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391039
-base-commit: 6e8d3ae6bfa4e3d12ba212837425f4dd2584b422
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 676abafbad2d..30804a0c7c26 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4178,6 +4178,8 @@ let
+         };
+       };
+ 
++      rooveterinaryinc.roo-cline = callPackage ./rooveterinaryinc.roo-cline { };
++
+       RoweWilsonFrederiskHolme.wikitext = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "wikitext";
+diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
+new file mode 100644
+index 000000000000..2690383e57fd
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
+@@ -0,0 +1,21 @@
++{
++  lib,
++  vscode-utils,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    publisher = "RooVeterinaryInc";
++    name = "roo-cline";
++    version = "3.8.6";
++    hash = "sha256-t3QUqe0qYizrJQcsEmYYmNYS/cpYiHQXJHtzHk9MGS8=";
++  };
++
++  meta = {
++    description = "AI-powered autonomous coding agent that lives in your editor";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline";
++    homepage = "https://github.com/RooVetGit/Roo-Code";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ emaryn ];
++  };
++}

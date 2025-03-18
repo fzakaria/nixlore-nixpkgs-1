@@ -1,17 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] below: 0.8.1 -> 0.9.0
-Date: Tue, 18 Mar 2025 18:32:23 +0000
-Message-ID: <390925.rc2001737853@nixpkgs.nixlore.dev>
-In-Reply-To: <390925.patch.60a56c74deaa@nixpkgs.nixlore.dev>
-References: <390925@nixpkgs.nixlore.dev> <390925.patch.60a56c74deaa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cusparselt: init at 0.7.1
+Date: Tue, 18 Mar 2025 18:33:10 +0000
+Message-ID: <390863.r2695825215@nixpkgs.nixlore.dev>
+In-Reply-To: <390863@nixpkgs.nixlore.dev>
+References: <390863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390925#discussion_r2001737853
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390863#pullrequestreview-2695825215
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/below/update-Cargo.lock.patch b/pkgs/by-name/be/below/update-Cargo.lock.patch
+Approved.
 
-Can we raise this upstream? I would rather fetch a patch using fetchpatch than vendoring it.
+I checked that `cusparselt` builds
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>

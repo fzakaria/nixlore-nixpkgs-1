@@ -1,162 +1,51 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib.modules: init test for lib.mkDefinition
-Date: Tue, 18 Mar 2025 15:07:16 +0000
-Message-ID: <390983.patch.33daa3f4b910@nixpkgs.nixlore.dev>
-In-Reply-To: <390983@nixpkgs.nixlore.dev>
-References: <390983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] beets-unstable: 2024-12-02 -> 2025-03-12
+Date: Tue, 18 Mar 2025 15:08:04 +0000
+Message-ID: <390984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390983/commits/33daa3f4b9104b55d11740277d0182cb23fcde07
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390984
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix                               |  2 -
- lib/tests/modules.sh                          |  8 +++
- lib/tests/modules/mkDefinition.nix            | 71 +++++++++++++++++++
- .../manual/development/option-def.section.md  | 20 +++++-
- 4 files changed, 98 insertions(+), 3 deletions(-)
- create mode 100644 lib/tests/modules/mkDefinition.nix
+- Update the `unstable` package to the latest commit (from 2025-03-12).
+- Introduce `python-packages.lap` which is a new dependency for beets.
+`pkgs/top-level/python-packages.nix` [which I modified to add a package to] wasn't nixfmt'd so I did that as I was editing the file. If this is a bad idea (due to merge conflicts, history, etc) I'm happy to back that change out.
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 3d57c3dd062d..7716e855ebb2 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1177,8 +1177,6 @@ let
-       map (mapAttrs (n: v: mkIf cfg.condition v)) (pushDownProperties cfg.content)
-     else if cfg._type or "" == "override" then
-       map (mapAttrs (n: v: mkOverride cfg.priority v)) (pushDownProperties cfg.content)
--    # else if cfg._type or "" == "definition" then
--    #   map (mapAttrs (n: v: mkDefinition v)) (pushDownProperties cfg.content)
-     # FIXME: handle mkOrder?
-     else
-       [ cfg ];
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index e623c0fb55b8..9df6e61797b7 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -673,6 +673,14 @@ checkConfigError 'The option .conflictingPathOptionType. in .*/pathWith.nix. is
- # types.pathWith { inStore = true; absolute = false; }
- checkConfigError 'In pathWith, inStore means the path must be absolute' config.impossiblePathOptionType ./pathWith.nix
- 
-+# mkDefinition
-+# check that mkDefinition 'file' is printed in the error message
-+checkConfigError 'Cannot merge definitions.*\n\s*- In .file.*\n\s*- In .other.*' config.conflict ./mkDefinition.nix
-+checkConfigError 'A definition for option .viaOptionDefault. is not of type .boolean.*' config.viaOptionDefault ./mkDefinition.nix
-+checkConfigOutput '^true$' config.viaConfig ./mkDefinition.nix
-+checkConfigOutput '^true$' config.mkMerge ./mkDefinition.nix
-+checkConfigOutput '^true$' config.mkForce ./mkDefinition.nix
-+
- cat <<EOF
- ====== module tests ======
- $pass Pass
-diff --git a/lib/tests/modules/mkDefinition.nix b/lib/tests/modules/mkDefinition.nix
-new file mode 100644
-index 000000000000..0a807090fa28
---- /dev/null
-+++ b/lib/tests/modules/mkDefinition.nix
-@@ -0,0 +1,71 @@
-+{ lib, ... }:
-+let
-+  inherit (lib)
-+    mkOption
-+    mkDefinition
-+    mkOptionDefault
-+    ;
-+in
-+{
-+  imports = [
-+    {
-+      _file = "file";
-+      options.conflict = mkOption {
-+        default = 1;
-+      };
-+      config.conflict = mkDefinition {
-+        file = "other";
-+        value = mkOptionDefault 42;
-+      };
-+    }
-+    {
-+      # Check that mkDefinition works within 'config'
-+      options.viaConfig = mkOption { };
-+      config.viaConfig = mkDefinition {
-+        file = "other";
-+        value = true;
-+      };
-+    }
-+    {
-+      # Check mkMerge can wrap mkDefinitions
-+      # Not the other way around
-+      options.mkMerge = mkOption {
-+        type = lib.types.bool;
-+      };
-+      config.mkMerge = lib.mkMerge [
-+        (mkDefinition {
-+          file = "a.nix";
-+          value = true;
-+        })
-+        (mkDefinition {
-+          file = "b.nix";
-+          value = true;
-+        })
-+      ];
-+    }
-+    {
-+      # Check mkDefinition can use mkForce on the value
-+      # Not the other way around
-+      options.mkForce = mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+      };
-+      config.mkForce = mkDefinition {
-+        file = "other";
-+        value = lib.mkForce true;
-+      };
-+    }
-+    {
-+      # Currently expects an error
-+      # mkDefinition doesn't work on option default
-+      # This is a limitation and might be resolved in the future
-+      options.viaOptionDefault = mkOption {
-+        type = lib.types.bool;
-+        default = mkDefinition {
-+          file = "other";
-+          value = true;
-+        };
-+      };
-+    }
-+  ];
-+}
-diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
-index 6ab5b7dc96de..fddcfef393ae 100644
---- a/nixos/doc/manual/development/option-def.section.md
-+++ b/nixos/doc/manual/development/option-def.section.md
-@@ -139,7 +139,25 @@ A free-floating definition is created with `mkDefinition { file = ...; value = .
- 
- Preserving the file location creates better error messages, for example when copying definitions from one option to another.
- 
--Other properties like `mkOverride` `mkMerge` `mkAfter` can be used in the `value` attribute but not the other way around.
-+Other properties like `mkOverride` `mkMerge` `mkAfter` can be used in the `value` attribute but not on the entire definition.
-+
-+This is what would work
-+
-+```nix
-+mkDefinition {
-+   value = mkForce 42;
-+   file = "somefile.nix";
-+}
-+```
-+
-+While this would NOT work.
-+
-+```nix
-+mkForce (mkDefinition {
-+   value = 42;
-+   file = "somefile.nix";
-+})
-+```
- 
- The following shows an example configuration that yields an error with the custom position information:
- 
+I'm new to packaging python in nixos, please provide any feedback, happy to alter! Comments inline for reasoning.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/390984
+base-commit: cbee7f2f097f8c6ab83cd7e455c54fb56fad5495

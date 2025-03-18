@@ -1,30 +1,29 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/test-driver: improve error reporting and assertions
-Date: Tue, 18 Mar 2025 16:54:37 +0000
-Message-ID: <390996.rc2001517083@nixpkgs.nixlore.dev>
-In-Reply-To: <390996.patch.deff22bcc8ba@nixpkgs.nixlore.dev>
-References: <390996@nixpkgs.nixlore.dev> <390996.patch.deff22bcc8ba@nixpkgs.nixlore.dev>
+Subject: Re: Forgejo: locales are missing from the source tree
+Date: Tue, 18 Mar 2025 16:55:10 +0000
+Message-ID: <390590.c2734017348@nixpkgs.nixlore.dev>
+In-Reply-To: <390590@nixpkgs.nixlore.dev>
+References: <390590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390996#discussion_r2001517083
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390590#issuecomment-2734017348
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-> @@ -163,7 +180,34 @@ def test_script(self) -> None:
-> [...]
-> +                    for frame in traceback.extract_tb(tb)
-> +                    if frame.filename == "<string>"
-> +                ]
-> +
-> +                self.logger.log_test_error(
-> +                    "Traceback (most recent call last):",
-> +                )
-> +
+Remove `services.forgejo.settings.server.STATIC_ROOT_PATH` and this will fix your issue.
 
-```suggestion
-                self.logger.log_test_error("Traceback (most recent call last):")
+Also, you probably don't need 
+
+```nix
+systemd.tmpfiles.rules = [
+  "d ${cfg.dataDir} 0755 appuser appuser - -"
+];
 ```
-I think this call being on multiple lines is an artifact of when we were using a custom attribute
+
+either, given the NixOS module sets
+
+https://github.com/NixOS/nixpkgs/blob/437ae0fb4ec8678769296a3cf01a4dd9ac01342a/nixos/modules/services/misc/forgejo.nix#L604
+
+If I may ask, what made you want to set `STATIC_ROOT_PATH` in the first place?

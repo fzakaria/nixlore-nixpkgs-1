@@ -1,38 +1,45 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.equinox: ignore DeprecationWarning in pytest
-Date: Wed, 19 Mar 2025 21:06:07 +0000
-Message-ID: <391379.patch.7c93e453118f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.optimistix: ignore DeprecationWarning in pytest
+Date: Wed, 19 Mar 2025 21:06:08 +0000
+Message-ID: <391379.patch.a229ef5feb0a@nixpkgs.nixlore.dev>
 In-Reply-To: <391379@nixpkgs.nixlore.dev>
 References: <391379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391379/commits/7c93e453118f4f4b56381880cbb6d0ed5447932b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391379/commits/a229ef5feb0a550816c5f78d8e7e7de5c408482c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/patrick-kidger/equinox/issues/979
 ---
- pkgs/development/python-modules/equinox/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/optimistix/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
-index d9bbc922431a..834e6f5d732b 100644
---- a/pkgs/development/python-modules/equinox/default.nix
-+++ b/pkgs/development/python-modules/equinox/default.nix
-@@ -56,6 +56,14 @@ buildPythonPackage rec {
-     pytestCheckHook
+diff --git a/pkgs/development/python-modules/optimistix/default.nix b/pkgs/development/python-modules/optimistix/default.nix
+index c292b993e232..8b98dbe711c6 100644
+--- a/pkgs/development/python-modules/optimistix/default.nix
++++ b/pkgs/development/python-modules/optimistix/default.nix
+@@ -13,7 +13,7 @@
+   lineax,
+   typing-extensions,
+ 
+-  # checks
++  # tests
+   beartype,
+   jaxlib,
+   optax,
+@@ -53,6 +53,13 @@ buildPythonPackage rec {
+     pytest-xdist
    ];
  
 +  pytestFlagsArray = [
 +    # Since jax 0.5.3:
 +    # DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
-+    # https://github.com/patrick-kidger/equinox/issues/979
 +    "-W"
 +    "ignore::DeprecationWarning"
 +  ];
 +
-   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     # SystemError: nanobind::detail::nb_func_error_except(): exception could not be translated!
-     "test_filter"
+   meta = {
+     description = "Nonlinear optimisation (root-finding, least squares, ...) in JAX+Equinox";
+     homepage = "https://github.com/patrick-kidger/optimistix";

@@ -1,57 +1,56 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] CuboCore.coreterminal: 4.5.0 -> 5.0.0
-Date: Wed, 19 Mar 2025 18:12:34 +0000
-Message-ID: <391343.patch.bcf57a348ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] CuboCore.coretime: 4.5.0 -> 5.0.1
+Date: Wed, 19 Mar 2025 18:12:35 +0000
+Message-ID: <391343.patch.592bf439ccb2@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/bcf57a348ca5d96d40b2463191d82cad32693008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/592bf439ccb272dc2a16dc0e28cace3b67278c5e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/cubocore/coreapps/coreterminal/-/compare/v4.5.0...v5.0.0
+Diff: https://gitlab.com/cubocore/coreapps/coretime/-/compare/v4.5.0...v5.0.1
 ---
- .../coreterminal/default.nix                  | 30 +++++++++----------
- pkgs/top-level/cubocore-packages.nix          |  4 +--
- 2 files changed, 17 insertions(+), 17 deletions(-)
+ .../cubocore-packages/coretime/default.nix    | 30 +++++++++----------
+ pkgs/top-level/cubocore-packages.nix          |  2 +-
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/misc/cubocore-packages/coreterminal/default.nix b/pkgs/applications/misc/cubocore-packages/coreterminal/default.nix
-index f2671ab3eff2..59f3c26c31af 100644
---- a/pkgs/applications/misc/cubocore-packages/coreterminal/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/coreterminal/default.nix
-@@ -1,9 +1,8 @@
+diff --git a/pkgs/applications/misc/cubocore-packages/coretime/default.nix b/pkgs/applications/misc/cubocore-packages/coretime/default.nix
+index b210b0ca766c..4a48cf604cd9 100644
+--- a/pkgs/applications/misc/cubocore-packages/coretime/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/coretime/default.nix
+@@ -1,44 +1,44 @@
  {
 -  mkDerivation,
    lib,
 +  stdenv,
    fetchFromGitLab,
 -  qtbase,
--  qtserialport,
+-  qtmultimedia,
 +  qt6,
-   qtermwidget,
    cmake,
    ninja,
-@@ -11,36 +10,37 @@
+   libcprime,
    libcsys,
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "coreterminal";
+   pname = "coretime";
 -  version = "4.5.0";
-+  version = "5.0.0";
++  version = "5.0.1";
  
    src = fetchFromGitLab {
      owner = "cubocore/coreapps";
 -    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-zMSE1gQ2HJQCqil3MB4slRe0Cojv2XRLd8wLTokF8H0=";
-+    repo = "coreterminal";
+-    hash = "sha256-0x3014UG861lXRwIBpYiiYVPmhln9Q20jJ4tIO50Tjs=";
++    repo = "coretime";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-CSPZ1mbZ5ylfMQAwzj+hNodhEuyC7klvlKU5bj+HiyE=";
++    hash = "sha256-RgaIYZ410/M/PHTJC3ja7wEb3HqPrNkBpEIsUK102qw=";
    };
  
    nativeBuildInputs = [
@@ -62,19 +61,18 @@ index f2671ab3eff2..59f3c26c31af 100644
  
    buildInputs = [
 -    qtbase
--    qtserialport
+-    qtmultimedia
 +    qt6.qtbase
-+    qt6.qtserialport
-     qtermwidget
++    qt6.qtmultimedia
      libcprime
      libcsys
    ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Terminal emulator from the C Suite";
-     mainProgram = "coreterminal";
-     homepage = "https://gitlab.com/cubocore/coreapps/coreterminal";
+     description = "Time related task manager from the C Suite";
+     mainProgram = "coretime";
+     homepage = "https://gitlab.com/cubocore/coreapps/coretime";
 -    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ dan4ik605743 ];
 -    platforms = platforms.linux;
@@ -85,17 +83,15 @@ index f2671ab3eff2..59f3c26c31af 100644
 -}
 +})
 diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
-index e3d6af798ecb..b234a5052074 100644
+index b234a5052074..08636f91a604 100644
 --- a/pkgs/top-level/cubocore-packages.nix
 +++ b/pkgs/top-level/cubocore-packages.nix
-@@ -79,8 +79,8 @@ let
+@@ -84,7 +84,7 @@ let
          inherit libcprime libcsys;
        };
  
--      coreterminal = libsForQt5.callPackage ../applications/misc/cubocore-packages/coreterminal {
--        qtermwidget = lxqt.qtermwidget_1_4;
-+      coreterminal = callPackage ../applications/misc/cubocore-packages/coreterminal {
-+        qtermwidget = lxqt.qtermwidget;
+-      coretime = libsForQt5.callPackage ../applications/misc/cubocore-packages/coretime {
++      coretime = callPackage ../applications/misc/cubocore-packages/coretime {
          inherit libcprime libcsys;
        };
  

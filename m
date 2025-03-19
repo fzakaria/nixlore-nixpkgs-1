@@ -1,27 +1,27 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Wed, 19 Mar 2025 15:19:38 +0000
-Message-ID: <367695.rc2003613938@nixpkgs.nixlore.dev>
-In-Reply-To: <367695.rc2000918856@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev> <367695.rc2000918856@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 15:20:02 +0000
+Message-ID: <367695.rc2003614862@nixpkgs.nixlore.dev>
+In-Reply-To: <367695.rc1976208469@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev> <367695.rc1976208469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r2003613938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r2003614862
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/hipblas/default.nix b/pkgs/development/rocm-modules/6/hipblas/default.nix
-> @@ -63,13 +85,16 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/rocm-modules/6/miopen/default.nix b/pkgs/development/rocm-modules/6/miopen/default.nix
+> @@ -122,11 +136,11 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      # Upstream is migrating to amdclang++, it is likely this will be correct in next version bump
-> +      #"-DCMAKE_CXX_COMPILER=${lib.getBin clr}/bin/amdclang++"
->        # Manually define CMAKE_INSTALL_<DIR>
->        # See: https://github.com/NixOS/nixpkgs/pull/197838
->        "-DCMAKE_INSTALL_BINDIR=bin"
->        "-DCMAKE_INSTALL_LIBDIR=lib"
->        "-DCMAKE_INSTALL_INCLUDEDIR=include"
-> +      "-DAMDGPU_TARGETS=${rocblas.amdgpu_targets}" # FIXME:
+>        hash = "sha256-ST4snUcTmmSI1Ogx815KEX9GdMnmubsavDzXCGJkiKs=";
+>      })
+> -    (fetchpatch {
+> -      name = "Extend-MIOpen-ISA-compatibility.patch";
+> -      url = "https://github.com/GZGavinZhao/MIOpen/commit/416088b534618bd669a765afce59cfc7197064c1.patch";
+> -      hash = "sha256-OwONCA68y8s2GqtQj+OtotXwUXQ5jM8tpeM92iaD4MU=";
+> -    })
+> +    # (fetchpatch {
 
-Oops
+Commented

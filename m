@@ -1,65 +1,41 @@
-From: "Mach50" <64970593+mastermach50@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] whatsie: Add desktop entry and install icons
-Date: Wed, 19 Mar 2025 09:48:13 +0000
-Message-ID: <391237.patch.ebe0d46a5c0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] electron-source: fix update script for electron >= 34
+Date: Wed, 19 Mar 2025 09:48:14 +0000
+Message-ID: <391237.patch.bf39d8372c08@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/ebe0d46a5c0eda4ee705459f3cbff3007c88ab14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/bf39d8372c08a57f2415aa19f50dba1b36494431
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a264d75d5c08f068c473c9088998b705f2bd4f6d)
+(cherry picked from commit a4aecad9ce9f0835ab48767642911575761e91ee)
 ---
- pkgs/by-name/wh/whatsie/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/tools/electron/update.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wh/whatsie/package.nix b/pkgs/by-name/wh/whatsie/package.nix
-index 6034f7526c02..7c1b5cd6c95d 100644
---- a/pkgs/by-name/wh/whatsie/package.nix
-+++ b/pkgs/by-name/wh/whatsie/package.nix
-@@ -2,6 +2,8 @@
-   fetchFromGitHub,
-   lib,
-   stdenv,
-+  makeDesktopItem,
-+  copyDesktopItems,
-   libX11,
-   libxcb,
-   qt5,
-@@ -20,6 +22,16 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
+index 81e00691ae12..6bf5ee5aec26 100755
+--- a/pkgs/development/tools/electron/update.py
++++ b/pkgs/development/tools/electron/update.py
+@@ -189,7 +189,7 @@ class GitilesRepo(Repo):
  
-   sourceRoot = "${finalAttrs.src.name}/src";
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = finalAttrs.pname;
-+      desktopName = "Whatsie";
-+      icon = finalAttrs.pname;
-+      exec = finalAttrs.pname;
-+      comment = finalAttrs.meta.description;
-+    })
-+  ];
-+
-   buildInputs = [
-     libX11
-     libxcb
-@@ -27,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
-+    copyDesktopItems
-     qt5.wrapQtAppsHook
-     qt5.qmake
-   ];
-@@ -43,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     install -Dm755 whatsie -t $out/bin
-+    install -Dm644 $src/snap/gui/icon.svg $out/share/icons/hicolor/scalable/apps/whatsie.svg
- 
-     runHook postInstall
-   '';
+         if url == "https://chromium.googlesource.com/chromium/src.git":
+             self.args["postFetch"] = "rm -r $out/third_party/blink/web_tests; "
+-            self.args["postFetch"] += "rm -r $out/third_party/hunspell/tests; "
++            self.args["postFetch"] += "rm -rf $out/third_party/hunspell/tests; "
+             self.args["postFetch"] += "rm -r $out/content/test/data; "
+             self.args["postFetch"] += "rm -rf $out/courgette/testdata; "
+             self.args["postFetch"] += "rm -r $out/extensions/test/data; "
+@@ -470,7 +470,7 @@ def get_electron_info(major_version: str) -> Tuple[str, str, GitHubRepo]:
+             },
+             **{
+             f"checkout_{arch}": True
+-            for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64"]
++            for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64", "ppc"]
+             },
+         },
+         "src/electron",

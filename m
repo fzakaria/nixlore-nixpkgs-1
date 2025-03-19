@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: translateLocally: fails to run on x86_64 without AVX-512
-Date: Wed, 19 Mar 2025 10:19:47 +0000
-Message-ID: <379579.closed.1742379587@nixpkgs.nixlore.dev>
-In-Reply-To: <379579@nixpkgs.nixlore.dev>
-References: <379579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] julec: init at 0.1.3
+Date: Wed, 19 Mar 2025 12:34:07 +0000
+Message-ID: <379891.r2698247245@nixpkgs.nixlore.dev>
+In-Reply-To: <379891@nixpkgs.nixlore.dev>
+References: <379891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379579
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379891#pullrequestreview-2698247245
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+If it's going to be bit-for-bit equivalent, that'd make an excellent test for future updates.
+
+Maybe put it in `passthru.tests.recompile-equivalence`.
+
+I built this a lot of different ways (`julec`, `pkgsLLVM.julec`, `pkgsStatic.julec`, `pkgsCross.aarch64-multiplatform.julec`) and it all compiled, though the errors the C++ compiler emitted made me think that _some_ of the codegen might not be tuned appropriately. Not a concern when introducing a new compiler package though.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

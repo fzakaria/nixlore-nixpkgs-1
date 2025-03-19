@@ -1,15 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.nbdime: modernize, skip failing test on darwin
-Date: Wed, 19 Mar 2025 07:31:16 +0000
-Message-ID: <391012.c2735593958@nixpkgs.nixlore.dev>
-In-Reply-To: <391012@nixpkgs.nixlore.dev>
-References: <391012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.bloodyad: 2.1.8 -> 2.1.9
+Date: Wed, 19 Mar 2025 07:41:59 +0000
+Message-ID: <390747.c2735612698@nixpkgs.nixlore.dev>
+In-Reply-To: <390747@nixpkgs.nixlore.dev>
+References: <390747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391012#issuecomment-2735593958
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390747#issuecomment-2735612698
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures are unrelated (`click-option-group` is broken on master).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390747`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- autobloody
+- autobloody.dist
+- python312Packages.bloodyad
+- python312Packages.bloodyad.dist
+- python313Packages.bloodyad
+- python313Packages.bloodyad.dist

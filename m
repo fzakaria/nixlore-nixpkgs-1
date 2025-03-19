@@ -1,17 +1,26 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicale: 3.4.1 -> 3.5.0
-Date: Wed, 19 Mar 2025 22:07:55 +0000
-Message-ID: <390559.c2738282993@nixpkgs.nixlore.dev>
-In-Reply-To: <390559@nixpkgs.nixlore.dev>
-References: <390559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqttx: 1.10.1 -> 1.11.1
+Date: Wed, 19 Mar 2025 22:16:23 +0000
+Message-ID: <390958.c2738297214@nixpkgs.nixlore.dev>
+In-Reply-To: <390958@nixpkgs.nixlore.dev>
+References: <390958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390559#issuecomment-2738282993
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390958#issuecomment-2738297214
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like
+## `nixpkgs-review` result
 
-- radicale was updated to `>= 3.5.0`.  The default authentication type of `none` was changed to `denyall`,  Configuration of `services.radicale.settings.auth.type` is now required to access the server. [Release Notes](https://github.com/Kozea/Radicale/blob/v3.5.0/CHANGELOG.md).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390958`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mqttx

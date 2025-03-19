@@ -1,51 +1,55 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cudaPackages.tensorrt: 10.8.0.43 -> 10.9.0.34
-Date: Wed, 19 Mar 2025 11:53:07 +0000
-Message-ID: <391261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tensorrt: fix build for versions with missing build number
+Date: Wed, 19 Mar 2025 11:53:08 +0000
+Message-ID: <391261.patch.227f30491e22@nixpkgs.nixlore.dev>
+In-Reply-To: <391261@nixpkgs.nixlore.dev>
+References: <391261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391261/commits/227f30491e2251def35800d54b8a582c987d7392
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates tensorrt to 10.9 ([release notes](https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes.html#tensorrt-10-9-0)). Not sure which cudnn to set for the CUDA 12 version as the [support matrix](https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/support-matrix.html) only lists 8.9, so I used the same one as 10.8.
-
-Also fixes python module builds for some older versions where the version is missing the build number.
-
-cc @prusnak
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tensorrt/default.nix          | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391261
-base-commit: 044bc3de8ef5c79141e63f38c74a06474e4ccc28
+diff --git a/pkgs/development/python-modules/tensorrt/default.nix b/pkgs/development/python-modules/tensorrt/default.nix
+index b69986fdc7e7..2dcdb54035a3 100644
+--- a/pkgs/development/python-modules/tensorrt/default.nix
++++ b/pkgs/development/python-modules/tensorrt/default.nix
+@@ -10,10 +10,22 @@
+ 
+ let
+   pyVersion = "${lib.versions.major python.version}${lib.versions.minor python.version}";
++  buildVersion = lib.optionalString (cudaPackages ? tensorrt) cudaPackages.tensorrt.version;
++  wheelVersion = lib.optionalString (cudaPackages ? tensorrt) (
++    if
++      (builtins.elem buildVersion [
++        "8.6.1.6"
++        "10.3.0.26"
++      ])
++    then
++      builtins.concatStringsSep "." (lib.take 3 (builtins.splitVersion buildVersion))
++    else
++      buildVersion
++  );
+ in
+ buildPythonPackage rec {
+   pname = "tensorrt";
+-  version = lib.optionalString (cudaPackages ? tensorrt) cudaPackages.tensorrt.version;
++  version = wheelVersion;
+ 
+   src = cudaPackages.tensorrt.src;
+ 
+@@ -30,7 +42,7 @@ buildPythonPackage rec {
+   preUnpack = ''
+     mkdir -p dist
+     tar --strip-components=2 -xf "$src" --directory=dist \
+-      "TensorRT-${version}/python/tensorrt-${version}-cp${pyVersion}-none-linux_x86_64.whl"
++      "TensorRT-${buildVersion}/python/tensorrt-${wheelVersion}-cp${pyVersion}-none-linux_x86_64.whl"
+   '';
+ 
+   sourceRoot = ".";

@@ -1,28 +1,25 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: use hash instead of sha256 attribute for fetchHex and buildHex
-Date: Wed, 19 Mar 2025 13:41:20 +0000
-Message-ID: <389523.rc2003360391@nixpkgs.nixlore.dev>
-In-Reply-To: <389523.patch.64e07521ccd9@nixpkgs.nixlore.dev>
-References: <389523@nixpkgs.nixlore.dev> <389523.patch.64e07521ccd9@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 13:47:57 +0000
+Message-ID: <389523.r2698501365@nixpkgs.nixlore.dev>
+In-Reply-To: <389523@nixpkgs.nixlore.dev>
+References: <389523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389523#discussion_r2003360391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389523#pullrequestreview-2698501365
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix b/pkgs/development/beam-modules/erlang-ls/rebar-deps.nix
-> @@ -79,7 +79,7 @@ let
->          owner = "erlang-ls";
->          repo = "yamerl";
->          rev = "9a9f7a2e84554992f2e8e08a8060bfe97776a5b7";
-> -        sha256 = "1gb44v27paxwxm443m5f554wiziqi2kd300hgjjdg6fyvy3mvhss";
+Changes requested.
 
-This comes from a generator, one that I did not previously include.
+This does allow users of `sha256` to continue to function, albeit it in a noisy way as the package I tested on has dozens of calls. If we must deprecate this, then the warning message should indicate where it comes from and we should probably open issues on all the generators.
 
-https://github.com/NixOS/nixpkgs/blob/98f41c4a46642a095d14b7b1eaccead52ade740b/pkgs/development/beam-modules/erlang-ls/default.nix#L88
+Unfortunately, as mentioned previously it's not straightforward to `s/sha256/hash` due to the use of bare sha256 hashes.
 
-https://github.com/erlang-nix/rebar3_nix/blob/a9c8a6948bb88a718dbc7b62b9674b558e566633/src/rebar3_nix_lock_prv.erl#L27
+```
+┃        error: hash '25eee6d67df61960cf6a794239566599b09e17e668d3700247bc498638152521' does not include a type, nor is the type otherwise known from context
+```
 
-Without changing that generator, erlang-ls (and maybe others) will revert what you've done here on next update.
+That means this change would require all generators to compute nix hashes instead of copying them directly from the `mix.lock`/`rebar.lock` dependency hash as they can do now.

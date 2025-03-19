@@ -1,15 +1,15 @@
-From: "EmanuelM153" <EmanuelM153@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eliza: init at 0-unstable-2025-02-21
-Date: Wed, 19 Mar 2025 01:12:00 +0000
-Message-ID: <386830.c2735060312@nixpkgs.nixlore.dev>
-In-Reply-To: <386830@nixpkgs.nixlore.dev>
-References: <386830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prefect init module
+Date: Wed, 19 Mar 2025 12:52:19 +0000
+Message-ID: <386895.merged.1742388739@nixpkgs.nixlore.dev>
+In-Reply-To: <386895@nixpkgs.nixlore.dev>
+References: <386895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386830#issuecomment-2735060312
-X-GitHub-Login: EmanuelM153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386895
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to you! :)
+Merged into master as a72f22d0d8f91bda1fa8f546fd569c99e10d4b1e.

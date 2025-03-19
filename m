@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
-Date: Wed, 19 Mar 2025 17:20:04 +0000
-Message-ID: <388953.c2737461373@nixpkgs.nixlore.dev>
-In-Reply-To: <388953@nixpkgs.nixlore.dev>
-References: <388953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging 24.11]: libical: 3.0.18 -> 3.0.20
+Date: Wed, 19 Mar 2025 17:59:02 +0000
+Message-ID: <389004.c2737562858@nixpkgs.nixlore.dev>
+In-Reply-To: <389004@nixpkgs.nixlore.dev>
+References: <389004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#issuecomment-2737461373
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389004#issuecomment-2737562858
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test h2o
+meh, good catch. I normally do that.

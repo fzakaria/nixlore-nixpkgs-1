@@ -1,17 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] julia_{110,111}{,-bin}: update
-Date: Wed, 19 Mar 2025 02:27:58 +0000
-Message-ID: <389052.r2696742439@nixpkgs.nixlore.dev>
-In-Reply-To: <389052@nixpkgs.nixlore.dev>
-References: <389052@nixpkgs.nixlore.dev>
+Subject: Re: kitty: Test Failure with Fish integration in v.4.0.0
+Date: Wed, 19 Mar 2025 02:35:44 +0000
+Message-ID: <388773.c2735174878@nixpkgs.nixlore.dev>
+In-Reply-To: <388773@nixpkgs.nixlore.dev>
+References: <388773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389052#pullrequestreview-2696742439
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388773#issuecomment-2735174878
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
+This was fixed on 0.40.0

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoci: 0.1.5 -> 0.1.6
-Date: Wed, 19 Mar 2025 21:32:40 +0000
-Message-ID: <391296.merged.1742419960@nixpkgs.nixlore.dev>
-In-Reply-To: <391296@nixpkgs.nixlore.dev>
-References: <391296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: re-add no-warnings patch
+Date: Wed, 19 Mar 2025 21:36:32 +0000
+Message-ID: <391373.c2738183826@nixpkgs.nixlore.dev>
+In-Reply-To: <391373@nixpkgs.nixlore.dev>
+References: <391373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391296
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391373#issuecomment-2738183826
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f63a963218e3e718af92447cc8fc483689e80f70.
+I haven't looked into the nixos-mailserver tests yet. Would it be possible to generate the same failure in the NixOS test so that the patch won't be removed again?

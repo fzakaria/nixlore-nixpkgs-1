@@ -1,47 +1,56 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rspamd: 3.11.0 -> 3.11.1
-Date: Wed, 19 Mar 2025 00:48:12 +0000
-Message-ID: <391135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rspamd: 3.11.0 -> 3.11.1
+Date: Wed, 19 Mar 2025 00:48:13 +0000
+Message-ID: <391135.patch.5bcb173eb1f8@nixpkgs.nixlore.dev>
+In-Reply-To: <391135@nixpkgs.nixlore.dev>
+References: <391135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391135/commits/5bcb173eb1f8fd26851bd8be7cf8aec9ce9c7dd0
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rspamd/rspamd/releases/tag/3.11.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rs/rspamd/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391135
-base-commit: 7296c7ff9a434792907cfcd30b3d48ea5744029f
+diff --git a/pkgs/by-name/rs/rspamd/package.nix b/pkgs/by-name/rs/rspamd/package.nix
+index ae32c7eb1a18..84704aa15f79 100644
+--- a/pkgs/by-name/rs/rspamd/package.nix
++++ b/pkgs/by-name/rs/rspamd/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   doctest,
+   fmt_11,
+@@ -31,23 +30,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rspamd";
+-  version = "3.11.0";
++  version = "3.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rspamd";
+     repo = "rspamd";
+     rev = version;
+-    hash = "sha256-id5nmxdqx+0m0JCCvwaEuUAQkMLTlWadfieJ0wO/wJI=";
++    hash = "sha256-vG52R8jYJlCgQqhA8zbZLMES1UxfxknAVOt87nhcflM=";
+   };
+ 
+-  patches = [
+-    # remove https://www.nixspam.net/ because it has been shutdown
+-    (fetchpatch {
+-      url = "https://github.com/rspamd/rspamd/commit/dc6e7494c2440cd6c4e474b5ee3c4fabdad1f6bf.patch";
+-      hash = "sha256-7zY+l5ADLWgPTTBNG/GxX23uX2OwQ33hyzSuokTLgqc=";
+-    })
+-  ];
+-
+   hardeningEnable = [ "pie" ];
+ 
+   nativeBuildInputs = [

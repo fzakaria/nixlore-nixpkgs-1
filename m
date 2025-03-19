@@ -1,8 +1,8 @@
 From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-rebuld: error opening Git repo which uses reftable/sha256/compatobject sha1
-Date: Wed, 19 Mar 2025 14:45:59 +0000
-Message-ID: <391270.reopened.1742395559@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 14:46:13 +0000
+Message-ID: <391270.closed.1742395573@nixpkgs.nixlore.dev>
 In-Reply-To: <391270@nixpkgs.nixlore.dev>
 References: <391270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed as a duplicate.

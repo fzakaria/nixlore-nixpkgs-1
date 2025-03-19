@@ -1,19 +1,17 @@
-From: "NTBBloodbath" <NTBBloodbath@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] penpot-desktop: 0.10.0 -> 0.11.0
-Date: Wed, 19 Mar 2025 01:08:03 +0000
-Message-ID: <388752.c2735054641@nixpkgs.nixlore.dev>
-In-Reply-To: <388752@nixpkgs.nixlore.dev>
-References: <388752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] julia_{110,111}{,-bin}: update
+Date: Wed, 19 Mar 2025 02:27:58 +0000
+Message-ID: <389052.r2696742439@nixpkgs.nixlore.dev>
+In-Reply-To: <389052@nixpkgs.nixlore.dev>
+References: <389052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388752#issuecomment-2735054641
-X-GitHub-Login: NTBBloodbath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389052#pullrequestreview-2696742439
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please mark it broken on darwin, if can't be fixed.
+Approved.
 
-Hi, my apologies for the late reply!
-
-I honestly have no idea how Nix binaries work on macOS or how integrated they are with the system, so I deliberately didn't add support for darwin. How could I mark the package that way?
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>

@@ -1,69 +1,17 @@
 From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maple-mono: 6.4 -> 7.0
-Date: Wed, 19 Mar 2025 06:38:21 +0000
-Message-ID: <390400.c2735493648@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 06:38:25 +0000
+Message-ID: <390400.r2697088496@nixpkgs.nixlore.dev>
 In-Reply-To: <390400@nixpkgs.nixlore.dev>
 References: <390400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#issuecomment-2735493648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#pullrequestreview-2697088496
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390400`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 44 packages built:
-
-- maple-mono.CN
-- maple-mono.CN-unhinted
-- maple-mono.NF
-- maple-mono.NF-CN
-- maple-mono.NF-CN-unhinted
-- maple-mono.NF-unhinted
-- maple-mono.NL-CN
-- maple-mono.NL-CN-unhinted
-- maple-mono.NL-NF
-- maple-mono.NL-NF-CN
-- maple-mono.NL-NF-CN-unhinted
-- maple-mono.NL-NF-unhinted
-- maple-mono.NL-OTF
-- maple-mono.NL-TTF
-- maple-mono.NL-TTF-AutoHint
-- maple-mono.NL-Variable
-- maple-mono.NL-Woff2
-- maple-mono.Normal-CN
-- maple-mono.Normal-CN-unhinted
-- maple-mono.Normal-NF
-- maple-mono.Normal-NF-CN
-- maple-mono.Normal-NF-CN-unhinted
-- maple-mono.Normal-NF-unhinted
-- maple-mono.Normal-OTF
-- maple-mono.Normal-TTF
-- maple-mono.Normal-TTF-AutoHint
-- maple-mono.Normal-Variable
-- maple-mono.Normal-Woff2
-- maple-mono.NormalNL-CN
-- maple-mono.NormalNL-CN-unhinted
-- maple-mono.NormalNL-NF
-- maple-mono.NormalNL-NF-CN
-- maple-mono.NormalNL-NF-CN-unhinted
-- maple-mono.NormalNL-NF-unhinted
-- maple-mono.NormalNL-OTF
-- maple-mono.NormalNL-TTF
-- maple-mono.NormalNL-TTF-AutoHint
-- maple-mono.NormalNL-Variable
-- maple-mono.NormalNL-Woff2
-- maple-mono.opentype
-- maple-mono.truetype
-- maple-mono.truetype-autohint
-- maple-mono.variable
-- maple-mono.woff2
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>

@@ -1,47 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] countryfetch: init at 0.1.9
-Date: Wed, 19 Mar 2025 18:09:05 +0000
-Message-ID: <387620.c2737589045@nixpkgs.nixlore.dev>
-In-Reply-To: <387620@nixpkgs.nixlore.dev>
-References: <387620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
+Date: Wed, 19 Mar 2025 18:28:28 +0000
+Message-ID: <387888.rc2003997011@nixpkgs.nixlore.dev>
+In-Reply-To: <387888.patch.80777e3ac8a5@nixpkgs.nixlore.dev>
+References: <387888@nixpkgs.nixlore.dev> <387888.patch.80777e3ac8a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387620#issuecomment-2737589045
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#discussion_r2003997011
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This change ideally should be a in a separate commit.
 
-Command: `nixpkgs-review pr 387620`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- countryfetch
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- countryfetch
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- countryfetch
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- countryfetch
+First commit should be:
+```
+maintainers: add izelnakri
+```
+Second commit is fine as it is:
+```
+bitbox-bridge: init at 1.6.1
+```

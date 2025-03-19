@@ -1,17 +1,15 @@
-From: "j-mendez" <j-mendez@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spider: 2.33.11 -> 2.34.2
-Date: Wed, 19 Mar 2025 11:21:51 +0000
-Message-ID: <391236.r2698036561@nixpkgs.nixlore.dev>
-In-Reply-To: <391236@nixpkgs.nixlore.dev>
-References: <391236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.wxpython: drop SDL dependency
+Date: Wed, 19 Mar 2025 11:26:07 +0000
+Message-ID: <391240.merged.1742383567@nixpkgs.nixlore.dev>
+In-Reply-To: <391240@nixpkgs.nixlore.dev>
+References: <391240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391236#pullrequestreview-2698036561
-X-GitHub-Login: j-mendez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391240
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: j-mendez <j-mendez@users.noreply.github.com>
+Merged into master as cc0e8af20b9d23f0fa5796166e34d692efbd866d.

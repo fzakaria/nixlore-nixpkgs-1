@@ -1,17 +1,17 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "Sebaguardian" <Sebaguardian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-gamble: 2.9.0 -> 2.10.0
-Date: Wed, 19 Mar 2025 20:29:36 +0000
-Message-ID: <391370.r2700114428@nixpkgs.nixlore.dev>
-In-Reply-To: <391370@nixpkgs.nixlore.dev>
-References: <391370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julec: 0.1.3 -> 0.1.5
+Date: Wed, 19 Mar 2025 20:29:44 +0000
+Message-ID: <391345.r2700114672@nixpkgs.nixlore.dev>
+In-Reply-To: <391345@nixpkgs.nixlore.dev>
+References: <391345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391370#pullrequestreview-2700114428
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391345#pullrequestreview-2700114672
+X-GitHub-Login: Sebaguardian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pinage404 <pinage404@users.noreply.github.com>
+Reviewed-by: Sebaguardian <Sebaguardian@users.noreply.github.com>

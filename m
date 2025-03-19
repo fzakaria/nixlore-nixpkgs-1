@@ -1,19 +1,17 @@
-From: "jecaro" <jecaro@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimserver: 9.0.1 -> 9.0.2
-Date: Wed, 19 Mar 2025 08:52:26 +0000
-Message-ID: <390666.r2697483014@nixpkgs.nixlore.dev>
-In-Reply-To: <390666@nixpkgs.nixlore.dev>
-References: <390666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cudaPackages_12: 12.4 -> 12.8
+Date: Wed, 19 Mar 2025 08:52:37 +0000
+Message-ID: <390885.c2735777760@nixpkgs.nixlore.dev>
+In-Reply-To: <390885@nixpkgs.nixlore.dev>
+References: <390885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390666#pullrequestreview-2697483014
-X-GitHub-Login: jecaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885#issuecomment-2735777760
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `nixpkgs-review` result
 
-Lemme know if you need me to test the version before merging.
-
-Reviewed-by: jecaro <jecaro@users.noreply.github.com>
+@SomeoneSerge i think something went wrong with your review - most of the packages that failed in your review build for me (for example `cudaPackages.nccl`, `magma`, `torch`, `ollama`, etc.)

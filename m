@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnujump: fix build
-Date: Wed, 19 Mar 2025 08:21:53 +0000
-Message-ID: <391219.merged.1742372513@nixpkgs.nixlore.dev>
-In-Reply-To: <391219@nixpkgs.nixlore.dev>
-References: <391219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmtiles: 1.25.3 -> 1.26.0
+Date: Wed, 19 Mar 2025 08:22:19 +0000
+Message-ID: <391223.r2697385064@nixpkgs.nixlore.dev>
+In-Reply-To: <391223@nixpkgs.nixlore.dev>
+References: <391223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391219
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391223#pullrequestreview-2697385064
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e31b8feeb5feef271be50f15e9f9c691871b1fb6.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

@@ -1,17 +1,26 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqttx: 1.10.1 -> 1.11.1
-Date: Wed, 19 Mar 2025 22:17:14 +0000
-Message-ID: <390958.c2738298707@nixpkgs.nixlore.dev>
-In-Reply-To: <390958@nixpkgs.nixlore.dev>
-References: <390958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 0.10.0 -> 0.20.2
+Date: Wed, 19 Mar 2025 22:28:47 +0000
+Message-ID: <390915.c2738324702@nixpkgs.nixlore.dev>
+In-Reply-To: <390915@nixpkgs.nixlore.dev>
+References: <390915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390958#issuecomment-2738298707
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390915#issuecomment-2738324702
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelreyrol merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390915`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mago

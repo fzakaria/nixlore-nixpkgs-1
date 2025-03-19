@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport of #389509 to release 24.11
-Date: Wed, 19 Mar 2025 04:11:58 +0000
-Message-ID: <389756.c2735274766@nixpkgs.nixlore.dev>
-In-Reply-To: <389756@nixpkgs.nixlore.dev>
-References: <389756@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: follow
+Date: Wed, 19 Mar 2025 06:41:38 +0000
+Message-ID: <390009.c2735500770@nixpkgs.nixlore.dev>
+In-Reply-To: <390009@nixpkgs.nixlore.dev>
+References: <390009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389756#issuecomment-2735274766
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390009#issuecomment-2735500770
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ImLynxie should we revert this PR?
+@massix you can narrow down the search with `in:title`, so searching for `follow in:title` will show much more relevant threads. Also if you go to the issues tab and delete the `is:issue`, you can also view PRs on a single page, and to also see closed ones delete the `state:open` :)
+
+![Image](https://github.com/user-attachments/assets/181d8519-9865-44b6-bb3a-b285392327e8)
+
+I think we should keep this open since it's still an issue

@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.44.7 -> 1.45.0
-Date: Wed, 19 Mar 2025 18:54:24 +0000
-Message-ID: <391299.c2737705397@nixpkgs.nixlore.dev>
-In-Reply-To: <391299@nixpkgs.nixlore.dev>
-References: <391299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.68.1 -> 2.69.0
+Date: Wed, 19 Mar 2025 18:54:34 +0000
+Message-ID: <391355.c2737705836@nixpkgs.nixlore.dev>
+In-Reply-To: <391355@nixpkgs.nixlore.dev>
+References: <391355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391299#issuecomment-2737705397
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391355#issuecomment-2737705836
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391299`
+Command: `nixpkgs-review pr 391355`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- broot
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-notify
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-notify
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-notify
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- gh (github-cli)
+- gh-contribs
+- gh-f
+- gh-notify

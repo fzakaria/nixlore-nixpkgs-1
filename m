@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] refine: 0.5.2 -> 0.5.5
-Date: Wed, 19 Mar 2025 11:27:12 +0000
-Message-ID: <391254.patch.86adbb1c3ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <391254@nixpkgs.nixlore.dev>
-References: <391254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.duckduckgo-search: 7.2.1->7.5.2; python312Packages.primp: 0.12.0->0.14.0
+Date: Wed, 19 Mar 2025 11:30:07 +0000
+Message-ID: <391255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391254/commits/86adbb1c3ea018c4e5d9efea398febd8a0437c32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391255
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/refine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bumped Python packages `duckduckgo-search` & `primp`. `duckduckgo-search` expected the latest `primp` version.
 
-diff --git a/pkgs/by-name/re/refine/package.nix b/pkgs/by-name/re/refine/package.nix
-index 7e524c944d03..648818481f40 100644
---- a/pkgs/by-name/re/refine/package.nix
-+++ b/pkgs/by-name/re/refine/package.nix
-@@ -34,7 +34,7 @@ in
- 
- python3Packages.buildPythonApplication rec {
-   pname = "refine";
--  version = "0.5.2";
-+  version = "0.5.5";
-   pyproject = false; # uses meson
- 
-   src = fetchFromGitLab {
-@@ -42,7 +42,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "TheEvilSkeleton";
-     repo = "Refine";
-     tag = version;
--    hash = "sha256-G1G9uuch7kdqWvSfCSOgb9o67da7spNKnnka47k4/rY=";
-+    hash = "sha256-b2dNhd5UJqH/l5BOEgcOUZrhCZa8ErdBzNw5g4VjtM8=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391255
+base-commit: cc0e8af20b9d23f0fa5796166e34d692efbd866d

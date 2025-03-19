@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osmium-tool:_1.17.0_=E2=86=92_1.18.0?=
-Date: Wed, 19 Mar 2025 06:21:19 +0000
-Message-ID: <391155.r2697040316@nixpkgs.nixlore.dev>
-In-Reply-To: <391155@nixpkgs.nixlore.dev>
-References: <391155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: fix override sorting
+Date: Wed, 19 Mar 2025 06:23:33 +0000
+Message-ID: <391111.r2697043901@nixpkgs.nixlore.dev>
+In-Reply-To: <391111@nixpkgs.nixlore.dev>
+References: <391111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391155#pullrequestreview-2697040316
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391111#pullrequestreview-2697043901
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

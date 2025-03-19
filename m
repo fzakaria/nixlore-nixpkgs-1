@@ -1,17 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.videoclip: 0-unstable-2024-08-20 -> 0-unstable-2025-03-10
-Date: Wed, 19 Mar 2025 20:14:53 +0000
-Message-ID: <390563.r2700067980@nixpkgs.nixlore.dev>
-In-Reply-To: <390563@nixpkgs.nixlore.dev>
-References: <390563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.18.2 -> 2.19.0
+Date: Wed, 19 Mar 2025 20:20:26 +0000
+Message-ID: <390965.c2738010543@nixpkgs.nixlore.dev>
+In-Reply-To: <390965@nixpkgs.nixlore.dev>
+References: <390965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390563#pullrequestreview-2700067980
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390965#issuecomment-2738010543
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+For the future: If you use the `timescaledb-apache` name for the commits, ofborg will run as well. Not needed here now, because I tested in #391157 already anyway.

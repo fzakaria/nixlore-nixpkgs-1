@@ -1,19 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_{8,9,10}: add updateScript; pnpm_10: 10.6.3 -> 10.6.5
-Date: Wed, 19 Mar 2025 09:10:29 +0000
-Message-ID: <390687.r2697567595@nixpkgs.nixlore.dev>
-In-Reply-To: <390687@nixpkgs.nixlore.dev>
-References: <390687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] netbird: unbreak `netbird-ui` build
+Date: Wed, 19 Mar 2025 09:30:26 +0000
+Message-ID: <390989.rc2002873339@nixpkgs.nixlore.dev>
+In-Reply-To: <390989.rc2002734964@nixpkgs.nixlore.dev>
+References: <390989@nixpkgs.nixlore.dev> <390989.rc2002734964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687#pullrequestreview-2697567595
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390989#discussion_r2002873339
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +    ]
+> +    ++ lib.optionals (stdenv.hostPlatform.isDarwin && ui) [
+> +      darwin.apple_sdk.frameworks.Cocoa
+> +      darwin.apple_sdk.frameworks.IOKit
+> +      darwin.apple_sdk.frameworks.Kernel
+> +      darwin.apple_sdk.frameworks.UserNotifications
+> +      darwin.apple_sdk.frameworks.WebKit
+> +    ];
 
-Tested the update script for both versions, built a pnpm 8, 9 and 10 package, and previously built all pnpm 10 packages. Changes LGTM
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Fixed.

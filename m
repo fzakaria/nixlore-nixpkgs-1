@@ -1,15 +1,17 @@
-From: "ThePerfectComputer" <ThePerfectComputer@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluespec: Install `showrules`
-Date: Wed, 19 Mar 2025 18:02:06 +0000
-Message-ID: <391335.c2737570984@nixpkgs.nixlore.dev>
-In-Reply-To: <391335@nixpkgs.nixlore.dev>
-References: <391335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.28.2 -> 0.28.3
+Date: Wed, 19 Mar 2025 18:05:36 +0000
+Message-ID: <391152.r2699561456@nixpkgs.nixlore.dev>
+In-Reply-To: <391152@nixpkgs.nixlore.dev>
+References: <391152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391335#issuecomment-2737570984
-X-GitHub-Login: ThePerfectComputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391152#pullrequestreview-2699561456
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second this! These tools help with debugging emitted schedules, converting from bluespec classic/haskell to bluespec verilog, and vice versa.
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

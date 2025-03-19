@@ -1,32 +1,15 @@
-From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] ci: Update pinned Nixpkgs
-Date: Wed, 19 Mar 2025 09:48:50 +0000
-Message-ID: <391237.patch.19bd6527aeeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] [Backport release-24.11] ci: Update pinned Nixpkgs (#389680)
+Date: Wed, 19 Mar 2025 09:48:51 +0000
+Message-ID: <391237.patch.665f541fe185@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/19bd6527aeebaac2447b5552654c9f02d3ea0ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/665f541fe185a6b1a77d8132a809d975f04f3d16
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the nixpkgs-unstable channel: https://hydra.nixos.org/eval/1813168#tabs-inputs
-
-(cherry picked from commit 1d6ee7d8eef7a862fae395231567b5dd2075a935)
----
- ci/pinned-nixpkgs.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/ci/pinned-nixpkgs.json b/ci/pinned-nixpkgs.json
-index 83a1e733ff05..c5c558dc61bc 100644
---- a/ci/pinned-nixpkgs.json
-+++ b/ci/pinned-nixpkgs.json
-@@ -1,4 +1,4 @@
- {
--  "rev": "5757bbb8bd7c0630a0cc4bb19c47e588db30b97c",
--  "sha256": "0px0lr7ad2zrws400507c9w5nnaffz9mp9hqssm64icdm6f6h0fz"
-+  "rev": "573c650e8a14b2faa0041645ab18aed7e60f0c9a",
-+  "sha256": "0qg99zj0gb0pc6sjlkmwhk1c1xz14qxmk6gamgfmcxpsfdp5vn72"
- }
+[nixlore: commit 665f541fe185a6b1a77d8132a809d975f04f3d16 is a merge and has no patch of its own.]

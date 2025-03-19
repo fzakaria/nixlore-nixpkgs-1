@@ -1,18 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/config/sysfs: init module
-Date: Wed, 19 Mar 2025 18:14:33 +0000
-Message-ID: <391329.c2737602378@nixpkgs.nixlore.dev>
-In-Reply-To: <391329@nixpkgs.nixlore.dev>
-References: <391329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] build-support/rust/sysroot: remove
+Date: Wed, 19 Mar 2025 18:14:56 +0000
+Message-ID: <391339.c2737603489@nixpkgs.nixlore.dev>
+In-Reply-To: <391339@nixpkgs.nixlore.dev>
+References: <391339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391329#issuecomment-2737602378
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391339#issuecomment-2737603489
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS manual build failure appears to be unrelated to this change.
+## `nixpkgs-review` result
 
-I am able to build the manual locally without any issues: 
-[dpc1yk271wl343axkdy7q3h86jx815m4-nixos-manual-html.tar.gz](https://github.com/user-attachments/files/19348428/dpc1yk271wl343axkdy7q3h86jx815m4-nixos-manual-html.tar.gz)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391339`

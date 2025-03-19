@@ -1,212 +1,85 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "eilvelia" <hi@eilvelia.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] buildNpmPackage: nixfmt
-Date: Wed, 19 Mar 2025 03:41:12 +0000
-Message-ID: <391165.patch.3994a3c4e7a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] filen-cli: init at 0.0.29
+Date: Wed, 19 Mar 2025 03:41:13 +0000
+Message-ID: <391165.patch.bbb8db8fc7e5@nixpkgs.nixlore.dev>
 In-Reply-To: <391165@nixpkgs.nixlore.dev>
 References: <391165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391165/commits/3994a3c4e7a7bc5d29ef168a6dd9eaab9771671a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391165/commits/bbb8db8fc7e5f925d56337ab17c5c67998d23a18
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6ca2b65cae19e23191213efc04b6341d61947f6)
+(cherry picked from commit a263693a0fe201945cc974032e121525a750c3ff)
 ---
- .../node/build-npm-package/default.nix        | 178 +++++++++---------
- 1 file changed, 89 insertions(+), 89 deletions(-)
+ pkgs/by-name/fi/filen-cli/package.nix | 59 +++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/fi/filen-cli/package.nix
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 6e31d2536e15..747043e3d12a 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -12,99 +12,99 @@ lib.extendMkDerivation {
- 
-   extendDrvArgs =
-     finalAttrs:
--{
--  name ? "${args.pname}-${args.version}",
--  src ? null,
--  srcs ? null,
--  sourceRoot ? null,
--  prePatch ? "",
--  patches ? [ ],
--  postPatch ? "",
--  patchFlags ? [ ],
--  nativeBuildInputs ? [ ],
--  buildInputs ? [ ],
--  # The output hash of the dependencies for this project.
--  # Can be calculated in advance with prefetch-npm-deps.
--  npmDepsHash ? "",
--  # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
--  # Use with care.
--  forceGitDeps ? false,
--  # Whether to force allow an empty dependency cache.
--  # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
--  forceEmptyCache ? false,
--  # Whether to make the cache writable prior to installing dependencies.
--  # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
--  makeCacheWritable ? false,
--  # The script to run to build the project.
--  npmBuildScript ? "build",
--  # Flags to pass to all npm commands.
--  npmFlags ? [ ],
--  # Flags to pass to `npm ci`.
--  npmInstallFlags ? [ ],
--  # Flags to pass to `npm rebuild`.
--  npmRebuildFlags ? [ ],
--  # Flags to pass to `npm run ${npmBuildScript}`.
--  npmBuildFlags ? [ ],
--  # Flags to pass to `npm pack`.
--  npmPackFlags ? [ ],
--  # Flags to pass to `npm prune`.
--  npmPruneFlags ? npmInstallFlags,
--  # Value for npm `--workspace` flag and directory in which the files to be installed are found.
--  npmWorkspace ? null,
--  nodejs ? topLevelArgs.nodejs,
--  npmDeps ? fetchNpmDeps {
--    inherit
--      forceGitDeps
--      forceEmptyCache
--      src
--      srcs
--      sourceRoot
--      prePatch
--      patches
--      postPatch
--      patchFlags
--      ;
--    name = "${name}-npm-deps";
--    hash = npmDepsHash;
--  },
--  # Custom npmConfigHook
--  npmConfigHook ? null,
--  # Custom npmBuildHook
--  npmBuildHook ? null,
--  # Custom npmInstallHook
--  npmInstallHook ? null,
--  ...
--}@args:
-+    {
-+      name ? "${args.pname}-${args.version}",
-+      src ? null,
-+      srcs ? null,
-+      sourceRoot ? null,
-+      prePatch ? "",
-+      patches ? [ ],
-+      postPatch ? "",
-+      patchFlags ? [ ],
-+      nativeBuildInputs ? [ ],
-+      buildInputs ? [ ],
-+      # The output hash of the dependencies for this project.
-+      # Can be calculated in advance with prefetch-npm-deps.
-+      npmDepsHash ? "",
-+      # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
-+      # Use with care.
-+      forceGitDeps ? false,
-+      # Whether to force allow an empty dependency cache.
-+      # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
-+      forceEmptyCache ? false,
-+      # Whether to make the cache writable prior to installing dependencies.
-+      # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
-+      makeCacheWritable ? false,
-+      # The script to run to build the project.
-+      npmBuildScript ? "build",
-+      # Flags to pass to all npm commands.
-+      npmFlags ? [ ],
-+      # Flags to pass to `npm ci`.
-+      npmInstallFlags ? [ ],
-+      # Flags to pass to `npm rebuild`.
-+      npmRebuildFlags ? [ ],
-+      # Flags to pass to `npm run ${npmBuildScript}`.
-+      npmBuildFlags ? [ ],
-+      # Flags to pass to `npm pack`.
-+      npmPackFlags ? [ ],
-+      # Flags to pass to `npm prune`.
-+      npmPruneFlags ? npmInstallFlags,
-+      # Value for npm `--workspace` flag and directory in which the files to be installed are found.
-+      npmWorkspace ? null,
-+      nodejs ? topLevelArgs.nodejs,
-+      npmDeps ? fetchNpmDeps {
-+        inherit
-+          forceGitDeps
-+          forceEmptyCache
-+          src
-+          srcs
-+          sourceRoot
-+          prePatch
-+          patches
-+          postPatch
-+          patchFlags
-+          ;
-+        name = "${name}-npm-deps";
-+        hash = npmDepsHash;
-+      },
-+      # Custom npmConfigHook
-+      npmConfigHook ? null,
-+      # Custom npmBuildHook
-+      npmBuildHook ? null,
-+      # Custom npmInstallHook
-+      npmInstallHook ? null,
-+      ...
-+    }@args:
- 
--let
--  # .override {} negates splicing, so we need to use buildPackages explicitly
--  npmHooks = buildPackages.npmHooks.override {
--    inherit nodejs;
--  };
--in
--{
--    inherit npmDeps npmBuildScript;
-+    let
-+      # .override {} negates splicing, so we need to use buildPackages explicitly
-+      npmHooks = buildPackages.npmHooks.override {
-+        inherit nodejs;
-+      };
-+    in
-+    {
-+      inherit npmDeps npmBuildScript;
- 
--    nativeBuildInputs =
--      nativeBuildInputs
--      ++ [
--        nodejs
--        # Prefer passed hooks
--        (if npmConfigHook != null then npmConfigHook else npmHooks.npmConfigHook)
--        (if npmBuildHook != null then npmBuildHook else npmHooks.npmBuildHook)
--        (if npmInstallHook != null then npmInstallHook else npmHooks.npmInstallHook)
--        nodejs.python
--      ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
--    buildInputs = buildInputs ++ [ nodejs ];
-+      nativeBuildInputs =
-+        nativeBuildInputs
-+        ++ [
-+          nodejs
-+          # Prefer passed hooks
-+          (if npmConfigHook != null then npmConfigHook else npmHooks.npmConfigHook)
-+          (if npmBuildHook != null then npmBuildHook else npmHooks.npmBuildHook)
-+          (if npmInstallHook != null then npmInstallHook else npmHooks.npmInstallHook)
-+          nodejs.python
-+        ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
-+      buildInputs = buildInputs ++ [ nodejs ];
- 
--    strictDeps = true;
-+      strictDeps = true;
- 
--    # Stripping takes way too long with the amount of files required by a typical Node.js project.
--    dontStrip = args.dontStrip or true;
-+      # Stripping takes way too long with the amount of files required by a typical Node.js project.
-+      dontStrip = args.dontStrip or true;
- 
--    meta = (args.meta or { }) // {
--      platforms = args.meta.platforms or nodejs.meta.platforms;
-+      meta = (args.meta or { }) // {
-+        platforms = args.meta.platforms or nodejs.meta.platforms;
-+      };
-     };
--  };
- }
+diff --git a/pkgs/by-name/fi/filen-cli/package.nix b/pkgs/by-name/fi/filen-cli/package.nix
+new file mode 100644
+index 000000000000..164fb7459200
+--- /dev/null
++++ b/pkgs/by-name/fi/filen-cli/package.nix
+@@ -0,0 +1,59 @@
++{
++  stdenv,
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "filen-cli";
++  version = "0.0.29";
++
++  src = fetchFromGitHub {
++    owner = "FilenCloudDienste";
++    repo = "filen-cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ftbRv75x6o1HgElY4oLBBe5SRuLtxdrjpjZznSCyroI=";
++  };
++
++  npmDepsHash = "sha256-a+sq0vFsk4c7bl0Nn2KfBFxyq3ZF2HPvt8d1vxegnHg=";
++
++  postPatch = ''
++    # The filen-cli repository does not contain the correct version string;
++    # it is replaced during publishing in the same way:
++    # https://github.com/FilenCloudDienste/filen-cli/blob/c7d5eb2a2cd6d514321992815f16475f6909af36/.github/workflows/build-and-publish.yml#L24
++    substituteInPlace package.json \
++      --replace-fail '"version": "0.0.0"' '"version": "${finalAttrs.version}"'
++  '';
++
++  # A special random 256-bit string called CRYPTO_BASE_KEY has to be injected
++  # during build. It can be randomly generated using the generateKey.mjs
++  # script, however, generating a key here will invalidate the session on every
++  # rebuild, and hence we need to provide a constant key. The key below is
++  # extracted from the official filen-cli releases. Example:
++  # $ strings filen-cli-v0.0.29-linux-x64 | grep checkInjectedBuildInfo -A 6
++  # That also makes the session data compatible with the official distribution.
++  env.FILEN_CLI_CRYPTO_BASE_KEY = "f47fb2011c90d8aad21f7415d19989cea2c1ac8bc674daf36af48de8697a83e0";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/filen";
++  versionCheckProgramArg = [ "--version" ];
++
++  # Writes $HOME/Library/Application Support on darwin
++  doInstallCheck = !stdenv.hostPlatform.isDarwin;
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=^v([0-9.]+)$" ];
++  };
++
++  meta = {
++    description = "CLI tool for interacting with the Filen cloud";
++    homepage = "https://github.com/FilenCloudDienste/filen-cli";
++    changelog = "https://github.com/FilenCloudDienste/filen-cli/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ eilvelia ];
++    mainProgram = "filen";
++  };
++})

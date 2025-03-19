@@ -1,92 +1,30 @@
-From: "tropf" <tropf@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: add section on inkscape plugins
-Date: Wed, 19 Mar 2025 17:11:24 +0000
-Message-ID: <391324.patch.f2e0c05a4680@nixpkgs.nixlore.dev>
-In-Reply-To: <391324@nixpkgs.nixlore.dev>
-References: <391324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: fix and improve some `src`s
+Date: Wed, 19 Mar 2025 17:12:40 +0000
+Message-ID: <391262.rc2003860581@nixpkgs.nixlore.dev>
+In-Reply-To: <391262.rc2003743469@nixpkgs.nixlore.dev>
+References: <391262@nixpkgs.nixlore.dev> <391262.rc2003743469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391324/commits/f2e0c05a468036ac4bfe26c49148552942d78104
-X-GitHub-Login: tropf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391262#discussion_r2003860581
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/packages/index.md            |  1 +
- doc/packages/inkscape.section.md | 29 +++++++++++++++++++++++++++++
- doc/redirects.json               |  6 ++++++
- 3 files changed, 36 insertions(+)
- create mode 100644 doc/packages/inkscape.section.md
+> diff --git a/pkgs/development/python-modules/uncertainties/default.nix b/pkgs/development/python-modules/uncertainties/default.nix
+> @@ -22,7 +22,8 @@ buildPythonPackage rec {
+>    src = fetchFromGitHub {
+>      owner = "lmfit";
+>      repo = "uncertainties";
+> -    tag = version;
+> +    # tag = version; # will fail
+> +    rev = "1238d37c6ed87d018e696589716de488e7d9eca7";
 
-diff --git a/doc/packages/index.md b/doc/packages/index.md
-index 89d7e477e76f..35bb6c1fe4ff 100644
---- a/doc/packages/index.md
-+++ b/doc/packages/index.md
-@@ -14,6 +14,7 @@ fish.section.md
- fuse.section.md
- geant4.section.md
- ibus.section.md
-+inkscape.section.md
- kakoune.section.md
- krita.section.md
- linux.section.md
-diff --git a/doc/packages/inkscape.section.md b/doc/packages/inkscape.section.md
-new file mode 100644
-index 000000000000..192c059cd2a0
---- /dev/null
-+++ b/doc/packages/inkscape.section.md
-@@ -0,0 +1,29 @@
-+# Inkscape {#sec-inkscape}
-+
-+[Inkscape](https://inkscape.org) is a powerful vector graphics editor.
-+
-+## Plugins {#inkscape-plugins}
-+Inkscape plugins are collected in the [`inkscape-extensions`](https://search.nixos.org/packages?channel=unstable&type=packages&query=cudaPackages) package set.
-+To enable them, use an override on `inkscape-with-extensions`:
-+
-+```nix
-+inkscape-with-extensions.override {
-+  inkscapeExtensions = with inkscape-extensions; [
-+    inkstitch
-+  ];
-+}
-+```
-+
-+Similarly, this works in the shell:
-+
-+```bash
-+$ nix-shell -p 'inkscape-with-extensions.override { inkscapeExtensions = with inkscape-extensions; [inkstitch]; }'
-+[nix-shell:~]$ # Ink/Stitch is now available via the extension menu
-+[nix-shell:~]$ inkscape
-+```
-+
-+All available extension can be enabled by passing `inkscapeExtensions = null;`.
-+
-+::: {.note}
-+Loading the Inkscape extensions stand-alone (without using `override`) does not affect Inkscape at all.
-+:::
-diff --git a/doc/redirects.json b/doc/redirects.json
-index a229e00a1ec7..934c49877b97 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -17,6 +17,9 @@
-   "ex-testEqualArrayOrMap-test-function-add-cowbell": [
-     "index.html#ex-testEqualArrayOrMap-test-function-add-cowbell"
-   ],
-+  "inkscape-plugins": [
-+    "index.html#inkscape-plugins"
-+  ],
-   "neovim": [
-     "index.html#neovim"
-   ],
-@@ -62,6 +65,9 @@
-   "sec-build-helper-extendMkDerivation": [
-     "index.html#sec-build-helper-extendMkDerivation"
-   ],
-+  "sec-inkscape": [
-+    "index.html#sec-inkscape"
-+  ],
-   "sec-language-cosmic": [
-     "index.html#sec-language-cosmic"
-   ],
+Did not work for me last time I checked.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#sources says:
+
+> When fetching from GitHub, always reference revisions by their full commit hash. GitHub shares commit hashes among all forks and returns `404 Not Found` when a short commit hash is ambiguous. It already happened in Nixpkgs for short, 6-character commit hashes.
+
+I think this is the same thing. Probably another fork had a conflicting tag, which is a ridiculous behavior, if so

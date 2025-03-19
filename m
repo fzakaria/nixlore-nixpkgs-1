@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.3.87 -> 0.3.89
-Date: Wed, 19 Mar 2025 15:43:01 +0000
-Message-ID: <390870.c2737128474@nixpkgs.nixlore.dev>
-In-Reply-To: <390870@nixpkgs.nixlore.dev>
-References: <390870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11 backport] xpra 6.1.3 -> xpra 6.2.5
+Date: Wed, 19 Mar 2025 15:43:29 +0000
+Message-ID: <390668.c2737130431@nixpkgs.nixlore.dev>
+In-Reply-To: <390668@nixpkgs.nixlore.dev>
+References: <390668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390870#issuecomment-2737128474
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390668#issuecomment-2737130431
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Yes, that's an oversight on my part. I thought the commit was already in master.
+
+We usually backport a commit that has been on the master branch. We usually do backports in two ways:
+
+- By adding the label "backport-release-24.11" which triggers the CI to automatically backport after the PR to master is merged. Note that this method may only be used by Nixpkgs maintainers (not necessarily commiters who has write access)
+- By manually cherry picking the commit with `-x` flag.

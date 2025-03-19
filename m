@@ -1,49 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python312Packages.securesystemslib: 1.2.0 -> 1.3.0
-Date: Wed, 19 Mar 2025 18:13:14 +0000
-Message-ID: <391343.patch.a886cf880456@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] sitespeed-io: 37.3.2 -> 37.4.2
+Date: Wed, 19 Mar 2025 18:13:15 +0000
+Message-ID: <391343.patch.6df10888d7f4@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/a886cf8804566490ff827a4d2748b20b7b1fa33d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/6df10888d7f428624dfd332599de3c5d3c24d0b1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/securesystemslib/default.nix | 6 +++---
+ pkgs/by-name/si/sitespeed-io/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/securesystemslib/default.nix b/pkgs/development/python-modules/securesystemslib/default.nix
-index bff47b927649..6862915fafaf 100644
---- a/pkgs/development/python-modules/securesystemslib/default.nix
-+++ b/pkgs/development/python-modules/securesystemslib/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/si/sitespeed-io/package.nix b/pkgs/by-name/si/sitespeed-io/package.nix
+index ba4399a9f0f0..8011c9987d89 100644
+--- a/pkgs/by-name/si/sitespeed-io/package.nix
++++ b/pkgs/by-name/si/sitespeed-io/package.nix
+@@ -26,13 +26,13 @@ assert
+   (!withFirefox && !withChromium) -> throw "Either `withFirefox` or `withChromium` must be enabled.";
+ buildNpmPackage rec {
+   pname = "sitespeed-io";
+-  version = "37.3.2";
++  version = "37.4.2";
  
- buildPythonPackage rec {
-   pname = "securesystemslib";
--  version = "1.2.0";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "secure-systems-lab";
-     repo = "securesystemslib";
+   src = fetchFromGitHub {
+     owner = "sitespeedio";
+     repo = "sitespeed.io";
      tag = "v${version}";
--    hash = "sha256-HAYsmsW5GKLmfq9FVVsME+tE7Qg0jx9YIWw1UQWwV2c=";
-+    hash = "sha256-XONgT0qE6SHgHULCnjI9JvqKN1SAnr/Xw/nfeGUwYjs=";
+-    hash = "sha256-sLRwNWAP83Lcnz39AkPc//NIGwRf70UqritTVJqMiws=";
++    hash = "sha256-xPinEib+72BXjVrqUP7EWE0gb0W/CHqFpn2Tk20jEpc=";
    };
  
-   build-system = [ hatchling ];
-@@ -79,7 +79,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Cryptographic and general-purpose routines";
-     homepage = "https://github.com/secure-systems-lab/securesystemslib";
--    changelog = "https://github.com/secure-systems-lab/securesystemslib/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/secure-systems-lab/securesystemslib/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+   postPatch = ''
+@@ -50,7 +50,7 @@ buildNpmPackage rec {
+ 
+   dontNpmBuild = true;
+   npmInstallFlags = [ "--omit=dev" ];
+-  npmDepsHash = "sha256-mDcvAvZgTJ4vEHb6ZAtZrBnmHglf1i4Yipl3bxIkw0s=";
++  npmDepsHash = "sha256-Is6y5s4mNHveS0tl9FaRm4A0GK7rv75vt5aBH5tSvIY=";
+ 
+   postInstall = ''
+     mv $out/bin/sitespeed{.,-}io

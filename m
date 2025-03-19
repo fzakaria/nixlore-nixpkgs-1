@@ -1,46 +1,46 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] CuboCore.coreinfo: 4.5.0 -> 5.0.0
-Date: Wed, 19 Mar 2025 18:12:23 +0000
-Message-ID: <391343.patch.c9fdf0aa92a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] CuboCore.corekeyboard: 4.5.0 -> 5.0.0
+Date: Wed, 19 Mar 2025 18:12:24 +0000
+Message-ID: <391343.patch.a845e52eadb2@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/c9fdf0aa92a171ccad398dff5ab3f82867a7d67d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/a845e52eadb2aa9d7afcfd22d6ec631f4ff37762
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://gitlab.com/cubocore/coreapps/corekeyboard/-/compare/v4.5.0...v5.0.0
 ---
- .../cubocore-packages/coreinfo/default.nix    | 27 ++++++++++---------
+ .../corekeyboard/default.nix                  | 29 +++++++++----------
  pkgs/top-level/cubocore-packages.nix          |  2 +-
- 2 files changed, 15 insertions(+), 14 deletions(-)
+ 2 files changed, 15 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/misc/cubocore-packages/coreinfo/default.nix b/pkgs/applications/misc/cubocore-packages/coreinfo/default.nix
-index 7d788eea2286..9aba07fcff1d 100644
---- a/pkgs/applications/misc/cubocore-packages/coreinfo/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/coreinfo/default.nix
-@@ -1,35 +1,36 @@
+diff --git a/pkgs/applications/misc/cubocore-packages/corekeyboard/default.nix b/pkgs/applications/misc/cubocore-packages/corekeyboard/default.nix
+index d5df2a0bf830..4c7dffabe200 100644
+--- a/pkgs/applications/misc/cubocore-packages/corekeyboard/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/corekeyboard/default.nix
+@@ -1,9 +1,8 @@
  {
 -  mkDerivation,
    lib,
 +  stdenv,
    fetchFromGitLab,
 -  qtbase,
-   libzen,
-   libmediainfo,
-   zlib,
+-  qtx11extras,
 +  qt6,
+   xorg,
    cmake,
    ninja,
-   libcprime,
+@@ -11,37 +10,37 @@
    libcsys,
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "coreinfo";
+   pname = "corekeyboard";
 -  version = "4.5.0";
 +  version = "5.0.0";
  
@@ -48,10 +48,10 @@ index 7d788eea2286..9aba07fcff1d 100644
      owner = "cubocore/coreapps";
 -    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-DmvmFMttEvNnIp1zwCe0BLrMx3Wlw1U9LcJwyb4Mx9U=";
-+    repo = "coreinfo";
+-    hash = "sha256-Hylz1x9Wsk0iVhpNBFZJChsl3gIvJDICgpITjIXDZAg=";
++    repo = "corekeyboard";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/L69lrkJZh+SJRoNxvogdJ5KRIorwcBzm7WGxrNpexM=";
++    hash = "sha256-n7QbvRPZFMeUl/P4XiGYZDglZCA8Ftf08s5uzPmSyIQ=";
    };
  
    nativeBuildInputs = [
@@ -62,19 +62,19 @@ index 7d788eea2286..9aba07fcff1d 100644
  
    buildInputs = [
 -    qtbase
+-    qtx11extras
 +    qt6.qtbase
-     libzen
-     libmediainfo
-     zlib
-@@ -37,12 +38,12 @@ mkDerivation rec {
+     xorg.libXtst
+     xorg.libX11
+     libcprime
      libcsys
    ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "File information tool from the C Suite";
-     mainProgram = "coreinfo";
-     homepage = "https://gitlab.com/cubocore/coreapps/coreinfo";
+     description = "Virtual keyboard for X11 from the C Suite";
+     mainProgram = "corekeyboard";
+     homepage = "https://gitlab.com/cubocore/coreapps/corekeyboard";
 -    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ dan4ik605743 ];
 -    platforms = platforms.linux;
@@ -85,15 +85,15 @@ index 7d788eea2286..9aba07fcff1d 100644
 -}
 +})
 diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
-index 3bcd7ff1298e..4ab57de6e4c6 100644
+index 4ab57de6e4c6..65df73f88860 100644
 --- a/pkgs/top-level/cubocore-packages.nix
 +++ b/pkgs/top-level/cubocore-packages.nix
-@@ -39,7 +39,7 @@ let
+@@ -43,7 +43,7 @@ let
          inherit libcprime libcsys;
        };
  
--      coreinfo = libsForQt5.callPackage ../applications/misc/cubocore-packages/coreinfo {
-+      coreinfo = callPackage ../applications/misc/cubocore-packages/coreinfo {
+-      corekeyboard = libsForQt5.callPackage ../applications/misc/cubocore-packages/corekeyboard {
++      corekeyboard = callPackage ../applications/misc/cubocore-packages/corekeyboard {
          inherit libcprime libcsys;
        };
  

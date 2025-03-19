@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ab-av1: 0.9.1 -> 0.9.3
-Date: Wed, 19 Mar 2025 22:50:05 +0000
-Message-ID: <391257.merged.1742424605@nixpkgs.nixlore.dev>
-In-Reply-To: <391257@nixpkgs.nixlore.dev>
-References: <391257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.conduit[-mpi]: init at 0.9.3
+Date: Wed, 19 Mar 2025 22:51:26 +0000
+Message-ID: <391333.rc2004426523@nixpkgs.nixlore.dev>
+In-Reply-To: <391333.rc2004349976@nixpkgs.nixlore.dev>
+References: <391333@nixpkgs.nixlore.dev> <391333.rc2004349976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391257
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391333#discussion_r2004426523
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42ecfe908e1591f952c6c4392e8bcbe87ea9c9fc.
+> diff --git a/pkgs/development/python-modules/conduit/default.nix b/pkgs/development/python-modules/conduit/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +          "'-j2'" \
+> +          "f'-j{os.environ.get(\"NIX_BUILD_CORES\")}'"
+> +    ''
+> +    + lib.optionalString mpiSupport ''
+> +      substituteInPlace setup.py \
+> +        --replace-fail \
+> +          "cmake_args = [" \
+> +          "cmake_args = ['${mpiCmakeFlags}', "
+
+I tried a few things, but it seems to be even uglier. Did you have something specific in mind?

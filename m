@@ -1,27 +1,27 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
-Date: Wed, 19 Mar 2025 17:10:59 +0000
-Message-ID: <387888.rc2003857466@nixpkgs.nixlore.dev>
-In-Reply-To: <387888.rc2003848052@nixpkgs.nixlore.dev>
-References: <387888@nixpkgs.nixlore.dev> <387888.rc2003848052@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 17:13:24 +0000
+Message-ID: <387888.rc2003861743@nixpkgs.nixlore.dev>
+In-Reply-To: <387888.rc2001887034@nixpkgs.nixlore.dev>
+References: <387888@nixpkgs.nixlore.dev> <387888.rc2001887034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#discussion_r2003857466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#discussion_r2003861743
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
-> @@ -0,0 +1,50 @@
+> @@ -0,0 +1,48 @@
 > [...]
-> +    changelog = "https://github.com/BitBoxSwiss/bitbox-bridge/blob/v${finalAttrs.version}/CHANGELOG.md";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [
-> +      izelnakri
-> +      tensor5
-> +    ];
-> +    mainProgram = "bitbox-bridge";
-> +    platforms = with lib.platforms; darwin ++ linux;
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  pkg-config,
+> +  libudev-zero,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-unix means both linux and darwin.
+You should run `nix build .#bitbox-bridge` to build this package (if you have enabled flakes), otherwise `nix-build -a bitbox-bridge` should run fine.

@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python312Packages.symengine: 0.14.0 -> 0.14.1
-Date: Wed, 19 Mar 2025 18:13:06 +0000
-Message-ID: <391343.patch.77b0656b486a@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] e2tools: 0.1.0 -> 0.1.2
+Date: Wed, 19 Mar 2025 18:13:07 +0000
+Message-ID: <391343.patch.2e22fa4e2c72@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/77b0656b486a77d06e46634fd427e226ae820c8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/2e22fa4e2c724c2510a3988dc17aff6c585be969
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/e2tools/e2tools/compare/v0.1.0...v0.1.2
 ---
- pkgs/development/python-modules/symengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/e2/e2tools/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-index 2600346d71f3..9b5a0b4fd9ec 100644
---- a/pkgs/development/python-modules/symengine/default.nix
-+++ b/pkgs/development/python-modules/symengine/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/by-name/e2/e2tools/package.nix b/pkgs/by-name/e2/e2tools/package.nix
+index b8a6d72b9517..569fbbda60a7 100644
+--- a/pkgs/by-name/e2/e2tools/package.nix
++++ b/pkgs/by-name/e2/e2tools/package.nix
+@@ -7,21 +7,22 @@
+   e2fsprogs,
+ }:
  
- buildPythonPackage rec {
-   pname = "symengine";
--  version = "0.14.0";
-+  version = "0.14.1";
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "e2tools";
+-  version = "0.1.0";
++  version = "0.1.2";
  
-   build-system = [ setuptools ];
-   pyproject = true;
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "symengine";
-     repo = "symengine.py";
-     tag = "v${version}";
--    hash = "sha256-jzEQLfiV/TLLUm9DKPCRKjpxfj3kYtobOcGifsdwaxY=";
-+    hash = "sha256-adzODm7gAqwAf7qzfRQ1AG8mC3auiXM4OsV/0h+ZmUg=";
+   src = fetchFromGitHub {
+     owner = "e2tools";
+     repo = "e2tools";
+-    rev = "6ee7c2d9015dce7b90c3388096602e307e3bd790";
+-    sha256 = "0nlqynrhj6ww7bnfhhfcx6bawii8iyvhgp6vz60zbnpgd68ifcx7";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-h5Asz3bG1zMOwJBLWZY0NBLRB3W8+6va6MkuOQvCuAc=";
    };
  
-   env = {
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+   ];
++
+   buildInputs = [ e2fsprogs ];
+ 
+   enableParallelBuilding = true;
+@@ -33,4 +34,4 @@ stdenv.mkDerivation {
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.leenaars ];
+   };
+-}
++})

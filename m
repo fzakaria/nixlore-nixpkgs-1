@@ -1,104 +1,70 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] CuboCore.corepdf: 4.5.0 -> 5.0.0
-Date: Wed, 19 Mar 2025 18:12:27 +0000
-Message-ID: <391343.patch.ef60570bf7d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] qdocumentview: init at 0.3.0
+Date: Wed, 19 Mar 2025 18:12:28 +0000
+Message-ID: <391343.patch.f330cb98547d@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/ef60570bf7d69bfce0c2bfe58305fda2b566d987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/f330cb98547db70feaa919246613d0836f3db3be
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/cubocore/coreapps/corepdf/-/compare/v4.5.0...v5.0.0
 ---
- .../cubocore-packages/corepdf/default.nix     | 37 ++++++++++---------
- pkgs/top-level/cubocore-packages.nix          |  2 +-
- 2 files changed, 21 insertions(+), 18 deletions(-)
+ pkgs/by-name/qd/qdocumentview/package.nix | 45 +++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/qd/qdocumentview/package.nix
 
-diff --git a/pkgs/applications/misc/cubocore-packages/corepdf/default.nix b/pkgs/applications/misc/cubocore-packages/corepdf/default.nix
-index b45330fef2ce..fa4e8374b511 100644
---- a/pkgs/applications/misc/cubocore-packages/corepdf/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/corepdf/default.nix
-@@ -1,46 +1,49 @@
- {
--  mkDerivation,
-   lib,
+diff --git a/pkgs/by-name/qd/qdocumentview/package.nix b/pkgs/by-name/qd/qdocumentview/package.nix
+new file mode 100644
+index 000000000000..ff6c6934942a
+--- /dev/null
++++ b/pkgs/by-name/qd/qdocumentview/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
 +  stdenv,
-   fetchFromGitLab,
--  qtbase,
--  poppler,
--  qtwebengine,
++  fetchFromGitLab,
 +  kdePackages,
-   cmake,
-   ninja,
++  meson,
++  ninja,
 +  pkg-config,
-   libcprime,
-   libcsys,
-+  qdocumentview,
- }:
- 
--mkDerivation rec {
++  cmake,
++}:
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "corepdf";
--  version = "4.5.0";
-+  version = "5.0.0";
- 
-   src = fetchFromGitLab {
-     owner = "cubocore/coreapps";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-t3r/bF/uKoprdDoRjrmYTND0Jws+jX6tAGnBeqofBF8=";
-+    repo = "corepdf";
++  pname = "qdocumentview";
++  version = "0.3.0";
++
++  src = fetchFromGitLab {
++    owner = "extraqt";
++    repo = "qdocumentview";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-fhEuMk15yCA6IUasD9rJPR8sB+h0tz8niOQtXFIe7Uc=";
-   };
- 
-   nativeBuildInputs = [
-     cmake
-     ninja
++    hash = "sha256-fGm19Bl3lSvMhau2jByZTTThwfWnsrm/Xx82J6ZJcVo=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    cmake
 +    pkg-config
-+    kdePackages.wrapQtAppsHook
-   ];
- 
-   buildInputs = [
--    qtbase
--    poppler
--    qtwebengine
++  ];
++
++  buildInputs = [
 +    kdePackages.qtbase
-+    kdePackages.qtwebengine
 +    kdePackages.poppler
-+    qdocumentview
-     libcprime
-     libcsys
-   ];
- 
--  meta = with lib; {
++  ];
++
++  dontWrapQtApps = true;
++
 +  meta = {
-     description = "PDF viewer from the C Suite";
-     mainProgram = "corepdf";
-     homepage = "https://gitlab.com/cubocore/coreapps/corepdf";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ dan4ik605743 ];
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ dan4ik605743 ];
++    description = "Widget to render multi-page documents";
++    mainProgram = "qdocumentview";
++    homepage = "https://gitlab.com/extraqt/qdocumentview";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ emaryn ];
 +    platforms = lib.platforms.linux;
-   };
--}
++  };
 +})
-diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
-index b4d05641fbbc..2180e07e1454 100644
---- a/pkgs/top-level/cubocore-packages.nix
-+++ b/pkgs/top-level/cubocore-packages.nix
-@@ -55,7 +55,7 @@ let
-         inherit libcprime libcsys;
-       };
- 
--      corepdf = libsForQt5.callPackage ../applications/misc/cubocore-packages/corepdf {
-+      corepdf = callPackage ../applications/misc/cubocore-packages/corepdf {
-         inherit libcprime libcsys;
-       };
- 

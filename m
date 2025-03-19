@@ -1,52 +1,56 @@
-From: "boomshroom" <boomshroom@users.noreply.github.com>
+From: "Angelo Bulfone" <boomshroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/limine: Fix reading generations for primary profile and specialisations
-Date: Wed, 19 Mar 2025 07:36:05 +0000
-Message-ID: <391210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/limine: Fix reading generations and specialisations
+Date: Wed, 19 Mar 2025 07:36:06 +0000
+Message-ID: <391210.patch.9ed29c65a47a@nixpkgs.nixlore.dev>
+In-Reply-To: <391210@nixpkgs.nixlore.dev>
+References: <391210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391210/commits/9ed29c65a47a9e754f557e1b0258aa37d3a5849b
 X-GitHub-Login: boomshroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, all generations for the primary system profile read their data from the currently active one rather than their own path, and specialisations in general all used their parent bootspec rather than their own. This fixes both issues.
+Previously, all generations for the primary system profile
+read their data from the currently active one rather than
+their own path, and specialisations in general all used
+their parent bootspec rather than their own. This fixes both issues.
 
-This commit still uses the parent path's build date for specialisations, but this is more minor issue and the times shouldn't be meaningfully different in most cases anyways.
-
-## Things done
-
-* Read system generations from `system-{gen}-link` rather than `system`
-* Read boot-spec for specialisations from the specialisation entry of the parent boot-spec
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit still uses the parent path's build date for
+specialisations, but this is more minor issue and the times
+shouldn't be meaningfully different in most cases anyways.
 ---
+ .../system/boot/loader/limine/limine-install.py        | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391210
-base-commit: 30358ab7a7d272b4653d7306f0837511c5e2f9af
+diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+index 1db63aa271aa..44dee4645e05 100644
+--- a/nixos/modules/system/boot/loader/limine/limine-install.py
++++ b/nixos/modules/system/boot/loader/limine/limine-install.py
+@@ -29,10 +29,12 @@ def config(*path: List[str]) -> Optional[Any]:
+ 
+ 
+ def get_system_path(profile: str = 'system', gen: Optional[str] = None, spec: Optional[str] = None) -> str:
++    basename = f'{profile}-{gen}-link' if gen is not None else profile
++    profiles_dir = '/nix/var/nix/profiles'
+     if profile == 'system':
+-        result = os.path.join('/nix', 'var', 'nix', 'profiles', 'system')
++        result = os.path.join(profiles_dir, basename)
+     else:
+-        result = os.path.join('/nix', 'var', 'nix', 'profiles', 'system-profiles', profile + f'-{gen}-link' if gen is not None else '')
++        result = os.path.join(profiles_dir, 'system-profiles', basename)
+ 
+     if spec is not None:
+         result = os.path.join(result, 'specialisation', spec)
+@@ -169,8 +171,8 @@ def generate_config_entry(profile: str, gen: str) -> str:
+     boot_spec = bootjson_to_bootspec(boot_json)
+ 
+     entry = config_entry(2, boot_spec, f'Generation {gen}', time)
+-    for spec in boot_spec.specialisations:
+-        entry += config_entry(2, boot_spec, f'Generation {gen}, Specialisation {spec}', str(time))
++    for spec, spec_boot_spec in boot_spec.specialisations.items():
++        entry += config_entry(2, spec_boot_spec, f'Generation {gen}, Specialisation {spec}', str(time))
+     return entry
+ 
+ 

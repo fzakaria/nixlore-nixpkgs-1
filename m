@@ -1,40 +1,38 @@
-From: "Morgan Jones" <me@numin.it>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] androidenv: update docs to explain the latest version
-Date: Wed, 19 Mar 2025 18:13:58 +0000
-Message-ID: <391343.patch.126c22792dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] wxmaxima: 25.01.0 -> 25.04.0
+Date: Wed, 19 Mar 2025 18:13:59 +0000
+Message-ID: <391343.patch.3622ab91671f@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/126c22792dbb48b879e533cdf5795aba4e018d17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/3622ab91671fb0464b9325b876b8c5b53f16f4c2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/android.section.md | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/science/math/wxmaxima/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
-index f970776a9b8d..9e93d4eda36d 100644
---- a/doc/languages-frameworks/android.section.md
-+++ b/doc/languages-frameworks/android.section.md
-@@ -50,6 +50,7 @@ let
-     platformVersions = [
-       "34"
-       "35"
-+      "latest"
-     ];
-     systemImageTypes = [ "google_apis_playstore" ];
-     abiVersions = [
-@@ -130,7 +131,8 @@ For each requested system image we can specify the following options:
-   be included. Defaults to `armeabi-v7a` and `arm64-v8a`.
+diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
+index d9db711638e6..7feac844d1f8 100644
+--- a/pkgs/applications/science/math/wxmaxima/default.nix
++++ b/pkgs/applications/science/math/wxmaxima/default.nix
+@@ -13,13 +13,13 @@
  
- Most of the function arguments have reasonable default settings, preferring the latest
--versions of tools when possible.
-+versions of tools when possible. You can additionally specify "latest" for any plugin version
-+that you do not care about, and just want the latest of.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wxmaxima";
+-  version = "25.01.0";
++  version = "25.04.0";
  
- You can specify license names:
+   src = fetchFromGitHub {
+     owner = "wxMaxima-developers";
+     repo = "wxmaxima";
+     rev = "Version-${finalAttrs.version}";
+-    hash = "sha256-XFlEBmKxpi7NnUxVXV2F+zQKrvR4r93aLtHOoVZ7SPw=";
++    hash = "sha256-AEy2a8BahV1yH67RIjcsVipuo5eUZcQZxR3HygSYGlU=";
+   };
  
+   buildInputs = [

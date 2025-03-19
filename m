@@ -1,27 +1,25 @@
-From: "kreatoo" <kreatoo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ryubing: noBrokenSymlinks: found 1 dangling symlinks and 0 reflexive symlinks on aarch64-darwin
-Date: Wed, 19 Mar 2025 19:38:35 +0000
-Message-ID: <391360.c2737879542@nixpkgs.nixlore.dev>
-In-Reply-To: <391360@nixpkgs.nixlore.dev>
-References: <391360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "build(deps): bump cachix/install-nix-action from 30 to 31"
+Date: Wed, 19 Mar 2025 19:39:01 +0000
+Message-ID: <391347.rc2004158404@nixpkgs.nixlore.dev>
+In-Reply-To: <391347.rc2004129535@nixpkgs.nixlore.dev>
+References: <391347@nixpkgs.nixlore.dev> <391347.rc2004129535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391360#issuecomment-2737879542
-X-GitHub-Login: kreatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391347#discussion_r2004158404
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-result/lib/
-├── libsndio.7.3.dylib
-├── libsndio.dylib -> libsndio.7.3.dylib
-├── pkgconfig
-│   └── sndio.pc
-└── systemd
-    └── system
-        └── sndiod.service
+> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+> @@ -71,7 +71,9 @@ let
+>      getLabels
+>      ;
+>  
+> -  getAttrs = dir: builtins.fromJSON (builtins.readFile "${dir}/outpaths.json");
+> +  getAttrs =
+> +    dir:
+> +    builtins.fromJSON (builtins.unsafeDiscardStringContext (builtins.readFile "${dir}/outpaths.json"));
 
-4 directories, 4 files
-```
-Looks like this
+Did that!

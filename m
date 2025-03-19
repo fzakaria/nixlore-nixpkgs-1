@@ -1,22 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.3.6 -> 1.4.0
-Date: Wed, 19 Mar 2025 17:55:16 +0000
-Message-ID: <391099.c2737554012@nixpkgs.nixlore.dev>
-In-Reply-To: <391099@nixpkgs.nixlore.dev>
-References: <391099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.8 -> 2.0.9
+Date: Wed, 19 Mar 2025 17:57:40 +0000
+Message-ID: <391337.c2737559650@nixpkgs.nixlore.dev>
+In-Reply-To: <391337@nixpkgs.nixlore.dev>
+References: <391337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391099#issuecomment-2737554012
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391337#issuecomment-2737559650
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > What features are you thinking about?
-> 
-> E.g., the `libsubuid` mentioned in the changelog, and the `gocryptfs` mentioned in the message.
-> 
-> I have yet look into any of them, though.
+## `nixpkgs-review` result
 
-Oh right! Yes we can add those in follow-up PRs.
-I might lack some time though. Feel free to ping me if you go ahead :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391337`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bloop

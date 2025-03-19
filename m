@@ -1,29 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] netbird: unbreak `netbird-ui` build
-Date: Wed, 19 Mar 2025 08:32:14 +0000
-Message-ID: <390989.rc2002737646@nixpkgs.nixlore.dev>
-In-Reply-To: <390989.patch.cfef6f9cdfb8@nixpkgs.nixlore.dev>
-References: <390989@nixpkgs.nixlore.dev> <390989.patch.cfef6f9cdfb8@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 08:33:21 +0000
+Message-ID: <390989.c2735730143@nixpkgs.nixlore.dev>
+In-Reply-To: <390989@nixpkgs.nixlore.dev>
+References: <390989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390989#discussion_r2002737646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390989#issuecomment-2735730143
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +
-> +  passthru = {
-> +    tests.netbird = nixosTests.netbird;
-> +    tests.netbird-ui = netbird-ui;
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = with lib; {
+> @GaetanLepage Do you have an idea why `versionCheckHook` is stuck here? I get the same locally. I suspect the Go version to be the culprit, I will do further tests as soon as I can.
 
-```suggestion
-  meta = {
-```
+Is it crashing on the UI version, or on both?

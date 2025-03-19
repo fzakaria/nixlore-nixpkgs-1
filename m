@@ -1,15 +1,43 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Backport 24.11/paretosecurity
+Subject: [PATCH 038/100] telegram-desktop: 5.11.1 -> 5.12.0
 Date: Wed, 19 Mar 2025 09:48:35 +0000
-Message-ID: <391237.c2735964040@nixpkgs.nixlore.dev>
+Message-ID: <391237.patch.639fb7768927@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237#issuecomment-2735964040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/639fb7768927b61e559ac3a9e0af32ab1e3eaf51
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fuuuuuuuuuck 😱
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.11.1...v5.12.0
+
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.12.0
+(cherry picked from commit e144060c447c83ede5f32e29bc81785c95f43d24)
+---
+ .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index d7458082b70f..e801d1c4ec91 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -46,14 +46,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop-unwrapped";
+-  version = "5.11.1";
++  version = "5.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-lhZ/RSHRr+yaOAec5GOM2mrU0dNQbUxd4g7w+oAF+ZY=";
++    hash = "sha256-WDa8pLNDi0vb23FtN95TfRcEK11irm2N+w0Zn1UX5Ao=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''

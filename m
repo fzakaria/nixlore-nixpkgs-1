@@ -1,62 +1,59 @@
-From: "ferres" <justferres@yandex.ru>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] home-assistant-custom-components.yandex-station: init at 3.18.3
-Date: Wed, 19 Mar 2025 18:13:41 +0000
-Message-ID: <391343.patch.9d47249c616e@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] secretscanner: build with vectorscan instead of hyperscan
+Date: Wed, 19 Mar 2025 18:13:42 +0000
+Message-ID: <391343.patch.a8e2ff4683df@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/9d47249c616ed936a992b971a87e72026b9ecc97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/a8e2ff4683df34fa2901aa93a1cbacadd4092ede
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../yandex-station/package.nix                | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
+See https://github.com/NixOS/nixpkgs/issues/310772 for context.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-new file mode 100644
-index 000000000000..d825491b6605
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/yandex-station/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  zeroconf,
-+  pytestCheckHook,
-+  home-assistant,
-+
-+}:
-+buildHomeAssistantComponent rec {
-+  owner = "AlexxIT";
-+  domain = "yandex_station";
-+  version = "3.18.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "AlexxIT";
-+    repo = "YandexStation";
-+    tag = "v${version}";
-+    hash = "sha256-l8DsL8g6K8/SjCIk7rjfQSk4iRsKBoGgzJpy7UhxQ7o=";
-+  };
-+
-+  dependencies = [
-+    zeroconf
-+  ];
-+
-+  nativeCheckInputs = [
-+    home-assistant
-+    pytestCheckHook
-+  ] ++ (home-assistant.getPackages "stream" home-assistant.python.pkgs);
-+
-+  meta = {
-+    description = "Controlling Yandex.Station and other smart home devices with Alice from Home Assistant";
-+    homepage = "https://github.com/AlexxIT/YandexStation";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ferrine ];
-+  };
-+}
+This brings us aarch64-linux support for free.
+---
+ pkgs/by-name/se/secretscanner/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/secretscanner/package.nix b/pkgs/by-name/se/secretscanner/package.nix
+index 356ecd9102f3..be6f24c530ff 100644
+--- a/pkgs/by-name/se/secretscanner/package.nix
++++ b/pkgs/by-name/se/secretscanner/package.nix
+@@ -2,11 +2,11 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  hyperscan,
+   pkg-config,
+   protobuf,
+   protoc-gen-go,
+   protoc-gen-go-grpc,
++  vectorscan,
+ }:
+ 
+ buildGoModule rec {
+@@ -35,7 +35,7 @@ buildGoModule rec {
+   ];
+ 
+   buildInputs = [
+-    hyperscan
++    vectorscan
+   ];
+ 
+   preBuild = ''
+@@ -52,7 +52,10 @@ buildGoModule rec {
+     mainProgram = "secretscanner";
+     homepage = "https://github.com/deepfence/SecretScanner";
+     changelog = "https://github.com/deepfence/SecretScanner/releases/tag/v${version}";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

@@ -1,15 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandown: 1.0.0 -> 1.1.0
-Date: Wed, 19 Mar 2025 13:53:41 +0000
-Message-ID: <390824.merged.1742392421@nixpkgs.nixlore.dev>
-In-Reply-To: <390824@nixpkgs.nixlore.dev>
-References: <390824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aquamarine: 0.7.2 -> 0.8.0
+Date: Wed, 19 Mar 2025 13:53:50 +0000
+Message-ID: <390830.c2736733186@nixpkgs.nixlore.dev>
+In-Reply-To: <390830@nixpkgs.nixlore.dev>
+References: <390830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390830#issuecomment-2736733186
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54af16f01cd5f0a3b614409b366fe8cf2fe6d73b.
+@NixOS/nixpkgs-merge-bot merge

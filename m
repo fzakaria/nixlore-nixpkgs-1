@@ -1,30 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python312Packages.skrl: add changelog
-Date: Wed, 19 Mar 2025 18:13:53 +0000
-Message-ID: <391343.patch.4c4e9dee4540@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] xsokoban: fix build agaist gcc-14
+Date: Wed, 19 Mar 2025 18:13:54 +0000
+Message-ID: <391343.patch.5ac792da3f78@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/4c4e9dee4540307a296a99f79fa48c726408b377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/5ac792da3f78822fb930b823eba3c4773eedc160
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's a really old program. Let's disable most implicit
+declarations to restore the build.
 ---
- pkgs/development/python-modules/skrl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/xs/xsokoban/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/skrl/default.nix b/pkgs/development/python-modules/skrl/default.nix
-index 349b25aa8d96..49ccd8740f92 100644
---- a/pkgs/development/python-modules/skrl/default.nix
-+++ b/pkgs/development/python-modules/skrl/default.nix
-@@ -63,6 +63,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/xs/xsokoban/package.nix b/pkgs/by-name/xs/xsokoban/package.nix
+index e0ff0a30f15c..cf36c5d16418 100644
+--- a/pkgs/by-name/xs/xsokoban/package.nix
++++ b/pkgs/by-name/xs/xsokoban/package.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     libXt
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-I${libXpm.dev}/include/X11";
++  env.NIX_CFLAGS_COMPILE = "-I${libXpm.dev}/include/X11 -Wno-error=implicit-int -Wno-error=implicit-function-declaration";
+ 
+   hardeningDisable = [ "format" ];
+ 
+@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     sed -e 's/getline/my_getline/' -i score.c
++    sed -e 's/getpass/my_getpass/' -i externs.h display.c
+ 
+     chmod a+rw config.h
+     cat >>config.h <<EOF
+@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
-     description = "Reinforcement learning library using PyTorch focusing on readability and simplicity";
-+    changelog = "https://github.com/Toni-SM/skrl/releases/tag/${version}";
-     homepage = "https://skrl.readthedocs.io";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bcdarwin ];
+     description = "X sokoban";
++    homepage = "https://www.cs.cornell.edu/andru/xsokoban.html";
+     mainProgram = "xsokoban";
+     license = licenses.publicDomain;
+     maintainers = [ maintainers.raskin ];

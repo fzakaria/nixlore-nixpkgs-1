@@ -1,27 +1,54 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] usbipd: add usbipd service with autobind
-Date: Mon, 03 Mar 2025 16:31:44 +0000
-Message-ID: <348301.rc1977821705@nixpkgs.nixlore.dev>
-In-Reply-To: <348301.patch.49c24e71ee6f@nixpkgs.nixlore.dev>
-References: <348301@nixpkgs.nixlore.dev> <348301.patch.49c24e71ee6f@nixpkgs.nixlore.dev>
+Subject: Re: patch code-cursor to remove double window header
+Date: Wed, 19 Mar 2025 15:18:21 +0000
+Message-ID: <348282.c2737037277@nixpkgs.nixlore.dev>
+In-Reply-To: <348282@nixpkgs.nixlore.dev>
+References: <348282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348301#discussion_r1977821705
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348282#issuecomment-2737037277
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/usbipd.nix b/nixos/modules/services/hardware/usbipd.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +      "usbip-core"
-> +      "usbip-host"
-> +    ];
-> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ 3240 ];
-> +    services.udev.extraRules = lib.strings.concatLines (
-> +      (map (
-> +        dev:
-> +        "ACTION==\"add\", SUBSYSTEM==\"usb\", ATTRS{idProduct}==\"${dev.productid}\", ATTRS{idVendor}==\"${dev.vendorid}\", RUN+=\"${pkgs.systemd}/bin/systemctl restart usbip-${dev.vendorid}:${dev.productid}.service\""
+I fix `code-cursor` on NixOS this way:
+```nix
+  nixpkgs.overlays = [
+    (final: prev: {
+      code-cursor = (
+        let
+          appimageContents = prev.appimageTools.extractType2 {
+            inherit (prev.code-cursor) version pname;
+            src = prev.code-cursor.sources.${config.nixpkgs.hostPlatform.system};
+            postExtract = ''
+              find $out -type f -name '*.js' \
+                -exec grep -l ,minHeight {} \; \
+                -exec sed -i 's/,minHeight/,frame:false,minHeight/g' {} \;
+            '';
+          };
+        in
+        prev.appimageTools.wrapAppImage {
+          inherit (prev.code-cursor) pname version;
+          src = appimageContents;
 
-I think this will be more readable by using double single quotes for the overall string, so that the inner double quotes doesn't have to be escaped.
+          nativeBuildInputs = [ prev.makeWrapper ];
+
+          extraInstallCommands = ''
+            mkdir -p $out/share/cursor $out/share/applications/
+            cp -a ${appimageContents}/locales $out/share/cursor
+            cp -a ${appimageContents}/usr/share/icons $out/share/
+            install -Dm 644 ${appimageContents}/cursor.desktop -t $out/share/applications/
+
+            substituteInPlace $out/share/applications/cursor.desktop --replace-fail "AppRun" "cursor"
+
+            wrapProgram $out/bin/cursor \
+              --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}} --no-update"
+          '';
+
+          passthru = prev.code-cursor.passthru;
+        }
+      );
+    })
+  ];
+```

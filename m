@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel_8: init at 8.1.1
-Date: Wed, 19 Mar 2025 12:59:32 +0000
-Message-ID: <362414.rc2003272457@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 13:00:49 +0000
+Message-ID: <362414.rc2003274711@nixpkgs.nixlore.dev>
 In-Reply-To: <362414.patch.fae10f50108a@nixpkgs.nixlore.dev>
 References: <362414@nixpkgs.nixlore.dev> <362414.patch.fae10f50108a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#discussion_r2003272457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#discussion_r2003274711
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ba/bazel_8/package.nix b/pkgs/by-name/ba/bazel_8/package.nix
 > @@ -0,0 +1,836 @@
 > [...]
-> +        }
+> +        # https://github.com/NixOS/nixpkgs/pull/41589
+> +        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
+> +        # for CLang 16 compatibility in external/upb dependency
+> +        export NIX_CFLAGS_COMPILE+=" -Wno-gnu-offsetof-extensions"
 > +
-> +        # Explicitly configure gcov since we don't have it on Darwin, so autodetection fails
-> +        export GCOV=${coreutils}/bin/false
-> +
-> +        # Framework search paths aren't added by bintools hook
-> +        # https://github.com/NixOS/nixpkgs/pull/41914
-> +        export NIX_LDFLAGS+=" -F${CoreFoundation}/Library/Frameworks -F${CoreServices}/Library/Frameworks -F${Foundation}/Library/Frameworks -F${IOKit}/Library/Frameworks"
+> +        # This variable is used by bazel to propagate env vars for homebrew,
+> +        # which is exactly what we need too.
+> +        export HOMEBREW_RUBY_PATH="foo"
 
-Is this needed since the Darwin rework? #346043
+This looks strange. What is this really doing? Why `foo`?

@@ -1,28 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dronecan-gui-tool: init at 1.2.28-unstable-2025-06-17
-Date: Sun, 23 Feb 2025 09:49:16 +0000
-Message-ID: <310975.rc1966726333@nixpkgs.nixlore.dev>
-In-Reply-To: <310975.rc1966278476@nixpkgs.nixlore.dev>
-References: <310975@nixpkgs.nixlore.dev> <310975.rc1966278476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig.hook: fix broken cache dir in impure devshells
+Date: Wed, 19 Mar 2025 12:55:01 +0000
+Message-ID: <310588.c2736537176@nixpkgs.nixlore.dev>
+In-Reply-To: <310588@nixpkgs.nixlore.dev>
+References: <310588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310975#discussion_r1966726333
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310588#issuecomment-2736537176
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtwidgets/default.nix b/pkgs/development/python-modules/qtwidgets/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  };
-> +
-> +  patches = [
-> +    ./fix-qtgui-import.patch
-> +    ./fix-missing-svgs.patch
-> +  ];
-> +
-> +  build-inputs = [ setuptools-scm ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`pyproject = true` is the preferred build method for Python packages. In this case, the package states a dependency on markdown that makes no sense (it is not used anywhere).
-So remove the dependency declaration.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2309

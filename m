@@ -1,109 +1,73 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.jaxlib: 0.5.1 -> 0.5.2
-Date: Wed, 19 Mar 2025 21:06:03 +0000
-Message-ID: <391379.patch.5cd5fcbf419d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.jax-cuda12-plugin: 0.5.1 -> 0.5.3
+Date: Wed, 19 Mar 2025 21:06:04 +0000
+Message-ID: <391379.patch.067aa11fac16@nixpkgs.nixlore.dev>
 In-Reply-To: <391379@nixpkgs.nixlore.dev>
 References: <391379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391379/commits/5cd5fcbf419d42c3b774b64e6353298b23fb3b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391379/commits/067aa11fac16cd74a08343b6c0cf2b35a02147fa
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/jaxlib/bin.nix | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ .../python-modules/jax-cuda12-plugin/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-index f969f398edae..4a8bfb8d31af 100644
---- a/pkgs/development/python-modules/jaxlib/bin.nix
-+++ b/pkgs/development/python-modules/jaxlib/bin.nix
-@@ -18,7 +18,7 @@
- }:
- 
- let
--  version = "0.5.1";
-+  version = "0.5.3";
-   inherit (python) pythonVersion;
- 
-   # As of 2023-06-06, google/jax upstream is no longer publishing CPU-only wheels to their GCS bucket. Instead the
-@@ -49,65 +49,65 @@ let
-       "3.10-x86_64-linux" = getSrcFromPypi {
-         platform = "manylinux2014_x86_64";
-         dist = "cp310";
--        hash = "sha256-ZbxJAKBJHfxvubamLoEA0SFCnVjHQplF7CtCTBqCvyc=";
-+        hash = "sha256-Ur5sl3Wv9zimEXDYwEdQXHW7eZpFUY5mp6CQgSexF4U=";
-       };
-       "3.10-aarch64-linux" = getSrcFromPypi {
-         platform = "manylinux2014_aarch64";
-         dist = "cp310";
--        hash = "sha256-CQ/n1LyOGXaHcdvIMZ3pAkdGu1Z/XZujebUQLxdljEE=";
-+        hash = "sha256-lyQA20r26FJw2B215uYg0xOV8EcuUQxQ381Ms/crciA=";
-       };
-       "3.10-aarch64-darwin" = getSrcFromPypi {
-         platform = "macosx_11_0_arm64";
-         dist = "cp310";
--        hash = "sha256-LavMsIZHaBj3N80OYi/YjcT1u08N9Melxow0s2bohH8=";
-+        hash = "sha256-SP9cifuKD+BNR16d3AdLSHmpHXq2ilHOxc0eh/gebEc=";
-       };
- 
-       "3.11-x86_64-linux" = getSrcFromPypi {
-         platform = "manylinux2014_x86_64";
-         dist = "cp311";
--        hash = "sha256-gMDtVEZkSzg8qj5hdUCAO7DvNuVgnNd1bU0pE6jeUS4=";
-+        hash = "sha256-KeFTD8gYMyFvHii1eNDFlpdlT3LuMcekTtd1O69axGY=";
-       };
-       "3.11-aarch64-linux" = getSrcFromPypi {
-         platform = "manylinux2014_aarch64";
-         dist = "cp311";
--        hash = "sha256-afS54HrQdNRBuZIbeoOu5PT/09VCAz/exQvhRW0GEcY=";
-+        hash = "sha256-pGZvgdcsBg7T5YHe0RapyqmwpwoUilTLEqHTr8o2JLU=";
-       };
-       "3.11-aarch64-darwin" = getSrcFromPypi {
-         platform = "macosx_11_0_arm64";
-         dist = "cp311";
--        hash = "sha256-M0xJrUEfOaUFXCPxOVUq4yvZr+aWq7scrfnETr72B/c=";
-+        hash = "sha256-tivYsp5aT5v6pXyNr24EggssmU9Ejz3sYC1kJVVF6fI=";
-       };
- 
-       "3.12-x86_64-linux" = getSrcFromPypi {
-         platform = "manylinux2014_x86_64";
-         dist = "cp312";
--        hash = "sha256-Uee1n8QLsnBEDFBJs8gvn3/a2uMZnxaBhiDP24C5Z68=";
-+        hash = "sha256-Wl6IqxzW/feNaavjVE6PCcziAN0zm7hfvjwupn8qXmg=";
-       };
-       "3.12-aarch64-linux" = getSrcFromPypi {
-         platform = "manylinux2014_aarch64";
-         dist = "cp312";
--        hash = "sha256-W0ulqj9ZtfLjfVJc7dav4P7suIQW5fQ+uacJz97YslA=";
-+        hash = "sha256-vd9jYDd6oceS5H/YfzB8NC4zHl/zWC+UCxvKAPa0vHM=";
-       };
-       "3.12-aarch64-darwin" = getSrcFromPypi {
-         platform = "macosx_11_0_arm64";
-         dist = "cp312";
--        hash = "sha256-rj3ii/m4Z4HDCjLIi3y9HTIiqMIpqpbL4hBV3NCeuIk=";
-+        hash = "sha256-05Tb3koca9Z1Ac+ynTgZoQuQDLU0zA/GAzGfcJLyTPo=";
-       };
- 
-       "3.13-x86_64-linux" = getSrcFromPypi {
-         platform = "manylinux2014_x86_64";
-         dist = "cp313";
--        hash = "sha256-3BCf+mhzZAImw2DaeTqKe+r4xIdRrD/bKfprM3kB4YY=";
-+        hash = "sha256-u3WTy3//yxOWPyL6UintlguPtK5ew7CCAEjL1n8ejjE=";
-       };
-       "3.13-aarch64-linux" = getSrcFromPypi {
-         platform = "manylinux2014_aarch64";
-         dist = "cp313";
--        hash = "sha256-3zcE8TXP+H/Z1BkwJIkl8vFjvu1u/qqrzNl0AVgNz9g=";
-+        hash = "sha256-6QS5Le37x+VFclqNdnaYcDCunAaQAdlHAbwQnG2rQQA=";
-       };
-       "3.13-aarch64-darwin" = getSrcFromPypi {
-         platform = "macosx_11_0_arm64";
-         dist = "cp313";
--        hash = "sha256-jFf7vnmqPOOsLsZXp/F4Z7mzwsrYhbLIOQVnzJc47ug=";
-+        hash = "sha256-MTIcJSgqBqbfyUBQe8FNCgrIONjO1sB6oAp/rjTOez8=";
-       };
+diff --git a/pkgs/development/python-modules/jax-cuda12-plugin/default.nix b/pkgs/development/python-modules/jax-cuda12-plugin/default.nix
+index e9d22d155f69..a1bcf01218da 100644
+--- a/pkgs/development/python-modules/jax-cuda12-plugin/default.nix
++++ b/pkgs/development/python-modules/jax-cuda12-plugin/default.nix
+@@ -40,42 +40,42 @@ let
+     "3.10-x86_64-linux" = getSrcFromPypi {
+       platform = "manylinux2014_x86_64";
+       dist = "cp310";
+-      hash = "sha256-ymCGSgWlzqRK51dthHtHeeTeYYUKmhgjg0H8Q6dY1Vs=";
++      hash = "sha256-uiVVln+bbDgci075+wPQW8Vewl7P7lz+RcWs4099QVI=";
      };
+     "3.10-aarch64-linux" = getSrcFromPypi {
+       platform = "manylinux2014_aarch64";
+       dist = "cp310";
+-      hash = "sha256-488emSaNinBBPw+sM1krh2nBPckdch+RxYeEa+nYhAM=";
++      hash = "sha256-YXGu0vSzvdX8E3gt4QcsamNPzhNzG3XQywpquPTm5lA=";
+     };
+     "3.11-x86_64-linux" = getSrcFromPypi {
+       platform = "manylinux2014_x86_64";
+       dist = "cp311";
+-      hash = "sha256-NGVbjq/H2b/sMbB3rBPULgjY7YZV0kFHxa38AVFSaU8=";
++      hash = "sha256-qqcEpe9UdZXQItscHkh4oGdxFkEqk2DBFdZ/9LZOFZY=";
+     };
+     "3.11-aarch64-linux" = getSrcFromPypi {
+       platform = "manylinux2014_aarch64";
+       dist = "cp311";
+-      hash = "sha256-ik8Mje8QnXb1uqwbKuRpCURFzS1/vYxZf83WI+sC/1Q=";
++      hash = "sha256-KY0tdo8QKbdKCx0BJw5Uk0nSw33Adlh5ZULNqWfre9M=";
+     };
+     "3.12-x86_64-linux" = getSrcFromPypi {
+       platform = "manylinux2014_x86_64";
+       dist = "cp312";
+-      hash = "sha256-Fp22Rbr+whOO2YOvjxTk0RqElyivpXIC55qRBNmJLxY=";
++      hash = "sha256-IDDPEgjOTqcO5WysYd3SOfl5hpX8Obt3OcUKJdbp2kQ=";
+     };
+     "3.12-aarch64-linux" = getSrcFromPypi {
+       platform = "manylinux2014_aarch64";
+       dist = "cp312";
+-      hash = "sha256-wqhtVj3AR5rLTHmuz/vuwYn6vY6XAP4/cxvwOV4dbBE=";
++      hash = "sha256-wlF6fCGG+HCIlGluJs+W69YLeHnOyjmLLEarso0slsg=";
+     };
+     "3.13-x86_64-linux" = getSrcFromPypi {
+       platform = "manylinux2014_x86_64";
+       dist = "cp313";
+-      hash = "sha256-J0kTjLGHMZBoa7FPMxBIskwXjwXkdIo9L/fSA2c1rT0=";
++      hash = "sha256-GGJZWyttgVZ50R4OiJ5SMYXuVKRtRuAiaJ9w/EVU3ZE=";
+     };
+     "3.13-aarch64-linux" = getSrcFromPypi {
+       platform = "manylinux2014_aarch64";
+       dist = "cp313";
+-      hash = "sha256-C7aXl3+NbGOS9WLDQF6D68xvXLfCCBQFCE9tXPoJ4yo=";
++      hash = "sha256-If7BtWyYeD6gVpt0elZ1Hx+f8hh7SKzBHHANO/xeGjE=";
+     };
+   };
  in

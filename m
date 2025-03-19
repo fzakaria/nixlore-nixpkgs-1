@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.awkward: 2.7.4 -> 2.8.0
-Date: Wed, 19 Mar 2025 23:42:50 +0000
-Message-ID: <391399.rc2004486538@nixpkgs.nixlore.dev>
-In-Reply-To: <391399.patch.034eb0404681@nixpkgs.nixlore.dev>
-References: <391399@nixpkgs.nixlore.dev> <391399.patch.034eb0404681@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 23:43:27 +0000
+Message-ID: <391399.rc2004487984@nixpkgs.nixlore.dev>
+In-Reply-To: <391399.rc2004486538@nixpkgs.nixlore.dev>
+References: <391399@nixpkgs.nixlore.dev> <391399.rc2004486538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391399#discussion_r2004486538
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391399#discussion_r2004487984
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    ]
 > -    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
 
-This is thanks to the llvm patch, right?
+Yes, exactly!

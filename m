@@ -1,29 +1,23 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_request:_code-cursor_0.45.11_=E2=86=92_0.46.8?=
-Date: Wed, 19 Mar 2025 17:02:04 +0000
-Message-ID: <386176.c2737411979@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 19:03:27 +0000
+Message-ID: <386176.c2737729774@nixpkgs.nixlore.dev>
 In-Reply-To: <386176@nixpkgs.nixlore.dev>
 References: <386176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386176#issuecomment-2737411979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386176#issuecomment-2737729774
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The old AppImage files are not being generated after we migrated build infrastructure. I haven't looked closely at the contents to see how the layout was affected- are there major breaking changes?
+@tmm1 How can I get the version number of the current stable version? I would prefer not to have to build and run cursor to get it. (I know the update API will return a version number in the JSON when asking for an update from a prior build. How do we get this for the /updates/api/download/stable... endpoint?)
 
-Not really. I'll need to add a few more lines to the install phase.
+Ideally, our update script would:
+1. Ask for the current stable version. If we already have that, exit.
+2. Get the url and version for each of the four supported platform/arch combos, confirming they all have the same version. If they don't match, exit.
+3. Download and calculate the hash for each
+4. Update the version and the list of downloadable files in the code-cursor derivation
 
-> We are still experimenting with the best way to generate AppImage files... because of this the URLs will probably change again. Thus your best bet is definitely the API.
-
-I'll make the changes to use the API. 
-
-> The valid platform keys are `{linux,win32,darwin}-{arm64,x86_64}`. To fetch the latest stable version, use `/updates/api/download/stable/linux-x86_64/cursor`
-
-You're amazing. Thank you for this.
-
-> (Inside Cursor settings there is an option for `Beta > Update frequency: Early Access`. To coordinate this via the API would require several pieces of data from the install, which seems impractical. I can investigate making this simpler)
-
-No worries. We can ship only the stable version via nixpkgs.
+Even if you can guarantee the stable version will have the same version built across Linux/macos on both architectures (this has not always been true in the past), we normally don't build and run within the update script. Typically, we look at the list of releases, pick the latest version, and go from there. If I can ask for the URL and version number for each supported platform, I can make it work.

@@ -1,49 +1,38 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] homepage-dashboard: use `tag` not `rev`; use `makeBinWrapper`
-Date: Wed, 19 Mar 2025 09:44:44 +0000
-Message-ID: <391235.patch.b3e43663761d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/homepage-dashboard: minor refactor for readability
+Date: Wed, 19 Mar 2025 09:44:45 +0000
+Message-ID: <391235.patch.737bf8c806de@nixpkgs.nixlore.dev>
 In-Reply-To: <391235@nixpkgs.nixlore.dev>
 References: <391235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391235/commits/b3e43663761d128b032af6dcce87c7f845c40bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391235/commits/737bf8c806de5dc8cffa8e5216d7964d9d87d9b4
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/homepage-dashboard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/homepage-dashboard.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
-index 86312d3f06e9..3189cbeacb15 100644
---- a/pkgs/by-name/ho/homepage-dashboard/package.nix
-+++ b/pkgs/by-name/ho/homepage-dashboard/package.nix
-@@ -1,7 +1,7 @@
- {
-   fetchFromGitHub,
-   nodePackages,
--  makeWrapper,
-+  makeBinaryWrapper,
-   nodejs,
-   pnpm_10,
-   python3,
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "gethomepage";
-     repo = "homepage";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-7fi7cW+DKjU9CeVEg863UGwCqTXxA1UrwlK2vrx1c5w=";
-   };
+diff --git a/nixos/modules/services/misc/homepage-dashboard.nix b/nixos/modules/services/misc/homepage-dashboard.nix
+index 193f70784087..7d8bf8ddfd37 100644
+--- a/nixos/modules/services/misc/homepage-dashboard.nix
++++ b/nixos/modules/services/misc/homepage-dashboard.nix
+@@ -227,11 +227,11 @@ in
+         Restart = "on-failure";
+       };
  
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
--    makeWrapper
-+    makeBinaryWrapper
-     nodejs
-     pnpm_10.configHook
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
++      # Related:
++      # * https://github.com/NixOS/nixpkgs/issues/346016 ("homepage-dashboard: cache dir is not cleared upon version upgrade")
++      # * https://github.com/gethomepage/homepage/discussions/4560 ("homepage NixOS package does not clear cache on upgrade leaving broken state")
++      # * https://github.com/vercel/next.js/discussions/58864 ("Feature Request: Allow configuration of cache dir")
+       preStart = ''
+-        # Related:
+-        # * https://github.com/NixOS/nixpkgs/issues/346016 ("homepage-dashboard: cache dir is not cleared upon version upgrade")
+-        # * https://github.com/gethomepage/homepage/discussions/4560 ("homepage NixOS package does not clear cache on upgrade leaving broken state")
+-        # * https://github.com/vercel/next.js/discussions/58864 ("Feature Request: Allow configuration of cache dir")
+         rm -rf "$NIXPKGS_HOMEPAGE_CACHE_DIR"/*
+       '';
+     };

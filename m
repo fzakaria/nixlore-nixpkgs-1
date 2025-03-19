@@ -1,43 +1,43 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] telegram-desktop: 5.12.0 -> 5.12.1
-Date: Wed, 19 Mar 2025 09:48:36 +0000
-Message-ID: <391237.patch.2ee9be5347fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] telegram-desktop: 5.12.1 -> 5.12.3
+Date: Wed, 19 Mar 2025 09:48:37 +0000
+Message-ID: <391237.patch.ac76f0dfc2f6@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/2ee9be5347fbd424d80fc26f02119ed78d5aa13d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/ac76f0dfc2f6ec628d94f3736d91fcb12c5919ac
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.12.0...v5.12.1
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.12.1...v5.12.3
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.12.1
-(cherry picked from commit 76b1b472f57c1315bde8405760535e26d46bbae2)
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.12.3
+(cherry picked from commit c722c2c454ea75943e327b0d67477c5abb97abb9)
 ---
  .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index e801d1c4ec91..cb7d0dc0878a 100644
+index cb7d0dc0878a..0fecbe861422 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
 @@ -46,14 +46,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "telegram-desktop-unwrapped";
--  version = "5.12.0";
-+  version = "5.12.1";
+-  version = "5.12.1";
++  version = "5.12.3";
  
    src = fetchFromGitHub {
      owner = "telegramdesktop";
      repo = "tdesktop";
      rev = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-WDa8pLNDi0vb23FtN95TfRcEK11irm2N+w0Zn1UX5Ao=";
-+    hash = "sha256-lqIRiV8mxsmhoty0sLp7xBKX4essL09ertFSd8rXBS4=";
+-    hash = "sha256-lqIRiV8mxsmhoty0sLp7xBKX4essL09ertFSd8rXBS4=";
++    hash = "sha256-foXIxFAE2a9AsHbqJKnqswW5EYSYu54DATKp//ixcVU=";
    };
  
    postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''

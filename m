@@ -1,15 +1,17 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_z3_4.13.4_=E2=86=92_4.14.1?=
-Date: Wed, 19 Mar 2025 10:18:51 +0000
-Message-ID: <390053.c2736052526@nixpkgs.nixlore.dev>
-In-Reply-To: <390053@nixpkgs.nixlore.dev>
-References: <390053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.18.5 -> 2.19.1
+Date: Wed, 19 Mar 2025 11:41:21 +0000
+Message-ID: <389974.r2698085399@nixpkgs.nixlore.dev>
+In-Reply-To: <389974@nixpkgs.nixlore.dev>
+References: <389974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390053#issuecomment-2736052526
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389974#pullrequestreview-2698085399
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @numinit and @FliegendeWurst! That's great!
+Approved.
+
+Reviewed-by: ghuntley <ghuntley@users.noreply.github.com>

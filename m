@@ -1,42 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] chirpstack-rest-api: 4.11.0 -> 4.12.0
-Date: Wed, 19 Mar 2025 18:13:47 +0000
-Message-ID: <391343.patch.4d55facfc7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] chirpstack-concentratord: 4.4.7 -> 4.4.8
+Date: Wed, 19 Mar 2025 18:13:48 +0000
+Message-ID: <391343.patch.d8f1010edb98@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/4d55facfc7cff9ace4ec5f57bbc60651dad33fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/d8f1010edb98c2fd56da447404ba0751d3a68102
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chirpstack-rest-api/package.nix | 6 +++---
+ pkgs/by-name/ch/chirpstack-concentratord/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chirpstack-rest-api/package.nix b/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-index 7abde58978fe..5f2591fbf0a1 100644
---- a/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-rest-api/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ch/chirpstack-concentratord/package.nix b/pkgs/by-name/ch/chirpstack-concentratord/package.nix
+index f01d68e48672..528c4af854f5 100644
+--- a/pkgs/by-name/ch/chirpstack-concentratord/package.nix
++++ b/pkgs/by-name/ch/chirpstack-concentratord/package.nix
+@@ -10,17 +10,17 @@
  }:
- buildGoModule rec {
-   pname = "chirpstack-rest-api";
--  version = "4.11.0";
-+  version = "4.12.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "chirpstack-concentratord";
+-  version = "4.4.7";
++  version = "4.4.8";
  
    src = fetchFromGitHub {
      owner = "chirpstack";
-     repo = "chirpstack-rest-api";
+     repo = "chirpstack-concentratord";
      rev = "v${version}";
--    hash = "sha256-yYuSciMsQudGqBPNqj28TZgCGtZb9j7mtEkBR8tbEm4=";
-+    hash = "sha256-0OeWrE+9YJTf72+1KTpySutjlY53QYqSdl8bwS2MY10=";
+-    hash = "sha256-RFjBeFGK0HzRPeCCU5Un3c3XSg8hmXo+7DWP6tfsDgw=";
++    hash = "sha256-koEzUTbeuTjeoHmZc6hP2cZM66d0toI9YExGRtDjNBQ=";
    };
  
--  vendorHash = "sha256-UZ1todyWnxRTnqEGc/2rM+JCZPWYG/WA+OnivpB6JGI=";
-+  vendorHash = "sha256-5fP2v5JTsBkJ1SLx94HWLKwf5Jb3desLen3VxwER9vE=";
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-phTYdiVxeC6eOBzz6RvgrSN56+RRcXUiktxNzy/qLY0=";
++  cargoHash = "sha256-JRcVigA5yDsW4otPMvi3udjasQWQNrWJQ6zd6XXyQIk=";
  
-   ldflags = [
-     "-s"
+   buildInputs = [
+     libloragw-2g4

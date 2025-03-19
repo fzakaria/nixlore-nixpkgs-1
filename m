@@ -1,19 +1,25 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/initrd: add extraFirmwarePaths option
-Date: Wed, 19 Mar 2025 05:58:50 +0000
-Message-ID: <391166.r2697005998@nixpkgs.nixlore.dev>
-In-Reply-To: <391166@nixpkgs.nixlore.dev>
-References: <391166@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 05:59:02 +0000
+Message-ID: <391166.rc2002478099@nixpkgs.nixlore.dev>
+In-Reply-To: <391166.patch.ea116654aaef@nixpkgs.nixlore.dev>
+References: <391166@nixpkgs.nixlore.dev> <391166.patch.ea116654aaef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391166#pullrequestreview-2697005998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391166#discussion_r2002478099
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -87,6 +87,15 @@ for module in $(< ~-/closure); do
+>      done || :
+>  done
+> 
+> +for path in $extraFirmwarePaths; do
+> +    mkdir -p $(dirname $out/lib/firmware/$path)
+> +    for name in "$path" "$path.xz" "$path.zst" ""; do
+> +        if cp -v --parents --no-preserve=mode lib/firmware/$name "$out" 2>/dev/null; then
 
-Otherwise, LGTM
-
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+What's the deal with combining `-v` with `2>/dev/null`?

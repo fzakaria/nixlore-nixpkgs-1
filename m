@@ -1,38 +1,33 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rp: init at 2.1.4
-Date: Wed, 19 Mar 2025 18:58:31 +0000
-Message-ID: <390159.rc2004062966@nixpkgs.nixlore.dev>
-In-Reply-To: <390159.patch.e9682d939c08@nixpkgs.nixlore.dev>
-References: <390159@nixpkgs.nixlore.dev> <390159.patch.e9682d939c08@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 19:00:46 +0000
+Message-ID: <390159.r2699750652@nixpkgs.nixlore.dev>
+In-Reply-To: <390159@nixpkgs.nixlore.dev>
+References: <390159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390159#discussion_r2004062966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390159#pullrequestreview-2699750652
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rp/rp/package.nix b/pkgs/by-name/rp/rp/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    hash = "sha256-lkyuV+yC3NTsdipyJkoxgh1N8/+15N15nQpjItUgyb0=";
-> +  };
-> +  sourceRoot = "${src.name}/src";
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp rp-${if stdenv.isDarwin then "osx" else "lin"} $out/bin/rp
-> +  '';
+Approved.
 
-This works, but I would have written it like this:
+It is somehow a convention to order the attributes as follows:
 
-```suggestion
-  installPhase = let
-    binname = if stdenv.isDarwin
-      then "rp-osx"
-      else "rp-lin";
-  in ''
-    mkdir -p $out/bin
-    cp ${binname} $out/bin/rp
-  '';
-```
+* pname
+* version
+* src
+* sourceRoot
+* *inputs
+* *Phase
+* meta
+
+But it doesn't really matter. I also annotated some stuff that I would have done differently, but doesn't really matter either.
+
+As you already waited 4 days for your first-time-contribution, I wouldn't wait for another iteration here and go ahead and merge this.
+
+Welcome to the community! :tada:
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

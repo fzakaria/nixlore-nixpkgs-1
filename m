@@ -1,78 +1,71 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] croaring: 2.0.3 -> 4.3.1
-Date: Wed, 19 Mar 2025 18:12:38 +0000
-Message-ID: <391343.patch.64951237af91@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] csvkit: 2.0.1 -> 2.1.0
+Date: Wed, 19 Mar 2025 18:12:39 +0000
+Message-ID: <391343.patch.3db039176ad3@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/64951237af914ada68a5fc6af77572f87dca1829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/3db039176ad32fcd86fc49abc329748159292929
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/RoaringBitmap/CRoaring/compare/v2.0.3...v4.3.1
+Changelog: https://github.com/wireservice/csvkit/blob/2.1.0/CHANGELOG.rst
 ---
- pkgs/by-name/cr/croaring/package.nix | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ pkgs/by-name/cs/csvkit/package.nix | 24 +++++++++---------------
+ 1 file changed, 9 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/cr/croaring/package.nix b/pkgs/by-name/cr/croaring/package.nix
-index 70d6a6884709..fb32c80736b6 100644
---- a/pkgs/by-name/cr/croaring/package.nix
-+++ b/pkgs/by-name/cr/croaring/package.nix
-@@ -3,17 +3,18 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  cmocka,
+diff --git a/pkgs/by-name/cs/csvkit/package.nix b/pkgs/by-name/cs/csvkit/package.nix
+index 2c852ab32d85..1c69c0be9d9e 100644
+--- a/pkgs/by-name/cs/csvkit/package.nix
++++ b/pkgs/by-name/cs/csvkit/package.nix
+@@ -1,24 +1,22 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchPypi,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "croaring";
--  version = "2.0.3";
-+  version = "4.3.1";
+-let
++python3Packages.buildPythonApplication rec {
+   pname = "csvkit";
+-  version = "2.0.1";
+-  pythonEnv = python3;
+-in
+-pythonEnv.pkgs.buildPythonApplication {
+-  inherit pname version;
++  version = "2.1.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "RoaringBitmap";
-     repo = "CRoaring";
--    rev = "v${version}";
--    hash = "sha256-WaFyJ/6zstJ05e3vfrwhaZKQsjRAEvVTs688Hw0fr94=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-c4o8AMCtDGLChXxJKJyxkWhuYu7axqLb2ce8IOGk920=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-qpRgJm1XE/8xKkFO0+3Ybgw6MdqbLidYy+VkP+EUbdE=";
++    hash = "sha256-uR6PWkhYiMPFFbFcwlJc5L5c/NT0dm6tgxE+eHtf1TY=";
    };
  
-   # roaring.pc.in cannot handle absolute CMAKE_INSTALL_*DIRs, nor
-@@ -23,6 +24,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  buildInputs = [ cmocka ];
+-  propagatedBuildInputs = with pythonEnv.pkgs; [
++  build-system = with python3Packages; [ setuptools ];
 +
-   doCheck = true;
++  dependencies = with python3Packages; [
+     agate
+     agate-excel
+     agate-dbf
+@@ -26,13 +24,9 @@ pythonEnv.pkgs.buildPythonApplication {
+     setuptools # csvsql imports pkg_resources
+   ];
  
-   preConfigure = ''
-@@ -37,14 +40,16 @@ stdenv.mkDerivation rec {
-     } dependencies/.cache/cmocka
-   '';
+-  nativeCheckInputs = with pythonEnv.pkgs; [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
  
--  meta = with lib; {
-+  cmakeFlags = [ (lib.cmakeBool "ROARING_USE_CPM" false) ];
-+
-+  meta = {
-     description = "Compressed bitset library for C and C++";
--    homepage = "https://roaringbitmap.org/";
--    license = with licenses; [
-+    homepage = "https://roaringbitmap.org";
-+    license = with lib.licenses; [
-       asl20
-       mit
-     ];
--    maintainers = [ maintainers.orivej ];
--    platforms = platforms.all;
-+    maintainers = [ lib.maintainers.orivej ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+-  pythonImportsCheck = [
+-    "csvkit"
+-  ];
++  pythonImportsCheck = [ "csvkit" ];
+ 
+   disabledTests = [
+     # Tries to compare CLI output - and fails!

@@ -1,17 +1,24 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix modrinth-app for non-GTK
-Date: Wed, 19 Mar 2025 09:58:39 +0000
-Message-ID: <382436.c2735997532@nixpkgs.nixlore.dev>
-In-Reply-To: <382436@nixpkgs.nixlore.dev>
-References: <382436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netboxPlugins.netbox-branching: init at 1.2.1
+Date: Wed, 19 Mar 2025 15:05:07 +0000
+Message-ID: <382309.rc2003574647@nixpkgs.nixlore.dev>
+In-Reply-To: <382309@nixpkgs.nixlore.dev>
+References: <382309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382436#issuecomment-2735997532
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382309#discussion_r2003574647
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you see if the following diff fixes your issues instead?
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -1081,6 +1081,11 @@ lib.mapAttrs mkLicense ({
+>      fullName = "PHP License v3.01";
+>    };
+>  
+> +  polyFormShield = {
+> +    fullName = "PolyForm Shield License 1.0.0";
+> +    free = false;
 
-Sorry for late response. No, unfortunately, this diff doesn't seem to work.
+No URL?

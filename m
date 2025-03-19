@@ -1,19 +1,35 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] playonlinux: add python dependency pyasyncore
-Date: Wed, 19 Mar 2025 00:12:36 +0000
-Message-ID: <390797.r2696556779@nixpkgs.nixlore.dev>
-In-Reply-To: <390797@nixpkgs.nixlore.dev>
-References: <390797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.manim: fix build
+Date: Wed, 19 Mar 2025 01:29:51 +0000
+Message-ID: <391025.c2735089550@nixpkgs.nixlore.dev>
+In-Reply-To: <391025@nixpkgs.nixlore.dev>
+References: <391025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390797#pullrequestreview-2696556779
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391025#issuecomment-2735089550
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
+Command: `nixpkgs-review pr 391025`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python313Packages.manim
+- python313Packages.manim-slides
+- python313Packages.manim-slides.dist
+- python313Packages.manim.dist

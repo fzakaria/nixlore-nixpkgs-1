@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.7.1 -> 0.10.0
-Date: Wed, 19 Mar 2025 13:37:45 +0000
-Message-ID: <389900.merged.1742391465@nixpkgs.nixlore.dev>
-In-Reply-To: <389900@nixpkgs.nixlore.dev>
-References: <389900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: switch to using static user for automated registration of appservice
+Date: Wed, 19 Mar 2025 14:38:52 +0000
+Message-ID: <389679.c2736886591@nixpkgs.nixlore.dev>
+In-Reply-To: <389679@nixpkgs.nixlore.dev>
+References: <389679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389900
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389679#issuecomment-2736886591
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0fdba4084f26057cf314ee533535d3f735c9836.
+As neither @Stunkymonkey nor @pacien replied, I am gonna merge this now.

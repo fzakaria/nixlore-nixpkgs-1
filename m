@@ -1,33 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] linux_6_13: 6.13.6 -> 6.13.7
-Date: Wed, 19 Mar 2025 09:48:24 +0000
-Message-ID: <391237.patch.334e079f528d@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] linux_6_12: 6.12.18 -> 6.12.19
+Date: Wed, 19 Mar 2025 09:48:25 +0000
+Message-ID: <391237.patch.b0819d422bd5@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/334e079f528d985bb2428238e85392caaec7195f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/b0819d422bd52e1fcd4999db4143bddf246affb2
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d25e9055766bc30f2178f898054266475acf5e1)
+(cherry picked from commit ed88f61013b4144bf11309f62498159406d5beab)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index f86b68220ea4..864dbe02bfd9 100644
+index 864dbe02bfd9..90537396c1be 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -32,7 +32,7 @@
-         "hash": "sha256:0kclzrvq0k18i7iqrsjn0p9xdnhih6rks80j05qmg7lxysjh5fdy"
+@@ -28,8 +28,8 @@
+         "hash": "sha256:1z2913y38clnlmhvwj49h7p4pic24s4d8np7nmd4lk7m2xz8w532"
+     },
+     "6.12": {
+-        "version": "6.12.18",
+-        "hash": "sha256:0kclzrvq0k18i7iqrsjn0p9xdnhih6rks80j05qmg7lxysjh5fdy"
++        "version": "6.12.19",
++        "hash": "sha256:0cb5ri6xsd9fyf0s48xrrsbhqzbgjd0iddnid6qk8i60prbz0fyp"
      },
      "6.13": {
--        "version": "6.13.6",
--        "hash": "sha256:16fimhw0j29jj0fipb2x7r0a9f2ik4hqhmqxzlh8yh1x875m606y"
-+        "version": "6.13.7",
-+        "hash": "sha256:07c08x68fgcsgriss5z8w427h69y52s887vas91jzb5p70hbcf9s"
-     }
- }
+         "version": "6.13.7",

@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
-Date: Wed, 19 Mar 2025 17:40:49 +0000
-Message-ID: <385706.rc2003908829@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 17:46:56 +0000
+Message-ID: <385706.rc2003919400@nixpkgs.nixlore.dev>
 In-Reply-To: <385706.rc1988894493@nixpkgs.nixlore.dev>
 References: <385706@nixpkgs.nixlore.dev> <385706.rc1988894493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r2003908829
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r2003919400
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  NIX_CFLAGS_COMPILE = lib.optionalString isFullBuild "-Wno-unused-command-line-argument";
 
-I'm not sure, I didn't want to introduce any additional rebuilds with this PR.
+Avoiding one-off rebuilds shouldn't be nearly as big of a priority as keeping our code maintainable forever. Hacks for the former come at the expense of the latter.

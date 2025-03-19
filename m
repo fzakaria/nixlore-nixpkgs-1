@@ -1,29 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] penpot-desktop: 0.10.0 -> 0.11.0
-Date: Wed, 19 Mar 2025 10:44:54 +0000
-Message-ID: <388752.rc2003014274@nixpkgs.nixlore.dev>
-In-Reply-To: <388752.patch.1bd48d775944@nixpkgs.nixlore.dev>
-References: <388752@nixpkgs.nixlore.dev> <388752.patch.1bd48d775944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.latest: 2.25 -> 2.26
+Date: Wed, 19 Mar 2025 13:22:36 +0000
+Message-ID: <388965.rc2003317676@nixpkgs.nixlore.dev>
+In-Reply-To: <388965.rc1989167399@nixpkgs.nixlore.dev>
+References: <388965@nixpkgs.nixlore.dev> <388965.rc1989167399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388752#discussion_r2003014274
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965#discussion_r2003317676
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/penpot-desktop/package.nix b/pkgs/by-name/pe/penpot-desktop/package.nix
-> @@ -105,7 +98,7 @@ buildNpmPackage rec {
->    meta = {
->      changelog = "https://github.com/author-more/penpot-desktop/releases/tag/v${version}";
->      inherit description;
-> -    homepage = "https://github.com/author-more/penpot.desktop";
-> +    homepage = "https://github.com/author-more/penpot-desktop";
->      license = lib.licenses.agpl3Only;
->      maintainers = with lib.maintainers; [ ntbbloodbath ];
->      platforms = electron.meta.platforms;
+> diff --git a/pkgs/by-name/ni/nil/package.nix b/pkgs/by-name/ni/nil/package.nix
+> @@ -20,9 +20,7 @@ rustPlatform.buildRustPackage rec {
+>    useFetchCargoVendor = true;
+>    cargoHash = "sha256-7TR/xTc66WpPszJDrpisVvHXl2+FGrUOskZAkGyY04Q=";
+>  
+> -  nativeBuildInputs = [
+> -    (lib.getBin nixVersions.latest)
 
-```suggestion
-    platforms = electron.meta.platforms;
-    badPlatforms = lib.platforms.darwin;
-```
+> @oxalica please confirm we no longer need this with nix 2.24.
+
+Sorry for the late response. As mentioned by @roberth, yes this is a build-time dependency to populate the builtin function list. As long as it builds, it's good.

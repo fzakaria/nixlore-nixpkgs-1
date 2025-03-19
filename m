@@ -1,36 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 271.250227.0 -> 274.250312.0
-Date: Wed, 19 Mar 2025 10:20:03 +0000
-Message-ID: <391245.patch.9ac3ef08ce3a@nixpkgs.nixlore.dev>
-In-Reply-To: <391245@nixpkgs.nixlore.dev>
-References: <391245@nixpkgs.nixlore.dev>
+Subject: Module Update nixos/zerotierone
+Date: Wed, 19 Mar 2025 10:22:06 +0000
+Message-ID: <391246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391245/commits/9ac3ef08ce3aaaf3ba704609e32b64ade5f6c3be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391246
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The existing module for zerotier one doe not provide granular settings per interface like in https://docs.zerotier.com/config/#configuration-files
+```
+allowManaged=1
+allowGlobal=0
+allowDefault=0
+allowDNS=0
+```
+It thus requires one to run
+```
+zerotier-cli set <network ID> <setting>
+```
+manually per interface.
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index fc04ad442124..2e5179dea11e 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "271.250227.0";
-+  version = "274.250312.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-03RNIGY9gTuvHurVX1UiZEZwnBoxrL4GfsEMdoN/irM=";
-+    hash = "sha256-30+ZKqbIEUvmWhQ3ZrDZkZMBUc7lKkv02Vbraq9vPrU=";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+Inspecting the module provided by nixos I found it is not suitable for immediate extension since
+```
+options.services.zerotierone.joinNetworks
+```
+is a list of string network identifiers.
+
+In order to be concise on network configuration it should rather be a set where attr name is network id and content is network configuration
+
+Here is an example type for the module
+```nix
+networkConfigItemType = with types; attrsOf (submodule {
+    options = {
+      allowManaged = mkOption {
+        type = enum [ "0" "1" ];
+        default = "1";
+        example = "1";
+        description = "Allow managed configuration for this network.";
+      };
+      allowGlobal = mkOption {
+        type = enum [ "0" "1" ];
+        default = "0";
+        example = "1";
+        description = "Allow global configuration for this network.";
+      };
+      allowDefault = mkOption {
+        type = enum [ "0" "1" ];
+        default = "0";
+        example = "1";
+        description = "Allow default configuration for this network.";
+      };
+      allowDNS = mkOption {
+        type = enum [ "0" "1" ];
+        default = "0";
+        example = "1";
+        description = "Allow DNS configuration for this network.";
+      };
+    };
+  });
+  networkConfigType = with types; attrsOf networkConfigItemType;
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/391246

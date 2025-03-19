@@ -1,38 +1,42 @@
-From: "pagusupu" <pagusupu@users.noreply.github.com>
+From: "TYTheBeast" <TYTheBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_marble-shell-theme_46.2.3_=E2=86=92_47.0.1?=
-Date: Wed, 19 Mar 2025 07:43:51 +0000
-Message-ID: <391212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_windsurf_1.4.6_=E2=86=92_1.5.6?=
+Date: Wed, 19 Mar 2025 07:44:03 +0000
+Message-ID: <391213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391212
-X-GitHub-Login: pagusupu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391213
+X-GitHub-Login: TYTheBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-unstable
+- Stable (24.11)
 
 ### Package name
 
-marble-shell-theme
+windsurf
 
 ### Upstream version
 
-47.0.1
+1.5.6
 
 ### Nixpkgs version
 
-46.2.3
+1.4.6
 
 ### Changelog
 
-https://github.com/imarkoff/Marble-shell-theme/releases/tag/47.0
+https://codeium.com/changelog
 
 ### Notify maintainers
 
+@xiaoxiangmoe 
 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
 
 ### I assert that this issue is relevant for Nixpkgs
@@ -49,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/391212
+GitHub: https://github.com/NixOS/nixpkgs/issues/391213

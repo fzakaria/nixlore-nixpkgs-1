@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pagusupu" <pagusupu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-nuke: 3.48.2 -> 3.51.0
-Date: Wed, 19 Mar 2025 07:37:52 +0000
-Message-ID: <391211.patch.cb3c84acd1d1@nixpkgs.nixlore.dev>
-In-Reply-To: <391211@nixpkgs.nixlore.dev>
-References: <391211@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_marble-shell-theme_46.2.3_=E2=86=92_47.0.1?=
+Date: Wed, 19 Mar 2025 07:43:51 +0000
+Message-ID: <391212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391211/commits/cb3c84acd1d1b96aab5d5df3d428f89e4351d636
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391212
+X-GitHub-Login: pagusupu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-nuke/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/aw/aws-nuke/package.nix b/pkgs/by-name/aw/aws-nuke/package.nix
-index dceb18dd4f01..edf5b8a57eba 100644
---- a/pkgs/by-name/aw/aws-nuke/package.nix
-+++ b/pkgs/by-name/aw/aws-nuke/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "aws-nuke";
--  version = "3.48.2";
-+  version = "3.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "ekristen";
-     repo = "aws-nuke";
-     tag = "v${version}";
--    hash = "sha256-1uNZy4XN2hscsvPGWO/dDRToX94lo9HZpU4AKsZ4ATU=";
-+    hash = "sha256-ITYHcmOK+vPezxdMNsFwdxUXDHXljVUOyrdR7eXJYeE=";
-   };
- 
--  vendorHash = "sha256-YLk560F2YBwWsWFhQ8KsUuW/kIAlWBkihynREppQ+40=";
-+  vendorHash = "sha256-DK7nR5P/Y/aSpG+AORYHmVypeVNfRqWE7X8J40lVyjY=";
- 
-   overrideModAttrs = _: {
-     preBuild = ''
+unstable
+
+### Package name
+
+marble-shell-theme
+
+### Upstream version
+
+47.0.1
+
+### Nixpkgs version
+
+46.2.3
+
+### Changelog
+
+https://github.com/imarkoff/Marble-shell-theme/releases/tag/47.0
+
+### Notify maintainers
+
+
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/391212

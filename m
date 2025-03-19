@@ -1,53 +1,115 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] element-desktop: 1.11.91 -> 1.11.95
-Date: Wed, 19 Mar 2025 09:48:19 +0000
-Message-ID: <391237.patch.6d29c0d59833@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] [Backport release-24.11] exegol: 4.3.9 -> 4.3.10 (#389424)
+Date: Wed, 19 Mar 2025 09:48:20 +0000
+Message-ID: <391237.patch.80b53fdb4f88@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/6d29c0d59833d3381eb79bedf29fab3e9463fa55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/80b53fdb4f883238807ced86db41be809d60f3b5
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: see element web
-Full Changelog: https://github.com/element-hq/element-desktop/compare/v1.11.91...v1.11.95
+* 4.3.9 -> 4.3.10
 
-(cherry picked from commit d7e20d87d93e9b3b9dc9f127713fd113c3fc1c9f)
+(cherry picked from commit c1936ac744ff916ce4f27079cd23a1d7ca0e6f57)
+
+* exegol: 4.3.9 -> 4.3.10
+
+(cherry picked from commit b4480a2f752373a902cfac615ca9adb4d8e243a2)
+
+* exegol: 4.3.9 -> 4.3.10
+
+Co-authored-by: Sarah Clark <seclark@nextquestion.net>
+(cherry picked from commit 1d1e26669a96f40164b5466ba81dd11caafb34b0)
+
+* exegol: 4.3.9 -> 4.3.10
+
+adding the tzlocal for darwin arch
+
+(cherry picked from commit 4cacc74b83fd08a3c84c6567218905ca0b3c6e51)
+
+* exegol: 4.3.9 -> 4.3.10
+
+(cherry picked from commit db302ff3cfc7333116baf4167c9a2d8746ccff6e)
+
+---------
+
+Co-authored-by: 0xthefr34k <tayayassine6@live.fr>
+Co-authored-by: 0xTheFr34k <57847472+0xTheFr34k@users.noreply.github.com>
 ---
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
- pkgs/by-name/el/element-desktop/package.nix             | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ex/exegol/package.nix | 36 ++++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index ecdec1f89c8c..9429044d7fdb 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
+index 5a1b997d84ea..66dd61875dc9 100644
+--- a/pkgs/by-name/ex/exegol/package.nix
++++ b/pkgs/by-name/ex/exegol/package.nix
+@@ -1,19 +1,27 @@
  {
--  "version" = "1.11.91";
-+  "version" = "1.11.95";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-nHA/j9V+vZUgY+eCCp/iO458GrXSkla+ruJbJjh9NJw=";
--    "desktopYarnHash" = "09k4kislf1zimbyn6m68bh2s3kpn2cs9h04wqli3j3qgkplcvxdv";
-+    "desktopSrcHash" = "sha256-0OCL1m+/FOdmp7npavnAygpuEryBypie+yR1eQK1eLM=";
-+    "desktopYarnHash" = "sha256-h5ZjpInF/qh/Cm46uzi1tTEUIbmHC/muV6X/FxGyFms=";
-   };
- }
-diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-index bfb65b7021ac..10720891465a 100644
---- a/pkgs/by-name/el/element-desktop/package.nix
-+++ b/pkgs/by-name/el/element-desktop/package.nix
-@@ -81,8 +81,8 @@ stdenv.mkDerivation (
-       yarn --offline run i18n
-       yarn --offline run build:res
+   fetchPypi,
+   lib,
+-  python3,
++  python3Packages,
+   xorg,
+ }:
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "exegol";
+-  version = "4.3.9";
+-  format = "setuptools";
++  version = "4.3.10";
++  pyproject = true;
  
--      rm -rf node_modules/matrix-seshat node_modules/keytar
--      ${lib.optionalString useKeytar "ln -s ${keytar} node_modules/keytar"}
-+      rm -rf node_modules/matrix-seshat node_modules/keytar-forked
-+      ${lib.optionalString useKeytar "ln -s ${keytar} node_modules/keytar-forked"}
-       ln -s $seshat node_modules/matrix-seshat
+-  # Project has no unit tests
+-  doCheck = false;
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-BtOW7EBbFil7yyhL6uayTUUkDldI8+xxolfQZtX+00c=";
++  };
++
++  build-system = with python3Packages; [ pdm-backend ];
++
++  pythonRelaxDeps = [
++    "rich"
++  ];
  
-       runHook postBuild
+-  propagatedBuildInputs =
+-    with python3.pkgs;
++  dependencies =
++    with python3Packages;
+     [
+       pyyaml
+       gitpython
+@@ -21,13 +29,13 @@ python3.pkgs.buildPythonApplication rec {
+       requests
+       rich
+       argcomplete
++      tzlocal
+     ]
+     ++ [ xorg.xhost ];
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-CoPQMEk8eagYU/TfaPAM6ItfSCZbrvzUww8H9ND8VUk=";
+-  };
++  doCheck = true;
++
++  pythonImportsCheck = [ "exegol" ];
+ 
+   meta = with lib; {
+     description = "Fully featured and community-driven hacking environment";
+@@ -41,9 +49,9 @@ python3.pkgs.buildPythonApplication rec {
+     '';
+     homepage = "https://github.com/ThePorgs/Exegol";
+     changelog = "https://github.com/ThePorgs/Exegol/releases/tag/${version}";
+-    license = licenses.gpl3Only;
++    license = lib.licenses.gpl3Only;
+     mainProgram = "exegol";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       _0b11stan
+       charB66
+     ];

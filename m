@@ -1,38 +1,72 @@
 From: "gauravghodinde" <gauravghodinde@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] maintainers: add gauravghodinde
-Date: Wed, 19 Mar 2025 18:13:04 +0000
-Message-ID: <391343.patch.a909481f129b@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] rexi: init at 1.2.0
+Date: Wed, 19 Mar 2025 18:13:05 +0000
+Message-ID: <391343.patch.7c11907fdfdd@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/a909481f129b11ccd5009d3e546191536dfa7694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/7c11907fdfdd36bf55c80ba374cd595ab8118c83
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/by-name/re/rexi/package.nix
-
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/re/rexi/package.nix | 47 ++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/re/rexi/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4c310977e192..dab9e32029df 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8646,6 +8646,12 @@
-     githubId = 4065244;
-     name = "Gary Guo";
-   };
-+  gauravghodinde = {
-+    email = "gauravghodinde@gmail.com";
-+    github = "gauravghodinde";
-+    githubId = 65962770;
-+    name = "Gaurav Ghodinde";
+diff --git a/pkgs/by-name/re/rexi/package.nix b/pkgs/by-name/re/rexi/package.nix
+new file mode 100644
+index 000000000000..cee0aaf7a501
+--- /dev/null
++++ b/pkgs/by-name/re/rexi/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "rexi";
++  version = "1.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "royreznik";
++    repo = "rexi";
++    tag = "v${version}";
++    hash = "sha256-tag2/QTM6tDCU3qr4e1GqRYAZgpvEgtA+FtR4P7WdiU=";
 +  };
-   gavin = {
-     email = "gavin.rogers@holo.host";
-     github = "gavinrogers";
++
++  build-system = with python3Packages; [
++    poetry-core
++  ];
++
++  dependencies = with python3Packages; [
++    colorama
++    typer
++    textual
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytest
++    pytest-asyncio
++    pytest-cov
++  ];
++
++  pythonRelaxDeps = [
++    "textual"
++    "typer"
++  ];
++
++  meta = {
++    description = "User-friendly terminal UI to interactively work with regular expressions";
++    homepage = "https://github.com/royreznik/rexi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gauravghodinde ];
++    mainProgram = "rexi";
++  };
++}

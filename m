@@ -1,64 +1,69 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] linuxsampler: refactor
-Date: Wed, 19 Mar 2025 18:13:27 +0000
-Message-ID: <391343.patch.9dcd046457bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] gitify: 6.1.0 -> 6.3.0
+Date: Wed, 19 Mar 2025 18:13:28 +0000
+Message-ID: <391343.patch.48bc751422b0@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/9dcd046457bb449bbedc228a23e2e1896ff9dc2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/48bc751422b0ce2738490ef2aab17c4a358ae055
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linuxsampler/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Diff: https://github.com/gitify-app/gitify/compare/refs/tags/v6.1.0...refs/tags/v6.3.0
 
-diff --git a/pkgs/by-name/li/linuxsampler/package.nix b/pkgs/by-name/li/linuxsampler/package.nix
-index 6a7fbf180120..d0c093b9178a 100644
---- a/pkgs/by-name/li/linuxsampler/package.nix
-+++ b/pkgs/by-name/li/linuxsampler/package.nix
-@@ -16,15 +16,17 @@
-   lv2,
- }:
+Changelog: https://github.com/gitify-app/gitify/releases/tag/v6.3.0
+---
+ pkgs/by-name/gi/gitify/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
+index 815a1d598669..eef5daa14baf 100644
+--- a/pkgs/by-name/gi/gitify/package.nix
++++ b/pkgs/by-name/gi/gitify/package.nix
+@@ -14,13 +14,13 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "linuxsampler";
-   version = "2.3.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gitify";
+-  version = "6.1.0";
++  version = "6.3.0";
  
-   src = fetchurl {
--    url = "https://download.linuxsampler.org/packages/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-T7quk5N5JBiPqIziQd0vaCr8tLDbwS6otz6egY01OTE=";
-+    url = "https://download.linuxsampler.org/packages/linuxsampler-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-T7quk5N5JBiPqIziQd0vaCr8tLDbwS6otz6egY01OTE=";
+   src = fetchFromGitHub {
+     owner = "gitify-app";
+     repo = "gitify";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3vpt8irwDYdWqX4Vt7WdmQfePqIRkv07LootFLaQGZI=";
++    hash = "sha256-pzyTL0wloTBht7w8MZQoe7jUlOTFTGcq+u0now+Wrxs=";
    };
  
-+  env.HAVE_UNIX98 = "1";
-+
-   preConfigure = ''
-     make -f Makefile.svn
+   nativeBuildInputs = [
+@@ -33,15 +33,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-HW8v5DhbWXmMU2vD2NutbY7eMVzeW1FzYXOs3NRsUw0=";
++    hash = "sha256-mV0MgJRP5rN+RRTtKlYi29Yq8+8DMO5bMFXRmPcWx6o=";
+   };
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+ 
+   postPatch = ''
+-    substituteInPlace package.json \
+-      --replace-fail '"Emmanouil Konstantinidis (3YP8SXP3BF)"' null \
+-      --replace-fail '"scripts/notarize.js"' null
++    substituteInPlace config/electron-builder.js \
++      --replace-fail "'Adam Setch (5KD23H9729)'" "null" \
++      --replace-fail "'scripts/afterSign.js'" "null"
    '';
-@@ -49,7 +51,7 @@ stdenv.mkDerivation rec {
  
-   enableParallelBuilding = true;
+   buildPhase = ''
+@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  meta = with lib; {
-+  meta = {
-     homepage = "http://www.linuxsampler.org";
-     description = "Sampler backend";
-     longDescription = ''
-@@ -63,8 +65,8 @@ stdenv.mkDerivation rec {
-       have questions on the subject, that are not yet covered by the
-       FAQ, please contact us.
-     '';
--    license = licenses.unfree;
-+    license = lib.licenses.unfree;
-     maintainers = [ ];
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+     pnpm build
+     pnpm exec electron-builder \
++        --config config/electron-builder.js \
+         --dir \
+         -c.electronDist=electron-dist \
+         -c.electronVersion="${electron.version}" \

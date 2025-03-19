@@ -1,15 +1,25 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Radeox" <Radeox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: conditionally leave out some upstream units
-Date: Wed, 19 Mar 2025 15:59:08 +0000
-Message-ID: <374214.c2737192123@nixpkgs.nixlore.dev>
-In-Reply-To: <374214@nixpkgs.nixlore.dev>
-References: <374214@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: appimagekit
+Date: Wed, 19 Mar 2025 17:14:03 +0000
+Message-ID: <374538.c2737445946@nixpkgs.nixlore.dev>
+In-Reply-To: <374538@nixpkgs.nixlore.dev>
+References: <374538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374214#issuecomment-2737192123
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374538#issuecomment-2737445946
+X-GitHub-Login: Radeox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco applied your suggestions! Added changes to the systemd packge, though they all exist in passthru, so we shouldn't incur the cost of a rebuild.
+Same issue here, unstable can't build but 24.11 builds correctly.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.7, NixOS, 25.05 (Warbler), 25.05.20250318.b6eaf97`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/vxji3rfnchgl7c7iihisnfpf3kdx9vvi-source`
+```

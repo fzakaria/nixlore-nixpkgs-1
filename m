@@ -1,49 +1,26 @@
-From: "Hoang Nguyen" <folliekazetani@protonmail.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepassxc: symlink CLI programs to bin output on Darwin
-Date: Wed, 19 Mar 2025 18:07:11 +0000
-Message-ID: <391340.patch.586a0dbd76da@nixpkgs.nixlore.dev>
-In-Reply-To: <391340@nixpkgs.nixlore.dev>
-References: <391340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.8 -> 2.0.9
+Date: Wed, 19 Mar 2025 18:07:16 +0000
+Message-ID: <391337.c2737583777@nixpkgs.nixlore.dev>
+In-Reply-To: <391337@nixpkgs.nixlore.dev>
+References: <391337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391340/commits/586a0dbd76daf77646d4638ae04fc25c437c7f99
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391337#issuecomment-2737583777
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/359061.
----
- pkgs/applications/misc/keepassxc/default.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
-index 4e0a53397944..42d69a6f863c 100644
---- a/pkgs/applications/misc/keepassxc/default.nix
-+++ b/pkgs/applications/misc/keepassxc/default.nix
-@@ -110,11 +110,20 @@ stdenv.mkDerivation rec {
-       wrapQtApp "$out/Applications/KeePassXC.app/Contents/MacOS/KeePassXC"
-     '';
- 
--  # See https://github.com/keepassxreboot/keepassxc/blob/cd7a53abbbb81e468efb33eb56eefc12739969b8/src/browser/NativeMessageInstaller.cpp#L317
--  postInstall = lib.optionalString withKeePassBrowser ''
--    mkdir -p "$out/lib/mozilla/native-messaging-hosts"
--    substituteAll "${./firefox-native-messaging-host.json}" "$out/lib/mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json"
--  '';
-+  postInstall = lib.concatLines [
-+    (lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir -p "$out/bin"
-+      for program in keepassxc-cli keepassxc-proxy; do
-+        ln -s "$out/Applications/KeePassXC.app/Contents/MacOS/$program" "$out/bin/$program"
-+      done
-+    '')
-+
-+    # See https://github.com/keepassxreboot/keepassxc/blob/cd7a53abbbb81e468efb33eb56eefc12739969b8/src/browser/NativeMessageInstaller.cpp#L317
-+    (lib.optionalString withKeePassBrowser ''
-+      mkdir -p "$out/lib/mozilla/native-messaging-hosts"
-+      substituteAll "${./firefox-native-messaging-host.json}" "$out/lib/mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json"
-+    '')
-+  ];
- 
-   buildInputs =
-     [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391337`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bloop

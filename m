@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-manager: 0-unstable-2025-03-08 -> 0-unstable-2025-03-18
-Date: Wed, 19 Mar 2025 17:44:37 +0000
-Message-ID: <391336.patch.1d76ce1a5018@nixpkgs.nixlore.dev>
-In-Reply-To: <391336@nixpkgs.nixlore.dev>
-References: <391336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.6 -> 1.4.0
+Date: Wed, 19 Mar 2025 17:48:17 +0000
+Message-ID: <391099.c2737536256@nixpkgs.nixlore.dev>
+In-Reply-To: <391099@nixpkgs.nixlore.dev>
+References: <391099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391336/commits/1d76ce1a5018e67fc76a3746a7ed054e6711ef95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391099#issuecomment-2737536256
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/home-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> LGTM considering existing functions still work.
+> 
+> Should we add something to the existing expression (in this PR or future ones) to support new features?
+> 
+> ```
+> $ nix run github:NixOS/nixpkgs/refs/pull/391099/head#apptainer -- exec "$(nix build --no-link --print-out-paths -L github:NixOS/nixpkgs/refs/pull/391099/head#apptainer.tests.image-hello-cowsay)" hello
+> INFO:    gocryptfs not found, will not be able to use gocryptfs
+> WARNING: passwd file doesn't exist in container, not updating
+> WARNING: group file doesn't exist in container, not updating
+> Hello, world!
+> ```
 
-diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index d725a2d0d656..21ffcc21d962 100644
---- a/pkgs/by-name/ho/home-manager/package.nix
-+++ b/pkgs/by-name/ho/home-manager/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "0-unstable-2025-03-08";
-+  version = "0-unstable-2025-03-18";
- 
-   src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "26f6b862645ff281f3bada5d406e8c20de8d837c";
--    hash = "sha256-iqRxCsRxE/Q/3W1RHxQMthPKEda0hhY65uxEpE5TNk4=";
-+    rev = "22a36aa709de7dd42b562a433b9cefecf104a6ee";
-+    hash = "sha256-Tumt3tcMXJniSh7tw2gW+WAnVLeB3WWm+E+yYFnLBXo=";
-   };
- 
-   nativeBuildInputs = [
+What features are you thinking about?

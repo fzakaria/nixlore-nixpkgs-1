@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langchain*: fix automatic updates
-Date: Wed, 19 Mar 2025 01:34:04 +0000
-Message-ID: <390196.c2735096499@nixpkgs.nixlore.dev>
-In-Reply-To: <390196@nixpkgs.nixlore.dev>
-References: <390196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maple-mono: 6.4 -> 7.0
+Date: Wed, 19 Mar 2025 06:38:21 +0000
+Message-ID: <390400.c2735493648@nixpkgs.nixlore.dev>
+In-Reply-To: <390400@nixpkgs.nixlore.dev>
+References: <390400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196#issuecomment-2735096499
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390400#issuecomment-2735493648
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,83 +16,54 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 390196`
+Command: `nixpkgs-review pr 390400`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 44 packages built:
 
-- khoj
-- khoj.dist
-
-  :white_check_mark: 68 packages built:
-
-- mlflow-server
-- mlflow-server.dist
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python312Packages.databricks-sdk
-- python312Packages.databricks-sdk.dist
-- python312Packages.langchain
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-groq
-- python312Packages.langchain-groq.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-tests
-- python312Packages.langchain-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.langchain
-- python313Packages.langchain-aws
-- python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-ollama
-- python313Packages.langchain-ollama.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-tests
-- python313Packages.langchain-tests.dist
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-text-splitters.dist
-- python313Packages.langchain.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
+- maple-mono.CN
+- maple-mono.CN-unhinted
+- maple-mono.NF
+- maple-mono.NF-CN
+- maple-mono.NF-CN-unhinted
+- maple-mono.NF-unhinted
+- maple-mono.NL-CN
+- maple-mono.NL-CN-unhinted
+- maple-mono.NL-NF
+- maple-mono.NL-NF-CN
+- maple-mono.NL-NF-CN-unhinted
+- maple-mono.NL-NF-unhinted
+- maple-mono.NL-OTF
+- maple-mono.NL-TTF
+- maple-mono.NL-TTF-AutoHint
+- maple-mono.NL-Variable
+- maple-mono.NL-Woff2
+- maple-mono.Normal-CN
+- maple-mono.Normal-CN-unhinted
+- maple-mono.Normal-NF
+- maple-mono.Normal-NF-CN
+- maple-mono.Normal-NF-CN-unhinted
+- maple-mono.Normal-NF-unhinted
+- maple-mono.Normal-OTF
+- maple-mono.Normal-TTF
+- maple-mono.Normal-TTF-AutoHint
+- maple-mono.Normal-Variable
+- maple-mono.Normal-Woff2
+- maple-mono.NormalNL-CN
+- maple-mono.NormalNL-CN-unhinted
+- maple-mono.NormalNL-NF
+- maple-mono.NormalNL-NF-CN
+- maple-mono.NormalNL-NF-CN-unhinted
+- maple-mono.NormalNL-NF-unhinted
+- maple-mono.NormalNL-OTF
+- maple-mono.NormalNL-TTF
+- maple-mono.NormalNL-TTF-AutoHint
+- maple-mono.NormalNL-Variable
+- maple-mono.NormalNL-Woff2
+- maple-mono.opentype
+- maple-mono.truetype
+- maple-mono.truetype-autohint
+- maple-mono.variable
+- maple-mono.woff2

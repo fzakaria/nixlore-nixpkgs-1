@@ -1,49 +1,99 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "osbm" <osmanfbayram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.datasets: 3.2.0 -> 3.4.1
-Date: Wed, 19 Mar 2025 20:29:26 +0000
-Message-ID: <391372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.datasets: 3.2.0 -> 3.4.1
+Date: Wed, 19 Mar 2025 20:29:27 +0000
+Message-ID: <391372.patch.a50eb58f287c@nixpkgs.nixlore.dev>
+In-Reply-To: <391372@nixpkgs.nixlore.dev>
+References: <391372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391372/commits/a50eb58f287c3d049663b15b752dcc86e3721686
 X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated the package and added myself as a maintainer.
-Removed the unnecessary patch.
-Remove the `with lib;` from meta field.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/datasets/default.nix       | 41 +++++++++++--------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391372
-base-commit: dc18c6f81c8c592b079f03201d0cfcde3352f79e
+diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+index 0d663db68e3a..630a8f61cd0a 100644
+--- a/pkgs/development/python-modules/datasets/default.nix
++++ b/pkgs/development/python-modules/datasets/default.nix
+@@ -15,31 +15,27 @@
+   pythonOlder,
+   requests,
+   responses,
++  setuptools,
+   tqdm,
+   xxhash,
+ }:
+-
+ buildPythonPackage rec {
+   pname = "datasets";
+-  version = "3.2.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.8";
++  version = "3.4.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+-    repo = pname;
++    repo = "datasets";
+     tag = version;
+-    hash = "sha256-3Q4tNLA9qUb7XdxP1NftYDcVUgq5ol9OZfklhmadk5I=";
++    hash = "sha256-a0c5E4N1X+PtO4+UZn8l1JcLGTNpLPyfEkrrxNsjfLA=";
+   };
+ 
+-  # remove pyarrow<14.0.1 vulnerability fix
+-  postPatch = ''
+-    substituteInPlace src/datasets/features/features.py \
+-      --replace "import pyarrow_hotfix" "#import pyarrow_hotfix"
+-  '';
++  build-system = [
++    setuptools
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     dill
+     fsspec
+@@ -53,7 +49,17 @@ buildPythonPackage rec {
+     responses
+     tqdm
+     xxhash
+-  ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
++  ];
++
++  pythonRelaxDeps = [
++    # https://github.com/huggingface/datasets/blob/a256b85cbc67aa3f0e75d32d6586afc507cf535b/setup.py#L117
++    # "pin until dill has official support for determinism"
++    "dill"
++    "multiprocess"
++    # https://github.com/huggingface/datasets/blob/a256b85cbc67aa3f0e75d32d6586afc507cf535b/setup.py#L129
++    # "to support protocol=kwargs in fsspec's `open`, `get_fs_token_paths`"
++    "fsspec"
++  ];
+ 
+   # Tests require pervasive internet access
+   doCheck = false;
+@@ -63,13 +69,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "datasets" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open-access datasets and evaluation metrics for natural language processing";
+     mainProgram = "datasets-cli";
+     homepage = "https://github.com/huggingface/datasets";
+     changelog = "https://github.com/huggingface/datasets/releases/tag/${src.tag}";
+-    license = licenses.asl20;
+-    platforms = platforms.unix;
+-    maintainers = [ ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ osbm ];
+   };
+ }

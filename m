@@ -1,15 +1,16 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add myself and GZGavinZhao to rocm team
-Date: Wed, 19 Mar 2025 19:20:42 +0000
-Message-ID: <391142.merged.1742412042@nixpkgs.nixlore.dev>
-In-Reply-To: <391142@nixpkgs.nixlore.dev>
-References: <391142@nixpkgs.nixlore.dev>
+Subject: Re: os-prober: Segmentation fault during nixos-rebuild switch
+Date: Wed, 19 Mar 2025 19:22:19 +0000
+Message-ID: <391308.c2737781198@nixpkgs.nixlore.dev>
+In-Reply-To: <391308@nixpkgs.nixlore.dev>
+References: <391308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391142
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391308#issuecomment-2737781198
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 272f32ca3d14ec54797e5b2f3e59cd16ff7776c4.
+Same here, this seems to be grub issue
+https://lists.gnu.org/archive/html/grub-devel/2025-03/msg00117.html

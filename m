@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "soulwhisper" <soulwhisper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beets-unstable: 2024-12-02 -> 2025-03-12
-Date: Wed, 19 Mar 2025 11:46:23 +0000
-Message-ID: <390984.r2698090468@nixpkgs.nixlore.dev>
-In-Reply-To: <390984@nixpkgs.nixlore.dev>
-References: <390984@nixpkgs.nixlore.dev>
+Subject: Re: Forgejo: locales are missing from the source tree
+Date: Wed, 19 Mar 2025 11:50:09 +0000
+Message-ID: <390590.c2736351908@nixpkgs.nixlore.dev>
+In-Reply-To: <390590@nixpkgs.nixlore.dev>
+References: <390590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390984#pullrequestreview-2698090468
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390590#issuecomment-2736351908
+X-GitHub-Login: soulwhisper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were too many issues with the PR, and it was hard for me to explain most of them, so I checked out the PR locally and pushed a revision of it which satisfies most of the comments I had in mind.
+@emilylange I am moving all my apps to some dir like '/{zfs-pool}/apps/appname' for backup. so may be I need to change related ROOT in such service? Thank you for your help.
 
-Notably, see the difference in the `lap` init commit message. See also:
-
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+EDIT: As **adamcstephens** replied below, I suggest hiding misleading or unnecessary configurations from users. In the first place, this option suggests that its example is '/var/lib/forgejo/data'.

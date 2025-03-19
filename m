@@ -1,71 +1,57 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] csvkit: 2.0.1 -> 2.1.0
-Date: Wed, 19 Mar 2025 18:12:39 +0000
-Message-ID: <391343.patch.3db039176ad3@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python313Packages.agate: 1.11.0 -> 1.13.0
+Date: Wed, 19 Mar 2025 18:12:40 +0000
+Message-ID: <391343.patch.c4ca44dff3f2@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/3db039176ad32fcd86fc49abc329748159292929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/c4ca44dff3f23b51796d66603728fb96d61b4fd0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wireservice/csvkit/blob/2.1.0/CHANGELOG.rst
----
- pkgs/by-name/cs/csvkit/package.nix | 24 +++++++++---------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
+Diff: https://github.com/wireservice/agate/compare/refs/tags/1.11.0...refs/tags/1.13.0
 
-diff --git a/pkgs/by-name/cs/csvkit/package.nix b/pkgs/by-name/cs/csvkit/package.nix
-index 2c852ab32d85..1c69c0be9d9e 100644
---- a/pkgs/by-name/cs/csvkit/package.nix
-+++ b/pkgs/by-name/cs/csvkit/package.nix
-@@ -1,24 +1,22 @@
- {
-   lib,
--  python3,
-+  python3Packages,
-   fetchPypi,
- }:
+Changelog: https://github.com/wireservice/agate/blob/1.13.0/CHANGELOG.rst
+---
+ pkgs/development/python-modules/agate/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/agate/default.nix b/pkgs/development/python-modules/agate/default.nix
+index 629bf40b52b2..d1f44b39eb9a 100644
+--- a/pkgs/development/python-modules/agate/default.nix
++++ b/pkgs/development/python-modules/agate/default.nix
+@@ -19,7 +19,7 @@
  
--let
-+python3Packages.buildPythonApplication rec {
-   pname = "csvkit";
--  version = "2.0.1";
--  pythonEnv = python3;
--in
--pythonEnv.pkgs.buildPythonApplication {
--  inherit pname version;
-+  version = "2.1.0";
+ buildPythonPackage rec {
+   pname = "agate";
+-  version = "1.11.0";
++  version = "1.13.0";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qpRgJm1XE/8xKkFO0+3Ybgw6MdqbLidYy+VkP+EUbdE=";
-+    hash = "sha256-uR6PWkhYiMPFFbFcwlJc5L5c/NT0dm6tgxE+eHtf1TY=";
+   disabled = pythonOlder "3.8";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "wireservice";
+     repo = "agate";
+     tag = version;
+-    hash = "sha256-JVBf21as4DNmGT84dSG+54RIU6PbRBoLPSsWj2FGXxc=";
++    hash = "sha256-jDeme5eOuX9aQ+4A/pLnH/SuCOztyZzKdSBYKVC63Bk=";
    };
  
--  propagatedBuildInputs = with pythonEnv.pkgs; [
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-     agate
-     agate-excel
-     agate-dbf
-@@ -26,13 +24,9 @@ pythonEnv.pkgs.buildPythonApplication {
-     setuptools # csvsql imports pkg_resources
-   ];
+   build-system = [ setuptools ];
+@@ -52,11 +52,11 @@ buildPythonPackage rec {
  
--  nativeCheckInputs = with pythonEnv.pkgs; [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
+   pythonImportsCheck = [ "agate" ];
  
--  pythonImportsCheck = [
--    "csvkit"
--  ];
-+  pythonImportsCheck = [ "csvkit" ];
- 
-   disabledTests = [
-     # Tries to compare CLI output - and fails!
+-  meta = with lib; {
++  meta = {
+     description = "Python data analysis library that is optimized for humans instead of machines";
+     homepage = "https://github.com/wireservice/agate";
+     changelog = "https://github.com/wireservice/agate/blob/${version}/CHANGELOG.rst";
+-    license = with licenses; [ mit ];
++    license = with lib.licenses; [ mit ];
+     maintainers = [ ];
+   };
+ }

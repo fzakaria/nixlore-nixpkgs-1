@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] peergos: 1.1.0 -> 1.2.0
-Date: Wed, 19 Mar 2025 18:13:29 +0000
-Message-ID: <391343.patch.48bb689f0cb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] ldeep: unbreak by relaxing termcolor
+Date: Wed, 19 Mar 2025 18:13:30 +0000
+Message-ID: <391343.patch.5ace94005e4e@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/48bb689f0cb020b391096c6593a564a1007b18cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/5ace94005e4e7a1ceabb359e2adccf541fb43f0e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes https://hydra.nixos.org/build/294996567
 ---
- pkgs/by-name/pe/peergos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ld/ldeep/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pe/peergos/package.nix b/pkgs/by-name/pe/peergos/package.nix
-index edf1c67f6b08..f1314e631b77 100644
---- a/pkgs/by-name/pe/peergos/package.nix
-+++ b/pkgs/by-name/pe/peergos/package.nix
-@@ -41,12 +41,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "peergos";
--  version = "1.1.0";
-+  version = "1.2.0";
-   src = fetchFromGitHub {
-     owner = "Peergos";
-     repo = "web-ui";
-     rev = "v${version}";
--    hash = "sha256-te+m4S3mhYEocLd9NjQNFA8vbMf470V1dlPqCr0KLV4=";
-+    hash = "sha256-X5yXTCHKGrdvuoKc5nFbn4CWunNsyoJI+EZLpknLAyA=";
-     fetchSubmodules = true;
+diff --git a/pkgs/by-name/ld/ldeep/package.nix b/pkgs/by-name/ld/ldeep/package.nix
+index 26fd82f30d60..029e19d5c9ad 100644
+--- a/pkgs/by-name/ld/ldeep/package.nix
++++ b/pkgs/by-name/ld/ldeep/package.nix
+@@ -17,6 +17,7 @@ python3.pkgs.buildPythonApplication rec {
    };
  
+   pythonRelaxDeps = [
++    "termcolor"
+     "cryptography"
+     "ldap3-bleeding-edge"
+   ];

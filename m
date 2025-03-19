@@ -1,34 +1,38 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] budgie-gsettings-overrides: Remove duplicated edge-tiling override
-Date: Wed, 19 Mar 2025 18:13:18 +0000
-Message-ID: <391343.patch.fb0fe514bf77@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] ethercat: 1.6.3 -> 1.6.4
+Date: Wed, 19 Mar 2025 18:13:19 +0000
+Message-ID: <391343.patch.e2fdae57ae2f@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/fb0fe514bf774f953a12ba4902ab1bd7c752b64b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/e2fdae57ae2fda26ed65d92f4349b308c36e2e44
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already overridden in 20_solus-project.budgie.wm.gschema.override,
-which will be copied here.
 ---
- pkgs/by-name/bu/budgie-gsettings-overrides/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/et/ethercat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix b/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
-index 02bd605ee3cf..ca3def9789ff 100644
---- a/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
-+++ b/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
-@@ -35,9 +35,6 @@ let
-     [org.gnome.desktop.wm.preferences:Budgie]
-     titlebar-font="Noto Sans Bold 10"
+diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
+index 61218cca36b6..827da0ee1602 100644
+--- a/pkgs/by-name/et/ethercat/package.nix
++++ b/pkgs/by-name/et/ethercat/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ethercat";
+-  version = "1.6.3";
++  version = "1.6.4";
  
--    [org.gnome.mutter:Budgie]
--    edge-tiling=true
--
-     [com.solus-project.budgie-menu:Budgie]
-     use-default-menu-icon=true
+   src = fetchFromGitLab {
+     owner = "etherlab.org";
+     repo = "ethercat";
+     rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-vTAAeWAiJDo/Bd/3id4Bc0OdkL6s57vl+jbwOGFzfnc=";
++    hash = "sha256-Sl54LgC6NeAm9wfVGbQBDeSJmpzStal8yq4pmkmKtqs=";
+   };
  
+   separateDebugInfo = true;

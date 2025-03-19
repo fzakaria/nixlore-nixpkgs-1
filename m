@@ -1,19 +1,15 @@
-From: "Daniel Kempkens" <daniel+git@kempkens.io>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octodns-ovh: init at 0.0.2
-Date: Wed, 19 Mar 2025 22:15:24 +0000
-Message-ID: <391391.patch.db242ee44339@nixpkgs.nixlore.dev>
-In-Reply-To: <391391@nixpkgs.nixlore.dev>
-References: <391391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] build-support/rust/sysroot: remove
+Date: Wed, 19 Mar 2025 22:17:36 +0000
+Message-ID: <391339.merged.1742422656@nixpkgs.nixlore.dev>
+In-Reply-To: <391339@nixpkgs.nixlore.dev>
+References: <391339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391391/commits/db242ee44339f3bc3529a84d79247957f93a47ef
-X-GitHub-Login: nifoc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391339
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 46904 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/db242ee44339f3bc3529a84d79247957f93a47ef.patch
+Merged into release-24.11 as d2759cc1408a5d64705899101c9510d841f98c0d.

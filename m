@@ -1,43 +1,31 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Sam Willcocks" <sam@wlcx.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] telegram-desktop: 5.12.1 -> 5.12.3
-Date: Wed, 19 Mar 2025 09:48:37 +0000
-Message-ID: <391237.patch.ac76f0dfc2f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] doc/release-notes: add victorialogs
+Date: Wed, 19 Mar 2025 09:48:38 +0000
+Message-ID: <391237.patch.f463c20dea34@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/ac76f0dfc2f6ec628d94f3736d91fcb12c5919ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/f463c20dea3400e88b38c355d0f4b4a7c276be23
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.12.1...v5.12.3
-
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.12.3
-(cherry picked from commit c722c2c454ea75943e327b0d67477c5abb97abb9)
 ---
- .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index cb7d0dc0878a..0fecbe861422 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -46,14 +46,14 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index ee6dae616292..cc051e52e05c 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -129,6 +129,8 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "5.12.1";
-+  version = "5.12.3";
+ - [Dashy](https://dashy.to), an open source, highly customizable, easy to use, privacy-respecting dashboard app. Available as [services.dashy](options.html#opt-services.dashy).
  
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-lqIRiV8mxsmhoty0sLp7xBKX4essL09ertFSd8rXBS4=";
-+    hash = "sha256-foXIxFAE2a9AsHbqJKnqswW5EYSYu54DATKp//ixcVU=";
-   };
++- [victorialogs][https://docs.victoriametrics.com/victorialogs/], log database from VictoriaMetrics. Available as [services.victorialogs](options.html#opt-services.victorialogs.enable)
++
+ - [QGroundControl], a ground station support and configuration manager for the PX4 and APM Flight Stacks. Available as [programs.qgroundcontrol](options.html#opt-programs.qgroundcontrol.enable).
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+ - [Eintopf](https://eintopf.info), a community event and calendar web application. Available as [services.eintopf](options.html#opt-services.eintopf.enable).

@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samrewritten: 202008-unstable-2025-01-09 -> 202008-unstable-2025-03-11
-Date: Wed, 19 Mar 2025 06:12:48 +0000
-Message-ID: <391193.patch.5e8defe22b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <391193@nixpkgs.nixlore.dev>
-References: <391193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] confluent-cli: change license to unfreeRedistributable
+Date: Wed, 19 Mar 2025 06:13:19 +0000
+Message-ID: <391194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391193/commits/5e8defe22b9fd0982d8b46cad9ca2a5ae99fba89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391194
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/samrewritten/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The PR changes the license in nixpkgs of the confluent-cli package.
 
-diff --git a/pkgs/by-name/sa/samrewritten/package.nix b/pkgs/by-name/sa/samrewritten/package.nix
-index 978f6a973137..ebec8ce6973c 100644
---- a/pkgs/by-name/sa/samrewritten/package.nix
-+++ b/pkgs/by-name/sa/samrewritten/package.nix
-@@ -12,14 +12,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "samrewritten";
--  version = "202008-unstable-2025-01-09";
-+  version = "202008-unstable-2025-03-11";
- 
-   src = fetchFromGitHub {
-     owner = "PaulCombal";
-     repo = "SamRewritten";
-     # The latest release is too old, use latest commit instead
--    rev = "b18a009c20eb90e2edffb6ee6d5290c86c860e03";
--    hash = "sha256-qwasSxNc4hJDadGTUOxzumJ4lZcHQ4Aa8W8jIJAvTt4=";
-+    rev = "cac0291f3e4465135f5cf7d5b99fdb005fb23ade";
-+    hash = "sha256-+f/j2q1lJ3yp3/BBgnK9kS4P3ULQ5onQPAcUV12LYnI=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+As per [their license](https://github.com/confluentinc/cli/blob/75ffb1787ec854cbc94c7fbe7acc5a1a03ea55ee/LICENSE#L21-L23), they do allow redistributing the software
+
+@rguevara84  @autophagy
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391194
+base-commit: 44e422ba8ed1bdec9620b0733601669972f91170

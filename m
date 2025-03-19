@@ -1,49 +1,42 @@
-From: "happysalada" <raphael@megzari.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] pythonPackages.polars: 1.21.0 -> 1.27.1
-Date: Wed, 19 Mar 2025 18:13:32 +0000
-Message-ID: <391343.patch.38fa62a1531b@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] netbird-ui: 0.40.0 -> 0.43.0
+Date: Wed, 19 Mar 2025 18:13:33 +0000
+Message-ID: <391343.patch.97d5090785f7@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/38fa62a1531bc836f60f9787de3381d3854636f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/97d5090785f750db3e4eee2246218a2e5ede0b8d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/polars/default.nix | 6 +++---
+ pkgs/by-name/ne/netbird/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
-index 33db37bc9c3f..5e82dbcf1641 100644
---- a/pkgs/development/python-modules/polars/default.nix
-+++ b/pkgs/development/python-modules/polars/default.nix
-@@ -40,7 +40,7 @@
- }:
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index faee3cb4e78a..f62bbd9e3c1e 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -31,16 +31,16 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "netbird";
+-  version = "0.40.0";
++  version = "0.43.0";
  
- let
--  version = "1.21.0";
-+  version = "1.27.1";
- 
-   # Hide symbols to prevent accidental use
-   rust-jemalloc-sys = throw "polars: use polarsMemoryAllocator over rust-jemalloc-sys";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     owner = "pola-rs";
-     repo = "polars";
-     tag = "py-${version}";
--    hash = "sha256-/MmuaQG8ozl2yAVBXIibbtKjCQbw98azBFSKiP2PE0A=";
-+    hash = "sha256-/VigBBjZglPleXB9jhWHtA+y7WixjboVbzslprZ/A98=";
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = "netbird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GbKA6tJLCQNCiG9rj3iW4l51nQEbt42u7B6tFCbDSTQ=";
++    hash = "sha256-HmNd5MyplQ8iwpaxhEnomASIwx4VE3Qv70sURxqDzdo=";
    };
  
-   # Do not type-check assertions because some of them use unstable features (`is_none_or`)
-@@ -67,7 +67,7 @@ buildPythonPackage rec {
+-  vendorHash = "sha256-vy725OvkYLyCDYEmnPpXJWqyofb29GiP4GkLn1GInm0=";
++  vendorHash = "sha256-/iqWVDqQOTFP5OZDrgq5gAH7NmHneQlf5+wAzIyoEPw=";
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-CVKT3x8SkpL7VFw6yc4pGwd0EYwufXtBp4Xl2eD88sM=";
-+    hash = "sha256-dbPhEMhfe8DZO1D8U+3W1goNK1TAVyLzXHwXzzRvASw=";
-   };
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
  
-   requiredSystemFeatures = [ "big-parallel" ];

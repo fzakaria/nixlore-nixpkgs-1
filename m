@@ -1,31 +1,45 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] doc/release-notes: add victorialogs
-Date: Wed, 19 Mar 2025 09:48:38 +0000
-Message-ID: <391237.patch.f463c20dea34@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] slack: 4.41.105 -> 4.42.120
+Date: Wed, 19 Mar 2025 09:48:39 +0000
+Message-ID: <391237.patch.42951501516b@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/f463c20dea3400e88b38c355d0f4b4a7c276be23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/42951501516bc47b3a4a3e5cdea815953dd6b5ee
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://slack.com/release-notes
+(cherry picked from commit e832b98c5129932bb94be3e074b7598153b01f8a)
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/sl/slack/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index ee6dae616292..cc051e52e05c 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -129,6 +129,8 @@
+diff --git a/pkgs/by-name/sl/slack/package.nix b/pkgs/by-name/sl/slack/package.nix
+index 0c94bd898ea1..1305d33c4121 100644
+--- a/pkgs/by-name/sl/slack/package.nix
++++ b/pkgs/by-name/sl/slack/package.nix
+@@ -45,14 +45,14 @@ let
  
- - [Dashy](https://dashy.to), an open source, highly customizable, easy to use, privacy-respecting dashboard app. Available as [services.dashy](options.html#opt-services.dashy).
+   pname = "slack";
  
-+- [victorialogs][https://docs.victoriametrics.com/victorialogs/], log database from VictoriaMetrics. Available as [services.victorialogs](options.html#opt-services.victorialogs.enable)
-+
- - [QGroundControl], a ground station support and configuration manager for the PX4 and APM Flight Stacks. Available as [programs.qgroundcontrol](options.html#opt-programs.qgroundcontrol.enable).
+-  x86_64-darwin-version = "4.41.105";
+-  x86_64-darwin-sha256 = "1v58iicf83x6n3srjybr9jhi2vz64j19jagjaqp9bv0087rn916j";
++  x86_64-darwin-version = "4.42.120";
++  x86_64-darwin-sha256 = "17sam5z3f1x75ay9vm34is64r18h26lr03qrdw5ajvcgdvdqyanp";
  
- - [Eintopf](https://eintopf.info), a community event and calendar web application. Available as [services.eintopf](options.html#opt-services.eintopf.enable).
+-  x86_64-linux-version = "4.41.105";
+-  x86_64-linux-sha256 = "0gc0hwk27cf6sdb0f1b13iqn27xyk98mfldjp4npwhks0r4nwsa7";
++  x86_64-linux-version = "4.42.120";
++  x86_64-linux-sha256 = "1wmxd7z742z3xvq85293kwr99vvdvczv6q32l7mrm2vp9gjyr0pz";
+ 
+-  aarch64-darwin-version = "4.41.105";
+-  aarch64-darwin-sha256 = "008h8arfvlf64xyf95q401b4agb84jgnlshb6siacj3gzawnc34k";
++  aarch64-darwin-version = "4.42.120";
++  aarch64-darwin-sha256 = "0cry2f2pwkyn6rhdh7q9lfxcibz6izlwfhif3pqjv8pishn21afp";
+ 
+   version = {
+     x86_64-darwin = x86_64-darwin-version;

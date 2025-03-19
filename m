@@ -1,27 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ci: add keep-sorted workflow; format and sort top-level/python-packages.nix
-Date: Wed, 19 Mar 2025 09:45:58 +0000
-Message-ID: <391087.rc2002907266@nixpkgs.nixlore.dev>
-In-Reply-To: <391087.rc2002092014@nixpkgs.nixlore.dev>
-References: <391087@nixpkgs.nixlore.dev> <391087.rc2002092014@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_osmium-tool:_1.17.0_=E2=86=92_1.18.0?=
+Date: Wed, 19 Mar 2025 09:46:08 +0000
+Message-ID: <391155.c2735955904@nixpkgs.nixlore.dev>
+In-Reply-To: <391155@nixpkgs.nixlore.dev>
+References: <391155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391087#discussion_r2002907266
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391155#issuecomment-2735955904
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/keep-sorted.yml b/.github/workflows/keep-sorted.yml
-> @@ -0,0 +1,41 @@
-> [...]
-> +          nix_path: nixpkgs=${{ env.url }}
-> +
-> +      - name: Install keep-sorted
-> +        run: "nix-env -f '<nixpkgs>' -iAP keep-sorted"
-> +
-> +      - name: Check that Nix files are sorted
-> +        run: |
-> +          git ls-files | xargs keep-sorted --mode lint
-
-I split it up, hope it's clearer now.
+@das-g Consider replacing `maintainers = lib.teams.geospatial.members ++ (with lib.maintainers; [ das-g ]);` with `maintainers = lib.teams.geospatial.members;`, since you are in geospatial team anyway.

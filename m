@@ -1,17 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.18.2 -> 2.19.0
-Date: Wed, 19 Mar 2025 14:06:21 +0000
-Message-ID: <391157.r2698600945@nixpkgs.nixlore.dev>
-In-Reply-To: <391157@nixpkgs.nixlore.dev>
-References: <391157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cascadia-code: add useVariableFont option
+Date: Wed, 19 Mar 2025 14:07:23 +0000
+Message-ID: <391207.rc2003420682@nixpkgs.nixlore.dev>
+In-Reply-To: <391207.patch.b96ad59034e8@nixpkgs.nixlore.dev>
+References: <391207@nixpkgs.nixlore.dev> <391207.patch.b96ad59034e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391157#pullrequestreview-2698600945
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391207#discussion_r2003420682
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/cascadia-code/package.nix b/pkgs/by-name/ca/cascadia-code/package.nix
+> @@ -18,7 +19,9 @@ stdenvNoCC.mkDerivation rec {
+>      runHook preInstall
+>  
+>      install -Dm644 otf/static/*.otf -t $out/share/fonts/opentype
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Should probably avoid installing the static OTFs as well when `useVariableFont` is `true`.

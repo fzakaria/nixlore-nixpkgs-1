@@ -1,157 +1,130 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] diylc: 4.18.0 -> 5.2.0
-Date: Wed, 19 Mar 2025 18:12:54 +0000
-Message-ID: <391343.patch.355fa8bec617@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] dnsviz: 0.9.4 -> 0.11.1
+Date: Wed, 19 Mar 2025 18:12:55 +0000
+Message-ID: <391343.patch.3280b11e5b3d@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/355fa8bec61790f2b5d02ac2224248d93ba36885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/3280b11e5b3d0721a8e6c64273caf55e23a69109
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/dnsviz/dnsviz/compare/v0.9.4...v0.11.1
 ---
- pkgs/by-name/di/diylc/package.nix | 109 +++++++++++++-----------------
- 1 file changed, 46 insertions(+), 63 deletions(-)
+ pkgs/tools/networking/dnsviz/default.nix    | 30 ++++++++++-----------
+ pkgs/tools/networking/dnsviz/fix-path.patch |  6 ++---
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 3 files changed, 18 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/di/diylc/package.nix b/pkgs/by-name/di/diylc/package.nix
-index b56c50137d47..271a72f9f37d 100644
---- a/pkgs/by-name/di/diylc/package.nix
-+++ b/pkgs/by-name/di/diylc/package.nix
-@@ -2,88 +2,71 @@
+diff --git a/pkgs/tools/networking/dnsviz/default.nix b/pkgs/tools/networking/dnsviz/default.nix
+index 46a9617cc2cc..bba786016014 100644
+--- a/pkgs/tools/networking/dnsviz/default.nix
++++ b/pkgs/tools/networking/dnsviz/default.nix
+@@ -1,21 +1,18 @@
+ {
    lib,
-   stdenv,
-   fetchurl,
-+  copyDesktopItems,
-   makeDesktopItem,
-   unzip,
--  bash,
--  jre8,
-+  jdk17,
-+  makeBinaryWrapper,
+-  buildPythonApplication,
++  python3Packages,
+   fetchFromGitHub,
+-  dnspython,
+-  m2crypto,
+-  pygraphviz,
  }:
  
--let
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "diylc";
--  version = "4.18.0";
--  files = {
--    app = fetchurl {
--      url = "https://github.com/bancika/diy-layout-creator/releases/download/v${version}/diylc-${version}.zip";
--      sha256 = "09fpp3dn086clgnjz5yj4fh5bnjvj6mvxkx9n3zamcwszjmxr40d";
--    };
--    icon16 = fetchurl {
--      url = "https://raw.githubusercontent.com/bancika/diy-layout-creator/v${version}/diylc/diylc-core/src/org/diylc/core/images/icon_small.png";
--      sha256 = "1is50aidfwzwfzwqv57s2hwhx0r5c21cp77bkl93xkdqkh2wd8x4";
--    };
--    icon32 = fetchurl {
--      url = "https://raw.githubusercontent.com/bancika/diy-layout-creator/v${version}/diylc/diylc-core/src/org/diylc/core/images/icon_medium.png";
--      sha256 = "0a45p18n84xz1nd3zv3y16jlimvqzhbzg3q3f4lawgx4rcrn2n3d";
--    };
--    icon48 = fetchurl {
--      url = "https://raw.githubusercontent.com/bancika/diy-layout-creator/v${version}/diylc/diylc-core/src/org/diylc/core/images/icon_large.png";
--      sha256 = "06dkz0dcy8hfmnzr5ri5n1sh8r7mg83kzbvs3zy58wwhgzs1ddk6";
--    };
--  };
--  launcher = makeDesktopItem {
--    name = "diylc";
--    desktopName = "DIY Layout Creator";
--    comment = "Multi platform circuit layout and schematic drawing tool";
--    exec = "diylc";
--    icon = "diylc_icon";
--    categories = [
--      "Development"
--      "Electronics"
--    ];
-+  version = "5.2.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/bancika/diy-layout-creator/releases/download/v${finalAttrs.version}/diylc-${finalAttrs.version}-universal.zip";
-+    hash = "sha256-lsUA6ksaRpHrVOlpMUIZeuZ+jLpl9GFTBttzUhRplH4=";
+-buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "dnsviz";
+-  version = "0.9.4";
++  version = "0.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dnsviz";
+     repo = "dnsviz";
+-    rev = "v${version}";
+-    sha256 = "sha256-x6LdPVQFfsJIuKde1+LbFKz5bBEi+Mri9sVH0nGsbCU=";
++    tag = "v${version}";
++    hash = "sha256-JlPikEvRPFhHcTyRJ2ZgmQOrrc6qzhbAO6+NtiN+Wqo=";
    };
--in
--stdenv.mkDerivation {
--  inherit pname version;
  
--  dontUnpack = true;
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    unzip
-+    makeBinaryWrapper
-+  ];
+   patches = [
+@@ -23,22 +20,23 @@ buildPythonApplication rec {
+     ./fix-path.patch
+   ];
  
--  buildInputs = [ jre8 ];
--  nativeBuildInputs = [ unzip ];
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "diylc";
-+      desktopName = "DIY Layout Creator";
-+      comment = "Multi platform circuit layout and schematic drawing tool";
-+      exec = "diylc";
-+      icon = "diylc_icon";
-+      categories = [
-+        "Development"
-+        "Electronics"
-+      ];
-+    })
-+  ];
+-  propagatedBuildInputs = [
++  postPatch = ''
++    substituteInPlace dnsviz/config.py.in \
++      --replace-fail '@out@' $out
++  '';
++
++  dependencies = with python3Packages; [
+     dnspython
+     m2crypto
+     pygraphviz
+   ];
  
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/share/diylc
--    unzip -UU ${files.app} -d $out/share/diylc
--    rm $out/share/diylc/diylc.exe
--    rm $out/share/diylc/run.sh
+-  postPatch = ''
+-    substituteInPlace dnsviz/config.py.in --replace '@out@' $out
+-  '';
 -
-     # Nope, the icon cannot be named 'diylc' because KDE does not like it.
--    install -Dm644 ${files.icon16} $out/share/icons/hicolor/16x16/apps/diylc_icon.png
--    install -Dm644 ${files.icon32} $out/share/icons/hicolor/32x32/apps/diylc_icon.png
--    install -Dm644 ${files.icon48} $out/share/icons/hicolor/48x48/apps/diylc_icon.png
--
--    mkdir -p $out/share/applications
--    ln -s ${launcher}/share/applications/* $out/share/applications/
--
--    mkdir -p $out/bin
--    cat <<EOF > $out/bin/diylc
--    #!${bash}/bin/sh
--    cd $out/share/diylc
--    ${jre8}/bin/java -Xms512m -Xmx2048m -Dorg.diylc.scriptRun=true -Dfile.encoding=UTF-8 -cp diylc.jar:lib org.diylc.DIYLCStarter
--    EOF
--    chmod +x $out/bin/diylc
-+    install -Dm644 icons/icon_16x16.png $out/share/icons/hicolor/16x16/apps/diylc_icon.png
-+    install -Dm644 icons/icon_32x32.png $out/share/icons/hicolor/32x32/apps/diylc_icon.png
-+    install -Dm644 icons/icon_48x48.png $out/share/icons/hicolor/48x48/apps/diylc_icon.png
-+    install -Dm644 icons/icon_64x64.png $out/share/icons/hicolor/64x64/apps/diylc_icon.png
-+    install -Dm644 icons/icon_512x512.png $out/share/icons/hicolor/512x512/apps/diylc_icon.png
-+    install -Dm644 diylc.jar $out/app/diylc/diylc.jar
-+    install -Dm755 run.sh $out/app/diylc/run.sh
-+    patchShebangs $out/app/diylc/run.sh
-+    substituteInPlace $out/app/diylc/run.sh \
-+      --replace-fail '$(which java)' "${jdk17}/bin/java" \
-+      --replace-fail "exec java" "exec ${jdk17}/bin/java"
-+    mkdir $out/bin
-+    makeWrapper $out/app/diylc/run.sh $out/bin/diylc
+   # Tests require network connection and /etc/resolv.conf
+   doCheck = false;
  
-     runHook postInstall
-   '';
+   pythonImportsCheck = [ "dnsviz" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Multi platform circuit layout and schematic drawing tool";
-     mainProgram = "diylc";
--    homepage = "https://bancika.github.io/diy-layout-creator/";
-+    homepage = "https://bancika.github.io/diy-layout-creator";
-     changelog = "https://github.com/bancika/diy-layout-creator/releases";
--    license = licenses.gpl3Plus;
--    sourceProvenance = with sourceTypes; [ binaryBytecode ];
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl3Plus;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    platforms = lib.platforms.linux;
-     maintainers = [ ];
+     description = "Tool suite for analyzing and visualizing DNS and DNSSEC behavior";
+     mainProgram = "dnsviz";
+     longDescription = ''
+@@ -47,7 +45,7 @@ buildPythonApplication rec {
+ 
+       This tool suite powers the Web-based analysis available at https://dnsviz.net/
+     '';
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ jojosch ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ jojosch ];
    };
--}
-+})
+ }
+diff --git a/pkgs/tools/networking/dnsviz/fix-path.patch b/pkgs/tools/networking/dnsviz/fix-path.patch
+index 7906058cd98e..4dc963dec71f 100644
+--- a/pkgs/tools/networking/dnsviz/fix-path.patch
++++ b/pkgs/tools/networking/dnsviz/fix-path.patch
+@@ -2,10 +2,10 @@ diff --git a/dnsviz/config.py.in b/dnsviz/config.py.in
+ index 373fde2..007f0f1 100644
+ --- a/dnsviz/config.py.in
+ +++ b/dnsviz/config.py.in
+-@@ -26,12 +26,7 @@ from __future__ import unicode_literals
++@@ -26,12 +26,7 @@
+  import os
+  import sys
+- 
++
+ -_prefix = '__DNSVIZ_INSTALL_PREFIX__'
+ -if (hasattr(sys, 'real_prefix') or hasattr(sys, 'base_prefix')) and \
+ -        not _prefix:
+@@ -13,6 +13,6 @@ index 373fde2..007f0f1 100644
+ -else:
+ -    DNSVIZ_INSTALL_PREFIX = _prefix
+ +DNSVIZ_INSTALL_PREFIX = "@out@"
+- DNSVIZ_SHARE_PATH = os.path.join(DNSVIZ_INSTALL_PREFIX, 'share', 'dnsviz')
++ DNSVIZ_SHARE_PATH = os.getenv('DNSVIZ_SHARE_PATH', os.path.join(DNSVIZ_INSTALL_PREFIX, 'share', 'dnsviz'))
+  JQUERY_PATH = __JQUERY_PATH__
+  JQUERY_UI_PATH = __JQUERY_UI_PATH__
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2cc78d7b1dfe..30a5b7482906 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3171,7 +3171,7 @@ with pkgs;
+ 
+   deluge-2_x = deluge;
+ 
+-  dnsviz = python3Packages.callPackage ../tools/networking/dnsviz { };
++  dnsviz = callPackage ../tools/networking/dnsviz { };
+ 
+   diffoscopeMinimal = diffoscope.override {
+     enableBloat = false;

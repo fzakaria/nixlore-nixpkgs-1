@@ -1,53 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] brave: 1.76.73 -> 1.76.74
-Date: Wed, 19 Mar 2025 09:49:22 +0000
-Message-ID: <391237.patch.0aaf0a9a31c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] linuxPackages.rtl8821ce: add updateScript
+Date: Wed, 19 Mar 2025 09:49:23 +0000
+Message-ID: <391237.patch.16027ac46b67@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/0aaf0a9a31c2bde7e603c21ae83d06d98295b604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/16027ac46b6799e17350b69428e938288ec16d99
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6f073aa26dc4da07a867750994555a849b1c095)
+(cherry picked from commit b5d0d397f6f30ebb032f5022393147c6cd30b9d9)
 ---
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/rtl8821ce/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index ca0c614e436b..66f570cb1672 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
+diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
+index fd4eb273f613..32186e1b6fe0 100644
+--- a/pkgs/os-specific/linux/rtl8821ce/default.nix
++++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
+@@ -5,11 +5,12 @@
+   kernel,
+   kernelModuleMakeFlags,
+   bc,
++  nix-update-script,
+ }:
  
- let
-   pname = "brave";
--  version = "1.76.73";
-+  version = "1.76.74";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rtl8821ce";
+-  version = "${kernel.version}-unstable-2025-02-08";
++  version = "0-unstable-2025-02-08";
  
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-9rpH7A63AJRlHRohSa9Pp6Hdq57LwUCfM9KkvewzXKQ=";
-+      hash = "sha256-O8hXKkuw86TeKH4lsyqGdKslrCRbw7mzXfHULCGpgxk=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-HkQkIvUdkV4pMdAaO7Oa7pR22UXFtTiH2BAsp2/gLQg=";
-+      hash = "sha256-tGf3tjZyzgyojDkgFb/SUvZxdVnYFlx6bPTLeFuTtRI=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-sgdmvQ7Po5JygHoxCOs2aufL8meHP27lyW8omyl5BY8=";
-+      hash = "sha256-l9Ufg9w5P0TIl4gXMJ+JK83x+5QZL0i9+k9X05Llwr4=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-auGpQicHJLJpEeVS0tIkvqjbzAfrn6h7vDgeERqT5kk=";
-+      hash = "sha256-MH/WT/eUWaJXWln4uiXN1BD+K0jVoX7xqsKZGXQ/BmI=";
-     };
-   };
+   src = fetchFromGitHub {
+     owner = "tomaspinho";
+@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
  
+   enableParallelBuilding = true;
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
++
+   meta = {
+     description = "Realtek rtl8821ce driver";
+     homepage = "https://github.com/tomaspinho/rtl8821ce";

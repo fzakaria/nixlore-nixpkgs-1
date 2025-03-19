@@ -1,54 +1,109 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python312Packages.jax: 0.5.2 -> 0.5.3
-Date: Wed, 19 Mar 2025 21:06:02 +0000
-Message-ID: <391379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python312Packages.jaxlib: 0.5.1 -> 0.5.2
+Date: Wed, 19 Mar 2025 21:06:03 +0000
+Message-ID: <391379.patch.5cd5fcbf419d@nixpkgs.nixlore.dev>
+In-Reply-To: <391379@nixpkgs.nixlore.dev>
+References: <391379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391379/commits/5cd5fcbf419d42c3b774b64e6353298b23fb3b0c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.jaxlib: 0.5.1 -> 0.5.2**
-- **python312Packages.jax-cuda12-plugin: 0.5.1 -> 0.5.3**
-- **python312Packages.jax-cuda12-pjrt: 0.5.1 -> 0.5.3**
-- **python312Packages.jax: 0.5.2 -> 0.5.3**
-- **python312Packages.equinox: ignore DeprecationWarning in pytest**
-- **python312Packages.optimistix: ignore DeprecationWarning in pytest**
-
-Changelog: https://github.com/jax-ml/jax/releases/tag/jax-v0.5.3
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/jaxlib/bin.nix | 26 +++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391379
-base-commit: c9eaf6a082c3524f7d765836b1a1edafad6f3da6
+diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+index f969f398edae..4a8bfb8d31af 100644
+--- a/pkgs/development/python-modules/jaxlib/bin.nix
++++ b/pkgs/development/python-modules/jaxlib/bin.nix
+@@ -18,7 +18,7 @@
+ }:
+ 
+ let
+-  version = "0.5.1";
++  version = "0.5.3";
+   inherit (python) pythonVersion;
+ 
+   # As of 2023-06-06, google/jax upstream is no longer publishing CPU-only wheels to their GCS bucket. Instead the
+@@ -49,65 +49,65 @@ let
+       "3.10-x86_64-linux" = getSrcFromPypi {
+         platform = "manylinux2014_x86_64";
+         dist = "cp310";
+-        hash = "sha256-ZbxJAKBJHfxvubamLoEA0SFCnVjHQplF7CtCTBqCvyc=";
++        hash = "sha256-Ur5sl3Wv9zimEXDYwEdQXHW7eZpFUY5mp6CQgSexF4U=";
+       };
+       "3.10-aarch64-linux" = getSrcFromPypi {
+         platform = "manylinux2014_aarch64";
+         dist = "cp310";
+-        hash = "sha256-CQ/n1LyOGXaHcdvIMZ3pAkdGu1Z/XZujebUQLxdljEE=";
++        hash = "sha256-lyQA20r26FJw2B215uYg0xOV8EcuUQxQ381Ms/crciA=";
+       };
+       "3.10-aarch64-darwin" = getSrcFromPypi {
+         platform = "macosx_11_0_arm64";
+         dist = "cp310";
+-        hash = "sha256-LavMsIZHaBj3N80OYi/YjcT1u08N9Melxow0s2bohH8=";
++        hash = "sha256-SP9cifuKD+BNR16d3AdLSHmpHXq2ilHOxc0eh/gebEc=";
+       };
+ 
+       "3.11-x86_64-linux" = getSrcFromPypi {
+         platform = "manylinux2014_x86_64";
+         dist = "cp311";
+-        hash = "sha256-gMDtVEZkSzg8qj5hdUCAO7DvNuVgnNd1bU0pE6jeUS4=";
++        hash = "sha256-KeFTD8gYMyFvHii1eNDFlpdlT3LuMcekTtd1O69axGY=";
+       };
+       "3.11-aarch64-linux" = getSrcFromPypi {
+         platform = "manylinux2014_aarch64";
+         dist = "cp311";
+-        hash = "sha256-afS54HrQdNRBuZIbeoOu5PT/09VCAz/exQvhRW0GEcY=";
++        hash = "sha256-pGZvgdcsBg7T5YHe0RapyqmwpwoUilTLEqHTr8o2JLU=";
+       };
+       "3.11-aarch64-darwin" = getSrcFromPypi {
+         platform = "macosx_11_0_arm64";
+         dist = "cp311";
+-        hash = "sha256-M0xJrUEfOaUFXCPxOVUq4yvZr+aWq7scrfnETr72B/c=";
++        hash = "sha256-tivYsp5aT5v6pXyNr24EggssmU9Ejz3sYC1kJVVF6fI=";
+       };
+ 
+       "3.12-x86_64-linux" = getSrcFromPypi {
+         platform = "manylinux2014_x86_64";
+         dist = "cp312";
+-        hash = "sha256-Uee1n8QLsnBEDFBJs8gvn3/a2uMZnxaBhiDP24C5Z68=";
++        hash = "sha256-Wl6IqxzW/feNaavjVE6PCcziAN0zm7hfvjwupn8qXmg=";
+       };
+       "3.12-aarch64-linux" = getSrcFromPypi {
+         platform = "manylinux2014_aarch64";
+         dist = "cp312";
+-        hash = "sha256-W0ulqj9ZtfLjfVJc7dav4P7suIQW5fQ+uacJz97YslA=";
++        hash = "sha256-vd9jYDd6oceS5H/YfzB8NC4zHl/zWC+UCxvKAPa0vHM=";
+       };
+       "3.12-aarch64-darwin" = getSrcFromPypi {
+         platform = "macosx_11_0_arm64";
+         dist = "cp312";
+-        hash = "sha256-rj3ii/m4Z4HDCjLIi3y9HTIiqMIpqpbL4hBV3NCeuIk=";
++        hash = "sha256-05Tb3koca9Z1Ac+ynTgZoQuQDLU0zA/GAzGfcJLyTPo=";
+       };
+ 
+       "3.13-x86_64-linux" = getSrcFromPypi {
+         platform = "manylinux2014_x86_64";
+         dist = "cp313";
+-        hash = "sha256-3BCf+mhzZAImw2DaeTqKe+r4xIdRrD/bKfprM3kB4YY=";
++        hash = "sha256-u3WTy3//yxOWPyL6UintlguPtK5ew7CCAEjL1n8ejjE=";
+       };
+       "3.13-aarch64-linux" = getSrcFromPypi {
+         platform = "manylinux2014_aarch64";
+         dist = "cp313";
+-        hash = "sha256-3zcE8TXP+H/Z1BkwJIkl8vFjvu1u/qqrzNl0AVgNz9g=";
++        hash = "sha256-6QS5Le37x+VFclqNdnaYcDCunAaQAdlHAbwQnG2rQQA=";
+       };
+       "3.13-aarch64-darwin" = getSrcFromPypi {
+         platform = "macosx_11_0_arm64";
+         dist = "cp313";
+-        hash = "sha256-jFf7vnmqPOOsLsZXp/F4Z7mzwsrYhbLIOQVnzJc47ug=";
++        hash = "sha256-MTIcJSgqBqbfyUBQe8FNCgrIONjO1sB6oAp/rjTOez8=";
+       };
+     };
+ in

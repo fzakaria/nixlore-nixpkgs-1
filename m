@@ -1,344 +1,109 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "bellackn" <bellackn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: fix some more `sourceRoot`s
-Date: Wed, 19 Mar 2025 13:46:12 +0000
-Message-ID: <391287.patch.992f59235337@nixpkgs.nixlore.dev>
-In-Reply-To: <391287@nixpkgs.nixlore.dev>
-References: <391287@nixpkgs.nixlore.dev>
+Subject: mattermost-desktop: Audio and video calls not working
+Date: Wed, 19 Mar 2025 13:46:30 +0000
+Message-ID: <391288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391287/commits/992f59235337cf88f63447bb6af538e780b19635
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391288
+X-GitHub-Login: bellackn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is almost a noop.
----
- pkgs/by-name/ca/cargo-llvm-cov/package.nix                  | 6 +++---
- pkgs/by-name/fi/firmware-updater/package.nix                | 4 ++--
- pkgs/by-name/ka/kata-runtime/package.nix                    | 2 +-
- pkgs/by-name/ni/nitrokey-start-firmware/package.nix         | 2 +-
- pkgs/by-name/ni/nitrokey-storage-firmware/package.nix       | 2 +-
- pkgs/by-name/ni/nitrokey-trng-rs232-firmware/package.nix    | 2 +-
- pkgs/by-name/ps/ps3netsrv/package.nix                       | 2 +-
- pkgs/by-name/vp/vpp/package.nix                             | 2 +-
- pkgs/by-name/xa/xar/package.nix                             | 2 +-
- pkgs/development/coq-modules/Vpl/default.nix                | 2 +-
- pkgs/development/libraries/pipewire/default.nix             | 4 ++--
- .../libraries/science/astronomy/indilib/indi-3rdparty.nix   | 2 +-
- pkgs/development/python-modules/biliass/default.nix         | 2 +-
- pkgs/development/python-modules/polars/default.nix          | 2 +-
- pkgs/development/tools/analysis/rr/zen_workaround.nix       | 2 +-
- pkgs/kde/third-party/koi/default.nix                        | 2 +-
- .../darwin/apple-source-releases/ICU/package.nix            | 2 +-
- .../darwin/apple-source-releases/locale/package.nix         | 6 +++---
- pkgs/tools/networking/curl-impersonate/chrome/default.nix   | 4 ++--
- pkgs/tools/networking/curl-impersonate/firefox/default.nix  | 2 +-
- 20 files changed, 27 insertions(+), 27 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ca/cargo-llvm-cov/package.nix b/pkgs/by-name/ca/cargo-llvm-cov/package.nix
-index a2fc16b7021f..1ad5df27c772 100644
---- a/pkgs/by-name/ca/cargo-llvm-cov/package.nix
-+++ b/pkgs/by-name/ca/cargo-llvm-cov/package.nix
-@@ -45,7 +45,7 @@ let
-   };
- in
- 
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   inherit pname version;
- 
-   # Use `fetchFromGitHub` instead of `fetchCrate` because the latter does not
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage {
- 
-   # Upstream doesn't include the lockfile so we need to add it back
-   postUnpack = ''
--    cp ${cargoLock} source/Cargo.lock
-+    cp ${cargoLock} ${finalAttrs.src.name}/Cargo.lock
-   '';
- 
-   useFetchCargoVendor = true;
-@@ -103,4 +103,4 @@ rustPlatform.buildRustPackage {
-     # The profiler runtime is (currently) disabled on non-Linux platforms
-     broken = !(stdenv.hostPlatform.isLinux && !stdenv.targetPlatform.isRedox);
-   };
--}
-+})
-diff --git a/pkgs/by-name/fi/firmware-updater/package.nix b/pkgs/by-name/fi/firmware-updater/package.nix
-index 56fd6f9f8eef..ec75a2e8eb65 100644
---- a/pkgs/by-name/fi/firmware-updater/package.nix
-+++ b/pkgs/by-name/fi/firmware-updater/package.nix
-@@ -5,13 +5,13 @@
-   fetchFromGitHub,
- }:
- 
--flutter.buildFlutterApplication {
-+flutter.buildFlutterApplication rec {
-   pname = "firmware-updater";
-   version = "0-unstable-2024-20-11";
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
- 
--  sourceRoot = "./source/apps/firmware_updater";
-+  sourceRoot = "${src.name}/apps/firmware_updater";
- 
-   gitHashes = {
-     fwupd = "sha256-l/+HrrJk1mE2Mrau+NmoQ7bu9qhHU6wX68+m++9Hjd4=";
-diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-index 403ea76d21ba..fa06ba0ea733 100644
---- a/pkgs/by-name/ka/kata-runtime/package.nix
-+++ b/pkgs/by-name/ka/kata-runtime/package.nix
-@@ -37,7 +37,7 @@ buildGoModule rec {
-     hash = "sha256-Ir+/ZZJHm6E+044wczU3UvL+Py9Wprgw2QKJaYyDrKU=";
-   };
- 
--  sourceRoot = "source/src/runtime";
-+  sourceRoot = "${src.name}/src/runtime";
- 
-   vendorHash = null;
- 
-diff --git a/pkgs/by-name/ni/nitrokey-start-firmware/package.nix b/pkgs/by-name/ni/nitrokey-start-firmware/package.nix
-index f4b20b56ea71..8bad7ed5fbc2 100644
---- a/pkgs/by-name/ni/nitrokey-start-firmware/package.nix
-+++ b/pkgs/by-name/ni/nitrokey-start-firmware/package.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = true;
-   };
- 
--  sourceRoot = "source/src";
-+  sourceRoot = "${finalAttrs.src.name}/src";
- 
-   postPatch = ''
-     patchShebangs configure
-diff --git a/pkgs/by-name/ni/nitrokey-storage-firmware/package.nix b/pkgs/by-name/ni/nitrokey-storage-firmware/package.nix
-index 51d448ee808c..e998049715d9 100644
---- a/pkgs/by-name/ni/nitrokey-storage-firmware/package.nix
-+++ b/pkgs/by-name/ni/nitrokey-storage-firmware/package.nix
-@@ -50,7 +50,7 @@ in
- stdenv.mkDerivation {
-   inherit pname version src;
- 
--  sourceRoot = "source/src";
-+  sourceRoot = "${src.name}/src";
- 
-   postPatch = ''
-     substituteInPlace Makefile \
-diff --git a/pkgs/by-name/ni/nitrokey-trng-rs232-firmware/package.nix b/pkgs/by-name/ni/nitrokey-trng-rs232-firmware/package.nix
-index dea4e7e1dbf9..73ab0d7ebfa4 100644
---- a/pkgs/by-name/ni/nitrokey-trng-rs232-firmware/package.nix
-+++ b/pkgs/by-name/ni/nitrokey-trng-rs232-firmware/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ pkgsCross.avr.stdenv.cc ];
- 
--  sourceRoot = "source/src";
-+  sourceRoot = "${finalAttrs.src.name}/src";
- 
-   makeFlags = [ "all" ];
- 
-diff --git a/pkgs/by-name/ps/ps3netsrv/package.nix b/pkgs/by-name/ps/ps3netsrv/package.nix
-index 4f01cfae445c..7c12ded94862 100644
---- a/pkgs/by-name/ps/ps3netsrv/package.nix
-+++ b/pkgs/by-name/ps/ps3netsrv/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-ynFuCD+tp8E/DDdB/HU9BCmwKcmQy6NBx26MKnP4W0o=";
-   };
- 
--  sourceRoot = "./source/${pname}";
-+  sourceRoot = "${src.name}/${pname}";
- 
-   buildInputs = [
-     meson
-diff --git a/pkgs/by-name/vp/vpp/package.nix b/pkgs/by-name/vp/vpp/package.nix
-index 03a741a5398f..e51004b0b77d 100644
---- a/pkgs/by-name/vp/vpp/package.nix
-+++ b/pkgs/by-name/vp/vpp/package.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
-     patchShebangs ../vpp-api/
-   '';
- 
--  sourceRoot = "source/src";
-+  sourceRoot = "${src.name}/src";
- 
-   enableParallelBuilding = true;
-   env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-array-bounds -Wno-maybe-uninitialized";
-diff --git a/pkgs/by-name/xa/xar/package.nix b/pkgs/by-name/xa/xar/package.nix
-index 801dcd2cc3da..a89b8104b8f8 100644
---- a/pkgs/by-name/xa/xar/package.nix
-+++ b/pkgs/by-name/xa/xar/package.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # We do not use or modify files outside of the xar subdirectory.
-   patchFlags = [ "-p2" ];
--  sourceRoot = "source/xar";
-+  sourceRoot = "${finalAttrs.src.name}/xar";
- 
-   outputs = [
-     "out"
-diff --git a/pkgs/development/coq-modules/Vpl/default.nix b/pkgs/development/coq-modules/Vpl/default.nix
-index 7a6b9d2ec3d6..f3075e20e737 100644
---- a/pkgs/development/coq-modules/Vpl/default.nix
-+++ b/pkgs/development/coq-modules/Vpl/default.nix
-@@ -14,7 +14,7 @@ mkCoqDerivation {
- 
-   release."0.5".sha256 = "sha256-mSD/xSweeK9WMxWDdX/vzN96iXo74RkufjuNvtzsP9o=";
- 
--  sourceRoot = "source/coq";
-+  setSourceRoot = "sourceRoot=$(echo */coq)";
- 
-   meta = {
-     description = "Coq interface to VPL abstract domain of convex polyhedra";
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 7693d9866569..b27835f0e252 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -216,8 +216,8 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = true;
- 
-   postUnpack = ''
--    patchShebangs source/doc/*.py
--    patchShebangs source/doc/input-filter-h.sh
-+    patchShebangs ${finalAttrs.src.name}/doc/*.py
-+    patchShebangs ${finalAttrs.src.name}/doc/input-filter-h.sh
-   '';
- 
-   postInstall = ''
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-index f009aef6d5d4..1e6dba8f1bee 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-@@ -67,7 +67,7 @@ let
-         pname = "indi-3rdparty-${pname}";
-         inherit src version;
- 
--        sourceRoot = "source/${pname}";
-+        sourceRoot = "${src.name}/${pname}";
- 
-         cmakeFlags =
-           [
-diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
-index cb49963d25bc..edd936983d4b 100644
---- a/pkgs/development/python-modules/biliass/default.nix
-+++ b/pkgs/development/python-modules/biliass/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     hash = "sha256-IrzFjjMNuD5UgdccHxIxZoeZpM1PGtVQRTWHOocnmAU=";
-   };
- 
--  sourceRoot = "source/packages/biliass";
-+  sourceRoot = "${src.name}/packages/biliass";
-   cargoRoot = "rust";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
-index ce77a9b19867..33db37bc9c3f 100644
---- a/pkgs/development/python-modules/polars/default.nix
-+++ b/pkgs/development/python-modules/polars/default.nix
-@@ -177,7 +177,7 @@ buildPythonPackage rec {
- 
-     requiredSystemFeatures = [ "big-parallel" ];
- 
--    sourceRoot = "source/py-polars";
-+    sourceRoot = "${src.name}/py-polars";
-     postPatch = ''
-       for f in * ; do
-         [[ "$f" == "tests" ]] || \
-diff --git a/pkgs/development/tools/analysis/rr/zen_workaround.nix b/pkgs/development/tools/analysis/rr/zen_workaround.nix
-index 79898dcfcf64..4ca50b7eb1f7 100644
---- a/pkgs/development/tools/analysis/rr/zen_workaround.nix
-+++ b/pkgs/development/tools/analysis/rr/zen_workaround.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-   pname = "rr-zen_workaround";
- 
-   inherit (rr) src version;
--  sourceRoot = "source/third-party/zen-pmu-workaround";
-+  sourceRoot = "${rr.src.name}/third-party/zen-pmu-workaround";
- 
-   hardeningDisable = [ "pic" ];
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-diff --git a/pkgs/kde/third-party/koi/default.nix b/pkgs/kde/third-party/koi/default.nix
-index a735b799ee23..3a7e8ceda25d 100644
---- a/pkgs/kde/third-party/koi/default.nix
-+++ b/pkgs/kde/third-party/koi/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   # See https://github.com/baduhai/Koi/blob/master/development/Nix%20OS/dev.nix
--  sourceRoot = "source/src";
-+  sourceRoot = "${src.name}/src";
-   nativeBuildInputs = [
-     cmake
-     wrapQtAppsHook
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-index a4a5cb497524..98dc93a20d27 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/package.nix
-@@ -21,7 +21,7 @@ let
-   baseAttrs = finalAttrs: {
-     releaseName = "ICU";
- 
--    sourceRoot = "source/icu/icu4c/source";
-+    sourceRoot = "${finalAttrs.src.name}/icu/icu4c/source";
- 
-     patches = [
-       # Skip MessageFormatTest test, which is known to crash sometimes and should be suppressed if it does.
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix b/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
-index e9b58462f2c8..77955a309e8a 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
-@@ -6,7 +6,7 @@
-   stdenvNoCC,
- }:
- 
--stdenvNoCC.mkDerivation {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "locale";
-   version = "118";
- 
-@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-KzaAlqXqfJW2s31qmA0D7qteaZY57Va2o86aZrwyR74=";
-   };
- 
--  sourceRoot = "source/usr-share-locale.tproj";
-+  sourceRoot = "${finalAttrs.src.name}/usr-share-locale.tproj";
- 
-   postPatch = ''
-     # bmake expects `Makefile` not `BSDmakefile`.
-@@ -60,4 +60,4 @@ stdenvNoCC.mkDerivation {
-     ];
-     maintainers = lib.teams.darwin.members;
-   };
--}
-+})
-diff --git a/pkgs/tools/networking/curl-impersonate/chrome/default.nix b/pkgs/tools/networking/curl-impersonate/chrome/default.nix
-index ac85af4de081..dce29e548661 100644
---- a/pkgs/tools/networking/curl-impersonate/chrome/default.nix
-+++ b/pkgs/tools/networking/curl-impersonate/chrome/default.nix
-@@ -95,13 +95,13 @@ stdenv.mkDerivation rec {
- 
-   postUnpack =
-     lib.concatStringsSep "\n" (
--      lib.mapAttrsToList (name: dep: "ln -sT ${dep.outPath} source/${name}") (
-+      lib.mapAttrsToList (name: dep: "ln -sT ${dep.outPath} ${src.name}/${name}") (
-         lib.filterAttrs (n: v: v ? outPath) passthru.deps
-       )
-     )
-     + ''
- 
--      curltar=$(realpath -s source/curl-*.tar.gz)
-+      curltar=$(realpath -s ${src.name}/curl-*.tar.gz)
- 
-       pushd "$(mktemp -d)"
- 
-diff --git a/pkgs/tools/networking/curl-impersonate/firefox/default.nix b/pkgs/tools/networking/curl-impersonate/firefox/default.nix
-index 73b4458ec8db..e0d178466ea2 100644
---- a/pkgs/tools/networking/curl-impersonate/firefox/default.nix
-+++ b/pkgs/tools/networking/curl-impersonate/firefox/default.nix
-@@ -104,7 +104,7 @@ stdenv.mkDerivation rec {
-   dontUseNinjaCheck = true;
- 
-   postUnpack = lib.concatStringsSep "\n" (
--    lib.mapAttrsToList (name: dep: "ln -sT ${dep.outPath} source/${name}") (
-+    lib.mapAttrsToList (name: dep: "ln -sT ${dep.outPath} ${src.name}/${name}") (
-       lib.filterAttrs (n: v: v ? outPath) passthru.deps
-     )
-   );
+- Unstable (25.05)
+
+### Describe the bug
+
+When I start a call in the app (by clicking 'Start call' in the upper-right corner of a direct chat), the app logs the following:
+```
+[642511:0319/143348.825067:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 1 times!
+[642511:0319/143359.888463:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 2 times!
+[642511:0319/143404.822824:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 3 times!
+```
+
+Then a 'Connection failed' window pops up.
+
+When I click the small camera icon in the right sidebar and then the 'JOIN MEETING' button in the chat, the app logs:
+```
+14:36:51.545 › [WebContentsEventM...] [renderer] 2025-03-19T13:36:51.545Z [modules/RTC/RTCUtils.js] Failed to get access to local media. NotAllowedError: Permission denied {"video":{"height":{"ideal":720},"width":{"ideal":1280},"frameRate":{"min":15,"max":30}},"audio":{"autoGainControl":true,"echoCancellation":true,"noiseSuppression":true}}
+14:36:51.547 › [WebContentsEventM...] [renderer] 2025-03-19T13:36:51.547Z [features/base/tracks] Failed to create local tracks audio,video [object Object]
+14:36:51.562 › [WebContentsEventM...] [renderer] 2025-03-19T13:36:51.562Z [modules/RTC/RTCUtils.js] Failed to get access to local media. NotAllowedError: Permission denied {"video":false,"audio":{"autoGainControl":true,"echoCancellation":true,"noiseSuppression":true}}
+14:36:51.562 › [WebContentsEventM...] [renderer] 2025-03-19T13:36:51.562Z [features/base/tracks] Failed to create local tracks audio [object Object]
+14:36:51.566 › [WebContentsEventM...] [renderer] 2025-03-19T13:36:51.566Z [modules/RTC/RTCUtils.js] Failed to get access to local media. NotAllowedError: Permission denied {"video":{"height":{"ideal":720},"width":{"ideal":1280},"frameRate":{"min":15,"max":30}},"audio":false}
+14:36:51.567 › [WebContentsEventM...] [renderer] 2025-03-19T13:36:51.566Z [features/base/tracks] Failed to create local tracks video [object Object]
+14:36:51.567 › [WebContentsEventM...] [renderer] 2025-03-19T13:36:51.566Z [features/base/tracks] Audio track creation failed with error gum.permission_denied: User denied permission to use device(s): audio
+14:36:51.567 › [WebContentsEventM...] [renderer] 2025-03-19T13:36:51.567Z [features/base/tracks] Video track creation failed with error gum.permission_denied: User denied permission to use device(s): video
+```
+
+I don't know where I could give these permissions other than in the server settings. I have given all permissions there. However, when I click 'Save', the app logs:
+```
+4:39:13.261 › [App] [ServerViewState] there was an error in the edit server modal: TypeError: r.systemPreferences.getMediaAccessStatus is not a function
+14:39:13.276 › [App.Config] config.autostart has been configured: true
+```
+
+Please let me know if I can be of any help! And thanks for maintaining the package.
+
+### Steps to reproduce
+
+1. Open `mattermost-desktop`
+2. I assume that there's a server where you're logged in to.
+3. Click any user in the the 'DIRECT MESSAGES' section.
+4. Click 'Start call' in the top-right corner to observe the first described error.
+5. Click the small camera icon in the right sidebar and then 'JOIN MEETING' in the chat to observe the second described problem.
+
+### Expected behaviour
+
+I can join calls and Jitsi meetings from within the mattermost-desktop app.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.16, NixOS, 25.05 (Warbler), 25.05.20250309.e3e32b6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/g4ppspdl4fy7hnp4jgjl4ll03v7i08w3-source`
+```
+
+### Notify maintainers
+
+@jokogr 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/391288

@@ -1,50 +1,114 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.openai: 1.66.3 -> 1.68.2
-Date: Wed, 19 Mar 2025 00:39:29 +0000
-Message-ID: <391130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.openai: 1.66.3 -> 1.68.2
+Date: Wed, 19 Mar 2025 00:39:30 +0000
+Message-ID: <391130.patch.923361458be3@nixpkgs.nixlore.dev>
+In-Reply-To: <391130@nixpkgs.nixlore.dev>
+References: <391130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391130/commits/923361458be3a9eb0dcb311dd2892bc3d7d2b065
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version. Remove very specific version requirement on `hatchling`, and add new dependencies.
-
 Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.66.3...v1.68.2
+
 Changelog: https://github.com/openai/openai-python/blob/v1.68.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/openai/default.nix         | 45 ++++++++++++++-----
+ 1 file changed, 33 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391130
-base-commit: 8740f028a1a8642496a66164b7c83a6c8a839b7a
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index c1cfc7c22bd6..476638d066ef 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -19,11 +19,17 @@
+   tqdm,
+   typing-extensions,
+ 
++  # optional-dependencies (datalib)
+   numpy,
+   pandas,
+   pandas-stubs,
++
++  # optional-dependencies (realtime)
+   websockets,
+ 
++  # optional-dependencies (voice-helpers)
++  sounddevice,
++
+   # check deps
+   pytestCheckHook,
+   dirty-equals,
+@@ -32,11 +38,15 @@
+   pytest-asyncio,
+   pytest-mock,
+   respx,
++
++  # optional-dependencies toggle
++  withRealtime ? true,
++  withVoiceHelpers ? true,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "openai";
+-  version = "1.66.3";
++  version = "1.68.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -45,24 +55,31 @@ buildPythonPackage rec {
+     owner = "openai";
+     repo = "openai-python";
+     tag = "v${version}";
+-    hash = "sha256-T9ZW/93ovzJgLEjLgzp/4bPezONxqlYNFpe6U8a7q/A=";
++    hash = "sha256-TA+gr6cFGFlbAUqfgSbLFsoKdSZktPwk6DUfeq99PsM=";
+   };
+ 
++  postPatch = ''substituteInPlace pyproject.toml --replace-fail "hatchling==1.26.3" "hatchling"'';
++
+   build-system = [
+     hatchling
+     hatch-fancy-pypi-readme
+   ];
+ 
+-  dependencies = [
+-    anyio
+-    distro
+-    httpx
+-    jiter
+-    pydantic
+-    sniffio
+-    tqdm
+-    typing-extensions
+-  ] ++ optional-dependencies.realtime;
++  dependencies =
++    [
++      anyio
++      distro
++      httpx
++      jiter
++      numpy
++      pydantic
++      sniffio
++      sounddevice
++      tqdm
++      typing-extensions
++    ]
++    ++ lib.optionals withRealtime optional-dependencies.realtime
++    ++ lib.optionals withVoiceHelpers optional-dependencies.voice-helpers;
+ 
+   optional-dependencies = {
+     datalib = [
+@@ -73,6 +90,10 @@ buildPythonPackage rec {
+     realtime = [
+       websockets
+     ];
++    voice-helpers = [
++      numpy
++      sounddevice
++    ];
+   };
+ 
+   pythonImportsCheck = [ "openai" ];

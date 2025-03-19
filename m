@@ -1,41 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] linux-firmware: 20250211 -> 20250311, fetch from cdn.kernel.org
-Date: Wed, 19 Mar 2025 09:48:02 +0000
-Message-ID: <391237.patch.8baeb6c8cbb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nuget-to-json: fix missing tool packages
+Date: Wed, 19 Mar 2025 09:48:03 +0000
+Message-ID: <391237.patch.1ec44c632254@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/8baeb6c8cbb67e1ef9a95111553e28c3957a1186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/1ec44c63225436c7def5b72920d3769c89ebac26
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git snapshot export is down and slow and we don't need it
-because we fake git anyway.
+After dotnet 9.0.1->9.0.2, when a package is restored with 'tool
+install', .nupkg.metadata no longer contains the field:
 
-(cherry picked from commit 4e8bf8d9d3990eeb41be80b51a7200bce3fbe83d)
+    "source": null
+
+It still contains "contentHash", so we return a dummy source name in
+that case.
+
+Fixes: 383ceb66d1f04b5f6820fe1bff32db1c2058381f
+(cherry picked from commit 42a751ad87bebe3c297038104f38856cd9d2c16f)
 ---
- pkgs/os-specific/linux/firmware/linux-firmware/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-index 7845b828b5a0..1fea63f1e5fb 100644
---- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-@@ -20,11 +20,11 @@ let
-   '';
- in stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20250211";
-+  version = "20250311";
+diff --git a/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh b/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
+index b2b051398b25..3df04c06aff8 100755
+--- a/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
++++ b/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
+@@ -62,7 +62,8 @@ done
+             fi
  
-   src = fetchzip {
--    url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${version}.tar.gz";
--    hash = "sha256-ZEXCMz789MtJLBjf4PjUJygURbZVV1XNZoG+5QHpHCQ=";
-+    url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz ";
-+    hash = "sha256-ZM7j+kUpmWJUQdAGbsfwOqsNV8oE0U2t6qnw0b7pT4g=";
-   };
+             # packages in the nix store should have an empty metadata file
+-            used_source="$(jq -r 'if has("source") then .source else "" end' "$version"/.nupkg.metadata)"
++            # packages installed with 'dotnet tool' may be missing 'source'
++            used_source="$(jq -r 'if has("source") then .source elif has("contentHash") then "__unknown" else "" end' "$version"/.nupkg.metadata)"
+             found=false
  
-   postUnpack = ''
+             if [[ -z "$used_source" || -d "$used_source" ]]; then

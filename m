@@ -1,42 +1,46 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] zvbi: 0.2.42-unstable-2024-03-21 -> 0.2.42-unstable-2024-11-29
-Date: Wed, 19 Mar 2025 09:49:32 +0000
-Message-ID: <391237.patch.664bd1dcb389@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] zvbi: propagate libiconv and libintl
+Date: Wed, 19 Mar 2025 09:49:33 +0000
+Message-ID: <391237.patch.f5c7f771b24f@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/664bd1dcb38945f6e77ccd35f6186c0aae8fbe62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/f5c7f771b24fcb2d9d6e53b35c9d8a63f5d08ca6
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes building for musl.
+zvbi’s `.pc` tries to link libiconv and libintl. Make sure these
+libraries are propagated to prevent false negatives detecting it.
 
-(cherry picked from commit ebc7e99684fd14781091c46e88e5e9c5c80b19b9)
+(cherry picked from commit a7049cc45c8cf186d888d9e0194e32e3a9993b24)
 ---
- pkgs/by-name/zv/zvbi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/zv/zvbi/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
-index 1b1aca66c70a..b227fb5844bf 100644
+index b227fb5844bf..97c4c54c7dab 100644
 --- a/pkgs/by-name/zv/zvbi/package.nix
 +++ b/pkgs/by-name/zv/zvbi/package.nix
-@@ -11,13 +11,13 @@
+@@ -4,6 +4,7 @@
+   gitUpdater,
+   lib,
+   libiconv,
++  libintl,
+   stdenv,
+   testers,
+   validatePkgConfig,
+@@ -25,7 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+     validatePkgConfig
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zvbi";
--  version = "0.2.42-unstable-2024-03-21";
-+  version = "0.2.42-unstable-2024-11-29";
+-  buildInputs = lib.optional stdenv.isDarwin libiconv;
++  propagatedBuildInputs = [
++    libiconv
++    libintl
++  ];
  
-   src = fetchFromGitHub {
-     owner = "zapping-vbi";
-     repo = "zvbi";
--    rev = "a48ab3a0d72efe9968ebafa34c425c892e4afa50";
--    hash = "sha256-1VTTNfXZ12hJWiW+M1WsE8H/PejrJsT/E2RHZ3OSIC8=";
-+    rev = "f3aca6cb9eaf2b4f1fd28e94563db4773b98dfca";
-+    hash = "sha256-SG+MXauK4bZ1IMxklVt5R2y864Zs3MjGtpfN4np7xiE=";
-   };
- 
-   nativeBuildInputs = [
+   outputs = [
+     "out"

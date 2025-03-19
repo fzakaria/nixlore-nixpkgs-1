@@ -1,48 +1,67 @@
-From: "DynamicGoose" <DynamicGoose@users.noreply.github.com>
+From: =?utf-8?q?G=C3=A9za_Ahsendorf?= <gezaahs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cascadia-code: add useVariableFont option
-Date: Wed, 19 Mar 2025 07:26:58 +0000
-Message-ID: <391207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cascadia-code: add useVariableFont option
+Date: Wed, 19 Mar 2025 07:26:59 +0000
+Message-ID: <391207.patch.b96ad59034e8@nixpkgs.nixlore.dev>
+In-Reply-To: <391207@nixpkgs.nixlore.dev>
+References: <391207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391207/commits/b96ad59034e89b3f1517ff72fd94d01a4b8f4351
 X-GitHub-Login: DynamicGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `useVarableFont` argument to the package. By default, the variable ttf variant will now be used.  Resolves #391109.
-@ryanccn @alastortenebris
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) *(No binary files!)*
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Cascadia Code provides variable .tff files. Defaulting to false to avoid altering the package's behavior.
 ---
+ pkgs/by-name/ca/cascadia-code/package.nix | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391207
-base-commit: e83345870e4c1c38b5ade36fe4c89a154f8da403
+diff --git a/pkgs/by-name/ca/cascadia-code/package.nix b/pkgs/by-name/ca/cascadia-code/package.nix
+index 0451f431f1be..6537e3a013be 100644
+--- a/pkgs/by-name/ca/cascadia-code/package.nix
++++ b/pkgs/by-name/ca/cascadia-code/package.nix
+@@ -2,14 +2,15 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  useVariableFont ? false,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cascadia-code";
+   version = "2407.24";
+ 
+   src = fetchzip {
+-    url = "https://github.com/microsoft/cascadia-code/releases/download/v${version}/CascadiaCode-${version}.zip";
++    url = "https://github.com/microsoft/cascadia-code/releases/download/v${finalAttrs.version}/CascadiaCode-${finalAttrs.version}.zip";
+     stripRoot = false;
+     hash = "sha256-bCQzGCvjSQ1TXFVC3w9VPXNtjM4h7lRvljVjX/w1TJ4=";
+   };
+@@ -17,8 +18,17 @@ stdenvNoCC.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm644 otf/static/*.otf -t $out/share/fonts/opentype
+-    install -Dm644 ttf/static/*.ttf -t $out/share/fonts/truetype
++    ${
++      if useVariableFont then
++        ''
++          install -Dm644 ttf/*.ttf -t $out/share/fonts/truetype
++        ''
++      else
++        ''
++          install -Dm644 otf/static/*.otf -t $out/share/fonts/opentype
++          install -Dm644 ttf/static/*.ttf -t $out/share/fonts/truetype
++        ''
++    }
+ 
+     runHook postInstall
+   '';
+@@ -31,4 +41,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = with maintainers; [ ryanccn ];
+     platforms = platforms.all;
+   };
+-}
++})

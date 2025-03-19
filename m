@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc9122: init at 9.12.2
-Date: Wed, 19 Mar 2025 23:16:22 +0000
-Message-ID: <390207.r2700522788@nixpkgs.nixlore.dev>
-In-Reply-To: <390207@nixpkgs.nixlore.dev>
-References: <390207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.langchain*: fix automatic updates
+Date: Wed, 19 Mar 2025 23:46:53 +0000
+Message-ID: <390196.merged.1742428013@nixpkgs.nixlore.dev>
+In-Reply-To: <390196@nixpkgs.nixlore.dev>
+References: <390196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390207#pullrequestreview-2700522788
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390196
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's not add an ad hoc refactor of haskell-packages.nix in this change and just copy & paste as it used to be done. We can discuss possible improvements on #378063.
+Merged into master as 9113970986a97cf1927ca1f88d33d257a6117104.

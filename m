@@ -1,13 +1,13 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.wxpython: drop SDL dependency
-Date: Wed, 19 Mar 2025 11:08:49 +0000
-Message-ID: <391240.c2736238528@nixpkgs.nixlore.dev>
-In-Reply-To: <391240@nixpkgs.nixlore.dev>
-References: <391240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] homepage-dashboard: 0.10.9 -> 1.0.4
+Date: Wed, 19 Mar 2025 11:15:25 +0000
+Message-ID: <391235.c2736258970@nixpkgs.nixlore.dev>
+In-Reply-To: <391235@nixpkgs.nixlore.dev>
+References: <391235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391240#issuecomment-2736238528
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391235#issuecomment-2736258970
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,68 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391240`
+Command: `nixpkgs-review pr 391235`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 58 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- asn1editor
-- asn1editor.dist
-- chirp
-- chirp.dist
-- displaycal
-- displaycal.dist
-- grass
-- inkscape-extensions.inkstitch
-- inkscape-extensions.silhouette
-- inkscape-extensions.silhouette.dist
-- interactive-html-bom
-- interactive-html-bom.dist
-- kicad
-- kicad-small
-- kicad-testing
-- kicad-testing-small
-- kicad-unstable
-- kicad-unstable-small
-- kicadAddons.kikit
-- kicadAddons.kikit-library
-- kikit
-- kikit.dist
-- loxodo
-- loxodo.dist
-- mavproxy
-- mavproxy.dist
-- meerk40t
-- meerk40t.dist
-- metamorphose2
-- mymcplus
-- mymcplus.dist
-- pixelflasher
-- printrun
-- printrun.dist
-- pyfa
-- python312Packages.fslpy
-- python312Packages.fslpy.dist
-- python312Packages.humblewx
-- python312Packages.humblewx.dist
-- python312Packages.kicad
-- python312Packages.pcbnewtransition
-- python312Packages.pcbnewtransition.dist
-- python312Packages.wxpython
-- python313Packages.fslpy
-- python313Packages.fslpy.dist
-- python313Packages.humblewx
-- python313Packages.humblewx.dist
-- python313Packages.kicad
-- python313Packages.pcbnewtransition
-- python313Packages.pcbnewtransition.dist
-- python313Packages.wxpython
-- quisk
-- quisk.dist
-- timeline
-- woeusb-ng
-- woeusb-ng.dist
-- yt-dlg
-- yt-dlg.dist
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- homepage-dashboard

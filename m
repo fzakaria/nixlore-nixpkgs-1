@@ -1,21 +1,56 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.11] buildNpmPackage: support finalAttrs through lib.extendMkDerivation
-Date: Wed, 19 Mar 2025 03:41:10 +0000
-Message-ID: <391165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildNpmPackage: restructure with lib.extendMkDerivation
+Date: Wed, 19 Mar 2025 03:41:11 +0000
+Message-ID: <391165.patch.04decf79e766@nixpkgs.nixlore.dev>
+In-Reply-To: <391165@nixpkgs.nixlore.dev>
+References: <391165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391165/commits/04decf79e766c3bce5e7c5131d84cea1e22a58c6
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A most diligent backport to release-24.11 has been undertaken by human hands, prompted by a most considerate remark in #390099.
+This allows using finalAttrs pattern.
 
-Before it is ushered into the fold, let us ensure that it is indeed a fitting addition to this release. Even those not bestowed with the power to commit may, upon discerning any unseemly aspects, offer their observations in earnest.
-
-The most recent commit has been most judiciously cherry-picked, serving as a fine exemplar for consideration.
-
+(cherry picked from commit 70ae16e6bff005ab5ab40090a0dae4b92fad6a57)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/391165
-base-commit: 7fc6da2600da4464ca35c7a2c293b69cfaf8829d
+ .../node/build-npm-package/default.nix              | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index cef4de9f98f7..6e31d2536e15 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -7,6 +7,11 @@
+   cctools,
+ }@topLevelArgs:
+ 
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
++
++  extendDrvArgs =
++    finalAttrs:
+ {
+   name ? "${args.pname}-${args.version}",
+   src ? null,
+@@ -77,9 +82,7 @@ let
+     inherit nodejs;
+   };
+ in
+-stdenv.mkDerivation (
+-  args
+-  // {
++{
+     inherit npmDeps npmBuildScript;
+ 
+     nativeBuildInputs =
+@@ -103,5 +106,5 @@ stdenv.mkDerivation (
+     meta = (args.meta or { }) // {
+       platforms = args.meta.platforms or nodejs.meta.platforms;
+     };
+-  }
+-)
++  };
++}

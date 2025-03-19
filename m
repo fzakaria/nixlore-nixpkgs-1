@@ -1,34 +1,40 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] sshd-openpgp-auth: 0.3.0 -> 0.3.1
+Subject: [PATCH 1/1] python312Packages.apycula: 0.15 -> 0.16
 Date: Wed, 19 Mar 2025 18:13:39 +0000
-Message-ID: <391343.patch.e5807d89e672@nixpkgs.nixlore.dev>
-In-Reply-To: <391343@nixpkgs.nixlore.dev>
-References: <391343@nixpkgs.nixlore.dev>
+Message-ID: <391344.patch.7fbf6577b186@nixpkgs.nixlore.dev>
+In-Reply-To: <391344@nixpkgs.nixlore.dev>
+References: <391344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/e5807d89e672779cbd59d137fb9351a4ae374b68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391344/commits/7fbf6577b1863c2175579b74fc897858d7c7c460
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/apycula/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix b/pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix
-index e7471ef70fb4..6755796b5d99 100644
---- a/pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix
-+++ b/pkgs/by-name/ss/ssh-openpgp-auth/daemon.nix
-@@ -6,8 +6,8 @@
+diff --git a/pkgs/development/python-modules/apycula/default.nix b/pkgs/development/python-modules/apycula/default.nix
+index 6f9c019e0188..4d325b81d6f9 100644
+--- a/pkgs/development/python-modules/apycula/default.nix
++++ b/pkgs/development/python-modules/apycula/default.nix
+@@ -9,7 +9,7 @@
  
- callPackage ./generic.nix {
-   pname = "sshd-openpgp-auth";
--  version = "0.3.0";
--  srcHash = "sha256-IV0Nhdqyn12HDOp1jaKz3sKTI3ktFd5b6qybCLWt27I=";
--  cargoHash = "sha256-WyYzDzC83iL1c8gCj+mYDq3/gsFxmxEWKwLhWLEygkI=";
-+  version = "0.3.1";
-+  srcHash = "sha256-YS8/q8faWSRNciR03wwiiGGgkvZqb5Euto22pde53C8=";
-+  cargoHash = "sha256-rBkKQAq1IAc4udS65RvprQe6knxyAFKxCWKGW5k5te4=";
-   metaDescription = "Command-line tool for creating and managing OpenPGP based trust anchors for SSH host keys";
- }
+ buildPythonPackage rec {
+   pname = "apycula";
+-  version = "0.15";
++  version = "0.16";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "Apycula";
+-    hash = "sha256-Bg5nHvUaW+cHZEzmZ08YuXwecVx6R8tys8ZBuqUEhTg=";
++    hash = "sha256-/wKJOmTjMnDL9off5i3o18+2omry0h1Z88p0GV2/FGE=";
+   };
+ 
+   build-system = [ setuptools-scm ];

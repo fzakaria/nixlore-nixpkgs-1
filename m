@@ -1,32 +1,35 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terminal-toys: init at 0.5.0
-Date: Wed, 19 Mar 2025 01:17:51 +0000
-Message-ID: <391139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yiyu
+Date: Wed, 19 Mar 2025 01:17:52 +0000
+Message-ID: <391139.patch.a37057334245@nixpkgs.nixlore.dev>
+In-Reply-To: <391139@nixpkgs.nixlore.dev>
+References: <391139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139/commits/a370573342456896cfb393d89e2edb510a93fb5e
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391139
-base-commit: e62bff86a9abcdc60f26c73d10400527922df734
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cf10b8a6e0f3..518dec12a8ff 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27799,6 +27799,12 @@
+     github = "YisuiDenghua";
+     githubId = 102890144;
+   };
++  yiyu = {
++    email = "yiyuzhou19@gmail.com";
++    name = "Yiyu Zhou";
++    github = "yzhou216";
++    githubId = 50000936;
++  };
+   yl3dy = {
+     email = "aleksandr.kiselyov@gmail.com";
+     github = "yl3dy";

@@ -1,85 +1,72 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] signal-desktop-bin: replace apple emoji sheets Signal now ships with `emoji-sheet-32.webp` and `emoji-sheet-64.webp`, both use Apple emoji. This commit removes both and replace them with the equivalent noto-fonts emoji sheets.
-Date: Wed, 19 Mar 2025 18:13:22 +0000
-Message-ID: <391343.patch.81ce4062b91a@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] signal-desktop-bin: cleanup `copy-noto-emoji.py`
+Date: Wed, 19 Mar 2025 18:13:23 +0000
+Message-ID: <391343.patch.0599ee40a977@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/81ce4062b91a1865ad496d3bdfd388fe3fc654e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/0599ee40a977197e029c4f8ed9d88974aaabd676
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/si/signal-desktop-bin/generic.nix | 21 ++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ .../si/signal-desktop-bin/copy-noto-emoji.py  | 29 -------------------
+ 1 file changed, 29 deletions(-)
 
-diff --git a/pkgs/by-name/si/signal-desktop-bin/generic.nix b/pkgs/by-name/si/signal-desktop-bin/generic.nix
-index ea6e150ef94d..7c011d066578 100644
---- a/pkgs/by-name/si/signal-desktop-bin/generic.nix
-+++ b/pkgs/by-name/si/signal-desktop-bin/generic.nix
-@@ -43,6 +43,7 @@
-   at-spi2-core,
-   libappindicator-gtk3,
-   libgbm,
-+  libwebp,
-   # Runtime dependencies:
-   systemd,
-   libnotify,
-@@ -86,6 +87,15 @@ let
-       runHook postInstall
-     '';
-   });
-+
-+  noto-emoji-sheet-32 = fetchurl {
-+    url = "https://raw.githubusercontent.com/iamcal/emoji-data/refs/tags/v15.1.2/sheet_google_32.png";
-+    hash = "sha256-S03NCTbvB5yeQl62WpLNjNGhjNErtgaOB6tAj/X8vPc=";
-+  };
-+  noto-emoji-sheet-64 = fetchurl {
-+    url = "https://raw.githubusercontent.com/iamcal/emoji-data/refs/tags/v15.1.2/sheet_google_64.png";
-+    hash = "sha256-kZYStR5xAuausSpOD6wJZRJZ1K6nPpweE3aYSgWntS4=";
-+  };
- in
- stdenv.mkDerivation rec {
-   inherit pname version;
-@@ -124,7 +134,8 @@ stdenv.mkDerivation rec {
-       asar extract "$out/${libdir}/resources/app.asar" $out/asar-contents
-       rm -r \
-         "$out/${libdir}/resources/app.asar"{,.unpacked} \
--        $out/asar-contents/node_modules/emoji-datasource-apple
-+        $out/asar-contents/images/emoji-sheet-32.webp \
-+        $out/asar-contents/images/emoji-sheet-64.webp
-     '';
-   };
+diff --git a/pkgs/by-name/si/signal-desktop-bin/copy-noto-emoji.py b/pkgs/by-name/si/signal-desktop-bin/copy-noto-emoji.py
+index 393519e5c1f0..8acaebcb23d7 100644
+--- a/pkgs/by-name/si/signal-desktop-bin/copy-noto-emoji.py
++++ b/pkgs/by-name/si/signal-desktop-bin/copy-noto-emoji.py
+@@ -55,21 +55,6 @@ def emoji_to_noto_name(emoji: str) -> str:
+     )
  
-@@ -136,6 +147,7 @@ stdenv.mkDerivation rec {
-     # override doesn't preserve splicing https://github.com/NixOS/nixpkgs/issues/132651
-     # Has to use `makeShellWrapper` from `buildPackages` even though `makeShellWrapper` from the inputs is spliced because `propagatedBuildInputs` would pick the wrong one because of a different offset.
-     (buildPackages.wrapGAppsHook3.override { makeWrapper = buildPackages.makeShellWrapper; })
-+    libwebp
-   ];
  
-   buildInputs = [
-@@ -208,6 +220,10 @@ stdenv.mkDerivation rec {
-     # Create required symlinks:
-     ln -s libGLESv2.so "$out/lib/signal-desktop/libGLESv2.so.2"
+-def emoji_to_emoji_data_name(emoji: str) -> str:
+-    r"""Return the npm emoji-data emoji name of an emoji.
+-
+-    emoji-data emoji names are hyphen‐minus‐separated Unicode scalar
+-    values, represented in lowercase big‐endian hex padded to at least
+-    four digits.
+-
+-    >>> emoji_to_emoji_data_name("😶‍🌫️")
+-    '1f636-200d-1f32b-fe0f'
+-    >>> emoji_to_emoji_data_name("\U0001f636\u200d\U0001f32b\ufe0f")
+-    '1f636-200d-1f32b-fe0f'
+-    """
+-    return "-".join(f"{ord(scalar_value):04x}" for scalar_value in emoji)
+-
+-
+ def _main() -> None:
+     noto_png_path, asar_root = (Path(arg) for arg in sys.argv[1:])
+     asar_root = asar_root.absolute()
+@@ -77,16 +62,6 @@ def _main() -> None:
+     out_path = asar_root / "images" / "nixpkgs-emoji"
+     out_path.mkdir(parents=True)
  
-+    # Compress the emoji sheets to webp, as signal expects webp images. The flags used are the same as those used upstream.
-+    cwebp -progress -mt -preset icon -alpha_filter best -alpha_q 20 -pass 10 -q 75 ${noto-emoji-sheet-32} -o asar-contents/images/emoji-sheet-32.webp
-+    cwebp -progress -mt -preset icon -alpha_filter best -alpha_q 20 -pass 10 -q 75 ${noto-emoji-sheet-64} -o asar-contents/images/emoji-sheet-64.webp
-+
-     # Copy the Noto Color Emoji PNGs into the ASAR contents. See `src`
-     # for the motivation, and the script for the technical details.
-     emojiPrefix=$(
-@@ -270,6 +286,9 @@ stdenv.mkDerivation rec {
+-    emoji_data_out_path = (
+-        asar_root
+-        / "node_modules"
+-        / "emoji-datasource-apple"
+-        / "img"
+-        / "apple"
+-        / "64"
+-    )
+-    emoji_data_out_path.mkdir(parents=True)
+-
+     jumbomoji_json_path = asar_root / "build" / "jumbomoji.json"
+     with jumbomoji_json_path.open() as jumbomoji_json_file:
+         jumbomoji_packs = json.load(jumbomoji_json_file)
+@@ -107,10 +82,6 @@ def _main() -> None:
+                 )
+                 continue
  
-       # Various npm packages
-       lib.licenses.free
-+
-+      lib.licenses.asl20 # noto-emoji
-+      lib.licenses.mit # emoji-data
-     ];
-     maintainers = with lib.maintainers; [
-       mic92
+-            (
+-                emoji_data_out_path / f"{emoji_to_emoji_data_name(emoji)}.png"
+-            ).symlink_to(out_path / emoji)
+-
+     print(out_path.relative_to(asar_root))
+ 
+ 

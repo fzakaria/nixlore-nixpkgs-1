@@ -1,19 +1,21 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcegit: 2025.08 -> 2025.09
-Date: Wed, 19 Mar 2025 13:42:28 +0000
-Message-ID: <391214.r2698505550@nixpkgs.nixlore.dev>
-In-Reply-To: <391214@nixpkgs.nixlore.dev>
-References: <391214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix some more `sourceRoot`s
+Date: Wed, 19 Mar 2025 13:46:11 +0000
+Message-ID: <391287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391214#pullrequestreview-2698505550
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391287
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Continuation of #248528 with more things that were since discovered to be broken with non-default values of `config.fetchedSourceNameDefault` of #49862.
 
-LGTM
+I.e. this replaces more references to `fetchzip`'s "source" in `sourceRoot` package attribute with `src.name` and similar.
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Should be a noop (up to some tiny changes causing micro-rebuilds).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391287
+base-commit: 772faea31c6864247264f63678e366cd43372870

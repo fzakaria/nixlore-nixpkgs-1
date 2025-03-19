@@ -1,31 +1,103 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mobilizon: create sitemap directory
-Date: Wed, 19 Mar 2025 21:53:42 +0000
-Message-ID: <391389.patch.c317d5e22288@nixpkgs.nixlore.dev>
-In-Reply-To: <391389@nixpkgs.nixlore.dev>
-References: <391389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytorch-lightning: 2.5.0.post0 -> 2.5.1
+Date: Wed, 19 Mar 2025 21:57:47 +0000
+Message-ID: <391387.c2738254651@nixpkgs.nixlore.dev>
+In-Reply-To: <391387@nixpkgs.nixlore.dev>
+References: <391387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391389/commits/c317d5e222882331eeeb2ea28d6a68313d2da8bf
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391387#issuecomment-2738254651
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mar 19 21:35:05 mobilizon mobilizon[1324]: 21:35:05.504 [info] {"args":{},"attempt":19,"duration":130905,"error":"** (File.Error) could not write to file \"/var/lib/mobilizon/sitemap/sitemap-00001.xml\": no such file or directory","event":"job:exception","id":178203,"max_attempts":20,"meta":{},"queue":"background","queue_time":510620016,"source":"oban","state":"failure","tags":[],"worker":"Mobilizon.Service.Workers.BuildSiteMap"}
----
- nixos/modules/services/web-apps/mobilizon.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
-index 539f64ba94c6..584f6c7a04b0 100644
---- a/nixos/modules/services/web-apps/mobilizon.nix
-+++ b/nixos/modules/services/web-apps/mobilizon.nix
-@@ -398,6 +398,7 @@ in
-     };
- 
-     systemd.tmpfiles.rules = [
-+      "d /var/lib/mobilizon/sitemap 700 mobilizon mobilizon - -"
-       "d /var/lib/mobilizon/uploads/exports/csv 700 mobilizon mobilizon - -"
-       "Z /var/lib/mobilizon 700 mobilizon mobilizon - -"
-     ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391387`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

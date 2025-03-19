@@ -1,15 +1,27 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "dandedotdev" <dandedotdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
-Date: Wed, 19 Mar 2025 02:17:13 +0000
-Message-ID: <390602.c2735151716@nixpkgs.nixlore.dev>
-In-Reply-To: <390602@nixpkgs.nixlore.dev>
-References: <390602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yew-fmt: 0.5.5 -> 0.6
+Date: Wed, 19 Mar 2025 02:51:06 +0000
+Message-ID: <390947.rc2002323238@nixpkgs.nixlore.dev>
+In-Reply-To: <390947.rc2001535252@nixpkgs.nixlore.dev>
+References: <390947@nixpkgs.nixlore.dev> <390947.rc2001535252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#issuecomment-2735151716
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390947#discussion_r2002323238
+X-GitHub-Login: dandedotdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I appologize for I made a mistake in deleting some of the linked libraries, which caused issues with using this package as a shared library on Darwin. This has been resolved in the new commit that has been pushed.
+> diff --git a/pkgs/by-name/ye/yew-fmt/package.nix b/pkgs/by-name/ye/yew-fmt/package.nix
+> @@ -2,22 +2,26 @@
+> [...]
+>    pname = "yew-fmt";
+> -  version = "0.5.5";
+> +  version = "0.6";
+>  
+>    src = fetchFromGitHub {
+>      owner = "its-the-shrimp";
+> -    repo = "yew-fmt";
+> +    repo = pname;
+
+I read the `package.nix` of other packages and found this kind of pattern, thank you for pointing out the fact that I should revert it.

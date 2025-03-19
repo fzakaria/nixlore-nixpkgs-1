@@ -1,15 +1,17 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wivrn: OpenXr software refuses to launch/render
-Date: Wed, 19 Mar 2025 20:06:12 +0000
-Message-ID: <387590.c2737973893@nixpkgs.nixlore.dev>
-In-Reply-To: <387590@nixpkgs.nixlore.dev>
-References: <387590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitbox-bridge: init at 1.6.1
+Date: Wed, 19 Mar 2025 20:47:11 +0000
+Message-ID: <387888.r2700173416@nixpkgs.nixlore.dev>
+In-Reply-To: <387888@nixpkgs.nixlore.dev>
+References: <387888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387590#issuecomment-2737973893
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387888#pullrequestreview-2700173416
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I tested with the override and it works, I will submit a PR for that.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

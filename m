@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karmor: 1.3.3 -> 1.3.4
-Date: Wed, 19 Mar 2025 16:22:24 +0000
-Message-ID: <391180.c2737281022@nixpkgs.nixlore.dev>
-In-Reply-To: <391180@nixpkgs.nixlore.dev>
-References: <391180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: Fix reading generations for primary profile and specialisations
+Date: Wed, 19 Mar 2025 16:24:42 +0000
+Message-ID: <391210.c2737288262@nixpkgs.nixlore.dev>
+In-Reply-To: <391210@nixpkgs.nixlore.dev>
+References: <391210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391180#issuecomment-2737281022
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391210#issuecomment-2737288262
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> This was discussed on Matrix, this isn't a big problem.
+
+Context? In a public Matrix instance?

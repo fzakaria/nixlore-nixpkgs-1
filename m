@@ -1,17 +1,19 @@
-From: "charlieegan3" <charlieegan3@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/navidrome: Add environmentFile config option
-Date: Wed, 19 Mar 2025 09:53:32 +0000
-Message-ID: <389471.c2735980226@nixpkgs.nixlore.dev>
-In-Reply-To: <389471@nixpkgs.nixlore.dev>
-References: <389471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.krb5: 0.7.0 -> 0.7.1
+Date: Wed, 19 Mar 2025 09:54:28 +0000
+Message-ID: <389120.r2697743162@nixpkgs.nixlore.dev>
+In-Reply-To: <389120@nixpkgs.nixlore.dev>
+References: <389120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389471#issuecomment-2735980226
-X-GitHub-Login: charlieegan3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389120#pullrequestreview-2697743162
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I've tested this on my server and I can see the env vars set under /proc for my navidrome server. I was also able to configure last.fm so I think we're good.
+Approved.
 
-I have updated the option to use `"` instead.
+nixpkgs-review on x64 Linux now building all 77 packages.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

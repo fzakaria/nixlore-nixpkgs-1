@@ -1,27 +1,30 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lix: package `nix-eval-jobs`
-Date: Wed, 19 Mar 2025 23:36:10 +0000
-Message-ID: <391402.rc2004477565@nixpkgs.nixlore.dev>
-In-Reply-To: <391402.patch.89940769e359@nixpkgs.nixlore.dev>
-References: <391402@nixpkgs.nixlore.dev> <391402.patch.89940769e359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datasets: 3.2.0 -> 3.4.1
+Date: Wed, 19 Mar 2025 23:36:12 +0000
+Message-ID: <391372.rc2004477607@nixpkgs.nixlore.dev>
+In-Reply-To: <391372.patch.a50eb58f287c@nixpkgs.nixlore.dev>
+References: <391372@nixpkgs.nixlore.dev> <391372.patch.a50eb58f287c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391402#discussion_r2004477565
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391372#discussion_r2004477607
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17497,13 +17497,16 @@ with pkgs;
+> diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+> @@ -21,24 +21,18 @@
 > [...]
-> +  lixPackages = recurseIntoAttrs (callPackage ../tools/package-management/lix {
->      storeDir = config.nix.storeDir or "/nix/store";
->      stateDir = config.nix.stateDir or "/nix/var";
->      inherit (darwin.apple_sdk.frameworks) Security;
->    });
->  
-> -  lix = lixVersions.stable;
-> +  # Alias for compatibility, can be removed in 25.05.
+> 
+> -  # remove pyarrow<14.0.1 vulnerability fix
+> -  postPatch = ''
+> -    substituteInPlace src/datasets/features/features.py \
+> -      --replace "import pyarrow_hotfix" "#import pyarrow_hotfix"
+> -  '';
+> -
+>    propagatedBuildInputs = [
 
-needs deprecation warning, see aliases.nix (iirc). also is this actually compatible?
+```suggestion
+  dependencies = [
+```
+Use the python lingo and clean the <3.8 optional. We only have 3.9 and newer.

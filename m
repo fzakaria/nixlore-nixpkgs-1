@@ -1,33 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-sqlalchemy: init at 0.50b0
-Date: Mon, 17 Mar 2025 21:42:54 +0000
-Message-ID: <379424.r2692157593@nixpkgs.nixlore.dev>
-In-Reply-To: <379424@nixpkgs.nixlore.dev>
-References: <379424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: allow setting repository/password via `environmentFile`
+Date: Wed, 19 Mar 2025 13:27:43 +0000
+Message-ID: <379474.c2736650825@nixpkgs.nixlore.dev>
+In-Reply-To: <379474@nixpkgs.nixlore.dev>
+References: <379474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379424#pullrequestreview-2692157593
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379474#issuecomment-2736650825
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 379424`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.opentelemetry-instrumentation-sqlalchemy
-- python312Packages.opentelemetry-instrumentation-sqlalchemy.dist
-- python313Packages.opentelemetry-instrumentation-sqlalchemy
-- python313Packages.opentelemetry-instrumentation-sqlalchemy.dist
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5297

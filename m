@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.bloodyad: 2.1.8 -> 2.1.9
-Date: Wed, 19 Mar 2025 07:41:59 +0000
-Message-ID: <390747.c2735612698@nixpkgs.nixlore.dev>
-In-Reply-To: <390747@nixpkgs.nixlore.dev>
-References: <390747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caprice32: fix build
+Date: Wed, 19 Mar 2025 07:48:50 +0000
+Message-ID: <390972.merged.1742370530@nixpkgs.nixlore.dev>
+In-Reply-To: <390972@nixpkgs.nixlore.dev>
+References: <390972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390747#issuecomment-2735612698
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390972
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390747`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- autobloody
-- autobloody.dist
-- python312Packages.bloodyad
-- python312Packages.bloodyad.dist
-- python313Packages.bloodyad
-- python313Packages.bloodyad.dist
+Merged into staging-next as 390f062b32b807da44297133de72e1522bc00e96.

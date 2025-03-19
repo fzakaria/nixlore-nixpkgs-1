@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.klevernotes: 1.1.0 -> 1.2.0
-Date: Wed, 19 Mar 2025 00:58:44 +0000
-Message-ID: <391138.patch.29142156e925@nixpkgs.nixlore.dev>
-In-Reply-To: <391138@nixpkgs.nixlore.dev>
-References: <391138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terminal-toys: init at 0.5.0
+Date: Wed, 19 Mar 2025 01:17:51 +0000
+Message-ID: <391139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391138/commits/29142156e925b171e2700748cae2381b126c7db3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/misc/klevernotes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/kde/misc/klevernotes/default.nix b/pkgs/kde/misc/klevernotes/default.nix
-index 3ab9fb6291f7..fb4e03ce1986 100644
---- a/pkgs/kde/misc/klevernotes/default.nix
-+++ b/pkgs/kde/misc/klevernotes/default.nix
-@@ -8,11 +8,11 @@
- }:
- mkKdeDerivation rec {
-   pname = "klevernotes";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/klevernotes/${version}/klevernotes-${version}.tar.xz";
--    hash = "sha256-YkIBYlTvweSg4CMqj+sHoNyZJXuwpCAMNZUZUyH2dYE=";
-+    hash = "sha256-TorqKMx0bvxHfvYlTxRKtgbNOWBPohfXuUmBpKZkugc=";
-   };
- 
-   extraBuildInputs = [
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391139
+base-commit: e62bff86a9abcdc60f26c73d10400527922df734

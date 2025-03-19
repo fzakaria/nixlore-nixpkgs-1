@@ -1,27 +1,15 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.emojis: init at 0.7.0
-Date: Wed, 19 Mar 2025 13:26:37 +0000
-Message-ID: <390828.rc2003327285@nixpkgs.nixlore.dev>
-In-Reply-To: <390828.rc2001528851@nixpkgs.nixlore.dev>
-References: <390828@nixpkgs.nixlore.dev> <390828.rc2001528851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11 backport] xpra 6.1.3 -> xpra 6.2.5
+Date: Wed, 19 Mar 2025 13:32:11 +0000
+Message-ID: <390668.c2736664568@nixpkgs.nixlore.dev>
+In-Reply-To: <390668@nixpkgs.nixlore.dev>
+References: <390668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390828#discussion_r2003327285
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390668#issuecomment-2736664568
+X-GitHub-Login: corbinwunderlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/emojis/default.nix b/pkgs/development/python-modules/emojis/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  setuptools,
-> +  pythonOlder,
-> +  pandoc,
-> +  lib,
-> +}:
-> +buildPythonPackage {
-
-Done!
+@JohnRTitor interesting that this was merged before the unstable PR. Maybe merge #390455 too?

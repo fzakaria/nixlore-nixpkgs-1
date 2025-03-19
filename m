@@ -1,17 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/profiles/base: support bcachefs
-Date: Wed, 19 Mar 2025 14:56:23 +0000
-Message-ID: <361461.c2736948235@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 20:56:08 +0000
+Message-ID: <361461.c2738091192@nixpkgs.nixlore.dev>
 In-Reply-To: <361461@nixpkgs.nixlore.dev>
 References: <361461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361461#issuecomment-2736948235
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361461#issuecomment-2738091192
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `bcachefs-tools` can be easily acquired with `nix-shell -p bcachefs-tools`.
+> This requires an internet connection,
 
-This requires an internet connection, which is not always easy to achieve in the installer — you might need special firmware, for example.  Given that one important use of the installer image is as a rescue system, I think it makes sense for it to have the tools required to access filesystems that are relatively likely to be used on a NixOS system.  I don't think it needs to go out of its way to support installing to bcachefs filesystems, but I support the tools being included by default.
+The installer is not able to perform an installation without internet access, last I checked. But yea, as a rescue tool that makes sense.
+
+I still think we need to get rid of the `getty.helpLine` bit and just leave the keyring issue to either upstream or a separate PR. But other than that I'd be ok with merging this.

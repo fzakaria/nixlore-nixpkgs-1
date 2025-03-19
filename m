@@ -1,46 +1,40 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] linuxPackages.rtl8821ce: add updateScript
-Date: Wed, 19 Mar 2025 09:49:23 +0000
-Message-ID: <391237.patch.16027ac46b67@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] linuxPackages.rtl8821ce: 0-unstable-2025-02-08 -> 0-unstable-2025-03-12
+Date: Wed, 19 Mar 2025 09:49:24 +0000
+Message-ID: <391237.patch.2d0d1776271b@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/16027ac46b6799e17350b69428e938288ec16d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/2d0d1776271ba0f5eb028bcc6458f85afef9b1cf
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5d0d397f6f30ebb032f5022393147c6cd30b9d9)
+(cherry picked from commit bf5ace02200790ddca65ee0f67ace63321cc0dbd)
 ---
- pkgs/os-specific/linux/rtl8821ce/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/rtl8821ce/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
-index fd4eb273f613..32186e1b6fe0 100644
+index 32186e1b6fe0..4fcd4154a28d 100644
 --- a/pkgs/os-specific/linux/rtl8821ce/default.nix
 +++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
-@@ -5,11 +5,12 @@
-   kernel,
-   kernelModuleMakeFlags,
-   bc,
-+  nix-update-script,
- }:
+@@ -10,13 +10,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "rtl8821ce";
--  version = "${kernel.version}-unstable-2025-02-08";
-+  version = "0-unstable-2025-02-08";
+-  version = "0-unstable-2025-02-08";
++  version = "0-unstable-2025-03-12";
  
    src = fetchFromGitHub {
      owner = "tomaspinho";
-@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "rtl8821ce";
+-    rev = "46d1a59e37364ed4aedcb09746f0ae412e6b2066";
+-    hash = "sha256-vQM7e8tuy4Lf2HvGtHUvOxulF4DIhX33vFel9u9i178=";
++    rev = "1bbfc35ece57cbdfb8473c49d3c6464eede54191";
++    hash = "sha256-n9g98qORHdFVTU6jlMnCFvqW/xz6SDKqIBjT+IFEiHU=";
+   };
  
-   enableParallelBuilding = true;
- 
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
-+
-   meta = {
-     description = "Realtek rtl8821ce driver";
-     homepage = "https://github.com/tomaspinho/rtl8821ce";
+   hardeningDisable = [ "pic" ];

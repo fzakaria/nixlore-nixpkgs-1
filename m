@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.18.2 -> 2.19.0
-Date: Wed, 19 Mar 2025 20:21:38 +0000
-Message-ID: <390965.merged.1742415698@nixpkgs.nixlore.dev>
-In-Reply-To: <390965@nixpkgs.nixlore.dev>
-References: <390965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptabase: 1.53.4 -> 1.53.7
+Date: Wed, 19 Mar 2025 20:36:42 +0000
+Message-ID: <391054.r2700131828@nixpkgs.nixlore.dev>
+In-Reply-To: <391054@nixpkgs.nixlore.dev>
+References: <391054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390965
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391054#pullrequestreview-2700131828
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0b4d5a2106568226dac919ef1fe45b401329f15.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

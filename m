@@ -1,111 +1,49 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] gcompris: 4.3 -> 25.0
-Date: Wed, 19 Mar 2025 18:13:13 +0000
-Message-ID: <391343.patch.74e7bbdf5192@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python312Packages.securesystemslib: 1.2.0 -> 1.3.0
+Date: Wed, 19 Mar 2025 18:13:14 +0000
+Message-ID: <391343.patch.a886cf880456@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/74e7bbdf51924a08d827b6818d540287359936f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/a886cf8804566490ff827a4d2748b20b7b1fa33d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/gcompris/default.nix | 22 +++++++---------------
- pkgs/top-level/all-packages.nix |  2 +-
- 2 files changed, 8 insertions(+), 16 deletions(-)
+ .../development/python-modules/securesystemslib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-index bbb0e9de220f..3d533b702114 100644
---- a/pkgs/games/gcompris/default.nix
-+++ b/pkgs/games/gcompris/default.nix
-@@ -1,33 +1,29 @@
- {
-+  lib,
-   stdenv,
-   cmake,
-   fetchurl,
-   gettext,
-   gst_all_1,
--  lib,
-   ninja,
-   wrapQtAppsHook,
-   qmlbox2d,
-   qtbase,
-   qtcharts,
-   qtdeclarative,
--  qtgraphicaleffects,
-   qtimageformats,
-   qtmultimedia,
--  qtquickcontrols2,
-   qtsensors,
-   qttools,
--  qtxmlpatterns,
--  extra-cmake-modules,
- }:
+diff --git a/pkgs/development/python-modules/securesystemslib/default.nix b/pkgs/development/python-modules/securesystemslib/default.nix
+index bff47b927649..6862915fafaf 100644
+--- a/pkgs/development/python-modules/securesystemslib/default.nix
++++ b/pkgs/development/python-modules/securesystemslib/default.nix
+@@ -19,7 +19,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gcompris";
--  version = "4.3";
-+  version = "25.0";
+ buildPythonPackage rec {
+   pname = "securesystemslib";
+-  version = "1.2.0";
++  version = "1.3.0";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "mirror://kde/stable/gcompris/qt/src/gcompris-qt-${finalAttrs.version}.tar.xz";
--    hash = "sha256-x+oTh0Nu7MnCnKGR2vkALDclG59576u/+HPdftsDtcc=";
-+    hash = "sha256-E3l+5l4rsauidl6Ik5gSWf+SGpVaAVi5X51etl1D05w=";
+   disabled = pythonOlder "3.8";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "secure-systems-lab";
+     repo = "securesystemslib";
+     tag = "v${version}";
+-    hash = "sha256-HAYsmsW5GKLmfq9FVVsME+tE7Qg0jx9YIWw1UQWwV2c=";
++    hash = "sha256-XONgT0qE6SHgHULCnjI9JvqKN1SAnr/Xw/nfeGUwYjs=";
    };
  
-   cmakeFlags = [
-@@ -37,7 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
--    extra-cmake-modules
-     gettext
-     ninja
-     qttools
-@@ -50,12 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
-       qtbase
-       qtcharts
-       qtdeclarative
--      qtgraphicaleffects
-       qtimageformats
-       qtmultimedia
--      qtquickcontrols2
-       qtsensors
--      qtxmlpatterns
-     ]
-     ++ (with gst_all_1; [
-       gstreamer
-@@ -73,12 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
-   # we need a graphical environment for the tests
-   doCheck = false;
- 
--  meta = with lib; {
-+  meta = {
-     description = "High quality educational software suite, including a large number of activities for children aged 2 to 10";
-     homepage = "https://gcompris.net/";
--    license = licenses.gpl3Plus;
-+    license = lib.licenses.gpl3Plus;
-     mainProgram = "gcompris-qt";
--    maintainers = with maintainers; [ guibou ];
--    platforms = platforms.linux;
-+    maintainers = with lib.maintainers; [ guibou ];
-+    platforms = lib.platforms.linux;
+   build-system = [ hatchling ];
+@@ -79,7 +79,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Cryptographic and general-purpose routines";
+     homepage = "https://github.com/secure-systems-lab/securesystemslib";
+-    changelog = "https://github.com/secure-systems-lab/securesystemslib/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/secure-systems-lab/securesystemslib/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 544f5f0355d2..fbb7d56c3315 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17141,7 +17141,7 @@ with pkgs;
- 
-   garden-of-coloured-lights = callPackage ../games/garden-of-coloured-lights { allegro = allegro4; };
- 
--  gcompris = libsForQt5.callPackage ../games/gcompris { };
-+  gcompris = kdePackages.callPackage ../games/gcompris { };
- 
-   gl-gsync-demo = callPackage ../games/gl-gsync-demo {
-     libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;

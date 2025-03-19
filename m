@@ -1,19 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] build-support/rust/sysroot: remove
-Date: Wed, 19 Mar 2025 18:14:56 +0000
-Message-ID: <391339.c2737603489@nixpkgs.nixlore.dev>
-In-Reply-To: <391339@nixpkgs.nixlore.dev>
-References: <391339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.6.6 -> 0.6.8
+Date: Wed, 19 Mar 2025 18:15:09 +0000
+Message-ID: <391325.r2699597412@nixpkgs.nixlore.dev>
+In-Reply-To: <391325@nixpkgs.nixlore.dev>
+References: <391325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391339#issuecomment-2737603489
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391325#pullrequestreview-2699597412
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+thanks :)
 
-Command: `nixpkgs-review pr 391339`
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

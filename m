@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.18.2 -> 2.19.0
-Date: Wed, 19 Mar 2025 19:52:44 +0000
-Message-ID: <391157.c2737937071@nixpkgs.nixlore.dev>
-In-Reply-To: <391157@nixpkgs.nixlore.dev>
-References: <391157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.38.0 -> 0.39.0
+Date: Wed, 19 Mar 2025 19:53:00 +0000
+Message-ID: <391272.c2737937949@nixpkgs.nixlore.dev>
+In-Reply-To: <391272@nixpkgs.nixlore.dev>
+References: <391272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391157#issuecomment-2737937071
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391272#issuecomment-2737937949
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicates https://github.com/NixOS/nixpkgs/pull/390965
+@NixOS/nixpkgs-merge-bot merge

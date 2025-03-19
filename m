@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apptainer: 1.3.6 -> 1.4.0
-Date: Wed, 19 Mar 2025 17:48:17 +0000
-Message-ID: <391099.c2737536256@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 17:48:51 +0000
+Message-ID: <391099.r2699513322@nixpkgs.nixlore.dev>
 In-Reply-To: <391099@nixpkgs.nixlore.dev>
 References: <391099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391099#issuecomment-2737536256
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391099#pullrequestreview-2699513322
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM considering existing functions still work.
-> 
-> Should we add something to the existing expression (in this PR or future ones) to support new features?
-> 
-> ```
-> $ nix run github:NixOS/nixpkgs/refs/pull/391099/head#apptainer -- exec "$(nix build --no-link --print-out-paths -L github:NixOS/nixpkgs/refs/pull/391099/head#apptainer.tests.image-hello-cowsay)" hello
-> INFO:    gocryptfs not found, will not be able to use gocryptfs
-> WARNING: passwd file doesn't exist in container, not updating
-> WARNING: group file doesn't exist in container, not updating
-> Hello, world!
-> ```
+Approved.
 
-What features are you thinking about?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

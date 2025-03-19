@@ -1,38 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] nuclei-templates: 10.1.7 -> 10.2.0
-Date: Wed, 19 Mar 2025 18:13:44 +0000
-Message-ID: <391343.patch.3c7f1f825aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python312Packages.pyghmi: 1.5.77 -> 1.6.0
+Date: Wed, 19 Mar 2025 18:13:45 +0000
+Message-ID: <391343.patch.826c6d17e6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/3c7f1f825aca993ace6061f778e70e6c960b9445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/826c6d17e6ae6e9ccc41fd1d5c1758da5aa40c87
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/nuclei-templates/package.nix | 4 ++--
+ pkgs/development/python-modules/pyghmi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nu/nuclei-templates/package.nix b/pkgs/by-name/nu/nuclei-templates/package.nix
-index d4a6c82395ae..64f87290547a 100644
---- a/pkgs/by-name/nu/nuclei-templates/package.nix
-+++ b/pkgs/by-name/nu/nuclei-templates/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/pyghmi/default.nix b/pkgs/development/python-modules/pyghmi/default.nix
+index 002585da278f..59133646877f 100644
+--- a/pkgs/development/python-modules/pyghmi/default.nix
++++ b/pkgs/development/python-modules/pyghmi/default.nix
+@@ -15,12 +15,12 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "nuclei-templates";
--  version = "10.1.7";
-+  version = "10.2.0";
+ buildPythonPackage rec {
+   pname = "pyghmi";
+-  version = "1.5.77";
++  version = "1.6.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei-templates";
-     tag = "v${version}";
--    hash = "sha256-wpsnxaWU3U5dxqGtgF8QyJzbi+Ft9ZHiuEF8WStiCpo=";
-+    hash = "sha256-eOsnyOujOO6q7078XnOUTBgr91SdCGtuc7sFn9UZb70=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-RGV3d944MKrbuBM/eX9NIyHiasmLkkHH+zyeEjkIt7U=";
++    hash = "sha256-jPfGPKQkHLyapGWJ0o05e79pPlw0UWNJeHHJgb+MdFQ=";
    };
  
-   installPhase = ''
+   build-system = [

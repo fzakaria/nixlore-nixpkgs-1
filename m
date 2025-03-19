@@ -1,75 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.indent-tools-nvim: init at 2023-10-28
+Subject: [PATCH 1/1] pmtiles: 1.25.3 -> 1.26.0
 Date: Wed, 19 Mar 2025 08:13:54 +0000
-Message-ID: <391222.patch.dbda72961905@nixpkgs.nixlore.dev>
-In-Reply-To: <391222@nixpkgs.nixlore.dev>
-References: <391222@nixpkgs.nixlore.dev>
+Message-ID: <391223.patch.344cd371e11f@nixpkgs.nixlore.dev>
+In-Reply-To: <391223@nixpkgs.nixlore.dev>
+References: <391223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391222/commits/dbda729619056853e785bce17181ba6c6af94ae1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391223/commits/344cd371e11f61bcf278c51e7eef016b59995b5c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix |  8 ++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 3 files changed, 22 insertions(+)
+ pkgs/by-name/pm/pmtiles/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index f05df01809ff..76b1ecbdd148 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -6138,6 +6138,19 @@ final: prev:
-     meta.hydraPlatforms = [ ];
+diff --git a/pkgs/by-name/pm/pmtiles/package.nix b/pkgs/by-name/pm/pmtiles/package.nix
+index 4c17080a1d0b..3dd33ffb972b 100644
+--- a/pkgs/by-name/pm/pmtiles/package.nix
++++ b/pkgs/by-name/pm/pmtiles/package.nix
+@@ -5,16 +5,16 @@
+ }:
+ buildGoModule rec {
+   pname = "pmtiles";
+-  version = "1.25.3";
++  version = "1.26.0";
+ 
+   src = fetchFromGitHub {
+     owner = "protomaps";
+     repo = "go-pmtiles";
+     tag = "v${version}";
+-    hash = "sha256-usntKGxErwywMy0tVzl0neycrgFQhgLTTdv2u5QwHUQ=";
++    hash = "sha256-J2gR1KJh8mMp9VA3GwXyvg1yM5doMw+X/5zOik0tDm8=";
    };
  
-+  indent-tools-nvim = buildVimPlugin {
-+    pname = "indent-tools.nvim";
-+    version = "2023-10-28";
-+    src = fetchFromGitHub {
-+      owner = "arsham";
-+      repo = "indent-tools.nvim";
-+      rev = "31b839d65aa04b568fabe5e100a63cc44ef3f5d5";
-+      sha256 = "0vw3j9plwi6ari5p5hmds257xw0szlj2ddf75mjfj6nfzd93ni0p";
-+    };
-+    meta.homepage = "https://github.com/arsham/indent-tools.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   indentLine = buildVimPlugin {
-     pname = "indentLine";
-     version = "2023-07-14";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 5ab9c71590a0..ffa18c0da167 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1471,6 +1471,14 @@ in
-     nvimSkipModule = "ibl.config.types";
-   };
+-  vendorHash = "sha256-NQ74rLYhzacOrw6Tl6WoERfqbx2aF9X18rh0oOjCotE=";
++  vendorHash = "sha256-4E7qtP0w/c1LLJ/pNBJFosl1K3ycq4HLfjO0CmHaT3k=";
  
-+  indent-tools-nvim = super.indent-tools-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      arshlib-nvim
-+      nvim-treesitter
-+      nvim-treesitter-textobjects
-+    ];
-+  };
-+
-   instant-nvim = super.instant-nvim.overrideAttrs {
-     nvimSkipModule = [
-       # Requires global variable config
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 28424bbbc3d9..cb5f07e43aa3 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -470,6 +470,7 @@ https://github.com/haya14busa/incsearch-easymotion.vim/,,
- https://github.com/haya14busa/incsearch.vim/,,
- https://github.com/lukas-reineke/indent-blankline.nvim/,,
- https://github.com/Darazaki/indent-o-matic/,,
-+https://github.com/arsham/indent-tools.nvim/,HEAD,
- https://github.com/Yggdroot/indentLine/,,
- https://github.com/ciaranm/inkpot/,,
- https://github.com/jbyuki/instant.nvim/,HEAD,
+   ldflags = [
+     "-s"

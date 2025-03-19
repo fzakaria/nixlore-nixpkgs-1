@@ -1,111 +1,47 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youplot: Update ruby gems to latest versions and deduplicate gems.
-Date: Wed, 19 Mar 2025 18:34:32 +0000
-Message-ID: <391353.patch.974af3844d60@nixpkgs.nixlore.dev>
-In-Reply-To: <391353@nixpkgs.nixlore.dev>
-References: <391353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix typo in `pkgs/README.md`
+Date: Wed, 19 Mar 2025 18:40:49 +0000
+Message-ID: <391354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391353/commits/974af3844d60294aee73d446be10db5850db8e11
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391354
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/youplot/Gemfile.lock |  6 ++---
- pkgs/by-name/yo/youplot/gemset.nix   | 35 +++++++++++++++-------------
- 2 files changed, 21 insertions(+), 20 deletions(-)
+This PR just fixes a tiny grammar error in `pkgs/README.md`, leftover from #250352.
 
-diff --git a/pkgs/by-name/yo/youplot/Gemfile.lock b/pkgs/by-name/yo/youplot/Gemfile.lock
-index b12bb2c00944..31291cd98a91 100644
---- a/pkgs/by-name/yo/youplot/Gemfile.lock
-+++ b/pkgs/by-name/yo/youplot/Gemfile.lock
-@@ -1,7 +1,7 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    csv (3.3.0)
-+    csv (3.3.2)
-     enumerable-statistics (2.0.8)
-     unicode_plot (0.0.5)
-       enumerable-statistics (>= 2.0.1)
-@@ -10,12 +10,10 @@ GEM
-       unicode_plot (>= 0.0.5)
- 
- PLATFORMS
--  x86_64-linux
--  arm64-darwin-22
-   ruby
- 
- DEPENDENCIES
-   youplot
- 
- BUNDLED WITH
--   2.5.16
-+   2.6.2
-diff --git a/pkgs/by-name/yo/youplot/gemset.nix b/pkgs/by-name/yo/youplot/gemset.nix
-index 627338314559..c93e752d6a9f 100644
---- a/pkgs/by-name/yo/youplot/gemset.nix
-+++ b/pkgs/by-name/yo/youplot/gemset.nix
-@@ -1,41 +1,44 @@
- {
-   csv = {
--    groups = ["default"];
--    platforms = [];
-+    groups = [ "default" ];
-+    platforms = [ ];
-     source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "0zfn40dvgjk1xv1z8l11hr9jfg3jncwsc9yhzsz4l4rivkpivg8b";
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0kmx36jjh2sahd989vcvw74lrlv07dqc3rnxchc5sj2ywqsw3w3g";
-       type = "gem";
-     };
--    version = "3.3.0";
-+    version = "3.3.2";
-   };
-   enumerable-statistics = {
--    groups = ["default"];
--    platforms = [];
-+    groups = [ "default" ];
-+    platforms = [ ];
-     source = {
--      remotes = ["https://rubygems.org"];
-+      remotes = [ "https://rubygems.org" ];
-       sha256 = "1cqksgv0cf69cd30kxk2r0lq1y784wn5nvlyabfqilf1vvy6j38y";
-       type = "gem";
-     };
-     version = "2.0.8";
-   };
-   unicode_plot = {
--    dependencies = ["enumerable-statistics"];
--    groups = ["default"];
--    platforms = [];
-+    dependencies = [ "enumerable-statistics" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-     source = {
--      remotes = ["https://rubygems.org"];
-+      remotes = [ "https://rubygems.org" ];
-       sha256 = "0fzpg1zizf19xgfzqw6lmb38xir423wwxb2mjsb3nym6phvn5kli";
-       type = "gem";
-     };
-     version = "0.0.5";
-   };
-   youplot = {
--    dependencies = ["csv" "unicode_plot"];
--    groups = ["default"];
--    platforms = [];
-+    dependencies = [
-+      "csv"
-+      "unicode_plot"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-     source = {
--      remotes = ["https://rubygems.org"];
-+      remotes = [ "https://rubygems.org" ];
-       sha256 = "1p1vbb7p4h5a4r2rwl64gwv6cmf350grjn97zrpjhvrjih81y3yg";
-       type = "gem";
-     };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391354
+base-commit: fda141b06792a1d07401c108b4b068326b6c185b

@@ -1,70 +1,38 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] starship: cleanup
-Date: Wed, 19 Mar 2025 18:13:43 +0000
-Message-ID: <391343.patch.d2ea370197ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] nuclei-templates: 10.1.7 -> 10.2.0
+Date: Wed, 19 Mar 2025 18:13:44 +0000
+Message-ID: <391343.patch.3c7f1f825aca@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/d2ea370197adf214ca04ac767977899b3091ec94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/3c7f1f825aca993ace6061f778e70e6c960b9445
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/starship/package.nix | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ pkgs/by-name/nu/nuclei-templates/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
-index 4505b2e7c754..404816b79a83 100644
---- a/pkgs/by-name/st/starship/package.nix
-+++ b/pkgs/by-name/st/starship/package.nix
-@@ -5,7 +5,7 @@
-   rustPlatform,
-   installShellFiles,
-   writableTmpDirAsHomeHook,
--  git,
-+  gitMinimal,
-   nixosTests,
-   buildPackages,
- }:
-@@ -17,18 +17,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/nu/nuclei-templates/package.nix b/pkgs/by-name/nu/nuclei-templates/package.nix
+index d4a6c82395ae..64f87290547a 100644
+--- a/pkgs/by-name/nu/nuclei-templates/package.nix
++++ b/pkgs/by-name/nu/nuclei-templates/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "nuclei-templates";
+-  version = "10.1.7";
++  version = "10.2.0";
+ 
    src = fetchFromGitHub {
-     owner = "starship";
-     repo = "starship";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-5Euhbuu1uiJ5HJNlPs9sUoGcc5QWqXqNmEH0jpfGLlc=";
+     owner = "projectdiscovery";
+     repo = "nuclei-templates";
+     tag = "v${version}";
+-    hash = "sha256-wpsnxaWU3U5dxqGtgF8QyJzbi+Ft9ZHiuEF8WStiCpo=";
++    hash = "sha256-eOsnyOujOO6q7078XnOUTBgr91SdCGtuc7sFn9UZb70=";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ writableTmpDirAsHomeHook ];
--
--  # tries to access HOME only in aarch64-darwin environment when building mac-notification-sys
--  preBuild = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
--    export HOME=$TMPDIR
--  '';
-+  buildInputs = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+    writableTmpDirAsHomeHook
-+  ];
- 
-   postInstall =
-     ''
-@@ -51,11 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-cxDWaPlNK7POJ3GhA21NlJ6q62bqHdA/4sru5pLkvOA=";
- 
--  nativeCheckInputs = [ git ];
--
--  preCheck = ''
--    HOME=$TMPDIR
--  '';
-+  nativeCheckInputs = [
-+    gitMinimal
-+    writableTmpDirAsHomeHook
-+  ];
- 
-   passthru.tests = {
-     inherit (nixosTests) starship;
+   installPhase = ''

@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.awkward: 2.7.4 -> 2.8.0
-Date: Wed, 19 Mar 2025 23:43:27 +0000
-Message-ID: <391399.rc2004487984@nixpkgs.nixlore.dev>
-In-Reply-To: <391399.rc2004486538@nixpkgs.nixlore.dev>
-References: <391399@nixpkgs.nixlore.dev> <391399.rc2004486538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rasdaemon: 0.8.2 -> 0.8.3
+Date: Wed, 19 Mar 2025 23:44:04 +0000
+Message-ID: <391220.c2738534298@nixpkgs.nixlore.dev>
+In-Reply-To: <391220@nixpkgs.nixlore.dev>
+References: <391220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391399#discussion_r2004487984
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391220#issuecomment-2738534298
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-> @@ -62,31 +61,15 @@ buildPythonPackage rec {
-> [...]
-> +  ];
->  
-> -  disabledTestPaths =
-> -    [
-> -      # Need to be run on a GPU platform.
-> -      "tests-cuda"
-> -    ]
-> -    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+Seems to be broken or requires changes, I get a core dump on x86_64 and aarch64, same as the nixos tests.
 
-Yes, exactly!
+cc @matdibu

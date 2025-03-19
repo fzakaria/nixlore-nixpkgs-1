@@ -1,45 +1,91 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mani: refactor and add self as maintainer
-Date: Wed, 19 Mar 2025 12:06:30 +0000
-Message-ID: <391266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mani: refactor and add self as maintainer
+Date: Wed, 19 Mar 2025 12:06:31 +0000
+Message-ID: <391266.patch.759aed67039d@nixpkgs.nixlore.dev>
+In-Reply-To: <391266@nixpkgs.nixlore.dev>
+References: <391266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391266/commits/759aed67039d380ae3b15a79f0ba133ba847ed4e
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
+ pkgs/by-name/ma/mani/package.nix | 30 ++++++++++++------------------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391266
-base-commit: 7c76d3b20bce2e75a95e3e8d403a0779d9a3f053
+diff --git a/pkgs/by-name/ma/mani/package.nix b/pkgs/by-name/ma/mani/package.nix
+index 395328e94834..b3f663dff5c7 100644
+--- a/pkgs/by-name/ma/mani/package.nix
++++ b/pkgs/by-name/ma/mani/package.nix
+@@ -1,20 +1,20 @@
+ {
++  lib,
++  gitMinimal,
+   buildGoModule,
+   fetchFromGitHub,
+-  lib,
+   installShellFiles,
+-  git,
+   makeWrapper,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "mani";
+   version = "0.30.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alajmo";
+     repo = "mani";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     sha256 = "sha256-LxW9LPK4cXIXhBWPhOYWLeV5PIf+o710SWX8JVpZhPI=";
+   };
+ 
+@@ -27,8 +27,7 @@ buildGoModule rec {
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+-    "-X github.com/alajmo/mani/cmd.version=${version}"
++    "-X github.com/alajmo/mani/cmd.version=${finalAttrs.version}"
+   ];
+ 
+   postInstall = ''
+@@ -38,7 +37,7 @@ buildGoModule rec {
+       --zsh <($out/bin/mani completion zsh)
+ 
+     wrapProgram $out/bin/mani \
+-      --prefix PATH : ${lib.makeBinPath [ git ]}
++      --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
+   '';
+ 
+   # Skip tests
+@@ -46,17 +45,12 @@ buildGoModule rec {
+   # know how to wrap the dependencies for these integration tests so skip for now.
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/alajmo/mani/releases/tag/v${finalAttrs.version}";
+     description = "CLI tool to help you manage multiple repositories";
++    homepage = "https://manicli.com";
++    license = lib.licenses.mit;
+     mainProgram = "mani";
+-    longDescription = ''
+-      mani is a CLI tool that helps you manage multiple repositories. It's useful
+-      when you are working with microservices, multi-project systems, many
+-      libraries or just a bunch of repositories and want a central place for
+-      pulling all repositories and running commands over them.
+-    '';
+-    homepage = "https://manicli.com/";
+-    changelog = "https://github.com/alajmo/mani/releases/tag/v${version}";
+-    license = licenses.mit;
++    maintainers = with lib.maintainers; [ phanirithvij ];
+   };
+-}
++})

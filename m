@@ -1,132 +1,93 @@
-From: "sanana" <umutinanerdogan@pm.me>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixosTests.limine.bios: init
-Date: Wed, 19 Mar 2025 20:10:15 +0000
-Message-ID: <391368.patch.281ee51986cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/qemu-vm: useBootPartition -> useBIOSBoot
+Date: Wed, 19 Mar 2025 20:10:16 +0000
+Message-ID: <391368.patch.cda517e58881@nixpkgs.nixlore.dev>
 In-Reply-To: <391368@nixpkgs.nixlore.dev>
 References: <391368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368/commits/281ee51986cd030b390fa5c1ca560ff29112d5c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368/commits/cda517e58881cea913e4c45833595dd0391e257e
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds a NixOS test for Limine on BIOS systems. It also fixes
-some formatting in `nixos/lib/make-disk-image.nix`.
+useBootPartition was ambiguous, this makes the option more like useEFIBoot
 
 Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- nixos/lib/make-disk-image.nix            | 35 +++++++++++++++---------
- nixos/modules/virtualisation/qemu-vm.nix |  3 ++
- nixos/tests/limine/bios.nix              | 28 +++++++++++++++++++
- nixos/tests/limine/default.nix           |  1 +
- 4 files changed, 54 insertions(+), 13 deletions(-)
- create mode 100644 nixos/tests/limine/bios.nix
+ nixos/modules/virtualisation/qemu-vm.nix | 14 +++++++-------
+ nixos/tests/limine/bios.nix              |  2 +-
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index d418a4146294..b63c64f0188b 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -731,19 +731,28 @@ let
-         ''}
- 
-         ${lib.optionalString installBootLoader ''
--            # In this throwaway resource, we only have /dev/vda, but the actual VM may refer to another disk for bootloader, e.g. /dev/vdb
--            # Use this option to create a symlink from vda to any arbitrary device you want.
--            ${lib.optionalString (config.boot.loader.grub.enable) (
--              lib.concatMapStringsSep " " (
--                device:
--                lib.optionalString (device != "/dev/vda") ''
--                  mkdir -p "$(dirname ${device})"
--                  ln -s /dev/vda ${device}
--                ''
--              ) config.boot.loader.grub.devices
--            )}
--
--            # Set up core system link, bootloader (sd-boot, GRUB, uboot, etc.), etc.
-+          # In this throwaway resource, we only have /dev/vda, but the actual VM may refer to another disk for bootloader, e.g. /dev/vdb
-+          # Use this option to create a symlink from vda to any arbitrary device you want.
-+          ${lib.optionalString (config.boot.loader.grub.enable) (
-+            lib.concatMapStringsSep " " (
-+              device:
-+              lib.optionalString (device != "/dev/vda") ''
-+                mkdir -p "$(dirname ${device})"
-+                ln -s /dev/vda ${device}
-+              ''
-+            ) config.boot.loader.grub.devices
-+          )}
-+          ${
-+            let
-+              limine = config.boot.loader.limine;
-+            in
-+            lib.optionalString (limine.enable && limine.biosSupport && limine.biosDevice != "/dev/vda") ''
-+              mkdir -p "$(dirname ${limine.biosDevice})"
-+              ln -s /dev/vda ${limine.biosDevice}
-+            ''
-+          }
-+
-+          # Set up core system link, bootloader (sd-boot, GRUB, uboot, etc.), etc.
- 
-           # NOTE: systemd-boot-builder.py calls nix-env --list-generations which
-           # clobbers $HOME/.nix-defexpr/channels/nixos This would cause a  folder
 diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 068aa7efa0b1..ce1773a2f86c 100644
+index ce1773a2f86c..02f653922c34 100644
 --- a/nixos/modules/virtualisation/qemu-vm.nix
 +++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -1159,6 +1159,9 @@ in
-       `useBootLoader` useless. You might want to disable one of those options.
-     '';
+@@ -65,12 +65,12 @@ let
+     {
+       useEFIBoot,
+       useDefaultFilesystems,
+-      useBootPartition,
++      useBIOSBoot,
+     }:
+     if useDefaultFilesystems then
+       if useEFIBoot then
+         "efi"
+-      else if useBootPartition then
++      else if useBIOSBoot then
+         "legacy+boot"
+       else
+         "legacy"
+@@ -350,7 +350,7 @@ let
+     onlyNixStore = false;
+     label = rootFilesystemLabel;
+     partitionTableType = selectPartitionTableLayout {
+-      inherit (cfg) useBootPartition useDefaultFilesystems useEFIBoot;
++      inherit (cfg) useBIOSBoot useDefaultFilesystems useEFIBoot;
+     };
+     installBootLoader = cfg.installBootLoader;
+     touchEFIVars = cfg.useEFIBoot;
+@@ -448,13 +448,13 @@ in
+       default =
+         if cfg.useEFIBoot then
+           "/dev/disk/by-label/${espFilesystemLabel}"
+-        else if cfg.useBootPartition then
++        else if cfg.useBIOSBoot then
+           "/dev/disk/by-label/BOOT"
+         else
+           null;
+       defaultText = literalExpression ''
+         if cfg.useEFIBoot then "/dev/disk/by-label/${espFilesystemLabel}"
+-        else if cfg.useBootPartition then "/dev/disk/by-label/BOOT"
++        else if cfg.useBIOSBoot then "/dev/disk/by-label/BOOT"
+         else null'';
+       example = "/dev/disk/by-label/esp";
+       description = ''
+@@ -952,11 +952,11 @@ in
+       '';
+     };
  
-+    # Install Limine on the bootloader device
-+    boot.loader.limine.biosDevice = cfg.bootLoaderDevice;
-+
-     # In UEFI boot, we use a EFI-only partition table layout, thus GRUB will fail when trying to install
-     # legacy and UEFI. In order to avoid this, we have to put "nodev" to force UEFI-only installs.
-     # Otherwise, we set the proper bootloader device for this.
+-    virtualisation.useBootPartition = mkEnableOption null // {
++    virtualisation.useBIOSBoot = mkEnableOption null // {
+       description = ''
+         If enabled for legacy MBR VMs, the VM image will have a separate boot
+         partition mounted at /boot.
+-        useBootPartition is ignored if useEFIBoot == true.
++        useBIOSBoot is ignored if useEFIBoot == true.
+       '';
+     };
+ 
 diff --git a/nixos/tests/limine/bios.nix b/nixos/tests/limine/bios.nix
-new file mode 100644
-index 000000000000..bc22af764c66
---- /dev/null
+index bc22af764c66..5d367934b660 100644
+--- a/nixos/tests/limine/bios.nix
 +++ b/nixos/tests/limine/bios.nix
-@@ -0,0 +1,28 @@
-+{ lib, ... }:
-+{
-+  name = "bios";
-+  meta.maintainers = with lib.maintainers; [
-+    lzcunt
-+    phip1611
-+    programmerlexi
-+  ];
-+  meta.platforms = [
-+    "i686-linux"
-+    "x86_64-linux"
-+  ];
-+  nodes.machine =
-+    { ... }:
-+    {
-+      virtualisation.useBootLoader = true;
-+      virtualisation.useBootPartition = true;
-+      boot.loader.limine.enable = true;
-+      boot.loader.limine.efiSupport = false;
-+      boot.loader.timeout = 0;
-+    };
-+
-+  testScript = ''
-+    machine.start()
-+    with subtest('Machine boots correctly'):
-+      machine.wait_for_unit('multi-user.target')
-+  '';
-+}
-diff --git a/nixos/tests/limine/default.nix b/nixos/tests/limine/default.nix
-index dad761b1f882..6923fb4de62b 100644
---- a/nixos/tests/limine/default.nix
-+++ b/nixos/tests/limine/default.nix
-@@ -3,6 +3,7 @@
-   ...
- }:
- {
-+  bios = runTest ./bios.nix;
-   checksum = runTest ./checksum.nix;
-   secureBoot = runTest ./secure-boot.nix;
-   specialisations = runTest ./specialisations.nix;
+@@ -14,7 +14,7 @@
+     { ... }:
+     {
+       virtualisation.useBootLoader = true;
+-      virtualisation.useBootPartition = true;
++      virtualisation.useBIOSBoot = true;
+       boot.loader.limine.enable = true;
+       boot.loader.limine.efiSupport = false;
+       boot.loader.timeout = 0;

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-desktop: 1.7.1 -> 1.8.0
-Date: Wed, 19 Mar 2025 22:35:04 +0000
-Message-ID: <390767.c2738337141@nixpkgs.nixlore.dev>
-In-Reply-To: <390767@nixpkgs.nixlore.dev>
-References: <390767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 0.10.0 -> 0.20.2
+Date: Wed, 19 Mar 2025 22:37:21 +0000
+Message-ID: <390915.c2738343266@nixpkgs.nixlore.dev>
+In-Reply-To: <390915@nixpkgs.nixlore.dev>
+References: <390915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390767#issuecomment-2738337141
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390915#issuecomment-2738343266
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

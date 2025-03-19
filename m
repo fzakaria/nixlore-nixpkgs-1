@@ -1,17 +1,15 @@
-From: "asininemonkey" <asininemonkey@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terramate: 0.12.1 -> 0.13.0
-Date: Wed, 19 Mar 2025 10:08:29 +0000
-Message-ID: <391159.r2697792786@nixpkgs.nixlore.dev>
-In-Reply-To: <391159@nixpkgs.nixlore.dev>
-References: <391159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gtk4_4.16.12_=E2=86=92_4.18.12?=
+Date: Wed, 19 Mar 2025 10:10:28 +0000
+Message-ID: <391242.c2736030901@nixpkgs.nixlore.dev>
+In-Reply-To: <391242@nixpkgs.nixlore.dev>
+References: <391242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391159#pullrequestreview-2697792786
-X-GitHub-Login: asininemonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391242#issuecomment-2736030901
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>
+Part of https://github.com/NixOS/nixpkgs/pull/386514

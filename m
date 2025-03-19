@@ -1,49 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] xsokoban: fix build agaist gcc-14
-Date: Wed, 19 Mar 2025 18:13:54 +0000
-Message-ID: <391343.patch.5ac792da3f78@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python312Packages.onedrive-personal-sdk: 0.0.13 -> 0.0.14
+Date: Wed, 19 Mar 2025 18:13:55 +0000
+Message-ID: <391343.patch.6706d2863be2@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/5ac792da3f78822fb930b823eba3c4773eedc160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/6706d2863be21ca2f96ed044df889b2753280e58
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a really old program. Let's disable most implicit
-declarations to restore the build.
 ---
- pkgs/by-name/xs/xsokoban/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/onedrive-personal-sdk/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xs/xsokoban/package.nix b/pkgs/by-name/xs/xsokoban/package.nix
-index e0ff0a30f15c..cf36c5d16418 100644
---- a/pkgs/by-name/xs/xsokoban/package.nix
-+++ b/pkgs/by-name/xs/xsokoban/package.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     libXt
-   ];
+diff --git a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
+index 635ec7a857aa..73d47cff1c08 100644
+--- a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
++++ b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
+@@ -9,14 +9,14 @@
  
--  env.NIX_CFLAGS_COMPILE = "-I${libXpm.dev}/include/X11";
-+  env.NIX_CFLAGS_COMPILE = "-I${libXpm.dev}/include/X11 -Wno-error=implicit-int -Wno-error=implicit-function-declaration";
+ buildPythonPackage rec {
+   pname = "onedrive-personal-sdk";
+-  version = "0.0.13";
++  version = "0.0.14";
+   pyproject = true;
  
-   hardeningDisable = [ "format" ];
+   src = fetchFromGitHub {
+     owner = "zweckj";
+     repo = "onedrive-personal-sdk";
+     tag = "v${version}";
+-    hash = "sha256-uR3uqMgRGY3KNWZtNO2OIM2/LcZKyeWvhnFuQvmgPrE=";
++    hash = "sha256-WdnkIMmTzvid2bl7n9NHMtF153O91hutMib8bs5BgIs=";
+   };
  
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     sed -e 's/getline/my_getline/' -i score.c
-+    sed -e 's/getpass/my_getpass/' -i externs.h display.c
- 
-     chmod a+rw config.h
-     cat >>config.h <<EOF
-@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "X sokoban";
-+    homepage = "https://www.cs.cornell.edu/andru/xsokoban.html";
-     mainProgram = "xsokoban";
-     license = licenses.publicDomain;
-     maintainers = [ maintainers.raskin ];
+   build-system = [ setuptools ];

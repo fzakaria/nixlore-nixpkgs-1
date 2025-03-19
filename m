@@ -1,165 +1,21 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.124.04 -> 570.133.07
-Date: Wed, 19 Mar 2025 16:46:27 +0000
-Message-ID: <391307.c2737361241@nixpkgs.nixlore.dev>
-In-Reply-To: <391307@nixpkgs.nixlore.dev>
-References: <391307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: Fix reading generations for primary profile and specialisations
+Date: Wed, 19 Mar 2025 16:49:41 +0000
+Message-ID: <391210.c2737371641@nixpkgs.nixlore.dev>
+In-Reply-To: <391210@nixpkgs.nixlore.dev>
+References: <391210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391307#issuecomment-2737361241
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391210#issuecomment-2737371641
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > This was discussed on Matrix, this isn't a big problem.
+> 
+> Context? In a public Matrix instance?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In #dev:nixos.org. I've asked people's opinions about the 50/72 rule, where the general consensus seems to be that it's unenforceable without a lint and would be a trivial nitpick spammed in reviews. In hindsight, I agree with this. Your comment still applies, the commit message should probably be hard-wrapped. My comment about the 50/72 rule is unenforceable and could not be adopted in nixpkgs so I won't be nitpicking over it.
 
-Command: `nixpkgs-review pr 391307 --checkout commit`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 5 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
-
-  :x: 5 packages failed to build:
-
-- linuxKernel.packages.linux_5_4.nvidia_x11
-- linuxKernel.packages.linux_5_4.nvidia_x11.bin
-- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open
-
-  :white_check_mark: 124 packages built:
-
-- bottles
-- bottles-unwrapped
-- gl-gsync-demo
-- gwe
-- heroic
-- libvibrant
-- linuxKernel.packages.linux_5_10.nvidia_x11
-- linuxKernel.packages.linux_5_10.nvidia_x11.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_15.nvidia_x11
-- linuxKernel.packages.linux_5_15.nvidia_x11.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_1.nvidia_x11
-- linuxKernel.packages.linux_6_1.nvidia_x11.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_11.nvidia_x11
-- linuxKernel.packages.linux_6_11.nvidia_x11.bin
-- linuxKernel.packages.linux_6_11.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_11.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_11.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_11_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_11_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_11_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_11_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_12.nvidia_x11
-- linuxKernel.packages.linux_6_12.nvidia_x11.bin
-- linuxKernel.packages.linux_6_12.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_12.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_12.nvidia_x11_beta_open
-- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11)
-- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta_open)
-- linuxKernel.packages.linux_6_13.nvidia_x11
-- linuxKernel.packages.linux_6_13.nvidia_x11.bin
-- linuxKernel.packages.linux_6_13.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_13.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_13.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_13_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_6.nvidia_x11
-- linuxKernel.packages.linux_6_6.nvidia_x11.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_6.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_beta_open
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.bin
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.firmware
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11.lib32
-- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta_open
-- linuxKernel.packages.linux_ham.nvidia_x11
-- linuxKernel.packages.linux_ham.nvidia_x11.bin
-- linuxKernel.packages.linux_ham.nvidia_x11.firmware
-- linuxKernel.packages.linux_ham.nvidia_x11.lib32
-- linuxKernel.packages.linux_ham.nvidia_x11_beta_open
-- linuxKernel.packages.linux_latest_libre.nvidia_x11
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
-- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open
-- linuxKernel.packages.linux_libre.nvidia_x11
-- linuxKernel.packages.linux_libre.nvidia_x11.bin
-- linuxKernel.packages.linux_libre.nvidia_x11.firmware
-- linuxKernel.packages.linux_libre.nvidia_x11.lib32
-- linuxKernel.packages.linux_libre.nvidia_x11_beta_open
-- linuxKernel.packages.linux_lqx.nvidia_x11
-- linuxKernel.packages.linux_lqx.nvidia_x11.bin
-- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
-- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
-- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11
-- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
-- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
-- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
-- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
-- linuxKernel.packages.linux_zen.nvidia_x11
-- linuxKernel.packages.linux_zen.nvidia_x11.bin
-- linuxKernel.packages.linux_zen.nvidia_x11.firmware
-- linuxKernel.packages.linux_zen.nvidia_x11.lib32
-- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
-- mangohud
-- mangohud.doc
-- mangohud.man
-- mangojuice
-- monitor
-- nvfancontrol
-- tuxclocker
-- tuxclocker-nvidia-plugin
-- tuxclocker-plugins-with-unfree
-- vibrantlinux
-- xfce.xfce4-sensors-plugin
-- xpraWithNvenc
-- xpraWithNvenc.dist
+TL;DR: my comment doesn't apply and this discussion doesn't involve your comment, so no worries. I'd suggest the commit summary (first line) be untouched (it probably couldn't be made shorter) but the rest (the commit body) wrapped at whereever @boomshroom wants (just don't make single line paragraphs and it's good). Nitpicky stylistic choices about commit messages usually shouldn't block the PR.

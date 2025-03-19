@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libblake3: 1.6.1 -> 1.7.0; enable TBB multi-threading support
-Date: Wed, 19 Mar 2025 22:11:04 +0000
-Message-ID: <390458.c2738287520@nixpkgs.nixlore.dev>
-In-Reply-To: <390458@nixpkgs.nixlore.dev>
-References: <390458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [24.11] electron-{source,bin,chromedriver}: 33.4.3 -> 33.4.5, 34.3.2 -> 34.3.3
+Date: Wed, 19 Mar 2025 22:14:09 +0000
+Message-ID: <390123.c2738293085@nixpkgs.nixlore.dev>
+In-Reply-To: <390123@nixpkgs.nixlore.dev>
+References: <390123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390458#issuecomment-2738287520
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390123#issuecomment-2738293085
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@silvanshade You can backport the `tbb` version you need to 24.11 as a new package. I think that should unblock you?
+@TomaSajt can you clarify what is missing for you to approve or merge this PR? If you want to be safe about the CI, I can open a new PR based on a new branch name, which should resolve the current CI issue.

@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.conduit[-mpi]: init at 0.9.3
-Date: Wed, 19 Mar 2025 22:51:26 +0000
-Message-ID: <391333.rc2004426523@nixpkgs.nixlore.dev>
-In-Reply-To: <391333.rc2004349976@nixpkgs.nixlore.dev>
-References: <391333@nixpkgs.nixlore.dev> <391333.rc2004349976@nixpkgs.nixlore.dev>
+Subject: Re: nixos/frigate: api urls broken
+Date: Wed, 19 Mar 2025 22:55:45 +0000
+Message-ID: <391383.c2738403707@nixpkgs.nixlore.dev>
+In-Reply-To: <391383@nixpkgs.nixlore.dev>
+References: <391383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391333#discussion_r2004426523
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391383#issuecomment-2738403707
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/conduit/default.nix b/pkgs/development/python-modules/conduit/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +          "'-j2'" \
-> +          "f'-j{os.environ.get(\"NIX_BUILD_CORES\")}'"
-> +    ''
-> +    + lib.optionalString mpiSupport ''
-> +      substituteInPlace setup.py \
-> +        --replace-fail \
-> +          "cmake_args = [" \
-> +          "cmake_args = ['${mpiCmakeFlags}', "
-
-I tried a few things, but it seems to be even uglier. Did you have something specific in mind?
+Are you mixing nixpkgs versions? Given that this module change is only on nixos-unstable, but you are saying that you run nixos-24.11.

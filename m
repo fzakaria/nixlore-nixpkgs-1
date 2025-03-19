@@ -1,93 +1,47 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/qemu-vm: useBootPartition -> useBIOSBoot
-Date: Wed, 19 Mar 2025 20:10:16 +0000
-Message-ID: <391368.patch.cda517e58881@nixpkgs.nixlore.dev>
-In-Reply-To: <391368@nixpkgs.nixlore.dev>
-References: <391368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefect: 3.2.7 -> 3.2.13
+Date: Wed, 19 Mar 2025 20:14:32 +0000
+Message-ID: <391369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368/commits/cda517e58881cea913e4c45833595dd0391e257e
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391369
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-useBootPartition was ambiguous, this makes the option more like useEFIBoot
+## Things done
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+Just a simple update, the patch has been accepted upstream.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 14 +++++++-------
- nixos/tests/limine/bios.nix              |  2 +-
- 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index ce1773a2f86c..02f653922c34 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -65,12 +65,12 @@ let
-     {
-       useEFIBoot,
-       useDefaultFilesystems,
--      useBootPartition,
-+      useBIOSBoot,
-     }:
-     if useDefaultFilesystems then
-       if useEFIBoot then
-         "efi"
--      else if useBootPartition then
-+      else if useBIOSBoot then
-         "legacy+boot"
-       else
-         "legacy"
-@@ -350,7 +350,7 @@ let
-     onlyNixStore = false;
-     label = rootFilesystemLabel;
-     partitionTableType = selectPartitionTableLayout {
--      inherit (cfg) useBootPartition useDefaultFilesystems useEFIBoot;
-+      inherit (cfg) useBIOSBoot useDefaultFilesystems useEFIBoot;
-     };
-     installBootLoader = cfg.installBootLoader;
-     touchEFIVars = cfg.useEFIBoot;
-@@ -448,13 +448,13 @@ in
-       default =
-         if cfg.useEFIBoot then
-           "/dev/disk/by-label/${espFilesystemLabel}"
--        else if cfg.useBootPartition then
-+        else if cfg.useBIOSBoot then
-           "/dev/disk/by-label/BOOT"
-         else
-           null;
-       defaultText = literalExpression ''
-         if cfg.useEFIBoot then "/dev/disk/by-label/${espFilesystemLabel}"
--        else if cfg.useBootPartition then "/dev/disk/by-label/BOOT"
-+        else if cfg.useBIOSBoot then "/dev/disk/by-label/BOOT"
-         else null'';
-       example = "/dev/disk/by-label/esp";
-       description = ''
-@@ -952,11 +952,11 @@ in
-       '';
-     };
- 
--    virtualisation.useBootPartition = mkEnableOption null // {
-+    virtualisation.useBIOSBoot = mkEnableOption null // {
-       description = ''
-         If enabled for legacy MBR VMs, the VM image will have a separate boot
-         partition mounted at /boot.
--        useBootPartition is ignored if useEFIBoot == true.
-+        useBIOSBoot is ignored if useEFIBoot == true.
-       '';
-     };
- 
-diff --git a/nixos/tests/limine/bios.nix b/nixos/tests/limine/bios.nix
-index bc22af764c66..5d367934b660 100644
---- a/nixos/tests/limine/bios.nix
-+++ b/nixos/tests/limine/bios.nix
-@@ -14,7 +14,7 @@
-     { ... }:
-     {
-       virtualisation.useBootLoader = true;
--      virtualisation.useBootPartition = true;
-+      virtualisation.useBIOSBoot = true;
-       boot.loader.limine.enable = true;
-       boot.loader.limine.efiSupport = false;
-       boot.loader.timeout = 0;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391369
+base-commit: bb3980abc0e39900c8d8e9e5f3a13ceaf859ef0c

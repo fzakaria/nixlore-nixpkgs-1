@@ -1,26 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
-Date: Wed, 19 Mar 2025 16:36:29 +0000
-Message-ID: <388953.c2737325546@nixpkgs.nixlore.dev>
-In-Reply-To: <388953@nixpkgs.nixlore.dev>
-References: <388953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] penpot-desktop: 0.10.0 -> 0.11.0
+Date: Wed, 19 Mar 2025 17:14:38 +0000
+Message-ID: <388752.merged.1742404478@nixpkgs.nixlore.dev>
+In-Reply-To: <388752@nixpkgs.nixlore.dev>
+References: <388752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#issuecomment-2737325546
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388752
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ git branch --show-current
-h2o-module-quic
-$ uname -srvm
-Linux 6.12.19 #1-NixOS SMP PREEMPT_DYNAMIC Thu Mar 13 12:02:20 UTC 2025 x86_64
-$ nix-build -A nixosTests.h2o --builders ""
-/nix/store/fj55c1011arlgxp1xxa1hmx9gi98wn88-vm-test-run-h2o-basic
-/nix/store/7g6iv9a3v1cdgcvrhxlk3f5p9x9wwikp-vm-test-run-h2o-mruby
-/nix/store/fsd9mab3pym32qh2sjwabmj4syrzy985-vm-test-run-h2o-tls-recommendations
-```
-
-… with identical outputs
+Merged into master as 3210c8b7fa5310fe829a4064a1f4bb4d03047614.

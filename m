@@ -1,43 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] chirpstack-mqtt-forwarder: 4.3.1 -> 4.3.2
-Date: Wed, 19 Mar 2025 18:13:49 +0000
-Message-ID: <391343.patch.65459721a262@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] chirpstack-udp-forwarder: 4.1.8 -> 4.1.10
+Date: Wed, 19 Mar 2025 18:13:50 +0000
+Message-ID: <391343.patch.2ea1b6083b91@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/65459721a262969bf4b5f2c61f64f18675134d7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/2ea1b6083b911d5636c6c5d1ef332cfc7e60bf03
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix | 6 +++---
+ pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
-index 16f2cf22ffa7..201b76b285e5 100644
---- a/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
+diff --git a/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
+index 6c07e39e421a..f8b2355d0e2a 100644
+--- a/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
++++ b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
 @@ -9,17 +9,17 @@
  }:
  rustPlatform.buildRustPackage rec {
-   pname = "chirpstack-mqtt-forwarder";
--  version = "4.3.1";
-+  version = "4.3.2";
+   pname = "chirpstack-udp-forwarder";
+-  version = "4.1.8";
++  version = "4.1.10";
  
    src = fetchFromGitHub {
      owner = "chirpstack";
-     repo = "chirpstack-mqtt-forwarder";
+     repo = "chirpstack-udp-forwarder";
      rev = "v${version}";
--    hash = "sha256-jbu8O1Wag6KpN49VyXsYO8os95ctZjzuxKXoDMLyiKU=";
-+    hash = "sha256-JsRhgSEA5xdpeljdA9/h5bVGytt6rIvX3FqI6ZiCLys=";
+-    hash = "sha256-Snj5nKyFsq8WJJNw1d8O/YX/dZ/tCTVBw5R8kXJvsa4=";
++    hash = "sha256-71pzD1wF6oNgi2eP/f/buX/vWpZda5DpD2mN1F7n3lk=";
    };
  
    useFetchCargoVendor = true;
--  cargoHash = "sha256-ks92eXKWWiEIhNhEMMN2VH970u64nBWLGObOda74c0o=";
-+  cargoHash = "sha256-6kN4ml7JVW6Ygw9+wg79h+1zv/HPNjTw1FZlOOl7jGc=";
+-  cargoHash = "sha256-ntY0Ze9MlbdRnmzA5AJN4Hjlhv18Iboj83gba8A4xHw=";
++  cargoHash = "sha256-3RrFA/THO9fWfk41nVbFGFv/VeFOcdN2mWgshC5PODw=";
  
    nativeBuildInputs = [ protobuf ];
  

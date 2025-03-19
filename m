@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] terramate: 0.12.1 -> 0.13.0
-Date: Wed, 19 Mar 2025 03:13:55 +0000
-Message-ID: <391159.patch.ad79ee1ac244@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terramate: fix darwin
+Date: Wed, 19 Mar 2025 03:13:56 +0000
+Message-ID: <391159.patch.061e01c289d6@nixpkgs.nixlore.dev>
 In-Reply-To: <391159@nixpkgs.nixlore.dev>
 References: <391159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391159/commits/ad79ee1ac24485a3b5cd67f0b5f2e929b306468a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391159/commits/061e01c289d61bd847f1cc1828dd7160cdb662c9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+http: TLS handshake error from 127.0.0.1:53166: remote error: tls: bad
+certificate
 ---
- pkgs/by-name/te/terramate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/terramate/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/te/terramate/package.nix b/pkgs/by-name/te/terramate/package.nix
-index ae08e96860aa..59b9478fb1f8 100644
+index 59b9478fb1f8..0d388b76ea8d 100644
 --- a/pkgs/by-name/te/terramate/package.nix
 +++ b/pkgs/by-name/te/terramate/package.nix
-@@ -6,13 +6,13 @@
+@@ -22,6 +22,9 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "terramate";
--  version = "0.12.1";
-+  version = "0.13.0";
+   ldflags = [ "-extldflags" "-static" ];
  
-   src = fetchFromGitHub {
-     owner = "terramate-io";
-     repo = "terramate";
-     rev = "v${version}";
--    hash = "sha256-e1eSKLBTPor7P78LOlZJDj31eB61x++9IF/Ebcpys+E=";
-+    hash = "sha256-9Bv4FlQzUX/mnSlv1qZqVER/JS0gr3HHmPV+axHKgJw=";
-   };
++  # Needed for the tests to pass on macOS
++  __darwinAllowLocalNetworking = true;
++
+   # Disable failing E2E tests preventing the package from building
+   excludedPackages = [ "./e2etests/cloud" "./e2etests/core" ];
  
-   vendorHash = "sha256-EdrELFQYQ5clUQJQdB/tlr9IhZz3+CF0jUKH7F6kCM8=";

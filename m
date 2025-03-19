@@ -1,103 +1,47 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] treewide: use `hash = "sha256-.*"` in all touched files whenever possible
-Date: Wed, 19 Mar 2025 11:57:15 +0000
-Message-ID: <391262.patch.4c9993c5a4ad@nixpkgs.nixlore.dev>
-In-Reply-To: <391262@nixpkgs.nixlore.dev>
-References: <391262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] druid: fix broken symlink; 31.0.1 -> 32.0.0
+Date: Wed, 19 Mar 2025 12:01:02 +0000
+Message-ID: <391263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391262/commits/4c9993c5a4ad3730d1c247a6387cef7c7fe97261
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391263
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... but only when it does not require editing the hash itself, i.e.,  keeping
-non-`base64` hashes as-is.
----
- pkgs/applications/misc/devilspie2/default.nix          | 2 +-
- pkgs/by-name/m1/m17n_db/package.nix                    | 2 +-
- pkgs/by-name/mi/mi2ly/package.nix                      | 2 +-
- pkgs/by-name/xl/xlog/package.nix                       | 2 +-
- pkgs/by-name/xm/xmlsec/package.nix                     | 2 +-
- pkgs/development/python-modules/matplotlib/default.nix | 2 +-
- 6 files changed, 6 insertions(+), 6 deletions(-)
+There was a dangling symlink left, which was caused by 19396e3 renaming the .jar file. This was turned into an error by #370750, causing the build to fail. See https://github.com/apache/druid/releases/tag/druid-32.0.0 and https://github.com/apache/druid/releases/tag/druid-31.0.1 for the changelogs.
 
-diff --git a/pkgs/applications/misc/devilspie2/default.nix b/pkgs/applications/misc/devilspie2/default.nix
-index e71b189e8e7c..8fc86ff3a3ba 100644
---- a/pkgs/applications/misc/devilspie2/default.nix
-+++ b/pkgs/applications/misc/devilspie2/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://savannah/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "Cp8erdKyKjGBY+QYAGXUlSIboaQ60gIepoZs0RgEJkA=";
-+    hash = "sha256-Cp8erdKyKjGBY+QYAGXUlSIboaQ60gIepoZs0RgEJkA=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/m1/m17n_db/package.nix b/pkgs/by-name/m1/m17n_db/package.nix
-index 4029a1bac1dd..416479917efc 100644
---- a/pkgs/by-name/m1/m17n_db/package.nix
-+++ b/pkgs/by-name/m1/m17n_db/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://savannah/m17n/${pname}-${version}.tar.gz";
--    sha256 = "sha256-SBJUo4CqnGbX9Ow6o3Kn4dL+R/w53252BEvUQBfEJKQ=";
-+    hash = "sha256-SBJUo4CqnGbX9Ow6o3Kn4dL+R/w53252BEvUQBfEJKQ=";
-   };
- 
-   nativeBuildInputs = [ gettext ];
-diff --git a/pkgs/by-name/mi/mi2ly/package.nix b/pkgs/by-name/mi/mi2ly/package.nix
-index 1676e0de0b82..f78d1df79a5e 100644
---- a/pkgs/by-name/mi/mi2ly/package.nix
-+++ b/pkgs/by-name/mi/mi2ly/package.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://savannah/${pname}/${pname}.${version}.tar.bz2";
--    sha256 = "sha256-lFbqH+syFaQDMbXfb+OUcWnyKnjfVz9yl7DbTTn7JKw=";
-+    hash = "sha256-lFbqH+syFaQDMbXfb+OUcWnyKnjfVz9yl7DbTTn7JKw=";
-   };
- 
-   sourceRoot = ".";
-diff --git a/pkgs/by-name/xl/xlog/package.nix b/pkgs/by-name/xl/xlog/package.nix
-index 1f6b01a76fb6..a424c48df43f 100644
---- a/pkgs/by-name/xl/xlog/package.nix
-+++ b/pkgs/by-name/xl/xlog/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-NYC3LgoLXnJQURcZTc2xHOzOleotrWtOETMBgadf2qU=";
-+    hash = "sha256-NYC3LgoLXnJQURcZTc2xHOzOleotrWtOETMBgadf2qU=";
-   };
- 
-   # glib-2.62 deprecations
-diff --git a/pkgs/by-name/xm/xmlsec/package.nix b/pkgs/by-name/xm/xmlsec/package.nix
-index 08109f4a00d7..f1b8f9b472e3 100644
---- a/pkgs/by-name/xm/xmlsec/package.nix
-+++ b/pkgs/by-name/xm/xmlsec/package.nix
-@@ -27,7 +27,7 @@ lib.fix (
-         # for when the ${version} gets older than the last two
-         "https://www.aleksey.com/xmlsec/download/older-releases/xmlsec1-${version}.tar.gz"
-       ];
--      sha256 = "sha256-2C6TtpuKogWmFrYpF6JpMiv2Oj6q+zd1AU5hdSsgE+o=";
-+      hash = "sha256-2C6TtpuKogWmFrYpF6JpMiv2Oj6q+zd1AU5hdSsgE+o=";
-     };
- 
-     patches = [
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 269cf74879da..735e13d74142 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -193,7 +193,7 @@ buildPythonPackage rec {
-       freetype = freetype.overrideAttrs (_: {
-         src = fetchurl {
-           url = "mirror://savannah/freetype/freetype-old/freetype-2.6.1.tar.gz";
--          sha256 = "sha256-Cjx9+9ptoej84pIy6OltmHq6u79x68jHVlnkEyw2cBQ=";
-+          hash = "sha256-Cjx9+9ptoej84pIy6OltmHq6u79x68jHVlnkEyw2cBQ=";
-         };
-         patches = [ ];
-       });
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391263
+base-commit: 044bc3de8ef5c79141e63f38c74a06474e4ccc28

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 570.124.04 -> 570.133.07
-Date: Wed, 19 Mar 2025 21:32:15 +0000
-Message-ID: <391307.r2700288319@nixpkgs.nixlore.dev>
-In-Reply-To: <391307@nixpkgs.nixlore.dev>
-References: <391307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoci: 0.1.5 -> 0.1.6
+Date: Wed, 19 Mar 2025 21:32:35 +0000
+Message-ID: <391296.r2700289081@nixpkgs.nixlore.dev>
+In-Reply-To: <391296@nixpkgs.nixlore.dev>
+References: <391296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391307#pullrequestreview-2700288319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391296#pullrequestreview-2700289081
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linuxPackages.nvidiaPackages -> linuxPackages.nvidiaPackages.production?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

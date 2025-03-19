@@ -1,12 +1,12 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nextcloud30: 30.0.7 -> 30.0.8
-Date: Wed, 19 Mar 2025 17:23:47 +0000
-Message-ID: <391326.patch.3ebcaa64e18c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nextcloud31: 31.0.1 -> 31.0.2
+Date: Wed, 19 Mar 2025 17:23:48 +0000
+Message-ID: <391326.patch.1a1c801b3927@nixpkgs.nixlore.dev>
 In-Reply-To: <391326@nixpkgs.nixlore.dev>
 References: <391326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391326/commits/3ebcaa64e18cdf2a20ce0c8ed431e7462afee804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391326/commits/1a1c801b39278e2daa319f8ca70397b6550c6947
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/servers/nextcloud/default.nix      |  4 ++--
- pkgs/servers/nextcloud/packages/30.json | 20 ++++++++++----------
+ pkgs/servers/nextcloud/packages/31.json | 20 ++++++++++----------
  2 files changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 2cc27f223524..a114dab4b263 100644
+index a114dab4b263..72bdd6ba0800 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -66,8 +66,8 @@ in
+@@ -72,8 +72,8 @@ in
    };
  
-   nextcloud30 = generic {
--    version = "30.0.7";
--    hash = "sha256-3HIxyDKEBoPLcsPYognaFETVXBNVSoTrn656dfDBJQY=";
-+    version = "30.0.8";
-+    hash = "sha256-uwhqES+zUW50SSHXrhSCzBvVN+39HxQFHBNI1LatWKI=";
-     packages = nextcloud30Packages;
+   nextcloud31 = generic {
+-    version = "31.0.1";
+-    hash = "sha256-ufoEWK7JS+e7KHhp+WC7yHBZLZP7w1JxYGwx5Hfk57I=";
++    version = "31.0.2";
++    hash = "sha256-ALVyERt8K5iELZXARt5570Y8z63IoEtUAGx4bh+UwxA=";
+     packages = nextcloud31Packages;
    };
  
-diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
-index 4f1bdf116b96..0346c5ea1d1a 100644
---- a/pkgs/servers/nextcloud/packages/30.json
-+++ b/pkgs/servers/nextcloud/packages/30.json
+diff --git a/pkgs/servers/nextcloud/packages/31.json b/pkgs/servers/nextcloud/packages/31.json
+index 2fe69cf9d338..b2b7bcce45e2 100644
+--- a/pkgs/servers/nextcloud/packages/31.json
++++ b/pkgs/servers/nextcloud/packages/31.json
 @@ -20,9 +20,9 @@
      ]
    },
@@ -53,13 +53,13 @@ index 4f1bdf116b96..0346c5ea1d1a 100644
      ]
    },
    "groupfolders": {
--    "hash": "sha256-zWRg9oqEhD0SGL82LB1HxbkLt3CbcQsgrBXlCLy94h8=",
--    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v18.1.1/groupfolders-v18.1.1.tar.gz",
--    "version": "18.1.1",
+-    "hash": "sha256-xotf3sAiP1sQNHfL+2kuE04YsbV4rGfDYDyZUkteGHY=",
+-    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v19.0.3/groupfolders-v19.0.3.tar.gz",
+-    "version": "19.0.3",
 -    "description": "Admin configured folders shared with everyone in a group.\n\nFolders can be configured from *Group folders* in the admin settings.\n\nAfter a folder is created, the admin can give access to the folder to one or more groups, control their write/sharing permissions and assign a quota for the folder.",
-+    "hash": "sha256-xlxc4m0xxjrI3Pi+1L63Sm4wQCjJdkHD9JPorsrI5e0=",
-+    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v18.1.2/groupfolders-v18.1.2.tar.gz",
-+    "version": "18.1.2",
++    "hash": "sha256-lFIXNbBqdRHEvNFu2P68IF4v0+E4rFWLdRJYWm3RM/k=",
++    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v19.0.4/groupfolders-v19.0.4.tar.gz",
++    "version": "19.0.4",
 +    "description": "Admin configured folders shared with everyone in a team.\n\nFolders can be configured from *Team folders* in the admin settings.\n\nAfter a folder is created, the admin can give access to the folder to one or more teams, control their write/sharing permissions and assign a quota for the folder.",
      "homepage": "https://github.com/nextcloud/groupfolders",
      "licenses": [

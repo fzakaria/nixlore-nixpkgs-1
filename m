@@ -1,44 +1,19 @@
-From: "dandedotdev" <dandedotdev@users.noreply.github.com>
+From: "rickswe" <rickswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yew-fmt: 0.5.5 -> 0.6
-Date: Wed, 19 Mar 2025 03:34:51 +0000
-Message-ID: <390947.rc2002351575@nixpkgs.nixlore.dev>
-In-Reply-To: <390947.rc2001535013@nixpkgs.nixlore.dev>
-References: <390947@nixpkgs.nixlore.dev> <390947.rc2001535013@nixpkgs.nixlore.dev>
+Subject: Re: python3.12-wasmer-1.1.1 marked as broken
+Date: Wed, 19 Mar 2025 03:35:20 +0000
+Message-ID: <390963.c2735236183@nixpkgs.nixlore.dev>
+In-Reply-To: <390963@nixpkgs.nixlore.dev>
+References: <390963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390947#discussion_r2002351575
-X-GitHub-Login: dandedotdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390963#issuecomment-2735236183
+X-GitHub-Login: rickswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ye/yew-fmt/package.nix b/pkgs/by-name/ye/yew-fmt/package.nix
-> @@ -2,22 +2,26 @@
->    lib,
->    rustfmt,
->    rustPlatform,
-> +  rust-bin,
+> Wasmer doesn't work with Python 3.12, it seems https://github.com/wasmerio/wasmer-python/issues/778
 
-Thank you for your quick review. I'll improve my PR later.
+@FliegendeWurst 
 
-The Rust version of `rustPlatform` is not new enough.
-
-I tried to print out the logs with:
-```nix
-preBuild = ''
-    echo "Rustc version in build environment:"
-    rustc --version
-    echo "Cargo version in build environment:"
-    cargo --version
-'';
-```
-And the output is:
-```shell
-Rustc version in build environment:
-rustc 1.82.0 (f6e511eec 2024-10-15) (built from a source tarball)
-Cargo version in build environment:
-cargo 1.82.0 (8f40fc59f 2024-08-21)
-```
-In the version, `Option::<T>::expect` is not yet stable as a `const fn` . Hence, the package building fails.
-
-I tried to use the latest stable `rustc` and `cargo` to build this package, but I met some limitations of `callPackage` and made CI fails.
+Why does it work fine on NixOS with the shell.nix? Is this a Darwin python package issue?

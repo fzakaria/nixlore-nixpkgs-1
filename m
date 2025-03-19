@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.img2pdf: skip failing test
-Date: Wed, 19 Mar 2025 12:22:39 +0000
-Message-ID: <391269.patch.007c571dc588@nixpkgs.nixlore.dev>
-In-Reply-To: <391269@nixpkgs.nixlore.dev>
-References: <391269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weblate: 5.10.3 -> 5.10.4
+Date: Wed, 19 Mar 2025 12:23:11 +0000
+Message-ID: <391259.r2698213472@nixpkgs.nixlore.dev>
+In-Reply-To: <391259@nixpkgs.nixlore.dev>
+References: <391259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391269/commits/007c571dc5885771c16133bbe38c106254e36f0d
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391259#pullrequestreview-2698213472
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/img2pdf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index f2a30d00d3e8..7f56040ea2f5 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -80,6 +80,7 @@ buildPythonPackage rec {
-     "test_jpg_cmyk"
-     "test_miff_cmyk8"
-     "test_tiff_cmyk8"
-+    "test_miff_cmyk16"
-   ];
- 
-   pythonImportsCheck = [ "img2pdf" ];
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

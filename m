@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pebble: 5.1.0 -> 5.1.1
-Date: Wed, 19 Mar 2025 20:41:28 +0000
-Message-ID: <391048.merged.1742416888@nixpkgs.nixlore.dev>
-In-Reply-To: <391048@nixpkgs.nixlore.dev>
-References: <391048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tencentcloud: 1.81.171 -> 1.81.174
+Date: Wed, 19 Mar 2025 20:41:54 +0000
+Message-ID: <391045.r2700149897@nixpkgs.nixlore.dev>
+In-Reply-To: <391045@nixpkgs.nixlore.dev>
+References: <391045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391045#pullrequestreview-2700149897
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ec6bfbc392190f7382c2eace8626b88804134cf.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

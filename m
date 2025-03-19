@@ -1,17 +1,31 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "JoaquinTrinanes" <JoaquinTrinanes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intentrace: 0.4.2 -> 0.6.2
-Date: Wed, 19 Mar 2025 09:25:33 +0000
-Message-ID: <391164.r2697627565@nixpkgs.nixlore.dev>
-In-Reply-To: <391164@nixpkgs.nixlore.dev>
-References: <391164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.102.0 -> 0.103.0
+Date: Wed, 19 Mar 2025 09:25:37 +0000
+Message-ID: <391201.c2735878957@nixpkgs.nixlore.dev>
+In-Reply-To: <391201@nixpkgs.nixlore.dev>
+References: <391201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391164#pullrequestreview-2697627565
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391201#issuecomment-2735878957
+X-GitHub-Login: JoaquinTrinanes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391201`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- nushell
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.polars
+- nushellPlugins.query
+- tests.writers.simple.nu

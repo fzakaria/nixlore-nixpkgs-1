@@ -1,33 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6Packages.stdenv: lift out of scope
-Date: Wed, 19 Mar 2025 01:07:41 +0000
-Message-ID: <370781.c2735054209@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 02:17:09 +0000
+Message-ID: <370781.c2735151636@nixpkgs.nixlore.dev>
 In-Reply-To: <370781@nixpkgs.nixlore.dev>
 References: <370781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370781#issuecomment-2735054209
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370781#issuecomment-2735151636
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have broken cross:
-
-before:
-```
-nix-repl> pkgsCross.x86_64-freebsd.qt6Packages.accounts-qt.stdenv.hostPlatform.config
-evaluation warning: qt6Packages.stdenv is deprecated. Use stdenv instead.
-evaluation warning: qt6Packages.stdenv is deprecated. Use stdenv instead.
-evaluation warning: qt6Packages.stdenv is deprecated. Use stdenv instead.
-"x86_64-unknown-freebsd"
-```
-
-after:
-```
-nix-repl> pkgsCross.x86_64-freebsd.qt6Packages.accounts-qt.stdenv.hostPlatform.config
-evaluation warning: qt6Packages.stdenv is deprecated. Use stdenv instead.
-evaluation warning: qt6Packages.stdenv is deprecated. Use stdenv instead.
-evaluation warning: qt6Packages.stdenv is deprecated. Use stdenv instead.
-"x86_64-unknown-linux-gnu"
-```
+Whoops, sorry. There’s probably a splicing incantation that would make it work, but I don’t know what it is. Maybe we should just drop the attribute…

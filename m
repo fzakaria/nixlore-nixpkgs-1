@@ -1,61 +1,105 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] doitlive: 5.0.0 -> 5.1.0
-Date: Wed, 19 Mar 2025 18:12:56 +0000
-Message-ID: <391343.patch.b5a46947ae8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] dpdk: 24.07 -> 25.03
+Date: Wed, 19 Mar 2025 18:12:57 +0000
+Message-ID: <391343.patch.ba20cfea2590@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/b5a46947ae8d27e5440803aca2c181295b921987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/ba20cfea25902894fb414f3e8dcdea8a3b5ad3a2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sloria/doitlive/blob/5.1.0/CHANGELOG.rst
 ---
- pkgs/by-name/do/doitlive/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/dp/dpdk/package.nix | 30 +++++++++++-------------------
+ 1 file changed, 11 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
-index 00014928191c..135609b55139 100644
---- a/pkgs/by-name/do/doitlive/package.nix
-+++ b/pkgs/by-name/do/doitlive/package.nix
-@@ -6,17 +6,17 @@
+diff --git a/pkgs/by-name/dp/dpdk/package.nix b/pkgs/by-name/dp/dpdk/package.nix
+index 442095436484..02263802f709 100644
+--- a/pkgs/by-name/dp/dpdk/package.nix
++++ b/pkgs/by-name/dp/dpdk/package.nix
+@@ -1,6 +1,6 @@
+ {
+-  stdenv,
+   lib,
++  stdenv,
+   fetchurl,
+   pkg-config,
+   meson,
+@@ -18,7 +18,6 @@
+   doxygen,
+   python3,
+   pciutils,
+-  fetchpatch,
+   withExamples ? [ ],
+   shared ? false,
+   machine ? (
+@@ -31,13 +30,13 @@
+   ),
+ }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "doitlive";
--  version = "5.0.0";
-+  version = "5.1.0";
-   pyproject = true;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dpdk";
+-  version = "24.07";
++  version = "25.03";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jAoibszDpQJjiNCZDhX3fLniALOG7r9YqaYEySkmMM4=";
-+    hash = "sha256-trzSX58De36W401oVJMGrbPoyD9uksUewrIlq8BbJcU=";
+   src = fetchurl {
+-    url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "sha256-mUT35fJo56ybQZPizVTvbZj24dfd3JZ8d65PZhbW+70=";
++    url = "https://fast.dpdk.org/rel/dpdk-${finalAttrs.version}.tar.xz";
++    hash = "sha256-akCnMTKChuvXloWxj/pZkua3cME4Q9Zf0NEVfPzP9j0=";
    };
  
--  nativeBuildInputs = with python3Packages; [ setuptools ];
-+  build-system = with python3Packages; [ flit-core ];
+   nativeBuildInputs = [
+@@ -50,6 +49,7 @@ stdenv.mkDerivation rec {
+     python3.pkgs.sphinx
+     python3.pkgs.pyelftools
+   ];
++
+   buildInputs = [
+     jansson
+     libbpf
+@@ -69,14 +69,6 @@ stdenv.mkDerivation rec {
+     libbsd
+   ];
  
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     click
-     click-completion
-     click-didyoumean
-@@ -25,12 +25,12 @@ python3Packages.buildPythonApplication rec {
-   # disable tests (too many failures)
-   doCheck = false;
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2024-11614.patch";
+-      url = "https://git.dpdk.org/dpdk-stable/patch/?id=fdf13ea6fede07538fbe5e2a46fa6d4b2368fa81";
+-      hash = "sha256-lD2mhPm5r1tWZb4IpzHa2SeK1DyQ3rwjzArRTpAgZAY=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs config/arm buildtools
+   '';
+@@ -110,20 +102,20 @@ stdenv.mkDerivation rec {
+     "doc"
+   ] ++ lib.optional (withExamples != [ ]) "examples";
  
 -  meta = with lib; {
 +  meta = {
-     description = "Tool for live presentations in the terminal";
-     homepage = "https://github.com/sloria/doitlive";
-     changelog = "https://github.com/sloria/doitlive/blob/${version}/CHANGELOG.rst";
--    license = licenses.mit;
--    maintainers = with maintainers; [ mbode ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mbode ];
-     mainProgram = "doitlive";
+     description = "Set of libraries and drivers for fast packet processing";
+     homepage = "http://dpdk.org/";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       lgpl21
+       gpl2Only
+       bsd2
+     ];
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
+       magenbluten
+       orivej
+       mic92
+       zhaofengli
+     ];
    };
- }
+-}
++})

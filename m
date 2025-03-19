@@ -1,54 +1,77 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] beets: disable flaky tests on darwin
-Date: Wed, 19 Mar 2025 09:49:19 +0000
-Message-ID: <391237.patch.053988ccc619@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] beetsPackages.alternatives: modernize
+Date: Wed, 19 Mar 2025 09:49:20 +0000
+Message-ID: <391237.patch.970f7b907930@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/053988ccc61903db30fddecdde3f8e368457e73d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/970f7b907930c9b46e12e0d9134829d2a833af9c
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75bddc6a8fb8257d4397837b0f07385167fb5758)
+(cherry picked from commit f3060e1468dbeafeb46f0455ea9ae9de4faee925)
 ---
- pkgs/tools/audio/beets/common.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ .../audio/beets/plugins/alternatives.nix      | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/audio/beets/common.nix b/pkgs/tools/audio/beets/common.nix
-index 145055caf6e0..ed070d8fb4d5 100644
---- a/pkgs/tools/audio/beets/common.nix
-+++ b/pkgs/tools/audio/beets/common.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   src,
-   version,
-   fetchpatch,
-@@ -166,10 +167,19 @@ python3Packages.buildPythonApplication {
+diff --git a/pkgs/tools/audio/beets/plugins/alternatives.nix b/pkgs/tools/audio/beets/plugins/alternatives.nix
+index d2520fcaca63..bcd35f8de701 100644
+--- a/pkgs/tools/audio/beets/plugins/alternatives.nix
++++ b/pkgs/tools/audio/beets/plugins/alternatives.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   beets,
+   python3Packages,
++  writableTmpDirAsHomeHook,
+ }:
  
-   __darwinAllowLocalNetworking = true;
+ python3Packages.buildPythonApplication rec {
+@@ -13,28 +14,34 @@ python3Packages.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     repo = "beets-alternatives";
+     owner = "geigerzaehler";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "sha256-i67Bzdh84TuVwcgwo5SgHFp1W04KF3VA6cbrFz82je0=";
++    tag = "v${version}";
++    hash = "sha256-i67Bzdh84TuVwcgwo5SgHFp1W04KF3VA6cbrFz82je0=";
+   };
  
--  disabledTestPaths = disabledTestPaths ++ [
--    # touches network
--    "test/plugins/test_aura.py"
--  ];
-+  disabledTestPaths =
-+    disabledTestPaths
-+    ++ [
-+      # touches network
-+      "test/plugins/test_aura.py"
+   nativeBuildInputs = [
+     beets
+-    python3Packages.poetry-core
+   ];
+ 
+-  nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+-    pytest-cov
+-    mock
+-    typeguard
++  dependencies = [
++    python3Packages.poetry-core
+   ];
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
++
++  nativeCheckInputs =
++    with python3Packages;
++    [
++      pytestCheckHook
++      pytest-cov-stub
++      mock
++      typeguard
 +    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Flaky: several tests fail randomly with:
-+      # if not self._poll(timeout):
-+      #   raise Empty
-+      #   _queue.Empty
-+      "test/plugins/test_player.py"
++    ++ [
++      writableTmpDirAsHomeHook
 +    ];
-   disabledTests = disabledTests ++ [
-     # beets.ui.UserError: unknown command 'autobpm'
-     "test/plugins/test_autobpm.py::TestAutoBPMPlugin::test_import"
+ 
+   meta = {
+     description = "Beets plugin to manage external files";
+     homepage = "https://github.com/geigerzaehler/beets-alternatives";
++    changelog = "https://github.com/geigerzaehler/beets-alternatives/blob/v${version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [
+       aszlig
+       lovesegfault

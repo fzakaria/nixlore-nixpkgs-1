@@ -1,10 +1,12 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo-lts: 7.0.13 -> 7.0.14
-Date: Wed, 19 Mar 2025 15:45:09 +0000
-Message-ID: <391303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo-lts: 7.0.13 -> 7.0.14
+Date: Wed, 19 Mar 2025 15:45:10 +0000
+Message-ID: <391303.patch.03097b07f3dc@nixpkgs.nixlore.dev>
+In-Reply-To: <391303@nixpkgs.nixlore.dev>
+References: <391303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391303/commits/03097b07f3dc007d2f308bf86cab61d0932dabb3
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,30 +17,39 @@ https://codeberg.org/forgejo/forgejo/releases/tag/v7.0.14
 https://codeberg.org/forgejo/forgejo/src/commit/2cd9872b105f31a7084fe6326e9fa6f55a24c2b7/release-notes-published/7.0.14.md
 
 diff: https://codeberg.org/forgejo/forgejo/compare/v7.0.13...v7.0.14
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/391303
-base-commit: 9f97e8ca1df316c57c7498e6a1cd09544e94d208
+ pkgs/by-name/fo/forgejo/lts.nix | 6 +++---
+ pkgs/top-level/all-packages.nix | 4 +---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
+index f3fcd44fbb28..5b42631ffce4 100644
+--- a/pkgs/by-name/fo/forgejo/lts.nix
++++ b/pkgs/by-name/fo/forgejo/lts.nix
+@@ -1,8 +1,8 @@
+ import ./generic.nix {
+-  version = "7.0.13";
+-  hash = "sha256-mqpqxr5HE0CoDZkTIdZQEcWFywVw4HVwvPfrdXKp8tk=";
++  version = "7.0.14";
++  hash = "sha256-DtGJStiXuJl0m4K6+DNxsBBaj9dB4bEmMqpGS3WGPD4=";
+   npmDepsHash = "sha256-R78/L6HS8pUNccrctBJ2E8ndS/RBHd+mTvl0JPoxr8Q=";
+-  vendorHash = "sha256-FyFmuJQqe+MUjhXEoB5VlSmTLSsCVbigz4H3jaQhKrE=";
++  vendorHash = "sha256-18tJJ3dBVR9d7PFBRFtOVVtZAcdKucmbOTXHdk7U89s=";
+   lts = true;
+   nixUpdateExtraArgs = [
+     "--override-filename"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdbdb7969cb8..8dd4371f86da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1189,9 +1189,7 @@ with pkgs;
+ 
+   datalad-gooey = with python3Packages; toPythonApplication datalad-gooey;
+ 
+-  forgejo-lts = callPackage ../by-name/fo/forgejo/lts.nix {
+-    buildGoModule = buildGo123Module;
+-  };
++  forgejo-lts = callPackage ../by-name/fo/forgejo/lts.nix { };
+ 
+   gfold = callPackage ../applications/version-management/gfold { };
+ 

@@ -1,49 +1,106 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "sanana" <umutinanerdogan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixosTests.limine.bios: init
-Date: Wed, 19 Mar 2025 20:10:12 +0000
-Message-ID: <391368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/make-disk-image: support partition layout `"legacy+boot"`
+Date: Wed, 19 Mar 2025 20:10:13 +0000
+Message-ID: <391368.patch.70bab5eee2a8@nixpkgs.nixlore.dev>
+In-Reply-To: <391368@nixpkgs.nixlore.dev>
+References: <391368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368/commits/70bab5eee2a8ad6410efc381bb42f5246865e8ad
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a NixOS test for Limine on BIOS systems. This requires some infrastructure to build VMs with a separate FAT32 boot partition, required because Limine can't read ext4 partitions. This is useful because none of the Limine package and module maintainers have a proper setup to test BIOS systems - e.g. my and @programmerlexi's systems have broken CSM implementations - and we'd like to easily verify that there's no regressions for BIOS systems without waiting for a NixOS user on BIOS to test it and report any issues, this should reduce the number of review cycles needed for PRs to the Limine package or module.
-
-This is my first nontrivial PR, please nitpick every bit of these patches. I enjoy fixing nitpicky stuff and I want this to be as tidy as possible.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch adds a new partition layout type `"legacy+boot` which will
+produce MBR images with a separate FAT32 boot partition. This is
+necessary for adding a NixOS test for Limine on BIOS systems, as Limine
+can't read ext4 partitions.
 ---
+ nixos/lib/make-disk-image.nix | 31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391368
-base-commit: 131d4c59d721cee2664413fe1da84b63fe162862
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index 015d7e4dbe53..d418a4146294 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -39,6 +39,14 @@
+ 
+   This partition layout is unsuitable for UEFI.
+ 
++  #### `legacy+boot`
++
++  The image is partitioned using MBR and:
++  - creates a FAT32 BOOT partition from 1MiB to specified `bootSize` parameter (256MiB by default), set it bootable ;
++  - creates a primary ext4 partition starting after the boot partition and extending to the full disk image
++
++  This partition layout is unsuitable for UEFI.
++
+   #### `legacy+gpt`
+ 
+   This partition table type uses GPT and:
+@@ -106,7 +114,7 @@
+   additionalSpace ? "512M",
+ 
+   # size of the boot partition, is only used if partitionTableType is
+-  # either "efi" or "hybrid"
++  # either "efi", "hybrid", or "legacy+boot"
+   # This will be undersized slightly, as this is actually the offset of
+   # the end of the partition. Generally it will be 1MiB smaller.
+   bootSize ? "256M",
+@@ -197,6 +205,7 @@
+ assert (
+   lib.assertOneOf "partitionTableType" partitionTableType [
+     "legacy"
++    "legacy+boot"
+     "legacy+gpt"
+     "efi"
+     "efixbootldr"
+@@ -260,6 +269,7 @@ let
+     {
+       # switch-case
+       legacy = "1";
++      "legacy+boot" = "2";
+       "legacy+gpt" = "2";
+       efi = "2";
+       efixbootldr = "3";
+@@ -276,6 +286,14 @@ let
+           mkpart primary ext4 1MiB 100% \
+           print
+       '';
++      "legacy+boot" = ''
++        parted --script $diskImage -- \
++          mklabel msdos \
++          mkpart primary fat32 1MiB $bootSizeMiB \
++          set 1 boot on \
++          mkpart primary ext4 $bootSizeMiB 100% \
++          print
++      '';
+       "legacy+gpt" = ''
+         parted --script $diskImage -- \
+           mklabel gpt \
+@@ -540,6 +558,12 @@ let
+                 # Add the 1MiB aligned reserved space (includes MBR)
+                 reservedSpace=$(( mebibyte ))
+               ''
++            else if partitionTableType == "legacy+boot" then
++              ''
++                # The explanation from the above "efi" case applies here too,
++                # but gptSpace is not needed without a GPT.
++                reservedSpace=$(( bootSize ))
++              ''
+             else
+               ''
+                 reservedSpace=0
+@@ -694,6 +718,11 @@ let
+ 
+           ${lib.optionalString touchEFIVars "mount -t efivarfs efivarfs /sys/firmware/efi/efivars"}
+         ''}
++        ${lib.optionalString (partitionTableType == "legacy+boot") ''
++          mkdir -p /mnt/boot
++          mkfs.vfat -n BOOT /dev/vda1
++          mount /dev/vda1 /mnt/boot
++        ''}
+ 
+         # Install a configuration.nix
+         mkdir -p /mnt/etc/nixos

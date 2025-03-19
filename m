@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11 backport] xpra 6.1.3 -> xpra 6.2.5
-Date: Wed, 19 Mar 2025 03:54:55 +0000
-Message-ID: <390668.merged.1742356495@nixpkgs.nixlore.dev>
-In-Reply-To: <390668@nixpkgs.nixlore.dev>
-References: <390668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nbstripout: 0.6.1 -> 0.8.1 and fix broken tests
+Date: Wed, 19 Mar 2025 03:55:57 +0000
+Message-ID: <390811.merged.1742356557@nixpkgs.nixlore.dev>
+In-Reply-To: <390811@nixpkgs.nixlore.dev>
+References: <390811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390811
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as e33b5bea6d82d6eeeec932764da9ddd843f70f6a.
+Merged into master as 0090bf428c629c4b516fab58fef41ec4dce11e06.

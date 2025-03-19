@@ -1,42 +1,65 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] buildMozillaMach: apple-sdk_14 -> apple-sdk_15 starting with version 138
-Date: Wed, 19 Mar 2025 18:12:41 +0000
-Message-ID: <391343.patch.236773740bb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] bitcomet: 2.12.1 -> 2.13.1
+Date: Wed, 19 Mar 2025 18:12:42 +0000
+Message-ID: <391343.patch.da18e86afcaa@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/236773740bb9220227bec1d1d2995b99e561c49f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/da18e86afcaac4d92d909da7ce4ca7b2e105c00a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0:01.18 ERROR: SDK version "14.4" is too old. Please upgrade to at
-least 15.2. Try updating your system Xcode. Newer versions of firefox
-require apple-sdk_15.
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/bi/bitcomet/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index ff8cfa3e8240..22ee7f028828 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -98,6 +98,7 @@ in
+diff --git a/pkgs/by-name/bi/bitcomet/package.nix b/pkgs/by-name/bi/bitcomet/package.nix
+index 4c5c9f69a8cd..ecbbb057b8bd 100644
+--- a/pkgs/by-name/bi/bitcomet/package.nix
++++ b/pkgs/by-name/bi/bitcomet/package.nix
+@@ -1,16 +1,19 @@
+ {
+   lib,
+-  fetchurl,
+   appimageTools,
+-  webkitgtk_4_0,
++  fetchurl,
++  webkitgtk_4_1,
+ }:
++
+ let
+   pname = "bitcomet";
+-  version = "2.12.1";
++  version = "2.13.1";
++
+   src = fetchurl {
+     url = "https://download.bitcomet.com/linux/x86_64/BitComet-${version}-x86_64.AppImage";
+-    hash = "sha256-iaUPf9gSTd2m641Ja9/5v4wkO3H4+R08YXohLCeFuTQ=";
++    hash = "sha256-s8kCsPKr5XoS/Y6KzuiQV9ARq2UIo2PPKRinvik0aRo=";
+   };
++
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
+ appimageTools.wrapType2 {
+@@ -20,15 +23,14 @@ appimageTools.wrapType2 {
+     pkgs: with pkgs; [
+       libxml2
+       libpng
+-      webkitgtk_4_0
++      webkitgtk_4_1
+     ];
  
-   # Darwin
-   apple-sdk_14,
-+  apple-sdk_15,
-   cups,
-   rsync, # used when preparing .app directory
+   extraInstallCommands = ''
+-    mkdir -p $out/share/applications
+-    install -m 444 ${appimageContents}/com.bitcomet.linux.desktop $out/share/applications/bitcomet.desktop
++    install -Dm644 ${appimageContents}/com.bitcomet.linux.desktop $out/share/applications/bitcomet.desktop
+     substituteInPlace $out/share/applications/bitcomet.desktop \
+       --replace-fail 'Exec=usr/bin/BitComet' 'Exec=bitcomet'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++    cp -r ${appimageContents}/usr/share/icons $out/share/icons
+   '';
  
-@@ -578,7 +579,7 @@ buildStdenv.mkDerivation {
-       zip
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      apple-sdk_14
-+      (if lib.versionAtLeast version "138" then apple-sdk_15 else apple-sdk_14)
-       cups
-     ]
-     ++ (lib.optionals (!stdenv.hostPlatform.isDarwin) (
+   meta = {

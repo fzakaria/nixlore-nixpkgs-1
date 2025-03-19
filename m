@@ -1,23 +1,47 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] _1password-gui: Allow Linux and Darwin versions to move separately
-Date: Wed, 19 Mar 2025 18:17:43 +0000
-Message-ID: <390872.rc2003977265@nixpkgs.nixlore.dev>
-In-Reply-To: <390872.patch.44914137eb58@nixpkgs.nixlore.dev>
-References: <390872@nixpkgs.nixlore.dev> <390872.patch.44914137eb58@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 18:19:01 +0000
+Message-ID: <390872.c2737616649@nixpkgs.nixlore.dev>
+In-Reply-To: <390872@nixpkgs.nixlore.dev>
+References: <390872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390872#discussion_r2003977265
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390872#issuecomment-2737616649
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-> @@ -12,7 +12,8 @@ let
->    pname = "1password";
->  
->    versions = builtins.fromJSON (builtins.readFile ./versions.json);
-> -  inherit (versions.${channel} or (throw "unknown channel ${channel}")) version;
-> +  hostOs = if stdenv.hostPlatform.isLinux then "linux" else "darwin";
+## `nixpkgs-review` result
 
-Uhm. Should I use `targetPlatform` here instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390872`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- _1password-gui
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- _1password-gui

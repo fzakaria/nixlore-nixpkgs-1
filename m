@@ -1,15 +1,22 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-cli: 0.28.5 -> 0.28.6
-Date: Wed, 19 Mar 2025 17:54:53 +0000
-Message-ID: <391172.c2737553154@nixpkgs.nixlore.dev>
-In-Reply-To: <391172@nixpkgs.nixlore.dev>
-References: <391172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.6 -> 1.4.0
+Date: Wed, 19 Mar 2025 17:55:16 +0000
+Message-ID: <391099.c2737554012@nixpkgs.nixlore.dev>
+In-Reply-To: <391099@nixpkgs.nixlore.dev>
+References: <391099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391172#issuecomment-2737553154
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391099#issuecomment-2737554012
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> > What features are you thinking about?
+> 
+> E.g., the `libsubuid` mentioned in the changelog, and the `gocryptfs` mentioned in the message.
+> 
+> I have yet look into any of them, though.
+
+Oh right! Yes we can add those in follow-up PRs.
+I might lack some time though. Feel free to ping me if you go ahead :)

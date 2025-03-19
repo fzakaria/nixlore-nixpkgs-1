@@ -1,44 +1,48 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] CuboCore.corepaint: 4.5.0 -> 5.0.0
-Date: Wed, 19 Mar 2025 18:12:26 +0000
-Message-ID: <391343.patch.cd3cd6eb1a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] CuboCore.corepdf: 4.5.0 -> 5.0.0
+Date: Wed, 19 Mar 2025 18:12:27 +0000
+Message-ID: <391343.patch.ef60570bf7d6@nixpkgs.nixlore.dev>
 In-Reply-To: <391343@nixpkgs.nixlore.dev>
 References: <391343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/cd3cd6eb1a98b4983d90e94aa90ab9018c2426ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391343/commits/ef60570bf7d69bfce0c2bfe58305fda2b566d987
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/cubocore/coreapps/corepaint/-/compare/v4.5.0...v5.0.0
+Diff: https://gitlab.com/cubocore/coreapps/corepdf/-/compare/v4.5.0...v5.0.0
 ---
- .../cubocore-packages/corepaint/default.nix   | 27 ++++++++++---------
+ .../cubocore-packages/corepdf/default.nix     | 37 ++++++++++---------
  pkgs/top-level/cubocore-packages.nix          |  2 +-
- 2 files changed, 15 insertions(+), 14 deletions(-)
+ 2 files changed, 21 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/misc/cubocore-packages/corepaint/default.nix b/pkgs/applications/misc/cubocore-packages/corepaint/default.nix
-index 2f4e15543a2f..b281a3fd448d 100644
---- a/pkgs/applications/misc/cubocore-packages/corepaint/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/corepaint/default.nix
-@@ -1,42 +1,43 @@
+diff --git a/pkgs/applications/misc/cubocore-packages/corepdf/default.nix b/pkgs/applications/misc/cubocore-packages/corepdf/default.nix
+index b45330fef2ce..fa4e8374b511 100644
+--- a/pkgs/applications/misc/cubocore-packages/corepdf/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/corepdf/default.nix
+@@ -1,46 +1,49 @@
  {
 -  mkDerivation,
    lib,
 +  stdenv,
    fetchFromGitLab,
 -  qtbase,
-+  qt6,
+-  poppler,
+-  qtwebengine,
++  kdePackages,
    cmake,
    ninja,
++  pkg-config,
    libcprime,
    libcsys,
++  qdocumentview,
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "corepaint";
+   pname = "corepdf";
 -  version = "4.5.0";
 +  version = "5.0.0";
  
@@ -46,30 +50,36 @@ index 2f4e15543a2f..b281a3fd448d 100644
      owner = "cubocore/coreapps";
 -    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-ndknVT/gl2P0s3ADW0txiVtAyI/l/ZFWEgufFleS0A4=";
-+    repo = "corepaint";
+-    hash = "sha256-t3r/bF/uKoprdDoRjrmYTND0Jws+jX6tAGnBeqofBF8=";
++    repo = "corepdf";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ARFyBtkGYFMKnUD1h93GcQiKV6mFXxJvLEVeSXlaHZI=";
++    hash = "sha256-fhEuMk15yCA6IUasD9rJPR8sB+h0tz8niOQtXFIe7Uc=";
    };
  
    nativeBuildInputs = [
      cmake
      ninja
-+    qt6.wrapQtAppsHook
++    pkg-config
++    kdePackages.wrapQtAppsHook
    ];
  
    buildInputs = [
 -    qtbase
-+    qt6.qtbase
+-    poppler
+-    qtwebengine
++    kdePackages.qtbase
++    kdePackages.qtwebengine
++    kdePackages.poppler
++    qdocumentview
      libcprime
      libcsys
    ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Paint app from the C Suite";
-     mainProgram = "corepaint";
-     homepage = "https://gitlab.com/cubocore/coreapps/corepaint";
+     description = "PDF viewer from the C Suite";
+     mainProgram = "corepdf";
+     homepage = "https://gitlab.com/cubocore/coreapps/corepdf";
 -    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ dan4ik605743 ];
 -    platforms = platforms.linux;
@@ -80,15 +90,15 @@ index 2f4e15543a2f..b281a3fd448d 100644
 -}
 +})
 diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
-index 712b205d1fd8..b4d05641fbbc 100644
+index b4d05641fbbc..2180e07e1454 100644
 --- a/pkgs/top-level/cubocore-packages.nix
 +++ b/pkgs/top-level/cubocore-packages.nix
-@@ -51,7 +51,7 @@ let
+@@ -55,7 +55,7 @@ let
          inherit libcprime libcsys;
        };
  
--      corepaint = libsForQt5.callPackage ../applications/misc/cubocore-packages/corepaint {
-+      corepaint = callPackage ../applications/misc/cubocore-packages/corepaint {
+-      corepdf = libsForQt5.callPackage ../applications/misc/cubocore-packages/corepdf {
++      corepdf = callPackage ../applications/misc/cubocore-packages/corepdf {
          inherit libcprime libcsys;
        };
  

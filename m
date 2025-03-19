@@ -1,17 +1,15 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mill: 0.12.8 -> 0.12.9
-Date: Wed, 19 Mar 2025 22:47:18 +0000
-Message-ID: <391278.r2700459716@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 22:47:20 +0000
+Message-ID: <391278.merged.1742424440@nixpkgs.nixlore.dev>
 In-Reply-To: <391278@nixpkgs.nixlore.dev>
 References: <391278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391278#pullrequestreview-2700459716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391278
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+Merged into master as 310c01ef2fabb6266a0f8c492bbd087ccc6d372c.

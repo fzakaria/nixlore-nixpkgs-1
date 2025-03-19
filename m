@@ -1,15 +1,17 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: 0.3.22 -> 0.3.25
-Date: Wed, 19 Mar 2025 21:47:29 +0000
-Message-ID: <390907.c2738232639@nixpkgs.nixlore.dev>
-In-Reply-To: <390907@nixpkgs.nixlore.dev>
-References: <390907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 3.4.1 -> 3.5.0
+Date: Wed, 19 Mar 2025 22:07:55 +0000
+Message-ID: <390559.c2738282993@nixpkgs.nixlore.dev>
+In-Reply-To: <390559@nixpkgs.nixlore.dev>
+References: <390559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390907#issuecomment-2738232639
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390559#issuecomment-2738282993
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and confirm working. LGTM
+Something like
+
+- radicale was updated to `>= 3.5.0`.  The default authentication type of `none` was changed to `denyall`,  Configuration of `services.radicale.settings.auth.type` is now required to access the server. [Release Notes](https://github.com/Kozea/Radicale/blob/v3.5.0/CHANGELOG.md).

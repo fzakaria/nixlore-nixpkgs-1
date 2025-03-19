@@ -1,34 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] linux_5_4: 5.4.290 -> 5.4.291
-Date: Wed, 19 Mar 2025 09:48:30 +0000
-Message-ID: <391237.patch.811de9dab2d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] [Backport release-24.11] Kernel updates for 2025-03-13 (#389514)
+Date: Wed, 19 Mar 2025 09:48:31 +0000
+Message-ID: <391237.patch.17ce8845993a@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/811de9dab2d12a8bed83b7693d59c8ca451531ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/17ce8845993ac77fbc557791eeabba1b93d0185f
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ef5ae958944f44a36c59fcc9721b8d990bc28b1)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index eaddb280b3ff..06db8067588d 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -16,8 +16,8 @@
-         "hash": "sha256:1k7iq4np3pflkq3d71ya8xs5czhslhy2iha4ls9lma81269y6fwm"
-     },
-     "5.4": {
--        "version": "5.4.290",
--        "hash": "sha256:0mm4q8f6kbqddy4zaxjf5xyqpnla5qprvsf7v3vq01gmlzr3rivc"
-+        "version": "5.4.291",
-+        "hash": "sha256:0vpgb3lmhgv5iw9b1z0kqr6vdv44if49marfp5858z3a8yj69bdk"
-     },
-     "6.6": {
-         "version": "6.6.83",
+[nixlore: commit 17ce8845993ac77fbc557791eeabba1b93d0185f is a merge and has no patch of its own.]

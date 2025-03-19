@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] keycloak: 26.1.3 -> 26.1.4
-Date: Wed, 19 Mar 2025 09:48:59 +0000
-Message-ID: <391237.patch.5ec1ba645e4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] [Backport release-24.11] redmine: 5.1.6 -> 5.1.7 (#389670)
+Date: Wed, 19 Mar 2025 09:49:00 +0000
+Message-ID: <391237.patch.aff7053fa8e3@nixpkgs.nixlore.dev>
 In-Reply-To: <391237@nixpkgs.nixlore.dev>
 References: <391237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/5ec1ba645e4a8d2e4e79b12bde7178f81f9de362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391237/commits/aff7053fa8e311f3e99346f980818be0199819e3
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit de0b602e79e1032dd440985d24637edadf1b3cfb)
----
- pkgs/by-name/ke/keycloak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
-index ca2c1bc2ba1c..ebebe5ec4740 100644
---- a/pkgs/by-name/ke/keycloak/package.nix
-+++ b/pkgs/by-name/ke/keycloak/package.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "26.1.3";
-+  version = "26.1.4";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    hash = "sha256-JtxUAs6tNCiYTFndmgyiIm7IlFAmBoXzrIIU165lbB4=";
-+    hash = "sha256-pYUiTVJRoUTXfFv7B2Oi+0xofMf5yjhNsqTnV8ehAlU=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit aff7053fa8e311f3e99346f980818be0199819e3 is a merge and has no patch of its own.]

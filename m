@@ -1,48 +1,53 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulumi-bin: 3.156.0 -> 3.157.0
-Date: Wed, 19 Mar 2025 08:00:59 +0000
-Message-ID: <391215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add wrbbz
+Date: Wed, 19 Mar 2025 08:01:00 +0000
+Message-ID: <391215.patch.bd5d6c3444c3@nixpkgs.nixlore.dev>
+In-Reply-To: <391215@nixpkgs.nixlore.dev>
+References: <391215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391215/commits/bd5d6c3444c3b489685d7d8fe4ba1b1171120e74
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added wrbbz as pulumi-bin maintainer
-Updated pulumi-bin to 3.157: https://github.com/pulumi/pulumi/compare/v3.156.0...v3.157.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix         | 11 +++++++++++
+ pkgs/tools/admin/pulumi-bin/default.nix |  1 +
+ 2 files changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391215
-base-commit: 943f4f3e853b7ec642a0277d5e19700719fbde13
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ac3341e5c508..96adc89b7b74 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25726,6 +25726,17 @@
+     github = "wraithm";
+     githubId = 1512913;
+   };
++  wrbbz = {
++    name = "Arsenii Zorin";
++    email = "me@wrb.bz";
++    github = "wrbbz";
++    githubId = 14261606;
++    keys = [
++      { fingerprint = "3724 B33B 0B85 F067 814C  DA30 FC77 0786 0149 E41E"; }
++      { fingerprint = "A18D 996A D48C 10E8 B985  A219 B43D 995D 2501 1DFA"; }
++      { fingerprint = "34DB 8D31 F782 2B61 FF06  9503 8B5C 43DC 9105 2999"; }
++    ];
++  };
+   wrmilling = {
+     name = "Winston R. Milling";
+     email = "Winston@Milli.ng";
+diff --git a/pkgs/tools/admin/pulumi-bin/default.nix b/pkgs/tools/admin/pulumi-bin/default.nix
+index 5c152d4d008c..ea28dcbeb7d3 100644
+--- a/pkgs/tools/admin/pulumi-bin/default.nix
++++ b/pkgs/tools/admin/pulumi-bin/default.nix
+@@ -37,6 +37,7 @@ in stdenv.mkDerivation {
+       peterromfeldhk
+       jlesquembre
+       cpcloud
++      wrbbz
+     ];
+     hydraPlatforms = [ ]; # Hydra fails with "Output limit exceeded"
+   };

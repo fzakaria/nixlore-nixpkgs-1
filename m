@@ -1,45 +1,61 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "Neyts Zupan" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paretosecurity: 0.0.86 -> 0.0.87
-Date: Wed, 19 Mar 2025 09:10:48 +0000
-Message-ID: <391229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paretosecurity: 0.0.86 -> 0.0.87
+Date: Wed, 19 Mar 2025 09:10:49 +0000
+Message-ID: <391229.patch.19683d2d616b@nixpkgs.nixlore.dev>
+In-Reply-To: <391229@nixpkgs.nixlore.dev>
+References: <391229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391229/commits/19683d2d616bd615ffd3e28514e432db21b024cf
 X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/paretosecurity.nix             | 4 ++--
+ pkgs/by-name/pa/paretosecurity/package.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391229
-base-commit: 2ac9a6c6c62d6ef54e6d6ce4ea11995b6629ad7d
+diff --git a/nixos/tests/paretosecurity.nix b/nixos/tests/paretosecurity.nix
+index 239ec1eff86d..9e4c11c5f5c9 100644
+--- a/nixos/tests/paretosecurity.nix
++++ b/nixos/tests/paretosecurity.nix
+@@ -9,8 +9,8 @@
+       services.paretosecurity.enable = true;
+     };
+ 
+-  # very basic test for now, need to add output asserts
+   testScript = ''
+-    machine.wait_until_succeeds("paretosecurity check")
++    (status, out) = machine.execute("paretosecurity check")
++    assert status == 1, "paretosecurity did not return 1 on failing checks"
+   '';
+ }
+diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
+index 95aa97478311..34d5ad430a38 100644
+--- a/pkgs/by-name/pa/paretosecurity/package.nix
++++ b/pkgs/by-name/pa/paretosecurity/package.nix
+@@ -9,19 +9,19 @@
+ 
+ buildGoModule rec {
+   pname = "paretosecurity";
+-  version = "0.0.86";
++  version = "0.0.87";
+ 
+   src = fetchFromGitHub {
+     owner = "ParetoSecurity";
+     repo = "agent";
+     rev = version;
+-    hash = "sha256-ASWECYUfG+lmkvAwQf05mCUwwFlUrx3vI0pYbGHdbuI=";
++    hash = "sha256-SgMALLuGq4HGj5eo7JdvtcWOEGuUoLyC3pgamB1WBzI=";
+   };
+ 
+   # tests do network access, fix pending
+   doCheck = false;
+ 
+-  vendorHash = "sha256-eqwrCbDKmXOCo0+X8w6Me2aaCQ3WQljgOtzqI01FzbU=";
++  vendorHash = "sha256-HReQu23sHLaxc5N8h2vYv64ruJPmY4HM9whAEKV+3Eo=";
+   proxyVendor = true;
+ 
+   subPackages = [

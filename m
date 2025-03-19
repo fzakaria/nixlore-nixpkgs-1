@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NTBBloodbath" <NTBBloodbath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-gmmlib: 22.6.0 -> 22.7.0
-Date: Tue, 18 Mar 2025 23:36:48 +0000
-Message-ID: <388579.merged.1742341008@nixpkgs.nixlore.dev>
-In-Reply-To: <388579@nixpkgs.nixlore.dev>
-References: <388579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] penpot-desktop: 0.10.0 -> 0.11.0
+Date: Wed, 19 Mar 2025 01:08:03 +0000
+Message-ID: <388752.c2735054641@nixpkgs.nixlore.dev>
+In-Reply-To: <388752@nixpkgs.nixlore.dev>
+References: <388752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388752#issuecomment-2735054641
+X-GitHub-Login: NTBBloodbath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d99bf5d70df30b89ab8e69421679286d9efe74.
+> Please mark it broken on darwin, if can't be fixed.
+
+Hi, my apologies for the late reply!
+
+I honestly have no idea how Nix binaries work on macOS or how integrated they are with the system, so I deliberately didn't add support for darwin. How could I mark the package that way?

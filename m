@@ -1,38 +1,89 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.awkward-cpp: 44 -> 45
-Date: Wed, 19 Mar 2025 23:07:52 +0000
-Message-ID: <391399.patch.cf18cc959daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.awkward: 2.7.4 -> 2.8.0
+Date: Wed, 19 Mar 2025 23:07:53 +0000
+Message-ID: <391399.patch.034eb0404681@nixpkgs.nixlore.dev>
 In-Reply-To: <391399@nixpkgs.nixlore.dev>
 References: <391399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391399/commits/cf18cc959daacfaa18b7c8c47fccdded08810201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391399/commits/034eb0404681d663959a279c31131c71faae773c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/scikit-hep/awkward/compare/refs/tags/v2.7.4...v2.8.0
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index ce96b50ca49b..7bea254a60b9 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -11,13 +11,13 @@
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.8.0
+---
+ .../python-modules/awkward/default.nix        | 37 +++++--------------
+ 1 file changed, 10 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index 5b683164681e..f9e5498ebc2a 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -26,14 +25,14 @@
  
  buildPythonPackage rec {
-   pname = "awkward-cpp";
--  version = "44";
-+  version = "45";
+   pname = "awkward";
+-  version = "2.7.4";
++  version = "2.8.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "awkward_cpp";
-     inherit version;
--    hash = "sha256-jcSZKI1tFrLqILUaJ9UEflGiR7aqz8vLOzAsrW08h9g=";
-+    hash = "sha256-hgFM9bGqu63qKBnG5gVe5JilA+yiNO3Bn/UCkos08WI=";
+   src = fetchFromGitHub {
+     owner = "scikit-hep";
+     repo = "awkward";
+     tag = "v${version}";
+-    hash = "sha256-OXSl+8sfrx+JlLu40wHf+98WVNNwm9uxvsnGXRDztDg=";
++    hash = "sha256-dr8DUY6T6fvtMASdM9U+XQN0dVP8AKvwa1gwHfOz3Dw=";
    };
  
    build-system = [
+@@ -62,31 +61,15 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests =
+-    [
+-      # pyarrow.lib.ArrowInvalid
+-      "test_recordarray"
+-    ]
+-    ++ lib.optionals (pythonAtLeast "3.13") [
+-      # AttributeError: 'FrameLocalsProxy' object has no attribute 'clear'
+-      "test_numexpr"
+-    ];
++  disabledTests = [
++    # pyarrow.lib.ArrowInvalid
++    "test_recordarray"
++  ];
+ 
+-  disabledTestPaths =
+-    [
+-      # Need to be run on a GPU platform.
+-      "tests-cuda"
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+-      # Fatal Python error: Segmentation fault at:
+-      # numba/typed/typedlist.py", line 344 in append
+-      "tests/test_0118_numba_cpointers.py"
+-      "tests/test_0397_arrays_as_constants_in_numba.py"
+-      "tests/test_1677_array_builder_in_numba.py"
+-      "tests/test_2055_array_builder_check.py"
+-      "tests/test_2349_growablebuffer_in_numba.py"
+-      "tests/test_2408_layoutbuilder_in_numba.py"
+-    ];
++  disabledTestPaths = [
++    # Need to be run on a GPU platform.
++    "tests-cuda"
++  ];
+ 
+   meta = {
+     description = "Manipulate JSON-like data with NumPy-like idioms";

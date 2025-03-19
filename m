@@ -1,21 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.4.4 -> 3.4.5
-Date: Wed, 19 Mar 2025 12:51:11 +0000
-Message-ID: <390962.r2698309554@nixpkgs.nixlore.dev>
-In-Reply-To: <390962@nixpkgs.nixlore.dev>
-References: <390962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimserver: 9.0.1 -> 9.0.2
+Date: Wed, 19 Mar 2025 12:52:21 +0000
+Message-ID: <390666.c2736527857@nixpkgs.nixlore.dev>
+In-Reply-To: <390666@nixpkgs.nixlore.dev>
+References: <390666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390962#pullrequestreview-2698309554
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390666#issuecomment-2736527857
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jecaro That would be great if you the have time to test it. If not, I'll get to it eventually, but maybe not until next week.
 
-I'm not sure if there's some kind of flakiness in `knot-dns.tests.kea` (see aarch64-linux CI) or possibly elsewhere.  I built `knot-dns.tests` on x86_64 NixOS on this commit a few times (`--rebuild`) without any issue.
-
-Either way, I see nothing worth blocking this PR.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+You and I may be the only users, but I'd like to verify that the behavior didn't change, just the logs, prior to merging.

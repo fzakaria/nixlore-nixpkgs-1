@@ -1,37 +1,28 @@
-From: "iosmanthus" <iosmanthus@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] follow: 0.2.0-beta.2 -> 0.3.7
-Date: Wed, 19 Mar 2025 06:30:00 +0000
-Message-ID: <383051.rc2002507606@nixpkgs.nixlore.dev>
-In-Reply-To: <383051.rc1978396470@nixpkgs.nixlore.dev>
-References: <383051@nixpkgs.nixlore.dev> <383051.rc1978396470@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2025 07:00:58 +0000
+Message-ID: <383051.rc2002558798@nixpkgs.nixlore.dev>
+In-Reply-To: <383051.patch.434c4f720809@nixpkgs.nixlore.dev>
+References: <383051@nixpkgs.nixlore.dev> <383051.patch.434c4f720809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383051#discussion_r2002507606
-X-GitHub-Login: iosmanthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383051#discussion_r2002558798
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/fo/follow/package.nix b/pkgs/by-name/fo/follow/package.nix
-> @@ -30,19 +30,18 @@ stdenv.mkDerivation rec {
-> [...]
+> @@ -57,6 +56,8 @@ stdenv.mkDerivation rec {
+>      };
+>    };
 >  
->    env = {
->      ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
->  
->      # This environment variables inject the production Vite config at build time.
->      # Copy from:
-> -    # 1. https://github.com/RSSNext/Follow/blob/v0.2.0-beta.2/.github/workflows/build.yml#L18
-> +    # 1. https://github.com/RSSNext/Follow/blob/v0.3.7/.github/workflows/build.yml#L18
+> +  dontCheckForBrokenSymlinks = true;
 
-> I went through the git log, this is the initial url:
-> 
-> [RSSNext/Follow@`0745ac0`/.github/workflows/build.yml#L18](https://github.com/RSSNext/Follow/blob/0745ac07dd2a4a34e4251c034678ace15c302697/.github/workflows/build.yml#L18)
-> 
-> vs proposed
-> 
-> [RSSNext/Follow@`v0.3.7`/.github/workflows/build.yml#L18](https://github.com/RSSNext/Follow/blob/v0.3.7/.github/workflows/build.yml?rgh-link-date=2025-03-11T23%3A44%3A05Z#L18)
-> 
-> of note is which line is highlighted
+> Yes this works around it and the package builds, but it would be better to understand why does symlinks were broken, if its an upstream issue we sheuld report it. I'll check it soon if you're busy.
 
-Oh, I get it. I miss to update the line number.
+This can be done in a follow up PR, I don't want to delay this package update which also aims to make the package work again.
+
+The broken symlink error was caused by subprojects having a link to the main .env file, which should be created from .env.example at a development stage, for production we already have the env variables, so we can delete the subprojects' .env symlink.
+
+I think the packaging could be improved overall, currently the whole source directory is copied to out, and all the generated node_modules, which is overall 1.9G. Can we build an asar out of it, wrap it with electron and only ship that, has anybody attempted it before?

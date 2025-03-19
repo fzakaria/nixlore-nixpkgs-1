@@ -1,26 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] showoff: Update ruby gems.
-Date: Wed, 19 Mar 2025 14:28:34 +0000
-Message-ID: <391291.c2736851865@nixpkgs.nixlore.dev>
-In-Reply-To: <391291@nixpkgs.nixlore.dev>
-References: <391291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: 7.11.1.0 -> 7.11.2.0
+Date: Wed, 19 Mar 2025 14:31:34 +0000
+Message-ID: <391119.r2698718390@nixpkgs.nixlore.dev>
+In-Reply-To: <391119@nixpkgs.nixlore.dev>
+References: <391119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391291#issuecomment-2736851865
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391119#pullrequestreview-2698718390
+X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391291`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- showoff
+Reviewed-by: cything <cything@users.noreply.github.com>

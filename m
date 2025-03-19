@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zincentimeter" <zincentimeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.occivink.blacklistExtensions: 0-unstable-2024-01-11 -> 0-unstable-2025-03-09
-Date: Wed, 19 Mar 2025 09:59:08 +0000
-Message-ID: <391241.patch.9f3e45b253e9@nixpkgs.nixlore.dev>
-In-Reply-To: <391241@nixpkgs.nixlore.dev>
-References: <391241@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gtk4_4.16.12_=E2=86=92_4.18.12?=
+Date: Wed, 19 Mar 2025 10:01:16 +0000
+Message-ID: <391242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391241/commits/9f3e45b253e96b4e040e036a5ef0494db9ead917
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391242
+X-GitHub-Login: zincentimeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/occivink.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/video/mpv/scripts/occivink.nix b/pkgs/applications/video/mpv/scripts/occivink.nix
-index cadb4933e9b5..fabfefd3e03e 100644
---- a/pkgs/applications/video/mpv/scripts/occivink.nix
-+++ b/pkgs/applications/video/mpv/scripts/occivink.nix
-@@ -19,12 +19,12 @@ let
-     let
-       self = rec {
-         pname = camelToKebab name;
--        version = "0-unstable-2024-01-11";
-+        version = "0-unstable-2025-03-09";
-         src = fetchFromGitHub {
-           owner = "occivink";
-           repo = "mpv-scripts";
--          rev = "d0390c8e802c2e888ff4a2e1d5e4fb040f855b89";
--          hash = "sha256-pc2aaO7lZaoYMEXv5M0WI7PtmqgkNbdtNiLZZwVzppM=";
-+          rev = "65aa1da29570e9c21b49292725ec5dd719ab6bb4";
-+          hash = "sha256-pca24cZY2ZNxkY1XP2T2WKo1UbD8gsGn+EskGH+CggE=";
-         };
-         passthru.updateScript = unstableGitUpdater { };
- 
+- Unstable (25.05)
+
+### Package name
+
+gtk4
+
+### Upstream version
+
+4.18.12
+
+### Nixpkgs version
+
+4.16.12
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@bobby285271 
+@hedning 
+@jtojnar 
+@dasj19 
+@7c6f434c 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/391242

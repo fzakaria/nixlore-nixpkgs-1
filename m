@@ -1,47 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remote-touchpad: 1.4.8 -> 1.5.0
-Date: Wed, 19 Mar 2025 00:02:28 +0000
-Message-ID: <391121.patch.65ae653d2365@nixpkgs.nixlore.dev>
-In-Reply-To: <391121@nixpkgs.nixlore.dev>
-References: <391121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fdr: drop
+Date: Wed, 19 Mar 2025 00:03:19 +0000
+Message-ID: <391122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391121/commits/65ae653d236535c7400193f8fe9fd164acc8f3f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391122
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/remote-touchpad/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Archive does not contain source code, only binaries, except for one python file `fdr/lib/fdr.py`.
+Said Python file contains auto-generated swig code that accounts for Python 2.6 and Python 2.2,
+so I don't think this package can be revived.
+```console
+$ nix-build -A fdr
+    error: fdr cannot be built from source and depends on Python 2.x
+```
+## Things done
 
-diff --git a/pkgs/by-name/re/remote-touchpad/package.nix b/pkgs/by-name/re/remote-touchpad/package.nix
-index 8f7db0223206..72c81bd39393 100644
---- a/pkgs/by-name/re/remote-touchpad/package.nix
-+++ b/pkgs/by-name/re/remote-touchpad/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "remote-touchpad";
--  version = "1.4.8";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "unrud";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-C/qaLEYvIbl0XINsumAFLnsQgy+EDjoX446BJnuE6eQ=";
-+    sha256 = "sha256-UZjbU9Ti5+IjcxIf+LDWlcqxb4kMIwa8zHmZDdZbnw8=";
-   };
- 
-   buildInputs = [
-@@ -27,7 +27,7 @@ buildGoModule rec {
-   ];
-   tags = [ "portal,x11" ];
- 
--  vendorHash = "sha256-bt5KUgNDgWX7CVHvX5c0uYqoxGRDbGbae52+mpnBEZU=";
-+  vendorHash = "sha256-4TJ9Nok1P3qze69KvrwFo5sMJ4nDYhDNuApsNlZLWCI=";
- 
-   meta = with lib; {
-     description = "Control mouse and keyboard from the web browser of a smartphone";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391122
+base-commit: 1a3125273e8d7b09a2a3be408ffd4ae48f4270cf

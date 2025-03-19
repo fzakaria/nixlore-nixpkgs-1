@@ -1,17 +1,27 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.20.4 -> 1.20.5
-Date: Wed, 19 Mar 2025 23:42:43 +0000
-Message-ID: <391401.c2738530599@nixpkgs.nixlore.dev>
-In-Reply-To: <391401@nixpkgs.nixlore.dev>
-References: <391401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.awkward: 2.7.4 -> 2.8.0
+Date: Wed, 19 Mar 2025 23:42:50 +0000
+Message-ID: <391399.rc2004486538@nixpkgs.nixlore.dev>
+In-Reply-To: <391399.patch.034eb0404681@nixpkgs.nixlore.dev>
+References: <391399@nixpkgs.nixlore.dev> <391399.patch.034eb0404681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391401#issuecomment-2738530599
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391399#discussion_r2004486538
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As niraethm said ^
+> diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+> @@ -62,31 +61,15 @@ buildPythonPackage rec {
+> [...]
+> +  ];
+>  
+> -  disabledTestPaths =
+> -    [
+> -      # Need to be run on a GPU platform.
+> -      "tests-cuda"
+> -    ]
+> -    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
 
-Also see https://github.com/NixOS/nixpkgs/issues/360384#issuecomment-2509016095
+This is thanks to the llvm patch, right?

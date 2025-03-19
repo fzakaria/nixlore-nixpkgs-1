@@ -1,16 +1,37 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: os-prober: Segmentation fault during nixos-rebuild switch
-Date: Wed, 19 Mar 2025 19:22:19 +0000
-Message-ID: <391308.c2737781198@nixpkgs.nixlore.dev>
-In-Reply-To: <391308@nixpkgs.nixlore.dev>
-References: <391308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "build(deps): bump cachix/install-nix-action from 30 to 31"
+Date: Wed, 19 Mar 2025 19:23:28 +0000
+Message-ID: <391347.rc2004129535@nixpkgs.nixlore.dev>
+In-Reply-To: <391347.patch.5b578b0679e2@nixpkgs.nixlore.dev>
+References: <391347@nixpkgs.nixlore.dev> <391347.patch.5b578b0679e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391308#issuecomment-2737781198
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391347#discussion_r2004129535
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here, this seems to be grub issue
-https://lists.gnu.org/archive/html/grub-devel/2025-03/msg00117.html
+> diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+> @@ -71,7 +71,9 @@ let
+>      getLabels
+>      ;
+>  
+> -  getAttrs = dir: builtins.fromJSON (builtins.readFile "${dir}/outpaths.json");
+> +  getAttrs =
+> +    dir:
+> +    builtins.fromJSON (builtins.unsafeDiscardStringContext (builtins.readFile "${dir}/outpaths.json"));
+
+```suggestion
+  getAttrs =
+    dir:
+    let
+      raw = builtins.readFile "${dir}/outpaths.json";
+      # The file contains Nix paths; we need to ignore them for evaluation purposes,
+      # else there will be a "is not allowed to refer to a store path" error.
+      data = builtins.unsafeDiscardStringContext raw;
+    in
+    builtins.fromJSON data;
+```
+
+I think it's worth adding a small note about this and why it's here.

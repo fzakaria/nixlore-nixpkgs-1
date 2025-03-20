@@ -1,46 +1,27 @@
-From: "Benedikt Ritter" <beneritter@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maven: add test verifying basic functionality
-Date: Thu, 20 Mar 2025 20:47:56 +0000
-Message-ID: <391657.patch.810be36668c9@nixpkgs.nixlore.dev>
-In-Reply-To: <391657@nixpkgs.nixlore.dev>
-References: <391657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] erlang_28: 28.0-rc1 -> 28.0-rc2, erlang: stop building web docs
+Date: Thu, 20 Mar 2025 20:49:00 +0000
+Message-ID: <391632.rc2006433761@nixpkgs.nixlore.dev>
+In-Reply-To: <391632.rc2006417380@nixpkgs.nixlore.dev>
+References: <391632@nixpkgs.nixlore.dev> <391632.rc2006417380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391657/commits/810be36668c942891a955defe124c5dc55bd733f
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391632#discussion_r2006433761
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maven/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+> @@ -174,24 +161,9 @@ stdenv.mkDerivation (
+> [...]
+> -        sed -i "1 s:^.*$:#!$out/bin/escript:" $out/bin/ex_doc
+> -        export EX_DOC=$out/bin/ex_doc
+> -
+> -        mkdir -p $out/lib/erlang/system/doc/assets
+> -        cp $src/system/doc/assets/erlang-logo.png $out/lib/erlang/system/doc/assets
+> -      '';
+> +    preConfigure = ''
+> +      ./otp_build autoconf
 
-diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
-index e05b96965526..4febe1647aab 100644
---- a/pkgs/by-name/ma/maven/package.nix
-+++ b/pkgs/by-name/ma/maven/package.nix
-@@ -5,6 +5,7 @@
-   jdk_headless,
-   makeWrapper,
-   stdenvNoCC,
-+  testers,
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "maven";
-@@ -57,6 +58,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-           maven = finalAttrs.finalPackage;
-         }
-       );
-+      tests = {
-+        version = testers.testVersion {
-+          package = finalAttrs.finalPackage;
-+          command = ''
-+            env MAVEN_OPTS="-Dmaven.repo.local=$TMPDIR/m2" \
-+              mvn --version
-+          '';
-+        };
-+      };
-     };
- 
-   meta = {
+We're not patching at all and both 25, 27 build without autoconf so I've removed it. Thanks. :)

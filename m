@@ -1,37 +1,33 @@
-From: "Konstantin Alekseev" <konstantin@kotify.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] playwright: 1.47.0 -> 1.48.1
-Date: Thu, 20 Mar 2025 09:01:19 +0000
-Message-ID: <391516.patch.5eabaf578faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.playwright: 1.48.0 -> 1.49.1
+Date: Thu, 20 Mar 2025 09:01:20 +0000
+Message-ID: <391516.patch.1873ac4bd8c4@nixpkgs.nixlore.dev>
 In-Reply-To: <391516@nixpkgs.nixlore.dev>
 References: <391516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/5eabaf578fafb94754cdddedd37a7d607138901f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/1873ac4bd8c4df6a5bd01a0f565df195f7b8581d
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aeba1dd05ab1f729eeac31677abfd39092fd1ee0)
+(cherry picked from commit a0cce8a31a159f96e32f1f94e4b8725b6fee9f21)
 ---
- .../python-modules/playwright/default.nix        |  4 ++--
- pkgs/development/web/playwright/browsers.json    | 16 ++++++++++------
- pkgs/development/web/playwright/chromium.nix     |  4 ++--
- pkgs/development/web/playwright/driver.nix       | 10 +++++-----
- pkgs/development/web/playwright/firefox.nix      |  8 ++++----
- pkgs/development/web/playwright/webkit.nix       |  8 ++++----
- 6 files changed, 27 insertions(+), 23 deletions(-)
+ .../python-modules/playwright/default.nix     | 10 ++--
+ .../playwright/driver-location.patch          | 48 ++++++++-----------
+ 2 files changed, 22 insertions(+), 36 deletions(-)
 
 diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-index d230e237cec6..e49b797df6fb 100644
+index e49b797df6fb..c89b0428cdeb 100644
 --- a/pkgs/development/python-modules/playwright/default.nix
 +++ b/pkgs/development/python-modules/playwright/default.nix
 @@ -22,7 +22,7 @@ in
  buildPythonPackage rec {
    pname = "playwright";
    # run ./pkgs/development/python-modules/playwright/update.sh to update
--  version = "1.47.0";
-+  version = "1.48.0";
+-  version = "1.48.0";
++  version = "1.49.1";
    pyproject = true;
    disabled = pythonOlder "3.7";
  
@@ -39,159 +35,91 @@ index d230e237cec6..e49b797df6fb 100644
      owner = "microsoft";
      repo = "playwright-python";
      tag = "v${version}";
--    hash = "sha256-C/spH54hhLI0Egs2jjTjQ5BH1pIw1syrfSyUvVQRoKM=";
-+    hash = "sha256-ZWVySGehR5r6s0y6qCZuFI8SobYbjWP+A6Rgfug2JEE=";
+-    hash = "sha256-ZWVySGehR5r6s0y6qCZuFI8SobYbjWP+A6Rgfug2JEE=";
++    hash = "sha256-RwUjFofC/scwVClKncYWp3RbIUeKsWokVjcGibdrrtc=";
    };
  
    patches = [
-diff --git a/pkgs/development/web/playwright/browsers.json b/pkgs/development/web/playwright/browsers.json
-index e7fb77faf27e..28c44ae7bfa1 100644
---- a/pkgs/development/web/playwright/browsers.json
-+++ b/pkgs/development/web/playwright/browsers.json
-@@ -2,15 +2,15 @@
-   "comment": "This file is kept up to date via update.sh",
-   "browsers": {
-     "chromium": {
--      "revision": "1134",
--      "browserVersion": "129.0.6668.29"
-+      "revision": "1140",
-+      "browserVersion": "130.0.6723.31"
-     },
-     "firefox": {
--      "revision": "1463",
--      "browserVersion": "130.0"
-+      "revision": "1465",
-+      "browserVersion": "131.0"
-     },
-     "webkit": {
--      "revision": "2070",
-+      "revision": "2083",
-       "revisionOverrides": {
-         "mac10.14": "1446",
-         "mac10.15": "1616",
-@@ -22,7 +22,11 @@
-       "browserVersion": "18.0"
-     },
-     "ffmpeg": {
--      "revision": "1010"
-+      "revision": "1010",
-+      "revisionOverrides": {
-+        "mac12": "1010",
-+        "mac12-arm64": "1010"
-+      }
-     }
-   }
- }
-diff --git a/pkgs/development/web/playwright/chromium.nix b/pkgs/development/web/playwright/chromium.nix
-index 458f82b33926..da0235272cca 100644
---- a/pkgs/development/web/playwright/chromium.nix
-+++ b/pkgs/development/web/playwright/chromium.nix
-@@ -34,8 +34,8 @@ let
-     stripRoot = false;
-     hash =
-       {
--        x86_64-darwin = "sha256-G9DPo/pXFuaZICT47TSE+bvncS//ydylJVpnfQYp68U=";
--        aarch64-darwin = "sha256-2JedruJ/y7Zidn6oRfUxi0MleaH5Cp6XQ+F7ImSCTjA=";
-+        x86_64-darwin = "sha256-N/uh3Q2ivqeraAqRt80deVz1XEPyLTYI8L3DBfNQGWg=";
-+        aarch64-darwin = "sha256-tR9PwGanPcsDQwi1BijeYJd9LhNIWgEoXs5u3gZpghU=";
-       }
-       .${system} or throwSystem;
-   };
-diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
-index 05fae59266a5..e63f9fcf349b 100644
---- a/pkgs/development/web/playwright/driver.nix
-+++ b/pkgs/development/web/playwright/driver.nix
-@@ -27,20 +27,20 @@ let
-     }
-     .${system} or throwSystem;
+@@ -51,12 +51,8 @@ buildPythonPackage rec {
+     git config --global user.name "nixpkgs"
+     git commit -m "workaround setuptools-scm"
  
--  version = "1.47.0";
-+  version = "1.48.1";
+-    substituteInPlace setup.py \
+-      --replace "setuptools-scm==8.1.0" "setuptools-scm" \
+-      --replace-fail "wheel==0.42.0" "wheel"
+-
+     substituteInPlace pyproject.toml \
+-      --replace 'requires = ["setuptools==68.2.2", "setuptools-scm==8.1.0", "wheel==0.42.0", "auditwheel==5.4.0"]' \
++      --replace 'requires = ["setuptools==75.5.0", "setuptools-scm==8.1.0", "wheel==0.45.0", "auditwheel==6.1.0"]' \
+                 'requires = ["setuptools", "setuptools-scm", "wheel"]'
  
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "playwright";
-     rev = "v${version}";
--    hash = "sha256-cKjVDy1wFo8NlF8v+8YBuQUF2OUYjCmv27uhEoVUrno=";
-+    hash = "sha256-VMp/Tjd5w2v+IHD+CMaR/XdMJHkS/u7wFe0hNxa1TbE=";
-   };
- 
-   babel-bundle = buildNpmPackage {
-     pname = "babel-bundle";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/playwright/bundles/babel";
--    npmDepsHash = "sha256-HrDTkP2lHl2XKD8aGpmnf6YtSe/w9UePH5W9QfbaoMg=";
-+    npmDepsHash = "sha256-kHuNFgxmyIoxTmvT+cyzDRfKNy18zzeUH3T+gJopWeA=";
-     dontNpmBuild = true;
-     installPhase = ''
-       cp -r . "$out"
-@@ -50,7 +50,7 @@ let
-     pname = "expect-bundle";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/playwright/bundles/expect";
--    npmDepsHash = "sha256-qnFx/AQZtmxNFrrabfOpsWy6I64DFJf3sWrJzL1wfU4=";
-+    npmDepsHash = "sha256-KwxNqPefvPPHG4vbco2O4G8WlA7l33toJdfNWHMTDOQ=";
-     dontNpmBuild = true;
-     installPhase = ''
-       cp -r . "$out"
-@@ -92,7 +92,7 @@ let
-     inherit version src;
- 
-     sourceRoot = "${src.name}"; # update.sh depends on sourceRoot presence
--    npmDepsHash = "sha256-FaDTJmIiaaOCvq6tARfiWX5IBTTNOJ/iVkRsO4D8aqc=";
-+    npmDepsHash = "sha256-cmUmYuUL7zfB7WEBKft43r69f7vaZDEjku8uwR3RZ1A=";
- 
-     nativeBuildInputs = [ cacert ];
- 
-diff --git a/pkgs/development/web/playwright/firefox.nix b/pkgs/development/web/playwright/firefox.nix
-index 553dadf4420d..cb23a5a48262 100644
---- a/pkgs/development/web/playwright/firefox.nix
-+++ b/pkgs/development/web/playwright/firefox.nix
-@@ -17,8 +17,8 @@ let
-       }.zip";
-       hash =
-         {
--          x86_64-linux = "sha256-Hd9LlSRLW51gDoFyszqvg46Q/sMizLRsVKAN9atbwsw=";
--          aarch64-linux = "sha256-SEXH3gLOfNjOcnNWQjQ5gaaow47veVs0BoTYSgXw+24=";
-+          x86_64-linux = "sha256-L/CJVtj9bVXKuKSLWw0wAdNICiRTg5ek+fw4togBoSI=";
-+          aarch64-linux = "sha256-DgCuX+6KSnoHNFoFUli6S20GGHOExARasiJY9fy3CCE=";
-         }
-         .${system} or throwSystem;
-     };
-@@ -41,8 +41,8 @@ let
-     stripRoot = false;
-     hash =
-       {
--        x86_64-darwin = "sha256-tclyoXGK0oc40ppqFVHJEGOtiFpc/D8wB37tBHhYhjg=";
--        aarch64-darwin = "sha256-EEY3cxZaZwNbWwkWy8m9hSDgEV3hotcDPD1ehiQWFig=";
-+        x86_64-darwin = "sha256-HJ0jBmTW/Zz2fkmSo1gEv5P58PGyhXKnJVxJ12Q4IiM=";
-+        aarch64-darwin = "sha256-YnnG8BX06vQlJmzZGaCKq1wKGp3yRaUQ4RF+tEWoK6U=";
-       }
-       .${system} or throwSystem;
-   };
-diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
-index f8590911a0a5..7cb9414476c9 100644
---- a/pkgs/development/web/playwright/webkit.nix
-+++ b/pkgs/development/web/playwright/webkit.nix
-@@ -74,8 +74,8 @@ let
-       stripRoot = false;
-       hash =
-         {
--          x86_64-linux = "sha256-pHYGQYwu47jdOAD+/mLrP6Dd+2aDMHENddVwAu0uEfI=";
--          aarch64-linux = "sha256-0UeYWjeFnQ8yVa3juWg7Z7VF1GDbP4pJ9OUJRbv1OJw=";
-+          x86_64-linux = "sha256-vz/c2Bzr1NWRZZL5hIRwnor2Wte61gS++8rRfmy9T+0=";
-+          aarch64-linux = "sha256-dS4Hsy/lGZWgznviwkslSk5oBYdUIBxeQPfaEyLNXyc=";
-         }
-         .${system} or throwSystem;
-     };
-@@ -141,8 +141,8 @@ let
-     stripRoot = false;
-     hash =
-       {
--        x86_64-darwin = "sha256-sP7MxAMDkrBTN7HR44xrxKPdCF2HzsL5GiaCMHQcqeU=";
--        aarch64-darwin = "sha256-Sw2+w6HT/e0rdLp7jXj5g3C1Uh05JnP9MznIgg7Glyc=";
-+        x86_64-darwin = "sha256-lOAHJaDXtt80RhqFNaO1JhaJH5WAu6+rpoR+IsfzGeM=";
-+        aarch64-darwin = "sha256-GrjTnMGTPBdRI3xE5t9HbXLrvgOjCdqbJGElTKhUoA4=";
-       }
-       .${system} or throwSystem;
-   };
+     # Skip trying to download and extract the driver.
+diff --git a/pkgs/development/python-modules/playwright/driver-location.patch b/pkgs/development/python-modules/playwright/driver-location.patch
+index 87e193f6812e..096b9f5ba6e7 100644
+--- a/pkgs/development/python-modules/playwright/driver-location.patch
++++ b/pkgs/development/python-modules/playwright/driver-location.patch
+@@ -3,8 +3,8 @@ index 22b53b8..2d86626 100644
+ --- a/playwright/_impl/_driver.py
+ +++ b/playwright/_impl/_driver.py
+ @@ -23,14 +23,7 @@ from playwright._repo_version import version
+-
+-
++ 
++ 
+  def compute_driver_executable() -> Tuple[str, str]:
+ -    driver_path = Path(inspect.getfile(playwright)).parent / "driver"
+ -    cli_path = str(driver_path / "package" / "cli.js")
+@@ -15,36 +15,26 @@ index 22b53b8..2d86626 100644
+ -        )
+ -    return (os.getenv("PLAYWRIGHT_NODEJS_PATH", str(driver_path / "node")), cli_path)
+ +    return "@node@", "@driver@"
+-
+-
++ 
++ 
+  def get_driver_env() -> dict:
+ diff --git a/setup.py b/setup.py
+-index 8709e52..59784dd 100644
++index f4c93dc..15c2d06 100644
+ --- a/setup.py
+ +++ b/setup.py
+-@@ -141,25 +141,8 @@ class PlaywrightBDistWheelCommand(BDistWheelCommand):
++@@ -113,7 +113,6 @@ class PlaywrightBDistWheelCommand(BDistWheelCommand):
++         super().run()
++         os.makedirs("driver", exist_ok=True)
++         os.makedirs("playwright/driver", exist_ok=True)
++-        self._download_and_extract_local_driver()
++ 
++         wheel = None
++         if os.getenv("PLAYWRIGHT_TARGET_WHEEL", None):
++@@ -139,6 +138,7 @@ class PlaywrightBDistWheelCommand(BDistWheelCommand):
++         self,
++         wheel_bundle: Dict[str, str],
++     ) -> None:
+++        return
++         assert self.dist_dir
+          base_wheel_location: str = glob.glob(os.path.join(self.dist_dir, "*.whl"))[0]
+          without_platform = base_wheel_location[:-7]
+-         for wheel_bundle in wheels:
+--            download_driver(wheel_bundle["zip_name"])
+--            zip_file = (
+--                f"driver/playwright-{driver_version}-{wheel_bundle['zip_name']}.zip"
+--            )
+--            with zipfile.ZipFile(zip_file, "r") as zip:
+--                extractall(zip, f"driver/{wheel_bundle['zip_name']}")
+-             wheel_location = without_platform + wheel_bundle["wheel"]
+-             shutil.copy(base_wheel_location, wheel_location)
+--            with zipfile.ZipFile(wheel_location, "a") as zip:
+--                driver_root = os.path.abspath(f"driver/{wheel_bundle['zip_name']}")
+--                for dir_path, _, files in os.walk(driver_root):
+--                    for file in files:
+--                        from_path = os.path.join(dir_path, file)
+--                        to_path = os.path.relpath(from_path, driver_root)
+--                        zip.write(from_path, f"playwright/driver/{to_path}")
+--                zip.writestr(
+--                    "playwright/driver/README.md",
+--                    f"{wheel_bundle['wheel']} driver package",
+--                )
+-         os.remove(base_wheel_location)
+-         if InWheel:
+-             for whlfile in glob.glob(os.path.join(self.dist_dir, "*.whl")):

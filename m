@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zeus-cli: init at 1.6.7
-Date: Thu, 20 Mar 2025 01:18:29 +0000
-Message-ID: <383699.rc2004594329@nixpkgs.nixlore.dev>
-In-Reply-To: <383699.patch.b7502c307fc9@nixpkgs.nixlore.dev>
-References: <383699@nixpkgs.nixlore.dev> <383699.patch.b7502c307fc9@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 01:20:43 +0000
+Message-ID: <383699.rc2004597099@nixpkgs.nixlore.dev>
+In-Reply-To: <383699.rc2004594329@nixpkgs.nixlore.dev>
+References: <383699@nixpkgs.nixlore.dev> <383699.rc2004594329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383699#discussion_r2004594329
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383699#discussion_r2004597099
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    cp ${./package-lock.json} package-lock.json
 
-I can't find the source repo for this. Don't they commit the lock file there?
+Since the source is a direct npm download, the package archives don't include lock files
+
+There are no other official sources or repos

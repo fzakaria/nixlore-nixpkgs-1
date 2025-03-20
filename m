@@ -1,47 +1,17 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xmountains: 2.10 -> 2.11
-Date: Thu, 20 Mar 2025 19:09:00 +0000
-Message-ID: <388563.c2741424348@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 19:09:14 +0000
+Message-ID: <388563.r2703838108@nixpkgs.nixlore.dev>
 In-Reply-To: <388563@nixpkgs.nixlore.dev>
 References: <388563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388563#issuecomment-2741424348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388563#pullrequestreview-2703838108
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388563`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xmountains
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xmountains
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- xmountains
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- xmountains
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>

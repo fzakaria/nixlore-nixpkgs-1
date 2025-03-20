@@ -1,47 +1,91 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platypus: drop
-Date: Thu, 20 Mar 2025 20:12:15 +0000
-Message-ID: <391652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platypus: drop
+Date: Thu, 20 Mar 2025 20:12:16 +0000
+Message-ID: <391652.patch.7bf906339f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <391652@nixpkgs.nixlore.dev>
+References: <391652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391652/commits/7bf906339f8bdda101fcb6b5aacc26d1303e8d27
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on Python2, which is EOL. There is a Python3 support PR with +36k/-11k lines, but it is unmerged. I feel that this package should be removed nonetheless, but should be reincluded should someone state support.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/platypus/package.nix | 53 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/pl/platypus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391652
-base-commit: e83345870e4c1c38b5ade36fe4c89a154f8da403
+diff --git a/pkgs/by-name/pl/platypus/package.nix b/pkgs/by-name/pl/platypus/package.nix
+deleted file mode 100644
+index 893377db79a1..000000000000
+--- a/pkgs/by-name/pl/platypus/package.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  python27,
+-  htslib,
+-  zlib,
+-  makeWrapper,
+-}:
+-
+-let
+-  python = python27.withPackages (ps: with ps; [ cython ]);
+-
+-in
+-stdenv.mkDerivation {
+-  pname = "platypus-unstable";
+-  version = "2018-07-22";
+-
+-  src = fetchFromGitHub {
+-    owner = "andyrimmer";
+-    repo = "Platypus";
+-    rev = "3e72641c69800da0cd4906b090298e654d316ee1";
+-    sha256 = "0nah6r54b8xm778gqyb8b7rsd76z8ji4g73sm6rvpw5s96iib1vw";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [
+-    htslib
+-    python
+-    zlib
+-  ];
+-
+-  buildPhase = ''
+-    patchShebangs .
+-    make
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/libexec/platypus
+-    cp -r ./* $out/libexec/platypus
+-
+-    mkdir -p $out/bin
+-    makeWrapper ${python}/bin/python $out/bin/platypus --add-flags "$out/libexec/platypus/bin/Platypus.py"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Platypus variant caller";
+-    license = licenses.gpl3;
+-    homepage = "https://github.com/andyrimmer/Platypus";
+-    maintainers = with maintainers; [ jbedo ];
+-    platforms = platforms.x86_64;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 712e0e62d8b5..01e4e65beec4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1205,6 +1205,7 @@ mapAliases {
+   pio = throw "pio has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   pipewire_0_2 = throw "pipewire_0_2 has been removed as it is outdated and no longer used"; # Added 2024-07-28
+   pipewire-media-session = throw "pipewire-media-session is no longer maintained and has been removed. Please use Wireplumber instead.";
++  platypus = throw "platypus is unmaintained and has not merged Python3 support"; # Added 2025-03-20
+   pleroma-otp = throw "'pleroma-otp' has been renamed to/replaced by 'pleroma'"; # Converted to throw 2024-10-17
+   plots = throw "'plots' has been replaced by 'gnome-graphs'"; # Added 2025-02-05
+   pltScheme = racket; # just to be sure

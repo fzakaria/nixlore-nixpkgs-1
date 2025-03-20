@@ -1,27 +1,25 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/scrutiny: use genJqSecretsReplacementSnippet
-Date: Thu, 20 Mar 2025 10:55:17 +0000
-Message-ID: <320672.rc2005316675@nixpkgs.nixlore.dev>
-In-Reply-To: <320672.patch.eca4c6ea1911@nixpkgs.nixlore.dev>
-References: <320672@nixpkgs.nixlore.dev> <320672.patch.eca4c6ea1911@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 11:48:38 +0000
+Message-ID: <320672.rc2005448087@nixpkgs.nixlore.dev>
+In-Reply-To: <320672.rc2005303670@nixpkgs.nixlore.dev>
+References: <320672@nixpkgs.nixlore.dev> <320672.rc2005303670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320672#discussion_r2005316675
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320672#discussion_r2005448087
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
-> @@ -191,8 +199,10 @@ in
->          '';
->          serviceConfig = {
->            DynamicUser = true;
-> -          ExecStart = "${getExe cfg.package} start --config ${settingsFormat.generate "scrutiny.yaml" cfg.settings}";
-> +          ExecStart = "${getExe cfg.package} start --config /etc/scrutiny/config.yaml";
+> @@ -177,6 +180,11 @@ in
+>            SCRUTINY_WEB_DATABASE_LOCATION = "/var/lib/scrutiny/scrutiny.db";
+>            SCRUTINY_WEB_SRC_FRONTEND_PATH = "${cfg.package}/share/scrutiny";
+>          };
+> +        preStart = ''
+> +          ${genJqSecretsReplacementSnippet cfg.settings "/etc/scrutiny/config.json"}
+> +          cat /etc/scrutiny/config.json | ${getExe pkgs.yj} -r > /etc/scrutiny/config.yaml
+> +          rm /etc/scrutiny/config.json
 
-Adding files to some global place, such as /etc/, is bad because a) it makes running multiple instances of a service harder and b) it adds "state".
-
-Here is how `sing-box` does:
-- https://github.com/NixOS/nixpkgs/blob/262d03879b9020ea2c3879492e7b5d3ace7addfb/nixos/modules/services/networking/sing-box.nix#L65
-- https://github.com/NixOS/nixpkgs/blob/262d03879b9020ea2c3879492e7b5d3ace7addfb/nixos/modules/services/networking/sing-box.nix#L69-L70
+According to [go.mod](https://github.com/AnalogJ/scrutiny/blob/a58f9445c13c314829dbe162cbb29c58dba2bbbc/go.mod#L74C2-L74C25), Scrutiny uses `gopkg.in/yaml.v2` version 2.4.0. As stated in [the doc](https://github.com/go-yaml/yaml/tree/v2.4.0#compatibility), this version supports most features of YAML 1.1 and 1.2. Although it does not strictly support YAML 1.2 like version 3, considering that the nixos-test has passed successfully, I believe there should be no issues.

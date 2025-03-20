@@ -1,33 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python312Packages.google-cloud-access-context-manager: update URLs
-Date: Thu, 20 Mar 2025 15:26:10 +0000
-Message-ID: <391588.patch.11bfe01a8920@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python312Packages.snakemake-storage-plugin-s3: 0.2.13 -> 0.3.1
+Date: Thu, 20 Mar 2025 15:26:11 +0000
+Message-ID: <391588.patch.d7114c08a579@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/11bfe01a892062a06e5a988e184e00beacdcff1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/d7114c08a5791654e42eae5e928a4bec9d847ef5
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-access-context-manager/default.nix           | 4 ++--
+ .../python-modules/snakemake-storage-plugin-s3/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-index 9ca9856d9bde..2ac9bc3914ea 100644
---- a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-@@ -35,8 +35,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-s3/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-s3/default.nix
+index d0141a7ecc5f..a0f0aefb62c4 100644
+--- a/pkgs/development/python-modules/snakemake-storage-plugin-s3/default.nix
++++ b/pkgs/development/python-modules/snakemake-storage-plugin-s3/default.nix
+@@ -13,14 +13,14 @@
  
-   meta = with lib; {
-     description = "Protobufs for Google Access Context Manager";
--    homepage = "https://github.com/googleapis/python-access-context-manager";
--    changelog = "https://github.com/googleapis/python-access-context-manager/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-access-context-manager";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-access-context-manager-v${version}/packages/google-cloud-access-context-manager/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ austinbutler ];
+ buildPythonPackage rec {
+   pname = "snakemake-storage-plugin-s3";
+-  version = "0.2.13";
++  version = "0.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "snakemake";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-tH4KLswRPberlaBlRCEJSPmUfkcwVkB9YbD/3LYJx0s=";
++    hash = "sha256-WbGlXu6/7e9U2GfVd4IF86bRfulNxjP1Tw5pVHpEj/g=";
    };
+ 
+   build-system = [ poetry-core ];

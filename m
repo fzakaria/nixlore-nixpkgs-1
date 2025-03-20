@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaultenv: 0.17.0 -> 0.18.0
-Date: Thu, 20 Mar 2025 09:40:32 +0000
-Message-ID: <391526.patch.94214706c471@nixpkgs.nixlore.dev>
-In-Reply-To: <391526@nixpkgs.nixlore.dev>
-References: <391526@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_immich-go_0.22.1_=E2=86=92_0.24.2?=
+Date: Thu, 20 Mar 2025 09:44:45 +0000
+Message-ID: <391527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391526/commits/94214706c4713857fdad0082aad47cde51e62fc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391527
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/haskell/vaultenv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/tools/haskell/vaultenv/default.nix b/pkgs/development/tools/haskell/vaultenv/default.nix
-index d19f1fb1f5aa..0b44a8b05395 100644
---- a/pkgs/development/tools/haskell/vaultenv/default.nix
-+++ b/pkgs/development/tools/haskell/vaultenv/default.nix
-@@ -32,13 +32,13 @@
- }:
- mkDerivation rec {
-   pname = "vaultenv";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "channable";
-     repo = "vaultenv";
-     rev = "v${version}";
--    hash = "sha256-Jb+Y/Cbapw2ZCXMwXMw1hsy0vT/K8mM/A/Z1all7y+A=";
-+    hash = "sha256-Qb9GMAFjQBsPItwkiWSMWv8WJyc5hOz9Yrq5PPOFVQo=";
-   };
- 
-   buildTools = [ hpack ];
+- Unstable (25.05)
+
+### Package name
+
+immich-go
+
+### Upstream version
+
+0.24.2
+
+### Nixpkgs version
+
+0.22.1
+
+### Changelog
+
+https://github.com/simulot/immich-go/releases/tag/v0.24.2
+
+### Notify maintainers
+
+@kai-tub 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/391527

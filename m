@@ -1,19 +1,31 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] umu-launcher{-unwrapped}: 1.2.5 -> 1.2.6; add update script
-Date: Thu, 20 Mar 2025 15:45:03 +0000
-Message-ID: <391570.r2703258915@nixpkgs.nixlore.dev>
-In-Reply-To: <391570@nixpkgs.nixlore.dev>
-References: <391570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.filecheck: 0.0.24 -> 1.0.1
+Date: Thu, 20 Mar 2025 15:46:26 +0000
+Message-ID: <391568.rc2005946623@nixpkgs.nixlore.dev>
+In-Reply-To: <391568.r2703258503@nixpkgs.nixlore.dev>
+References: <391568@nixpkgs.nixlore.dev> <391568.r2703258503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391570#pullrequestreview-2703258915
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391568#discussion_r2005946623
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/filecheck/default.nix b/pkgs/development/python-modules/filecheck/default.nix
+> @@ -2,33 +2,33 @@
+> [...]
+> +    repo = "filecheck";
+>      tag = "v${version}";
+> -    hash = "sha256-VbMlCqGd3MVpj0jEKjSGC2L0s/3e/d53b+2eZcXZneo=";
+> +    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+>    };
+>  
+> -  nativeBuildInputs = [ hatchling ];
+> +  nativeBuildInputs = [ poetry-core ];
 
-Looks good. One thing to note is that upstream has changed a lot of dependencies over the last few releases, and if that keeps being the case, an update script will be more annoying then helpful. Thought I doubt it will.
+Nit: Now days we use build-system in python packages
 
-Reviewed-by: diniamo <diniamo@users.noreply.github.com>
+```suggestion
+  build-system = [ poetry-core ];
+```

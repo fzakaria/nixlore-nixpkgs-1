@@ -1,12 +1,12 @@
 From: "Aetherall" <Aetherall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Thu, 20 Mar 2025 20:57:53 +0000
-Message-ID: <367695.rc2006444654@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 21:01:32 +0000
+Message-ID: <367695.rc2006448981@nixpkgs.nixlore.dev>
 In-Reply-To: <367695.rc2004237188@nixpkgs.nixlore.dev>
 References: <367695@nixpkgs.nixlore.dev> <367695.rc2004237188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r2006444654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r2006448981
 X-GitHub-Login: Aetherall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      "gfx1101"
 > +      "gfx1102"
 
-Seems like it is just missing in the documentation, but gfx120(1|0) should be supported by 6.3
-https://github.com/ROCm/ROCm/issues/4485
+Here is the ROCm PR with the addition of gfx120(1|0) for refence :)
+https://github.com/ROCm/ROCm/pull/4162/files#diff-1008abbfd7af74f71debc6959e6b4763ad7ed29c73402dc86e6513893a73c407

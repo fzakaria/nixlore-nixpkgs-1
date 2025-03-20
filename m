@@ -1,21 +1,47 @@
-From: "opsroller" <opsroller@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: set `FD_SETSIZE` and `DARWIN_UNLIMITED_SELECT` on darwin
-Date: Thu, 20 Mar 2025 23:21:09 +0000
-Message-ID: <391407.c2741870292@nixpkgs.nixlore.dev>
-In-Reply-To: <391407@nixpkgs.nixlore.dev>
-References: <391407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-gamble: 2.9.0 -> 2.10.0
+Date: Thu, 20 Mar 2025 23:29:03 +0000
+Message-ID: <391370.c2741878716@nixpkgs.nixlore.dev>
+In-Reply-To: <391370@nixpkgs.nixlore.dev>
+References: <391370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391407#issuecomment-2741870292
-X-GitHub-Login: opsroller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391370#issuecomment-2741878716
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > My LSP Server is a completely different process than emacs, which is exactly why I think this patch is not up to snuff.
-> 
-> Yes, but watching has to (should?) happen from within Emacs - IIRC that's how LSP is designed (IDE presents sort of a virtual file system to the underlying server, the underlying server doesn't try to access files on its own).
+## `nixpkgs-review` result
 
-Question, if you can only edit one file/buffer at any single moment then why would you need to watch all of the other files? Is some external process changing/generating them? It seems really like a misconfiguration on your end.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Also, I'm dying to see your LSP configuration to test it.
+Command: `nixpkgs-review pr 391370`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-gamble
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- git-gamble
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- git-gamble
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- git-gamble

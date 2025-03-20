@@ -1,19 +1,35 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: Fix reading generations for primary profile and specialisations
-Date: Thu, 20 Mar 2025 08:29:55 +0000
-Message-ID: <391210.r2701680157@nixpkgs.nixlore.dev>
-In-Reply-To: <391210@nixpkgs.nixlore.dev>
-References: <391210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [nixos-24.11] nextcloud: update
+Date: Thu, 20 Mar 2025 08:40:17 +0000
+Message-ID: <391511.c2739596967@nixpkgs.nixlore.dev>
+In-Reply-To: <391511@nixpkgs.nixlore.dev>
+References: <391511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391210#pullrequestreview-2701680157
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391511#issuecomment-2739596967
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: programmerlexi <programmerlexi@users.noreply.github.com>
+Command: `nixpkgs-review pr 391511`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nextcloud29
+- nextcloud30
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nextcloud29
+- nextcloud30

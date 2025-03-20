@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.13.0 -> 0.13.1
-Date: Thu, 20 Mar 2025 16:36:24 +0000
-Message-ID: <391604.c2741057216@nixpkgs.nixlore.dev>
-In-Reply-To: <391604@nixpkgs.nixlore.dev>
-References: <391604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dissect-fve: 4.0 -> 4.1
+Date: Thu, 20 Mar 2025 16:38:02 +0000
+Message-ID: <391596.c2741061496@nixpkgs.nixlore.dev>
+In-Reply-To: <391596@nixpkgs.nixlore.dev>
+References: <391596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391604#issuecomment-2741057216
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391596#issuecomment-2741061496
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,32 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391604`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- typstyle
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- typstyle
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- typstyle
+Command: `nixpkgs-review pr 391596`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- typstyle
+- python312Packages.dissect-fve
+- python312Packages.dissect-fve.dist
+- python313Packages.dissect
+- python313Packages.dissect-fve
+- python313Packages.dissect-fve.dist
+- python313Packages.dissect.dist

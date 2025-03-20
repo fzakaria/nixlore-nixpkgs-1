@@ -1,15 +1,108 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] openalSoft: 1.23.1 -> 1.24.2; add nix-update-script (#389769)
-Date: Thu, 20 Mar 2025 20:37:11 +0000
-Message-ID: <391655.patch.313a18e542a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] hunspell: modernize
+Date: Thu, 20 Mar 2025 20:37:12 +0000
+Message-ID: <391655.patch.52468a79c836@nixpkgs.nixlore.dev>
 In-Reply-To: <391655@nixpkgs.nixlore.dev>
 References: <391655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391655/commits/313a18e542a639e374d4911301184ce7f0b4ab02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391655/commits/52468a79c83613c98c85cfde19ae991db5fa25eb
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 313a18e542a639e374d4911301184ce7f0b4ab02 is a merge and has no patch of its own.]
+---
+ .../libraries/hunspell/default.nix            | 40 ++++++++++---------
+ 1 file changed, 22 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/libraries/hunspell/default.nix b/pkgs/development/libraries/hunspell/default.nix
+index c85963a420dc..e7d4e26f0ab4 100644
+--- a/pkgs/development/libraries/hunspell/default.nix
++++ b/pkgs/development/libraries/hunspell/default.nix
+@@ -1,22 +1,15 @@
+ {
+   lib,
+   stdenv,
++  autoreconfHook,
+   fetchFromGitHub,
+   ncurses,
+   readline,
+-  autoreconfHook,
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.7.2";
+   pname = "hunspell";
+-
+-  src = fetchFromGitHub {
+-    owner = "hunspell";
+-    repo = "hunspell";
+-    rev = "v${version}";
+-    sha256 = "sha256-x2FXxnVIqsf5/UEQcvchAndXBv/3mW8Z55djQAFgNA8=";
+-  };
++  version = "1.7.2";
+ 
+   outputs = [
+     "bin"
+@@ -25,11 +18,12 @@ stdenv.mkDerivation rec {
+     "man"
+   ];
+ 
+-  buildInputs = [
+-    ncurses
+-    readline
+-  ];
+-  nativeBuildInputs = [ autoreconfHook ];
++  src = fetchFromGitHub {
++    owner = "hunspell";
++    repo = "hunspell";
++    tag = "v${version}";
++    hash = "sha256-x2FXxnVIqsf5/UEQcvchAndXBv/3mW8Z55djQAFgNA8=";
++  };
+ 
+   patches = [ ./0001-Make-hunspell-look-in-XDG_DATA_DIRS-for-dictionaries.patch ];
+ 
+@@ -37,6 +31,15 @@ stdenv.mkDerivation rec {
+     patchShebangs tests
+   '';
+ 
++  strictDeps = true;
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  buildInputs = [
++    ncurses
++    readline
++  ];
++
+   autoreconfFlags = [ "-vfi" ];
+ 
+   configureFlags = [
+@@ -46,8 +49,7 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  meta = with lib; {
+-    homepage = "https://hunspell.sourceforge.net";
++  meta = {
+     description = "Spell checker";
+     longDescription = ''
+       Hunspell is the spell checker of LibreOffice, OpenOffice.org, Mozilla
+@@ -69,12 +71,14 @@ stdenv.mkDerivation rec {
+             ~/Library/Spelling or /Library/Spelling for spell checking),
+         * Delphi, Java (JNA, JNI), Perl, .NET, Python, Ruby ([1], [2]), UNO.
+     '';
+-    platforms = platforms.all;
+-    license = with licenses; [
++    homepage = "https://hunspell.sourceforge.net";
++    license = with lib.licenses; [
+       gpl2
+       lgpl21
+       mpl11
+     ];
+     maintainers = with lib.maintainers; [ getchoo ];
++    mainProgram = "hunspell";
++    platforms = lib.platforms.all;
+   };
+ }

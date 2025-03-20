@@ -1,23 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ants: don't overwrite PATH in wrapper
-Date: Thu, 20 Mar 2025 19:21:00 +0000
-Message-ID: <391624.rc2006304797@nixpkgs.nixlore.dev>
-In-Reply-To: <391624.rc2006201331@nixpkgs.nixlore.dev>
-References: <391624@nixpkgs.nixlore.dev> <391624.rc2006201331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 30.0.2 -> 31.0.0
+Date: Thu, 20 Mar 2025 19:21:18 +0000
+Message-ID: <391634.c2741450068@nixpkgs.nixlore.dev>
+In-Reply-To: <391634@nixpkgs.nixlore.dev>
+References: <391634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391624#discussion_r2006304797
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391634#issuecomment-2741450068
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/ants/default.nix b/pkgs/applications/science/biology/ants/default.nix
-> @@ -41,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    postInstall = ''
->      for file in $out/bin/*; do
-> -      wrapProgram $file --set PATH "$out/bin"
-> +      wrapProgram $file --set PATH "$out/bin":${coreutils}/bin
+## `nixpkgs-review` result
 
-Changed to use `--prefix`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391634`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wasmtime
+- wasmtime.dev

@@ -1,25 +1,28 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] dotnetCorePackages.sdk_10_0-bin: 10.0.100-preview.1.25120.13 -> 10.0.100-preview.2.25164.34
-Date: Thu, 20 Mar 2025 12:42:31 +0000
-Message-ID: <391557.patch.e2c22aab9205@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] dotnetCorePackages.dotnet_10.vmr: 10.0.0-preview.1 -> 10.0.0-preview.2
+Date: Thu, 20 Mar 2025 12:42:32 +0000
+Message-ID: <391557.patch.683886876254@nixpkgs.nixlore.dev>
 In-Reply-To: <391557@nixpkgs.nixlore.dev>
 References: <391557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391557/commits/e2c22aab9205265de00f86ee40a4553170a57003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391557/commits/683886876254bda1f2b25ea9b264864a622c13de
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/dotnet/versions/10.0.nix        | 376 +++++++++---------
- 1 file changed, 188 insertions(+), 188 deletions(-)
+ .../compilers/dotnet/10/bootstrap-sdk.nix     | 376 +++++++++---------
+ .../development/compilers/dotnet/10/deps.json |  48 +--
+ .../compilers/dotnet/10/release-info.json     |   6 +-
+ .../compilers/dotnet/10/release.json          |  12 +-
+ 4 files changed, 221 insertions(+), 221 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/versions/10.0.nix b/pkgs/development/compilers/dotnet/versions/10.0.nix
-index 1c5b9d85a271..7cf033bca556 100644
---- a/pkgs/development/compilers/dotnet/versions/10.0.nix
-+++ b/pkgs/development/compilers/dotnet/versions/10.0.nix
+diff --git a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
+index 29cf6c6be691..5a3e7192def2 100644
+--- a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
++++ b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
 @@ -11,28 +11,28 @@ let
    commonPackages = [
      (fetchNupkg {
@@ -718,3 +721,116 @@ index 1c5b9d85a271..7cf033bca556 100644
        };
      };
      inherit commonPackages hostPackages targetPackages;
+diff --git a/pkgs/development/compilers/dotnet/10/deps.json b/pkgs/development/compilers/dotnet/10/deps.json
+index 119379ca0e80..99d89b05a4dd 100644
+--- a/pkgs/development/compilers/dotnet/10/deps.json
++++ b/pkgs/development/compilers/dotnet/10/deps.json
+@@ -1,50 +1,50 @@
+ [
+   {
+     "pname": "runtime.linux-arm64.Microsoft.NETCore.ILAsm",
+-    "sha256": "d38531cbaa10ee29e2d7fdcbfdb3475ab98656cf61eb7e8cac7776b591f14087",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/10.0.0-alpha.1.25073.13/runtime.linux-arm64.microsoft.netcore.ilasm.10.0.0-alpha.1.25073.13.nupkg",
+-    "version": "10.0.0-alpha.1.25073.13"
++    "sha256": "7a65c4fa06064df37a3be4bb0c578dc3ef947c13fec953317cffe3f0666387d7",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/10.0.0-preview.2.25111.15/runtime.linux-arm64.microsoft.netcore.ilasm.10.0.0-preview.2.25111.15.nupkg",
++    "version": "10.0.0-preview.2.25111.15"
+   },
+   {
+     "pname": "runtime.linux-arm64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "723a02d68af031016f2f714614a6c2fb71bd11213a8b47748c2d35a61a5b62c0",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/10.0.0-alpha.1.25073.13/runtime.linux-arm64.microsoft.netcore.ildasm.10.0.0-alpha.1.25073.13.nupkg",
+-    "version": "10.0.0-alpha.1.25073.13"
++    "sha256": "77f4e85fe201e9b4ce5dbcadf0a47bc54ff49ea65cdfa3ea03e5d4fc529a59e5",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/10.0.0-preview.2.25111.15/runtime.linux-arm64.microsoft.netcore.ildasm.10.0.0-preview.2.25111.15.nupkg",
++    "version": "10.0.0-preview.2.25111.15"
+   },
+   {
+-    "hash": "sha256-E7StxfoPJuDc5I7z/QKuiqHT4kthGQ2EvI2o408NhHw=",
++    "hash": "sha256-X3wHrhQhjEZoK0i0R61hL6DTtztx3SWbfnxXDR6JI/c=",
+     "pname": "runtime.linux-x64.Microsoft.NETCore.ILAsm",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/10.0.0-alpha.1.25073.13/runtime.linux-x64.microsoft.netcore.ilasm.10.0.0-alpha.1.25073.13.nupkg",
+-    "version": "10.0.0-alpha.1.25073.13"
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/10.0.0-preview.2.25111.15/runtime.linux-x64.microsoft.netcore.ilasm.10.0.0-preview.2.25111.15.nupkg",
++    "version": "10.0.0-preview.2.25111.15"
+   },
+   {
+-    "hash": "sha256-U3FiCdmLIJxvd7dy2A2Tn2XVjOE/ZfUt88VavrfGoqY=",
++    "hash": "sha256-vJOv0C5cd4ICR3O1t3+KDKrCuAS1xIc/habWN24uQSQ=",
+     "pname": "runtime.linux-x64.Microsoft.NETCore.ILDAsm",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/10.0.0-alpha.1.25073.13/runtime.linux-x64.microsoft.netcore.ildasm.10.0.0-alpha.1.25073.13.nupkg",
+-    "version": "10.0.0-alpha.1.25073.13"
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/10.0.0-preview.2.25111.15/runtime.linux-x64.microsoft.netcore.ildasm.10.0.0-preview.2.25111.15.nupkg",
++    "version": "10.0.0-preview.2.25111.15"
+   },
+   {
+     "pname": "runtime.osx-arm64.Microsoft.NETCore.ILAsm",
+-    "sha256": "11c7151ad97cb1af9b3f4ea0f19424090b9c52eae70cc6f4f2a89e456c060753",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/10.0.0-alpha.1.25073.13/runtime.osx-arm64.microsoft.netcore.ilasm.10.0.0-alpha.1.25073.13.nupkg",
+-    "version": "10.0.0-alpha.1.25073.13"
++    "sha256": "d3f8456003cfa7a6d32b1472103a19de76c0a1b34cdffef73f8e7efe4868cb6a",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/10.0.0-preview.2.25111.15/runtime.osx-arm64.microsoft.netcore.ilasm.10.0.0-preview.2.25111.15.nupkg",
++    "version": "10.0.0-preview.2.25111.15"
+   },
+   {
+     "pname": "runtime.osx-arm64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "6b61e2867d03df14c7093cdbe96b059f4fb6384678d75244cb0107d5f6a8dc90",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/10.0.0-alpha.1.25073.13/runtime.osx-arm64.microsoft.netcore.ildasm.10.0.0-alpha.1.25073.13.nupkg",
+-    "version": "10.0.0-alpha.1.25073.13"
++    "sha256": "fe9c228d42dea6a2c96f36db3220b64bd55ab647feb5e39f4e80327b6dc78e85",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/10.0.0-preview.2.25111.15/runtime.osx-arm64.microsoft.netcore.ildasm.10.0.0-preview.2.25111.15.nupkg",
++    "version": "10.0.0-preview.2.25111.15"
+   },
+   {
+     "pname": "runtime.osx-x64.Microsoft.NETCore.ILAsm",
+-    "sha256": "f3e226d57403e870edd98516dbed0f540a9a1b7d9442edc2059245a7ef00ffdc",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/10.0.0-alpha.1.25073.13/runtime.osx-x64.microsoft.netcore.ilasm.10.0.0-alpha.1.25073.13.nupkg",
+-    "version": "10.0.0-alpha.1.25073.13"
++    "sha256": "e2387270b965f57b29b83eea85eba5703d1c6a19d3679d9a9a1ee676a3dd2e07",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/10.0.0-preview.2.25111.15/runtime.osx-x64.microsoft.netcore.ilasm.10.0.0-preview.2.25111.15.nupkg",
++    "version": "10.0.0-preview.2.25111.15"
+   },
+   {
+     "pname": "runtime.osx-x64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "712c9f21199f1707a890a190b30dfb5e7e24a918751209d45f4ce2ca80b0d7c6",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/10.0.0-alpha.1.25073.13/runtime.osx-x64.microsoft.netcore.ildasm.10.0.0-alpha.1.25073.13.nupkg",
+-    "version": "10.0.0-alpha.1.25073.13"
++    "sha256": "d6a073b4ae19c68eddede138afffd8922b0d32291c31edb5d7ce09b714a79e1e",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/299b99f1-f3f1-4630-81e2-4fb223c52e70/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/10.0.0-preview.2.25111.15/runtime.osx-x64.microsoft.netcore.ildasm.10.0.0-preview.2.25111.15.nupkg",
++    "version": "10.0.0-preview.2.25111.15"
+   }
+ ]
+diff --git a/pkgs/development/compilers/dotnet/10/release-info.json b/pkgs/development/compilers/dotnet/10/release-info.json
+index cbd52e03f7fd..1e3415dc4e8d 100644
+--- a/pkgs/development/compilers/dotnet/10/release-info.json
++++ b/pkgs/development/compilers/dotnet/10/release-info.json
+@@ -1,5 +1,5 @@
+ {
+-  "tarballHash": "sha256-JJMGyXFJPJYOD9c+V6M8ZkHXjvbBgfeUSqRatuMhhWQ=",
+-  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.10.0.100-preview.1.25078.1.centos.9-x64.tar.gz",
+-  "artifactsHash": "sha256-q8wMaUmbcDbvCKjm1oliz7/HGqf5X4rnympuG18HzgE="
++  "tarballHash": "sha256-pTGkjxQ4T0PhpBkb+R+qKuA7n66JVi+V6VB18W5RfR0=",
++  "artifactsUrl": "https://builds.dotnet.microsoft.com/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.10.0.100-preview.2.25113.1.centos.9-x64.tar.gz",
++  "artifactsHash": "sha256-1vm1bsHMe9ynKBhJE7Xkwnjc2JYVT/lK/EaKywycnXE="
+ }
+diff --git a/pkgs/development/compilers/dotnet/10/release.json b/pkgs/development/compilers/dotnet/10/release.json
+index a76ab39b388c..31c9d7306625 100644
+--- a/pkgs/development/compilers/dotnet/10/release.json
++++ b/pkgs/development/compilers/dotnet/10/release.json
+@@ -1,10 +1,10 @@
+ {
+-  "release": "10.0.0-preview.1",
++  "release": "10.0.0-preview.2",
+   "channel": "10.0",
+-  "tag": "v10.0.0-preview.1.25080.5",
+-  "sdkVersion": "10.0.100-preview.1.25121.1",
+-  "runtimeVersion": "10.0.0-preview.1.25080.5",
+-  "aspNetCoreVersion": "10.0.0-preview.1.25120.3",
++  "tag": "v10.0.0-preview.2.25163.2",
++  "sdkVersion": "10.0.100-preview.2.25164.1",
++  "runtimeVersion": "10.0.0-preview.2.25163.2",
++  "aspNetCoreVersion": "10.0.0-preview.2.25164.1",
+   "sourceRepository": "https://github.com/dotnet/dotnet",
+-  "sourceVersion": "cd6837f843092ac26057787149a098851e8dc9c9"
++  "sourceVersion": "7c509c46e0f6df3473129f2dcb7ae7710c200c3e"
+ }

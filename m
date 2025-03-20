@@ -1,32 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Thu, 20 Mar 2025 16:40:33 +0000
-Message-ID: <391520.rc2006050044@nixpkgs.nixlore.dev>
-In-Reply-To: <391520.patch.a709b70b896d@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev> <391520.patch.a709b70b896d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinfoil-cli: init at 0.0.11
+Date: Thu, 20 Mar 2025 16:40:41 +0000
+Message-ID: <391189.r2703432040@nixpkgs.nixlore.dev>
+In-Reply-To: <391189@nixpkgs.nixlore.dev>
+References: <391189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2006050044
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391189#pullrequestreview-2703432040
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammar.nix b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
-> @@ -34,6 +35,16 @@ stdenv.mkDerivation ({
-> [...]
->    '';
->  
-> +  doCheck = !isBroken;
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    # HOME is needed because tree-sitter needs a writable home folder
-> +    HOME=. ${lib.getExe tree-sitter} test
-
-Should we use 
-```nix
-nativeCheckInputs = [
-      writableTmpDirAsHomeHook
-];
-```
+Changes requested.

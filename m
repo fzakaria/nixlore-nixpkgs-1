@@ -1,47 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "opsroller" <opsroller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.8.0 -> 2.8.1
-Date: Thu, 20 Mar 2025 23:38:25 +0000
-Message-ID: <391191.c2741889073@nixpkgs.nixlore.dev>
-In-Reply-To: <391191@nixpkgs.nixlore.dev>
-References: <391191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "emacs: set `FD_SETSIZE` and `DARWIN_UNLIMITED_SELECT` on darwin"
+Date: Thu, 20 Mar 2025 23:41:46 +0000
+Message-ID: <391475.c2741892561@nixpkgs.nixlore.dev>
+In-Reply-To: <391475@nixpkgs.nixlore.dev>
+References: <391475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391191#issuecomment-2741889073
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391475#issuecomment-2741892561
+X-GitHub-Login: opsroller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391191`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goreleaser
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goreleaser
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- goreleaser
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- goreleaser
+@Patryk27 So I just tested that theory, and it's exactly what's happening. When I launch any language server it spawns children, I suspect this may be the underlying cause.

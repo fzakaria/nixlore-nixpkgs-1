@@ -1,31 +1,59 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] lib/modules: fix typo
-Date: Thu, 20 Mar 2025 11:42:48 +0000
-Message-ID: <391544.patch.4f802d935ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] lib/modules: add _internal to valueMeta of checkedAndMerged
+Date: Thu, 20 Mar 2025 11:42:49 +0000
+Message-ID: <391544.patch.bb0bd3d41349@nixpkgs.nixlore.dev>
 In-Reply-To: <391544@nixpkgs.nixlore.dev>
 References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/4f802d935ca444a51ae83d45baa42c2a27a9c683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/bb0bd3d41349fd1ecabba07ed94741dcb81bf062
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/modules.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index bb16acac7e24..13844feb303f 100644
+index 13844feb303f..3330579952de 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1167,7 +1167,7 @@ let
-       if isDefined then
-         if type.merge ? v2 then
-           # check and merge share the same closure
--          # .headError is either non-present null or an error describing string
-+          # .headError is either not-present, null, or a string describing the error
-           if checkedAndMerged.headError or null != null then
-             throw "A definition for option `${showOption loc}' is not of type `${type.description}'. TypeError: ${checkedAndMerged.headError.message}"
+@@ -1200,9 +1200,19 @@ let
+       )
+         (
+           if type.merge ? v2 then
+-            type.merge.v2 {
+-              inherit loc;
+-              defs = defsFinal;
++            let
++              r = type.merge.v2 {
++                inherit loc;
++                defs = defsFinal;
++              };
++            in
++            r
++            // {
++              valueMeta = r.valueMeta // {
++                _internal = {
++                  inherit type;
++                };
++              };
+             }
            else
+             {
+@@ -1621,13 +1631,11 @@ let
+         New option path as list of strings.
+       */
+       to,
+-
+       /**
+         Release number of the first release that contains the rename, ignoring backports.
+         Set it to the upcoming release, matching the nixpkgs/.version file.
+       */
+       sinceRelease,
+-
+     }:
+     doRename {
+       inherit from to;

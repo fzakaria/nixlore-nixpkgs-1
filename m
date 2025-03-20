@@ -1,22 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genealogos: init at 1.0.0
-Date: Thu, 20 Mar 2025 19:53:26 +0000
-Message-ID: <309849.rc2006351482@nixpkgs.nixlore.dev>
-In-Reply-To: <309849.patch.766bdd1d2c8a@nixpkgs.nixlore.dev>
-References: <309849@nixpkgs.nixlore.dev> <309849.patch.766bdd1d2c8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghcjs-dom: build on js backend of ghc 9.8
+Date: Thu, 20 Mar 2025 23:13:43 +0000
+Message-ID: <309650.rc2006588693@nixpkgs.nixlore.dev>
+In-Reply-To: <309650.rc1591551001@nixpkgs.nixlore.dev>
+References: <309650@nixpkgs.nixlore.dev> <309650.rc1591551001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309849#discussion_r2006351482
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309650#discussion_r2006588693
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1000,6 +1000,8 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) ApplicationServices Carbon Cocoa VideoToolbox;
->    };
->  
-> +  inherit (callPackage ../development/tools/genealogos { }) genealogos-cli genealogos-api;
+> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +    aeson = disableLibraryProfiling super.aeson;
+> +    ghcjs-base = disableLibraryProfiling super.ghcjs-base;
+> +    ghcjs-dom = disableLibraryProfiling super.ghcjs-dom;
+> +    ghcjs-dom-javascript = disableLibraryProfiling super.ghcjs-dom-javascript;
+> +    jsaddle = disableLibraryProfiling super.jsaddle;
+> +    jsaddle-dom = disableLibraryProfiling super.jsaddle-dom;
+> +  })
 
-Why not `pkgs/by-name`?
+@sternenseemann this has been fixed/backported for 9.8.3, 9.10.2, 9.12.1: https://gitlab.haskell.org/ghc/ghc/-/issues/24664
+I already confirmed it on ghc984 and ghc9121. 
+Should we simply re-enable profiling across the board once we have ghc9102 ?

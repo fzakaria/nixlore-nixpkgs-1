@@ -1,51 +1,59 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] bootil: fix build with gcc 14
-Date: Thu, 20 Mar 2025 15:24:49 +0000
-Message-ID: <391588.patch.264a0f4589f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] buffybox: 3.2.0-unstable-2025-03-12 -> 3.2.0-unstable-2025-03-16
+Date: Thu, 20 Mar 2025 15:24:50 +0000
+Message-ID: <391588.patch.584b418c86e5@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/264a0f4589f3b7672df7d639b64c3a8d76ca8c4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/584b418c86e50561b23f5293d91b00c8ed4af887
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+closes #392081
 ---
- pkgs/by-name/bo/bootil/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/by-name/bu/buffybox/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bootil/package.nix b/pkgs/by-name/bo/bootil/package.nix
-index a3157202b36d..55c9d5bc5680 100644
---- a/pkgs/by-name/bo/bootil/package.nix
-+++ b/pkgs/by-name/bo/bootil/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   premake4,
-+  zlib,
- }:
+diff --git a/pkgs/by-name/bu/buffybox/package.nix b/pkgs/by-name/bu/buffybox/package.nix
+index 4d5e8b7f1c63..734edca31ddc 100644
+--- a/pkgs/by-name/bu/buffybox/package.nix
++++ b/pkgs/by-name/bu/buffybox/package.nix
+@@ -1,5 +1,6 @@
+ {
+   fetchFromGitLab,
++  fetchpatch2,
+   inih,
+   lib,
+   libdrm,
+@@ -15,17 +16,25 @@
  
- stdenv.mkDerivation {
-@@ -16,12 +17,18 @@ stdenv.mkDerivation {
-     sha256 = "1njdj6nvmwf7j2fwqbyvd1cf5l52797vk2wnsliylqdzqcjmfpij";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buffybox";
+-  version = "3.2.0-unstable-2025-03-12";
++  version = "3.2.0-unstable-2025-03-16";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.postmarketos.org";
+     owner = "postmarketOS";
+     repo = "buffybox";
+     fetchSubmodules = true; # to use its vendored lvgl
+-    rev = "3196e47d519c78b56a8d4b75ad7a280c92c91d23";
+-    hash = "sha256-Zl/QmOJbY/lxoCYD6SpUHiiTTDOStUSn3+6xOuiGGBo=";
++    rev = "56a9867e90ece88596e330774da64cf277069b59";
++    hash = "sha256-4lSgswcvvV6W1KN6QhsjeHY8MMXXC4fRYBmPE/hb0vA=";
    };
  
-+  enableParallelBuilding = true;
++  patches = [
++    (fetchpatch2 {
++      # https://gitlab.postmarketos.org/postmarketOS/buffybox/-/merge_requests/42
++      url = "https://gitlab.postmarketos.org/postmarketOS/buffybox/-/commit/1f0c30e88dc61b8b508696cd890393c3b7911b58.patch?full_index=1";
++      hash = "sha256-hQ6Hjfyj059j2cRfrFz9Se6xRowIGW1HVHULLYtHcS8=";
++    })
++  ];
 +
-   # Avoid guessing where files end up. Just use current directory.
-   postPatch = ''
-     substituteInPlace projects/premake4.lua \
--      --replace 'location ( os.get() .. "/" .. _ACTION )' 'location ( ".." )'
-+      --replace-fail 'location ( os.get() .. "/" .. _ACTION )' 'location ( ".." )'
-     substituteInPlace projects/bootil.lua \
--      --replace 'targetdir ( "../lib/" .. os.get() .. "/" .. _ACTION )' 'targetdir ( ".." )'
-+      --replace-fail 'targetdir ( "../lib/" .. os.get() .. "/" .. _ACTION )' 'targetdir ( ".." )'
-+
-+    rm src/3rdParty/zlib -rf
-+    mkdir src/3rdParty/zlib
-+    cp -r ${zlib.dev}/include/z{conf,lib}.h src/3rdParty/zlib
-   '';
- 
-   nativeBuildInputs = [ premake4 ];
+   depsBuildBuild = [
+     pkg-config
+   ];

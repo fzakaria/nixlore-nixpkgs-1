@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Ciflire" <Ciflire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_windsurf_1.4.6_=E2=86=92_1.5.6?=
-Date: Thu, 20 Mar 2025 22:03:19 +0000
-Message-ID: <391213.closed.1742508199@nixpkgs.nixlore.dev>
-In-Reply-To: <391213@nixpkgs.nixlore.dev>
-References: <391213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlafmt: 0.3.0 -> 0.3.2
+Date: Thu, 20 Mar 2025 22:03:48 +0000
+Message-ID: <391114.r2704229335@nixpkgs.nixlore.dev>
+In-Reply-To: <391114@nixpkgs.nixlore.dev>
+References: <391114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391213
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391114#pullrequestreview-2704229335
+X-GitHub-Login: Ciflire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Ciflire <Ciflire@users.noreply.github.com>

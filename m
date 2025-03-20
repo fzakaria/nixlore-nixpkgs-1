@@ -1,40 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python312Packages.google-cloud-artifact-registry: 1.15.1 -> 1.15.2
-Date: Thu, 20 Mar 2025 15:25:08 +0000
-Message-ID: <391588.patch.e0eba72a06d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] vhdl-ls: 0.83.1 -> 0.84.0
+Date: Thu, 20 Mar 2025 15:25:09 +0000
+Message-ID: <391588.patch.322aa57c22af@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/e0eba72a06d523b9ad04a20039316905e4c811bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/322aa57c22afe914c947b23d7b1889efe8bf86d8
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-artifact-registry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vh/vhdl-ls/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-index acd83fab82aa..b6ef25fa694d 100644
---- a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/vh/vhdl-ls/package.nix b/pkgs/by-name/vh/vhdl-ls/package.nix
+index 2c95fb32cdb5..6c427cf3ad7c 100644
+--- a/pkgs/by-name/vh/vhdl-ls/package.nix
++++ b/pkgs/by-name/vh/vhdl-ls/package.nix
+@@ -6,17 +6,17 @@
  
- buildPythonPackage rec {
-   pname = "google-cloud-artifact-registry";
--  version = "1.15.1";
-+  version = "1.15.2";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "vhdl-ls";
+-  version = "0.83.1";
++  version = "0.84.0";
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_artifact_registry";
-     inherit version;
--    hash = "sha256-k7SaOdk78EJhEwTlWRklr3+JlrRXVctekUjzgl4Xe/o=";
-+    hash = "sha256-0w4HVBOqHnLechpkiVlnOrCPjSuQaXP84jDGtU6Q2RE=";
+   src = fetchFromGitHub {
+     owner = "VHDL-LS";
+     repo = "rust_hdl";
+     rev = "v${version}";
+-    hash = "sha256-AO95J138d3m8CpJ7hWYeGP+rRd2009qQXwLxbuHDSDs=";
++    hash = "sha256-MzlsZoV09QeerpbE/Nmu5tMIvgscu84fk2bYlWn7bjg=";
    };
  
-   build-system = [ setuptools ];
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-7+isSSjF4V1FQaWRzmNAAW0q3/x/Tqkt8jNzGXsJHAo=";
++  cargoHash = "sha256-nKA38HbFFYRGd48VGqd7SHMY8fvTLE8to3iturKgWqM=";
+ 
+   postPatch = ''
+     substituteInPlace vhdl_lang/src/config.rs \

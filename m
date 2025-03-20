@@ -1,33 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop{x86_64-linux; aarch64-linux; darwin}: 7.46.0 -> 7.47.0
-Date: Thu, 20 Mar 2025 16:52:29 +0000
-Message-ID: <391608.c2741099254@nixpkgs.nixlore.dev>
-In-Reply-To: <391608@nixpkgs.nixlore.dev>
-References: <391608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.kitty-scrollback-nvim: init at 2025-03-20
+Date: Thu, 20 Mar 2025 16:54:40 +0000
+Message-ID: <391582.rc2006076375@nixpkgs.nixlore.dev>
+In-Reply-To: <391582@nixpkgs.nixlore.dev>
+References: <391582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391608#issuecomment-2741099254
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391582#discussion_r2006076375
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1521,6 +1521,12 @@ in
+> [...]
+>    };
+>  
+> +  kitty-scrollback-nvim = super.kitty-scrollback-nvim.overrideAttrs {
+> +    # Make it easier to add it to your Kitty config, e.g., using home-manager:
+> +    # programs.kitty.actionAliases."kitty_scrollback_nvim" = "kitten ${pkgs.vimPlugins.kitty-scrollback-nvim.kittenPath}";
+> +    passthru.kittenPath = "${super.kitty-scrollback-nvim}/python/kitty_scrollback_nvim.py";
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391608`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+Not sure how I feel about this part. Without testing in place, this will break anytime upstream changes how they handle this internally. Looks to just be a small shortcut to save adding 20 characters.

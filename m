@@ -1,15 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "FaustXVI" <FaustXVI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreoffice-still: 24.8.4.2 -> 24.8.5.2
-Date: Thu, 20 Mar 2025 14:26:20 +0000
-Message-ID: <390808.c2740641934@nixpkgs.nixlore.dev>
-In-Reply-To: <390808@nixpkgs.nixlore.dev>
-References: <390808@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: Iso images (because of squashfs)
+Date: Thu, 20 Mar 2025 14:36:54 +0000
+Message-ID: <390696.c2740686714@nixpkgs.nixlore.dev>
+In-Reply-To: <390696@nixpkgs.nixlore.dev>
+References: <390696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390808#issuecomment-2740641934
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390696#issuecomment-2740686714
+X-GitHub-Login: FaustXVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nix-community/infra you can apply there.
+In case anyone has the same issue, while waiting a fix, a workaround for `iso` files is to add a `SOURCE_DATE_EPOCH` to `0` for squashfs in the iso building process.
+
+Here is a minimal example :
+```
+      iso = (nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          "${nixpkgs}/nixos/modules/installer/cd-dvd/iso-image.nix"
+          { system.stateVersion = "24.11"; }
+        ];
+      }).config.system.build.isoImage.overrideAttrs (oldAttrs: {
+        squashfsCommand = "SOURCE_DATE_EPOCH=0 " + (oldAttrs.squashfsCommand or "");
+      });
+```

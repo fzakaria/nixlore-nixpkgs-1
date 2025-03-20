@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.langchain-groq: 0.2.5 -> 0.3.1
-Date: Thu, 20 Mar 2025 21:31:44 +0000
-Message-ID: <391672.patch.9916693ebcd5@nixpkgs.nixlore.dev>
-In-Reply-To: <391672@nixpkgs.nixlore.dev>
-References: <391672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz-after-bootstrap: init at & 5.6.4 add to release blockers
+Date: Thu, 20 Mar 2025 21:31:46 +0000
+Message-ID: <391569.rc2006483682@nixpkgs.nixlore.dev>
+In-Reply-To: <391569.patch.f8a7c481392a@nixpkgs.nixlore.dev>
+References: <391569@nixpkgs.nixlore.dev> <391569.patch.f8a7c481392a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391672/commits/9916693ebcd5a78a6433e2b832c7599ef151dc19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391569#discussion_r2006483682
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-groq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/compression/xz/xz-after-bootstrap.nix b/pkgs/tools/compression/xz/xz-after-bootstrap.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    license = with licenses; [
+> +      gpl2Plus
+> +      lgpl21Plus
+> +    ];
+> +    maintainers = with maintainers; [ julienmalka ];
+> +    platforms = platforms.all;
+> +    pkgConfigModules = [ "liblzma" ];
+> +  };
 
-diff --git a/pkgs/development/python-modules/langchain-groq/default.nix b/pkgs/development/python-modules/langchain-groq/default.nix
-index 838956215d24..212791cd9fed 100644
---- a/pkgs/development/python-modules/langchain-groq/default.nix
-+++ b/pkgs/development/python-modules/langchain-groq/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-groq";
--  version = "0.2.5";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-groq==${version}";
--    hash = "sha256-TXmAaEOK2qNglNAa02M027NXmocsxFaQi3tUFdmFQUQ=";
-+    hash = "sha256-kdqgX2fnagVL+W6dRJwnpngcJK2q4E4nk8r4+zIwPt4=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/groq";
+```suggestion
+  meta = xz.meta // {
+    maintainers = with lib.maintainers; [ julienmalka ];
+  };
+```

@@ -1,40 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python312Packages.google-cloud-trace: 1.16.0 -> 1.16.1
-Date: Thu, 20 Mar 2025 15:25:40 +0000
-Message-ID: <391588.patch.8d28c836fc01@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] hydra-check: 2.0.3 -> 2.0.4
+Date: Thu, 20 Mar 2025 15:25:41 +0000
+Message-ID: <391588.patch.cd531ce392f9@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/8d28c836fc0197af25ba750fe975313ee3a12c98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/cd531ce392f9fd1967ece08fffd172e5ab3272b9
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/google-cloud-trace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hydra-check/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-trace/default.nix b/pkgs/development/python-modules/google-cloud-trace/default.nix
-index ad6913e56796..f2e1c6efe7fa 100644
---- a/pkgs/development/python-modules/google-cloud-trace/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-trace/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/by-name/hy/hydra-check/package.nix b/pkgs/by-name/hy/hydra-check/package.nix
+index 6ea49fc8983f..10c3b31c195a 100644
+--- a/pkgs/by-name/hy/hydra-check/package.nix
++++ b/pkgs/by-name/hy/hydra-check/package.nix
+@@ -11,17 +11,17 @@
  
- buildPythonPackage rec {
-   pname = "google-cloud-trace";
--  version = "1.16.0";
-+  version = "1.16.1";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "hydra-check";
+-  version = "2.0.3";
++  version = "2.0.4";
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_trace";
-     inherit version;
--    hash = "sha256-nSexY3cVcrVh6/dTpeR5H5nSXlTtrUywEheriC899Bo=";
-+    hash = "sha256-FTCLBPEtlY8rODGk92uXxhwMekaAS9xXDRkCSTgCnZo=";
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "hydra-check";
+     tag = "v${version}";
+-    hash = "sha256-h8bs6oe8zkzEDCoC9F6IzTaTkNf4eAAjt663V0qn73I=";
++    hash = "sha256-TdMZC/EE52UiJ+gYQZHV4/ReRzMOdCGH+n7pg1vpCCQ=";
    };
  
-   build-system = [ setuptools ];
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-aV4URx9bGAOLWRh/kFDU67GiXk7RdCqfahG+fZPfdUo=";
++  cargoHash = "sha256-G9M+1OWp2jlDeSDFagH/YOCdxGQbcru1KFyKEUcMe7g=";
+ 
+   nativeBuildInputs = [
+     pkg-config

@@ -1,24 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dagadtwok" <dagadtwok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.llvm: refactor
-Date: Thu, 20 Mar 2025 15:21:46 +0000
-Message-ID: <389873.rc2005888973@nixpkgs.nixlore.dev>
-In-Reply-To: <389873.rc2005204543@nixpkgs.nixlore.dev>
-References: <389873@nixpkgs.nixlore.dev> <389873.rc2005204543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pyroveil: init at 2.0.0
+Date: Thu, 20 Mar 2025 15:25:31 +0000
+Message-ID: <389645.c2740845074@nixpkgs.nixlore.dev>
+In-Reply-To: <389645@nixpkgs.nixlore.dev>
+References: <389645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389873#discussion_r2005888973
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389645#issuecomment-2740845074
+X-GitHub-Login: dagadtwok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -82,29 +82,28 @@ in
->    shortVersion = lib.concatStringsSep "." (lib.take 1 (lib.splitString "." release_version));
->  
->    pname = "llvm";
-> +in
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-
-I've redone this PR, should be good now.
+Sorry for the late response. It looks like nvidia fixed this issue with the latest beta driver, so theres no point of merging this anymore. Thanks for the feedback anyway!

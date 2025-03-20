@@ -1,28 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/scrutiny: use genJqSecretsReplacementSnippet
-Date: Thu, 20 Mar 2025 11:55:06 +0000
-Message-ID: <320672.rc2005460946@nixpkgs.nixlore.dev>
-In-Reply-To: <320672.rc2005303670@nixpkgs.nixlore.dev>
-References: <320672@nixpkgs.nixlore.dev> <320672.rc2005303670@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 14:38:23 +0000
+Message-ID: <320672.r2703014444@nixpkgs.nixlore.dev>
+In-Reply-To: <320672@nixpkgs.nixlore.dev>
+References: <320672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320672#discussion_r2005460946
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320672#pullrequestreview-2703014444
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
-> @@ -177,6 +180,11 @@ in
->            SCRUTINY_WEB_DATABASE_LOCATION = "/var/lib/scrutiny/scrutiny.db";
->            SCRUTINY_WEB_SRC_FRONTEND_PATH = "${cfg.package}/share/scrutiny";
->          };
-> +        preStart = ''
-> +          ${genJqSecretsReplacementSnippet cfg.settings "/etc/scrutiny/config.json"}
-> +          cat /etc/scrutiny/config.json | ${getExe pkgs.yj} -r > /etc/scrutiny/config.yaml
-> +          rm /etc/scrutiny/config.json
+Approved.
 
-Well, I ignored the line under `yaml.v2` 
-https://github.com/AnalogJ/scrutiny/blob/a58f9445c13c314829dbe162cbb29c58dba2bbbc/go.mod#L74-L75
-
-Have no idea about the specific version of the yaml library used, but it should be fine.
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

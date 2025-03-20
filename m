@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro.{ppsspp,parallel-n64}: mark as broken on aarch64-linux
-Date: Thu, 20 Mar 2025 08:54:57 +0000
-Message-ID: <391509.merged.1742460897@nixpkgs.nixlore.dev>
-In-Reply-To: <391509@nixpkgs.nixlore.dev>
-References: <391509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
+Date: Thu, 20 Mar 2025 08:56:45 +0000
+Message-ID: <391514.c2739637757@nixpkgs.nixlore.dev>
+In-Reply-To: <391514@nixpkgs.nixlore.dev>
+References: <391514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391509
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2739637757
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f121efec1db6746b69915ca7a410861ff302c8e.
+Probably needs a release note, at least, but opening this now to start the discussion.

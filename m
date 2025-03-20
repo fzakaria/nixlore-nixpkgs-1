@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteor-git: 0.25.0 -> 0.26.0
-Date: Thu, 20 Mar 2025 21:32:35 +0000
-Message-ID: <391644.merged.1742506355@nixpkgs.nixlore.dev>
-In-Reply-To: <391644@nixpkgs.nixlore.dev>
-References: <391644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz-after-bootstrap: init at & 5.6.4 add to release blockers
+Date: Thu, 20 Mar 2025 21:33:07 +0000
+Message-ID: <391569.rc2006485577@nixpkgs.nixlore.dev>
+In-Reply-To: <391569.patch.f8a7c481392a@nixpkgs.nixlore.dev>
+References: <391569@nixpkgs.nixlore.dev> <391569.patch.f8a7c481392a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391644
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391569#discussion_r2006485577
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8470a24a74559055b8dac1aee7e2625f44a7847a.
+> diff --git a/pkgs/tools/compression/xz/xz-after-bootstrap.nix b/pkgs/tools/compression/xz/xz-after-bootstrap.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +
+> +  doCheck = true;
+> +
+> +  nativeBuildInputs = [
+> +    gettext
+> +    libtool
+> +    automake
+> +    autoconf
+
+Maybe in general it'd be better to use `.overrideAttrs`, so the inputs will stay the same, up to `auto*` tools of course.

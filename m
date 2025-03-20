@@ -1,64 +1,43 @@
 From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.macos: init at 7.0.0
-Date: Thu, 20 Mar 2025 20:36:47 +0000
-Message-ID: <391656.patch.dff803157e8f@nixpkgs.nixlore.dev>
-In-Reply-To: <391656@nixpkgs.nixlore.dev>
-References: <391656@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] treewide: set bundle attribute on all darwin JDKs
+Date: Thu, 20 Mar 2025 20:36:48 +0000
+Message-ID: <391655.patch.1c0e0489bfb4@nixpkgs.nixlore.dev>
+In-Reply-To: <391655@nixpkgs.nixlore.dev>
+References: <391655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391656/commits/dff803157e8f02447f2c873dafe80ba28a1abaac
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391655/commits/1c0e0489bfb4ffc440808b4945a3e7d8564880d2
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/fish/plugins/default.nix |  2 ++
- pkgs/shells/fish/plugins/macos.nix   | 25 +++++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/macos.nix
+ pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix | 1 +
+ pkgs/development/compilers/zulu/common.nix                 | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index 921618c4b007..43f7ec26d4c0 100644
---- a/pkgs/shells/fish/plugins/default.nix
-+++ b/pkgs/shells/fish/plugins/default.nix
-@@ -54,6 +54,8 @@ lib.makeScope newScope (self: with self; {
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
+index c4234ab3fda9..d3eeeb01e9eb 100644
+--- a/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
++++ b/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
+@@ -67,6 +67,7 @@ let
+     passthru = {
+       jre = result;
+       home = result;
++      bundle = result;
+     };
  
-   hydro = callPackage ./hydro.nix { };
+     meta = with lib; {
+diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+index 1db9ba9b625d..0f777e34fe08 100644
+--- a/pkgs/development/compilers/zulu/common.nix
++++ b/pkgs/development/compilers/zulu/common.nix
+@@ -174,6 +174,7 @@ let
+       })
+       // {
+         home = jdk;
++        bundle = "${jdk}/zulu-${lib.versions.major version}.jdk";
+       };
  
-+  macos = callPackage ./macos.nix { };
-+
-   nvm = callPackage ./nvm.nix { };
- 
-   pisces = callPackage ./pisces.nix { };
-diff --git a/pkgs/shells/fish/plugins/macos.nix b/pkgs/shells/fish/plugins/macos.nix
-new file mode 100644
-index 000000000000..5de963fea81b
---- /dev/null
-+++ b/pkgs/shells/fish/plugins/macos.nix
-@@ -0,0 +1,25 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+
-+buildFishPlugin rec {
-+  pname = "macos";
-+  version = "7.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "halostatue";
-+    repo = "fish-macos";
-+    tag = "v${version}";
-+    hash = "sha256-o5VBeoA62KRDcnJXdXzllF1FMaSLMW1rxhaRC4rzWrg=";
-+  };
-+
-+  meta = {
-+    description = "MacOS functions for Fish";
-+    homepage = "https://github.com/halostatue/fish-macos";
-+    changelog = "https://github.com/halostatue/fish-macos/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.samasaur ];
-+  };
-+}
+     meta = {

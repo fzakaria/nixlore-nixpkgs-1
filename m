@@ -1,46 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] burpsuite: 2025.1.4 -> 2025.1.5
-Date: Thu, 20 Mar 2025 15:25:23 +0000
-Message-ID: <391588.patch.a4775ccbe4d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] aewan: apply patches to fix build failures
+Date: Thu, 20 Mar 2025 15:25:24 +0000
+Message-ID: <391588.patch.7bc8894d8372@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/a4775ccbe4d5a75615c3fcec4e75004855977a6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/7bc8894d8372fa4124a04ed45202e3a8df7ab5a6
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- https://sourceforge.net/p/aewan/bugs/14/
+- https://sourceforge.net/p/aewan/bugs/16/
 ---
- pkgs/by-name/bu/burpsuite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ae/aewan/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
-index 2da9223144ec..2481b5a236b7 100644
---- a/pkgs/by-name/bu/burpsuite/package.nix
-+++ b/pkgs/by-name/bu/burpsuite/package.nix
-@@ -9,20 +9,20 @@
- }:
+diff --git a/pkgs/by-name/ae/aewan/package.nix b/pkgs/by-name/ae/aewan/package.nix
+index 6a93cc9de774..9ebb2a4d1479 100644
+--- a/pkgs/by-name/ae/aewan/package.nix
++++ b/pkgs/by-name/ae/aewan/package.nix
+@@ -28,6 +28,18 @@ stdenv.mkDerivation rec {
+       # patch is in CVS diff format, add 'a/' prefix
+       extraPrefix = "";
+     })
++    # https://sourceforge.net/p/aewan/bugs/14/
++    (fetchpatch {
++      url = "https://sourceforge.net/p/aewan/bugs/14/attachment/aewan-1.0.01-fix-incompatible-function-pointer-types.patch";
++      sha256 = "sha256-NlnsOe/OCMXCrehBq20e0KOMcWt5rUv9fIvu9eoOMqw=";
++    })
++    # https://sourceforge.net/p/aewan/bugs/16/
++    (fetchpatch {
++      url = "https://sourceforge.net/p/aewan/bugs/16/attachment/implicit-function-declaration.patch";
++      sha256 = "sha256-RWFJRDaYoiQySkB2L09JHSX90zgIJ9q16IrPhg03Ruc=";
++      # patch is in CVS diff format, add 'a/' prefix
++      extraPrefix = "";
++    })
+   ];
  
- let
--  version = "2025.1.4";
-+  version = "2025.1.5";
- 
-   product =
-     if proEdition then
-       {
-         productName = "pro";
-         productDesktop = "Burp Suite Professional Edition";
--        hash = "sha256-NpWqrdUaxPvU4O2MplLTRfnqOB2yC/zQJx7o9stjKCU=";
-+        hash = "sha256-QTYeiM2hyZpvSu5oE2wrNrF3qFkp4JJnQftOg3BJqZA=";
-       }
-     else
-       {
-         productName = "community";
-         productDesktop = "Burp Suite Community Edition";
--        hash = "sha256-jLwI9r1l/bf2R7BOImEnbW3iLgsF+/1n0/N55Jx8Lzw=";
-+        hash = "sha256-vIcBRsylS+ftSq5x0HDe6Zb8dtVUtWw6hENBITYmzyQ=";
-       };
- 
-   src = fetchurl {
+   buildInputs = [

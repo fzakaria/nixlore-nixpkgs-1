@@ -1,12 +1,12 @@
 From: "DynamicGoose" <DynamicGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cascadia-code: add useVariableFont option
-Date: Thu, 20 Mar 2025 14:50:55 +0000
-Message-ID: <391207.rc2005826708@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 14:56:33 +0000
+Message-ID: <391207.rc2005838649@nixpkgs.nixlore.dev>
 In-Reply-To: <391207.rc2005077092@nixpkgs.nixlore.dev>
 References: <391207@nixpkgs.nixlore.dev> <391207.rc2005077092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391207#discussion_r2005826708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391207#discussion_r2005838649
 X-GitHub-Login: DynamicGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      else
 > +        "install -Dm644 otf/static/*.otf -t $out/share/fonts/opentype && install -Dm644 ttf/static/*.ttf -t $out/share/fonts/truetype"
 
-is it ok now?
+wait. I somehow messed up the rebase.

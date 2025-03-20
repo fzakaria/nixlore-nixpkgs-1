@@ -1,67 +1,43 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] piday25: init at 0-unstable-2025-03-13
-Date: Thu, 20 Mar 2025 15:25:49 +0000
-Message-ID: <391588.patch.1adf8123da63@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] clorinde: 0.13.2 -> 0.14.0
+Date: Thu, 20 Mar 2025 15:25:50 +0000
+Message-ID: <391588.patch.227ffa703143@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/1adf8123da63b9d027b13a041d6eb5862dd858ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/227ffa703143148e6f904e56cbe6af9ef99b7d71
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/piday25/package.nix | 42 +++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/pi/piday25/package.nix
+ pkgs/by-name/cl/clorinde/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pi/piday25/package.nix b/pkgs/by-name/pi/piday25/package.nix
-new file mode 100644
-index 000000000000..5fdc920df1ad
---- /dev/null
-+++ b/pkgs/by-name/pi/piday25/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "piday25";
-+  version = "0-unstable-2025-03-13";
-+
-+  src = fetchFromGitHub {
-+    owner = "elkasztano";
-+    repo = "piday25";
-+    rev = "68b417a3016c58a2948cb3b39c9bde985d82bdb8";
-+    hash = "sha256-58ZBRmB990Tp+/nkuRZA+8cjCRFUBzdzu93Sk5uvKOE=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-3uztB5/VevFyEz3S+VlAUPgDrNDJcwaTnHuXXYAX+MY=";
-+
-+  # upstream does not have any tests
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    $out/bin/piday25 > result
-+    diff -U3 --color=auto <(head -c12 result) <(echo -n 3.1415926535)
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
-+
-+  meta = {
-+    description = "Multithreaded implementation of the Chudnovsky algorithm to calculate Pi";
-+    homepage = "https://github.com/elkasztano/piday25";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ defelo ];
-+    mainProgram = "piday25";
-+  };
-+}
+diff --git a/pkgs/by-name/cl/clorinde/package.nix b/pkgs/by-name/cl/clorinde/package.nix
+index 616ea1ca0590..816a234c9270 100644
+--- a/pkgs/by-name/cl/clorinde/package.nix
++++ b/pkgs/by-name/cl/clorinde/package.nix
+@@ -8,17 +8,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "clorinde";
+-  version = "0.13.2";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "halcyonnouveau";
+     repo = "clorinde";
+     tag = "clorinde-v${finalAttrs.version}";
+-    hash = "sha256-rjpNeRrRiLIWcKvkmnyGF6hhm1CLBEKovvLaMKwtKmk=";
++    hash = "sha256-C9oxdvZKQTZQYQmMpcyxRH9+o2pv3gVpSEmwxYn2E+g=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-kyRhBDG4QRC6UcDqn+yzCLGuZHbNpKhl9QegTma6qDI=";
++  cargoHash = "sha256-Arp/5lgccSNblrRrK7oVrsQe3h6sQz3sHITMoN8Ehzc=";
+ 
+   cargoBuildFlags = [ "--package=clorinde" ];
+ 

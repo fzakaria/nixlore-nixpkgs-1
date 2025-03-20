@@ -1,41 +1,41 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "Braian A. Diez" <bdiez19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] multiviewer-for-f1: 1.38.1 -> 1.42.1
-Date: Thu, 20 Mar 2025 22:49:48 +0000
-Message-ID: <391691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] multiviewer-for-f1: 1.38.1 -> 1.42.1
+Date: Thu, 20 Mar 2025 22:49:49 +0000
+Message-ID: <391691.patch.6c4149bfcde5@nixpkgs.nixlore.dev>
+In-Reply-To: <391691@nixpkgs.nixlore.dev>
+References: <391691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391691/commits/6c4149bfcde57af0054745801fe61af2368b5906
 X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
-
 ---
-@babeuh
+ pkgs/by-name/mu/multiviewer-for-f1/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391691
-base-commit: 570a9565401cab7a1f5ad58d70155748e72ddb6a
+diff --git a/pkgs/by-name/mu/multiviewer-for-f1/package.nix b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+index e77069a76c54..aa53af3130d1 100644
+--- a/pkgs/by-name/mu/multiviewer-for-f1/package.nix
++++ b/pkgs/by-name/mu/multiviewer-for-f1/package.nix
+@@ -24,15 +24,15 @@
+   xorg,
+ }:
+ let
+-  id = "203624820";
++  id = "237882044";
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "multiviewer-for-f1";
+-  version = "1.36.2";
++  version = "1.42.1";
+ 
+   src = fetchurl {
+     url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
+-    sha256 = "sha256-b9Sx5Zcn+zQ9yFwrosHp1bTENByhBUU3VJfZA2HPoPU=";
++    sha256 = "sha256-ij3i073j9JKGGVMZ8mLSIEimhUw0RNFfTqqlLAK31OE=";
+   };
+ 
+   nativeBuildInputs = [

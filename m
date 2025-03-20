@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] pythia: 8.312 -> 8.313 (#392084)
-Date: Thu, 20 Mar 2025 15:25:07 +0000
-Message-ID: <391588.patch.c9eea0a35b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python312Packages.google-cloud-artifact-registry: 1.15.1 -> 1.15.2
+Date: Thu, 20 Mar 2025 15:25:08 +0000
+Message-ID: <391588.patch.e0eba72a06d5@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/c9eea0a35b902fa8805f4d29257b0aca79e2b069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/e0eba72a06d523b9ad04a20039316905e4c811bd
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/physics/pythia/default.nix | 4 ++--
+ .../python-modules/google-cloud-artifact-registry/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/physics/pythia/default.nix b/pkgs/development/libraries/physics/pythia/default.nix
-index 2cf2c89db87e..921b1f6e5f63 100644
---- a/pkgs/development/libraries/physics/pythia/default.nix
-+++ b/pkgs/development/libraries/physics/pythia/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
+index acd83fab82aa..b6ef25fa694d 100644
+--- a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
++++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
+@@ -14,7 +14,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "pythia";
--  version = "8.312";
-+  version = "8.313";
+ buildPythonPackage rec {
+   pname = "google-cloud-artifact-registry";
+-  version = "1.15.1";
++  version = "1.15.2";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "https://pythia.org/download/pythia83/pythia${
-       builtins.replaceStrings [ "." ] [ "" ] version
-     }.tgz";
--    sha256 = "sha256-utmOKWe2hwRsRWjJCR1jCgwxtih0XAIamUq6TR1Q+Oo=";
-+    sha256 = "sha256-0H6AFQHE3LdtlI3GMoU3X1l0U8HW7GXnEodgPcd2cYw=";
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "google_cloud_artifact_registry";
+     inherit version;
+-    hash = "sha256-k7SaOdk78EJhEwTlWRklr3+JlrRXVctekUjzgl4Xe/o=";
++    hash = "sha256-0w4HVBOqHnLechpkiVlnOrCPjSuQaXP84jDGtU6Q2RE=";
    };
  
-   nativeBuildInputs = [ rsync ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+   build-system = [ setuptools ];

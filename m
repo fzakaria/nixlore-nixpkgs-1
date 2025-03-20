@@ -1,53 +1,51 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/config/sysctl: enable common TOCTOU vulnerability mitigations
-Date: Thu, 20 Mar 2025 04:45:23 +0000
-Message-ID: <391473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/config/sysctl: enable common TOCTOU vulnerability mitigations
+Date: Thu, 20 Mar 2025 04:45:24 +0000
+Message-ID: <391473.patch.e66fede24404@nixpkgs.nixlore.dev>
+In-Reply-To: <391473@nixpkgs.nixlore.dev>
+References: <391473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391473/commits/e66fede24404418d574a07a3d0fef1c75d166c16
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables mitigations for some common time‐of‐check‐time‐of‐use (TOCTOU) race vulnerabilities by default, mostly related to use of `/tmp`.
-
-cf. <https://www.kernel.org/doc/Documentation/admin-guide/sysctl/fs.rst>
-
-These could instead be moved to the hardened profile, they should however be safe to enable on all systems.
-
-I have been running all my systems with these enabled for years without running into any problems.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/sysctl.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391473
-base-commit: 90f3317b2d16e42d33841e11381a0c15c88bd7a6
+diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+index a45fe8d88d56..c3e3bbcdbda9 100644
+--- a/nixos/modules/config/sysctl.nix
++++ b/nixos/modules/config/sysctl.nix
+@@ -87,6 +87,28 @@ in
+       # the value below is used by default on several other distros.
+       "fs.inotify.max_user_instances" = lib.mkDefault 524288;
+       "fs.inotify.max_user_watches" = lib.mkDefault 524288;
++
++      # Mitigate some TOCTOU vulnerabilites
++      # cf. https://www.kernel.org/doc/Documentation/admin-guide/sysctl/fs.rst
++      #
++      # Don’t allow O_CREAT open on FIFOs not owned by the user in world‐ or
++      # group‐writable sticky directories (e.g. /tmp), unless owned by the
++      # directory owner
++      "fs.protected_fifos" = lib.mkDefault 2;
++
++      # Don’t allow users to create hardlinks unless they own the source
++      # file or have read/write access to it
++      "fs.protected_hardlinks" = lib.mkDefault 1;
++
++      # Don’t allow O_CREAT open on regular files not owned by user in world‐
++      # or group‐writable sticky directories (e.g. /tmp), unless owned by the
++      # directory owner
++      "fs.protected_regular" = lib.mkDefault 2;
++
++      # Don’t follow symlinks in sticky world‐writable directories (e.g. /tmp),
++      # unless the user ID of the follower matches the symlink, or the
++      # directory owner matches the symlink
++      "fs.protected_symlinks" = lib.mkDefault 1;
+     };
+   };
+ }

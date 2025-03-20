@@ -1,34 +1,34 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] linux_xanmod: 6.12.17 -> 6.12.18
-Date: Thu, 20 Mar 2025 09:01:45 +0000
-Message-ID: <391516.patch.bff19d1f239d@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] linux_xanmod_latest: 6.13.5 -> 6.13.6
+Date: Thu, 20 Mar 2025 09:01:46 +0000
+Message-ID: <391516.patch.9f2e39e66a5a@nixpkgs.nixlore.dev>
 In-Reply-To: <391516@nixpkgs.nixlore.dev>
 References: <391516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/bff19d1f239da633447299e3ad3ad534158a1d0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/9f2e39e66a5a399916652f72b1ba4ca86be0696d
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fe44481996d246e180ab125aa1a917542860dc4e)
+(cherry picked from commit d2725de1599ff4b6044b096500906bb9df0f7bbb)
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 64ec960dade1..c3b156f0d45c 100644
+index c3b156f0d45c..580eeb02cce5 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -14,8 +14,8 @@ let
-   # kernel config in the xanmod version commit
-   variants = {
-     lts = {
--      version = "6.12.17";
--      hash = "sha256-tyYjwNVJapFZ6vnt4/6KgaB6yKbH3X9YB0927uvIb/M=";
-+      version = "6.12.18";
-+      hash = "sha256-QheDwixYtqKTOWCIQuixuRPSPNP7e4g3WuB59g/CnUU=";
+@@ -18,8 +18,8 @@ let
+       hash = "sha256-QheDwixYtqKTOWCIQuixuRPSPNP7e4g3WuB59g/CnUU=";
      };
      main = {
-       version = "6.13.5";
+-      version = "6.13.5";
+-      hash = "sha256-GwOpa1//Y3KWsApvk8jmSFmeKchehtg9DLFzZTeWgRA=";
++      version = "6.13.6";
++      hash = "sha256-ktVkF6qz+vbo+r/VGyTIYptPHYWyA5zHVfRNHC6H3MQ=";
+     };
+   };
+ 

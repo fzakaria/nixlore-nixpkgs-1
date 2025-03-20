@@ -1,15 +1,27 @@
-From: "DynamicGoose" <DynamicGoose@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: proton-ge
-Date: Thu, 20 Mar 2025 08:28:09 +0000
-Message-ID: <389657.c2739563746@nixpkgs.nixlore.dev>
-In-Reply-To: <389657@nixpkgs.nixlore.dev>
-References: <389657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.llvm: refactor
+Date: Thu, 20 Mar 2025 09:49:56 +0000
+Message-ID: <389873.rc2005200293@nixpkgs.nixlore.dev>
+In-Reply-To: <389873.patch.8b2100478002@nixpkgs.nixlore.dev>
+References: <389873@nixpkgs.nixlore.dev> <389873.patch.8b2100478002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389657#issuecomment-2739563746
-X-GitHub-Login: DynamicGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389873#discussion_r2005200293
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sofiedotcafe I tried getting it to work yesterday, but I ran into some problems with docker. Maybe you want to look at my [fork](https://github.com/DynamicGoose/nixpkgs/tree/proton-ge) and see if you can figure it out?
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -82,29 +82,28 @@ in
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  inherit pname version;
+>  
+>    # TODO: simplify versionAtLeast condition for cmake and third-party via rebuild
+> -  src' = if monorepoSrc != null then
+> -    runCommand "${pname}-src-${version}" { inherit (monorepoSrc) passthru; } (''
+> +  src = if monorepoSrc != null then
+> +    runCommand "llvm-src-${version}" { inherit (monorepoSrc) passthru; } (''
+
+Think this change is in the wrong commit?  It's in the "move src" one, not the pname one.

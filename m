@@ -1,23 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.modules: Expose the freeform results readonly via '_module.freeformConfig'
-Date: Thu, 20 Mar 2025 13:58:58 +0000
-Message-ID: <390952.r2702860800@nixpkgs.nixlore.dev>
-In-Reply-To: <390952@nixpkgs.nixlore.dev>
-References: <390952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Cut off virtualisation.vmVariant.virtualisation.vmVariant
+Date: Thu, 20 Mar 2025 14:12:03 +0000
+Message-ID: <390717.rc2005738929@nixpkgs.nixlore.dev>
+In-Reply-To: <390717@nixpkgs.nixlore.dev>
+References: <390717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390952#pullrequestreview-2702860800
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390717#discussion_r2005738929
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -833,6 +833,16 @@ in {
+> [...]
+> +      (pkgs.nixos { nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform; })
+> +      .config.virtualisation.vmVariant.system.build.vm;
+> +  };
+> +  nixos-rebuild-build-vm-with-bootloader-image-script = callTest {
+> +    test =
+> +      (pkgs.nixos { nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform; })
+> +      .config.virtualisation.vmVariantWithBootLoader.system.build.vmWithBootLoader;
+> +  };
 
-Reviewed together in a meeting with @hsjobeki. Overall looking fine!
-
-- `_module.freeform` should be renamed to something that clearly indicates what it is
-- It should also get some better docs
-- Why can't we add `readOnly`? (because `mkMerge` assigns multiple)
-- Why is the `default` necessary? (???)
-- Clean history
+Since #391021 has been merged these seem extraneous.

@@ -1,27 +1,34 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmountains: 2.10 -> 2.11
-Date: Thu, 20 Mar 2025 18:06:29 +0000
-Message-ID: <388563.rc2006190837@nixpkgs.nixlore.dev>
-In-Reply-To: <388563.rc2006139629@nixpkgs.nixlore.dev>
-References: <388563@nixpkgs.nixlore.dev> <388563.rc2006139629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Thu, 20 Mar 2025 18:12:39 +0000
+Message-ID: <388735.rc2006199709@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388563#discussion_r2006190837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2006199709
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xm/xmountains/package.nix b/pkgs/by-name/xm/xmountains/package.nix
-> @@ -2,36 +2,40 @@
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
->    src = fetchFromGitHub {
->      owner = "spbooth";
->      repo = "xmountains";
-> -    rev = "aa3bcbfed228adf3fff0fe4295589f13fc194f0b";
-> -    sha256 = "0dx4n2y736lv04sj41cp1dw8n5zkw5gyd946a6zsiv0k796s9ra9";
-> +    rev = "5ed87c3b68c91dbae93290182e2c9d247223cae3";
-> +    hash = "sha256-q2+aJ5ISoSXUW4BaAf9Qq/d+DEBSylceZNKKmN4SbQQ=";
->    };
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
+> +    homepage = "https://github.com/apple/ml-cross-entropy";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ hoh ];
+> +  };
 
-Well you are right, I think i confused myself somewhere :sweat_smile:
+```suggestion
+  meta = {
+    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
+    homepage = "https://github.com/apple/ml-cross-entropy";
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ hoh ];
+  };
+```

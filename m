@@ -1,15 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix kmscon module
-Date: Thu, 20 Mar 2025 14:25:55 +0000
-Message-ID: <391574.c2740639906@nixpkgs.nixlore.dev>
-In-Reply-To: <391574@nixpkgs.nixlore.dev>
-References: <391574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umu-launcher{-unwrapped}: 1.2.5 -> 1.2.6; add update script
+Date: Thu, 20 Mar 2025 14:26:31 +0000
+Message-ID: <391570.c2740642580@nixpkgs.nixlore.dev>
+In-Reply-To: <391570@nixpkgs.nixlore.dev>
+References: <391570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#issuecomment-2740639906
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391570#issuecomment-2740642580
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per fbcon fashion, there's rendering issues. I guess the PR will get much more complicated if this doesn't turn out to be a fluke.
+@diniamo @LovingMelody I noticed I can't request review from either of you, meaning you haven't joined the [@NixOS](https://github.com/NixOS) org (see [RFC39](https://github.com/NixOS/rfcs/blob/master/rfcs/0039-unprivileged-maintainer-teams.md)).
+
+AFAIK you should've automatically been invited when you were added to the maintainers list.

@@ -1,31 +1,44 @@
 From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] services.mysql: on create initial databases add savety statement 'IF NOT EXISTS' for edgecases
-Date: Thu, 20 Mar 2025 09:00:59 +0000
-Message-ID: <391516.patch.5e785bc77086@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] services.mysql: make sql statements consistent uppercase
+Date: Thu, 20 Mar 2025 09:01:00 +0000
+Message-ID: <391516.patch.75b69fb55e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <391516@nixpkgs.nixlore.dev>
 References: <391516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/5e785bc77086b43d775f6822f2ae17d7eae6c752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/75b69fb55e6f5bf0ee3f13b5fa7ecf4dc16b3aac
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/mysql.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/databases/mysql.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 488c02fef139..d1be22d30037 100644
+index d1be22d30037..3177b202b7a6 100644
 --- a/nixos/modules/services/databases/mysql.nix
 +++ b/nixos/modules/services/databases/mysql.nix
-@@ -423,7 +423,7 @@ in
-               # Create initial databases
-               if ! test -e "${cfg.dataDir}/${database.name}"; then
-                   echo "Creating initial database: ${database.name}"
--                  ( echo 'create database `${database.name}`;'
-+                  ( echo 'CREATE DATABASE IF NOT EXISTS `${database.name}`;'
+@@ -426,7 +426,7 @@ in
+                   ( echo 'CREATE DATABASE IF NOT EXISTS `${database.name}`;'
  
                      ${lib.optionalString (database.schema != null) ''
-                     echo 'use `${database.name}`;'
+-                    echo 'use `${database.name}`;'
++                    echo 'USE `${database.name}`;'
+ 
+                     # TODO: this silently falls through if database.schema does not exist,
+                     # we should catch this somehow and exit, but can't do it here because we're in a subshell.
+@@ -457,9 +457,9 @@ in
+               ''
+                 # Set up the replication slave
+ 
+-                ( echo "stop slave;"
+-                  echo "change master to master_host='${cfg.replication.masterHost}', master_user='${cfg.replication.masterUser}', master_password='${cfg.replication.masterPassword}';"
+-                  echo "start slave;"
++                ( echo "STOP SLAVE;"
++                  echo "CHANGE MASTER TO MASTER_HOST='${cfg.replication.masterHost}', MASTER_USER='${cfg.replication.masterUser}', MASTER_PASSWORD='${cfg.replication.masterPassword}';"
++                  echo "START SLAVE;"
+                 ) | ${cfg.package}/bin/mysql -u ${superUser} -N
+               ''}
+ 

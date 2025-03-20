@@ -1,43 +1,52 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] cosmic-applets: 1.0.0-alpha.1 -> 1.0.0-alpha.6
-Date: Thu, 20 Mar 2025 15:25:56 +0000
-Message-ID: <391588.patch.824ffd668a72@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] cosmic-protocols: refactor
+Date: Thu, 20 Mar 2025 15:25:57 +0000
+Message-ID: <391588.patch.03e77d10c213@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/824ffd668a7214735d4f0d813935898cbe82c0fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/03e77d10c213d63f0f25c06514dd902fa2834d82
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-applets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-protocols/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
-index 1e90f3996d66..d43c222385b8 100644
---- a/pkgs/by-name/co/cosmic-applets/package.nix
-+++ b/pkgs/by-name/co/cosmic-applets/package.nix
-@@ -18,17 +18,17 @@
+diff --git a/pkgs/by-name/co/cosmic-protocols/package.nix b/pkgs/by-name/co/cosmic-protocols/package.nix
+index 192b83393042..c8367f23abac 100644
+--- a/pkgs/by-name/co/cosmic-protocols/package.nix
++++ b/pkgs/by-name/co/cosmic-protocols/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+-  fetchFromGitHub,
+   stdenv,
++  fetchFromGitHub,
+   wayland-scanner,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-applets";
--  version = "1.0.0-alpha.1";
-+  version = "1.0.0-alpha.6";
+@@ -19,14 +19,14 @@ stdenv.mkDerivation {
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+   nativeBuildInputs = [ wayland-scanner ];
  
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-applets";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-4KaMG7sKaiJDIlP101/6YDHDwKRqJXHdqotNZlPhv8Q=";
-+    hash = "sha256-kRj2hEtE8FYky9Fn8hgHBo+UwWjOoS7/ROh9qz/0Vzs=";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pop-os/cosmic-protocols";
+     description = "Additional wayland-protocols used by the COSMIC desktop environment";
+-    license = [
+-      licenses.mit
+-      licenses.gpl3Only
++    license = with lib.licenses; [
++      mit
++      gpl3Only
+     ];
+-    maintainers = with maintainers; [ nyabinary ];
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ nyabinary ];
++    platforms = lib.platforms.linux;
    };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-f5OV//qzWQqIvq8BNtd2H1dWl7aqR0WJwmdimL4wcKQ=";
-+  cargoHash = "sha256-jADtvhMzWdJydT1T14PSk4ggZpWIcXiOK0TW2llKeos=";
- 
-   nativeBuildInputs = [
-     just
+ }

@@ -1,19 +1,20 @@
-From: "pneg" <pneg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/xdg: fails to lauch portals on niri wm
-Date: Thu, 20 Mar 2025 07:10:18 +0000
-Message-ID: <391489.c2739414018@nixpkgs.nixlore.dev>
-In-Reply-To: <391489@nixpkgs.nixlore.dev>
-References: <391489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] knot-dns: 3.4.4 -> 3.4.5
+Date: Thu, 20 Mar 2025 07:15:16 +0000
+Message-ID: <391490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391489#issuecomment-2739414018
-X-GitHub-Login: pneg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391490
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason 10 minutes later it starts fine:
-```
-Mar 20 02:05:59 pc systemd[1641]: Starting Portal service (GTK/GNOME implementation)...
-Mar 20 02:05:59 pc systemd[1641]: Started Portal service (GTK/GNOME implementation).
-```
+Bot-based backport to `release-24.11`, triggered by a label in #390962.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391490
+base-commit: c84318386ea4b8e158b1fdafc3336de880c2e99f

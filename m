@@ -1,31 +1,49 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.filecheck: 0.0.24 -> 1.0.1
-Date: Thu, 20 Mar 2025 15:53:09 +0000
-Message-ID: <391568.rc2005960346@nixpkgs.nixlore.dev>
-In-Reply-To: <391568.r2703258503@nixpkgs.nixlore.dev>
-References: <391568@nixpkgs.nixlore.dev> <391568.r2703258503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] blender: 4.3.2 -> 4.4.0
+Date: Thu, 20 Mar 2025 15:53:39 +0000
+Message-ID: <391594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391568#discussion_r2005960346
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391594
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filecheck/default.nix b/pkgs/development/python-modules/filecheck/default.nix
-> @@ -2,33 +2,33 @@
-> [...]
->    meta = with lib; {
-> -    changelog = "https://github.com/mull-project/FileCheck.py/releases/tag/v${version}";
-> -    homepage = "https://github.com/mull-project/FileCheck.py";
-> +    changelog = "https://github.com/antonlydike/filecheck/releases/tag/v${version}";
-> +    homepage = "https://github.com/antonlydike/filecheck";
->      license = licenses.asl20;
-> -    description = "Python port of LLVM's FileCheck, flexible pattern matching file verifier";
-> +    description = "A Python-native clone of LLVMs FileCheck tool";
+See individual commits for details.
 
-Nit: We try to avoid the use indefinite articles in descriptions
+I’m on the fence about making the OpenCOLLADA Blender fork top-level, especially as Blender expects to remove it in v5.0 later this year anyway. Thoughts welcome.
 
-```suggestion
-    description = "Python-native clone of LLVMs FileCheck tool";
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391594
+base-commit: 22af7b38d52e1a3c7108f8f7f6d5a7786c311759

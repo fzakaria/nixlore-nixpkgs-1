@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add simple vm-variant test
-Date: Thu, 20 Mar 2025 12:28:15 +0000
-Message-ID: <391021.c2740296131@nixpkgs.nixlore.dev>
-In-Reply-To: <391021@nixpkgs.nixlore.dev>
-References: <391021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: add image archive assets to passthru attributes
+Date: Thu, 20 Mar 2025 12:34:14 +0000
+Message-ID: <391006.c2740312774@nixpkgs.nixlore.dev>
+In-Reply-To: <391006@nixpkgs.nixlore.dev>
+References: <391006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391021#issuecomment-2740296131
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391006#issuecomment-2740312774
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @mightyiam!
+Edit: I updated the image versions for the updated RKE2 packages

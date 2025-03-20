@@ -1,35 +1,78 @@
 From: "Jason Crevier" <jason@jasoncrevier.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jasoncrevier
-Date: Thu, 20 Mar 2025 02:43:42 +0000
-Message-ID: <391457.patch.dd2b7b0add7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] heynote: init at 2.1.3
+Date: Thu, 20 Mar 2025 02:43:43 +0000
+Message-ID: <391457.patch.18bdc742706c@nixpkgs.nixlore.dev>
 In-Reply-To: <391457@nixpkgs.nixlore.dev>
 References: <391457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391457/commits/dd2b7b0add7e16017fa473e64444f20c257f4ff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391457/commits/18bdc742706cbd09da0e591590695052a1592d8b
 X-GitHub-Login: jasoncrevier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/he/heynote/package.nix | 53 +++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/he/heynote/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 62e3e9004a8c..d3424e796ec0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10787,6 +10787,12 @@
-     githubId = 6874204;
-     name = "Jason Carr";
-   };
-+  jasoncrevier = {
-+    email = "jason@jasoncrevier.com";
-+    github = "jasoncrevier";
-+    githubId = 106266438;
-+    name = "Jason Crevier";
+diff --git a/pkgs/by-name/he/heynote/package.nix b/pkgs/by-name/he/heynote/package.nix
+new file mode 100644
+index 000000000000..ed160a6a1823
+--- /dev/null
++++ b/pkgs/by-name/he/heynote/package.nix
+@@ -0,0 +1,53 @@
++{
++  appimageTools,
++  desktop-file-utils,
++  fetchurl,
++  lib,
++  nix-update-script,
++}:
++let
++  pname = "heynote";
++  version = "2.1.3";
++
++  src = fetchurl {
++    url = "https://github.com/heyman/heynote/releases/download/v${version}/Heynote_${version}_x86_64.AppImage";
++    sha256 = "sha256-O8loDE2GzXQofh3iNQeP5OAWh7i0QCSxl4I++ERcjbU=";
 +  };
-   jasonodoom = {
-     email = "jasonodoom@riseup.net";
-     github = "jasonodoom";
++
++  appimageContents = appimageTools.extractType2 {
++    inherit version pname src;
++  };
++
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  nativeBuildInputs = [ desktop-file-utils ];
++
++  extraInstallCommands = ''
++    mkdir -p $out/share/pixmaps $out/share/licenses/heynote
++    cp ${appimageContents}/heynote.png $out/share/pixmaps/
++    cp ${appimageContents}/heynote.desktop $out
++    # verify binary is present
++    stat $out/bin/heynote
++    desktop-file-install --dir $out/share/applications \
++    --set-key Exec --set-value heynote \
++    --set-key Comment --set-value "Heynote" \
++    --delete-original $out/heynote.desktop
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    mainProgram = "heynote";
++    description = "Dedicated scratchpad for developers";
++    homepage = "https://heynote.com/";
++    changelog = "https://github.com/heyman/heynote/releases/v${version}";
++    license = with lib.licenses; [
++      mit
++      commons-clause
++    ];
++    maintainers = with lib.maintainers; [ jasoncrevier ];
++    platforms = lib.platforms.x86_64;
++  };
++}

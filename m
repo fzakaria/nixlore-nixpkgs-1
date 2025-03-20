@@ -1,30 +1,26 @@
-From: "dandedotdev" <dandedotdev@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yew-fmt: 0.5.5 -> 0.6
-Date: Thu, 20 Mar 2025 02:55:25 +0000
-Message-ID: <390947.rc2004733420@nixpkgs.nixlore.dev>
-In-Reply-To: <390947.rc2001535013@nixpkgs.nixlore.dev>
-References: <390947@nixpkgs.nixlore.dev> <390947.rc2001535013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meowlnir: 0.2.0 -> 0.3.0
+Date: Thu, 20 Mar 2025 03:01:12 +0000
+Message-ID: <390684.c2739006186@nixpkgs.nixlore.dev>
+In-Reply-To: <390684@nixpkgs.nixlore.dev>
+References: <390684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390947#discussion_r2004733420
-X-GitHub-Login: dandedotdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390684#issuecomment-2739006186
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ye/yew-fmt/package.nix b/pkgs/by-name/ye/yew-fmt/package.nix
-> @@ -2,22 +2,26 @@
->    lib,
->    rustfmt,
->    rustPlatform,
-> +  rust-bin,
+## `nixpkgs-review` result
 
-Sorry for my carelessness, I think I am using `24.11` locally:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```rust
-pkgs = import
-    (fetchTarball
-      "https://github.com/nixos/nixpkgs/tarball/nixos-24.11"
-    )
-    { overlays = [ rust_overlay ]; };
-```
+Command: `nixpkgs-review pr 390684 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- meowlnir

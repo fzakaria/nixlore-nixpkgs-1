@@ -1,31 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz-after-bootstrap: init at & 5.6.4 add to release blockers
+Subject: Re: [PATCH 0/1] nwg-look: 1.0.3 -> 1.0.4
 Date: Thu, 20 Mar 2025 21:31:46 +0000
-Message-ID: <391569.rc2006483682@nixpkgs.nixlore.dev>
-In-Reply-To: <391569.patch.f8a7c481392a@nixpkgs.nixlore.dev>
-References: <391569@nixpkgs.nixlore.dev> <391569.patch.f8a7c481392a@nixpkgs.nixlore.dev>
+Message-ID: <391615.merged.1742506306@nixpkgs.nixlore.dev>
+In-Reply-To: <391615@nixpkgs.nixlore.dev>
+References: <391615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391569#discussion_r2006483682
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391615
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/xz/xz-after-bootstrap.nix b/pkgs/tools/compression/xz/xz-after-bootstrap.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    license = with licenses; [
-> +      gpl2Plus
-> +      lgpl21Plus
-> +    ];
-> +    maintainers = with maintainers; [ julienmalka ];
-> +    platforms = platforms.all;
-> +    pkgConfigModules = [ "liblzma" ];
-> +  };
-
-```suggestion
-  meta = xz.meta // {
-    maintainers = with lib.maintainers; [ julienmalka ];
-  };
-```
+Merged into master as d37258d015b12b405b195da3ecc6b55ddf37837c.

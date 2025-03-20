@@ -1,47 +1,45 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] cosmic-applets: add X11 xkb rules paths to wrapper
-Date: Thu, 20 Mar 2025 15:25:53 +0000
-Message-ID: <391588.patch.400db82676e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] cosmic-applets: add updateScript
+Date: Thu, 20 Mar 2025 15:25:54 +0000
+Message-ID: <391588.patch.2318eda2f16b@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/400db82676e660a8387ef117a3795a59beed8482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/2318eda2f16b13d0f58f121fad1ffb231f780949
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set X11_BASE_RULES_XML and X11_BASE_EXTRA_RULES_XML environment variables
-in the wrapper to fix xkeyboard_config path resolution. The xkb-data crate
-used by cosmic-settings had hard-coded paths for the base.xml and extra.xml
-files (/usr/share/X11/xkb/rules/), which are not compatible with NixOS.
 ---
- pkgs/by-name/co/cosmic-applets/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/co/cosmic-applets/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
-index 7bc6ad573325..d1d1d1e3d2f5 100644
+index d1d1d1e3d2f5..93c17cb20066 100644
 --- a/pkgs/by-name/co/cosmic-applets/package.nix
 +++ b/pkgs/by-name/co/cosmic-applets/package.nix
-@@ -12,6 +12,7 @@
-   libinput,
+@@ -13,6 +13,7 @@
    pulseaudio,
    udev,
-+  xkeyboard_config,
+   xkeyboard_config,
++  nix-update-script,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -55,6 +56,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "${stdenv.hostPlatform.rust.cargoShortTarget}/release"
-   ];
+@@ -63,6 +64,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     )
+   '';
  
-+  preFixup = ''
-+    libcosmicAppWrapperArgs+=(
-+      --set-default X11_BASE_RULES_XML ${xkeyboard_config}/share/X11/xkb/rules/base.xml
-+      --set-default X11_EXTRA_RULES_XML ${xkeyboard_config}/share/X11/xkb/rules/base.extras.xml
-+    )
-+  '';
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version"
++      "unstable"
++      "--version-regex"
++      "epoch-(.*)"
++    ];
++  };
 +
    meta = {
      homepage = "https://github.com/pop-os/cosmic-applets";

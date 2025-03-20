@@ -1,21 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: switch to using static user for automated registration of appservice
-Date: Thu, 20 Mar 2025 07:10:23 +0000
-Message-ID: <389679.c2739414311@nixpkgs.nixlore.dev>
-In-Reply-To: <389679@nixpkgs.nixlore.dev>
-References: <389679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: 0.35.0 -> 0.36.0
+Date: Thu, 20 Mar 2025 08:06:35 +0000
+Message-ID: <389791.c2739514658@nixpkgs.nixlore.dev>
+In-Reply-To: <389791@nixpkgs.nixlore.dev>
+References: <389791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389679#issuecomment-2739414311
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389791#issuecomment-2739514658
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> sorry. i am a bit short on time.
-
-Don't worry about it! :heart: 
-
-> using `umask` is not encouraged #121293
-
-@thefeiter care to fix this up in a follow-up PR? Just for your training, you know? :laughing:
+FWIW, [v0.37.0](https://github.com/tinygo-org/tinygo/releases/tag/v0.37.0) is out with further Go 1.24 support.

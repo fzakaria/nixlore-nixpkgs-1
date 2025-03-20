@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-gmessages: 0.6.0 -> 0.6.1
-Date: Thu, 20 Mar 2025 02:46:14 +0000
-Message-ID: <390679.c2738978483@nixpkgs.nixlore.dev>
-In-Reply-To: <390679@nixpkgs.nixlore.dev>
-References: <390679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-slack: 0.1.4 -> 0.2.0
+Date: Thu, 20 Mar 2025 02:46:21 +0000
+Message-ID: <390674.c2738978663@nixpkgs.nixlore.dev>
+In-Reply-To: <390674@nixpkgs.nixlore.dev>
+References: <390674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390679#issuecomment-2738978483
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390674#issuecomment-2738978663
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-390679-to-release-24.11 origin/release-24.11
-cd .worktree/backport-390679-to-release-24.11
-git switch --create backport-390679-to-release-24.11
-git cherry-pick -x 5e8c03318172dbf4a21df850da160d6b4f7f37c5
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390674 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mautrix-slack

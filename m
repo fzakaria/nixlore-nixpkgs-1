@@ -1,17 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mixRelease fails when cross compiling under QEMU
-Date: Thu, 20 Mar 2025 16:21:32 +0000
-Message-ID: <390192.c2741016787@nixpkgs.nixlore.dev>
-In-Reply-To: <390192@nixpkgs.nixlore.dev>
-References: <390192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 6.13.0 -> 6.14.0
+Date: Thu, 20 Mar 2025 18:52:47 +0000
+Message-ID: <390090.r2703795485@nixpkgs.nixlore.dev>
+In-Reply-To: <390090@nixpkgs.nixlore.dev>
+References: <390090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390192#issuecomment-2741016787
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390090#pullrequestreview-2703795485
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> any comments on the proposal to add an `enableBuildingUnderEmulation ? true` argument to `mixRelease`?
+Approved.
 
-PR it if you like, it's better than failing.
+Logging in, creating a new project works.
+
+Reviewed-by: angaz <angaz@users.noreply.github.com>

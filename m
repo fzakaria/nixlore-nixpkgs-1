@@ -1,81 +1,53 @@
-From: "bubblepipe" <bubblepipe42@gmail.com>
+From: "mahoraga94" <mahoraga94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] longcat: init at 0.0.12
+Subject: [PATCH 0/1] added halsh shell
 Date: Thu, 20 Mar 2025 09:01:31 +0000
-Message-ID: <391516.patch.b087a23ccb24@nixpkgs.nixlore.dev>
-In-Reply-To: <391516@nixpkgs.nixlore.dev>
-References: <391516@nixpkgs.nixlore.dev>
+Message-ID: <391517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/b087a23ccb24b55abf6be09381ebc30d6e4ff909
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391517
+X-GitHub-Login: mahoraga94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mattn/longcat
-(cherry picked from commit 6b6f42746b5ca36fd9b123145450766c0f715cfb)
----
- maintainers/maintainer-list.nix     |  6 +++++
- pkgs/by-name/lo/longcat/package.nix | 36 +++++++++++++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/lo/longcat/package.nix
+## Things done
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 306c6563e064..9ca4de305fa2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3322,6 +3322,12 @@
-     githubId = 32319131;
-     name = "Brett L";
-   };
-+  bubblepipe = {
-+    email = "bubblepipe42@gmail.com";
-+    github = "bubblepipe";
-+    githubId = 30717258;
-+    name = "bubblepipe";
-+  };
-   buckley310 = {
-     email = "sean.bck@gmail.com";
-     matrix = "@buckley310:matrix.org";
-diff --git a/pkgs/by-name/lo/longcat/package.nix b/pkgs/by-name/lo/longcat/package.nix
-new file mode 100644
-index 000000000000..47d819594717
---- /dev/null
-+++ b/pkgs/by-name/lo/longcat/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+let
-+  version = "0.0.12";
-+in
-+buildGoModule {
-+  pname = "longcat";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "mattn";
-+    repo = "longcat";
-+    tag = "v${version}";
-+    hash = "sha256-MiUkI7qCN/rDJUkBCyET19CH4iYnl1HwKjRZD2dCTVM=";
-+  };
-+
-+  vendorHash = "sha256-ka58YOoyBKLX8Z9ak2+rERXsY3rPUaOanfIFErCJCdE=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/mattn/longcat";
-+    description = "Renders a picture of a long cat on the terminal.";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    mainProgram = "longcat";
-+    maintainers = with lib.maintainers; [
-+      bubblepipe
-+    ];
-+  };
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = true`
+- [x] Tested:
+  - Built using `nix-build -A halsh`
+  - Verified basic functionality of the shell (prompt, command splitting, alias and history support)
+- [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+
+## Summary of changes
+
+- **New Package:** Added a new package, **halsh** (version 0.55), a custom minimal shell written in C.
+- **Build Improvements:** Uses Clang with optimizations and links against `readline`, `ncurses`, `editline`, and `pthread`.
+- **Configuration Parser:** Integrated a configuration parser for prompt and alias configuration via `.halshrc`.
+- **Command Splitting:** Added support for splitting multiple commands separated by `&&` so that each subcommand is executed sequentially.
+- **Environment Variable Expansion:** Modified the built-in `echo` command to expand environment variables only when the argument begins with a `$`.
+- **Signal Handling:** Improved signal handling (e.g., Ctrl+C clears the current input using Readline functions).
+- **Custom License:** The package includes a custom license (`LICENSE.md`) defined in the Nix expression.
+
+## Why these changes are necessary
+
+- **Lightweight & Customizable Shell:** The package provides a lightweight, customizable alternative shell that integrates modern features while remaining minimal.
+- **Improved User Experience:** Command splitting, enhanced signal handling, and proper environment variable expansion enhance usability.
+- **Community Benefit:** Publishing halsh in nixpkgs makes it easily installable by the community, contributing to the overall diversity of available shells.
+- **Reproducible Builds:** Packaging with Nix ensures reproducible builds and straightforward installation across supported platforms.
+
+---
+
+Please review the changes and let me know if further modifications or clarifications are required.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391517
+base-commit: 1f121efec1db6746b69915ca7a410861ff302c8e

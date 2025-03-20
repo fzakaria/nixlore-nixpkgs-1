@@ -1,50 +1,57 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.git-worktree-nvim: switch to maintained fork; 2023-11-07 -> 2025-02-15
-Date: Thu, 20 Mar 2025 22:38:23 +0000
-Message-ID: <391689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.git-worktree-nvim: switch to maintained fork; 2023-11-07 -> 2025-02-15
+Date: Thu, 20 Mar 2025 22:38:24 +0000
+Message-ID: <391689.patch.631f49829dbb@nixpkgs.nixlore.dev>
+In-Reply-To: <391689@nixpkgs.nixlore.dev>
+References: <391689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391689/commits/631f49829dbb98230724db748d29627078838009
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the spirit of the https://github.com/NixOS/nixpkgs/pull/391643
 https://github.com/ThePrimeagen/git-worktree.nvim/issues/115
-
-Personally been using this fork in an overlay because the current plugin is broken.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
+ pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391689
-base-commit: fa5331b85ce51871f7419ccd4d3bee294eaa2802
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 9a8154df175a..94a8a410f9fe 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5176,14 +5176,14 @@ final: prev:
+ 
+   git-worktree-nvim = buildVimPlugin {
+     pname = "git-worktree.nvim";
+-    version = "2023-11-07";
++    version = "2025-02-15";
+     src = fetchFromGitHub {
+-      owner = "ThePrimeagen";
++      owner = "polarmutex";
+       repo = "git-worktree.nvim";
+-      rev = "f247308e68dab9f1133759b05d944569ad054546";
+-      sha256 = "0mspffvg2z5lx4ck96d2pnf1azy3s1zq720n6abnxzajadmnh47r";
++      rev = "3ad8c17a3d178ac19be925284389c14114638ebb";
++      sha256 = "057qh48vwiczqrwksrfk2lf24gs6cdl6fbsf3ay2yynd0jlqjyky";
+     };
+-    meta.homepage = "https://github.com/ThePrimeagen/git-worktree.nvim/";
++    meta.homepage = "https://github.com/polarmutex/git-worktree.nvim/";
+     meta.hydraPlatforms = [ ];
+   };
+ 
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 7aa82a3bb326..1f111ca7a914 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -396,7 +396,7 @@ https://github.com/f-person/git-blame.nvim/,,
+ https://github.com/akinsho/git-conflict.nvim/,HEAD,
+ https://github.com/rhysd/git-messenger.vim/,,
+ https://github.com/mikesmithgh/git-prompt-string-lualine.nvim/,HEAD,
+-https://github.com/ThePrimeagen/git-worktree.nvim/,,
++https://github.com/polarmutex/git-worktree.nvim/,HEAD,
+ https://github.com/projekt0n/github-nvim-theme/,HEAD,
+ https://github.com/wintermute-cell/gitignore.nvim/,HEAD,
+ https://github.com/vim-scripts/gitignore.vim/,,

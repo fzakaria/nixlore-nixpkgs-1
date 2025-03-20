@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.opensnitch-ebpf: remove linux.dev references
-Date: Thu, 20 Mar 2025 03:08:32 +0000
-Message-ID: <391352.c2739016358@nixpkgs.nixlore.dev>
-In-Reply-To: <391352@nixpkgs.nixlore.dev>
-References: <391352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.4.6 -> 1.5.6
+Date: Thu, 20 Mar 2025 03:13:26 +0000
+Message-ID: <391346.c2739022065@nixpkgs.nixlore.dev>
+In-Reply-To: <391346@nixpkgs.nixlore.dev>
+References: <391346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391352#issuecomment-2739016358
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391346#issuecomment-2739022065
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there really no better way to avoid the reference?
+@NixOS/nixpkgs-merge-bot merge

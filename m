@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] habitat: 1.6.848 -> 1.6.1243
-Date: Thu, 20 Mar 2025 11:28:54 +0000
-Message-ID: <391536.merged.1742470134@nixpkgs.nixlore.dev>
-In-Reply-To: <391536@nixpkgs.nixlore.dev>
-References: <391536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/config/sysfs: init module
+Date: Thu, 20 Mar 2025 11:34:27 +0000
+Message-ID: <391329.c2740111267@nixpkgs.nixlore.dev>
+In-Reply-To: <391329@nixpkgs.nixlore.dev>
+References: <391329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391536
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391329#issuecomment-2740111267
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c755bd658ed0085d762ade083b0f5c3e9045cf18.
+> > One issue here, is that a lot of sysfs paths depend on kernel modules being loaded, which may happen at a later time.
+> 
+> sysctl has the same problem. I usually work around it by loading the kernel module already in the initrd.
+
+Instead of relying on `systemd-tmpfiles`, I could create individual path units for every entry.

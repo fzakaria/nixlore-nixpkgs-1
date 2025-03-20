@@ -1,19 +1,17 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.36.17 -> 0.36.19
-Date: Thu, 20 Mar 2025 15:12:21 +0000
-Message-ID: <391323.r2703137491@nixpkgs.nixlore.dev>
-In-Reply-To: <391323@nixpkgs.nixlore.dev>
-References: <391323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakeroot: 1.36 -> 1.37.1.2
+Date: Thu, 20 Mar 2025 15:13:47 +0000
+Message-ID: <391553.c2740809304@nixpkgs.nixlore.dev>
+In-Reply-To: <391553@nixpkgs.nixlore.dev>
+References: <391553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391323#pullrequestreview-2703137491
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391553#issuecomment-2740809304
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Could you check if the failed build packages are caused by this, or already broken on master?
 
-LGTM
-
-Reviewed-by: hauskens <hauskens@users.noreply.github.com>
+all packages broken by this pr

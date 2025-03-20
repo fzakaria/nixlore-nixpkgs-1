@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python312Packages.google-cloud-asset: 3.29.1 -> 3.29.2
-Date: Thu, 20 Mar 2025 15:25:29 +0000
-Message-ID: <391588.patch.81f20604e0d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python312Packages.google-cloud-datacatalog: 3.25.1 -> 3.26.0
+Date: Thu, 20 Mar 2025 15:25:30 +0000
+Message-ID: <391588.patch.d5fdf06d52c3@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/81f20604e0d3b868608978f127f92ea9d3c1e35b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/d5fdf06d52c392c383fec3fd4c70ac4848e3493b
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/google-cloud-asset/default.nix | 4 ++--
+ .../python-modules/google-cloud-datacatalog/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index f4548fa9c9f5..cc978da85d3a 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
+index 8d41f9cf44f8..4ce3f4dbc3d0 100644
+--- a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
++++ b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-asset";
--  version = "3.29.1";
-+  version = "3.29.2";
+   pname = "google-cloud-datacatalog";
+-  version = "3.25.1";
++  version = "3.26.0";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "google_cloud_asset";
+     pname = "google_cloud_datacatalog";
      inherit version;
--    hash = "sha256-GdHmAYBXLVgwdSGq5KyqScCxA+cvnpszPcZEId2uCLg=";
-+    hash = "sha256-fFmpPUeKgniruevGhXnJLhzwM4ymO4ERjD8BQ0/HBbs=";
+-    hash = "sha256-LkCi+bzCywtmtEK/aypVeunA6/FC7tDHLVzriPhYdE0=";
++    hash = "sha256-rE3KvGuBi4YIwxLiICX5b1AO93NAWL6IpapNW5a/FVY=";
    };
  
    build-system = [ setuptools ];

@@ -1,48 +1,34 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lief: modernize
-Date: Thu, 20 Mar 2025 05:34:20 +0000
-Message-ID: <391478.patch.cee41d8cc864@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lief: build shared library when stdenv is not static
+Date: Thu, 20 Mar 2025 05:34:21 +0000
+Message-ID: <391478.patch.f341b4c39654@nixpkgs.nixlore.dev>
 In-Reply-To: <391478@nixpkgs.nixlore.dev>
 References: <391478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391478/commits/cee41d8cc8641ddfc412001f828b542daf9b0aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391478/commits/f341b4c39654deeb699e0a5fe933921d701f0f82
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use stdenv finalAttrs pattern and newer fetchFromGitHub arguments.
+This makes the libLIEF library consistent with the package-set it is
+obtained from (i.e. `libLIEF.a` for `pkgs.pkgsStatic` and `libLIEF.so`
+for `pkgs`).
 ---
- pkgs/development/libraries/lief/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/lief/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
-index ab1786cef936..edfab6d8d132 100644
+index edfab6d8d132..da7ea8898fc7 100644
 --- a/pkgs/development/libraries/lief/default.nix
 +++ b/pkgs/development/libraries/lief/default.nix
-@@ -15,15 +15,15 @@ let
-     ps.setuptools
-   ]);
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "lief";
-   version = "0.16.4";
+@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+     scikit-build-core
+   ];
  
-   src = fetchFromGitHub {
-     owner = "lief-project";
-     repo = "LIEF";
--    rev = version;
--    sha256 = "sha256-3rLnT/zs7YrAYNc8I2EJevl98LHGcXFf7bVlJJfxqRc=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3rLnT/zs7YrAYNc8I2EJevl98LHGcXFf7bVlJJfxqRc=";
-   };
- 
-   outputs = [
-@@ -69,4 +69,4 @@ stdenv.mkDerivation rec {
-       genericnerdyusername
-     ];
-   };
--}
-+})
++  cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic)) ];
++
+   postBuild = ''
+     pushd ../api/python
+     ${pyEnv.interpreter} -m build --no-isolation --wheel --skip-dependency-check --config-setting=--parallel=$NIX_BUILD_CORES

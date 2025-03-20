@@ -1,43 +1,75 @@
-From: "Defelo" <mail@defelo.de>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] clorinde: 0.13.2 -> 0.14.0
-Date: Thu, 20 Mar 2025 15:25:50 +0000
-Message-ID: <391588.patch.227ffa703143@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] cosmic-applets: refactor
+Date: Thu, 20 Mar 2025 15:25:51 +0000
+Message-ID: <391588.patch.a183bf1da9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/227ffa703143148e6f904e56cbe6af9ef99b7d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/a183bf1da9b81f1a81772bf74183b7dde9326fb0
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clorinde/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-applets/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clorinde/package.nix b/pkgs/by-name/cl/clorinde/package.nix
-index 616ea1ca0590..816a234c9270 100644
---- a/pkgs/by-name/cl/clorinde/package.nix
-+++ b/pkgs/by-name/cl/clorinde/package.nix
-@@ -8,17 +8,17 @@
+diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
+index 5a4a0522f8ba..a52cfc28ea1c 100644
+--- a/pkgs/by-name/co/cosmic-applets/package.nix
++++ b/pkgs/by-name/co/cosmic-applets/package.nix
+@@ -15,14 +15,14 @@
+   wayland,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clorinde";
--  version = "0.13.2";
-+  version = "0.14.0";
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-applets";
+   version = "1.0.0-alpha.1";
  
    src = fetchFromGitHub {
-     owner = "halcyonnouveau";
-     repo = "clorinde";
-     tag = "clorinde-v${finalAttrs.version}";
--    hash = "sha256-rjpNeRrRiLIWcKvkmnyGF6hhm1CLBEKovvLaMKwtKmk=";
-+    hash = "sha256-C9oxdvZKQTZQYQmMpcyxRH9+o2pv3gVpSEmwxYn2E+g=";
+     owner = "pop-os";
+     repo = "cosmic-applets";
+-    rev = "epoch-${version}";
++    tag = "epoch-${finalAttrs.version}";
+     hash = "sha256-4KaMG7sKaiJDIlP101/6YDHDwKRqJXHdqotNZlPhv8Q=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-kyRhBDG4QRC6UcDqn+yzCLGuZHbNpKhl9QegTma6qDI=";
-+  cargoHash = "sha256-Arp/5lgccSNblrRrK7oVrsQe3h6sQz3sHITMoN8Ehzc=";
+@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage rec {
+     pkg-config
+     util-linuxMinimal
+   ];
++
+   buildInputs = [
+     dbus
+     glib
+@@ -45,6 +46,7 @@ rustPlatform.buildRustPackage rec {
+   ];
  
-   cargoBuildFlags = [ "--package=clorinde" ];
+   dontUseJustBuild = true;
++  dontUseJustCheck = true;
  
+   justFlags = [
+     "--set"
+@@ -64,14 +66,14 @@ rustPlatform.buildRustPackage rec {
+         "-Wl,--pop-state"
+       ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pop-os/cosmic-applets";
+     description = "Applets for the COSMIC Desktop Environment";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
+       qyliss
+       nyabinary
+     ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+   };
+-}
++})

@@ -1,15 +1,18 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.dtc: use upstream patch
-Date: Thu, 20 Mar 2025 22:59:53 +0000
-Message-ID: <389649.merged.1742511593@nixpkgs.nixlore.dev>
-In-Reply-To: <389649@nixpkgs.nixlore.dev>
-References: <389649@nixpkgs.nixlore.dev>
+Subject: Re: redocly: provide completions
+Date: Thu, 20 Mar 2025 23:49:53 +0000
+Message-ID: <389761.c2741900972@nixpkgs.nixlore.dev>
+In-Reply-To: <389761@nixpkgs.nixlore.dev>
+References: <389761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389649
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389761#issuecomment-2741900972
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1c4585938b76da5a895eece02e45096bce56a175.
+did you get a noBrokenSymlinks ERROR? I'm new to the project and I started by updating the version (1.34.0) was released yesterday together with the has. when building, I do get the error, so that's what I'm fixing at the moment
+
+[update:]
+*I've figured that out. I followed what was done for cli and openapi-core. Now working on the naming..

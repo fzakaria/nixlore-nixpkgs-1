@@ -1,17 +1,15 @@
-From: "JBassett" <JBassett@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bump/jetbrains 2024.3.5
-Date: Thu, 20 Mar 2025 21:50:38 +0000
-Message-ID: <389747.r2704207641@nixpkgs.nixlore.dev>
-In-Reply-To: <389747@nixpkgs.nixlore.dev>
-References: <389747@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_beeper_3.110.1_=E2=86=92_4.0.623?=
+Date: Thu, 20 Mar 2025 22:18:01 +0000
+Message-ID: <389967.c2741790037@nixpkgs.nixlore.dev>
+In-Reply-To: <389967@nixpkgs.nixlore.dev>
+References: <389967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389747#pullrequestreview-2704207641
-X-GitHub-Login: JBassett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389967#issuecomment-2741790037
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JBassett <JBassett@users.noreply.github.com>
+Gave this a try and had some trouble getting the desktop entry working. Only a single "0x0" folder exists - any thoughts on the best way to handle?

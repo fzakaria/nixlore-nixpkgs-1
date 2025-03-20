@@ -1,15 +1,29 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsx: init at 4.19.3
-Date: Thu, 20 Mar 2025 16:36:42 +0000
-Message-ID: <391467.r2703420405@nixpkgs.nixlore.dev>
-In-Reply-To: <391467@nixpkgs.nixlore.dev>
-References: <391467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinfoil-cli: init at 0.0.11
+Date: Thu, 20 Mar 2025 16:37:46 +0000
+Message-ID: <391189.rc2006045348@nixpkgs.nixlore.dev>
+In-Reply-To: <391189.patch.2268e64beeb4@nixpkgs.nixlore.dev>
+References: <391189@nixpkgs.nixlore.dev> <391189.patch.2268e64beeb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391467#pullrequestreview-2703420405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391189#discussion_r2006045348
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ti/tinfoil-cli/package.nix b/pkgs/by-name/ti/tinfoil-cli/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "tinfoil-cli";
+> +  version = "0.0.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tinfoilsh";
+> +    repo = "tinfoil-cli";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```

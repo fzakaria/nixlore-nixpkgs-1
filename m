@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeus-cli: init at 1.6.7
-Date: Thu, 20 Mar 2025 16:17:16 +0000
-Message-ID: <383699.rc2006006978@nixpkgs.nixlore.dev>
-In-Reply-To: <383699.rc2004594329@nixpkgs.nixlore.dev>
-References: <383699@nixpkgs.nixlore.dev> <383699.rc2004594329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.betterproto: fix build failure
+Date: Thu, 20 Mar 2025 23:59:39 +0000
+Message-ID: <383595.c2741911500@nixpkgs.nixlore.dev>
+In-Reply-To: <383595@nixpkgs.nixlore.dev>
+References: <383595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383699#discussion_r2006006978
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383595#issuecomment-2741911500
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zeus-cli/package.nix b/pkgs/by-name/ze/zeus-cli/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  patches = [
-> +    ./fix_script_name.patch
-> +    ./fix_writable.patch
-> +  ];
-> +
-> +  postPatch = ''
-> +    cp ${./package-lock.json} package-lock.json
+> I think #391072 is more maintainable.
 
-Hmmm, not great that they are not publishing sources...
+I fully agree, https://github.com/NixOS/nixpkgs/pull/391698

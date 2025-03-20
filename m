@@ -1,33 +1,22 @@
-From: "n" <twohexed@gmail.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs/yabar: programs.yabar.package description update #391516
-Date: Thu, 20 Mar 2025 09:04:38 +0000
-Message-ID: <391519.patch.453ec7ffd30d@nixpkgs.nixlore.dev>
-In-Reply-To: <391519@nixpkgs.nixlore.dev>
-References: <391519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixpkgs/yabar: programs.yabar.package description update
+Date: Thu, 20 Mar 2025 09:04:47 +0000
+Message-ID: <391516.c2739657173@nixpkgs.nixlore.dev>
+In-Reply-To: <391516@nixpkgs.nixlore.dev>
+References: <391516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391519/commits/453ec7ffd30d7060f23297d2f72b9e1b5eb6cbb2
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516#issuecomment-2739657173
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nothing major; only improved the description; does it look alright?
----
- nixos/modules/programs/yabar.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/nixos/modules/programs/yabar.nix b/nixos/modules/programs/yabar.nix
-index c9275889927b..08d7036a3e39 100644
---- a/nixos/modules/programs/yabar.nix
-+++ b/nixos/modules/programs/yabar.nix
-@@ -79,8 +79,7 @@ in
-       description = ''
-         The package which contains the `yabar` binary.
- 
--        Nixpkgs provides the `yabar` and `yabar-unstable`,
--        so it's possible to choose.
-+        Nixpkgs offers both a stable (`yabar`) and unstable (`yabar-unstable`) version of Yabar.
-       '';
-     };
- 
+The PR's base branch is set to master, but 7464 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
+  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 da044451c6a70518db5b730fe277b70f494188f1
+  git push --force-with-lease
+  ```

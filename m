@@ -1,48 +1,46 @@
 From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiohttp-swagger: fix tests
-Date: Thu, 20 Mar 2025 12:01:58 +0000
-Message-ID: <391551.patch.94775f8a0024@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "python3Packages.aiohttp-swagger: remove tests"
+Date: Thu, 20 Mar 2025 12:01:59 +0000
+Message-ID: <391551.patch.b2e59b0910ca@nixpkgs.nixlore.dev>
 In-Reply-To: <391551@nixpkgs.nixlore.dev>
 References: <391551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391551/commits/94775f8a0024b28d2357c4d113b5b8b82f7fa223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391551/commits/b2e59b0910cac42697fa100f73a1374b283c42f6
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit ba4935b9cb914b0697147ffd71a376ea37eb7a36.
+Patches to fix tests are added in the previous commit
+e1f478b738d5390cc553f851deb252f1e3cad2bd.
 ---
- .../python-modules/aiohttp-swagger/default.nix       | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../development/python-modules/aiohttp-swagger/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/python-modules/aiohttp-swagger/default.nix b/pkgs/development/python-modules/aiohttp-swagger/default.nix
-index 7fd13e12ebbe..c11d68f9f25e 100644
+index c11d68f9f25e..276f4965209c 100644
 --- a/pkgs/development/python-modules/aiohttp-swagger/default.nix
 +++ b/pkgs/development/python-modules/aiohttp-swagger/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   setuptools,
+@@ -7,6 +7,8 @@
    aiohttp,
    jinja2,
-@@ -24,6 +25,17 @@ buildPythonPackage rec {
-     hash = "sha256-M43sNpbXWXFRTd549cZhvhO35nBB6OH+ki36BzSk87Q=";
-   };
+   markupsafe,
++  pytest-aiohttp,
++  pytestCheckHook,
+   pythonOlder,
+   pyyaml,
+ }:
+@@ -47,6 +49,11 @@ buildPythonPackage rec {
+     pyyaml
+   ];
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/cr0hn/aiohttp-swagger/pull/108/commits/a4be5331c8a50d46ea64c4c69e00292300245f3b.patch";
-+      hash = "sha256-lPrXzctXl6aNr+SIUpqAFhq49hMeoqTFfckvh5awgPQ=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/cr0hn/aiohttp-swagger/pull/108/commits/968f40b23e5bf5cc3e19053c764806574026d3e7.patch";
-+      hash = "sha256-tkZ2PbRuciFzV6bx/1HYn9ZWbP/4bEmBHL0ObPz4fMQ=";
-+    })
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-aiohttp
 +  ];
 +
-   build-system = [
-     setuptools
-   ];
+   pythonRelaxDeps = [
+     "markupsafe"
+     "jinja2"

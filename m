@@ -1,117 +1,45 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "phucisstupid" <phucisstupid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6: remove stdenv fully
-Date: Thu, 20 Mar 2025 04:03:41 +0000
-Message-ID: <391178.c2739072107@nixpkgs.nixlore.dev>
-In-Reply-To: <391178@nixpkgs.nixlore.dev>
-References: <391178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update default.nix
+Date: Thu, 20 Mar 2025 04:06:31 +0000
+Message-ID: <391470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391178#issuecomment-2739072107
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391470
+X-GitHub-Login: phucisstupid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full trace. It really looks like the stdenv is being pulled into the scope, but only for spliced package sets.
+## Things done
 
-<pre>
-error:
-       … from call site
-         at /home/audrey/proj/nix/nixpkgs/pkgs/top-level/qt6-packages.nix:33:17:
-           32|   # LIBRARIES
-           33|   accounts-qt = callPackage ../development/libraries/accounts-qt { };
-             |                 ^
-           34|   appstream-qt = callPackage ../development/libraries/appstream/qt.nix { };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while calling 'callPackageWith'
-         at /home/audrey/proj/nix/nixpkgs/lib/customisation.nix:240:19:
-          239|   callPackageWith =
-          240|     autoArgs: fn: args:
-             |                   ^
-          241|     let
+---
 
-       … while calling a functor (an attribute set with a '__functor' attribute)
-         at /home/audrey/proj/nix/nixpkgs/lib/customisation.nix:306:7:
-          305|     if missingArgs == { } then
-          306|       makeOverridable f allArgs
-             |       ^
-          307|     # This needs to be an abort so it can't be caught with `builtins.tryEval`,
+Add a :+1: [reaction] to [pull requests you find important].
 
-       … from call site
-         at /home/audrey/proj/nix/nixpkgs/lib/trivial.nix:1000:7:
-          999|     { # TODO: Should we add call-time "type" checking like built in?
-         1000|       __functor = self: f;
-             |       ^
-         1001|       __functionArgs = args;
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       … while calling anonymous lambda
-         at /home/audrey/proj/nix/nixpkgs/lib/customisation.nix:161:7:
-          160|     mirrorArgs (
-          161|       origArgs:
-             |       ^
-          162|       let
-
-       … while evaluating a branch condition
-         at /home/audrey/proj/nix/nixpkgs/lib/customisation.nix:173:7:
-          172|       in
-          173|       if isAttrs result then
-             |       ^
-          174|         result
-
-       … while calling the 'isAttrs' builtin
-         at /home/audrey/proj/nix/nixpkgs/lib/customisation.nix:173:10:
-          172|       in
-          173|       if isAttrs result then
-             |          ^
-          174|         result
-
-       … from call site
-         at /home/audrey/proj/nix/nixpkgs/lib/customisation.nix:163:18:
-          162|       let
-          163|         result = f origArgs;
-             |                  ^
-          164|
-
-       … while calling anonymous lambda
-         at /home/audrey/proj/nix/nixpkgs/pkgs/development/libraries/accounts-qt/default.nix:1:1:
-            1| {
-             | ^
-            2|   stdenv,
-
-       … while evaluating a branch condition
-         at /home/audrey/proj/nix/nixpkgs/pkgs/top-level/splice.nix:73:11:
-           72|             # on to splice them together.
-           73|           if lib.isDerivation defaultValue then augmentedValue // spliceReal {
-             |           ^
-           74|             pkgsBuildBuild = tryGetOutputs valueBuildBuild;
-
-       … from call site
-         at /home/audrey/proj/nix/nixpkgs/pkgs/top-level/splice.nix:73:14:
-           72|             # on to splice them together.
-           73|           if lib.isDerivation defaultValue then augmentedValue // spliceReal {
-             |              ^
-           74|             pkgsBuildBuild = tryGetOutputs valueBuildBuild;
-
-       … while calling 'isDerivation'
-         at /home/audrey/proj/nix/nixpkgs/lib/attrsets.nix:1282:5:
-         1281|   isDerivation =
-         1282|     value: value.type or null == "derivation";
-             |     ^
-         1283|
-
-       … while evaluating the attribute 'stdenv'
-         at /home/audrey/proj/nix/nixpkgs/pkgs/top-level/qt6-packages.nix:139:3:
-          138|   # when removing, don't forget to remove a workaround in `pkgs/kde/default.nix`
-          139|   stdenv = throw "Accessing the invalid property";
-             |   ^
-          140| }
-
-       … while calling the 'throw' builtin
-         at /home/audrey/proj/nix/nixpkgs/pkgs/top-level/qt6-packages.nix:139:12:
-          138|   # when removing, don't forget to remove a workaround in `pkgs/kde/default.nix`
-          139|   stdenv = throw "Accessing the invalid property";
-             |            ^
-          140| }
-
-       error: Accessing the invalid property
-</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391470
+base-commit: b6eaf97c6960d97350c584de1b6dcff03c9daf42

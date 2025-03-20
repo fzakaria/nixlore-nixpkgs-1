@@ -1,23 +1,15 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Thu, 20 Mar 2025 17:29:02 +0000
-Message-ID: <391520.rc2006133604@nixpkgs.nixlore.dev>
-In-Reply-To: <391520.rc2005981333@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev> <391520.rc2005981333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix build
+Date: Thu, 20 Mar 2025 17:30:10 +0000
+Message-ID: <391331.c2741194462@nixpkgs.nixlore.dev>
+In-Reply-To: <391331@nixpkgs.nixlore.dev>
+References: <391331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2006133604
-X-GitHub-Login: adfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391331#issuecomment-2741194462
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-> @@ -55,6 +56,8 @@ let
->      "ruby-tree-sitter.old"
->      # this is the (unmaintained) rust language bindings, tree-sitter-rust is the grammar
->      "rust-tree-sitter"
-> +    # this is the kotlin language bindings, tree-sitter-kotlin is the grammar
-> +    "kotlin-tree-sitter"
-
-Ok, I will rebase then.
+Try `preCheck = "ulimit -n $(ulimit -Hn)"`. This will raise the max. number of open files to the "hard limit", which should be higher than 1024.

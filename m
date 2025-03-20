@@ -1,15 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptabase: 1.52.0 -> 1.53.0
-Date: Wed, 19 Mar 2025 08:19:39 +0000
-Message-ID: <383389.closed.1742372379@nixpkgs.nixlore.dev>
-In-Reply-To: <383389@nixpkgs.nixlore.dev>
-References: <383389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoraxy: 3.1.1 -> 3.1.8
+Date: Thu, 20 Mar 2025 03:12:20 +0000
+Message-ID: <383418.merged.1742440340@nixpkgs.nixlore.dev>
+In-Reply-To: <383418@nixpkgs.nixlore.dev>
+References: <383418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383389
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383418
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fe6ccf926f8b6735f0b28de69faeaa9fe1d3ab7c.

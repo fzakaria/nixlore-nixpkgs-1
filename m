@@ -1,15 +1,15 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: Duplicate icon in plasma with URL Handler tag if .local/share/plasma-systemmonitor/overview.page exists.
+Subject: Re: [PATCH 0/1] Drop netpbm as a nixos-test-driver dependency
 Date: Thu, 20 Mar 2025 16:47:38 +0000
-Message-ID: <391341.c2741086128@nixpkgs.nixlore.dev>
-In-Reply-To: <391341@nixpkgs.nixlore.dev>
-References: <391341@nixpkgs.nixlore.dev>
+Message-ID: <391555.c2741086095@nixpkgs.nixlore.dev>
+In-Reply-To: <391555@nixpkgs.nixlore.dev>
+References: <391555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391341#issuecomment-2741086128
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391555#issuecomment-2741086095
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpcregan Have you tried with any other electron-based applications? Does it do the same behaviour?
+Superseded by https://github.com/NixOS/nixpkgs/pull/391581.

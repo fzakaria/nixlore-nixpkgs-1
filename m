@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-cli: disable version check for now
-Date: Thu, 20 Mar 2025 02:44:51 +0000
-Message-ID: <390826.merged.1742438691@nixpkgs.nixlore.dev>
-In-Reply-To: <390826@nixpkgs.nixlore.dev>
-References: <390826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-gmessages: 0.6.0 -> 0.6.1
+Date: Thu, 20 Mar 2025 02:45:24 +0000
+Message-ID: <390679.c2738976835@nixpkgs.nixlore.dev>
+In-Reply-To: <390679@nixpkgs.nixlore.dev>
+References: <390679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390826
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390679#issuecomment-2738976835
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e520c8c032fb1583d066d92f95b0a0a1f405804.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390679 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mautrix-gmessages

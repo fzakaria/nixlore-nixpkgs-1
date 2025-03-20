@@ -1,47 +1,79 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] mate.mate-sensors-applet: Backport crash fix for glib 2.83.2
-Date: Thu, 20 Mar 2025 15:25:18 +0000
-Message-ID: <391588.patch.bc6a1e809e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python313Packages.ipython-pygments-lexers: init at 1.1.1
+Date: Thu, 20 Mar 2025 15:25:19 +0000
+Message-ID: <391588.patch.98e9b243937f@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/bc6a1e809e5255bc7cb959a404d48e29adc3cec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/98e9b243937fe8fac015df006d50a41f6ccbd59f
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bugzilla.redhat.com/show_bug.cgi?id=2326719#c17
----
- pkgs/desktops/mate/mate-sensors-applet/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Pygments lexers for syntax-highlighting IPython code & sessions
 
-diff --git a/pkgs/desktops/mate/mate-sensors-applet/default.nix b/pkgs/desktops/mate/mate-sensors-applet/default.nix
-index e6de3cd6f006..ee3a6fe51cee 100644
---- a/pkgs/desktops/mate/mate-sensors-applet/default.nix
-+++ b/pkgs/desktops/mate/mate-sensors-applet/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   pkg-config,
-   gettext,
-   itstool,
-@@ -25,6 +26,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1GU2ZoKvj+uGGCg8l4notw22/RfKj6lQrG9xAQIxWoE=";
-   };
- 
-+  patches = [
-+    # Fix an invalid pointer crash with glib 2.83.2
-+    # https://github.com/mate-desktop/mate-sensors-applet/pull/137
-+    (fetchpatch {
-+      url = "https://github.com/mate-desktop/mate-sensors-applet/commit/9b74dc16d852a40d37f7ce6c236406959fd013e5.patch";
-+      hash = "sha256-PjMc2uEFMljaiKOM5lf6MsdWztZkMfb2Vuxs9tgdaos=";
-+    })
-+  ];
+https://github.com/ipython/ipython-pygments-lexers
+---
+ .../ipython-pygments-lexers/default.nix       | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ipython-pygments-lexers/default.nix
+
+diff --git a/pkgs/development/python-modules/ipython-pygments-lexers/default.nix b/pkgs/development/python-modules/ipython-pygments-lexers/default.nix
+new file mode 100644
+index 000000000000..e85bff660682
+--- /dev/null
++++ b/pkgs/development/python-modules/ipython-pygments-lexers/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  pygments,
++  pytestCheckHook,
++}:
 +
-   nativeBuildInputs = [
-     pkg-config
-     gettext
++buildPythonPackage rec {
++  pname = "ipython-pygments-lexers";
++  version = "1.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ipython";
++    repo = "ipython-pygments-lexers";
++    tag = version;
++    hash = "sha256-p2WrFvCzHOuxPec9Wc1/xT6+fEUdcdDC1HTNmu5dm5Q=";
++  };
++
++  build-system = [ flit-core ];
++
++  dependencies = [ pygments ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "ipython_pygments_lexers" ];
++
++  meta = {
++    description = "Pygments lexers for syntax-highlighting IPython code & sessions";
++    homepage = "https://github.com/ipython/ipython-pygments-lexers";
++    changelog = "https://github.com/ipython/ipython-pygments-lexers/releases/tag/${src.tag}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 506d326e64d4..badafbee14a7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6630,6 +6630,8 @@ self: super: with self; {
+ 
+   ipython-genutils = callPackage ../development/python-modules/ipython-genutils { };
+ 
++  ipython-pygments-lexers = callPackage ../development/python-modules/ipython-pygments-lexers { };
++
+   ipython = callPackage ../development/python-modules/ipython { };
+ 
+   ipython-sql = callPackage ../development/python-modules/ipython-sql { };

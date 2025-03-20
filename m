@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cloudflare-cli
-Date: Wed, 19 Mar 2025 18:03:25 +0000
-Message-ID: <385965.closed.1742407405@nixpkgs.nixlore.dev>
-In-Reply-To: <385965@nixpkgs.nixlore.dev>
-References: <385965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
+Date: Thu, 20 Mar 2025 00:53:17 +0000
+Message-ID: <385706.rc2004570000@nixpkgs.nixlore.dev>
+In-Reply-To: <385706.rc1988894493@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev> <385706.rc1988894493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#discussion_r2004570000
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+> @@ -65,10 +66,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      # CMake runs a check to see if the compiler works.
+> +      # This includes including headers which requires a libc.
+> +      # Skip these checks because a libc cannot be used when one doesn't exist.
+> +      (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
+> +      (lib.cmakeBool "CMAKE_CXX_COMPILER_WORKS" true)
+> +    ];
+> +
+> +  NIX_CFLAGS_COMPILE = lib.optionalString isFullBuild "-Wno-unused-command-line-argument";
+
+Ok, I've dropped the flag there.

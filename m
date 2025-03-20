@@ -1,59 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.devito: 4.8.12 -> 4.8.13
-Date: Thu, 20 Mar 2025 02:24:50 +0000
-Message-ID: <387136.c2738907671@nixpkgs.nixlore.dev>
-In-Reply-To: <387136@nixpkgs.nixlore.dev>
-References: <387136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.8.0 -> 2.10.0
+Date: Thu, 20 Mar 2025 03:15:47 +0000
+Message-ID: <387096.merged.1742440547@nixpkgs.nixlore.dev>
+In-Reply-To: <387096@nixpkgs.nixlore.dev>
+References: <387096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387136#issuecomment-2738907671
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387096
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387136`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.devito
-- python312Packages.devito.dist
-- python313Packages.devito
-- python313Packages.devito.dist
+Merged into master as 26a979a4f1c065a2e16d6b53b159a12b7c8ab8fa.

@@ -1,27 +1,19 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goimports from gotools seems to depend on go at runtime in some cases.
-Date: Thu, 20 Mar 2025 13:24:24 +0000
-Message-ID: <390770.rc2005638645@nixpkgs.nixlore.dev>
-In-Reply-To: <390770.rc2005094811@nixpkgs.nixlore.dev>
-References: <390770@nixpkgs.nixlore.dev> <390770.rc2005094811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-grip: init at 0.5.6
+Date: Thu, 20 Mar 2025 13:24:42 +0000
+Message-ID: <390893.r2702734195@nixpkgs.nixlore.dev>
+In-Reply-To: <390893@nixpkgs.nixlore.dev>
+References: <390893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390770#discussion_r2005638645
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390893#pullrequestreview-2702734195
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gotools/package.nix b/pkgs/by-name/go/gotools/package.nix
-> @@ -16,23 +18,31 @@ buildGoModule rec {
-> [...]
->      mkdir -p $out/nix-support
->      substitute ${./setup-hook.sh} $out/nix-support/setup-hook \
->        --subst-var-by bin $out
->    '';
->  
-> +  postFixup = ''
-> +    wrapProgram $out/bin/goimports \
-> +      --prefix PATH : ${lib.makeBinPath [ go ]}
+Approved.
 
-Done
+Tested and works
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] snac2: 2.72 -> 2.73
-Date: Thu, 20 Mar 2025 00:08:21 +0000
-Message-ID: <391408.patch.b5cd98778c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] komikku: 1.71.0 -> 1.72.0
+Date: Thu, 20 Mar 2025 00:08:22 +0000
+Message-ID: <391408.patch.b4a6a1be414d@nixpkgs.nixlore.dev>
 In-Reply-To: <391408@nixpkgs.nixlore.dev>
 References: <391408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391408/commits/b5cd98778c6c2a65b8c8e3a89d6f406ee78fc095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391408/commits/b4a6a1be414d7e6e265e6122127486ab8aec7ae0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9c2f62ac04cc3334c05e66162d5fb792bfe6770)
+(cherry picked from commit 965baedbc3f1ffdce7ac21643884c05c871b27fc)
 ---
- pkgs/servers/snac2/default.nix | 4 ++--
+ pkgs/by-name/ko/komikku/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/snac2/default.nix b/pkgs/servers/snac2/default.nix
-index 77c272dd1c68..7a12b94f9168 100644
---- a/pkgs/servers/snac2/default.nix
-+++ b/pkgs/servers/snac2/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index c50558afcb78..2248c79dad8d 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -23,7 +23,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "snac2";
--  version = "2.72";
-+  version = "2.73";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.71.0";
++  version = "1.72.0";
+   pyproject = false;
  
    src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "grunfink";
-     repo = pname;
-     rev = version;
--    hash = "sha256-rAdbTzgjd6sZSx8TQrBQbhFjRY/4eSStrEwwCbrHefo=";
-+    hash = "sha256-5LKDwp5f5BWhm+9uVBlv3mJpLLQ+ETP9lcRXlfD579Y=";
+@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "valos";
+     repo = "Komikku";
+     rev = "v${version}";
+-    hash = "sha256-Y5mqSXV0a16pZVOgOjIeOrpMh8a53qLRmraLfIhKTVI=";
++    hash = "sha256-Kdt4nEWdxfZB7rmPbCegbj4abfv1nMSvAAC6mmUcv44=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [

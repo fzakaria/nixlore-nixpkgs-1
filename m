@@ -1,27 +1,15 @@
-From: "garazdawi" <garazdawi@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang_28: 28.0-rc1 -> 28.0-rc2, erlang: stop building web docs
-Date: Thu, 20 Mar 2025 20:32:27 +0000
-Message-ID: <391632.rc2006414151@nixpkgs.nixlore.dev>
-In-Reply-To: <391632.patch.07a47f4744aa@nixpkgs.nixlore.dev>
-References: <391632@nixpkgs.nixlore.dev> <391632.patch.07a47f4744aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.0.88 -> 0.0.89
+Date: Thu, 20 Mar 2025 20:34:03 +0000
+Message-ID: <391613.c2741599906@nixpkgs.nixlore.dev>
+In-Reply-To: <391613@nixpkgs.nixlore.dev>
+References: <391613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391632#discussion_r2006414151
-X-GitHub-Login: garazdawi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391613#issuecomment-2741599906
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
-> @@ -140,11 +129,9 @@ stdenv.mkDerivation (
-> [...]
-> -    env = lib.optionalAttrs ((lib.versionAtLeast "28.0-rc1" version) && ex_docSupport) {
-> -      # erlang-28.0-rc> warning: jinterface.html redirects to ../lib/jinterface/doc/html/index.html, which does not exist
-> -      # erlang-28.0-rc>
-> -      # erlang-28.0-rc> warning: odbc.html redirects to ../lib/odbc/doc/html/index.html, which does not exist
-> -      EX_DOC_WARNINGS_AS_ERRORS = "false";
-> +    env = {
-> +      # only build shell/IDE docs and man pages
-> +      DOC_TARGETS = "chunks man";
-
-Just an FYI that in the future the `man` target might use ExDoc, so you may have to re-introduce the ex_doc support then.
+@ofborg test paretosecurity

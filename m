@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ginkgo: 2.23.0 -> 2.23.1
-Date: Thu, 20 Mar 2025 02:18:44 +0000
-Message-ID: <391443.patch.83102b89167d@nixpkgs.nixlore.dev>
-In-Reply-To: <391443@nixpkgs.nixlore.dev>
-References: <391443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] refine: 0.5.2 -> 0.5.5
+Date: Thu, 20 Mar 2025 02:19:04 +0000
+Message-ID: <391444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391443/commits/83102b89167d450182a6ff548a8272853f8b0be3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391444
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/ginkgo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #391254.
 
-diff --git a/pkgs/by-name/gi/ginkgo/package.nix b/pkgs/by-name/gi/ginkgo/package.nix
-index d2902ee8cc99..b7403ce96b37 100644
---- a/pkgs/by-name/gi/ginkgo/package.nix
-+++ b/pkgs/by-name/gi/ginkgo/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "ginkgo";
--  version = "2.23.0";
-+  version = "2.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "onsi";
-     repo = "ginkgo";
-     rev = "v${version}";
--    sha256 = "sha256-ku3pB9LLlDjwEEzJEVgCK+ar+L+beyMrjDtASfBWqLM=";
-+    sha256 = "sha256-yQnkKh5RXzUIff4gSKDo79GZuRvjkT1vK0IUbvKdVjk=";
-   };
-   vendorHash = "sha256-uqpib3k5PtQOsndic0GV1rYBeVlY5Tpg931yHfU6dWI=";
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391444
+base-commit: c84318386ea4b8e158b1fdafc3336de880c2e99f

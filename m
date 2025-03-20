@@ -1,27 +1,26 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "opsroller" <opsroller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Thu, 20 Mar 2025 21:25:00 +0000
-Message-ID: <391520.rc2006476455@nixpkgs.nixlore.dev>
-In-Reply-To: <391520.rc2006354171@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev> <391520.rc2006354171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: set `FD_SETSIZE` and `DARWIN_UNLIMITED_SELECT` on darwin
+Date: Thu, 20 Mar 2025 21:41:39 +0000
+Message-ID: <391407.c2741735038@nixpkgs.nixlore.dev>
+In-Reply-To: <391407@nixpkgs.nixlore.dev>
+References: <391407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2006476455
-X-GitHub-Login: adfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391407#issuecomment-2741735038
+X-GitHub-Login: opsroller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/update_impl.py b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
-> @@ -125,12 +146,20 @@ def fetchRepo() -> None:
-> [...]
->              )
-> +
-> +            # Load the data since we need the grammar path to execute the tests
-> +            data = json.loads(res)
-> +
-> +            if not check_grammar(data):
-> +                # Test the grammar with Tree-sitter and set the isBroken flag accordingly
-> +                data['broken'] = not check_grammar(data)
+@jian-lin Here's one example of why the `ulimit` is set to 1024 by default. 
 
-Wow, good catch. Thank you.
+https://unix.stackexchange.com/questions/37156/fork-bomb-on-a-mac
+
+
+WARNING: DO NOT RUN THIS BLINDLY
+```
+:() { #Define a new shell function
+  :|:& #Pipe function named ':' through itself, creating two copies of itself, and make them run in the background
+} #End of function definition block
+;: #Call the ':' function. Note how the function is defined with two calls to itself piped through each other. This starts a chain reaction: those two copies will in turn create two more, and so on, ad infinitum
+```

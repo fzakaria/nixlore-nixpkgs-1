@@ -1,45 +1,44 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] element-web: 1.11.91 -> 1.11.95
-Date: Thu, 20 Mar 2025 09:01:53 +0000
-Message-ID: <391516.patch.b826fda57191@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] element-desktop: use electron_34, follow upstream
+Date: Thu, 20 Mar 2025 09:01:54 +0000
+Message-ID: <391516.patch.3331b4035c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <391516@nixpkgs.nixlore.dev>
 References: <391516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/b826fda57191bf21cc82f692cdff407b753e34b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/3331b4035c3fb75140e20379c2c84d5988e7df5b
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-   - https://github.com/element-hq/element-web/releases/tag/v1.11.92
-   - https://github.com/element-hq/element-web/releases/tag/v1.11.93
-   - https://github.com/element-hq/element-web/releases/tag/v1.11.94
-   - https://github.com/element-hq/element-web/releases/tag/v1.11.95
-Full Changelog: https://github.com/element-hq/element-web/compare/v1.11.91...v1.11.95
+version bump, released in v1.11.92
 
-Notable changes:
-  - Device dehydration support on 'Set up recovery key' page
-  - Render invite rejection reasons
-
-(cherry picked from commit 2656b89baa4257008ac0cd992488f8eb414dd873)
+https://github.com/element-hq/element-desktop/commit/9ce980d2006e26f32300acdd78d1bac497a87e73
+(cherry picked from commit 80d1d97d263c098dd389a8acded435eaf72e520d)
 ---
- pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/element-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-index 75bc7666939a..67b77bbbe0c8 100644
---- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.11.91";
-+  "version" = "1.11.95";
-   "hashes" = {
--    "webSrcHash" = "sha256-kdjkmVkoJuV3SBFkVQr4IAi69mAs8V5i3qFOd66BP2s=";
--    "webYarnHash" = "sha256-in7qiGIXP+Ki820RB/uB2st2FIwrxjqYpdOmmLI6RSM=";
-+    "webSrcHash" = "sha256-JS+lwPRj4Fb+UZNATS7IFMfytqRou+aIpjDVjI+iqao=";
-+    "webYarnHash" = "sha256-Aw0wDGE0WbI975y+J2FVxlDrHcPeBDkHiD/7W8eTf1E=";
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index 36bf72726794..bfb65b7021ac 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -9,7 +9,7 @@
+   nodejs,
+   fetchYarnDeps,
+   jq,
+-  electron_33,
++  electron_34,
+   element-web,
+   sqlcipher,
+   callPackage,
+@@ -23,7 +23,7 @@ let
+   pinData = import ./element-desktop-pin.nix;
+   inherit (pinData.hashes) desktopSrcHash desktopYarnHash;
+   executableName = "element-desktop";
+-  electron = electron_33;
++  electron = electron_34;
+   keytar = callPackage ./keytar {
+     inherit electron;
    };
- }

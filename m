@@ -1,50 +1,37 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/radicale: assertion so that users set settings.auth.type explictly
-Date: Thu, 20 Mar 2025 10:24:19 +0000
-Message-ID: <391531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/radicale: assertion so that users set settings.auth.type explicitly
+Date: Thu, 20 Mar 2025 10:24:20 +0000
+Message-ID: <391531.patch.c48d0033f755@nixpkgs.nixlore.dev>
+In-Reply-To: <391531@nixpkgs.nixlore.dev>
+References: <391531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391531/commits/c48d0033f755ac3d353c767ab8349d1ab7ee75d7
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Fixes the problem described in https://github.com/NixOS/nixpkgs/pull/390559#issuecomment-2735322507
-
-@sedlund What do you think?
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/radicale.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391531
-base-commit: 262d03879b9020ea2c3879492e7b5d3ace7addfb
+diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+index 76e74e07a4e5..fd0a63212d49 100644
+--- a/nixos/modules/services/networking/radicale.nix
++++ b/nixos/modules/services/networking/radicale.nix
+@@ -119,6 +119,14 @@ in
+           are mutually exclusive.
+         '';
+       }
++      {
++        assertion = cfg.config != "" || (cfg.settings ? auth && cfg.settings.auth ? type);
++        message = ''
++          Radicale 3.5.0 changed the default value for `auth.type` from `none` to `denyall`.
++          You probably don't want `denyall`, so please set this explicitly.
++          https://github.com/Kozea/Radicale/blob/v3.5.0/CHANGELOG.md
++        '';
++      }
+     ];
+ 
+     warnings =

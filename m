@@ -1,55 +1,50 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: set `FD_SETSIZE` and `DARWIN_UNLIMITED_SELECT` on darwin
-Date: Thu, 20 Mar 2025 10:20:12 +0000
-Message-ID: <391407.c2739863769@nixpkgs.nixlore.dev>
-In-Reply-To: <391407@nixpkgs.nixlore.dev>
-References: <391407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/radicale: assertion so that users set settings.auth.type explictly
+Date: Thu, 20 Mar 2025 10:24:19 +0000
+Message-ID: <391531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391407#issuecomment-2739863769
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391531
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@opsroller
 
-> This is a joke, right?
+Fixes the problem described in https://github.com/NixOS/nixpkgs/pull/390559#issuecomment-2735322507
 
-Please be kind and adhere to our [Code of Conduct][coc].
+@sedlund What do you think?
 
-[coc]: https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md
+## Things done
 
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+---
 
-> This is the correct way, https://neo4j.com/developer/kb/setting-max-open-file-limits-on-osx/
+Add a :+1: [reaction] to [pull requests you find important].
 
-IIUC, this setting only affects `daemon`s, not `user agent`s.  So it has no effect if a user opens a GUI Emacs.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-
-
-Quoting your [reverting PR](https://github.com/NixOS/nixpkgs/pull/391475#issue-2934070477)
-
-> This should be handled via proper MacOS apis, not some inline hack.
-
-What proper MacOS apis do you have in mind?  Please share it as it will help users having this "too many open files" issue.
-
-> The changes merged introduce severe performance impacts when using emacs on battery.
-
-What is the severe performance impacts?  How to reproduce it?  If the issue is reproducible, we should revert this PR.
-
-What channel do you use?  I ask this because this PR has not yet reached any [channels] at the time of your writing.  This makes me wonder if the severe performance impact is caused by this PR.
-
-> The FD_SETSIZE is a cheap way to fix the issues that few people have encountered when using Emacs + LSP, which points to the fact that the issue should be solved directly within the Emacs codebase and not NixPkgs.
-
-I do not follow.  The issue is a low limit of open file number imposed by darwin.  Why should / How can it be fixed in Emacs codebase?
-
-EDIT: Ah, maybe you mean make Emacs not use select on darwin.
-
-> Another reason to not go the route of FD_SETSIZE https://threadreaderapp.com/thread/1723398619313603068.html
-
-As I [said][1] before, I know nothing about darwin.  However, a quick search tells me that darwin select is different so your link may not apply.
-
-
-[channels]: https://status.nixos.org/
-[1]: https://github.com/nix-community/emacs-overlay/pull/480#pullrequestreview-2687638865
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391531
+base-commit: 262d03879b9020ea2c3879492e7b5d3ace7addfb

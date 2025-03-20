@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python312Packages.google-cloud-websecurityscanner: 1.17.0 -> 1.17.1
-Date: Thu, 20 Mar 2025 15:25:39 +0000
-Message-ID: <391588.patch.bbbf5191ce20@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python312Packages.google-cloud-trace: 1.16.0 -> 1.16.1
+Date: Thu, 20 Mar 2025 15:25:40 +0000
+Message-ID: <391588.patch.8d28c836fc01@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/bbbf5191ce201e309ec1eac399789758c7a853d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/8d28c836fc0197af25ba750fe975313ee3a12c98
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-websecurityscanner/default.nix               | 4 ++--
+ .../development/python-modules/google-cloud-trace/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-index 0f7cb6551e74..cb92c7506e1b 100644
---- a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/google-cloud-trace/default.nix b/pkgs/development/python-modules/google-cloud-trace/default.nix
+index ad6913e56796..f2e1c6efe7fa 100644
+--- a/pkgs/development/python-modules/google-cloud-trace/default.nix
++++ b/pkgs/development/python-modules/google-cloud-trace/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-websecurityscanner";
--  version = "1.17.0";
-+  version = "1.17.1";
+   pname = "google-cloud-trace";
+-  version = "1.16.0";
++  version = "1.16.1";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "google_cloud_websecurityscanner";
+     pname = "google_cloud_trace";
      inherit version;
--    hash = "sha256-JqKKtjBeJ/jyGZZ9SGhQ9a89khuZKSJMPhqc5BOnFcg=";
-+    hash = "sha256-nDjk29d1V19fUNei6lJLtmJDwfLcBSnXm4jZQV2s+vI=";
+-    hash = "sha256-nSexY3cVcrVh6/dTpeR5H5nSXlTtrUywEheriC899Bo=";
++    hash = "sha256-FTCLBPEtlY8rODGk92uXxhwMekaAS9xXDRkCSTgCnZo=";
    };
  
    build-system = [ setuptools ];

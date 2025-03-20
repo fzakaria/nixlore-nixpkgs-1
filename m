@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] dosage-tracker: 1.9.3 -> 1.9.4
-Date: Thu, 20 Mar 2025 02:21:08 +0000
-Message-ID: <391448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosage-tracker: 1.9.3 -> 1.9.4
+Date: Thu, 20 Mar 2025 02:21:09 +0000
+Message-ID: <391448.patch.38b57e280a57@nixpkgs.nixlore.dev>
+In-Reply-To: <391448@nixpkgs.nixlore.dev>
+References: <391448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391448/commits/38b57e280a570546d7bba9a2e20dc4886ecd9dc6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #390837.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f38c9e3d39ffe8bb65cbd9cf4615b45eaf68fc19)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/391448
-base-commit: c84318386ea4b8e158b1fdafc3336de880c2e99f
+ pkgs/by-name/do/dosage-tracker/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
+index 7650e3ed41f4..150b1574f17d 100644
+--- a/pkgs/by-name/do/dosage-tracker/package.nix
++++ b/pkgs/by-name/do/dosage-tracker/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dosage";
+-  version = "1.9.3";
++  version = "1.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "diegopvlk";
+     repo = "Dosage";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-euGyTaufL8Ifsy1RT4jcqlz8XZfCN7GfvFFvo85f/3c=";
++    hash = "sha256-EFcfkj0NOmQrWgLJpWHdIX7iitqfZwgTmkMvueJPS/c=";
+   };
+ 
+   # https://github.com/NixOS/nixpkgs/issues/318830

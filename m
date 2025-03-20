@@ -1,47 +1,72 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lief: build shared library when stdenv is not static
-Date: Thu, 20 Mar 2025 05:34:18 +0000
-Message-ID: <391478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lief: nixfmt
+Date: Thu, 20 Mar 2025 05:34:19 +0000
+Message-ID: <391478.patch.bb1a701b72da@nixpkgs.nixlore.dev>
+In-Reply-To: <391478@nixpkgs.nixlore.dev>
+References: <391478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391478/commits/bb1a701b72daccdb52e9fbbf97f817eaedd0a8eb
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the libLIEF library consistent with the package-set it is obtained from (i.e. `libLIEF.a` for `pkgs.pkgsStatic` and `libLIEF.so` for `pkgs`).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/lief/default.nix | 30 ++++++++++++++-------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391478
-base-commit: 1109561c73f2ca897cef8f6e55641717fc3d1db3
+diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
+index 35256b17e939..ab1786cef936 100644
+--- a/pkgs/development/libraries/lief/default.nix
++++ b/pkgs/development/libraries/lief/default.nix
+@@ -1,13 +1,19 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, python
+-, cmake
+-, ninja
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  python,
++  cmake,
++  ninja,
+ }:
+ 
+ let
+-  pyEnv = python.withPackages (ps: [ ps.setuptools ps.tomli ps.pip ps.setuptools ]);
++  pyEnv = python.withPackages (ps: [
++    ps.setuptools
++    ps.tomli
++    ps.pip
++    ps.setuptools
++  ]);
+ in
+ stdenv.mkDerivation rec {
+   pname = "lief";
+@@ -20,7 +26,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-3rLnT/zs7YrAYNc8I2EJevl98LHGcXFf7bVlJJfxqRc=";
+   };
+ 
+-  outputs = [ "out" "py" ];
++  outputs = [
++    "out"
++    "py"
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -55,6 +64,9 @@ stdenv.mkDerivation rec {
+     homepage = "https://lief.quarkslab.com/";
+     license = [ licenses.asl20 ];
+     platforms = with platforms; linux ++ darwin;
+-    maintainers = with maintainers; [ lassulus genericnerdyusername ];
++    maintainers = with maintainers; [
++      lassulus
++      genericnerdyusername
++    ];
+   };
+ }

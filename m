@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadowsocks-rust: 1.22.0 -> 1.23.0
-Date: Thu, 20 Mar 2025 20:59:36 +0000
-Message-ID: <391428.merged.1742504376@nixpkgs.nixlore.dev>
-In-Reply-To: <391428@nixpkgs.nixlore.dev>
-References: <391428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyplot: 1.7.0 -> 1.7.1
+Date: Thu, 20 Mar 2025 21:01:02 +0000
+Message-ID: <391419.r2704100870@nixpkgs.nixlore.dev>
+In-Reply-To: <391419@nixpkgs.nixlore.dev>
+References: <391419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391419#pullrequestreview-2704100870
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b38a01fcbf0191c0b5e9444089317abe1e4bc3d5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,42 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python313Packages.pyheos: 1.0.3 -> 1.0.4
-Date: Thu, 20 Mar 2025 15:25:21 +0000
-Message-ID: <391588.patch.79eddb37cb79@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python313Packages.thefuzz: refactor
+Date: Thu, 20 Mar 2025 15:25:22 +0000
+Message-ID: <391588.patch.41bf52b63c34@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/79eddb37cb79c267551b353fba5f97e9b2d5c94e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/41bf52b63c34d074c4b398ca3567051cac01b811
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/andrewsayre/pyheos/compare/refs/tags/1.0.3...1.0.4
-
-Changelog: https://github.com/andrewsayre/pyheos/releases/tag/1.0.4
 ---
- pkgs/development/python-modules/pyheos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/thefuzz/default.nix         | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyheos/default.nix b/pkgs/development/python-modules/pyheos/default.nix
-index 1989faadbb51..b1511a9ced1c 100644
---- a/pkgs/development/python-modules/pyheos/default.nix
-+++ b/pkgs/development/python-modules/pyheos/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/thefuzz/default.nix b/pkgs/development/python-modules/thefuzz/default.nix
+index d307d5912b03..2f4613da9e00 100644
+--- a/pkgs/development/python-modules/thefuzz/default.nix
++++ b/pkgs/development/python-modules/thefuzz/default.nix
+@@ -6,12 +6,13 @@
+   pytestCheckHook,
+   hypothesis,
+   levenshtein,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "pyheos";
--  version = "1.0.3";
-+  version = "1.0.4";
-   pyproject = true;
+   pname = "thefuzz";
+   version = "0.22.1";
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "andrewsayre";
-     repo = "pyheos";
-     tag = version;
--    hash = "sha256-1Jv1889RSjuediG5RGRcNdr1OmlOhpzqodgjnNmE2RY=";
-+    hash = "sha256-sVh0mxhC0v1xtov4UNPMXGgYgMMTLZJaai11AOCMdiU=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,20 +21,27 @@ buildPythonPackage rec {
+     hash = "sha256-cTgDmn7PVA2jI3kthZLvmQKx1563jBR9TyBmTeefNoA=";
    };
  
-   build-system = [ setuptools ];
+-  propagatedBuildInputs = [ levenshtein ];
+-
+   # Skip linting
+   postPatch = ''
+-    substituteInPlace test_thefuzz.py --replace "import pycodestyle" ""
++    substituteInPlace test_thefuzz.py \
++      --replace-fail "import pycodestyle" ""
+   '';
+ 
+-  pythonImportsCheck = [ "thefuzz" ];
++  build-system = [ setuptools ];
++
++  dependencies = [ levenshtein ];
+ 
+   nativeCheckInputs = [
+     hypothesis
+     pytestCheckHook
+   ];
+ 
++  optional-dependencies = {
++    speedup = [ ];
++  };
++
++  pythonImportsCheck = [ "thefuzz" ];
++
+   disabledTests = [
+     # Skip linting
+     "test_pep8_conformance"

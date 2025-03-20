@@ -1,15 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/mcphub.nvim
-Date: Thu, 20 Mar 2025 08:45:55 +0000
-Message-ID: <388331.closed.1742460355@nixpkgs.nixlore.dev>
-In-Reply-To: <388331@nixpkgs.nixlore.dev>
-References: <388331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysusers: respect per user `.enable`
+Date: Thu, 20 Mar 2025 16:47:54 +0000
+Message-ID: <388551.r2703460896@nixpkgs.nixlore.dev>
+In-Reply-To: <388551@nixpkgs.nixlore.dev>
+References: <388551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388331
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388551#pullrequestreview-2703460896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

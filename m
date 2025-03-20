@@ -1,19 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: fix some more `sourceRoot`s
-Date: Thu, 20 Mar 2025 12:00:35 +0000
-Message-ID: <391287.r2702405933@nixpkgs.nixlore.dev>
-In-Reply-To: <391287@nixpkgs.nixlore.dev>
-References: <391287@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 12:01:05 +0000
+Message-ID: <391287.rc2005472322@nixpkgs.nixlore.dev>
+In-Reply-To: <391287.rc2005132329@nixpkgs.nixlore.dev>
+References: <391287@nixpkgs.nixlore.dev> <391287.rc2005132329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391287#pullrequestreview-2702405933
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391287#discussion_r2005472322
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/analysis/rr/zen_workaround.nix b/pkgs/development/tools/analysis/rr/zen_workaround.nix
+> @@ -10,11 +10,11 @@
+>    https://github.com/rr-debugger/rr/blob/master/scripts/zen_workaround.py
+>    The module itself is called "zen_workaround" (a bit generic unfortunately).
+>  */
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation rec {
 
-Thank you !
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Done.

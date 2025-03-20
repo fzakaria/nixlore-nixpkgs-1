@@ -1,57 +1,37 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tio: Fix Bash completion
-Date: Thu, 20 Mar 2025 02:50:30 +0000
-Message-ID: <391458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tio: Move bash-completion to buildInputs
+Date: Thu, 20 Mar 2025 02:50:31 +0000
+Message-ID: <391458.patch.c00fa0f2f03b@nixpkgs.nixlore.dev>
+In-Reply-To: <391458@nixpkgs.nixlore.dev>
+References: <391458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391458/commits/c00fa0f2f03b182cef71cb505b00fa7115b34079
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tio checks for the `bash-completion` dependency before installing completion files, but this is only found if it's in `buildInputs`, as it's declared as a runtime dependency.
-
-Before:
-```
-Configuring tio using configuration
-Run-time dependency bash-completion found: NO (tried pkgconfig and cmake)
-```
-After:
-```
-Configuring tio using configuration
-Run-time dependency bash-completion found: YES 2.16.0
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ti/tio/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391458
-base-commit: b6eaf97c6960d97350c584de1b6dcff03c9daf42
+diff --git a/pkgs/by-name/ti/tio/package.nix b/pkgs/by-name/ti/tio/package.nix
+index af2329ed8799..ecca91d5579c 100644
+--- a/pkgs/by-name/ti/tio/package.nix
++++ b/pkgs/by-name/ti/tio/package.nix
+@@ -29,13 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
+     inih
+     lua
+     glib
++    bash-completion
+   ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.apple_sdk.frameworks.IOKit ];
+ 
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+-    bash-completion
+   ];
+ 
+   meta = with lib; {

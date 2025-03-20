@@ -1,17 +1,34 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/clevis: stage-1-init: /init: line 570: clevis: not found
-Date: Thu, 20 Mar 2025 21:26:55 +0000
-Message-ID: <389750.c2741698244@nixpkgs.nixlore.dev>
-In-Reply-To: <389750@nixpkgs.nixlore.dev>
-References: <389750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Bump/jetbrains 2024.3.5
+Date: Thu, 20 Mar 2025 21:49:59 +0000
+Message-ID: <389747.c2741748018@nixpkgs.nixlore.dev>
+In-Reply-To: <389747@nixpkgs.nixlore.dev>
+References: <389747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389750#issuecomment-2741698244
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389747#issuecomment-2741748018
+X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am investigating this. First of all, as a fix you could switch to systemd initrd, it looks like clevis works correctly here.
+## `nixpkgs-review` result
 
-My guess so far is that the executables hierarchy have been reorganized inside the clevis `bin` folder, and we are not copying stuff correctly in the initrd. I have not found the magic trick to fix the problem yet, though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389747`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- jetbrains.goland
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm

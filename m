@@ -1,24 +1,19 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Thu, 20 Mar 2025 17:13:09 +0000
-Message-ID: <391520.rc2006107370@nixpkgs.nixlore.dev>
-In-Reply-To: <391520.rc2005989239@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev> <391520.rc2005989239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix some more `sourceRoot`s
+Date: Thu, 20 Mar 2025 17:20:37 +0000
+Message-ID: <391287.r2703551248@nixpkgs.nixlore.dev>
+In-Reply-To: <391287@nixpkgs.nixlore.dev>
+References: <391287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2006107370
-X-GitHub-Login: adfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391287#pullrequestreview-2703551248
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/update-defaults.py b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/update-defaults.py
-> @@ -41,6 +41,12 @@ def check_grammar_exists(nixpkgs: str, grammar: str) -> bool:
->      )
->  
->  
-> +def check_grammar_broken(nixpkgs: str, grammar: str) -> bool:
-> +    return eval_expr(
-> +        nixpkgs, f'tree-sitter-grammars.{fmt_grammar(grammar)}.isBroken'
+Approved.
 
-Amended.
+LGTM
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>

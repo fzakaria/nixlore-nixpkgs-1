@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot_3: 3.5.3 -> 3.6
-Date: Sun, 02 Mar 2025 11:36:01 +0000
-Message-ID: <355015.closed.1740915361@nixpkgs.nixlore.dev>
-In-Reply-To: <355015@nixpkgs.nixlore.dev>
-References: <355015@nixpkgs.nixlore.dev>
+Subject: Re: `services.spotifyd` generates incorrect/incomplete systemd service
+Date: Thu, 20 Mar 2025 15:23:55 +0000
+Message-ID: <354825.c2740840169@nixpkgs.nixlore.dev>
+In-Reply-To: <354825@nixpkgs.nixlore.dev>
+References: <354825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355015
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354825#issuecomment-2740840169
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FWIW, there is a similar issue with squeezelite, and this module definition seems to fix it: https://github.com/NixOS/nixpkgs/issues/271442#issuecomment-2740328077
+
+I don't know how elegant a solution it is, though.

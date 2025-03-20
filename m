@@ -1,80 +1,49 @@
-From: "Iorvethe" <Iorvethe@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: argos3
-Date: Thu, 20 Mar 2025 07:33:05 +0000
-Message-ID: <391494.c2739460592@nixpkgs.nixlore.dev>
-In-Reply-To: <391494@nixpkgs.nixlore.dev>
-References: <391494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] checkov: 3.2.382 -> 3.2.390
+Date: Thu, 20 Mar 2025 07:34:12 +0000
+Message-ID: <391497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391494#issuecomment-2739460592
-X-GitHub-Login: Iorvethe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried to create a derivation for it myself, but I lack the sufficient skills and have hit a few issues I am unsure how to resolve. Here’s the derivation I ended up with:
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.382...3.2.390
 
-```nix
-{
-stdenv
-, lib
-, fetchFromGitHub
-, cmake
-, libsForQt5
-# , freeimage
-, freeglut
-, libGLU
-, lua5_3_compat
-, doxygen
-, graphviz
-, asciidoc
-}:
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.390
 
-stdenv.mkDerivation rec {
-  pname = "argos3";
-  version = "3.0.0-beta59";
+## Things done
 
-  src = fetchFromGitHub {
-    owner = "ilpincy";
-    repo = "argos3";
-    rev = "${version}";
-    hash = "sha256-eRT9689nONoOfgpqSBecgKeEVVHjCND6rvdbvpby4lI=";
-  };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  nativeBuildInputs = [
-    cmake
-    libsForQt5.wrapQtAppsHook
-  ];
+---
 
-  buildInputs = [
-    libsForQt5.qtbase
-    # freeimage
-    freeglut
-    libGLU
-    lua5_3_compat
-    doxygen
-    graphviz
-    asciidoc
-  ];
+Add a :+1: [reaction] to [pull requests you find important].
 
-  cmakeFlags = [
-    (lib.strings.cmakeFeature "CMAKE_SOURCE_DIR" "${src}/src")
-    # I think these should be used somehow, from their doc?
-    # (lib.strings.cmakeBool "ARGOS_INSTALL_LDSOCONF" false)
-    # (lib.strings.cmakeBool "ARGOS_BUILD_NATIVE" true)
-  ];
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  meta = with lib; {
-    description = "A parallel, multi-engine simulator for heterogeneous swarm robotics";
-    homepage    = "https://github.com/ilpincy/argos3";
-    license     = licenses.mit;
-    platforms = platforms.unix;
-    maintainers = [ ];
-  };
-}
-```
-The current roadblock is with how to specify the source dir to CMake. The repo has `src` and `doc` sub-directories, both of which are needed for the compilation. The issue is that there is no `CMakeLists.txt` in the root, only in `src`. I tried setting the derivation’s `src` to point to the repo’s `src`, but then there is an error with `doc` being not found.
-
-This seems like a trivial issue to resolve, but, as I lack the skills, I can’t get my head around it. I hope that someone more experienced may enlighten me (or be able to use that unfinished derivation).
-
-Another issue is with `freeimage`, which is marked as having security issues and I don’t know how to work around this, whether there is something specific to do here or it’s only resolved at evaluation time.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391497
+base-commit: e51ecca9c95f1485e70826bd25af04aeb8147172

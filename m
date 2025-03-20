@@ -1,80 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python313Packages.nethsm: enable tests
-Date: Thu, 20 Mar 2025 15:26:23 +0000
-Message-ID: <391588.patch.ae162a5a1138@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python312Packages.authlib: 1.5.0 -> 1.5.1
+Date: Thu, 20 Mar 2025 15:26:24 +0000
+Message-ID: <391588.patch.947b024438b2@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/ae162a5a1138e1f120a4dc885b5bac084b88c667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/947b024438b2e459062c2be44bdecefa5ec55b8a
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nethsm/default.nix         | 33 ++++++++++++++++---
- 1 file changed, 28 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/authlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nethsm/default.nix b/pkgs/development/python-modules/nethsm/default.nix
-index 9adb0b7eb947..64ab1608a406 100644
---- a/pkgs/development/python-modules/nethsm/default.nix
-+++ b/pkgs/development/python-modules/nethsm/default.nix
-@@ -1,10 +1,14 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  flit-core,
-   certifi,
-   cryptography,
-+  docker,
-+  fetchFromGitHub,
-+  flit-core,
-+  podman,
-+  pycryptodome,
-+  pytestCheckHook,
-   python-dateutil,
-   typing-extensions,
-   urllib3,
-@@ -15,9 +19,11 @@ buildPythonPackage rec {
-   version = "1.3.0";
+diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+index e34b1dec9ccb..fbea944cad91 100644
+--- a/pkgs/development/python-modules/authlib/default.nix
++++ b/pkgs/development/python-modules/authlib/default.nix
+@@ -20,7 +20,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "authlib";
+-  version = "1.5.0";
++  version = "1.5.1";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-F0jSlT/xM8xaQWfUp87p+2RY/8hG7vRq8/VJ4a5Fkhw=";
-+  src = fetchFromGitHub {
-+    owner = "Nitrokey";
-+    repo = "nethsm-sdk-py";
-+    tag = "v${version}";
-+    hash = "sha256-vH5YjS3VO5krCMVQFcEgDhJeCUzo9EzFnBxq+zPuZ68=";
+   disabled = pythonOlder "3.8";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "lepture";
+     repo = "authlib";
+     tag = "v${version}";
+-    hash = "sha256-RrsQTrOV2v3SzdM7kqdFe1Uj7A+o/Yseq1j7CCG8qtg=";
++    hash = "sha256-VMihaWqR4FbnTJ50fVf5e5B9GfVwRguq5UAC+D4bpxs=";
    };
  
-   pythonRelaxDeps = true;
-@@ -32,8 +38,25 @@ buildPythonPackage rec {
-     urllib3
-   ];
- 
-+  nativeCheckInputs = [
-+    docker
-+    podman
-+    pycryptodome
-+    pytestCheckHook
-+  ];
-+
-   pythonImportsCheck = [ "nethsm" ];
- 
-+  disabledTestPaths = [
-+    # Tests require a running Docker instance
-+    "tests/test_nethsm_config.py"
-+    "tests/test_nethsm_keys.py"
-+    "tests/test_nethsm_namespaces.py"
-+    "tests/test_nethsm_other.py"
-+    "tests/test_nethsm_system.py"
-+    "tests/test_nethsm_users.py"
-+  ];
-+
-   meta = with lib; {
-     description = "Client-side Python SDK for NetHSM";
-     homepage = "https://github.com/Nitrokey/nethsm-sdk-py";
+   build-system = [ setuptools ];

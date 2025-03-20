@@ -1,39 +1,65 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] cosmic-protocols: 0-unstable-2024-07-31 -> 0-unstable-2025-03-05
-Date: Thu, 20 Mar 2025 15:26:00 +0000
-Message-ID: <391588.patch.60f9be2a371c@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] cosmic-workspaces-epoch: refactor
+Date: Thu, 20 Mar 2025 15:26:01 +0000
+Message-ID: <391588.patch.a7a13408d46f@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/60f9be2a371c8638f85ca73a950bf043eba154c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/a7a13408d46f6f986565d8cccd99bfbd8f9bc6aa
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-protocols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../co/cosmic-workspaces-epoch/package.nix        | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-protocols/package.nix b/pkgs/by-name/co/cosmic-protocols/package.nix
-index a6718d96c732..b954c13a8895 100644
---- a/pkgs/by-name/co/cosmic-protocols/package.nix
-+++ b/pkgs/by-name/co/cosmic-protocols/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+index d750cff7e77f..0dbfd77be359 100644
+--- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
++++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+@@ -11,14 +11,14 @@
+   wayland,
+ }:
  
- stdenv.mkDerivation {
-   pname = "cosmic-protocols";
--  version = "0-unstable-2024-07-31";
-+  version = "0-unstable-2025-03-05";
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-workspaces-epoch";
+   version = "1.0.0-alpha.5.1";
  
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-protocols";
--    rev = "de2fead49d6af3a221db153642e4d7c2235aafc4";
--    hash = "sha256-qgo8FMKo/uCbhUjfykRRN8KSavbyhZpu82M8npLcIPI=";
-+    rev = "6b05c2a157118979cb472a38455ba78ca9729196";
-+    hash = "sha256-ozyReur1jjMl8fDUrdWbgcKedf+RDH5xCRsmEcnPQ9U=";
+     repo = "cosmic-workspaces-epoch";
+-    rev = "epoch-${version}";
++    tag = "epoch-${finalAttrs.version}";
+     hash = "sha256-lAK7DZWwNMr30u6Uopew9O/6FIG6e2SgcdA+cD/K5Ok=";
    };
  
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage rec {
+   separateDebugInfo = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     libxkbcommon
+     libinput
+@@ -53,12 +54,12 @@ rustPlatform.buildRustPackage rec {
+     "-Wl,--pop-state"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pop-os/cosmic-workspaces-epoch";
+     description = "Workspaces Epoch for the COSMIC Desktop Environment";
+     mainProgram = "cosmic-workspaces";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ nyabinary ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ nyabinary ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

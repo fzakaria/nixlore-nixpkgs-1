@@ -1,28 +1,55 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "joshperry" <joshperry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz-after-bootstrap: init at & 5.6.4 add to release blockers
-Date: Thu, 20 Mar 2025 21:41:56 +0000
-Message-ID: <391569.rc2006500371@nixpkgs.nixlore.dev>
-In-Reply-To: <391569.rc2006487787@nixpkgs.nixlore.dev>
-References: <391569@nixpkgs.nixlore.dev> <391569.rc2006487787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libjxl: propagate lcms2 dependency
+Date: Thu, 20 Mar 2025 21:44:06 +0000
+Message-ID: <391677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391569#discussion_r2006500371
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391677
+X-GitHub-Login: joshperry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/xz/xz-after-bootstrap.nix b/pkgs/tools/compression/xz/xz-after-bootstrap.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    ./autogen.sh
-> +  '';
-> +
-> +  postPhases = [ "compareArtifacts" ];
-> +
-> +  compareArtifacts = ''
-> +    diff $out/lib/liblzma.so ${xz.out}/lib/liblzma.so
-> +  '';
+## Things done
 
-I think that ideally we would check all binaries
-Could also just diff the $out paths entirely if everything else is reproducible -- though that case would be probably be unlikely at a scale
+Getting an error configuring ladybird which uses libjxl but doesn't directly depend on lcms2.
+```
+--   Found libjxl, version 0.11.1
+Package 'lcms2', required by 'libjxl_cms', not found
+Package lcms2 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `lcms2.pc'
+to the PKG_CONFIG_PATH environment variable
+```
+Tried running nixpkgs-review but it wanted to use 300GB of disk, though I am new at this so guidance appreciated.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391677
+base-commit: 2a725d40de138714db4872dc7405d86457aa17ad

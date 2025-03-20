@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-recent: 1.1.1 -> 2.0.1
-Date: Thu, 20 Mar 2025 17:54:18 +0000
-Message-ID: <391556.r2703636814@nixpkgs.nixlore.dev>
-In-Reply-To: <391556@nixpkgs.nixlore.dev>
-References: <391556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OWNERS: set ZFS owners
+Date: Thu, 20 Mar 2025 17:54:21 +0000
+Message-ID: <391598.merged.1742493261@nixpkgs.nixlore.dev>
+In-Reply-To: <391598@nixpkgs.nixlore.dev>
+References: <391598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391556#pullrequestreview-2703636814
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391598
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as 8dfc0c812f630d0cee7eef108943a39d699155fe.

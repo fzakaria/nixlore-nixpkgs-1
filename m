@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmountains: 2.10 -> 2.11
-Date: Thu, 20 Mar 2025 16:47:24 +0000
-Message-ID: <388563.c2741085520@nixpkgs.nixlore.dev>
-In-Reply-To: <388563@nixpkgs.nixlore.dev>
-References: <388563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Thu, 20 Mar 2025 17:05:24 +0000
+Message-ID: <388735.c2741133132@nixpkgs.nixlore.dev>
+In-Reply-To: <388735@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388563#issuecomment-2741085520
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#issuecomment-2741133132
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther Someone has already done it, so let me update to the latest commit directly
+Thanks @osbm @Sigmanificient for your feedback 🙏. 
+I took it in consideration in new commits (to be squashed).

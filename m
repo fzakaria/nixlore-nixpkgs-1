@@ -1,21 +1,26 @@
-From: "joaoymoreira" <joaoymoreira@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hvm3: init at 0.1.0.0-unstable-2025-03-18
-Date: Wed, 19 Mar 2025 23:46:24 +0000
-Message-ID: <375700.c2738539187@nixpkgs.nixlore.dev>
-In-Reply-To: <375700@nixpkgs.nixlore.dev>
-References: <375700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/kernel: Module inclusion improvements
+Date: Thu, 20 Mar 2025 09:55:55 +0000
+Message-ID: <375975.rc2005215738@nixpkgs.nixlore.dev>
+In-Reply-To: <375975.patch.96fb55514f12@nixpkgs.nixlore.dev>
+References: <375975@nixpkgs.nixlore.dev> <375975.patch.96fb55514f12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375700#issuecomment-2738539187
-X-GitHub-Login: joaoymoreira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375975#discussion_r2005215738
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll make it a draft PR again. There were just some major changes on the HVM3 repo. And the main author said it will continue to do so until Friday.
+> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+> @@ -8,6 +8,14 @@ let
+>    inherit (config.boot.kernel) features randstructSeed;
+>    inherit (config.boot.kernelPackages) kernel;
+>  
+> +  modulesTypeDesc = ''
+> +    This can either be a list of modules, or an attrset. In an
+> +    attrset, names that are set to `true` represent modules that will
+> +    be included. Note that setting these names to `false` does not
+> +    blacklist those modules. For that, use
 
-> starting from today, I'll be continuously making some big changes to the hvm3 repo. this will last until next Friday or so. so, it might be a little harder to merge changes during this week and the next
->
-> @victortaelin, https://discord.com/channels/912426566838013994/915345481675186197/1352031626598813746
-
-And the repo was divided into https://github.com/HigherOrderCO/HVM3 (HVML) and https://github.com/HigherOrderCO/HVM3-Strict (HVMS).
+*prevent the module from being loaded (blacklisted)

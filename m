@@ -1,34 +1,28 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "JamesDuncanNz" <JamesDuncanNz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ants: use wrapProgram with --prefix not --set
-Date: Thu, 20 Mar 2025 18:10:17 +0000
-Message-ID: <391624.patch.07a1d5542750@nixpkgs.nixlore.dev>
-In-Reply-To: <391624@nixpkgs.nixlore.dev>
-References: <391624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 513.0.0 -> 515.0.0
+Date: Thu, 20 Mar 2025 18:10:39 +0000
+Message-ID: <391609.c2741289016@nixpkgs.nixlore.dev>
+In-Reply-To: <391609@nixpkgs.nixlore.dev>
+References: <391609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391624/commits/07a1d5542750c1ebc13862db73e147978bf32383
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391609#issuecomment-2741289016
+X-GitHub-Login: JamesDuncanNz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this way coreutils is not removed from PATH.
+## `nixpkgs-review` result
 
-Fixes #391554
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391609`
+
 ---
- pkgs/applications/science/biology/ants/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/applications/science/biology/ants/default.nix b/pkgs/applications/science/biology/ants/default.nix
-index fabcfbd708dd..fea8bdeef15e 100644
---- a/pkgs/applications/science/biology/ants/default.nix
-+++ b/pkgs/applications/science/biology/ants/default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = ''
-     for file in $out/bin/*; do
--      wrapProgram $file --set PATH "$out/bin"
-+      wrapProgram $file --prefix PATH : "$out/bin"
-     done
-   '';
- 
+  :white_check_mark: 3 packages built:
+
+- cve-bin-tool
+- cve-bin-tool.dist
+- google-cloud-sdk

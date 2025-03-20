@@ -1,47 +1,105 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.reflex: 0.7.2 -> 0.7.3
-Date: Thu, 20 Mar 2025 01:33:30 +0000
-Message-ID: <391434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.reflex: 0.7.2 -> 0.7.3
+Date: Thu, 20 Mar 2025 01:33:31 +0000
+Message-ID: <391434.patch.ced59a729c2a@nixpkgs.nixlore.dev>
+In-Reply-To: <391434@nixpkgs.nixlore.dev>
+References: <391434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391434/commits/ced59a729c2af86842ac54308701a9126caf7655
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/reflex-dev/reflex/releases/tag/v0.7.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/reflex/default.nix            | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391434
-base-commit: 306f59c9e3a0642e64ac55df52dfd738f30df5c3
+diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
+index a99f1968f775..46232c3c7c18 100644
+--- a/pkgs/development/python-modules/reflex/default.nix
++++ b/pkgs/development/python-modules/reflex/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  hatchling,
+   alembic,
+   attrs,
+   build,
+@@ -30,7 +30,6 @@
+   python-socketio,
+   pythonOlder,
+   redis,
+-  reflex-chakra,
+   reflex-hosting-cli,
+   rich,
+   sqlmodel,
+@@ -40,14 +39,12 @@
+   typer,
+   unzip,
+   uvicorn,
+-  watchdog,
+-  watchfiles,
+   wrapt,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "reflex";
+-  version = "0.7.2";
++  version = "0.7.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -56,7 +53,7 @@ buildPythonPackage rec {
+     owner = "reflex-dev";
+     repo = "reflex";
+     tag = "v${version}";
+-    hash = "sha256-XhYgZx4zc2utWIzT6lvGNyGn6MyTxhsiaFa3/h4XQjM=";
++    hash = "sha256-Jia8WrzxaPFg3wDEgxiSc1e1q1HtSPHrJTyfBkU1PUo=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -69,13 +66,12 @@ buildPythonPackage rec {
+     "build"
+   ];
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     alembic
+     build # used in custom_components/custom_components.py
+     charset-normalizer
+-    dill
+     distro
+     fastapi
+     gunicorn
+@@ -89,7 +85,6 @@ buildPythonPackage rec {
+     python-multipart
+     python-socketio
+     redis
+-    reflex-chakra
+     reflex-hosting-cli
+     rich
+     sqlmodel
+@@ -98,8 +93,6 @@ buildPythonPackage rec {
+     twine # used in custom_components/custom_components.py
+     typer
+     uvicorn
+-    watchdog
+-    watchfiles
+     wrapt
+   ];
+ 
+@@ -107,6 +100,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pytest-asyncio
+     pytest-mock
++    dill
+     playwright
+     attrs
+     numpy

@@ -1,182 +1,280 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Thu, 20 Mar 2025 11:42:35 +0000
-Message-ID: <391544@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta' attributes
+Date: Thu, 20 Mar 2025 11:42:36 +0000
+Message-ID: <391544.patch.644527dd5712@nixpkgs.nixlore.dev>
+In-Reply-To: <391544@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/644527dd57127fd46c40de1fc90d096a6db962b4
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes the `merge` behavior of some types to return an `enveloping attribute set` instead of the plain `value`
-```nix
-{
- value = ...;
- # Information about the value. Such as errors, submodule evaluations, attrs, list items, etc. (depends on what is important in the context of this type)
- valueMeta = { ... } ;
-}
-```
+This allows individual types to add attributes that would be discarded during normal evaluation.
 Some examples:
-```nix
-myEval.options.fileSystems.valueMeta.attrs."/".options
-# i.e. sub-options of 'attrsOf submodule' are now actually traversable  
-```
-This is related to #390952 which exposes the freeform module. After both PRs are merged the module-system should be mostly introspectable within the language and thus also by LSPs.
 
-cc: @inclyc  Do you want to integrate this into nixd after its merged?
+types.submodule performs a submodule evluation which yields an 'evalModules' result.
+It returns '.config' but makes the original result accessible via 'valueMeta' allowing introspection of '.options' and all other kinds of module evaluation results
 
-## Things done
-
-- [x] Add merge `enveloping` to `attrsOf` `value = ...; valueMeta = { attrs }`
-- [x] Add merge `enveloping` to `listOf` `value = ...; valueMeta = { list }`
-- [x] Add merge `enveloping` to `submoduleWith` `value = ...; valueMeta = { config, options, .... }`
-- [x] migrate merge of `types.either`
-- [x] migrate merge of `types.coercedTo`
-- [x] Utility for backwards compatible defs checking in terms of the new system `checkDefsForError`
-
-TODO for proof of stability
-
-- [x] Regression test against different lib versions (see **Cross compatibility**)
-  - [x] evalModules from this version against types from an older version
-  - [x] evalModules from an older version against types from this version
-- [x] Manual Performance Comparison of two plain nixos (CI doesn't offer that yet unfortunately) (see **Performance comparison**)
-- [x] Performance Comparison if we maintain duplicate v1 code (maybe omit that, only relevant for people using prior evalModules and/or prior types against newer evalModule, newer types;  see [reply](https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2132398896) )
-
-## Performance comparison (plain nixos)
-
-  **Expand**```nix
-  nixos = import ./nixos/lib/eval-config.nix {
-    modules = [
-      {
-        fileSystems."/".device = "/dev/null";
-        boot.loader.systemd-boot.enable = true;
-      }
-      {
-        nixpkgs.system = "x86_64-linux";
-      }
-     ];
-  };
-```
-```bash
-NIX_SHOW_STATS=1 NIX_SHOW_STATS_PATH=stats.json nix-instantiate ./t.nix -A 'nixos.config.system.build.toplevel' --eval-only > /dev/null
-```
-I did a run with hyperfine 20 runs with 1 warmup.
-CPU stats and time is noisy.
-
-| Key | Before (μ ± SEM) | After (μ ± SEM) | Δ Abs | Δ % |
-|-----|------------------|-----------------|--------|------|
-| cpuTime | 3.474885179882958 ± 0.024193601265817277 | 3.529527868543352 ± 0.0211241453405698 | 0.054643 | 1.57% |
-| envs.bytes | 99463520 ± 0.0 | 100558632 ± 0.0 | 1095112.000000 | 1.10% |
-| envs.elements | 7149072 ± 0.0 | 7258437 ± 0.0 | 109365.000000 | 1.53% |
-| envs.number | 5283868 ± 0.0 | 5311392 ± 0.0 | 27524.000000 | 0.52% |
-| gc.cycles | 3 ± 0.0 | 3 ± 0.0 | 0.000000 | 0.00% |
-| gc.heapSize | 520810496 ± 0.0 | 520794112 ± 12494.318721113284 | -16384.000000 | -0.00% |
-| gc.totalBytes | 757498767.2380953 ± 1114.0300626548938 | 764052354.2857143 ± 1005.967587149088 | 6553587.047619 | 0.87% |
-| list.bytes | 12730752 ± 0.0 | 12722864 ± 0.0 | -7888.000000 | -0.06% |
-| list.concats | 159362 ± 0.0 | 159362 ± 0.0 | 0.000000 | 0.00% |
-| list.elements | 1591344 ± 0.0 | 1590358 ± 0.0 | -986.000000 | -0.06% |
-| nrAvoided | 5341771 ± 0.0 | 5359965 ± 0.0 | 18194.000000 | 0.34% |
-| nrExprs | 1408676 ± 0.0 | 1408977 ± 0.0 | 301.000000 | 0.02% |
-| nrFunctionCalls | 4602247 ± 0.0 | 4617834 ± 0.0 | 15587.000000 | 0.34% |
-| nrLookups | 2839645 ± 0.0 | 2881290 ± 0.0 | 41645.000000 | 1.47% |
-| nrOpUpdateValuesCopied | 10480360 ± 0.0 | 10499851 ± 0.0 | 19491.000000 | 0.19% |
-| nrOpUpdates | 306034 ± 0.0 | 306096 ± 0.0 | 62.000000 | 0.02% |
-| nrPrimOpCalls | 2152319 ± 0.0 | 2150493 ± 0.0 | -1826.000000 | -0.08% |
-| nrThunks | 6327944 ± 0.0 | 6434178 ± 0.0 | 106234.000000 | 1.68% |
-| sets.bytes | 268536048 ± 0.0 | 270352560 ± 0.0 | 1816512.000000 | 0.68% |
-| sets.elements | 15456314 ± 0.0 | 15554996 ± 0.0 | 98682.000000 | 0.64% |
-| sets.number | 1327189 ± 0.0 | 1342039 ± 0.0 | 14850.000000 | 1.12% |
-| sizes.Attr | 16 ± 0.0 | 16 ± 0.0 | 0.000000 | 0.00% |
-| sizes.Bindings | 16 ± 0.0 | 16 ± 0.0 | 0.000000 | 0.00% |
-| sizes.Env | 8 ± 0.0 | 8 ± 0.0 | 0.000000 | 0.00% |
-| sizes.Value | 24 ± 0.0 | 24 ± 0.0 | 0.000000 | 0.00% |
-| symbols.bytes | 1038809 ± 0.0 | 1038915 ± 0.0 | 106.000000 | 0.01% |
-| symbols.number | 85670 ± 0.0 | 85678 ± 0.0 | 8.000000 | 0.01% |
-| time.cpu | 3.474885179882958 ± 0.024193601265817277 | 3.529527868543352 ± 0.0211241453405698 | 0.054643 | 1.57% |
-| time.gc | 1.235095238095238 ± 0.008809601029262603 | 1.297047619047619 ± 0.016255764719671457 | 0.061952 | 5.02% |
-| time.gcFraction | 0.3556172479196542 ± 0.002634608218747617 | 0.36726246541562935 ± 0.0030404671592494255 | 0.011645 | 3.27% |
-| values.bytes | 251794584 ± 0.0 | 254430240 ± 0.0 | 2635656.000000 | 1.05% |
-| values.number | 10491441 ± 0.0 | 10601260 ± 0.0 | 109819.000000 | 1.05% |
-
-If you got any ideas how to further improve the performance, i'm more than thankfull
-
-## Cross compatibility
-
-  **Expand**
-Test setup:
-I modified the lib/tests/modules/default.nix
-
-We also need to disable all the `valueMeta` tests, they are not expected to work if either the `type` or the `evalModules` doesn't support it.
-```
-{
-  lib ? import ../..,
-  modules ? [ ],
-}:
-let
-  thisLib = lib;
-  pkgs = import <nixpkgs> {};
-  prevNixpkgs = pkgs.fetchgit {
-    url = "https://github.com/nixos/nixpkgs.git";
-    rev = "98ce1f5ab866f073a94bfa7b0408f83c926a6202";
-    hash = "sha256-XbisKB5blkuFbL5EQMVNwRmhQzIZLcXfPtw2zP4dFcM=";
-  };
-  prevLib = (import prevNixpkgs { }).lib;
-in
-{
-  inherit
-    (prevLib.evalModules {
-      inherit modules;
-      specialArgs.modulesPath = ./.;
-      # specialArgs has the highest prio
-      # I use that to override the version of 'lib' that the test modules use
-      # Example: { lib , ... }: { ... some test }
-      specialArgs.lib = thisLib;
-    })
-    config
-    options
-    ;
-}
-```
-We can switch around `prevLib.evalModules` and `sepcialArgs.lib = thisLib`
-This should work for all test modules that get their `lib.types` from the modules arguments like `{ lib, ... }: { ... test ... }`
-
-This allows me to run our test suite with mismatching versions.
-
-Forward compatibility results:
-```
-(old) evalModules;
-(new) types;
-```
-```console
-$> ./modules.sh 
-====== module tests ======
-343 Pass
-0 Fail
-```
-Backward compatibility results:
-```
-(new) evalModules;
-(old) types;
-```
-```console
-$> ./modules.sh 
-====== module tests ======
-343 Pass
-0 Fail
-```
-## Open questions:
-
-- How to implement `addCheck` ? It somehow needs to inject the checking behavior into merge...
-
+types.attrsOf returns an attribute set of the nestedType.
+It makes each valueMeta available under the corresponding attribute name.
 ---
+ lib/modules.nix |  14 +++++-
+ lib/types.nix   | 129 +++++++++++++++++++++++++++++++-----------------
+ 2 files changed, 98 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391544
-base-commit: dc7a968f7d28877821c5670fda3e3311259fa588
+diff --git a/lib/modules.nix b/lib/modules.nix
+index cc3148b0eea7..8394cd0b77a8 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -1121,6 +1121,7 @@ let
+       files = map (def: def.file) res.defsFinal;
+       definitionsWithLocations = res.defsFinal;
+       inherit (res) isDefined;
++      inherit (res.checkedAndMerged) valueMeta;
+       # This allows options to be correctly displayed using `${options.path.to.it}`
+       __toString = _: showOption loc;
+     };
+@@ -1164,7 +1165,9 @@ let
+     # Type-check the remaining definitions, and merge them. Or throw if no definitions.
+     mergedValue =
+       if isDefined then
+-        if all (def: type.check def.value) defsFinal then
++        if type.checkAndMerge or null != null then
++          checkedAndMerged.value
++        else if all (def: type.check def.value) defsFinal then
+           type.merge loc defsFinal
+         else
+           let
+@@ -1177,6 +1180,15 @@ let
+         throw
+           "The option `${showOption loc}' was accessed but has no value defined. Try setting the option.";
+ 
++    checkedAndMerged =
++      if type.checkAndMerge or null != null then
++        type.checkAndMerge loc defsFinal
++      else
++        {
++          value = mergedValue;
++          valueMeta = { };
++        };
++
+     isDefined = defsFinal != [ ];
+ 
+     optionalValue = if isDefined then { value = mergedValue; } else { };
+diff --git a/lib/types.nix b/lib/types.nix
+index dcb536c4723b..9ef1712ef1d1 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -48,6 +48,7 @@ let
+     mergeOneOption
+     mergeUniqueOption
+     showFiles
++    showDefs
+     showOption
+     ;
+   inherit (lib.strings)
+@@ -204,6 +205,10 @@ let
+         # definition values and locations (e.g. [ { file = "/foo.nix";
+         # value = 1; } { file = "/bar.nix"; value = 2 } ]).
+         merge ? mergeDefaultOption,
++        #
++        # This field does not have a default implementation, so that users' changes
++        # to `check` and `merge` are propagated.
++        checkAndMerge ? null,
+         # Whether this type has a value representing nothingness. If it does,
+         # this should be a value of the form { value = <the nothing value>; }
+         # If it doesn't, this should be {}
+@@ -252,6 +257,7 @@ let
+           deprecationMessage
+           nestedTypes
+           descriptionClass
++          checkAndMerge
+           ;
+         functor =
+           if functor ? wrappedDeprecationMessage then
+@@ -705,10 +711,11 @@ let
+           }";
+           descriptionClass = "composite";
+           check = isList;
+-          merge =
++          merge = loc: defs: (checkAndMerge loc defs).value;
++          checkAndMerge =
+             loc: defs:
+-            map (x: x.value) (
+-              filter (x: x ? value) (
++            let
++              evals = filter (x: x.optionalValue ? value) (
+                 concatLists (
+                   imap1 (
+                     n: def:
+@@ -719,12 +726,16 @@ let
+                           inherit (def) file;
+                           value = def';
+                         }
+-                      ]).optionalValue
++                      ])
+                     ) def.value
+                   ) defs
+                 )
+-              )
+-            );
++              );
++            in
++            {
++              value = map (x: x.optionalValue.value or x.mergedValue) evals;
++              valueMeta.list = map (v: v.checkedAndMerged.valueMeta) evals;
++            };
+           emptyValue = {
+             value = [ ];
+           };
+@@ -740,14 +751,16 @@ let
+       nonEmptyListOf =
+         elemType:
+         let
+-          list = addCheck (types.listOf elemType) (l: l != [ ]);
++          list = types.listOf elemType;
+         in
+-        list
+-        // {
+-          description = "non-empty ${optionDescriptionPhrase (class: class == "noun") list}";
+-          emptyValue = { }; # no .value attr, meaning unset
+-          substSubModules = m: nonEmptyListOf (elemType.substSubModules m);
+-        };
++        addCheck (
++          list
++          // {
++            description = "non-empty ${optionDescriptionPhrase (class: class == "noun") list}";
++            emptyValue = { }; # no .value attr, meaning unset
++            substSubModules = m: nonEmptyListOf (elemType.substSubModules m);
++          }
++        ) (l: l != [ ]);
+ 
+       attrsOf = elemType: attrsWith { inherit elemType; };
+ 
+@@ -801,42 +814,38 @@ let
+           lazy ? false,
+           placeholder ? "name",
+         }:
+-        mkOptionType {
++        mkOptionType rec {
+           name = if lazy then "lazyAttrsOf" else "attrsOf";
+           description =
+             (if lazy then "lazy attribute set" else "attribute set")
+             + " of ${optionDescriptionPhrase (class: class == "noun" || class == "composite") elemType}";
+           descriptionClass = "composite";
+           check = isAttrs;
+-          merge =
+-            if lazy then
+-              (
+-                # Lazy merge Function
+-                loc: defs:
+-                zipAttrsWith
+-                  (
+-                    name: defs:
+-                    let
+-                      merged = mergeDefinitions (loc ++ [ name ]) elemType defs;
+-                      # mergedValue will trigger an appropriate error when accessed
+-                    in
+-                    merged.optionalValue.value or elemType.emptyValue.value or merged.mergedValue
+-                  )
+-                  # Push down position info.
+-                  (pushPositions defs)
+-              )
+-            else
+-              (
+-                # Non-lazy merge Function
+-                loc: defs:
+-                mapAttrs (n: v: v.value) (
+-                  filterAttrs (n: v: v ? value) (
+-                    zipAttrsWith (name: defs: (mergeDefinitions (loc ++ [ name ]) elemType (defs)).optionalValue)
+-                      # Push down position info.
+-                      (pushPositions defs)
+-                  )
+-                )
+-              );
++          merge = loc: defs: (checkAndMerge loc defs).value;
++          checkAndMerge =
++            loc: defs:
++            let
++              evals =
++                if lazy then
++                  zipAttrsWith (name: defs: mergeDefinitions (loc ++ [ name ]) elemType defs) (pushPositions defs)
++                else
++                  # Filtering makes the merge function more strict
++                  # Meaning it is less lazy
++                  filterAttrs (n: v: v.optionalValue ? value) (
++                    zipAttrsWith (name: defs: mergeDefinitions (loc ++ [ name ]) elemType defs) (pushPositions defs)
++                  );
++            in
++            {
++              value = mapAttrs (
++                n: v:
++                if lazy then
++                  v.optionalValue.value or elemType.emptyValue.value or v.mergedValue
++                else
++                  v.optionalValue.value
++              ) evals;
++              valueMeta.attrs = mapAttrs (n: v: v.checkedAndMerged.valueMeta) evals;
++            };
++
+           emptyValue = {
+             value = { };
+           };
+@@ -1236,6 +1245,18 @@ let
+               modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
+               prefix = loc;
+             }).config;
++          checkAndMerge =
++            loc: defs:
++            let
++              configuration = base.extendModules {
++                modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
++                prefix = loc;
++              };
++            in
++            {
++              value = configuration.config;
++              valueMeta = configuration;
++            };
+           emptyValue = {
+             value = { };
+           };
+@@ -1451,6 +1472,7 @@ let
+           nestedTypes.coercedType = coercedType;
+           nestedTypes.finalType = finalType;
+         };
++
+       /**
+         Augment the given type with an additional type check function.
+ 
+@@ -1459,7 +1481,26 @@ let
+         Fixing is not trivial, we appreciate any help!
+         :::
+       */
+-      addCheck = elemType: check: elemType // { check = x: elemType.check x && check x; };
++      addCheck =
++        elemType: check:
++        elemType
++        // {
++          check = x: elemType.check x && check x;
++        }
++        // (lib.optionalAttrs (elemType.checkAndMerge != null) {
++          checkAndMerge =
++            loc: defs:
++            let
++              v = (elemType.checkAndMerge loc defs);
++            in
++            if all (def: elemType.check def.value && check def.value) defs then
++              v
++            else
++              let
++                allInvalid = filter (def: !elemType.check def.value || !check def.value) defs;
++              in
++              throw "A definition for option `${showOption loc}' is not of type `${elemType.description}'. Definition values:${showDefs allInvalid}";
++        });
+ 
+     };
+ 

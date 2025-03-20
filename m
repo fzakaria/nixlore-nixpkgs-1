@@ -1,166 +1,101 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.orbax-checkpoint: 0.11.9 -> 0.11.10
-Date: Thu, 20 Mar 2025 18:57:41 +0000
-Message-ID: <391605.c2741398589@nixpkgs.nixlore.dev>
-In-Reply-To: <391605@nixpkgs.nixlore.dev>
-References: <391605@nixpkgs.nixlore.dev>
+Subject: go: tls handshake timeout in 1.24.1
+Date: Thu, 20 Mar 2025 19:01:29 +0000
+Message-ID: <391635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391605#issuecomment-2741398589
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391635
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 391605`
+### Describe the bug
 
----
-### `x86_64-linux`
+Got tls handshake timeouts with latest go version (1.24.1), while 1.23.7 works fine.
 
-  :fast_forward: 6 packages marked as broken and skipped:
+### Steps to reproduce
 
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.treex
-- python312Packages.treex.dist
+1.24.1:
+```
+ ~ # rm -rf /tmp/athens073634548; mkdir -p /tmp/athens073634548 ; GOPATH=/tmp/athens073634548 GOCACHE=/tmp/athens073634548/cache GO111MODULE=on GODEBUG=netdns=cgo,httptrace=1,tlshandshake=1,http2client=1 GOFLAGS=-v GOPROXY=https://proxy.golang.org,direct /nix/store/cfjhl0kn7xc65466pha9fkrvigw3g72n-go-1.24.1/bin/go mod download -json golang.org/x/tools@v0.25.0
+{
+	"Path": "golang.org/x/tools",
+	"Version": "v0.25.0",
+	"Error": "golang.org/x/tools@v0.25.0: Get \"https://proxy.golang.org/golang.org/x/tools/@v/v0.25.0.info\": net/http: TLS handshake timeout"
+}
+```
 
-  :white_check_mark: 42 packages built:
+1.23.7:
+```
+ ~ # rm -rf /tmp/athens073634548; mkdir -p /tmp/athens073634548 ; GOPATH=/tmp/athens073634548 GOCACHE=/tmp/athens073634548/cache GO111MODULE=on GODEBUG=netdns=cgo,httptrace=1,tlshandshake=1,http2client=1 GOFLAGS=-v GOPROXY=https://proxy.golang.org,direct /nix/store/valwknmr0qzxq70h4ijm9w1jvgc3grsp-go-1.23.7/bin/go mod download -json golang.org/x/tools@v0.25.0
+{
+	"Path": "golang.org/x/tools",
+	"Version": "v0.25.0",
+	"Info": "/tmp/athens073634548/pkg/mod/cache/download/golang.org/x/tools/@v/v0.25.0.info",
+	"GoMod": "/tmp/athens073634548/pkg/mod/cache/download/golang.org/x/tools/@v/v0.25.0.mod",
+	"Zip": "/tmp/athens073634548/pkg/mod/cache/download/golang.org/x/tools/@v/v0.25.0.zip",
+	"Dir": "/tmp/athens073634548/pkg/mod/golang.org/x/tools@v0.25.0",
+	"Sum": "h1:oFU9pkj/iJgs+0DT+VMHrx+oBKs/LJMV+Uvg78sl+fE=",
+	"GoModSum": "h1:/vtpO8WL1N9cQC3FN5zPqb//fRXskFHbLKk4OW1Q7rg=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://go.googlesource.com/tools",
+		"Hash": "7398f36f576504906456476c2f6251b76feb664e",
+		"Ref": "refs/tags/v0.25.0"
+	}
+}
+```
 
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
+### Expected behaviour
 
----
-### `aarch64-linux`
+No tls handhake timeouts, I expecting `go mod download` to finish successfully just like it does in 1.23.7
 
-  :fast_forward: 6 packages marked as broken and skipped:
+### Screenshots
 
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.treex
-- python312Packages.treex.dist
+_No response_
 
-  :white_check_mark: 42 packages built:
+### Relevant log output
 
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+root@alexandria ~# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.71, NixOS, 25.05 (Warbler), 25.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/wsvzs7f84jryvwrkdsq8ww0vqd4mf12d-nixpkgs`
+
+### Notify maintainers
+
+
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-
-  :white_check_mark: 20 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/391635

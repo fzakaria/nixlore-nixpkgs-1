@@ -1,49 +1,15 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] gotosocial: 0.18.1 -> 0.18.2
-Date: Thu, 20 Mar 2025 09:01:37 +0000
-Message-ID: <391516.patch.57e601b1ac16@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Merge: [Backport release-24.11] epson-escpr2: 1.2.26 -> 1.2.27 (#389043)
+Date: Thu, 20 Mar 2025 09:01:38 +0000
+Message-ID: <391516.patch.95600680c021@nixpkgs.nixlore.dev>
 In-Reply-To: <391516@nixpkgs.nixlore.dev>
 References: <391516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/57e601b1ac16345fefa7463bec8a3f8db4c7bb4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391516/commits/95600680c021743fd87b3e2fe13be7c290e1cac4
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/superseriousbusiness/gotosocial/releases/tag/v0.18.2
-Full changelog: https://github.com/superseriousbusiness/gotosocial/compare/v0.18.1...v0.18.2
-
-(cherry picked from commit 299d1adbf34888d01609e0ae68fdbce0e4d1b784)
----
- pkgs/by-name/go/gotosocial/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index 07651a11c0cf..37d103925059 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -9,11 +9,11 @@ let
-   owner = "superseriousbusiness";
-   repo = "gotosocial";
- 
--  version = "0.18.1";
-+  version = "0.18.2";
- 
-   web-assets = fetchurl {
-     url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
--    hash = "sha256-5MSABLPyTbFMTno9vUDvLT9h7oQM6eNUuwD+dsHiCLo=";
-+    hash = "sha256-36UwUhf3FZ+/DMI0L/g88prbEwyj2ApoRdMK8f57KCU=";
-   };
- in
- buildGoModule rec {
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     inherit owner repo;
-     tag = "v${version}";
--    hash = "sha256-4jV1G1HwpIST2Y27RAhJB3CoJevwuhxdzi615hj0Qv0=";
-+    hash = "sha256-GHUHtTE8KQtm+sWr5K+WmOr3KY7gA9hDINIBTioXNlw=";
-   };
- 
-   vendorHash = null;
+[nixlore: commit 95600680c021743fd87b3e2fe13be7c290e1cac4 is a merge and has no patch of its own.]

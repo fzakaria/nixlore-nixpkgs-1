@@ -1,59 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.click-option-group: refactor
-Date: Thu, 20 Mar 2025 07:34:14 +0000
-Message-ID: <391497.patch.06be33fa3855@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] checkov: 3.2.382 -> 3.2.390
+Date: Thu, 20 Mar 2025 07:34:15 +0000
+Message-ID: <391497.patch.473203c49006@nixpkgs.nixlore.dev>
 In-Reply-To: <391497@nixpkgs.nixlore.dev>
 References: <391497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391497/commits/06be33fa385574743f77e9571791ac8ebbc99d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391497/commits/473203c49006186885be675e841d0b925c9ceefa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../click-option-group/default.nix               | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.382...3.2.390
 
-diff --git a/pkgs/development/python-modules/click-option-group/default.nix b/pkgs/development/python-modules/click-option-group/default.nix
-index eb4a8563c040..93d719888186 100644
---- a/pkgs/development/python-modules/click-option-group/default.nix
-+++ b/pkgs/development/python-modules/click-option-group/default.nix
-@@ -1,26 +1,30 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonOlder,
--  fetchFromGitHub,
-   click,
-+  fetchFromGitHub,
-   pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
- }:
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.390
+---
+ pkgs/by-name/ch/checkov/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ch/checkov/package.nix b/pkgs/by-name/ch/checkov/package.nix
+index 072f6f6d1493..981ca21ecb6d 100644
+--- a/pkgs/by-name/ch/checkov/package.nix
++++ b/pkgs/by-name/ch/checkov/package.nix
+@@ -25,14 +25,14 @@ with py.pkgs;
  
- buildPythonPackage rec {
-   pname = "click-option-group";
-   version = "0.5.6";
--  format = "setuptools";
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.2.382";
++  version = "3.2.390";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "click-contrib";
--    repo = pname;
-+    repo = "click-option-group";
-     tag = "v${version}";
-     hash = "sha256-uR5rIZPPT6pRk/jJEy2rZciOXrHWVWN6BfGroQ3znas=";
+     owner = "bridgecrewio";
+     repo = "checkov";
+     tag = version;
+-    hash = "sha256-OsLKLRjMJuDe/NH1Ttip4FjBAWo7n9GaM5CoGFvVJhI=";
++    hash = "sha256-sti0ufgNCsEDef4BcINJ58l25BT4xpGcpU/gGUbe5yw=";
    };
  
--  propagatedBuildInputs = [ click ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ click ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+   pythonRelaxDeps = [

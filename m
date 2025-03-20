@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.opensnitch-ebpf: remove linux.dev references
-Date: Thu, 20 Mar 2025 05:21:20 +0000
-Message-ID: <391352.c2739192063@nixpkgs.nixlore.dev>
-In-Reply-To: <391352@nixpkgs.nixlore.dev>
-References: <391352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-bin-unwrapped: 128.8.0esr -> 128.8.1esr
+Date: Thu, 20 Mar 2025 05:23:28 +0000
+Message-ID: <391363.r2701242355@nixpkgs.nixlore.dev>
+In-Reply-To: <391363@nixpkgs.nixlore.dev>
+References: <391363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391352#issuecomment-2739192063
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391363#pullrequestreview-2701242355
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well do you know why the reference is there in the first place?
+Approved.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>

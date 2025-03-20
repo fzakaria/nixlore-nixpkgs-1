@@ -1,89 +1,71 @@
-From: "arthsmn" <arthsmn@proton.me>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] extension-manager: remove
-Date: Thu, 20 Mar 2025 15:24:52 +0000
-Message-ID: <391588.patch.1900432a22ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] erofs-utils: enable parallel building and add deflate support
+Date: Thu, 20 Mar 2025 15:24:53 +0000
+Message-ID: <391588.patch.9b4df7259439@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/1900432a22ff17e1849e559721f7beed8beb3165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/9b4df72594399d96f5c268a7acf1324dd746c3f6
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also add some other improvements, like adding xxHash and enabling
+strictDepst
 ---
- pkgs/by-name/ex/extension-manager/package.nix | 64 -------------------
- 1 file changed, 64 deletions(-)
- delete mode 100644 pkgs/by-name/ex/extension-manager/package.nix
+ pkgs/by-name/er/erofs-utils/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ex/extension-manager/package.nix b/pkgs/by-name/ex/extension-manager/package.nix
-deleted file mode 100644
-index 405dbd32d725..000000000000
---- a/pkgs/by-name/ex/extension-manager/package.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  appstream,
--  blueprint-compiler,
--  desktop-file-utils,
--  meson,
--  ninja,
--  pkg-config,
--  wrapGAppsHook4,
--  gettext,
--  gtk4,
--  json-glib,
--  libadwaita,
--  libbacktrace,
--  libsoup_3,
--  libxml2,
--  nix-update-script,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "extension-manager";
--  version = "0.6.1";
--
--  src = fetchFromGitHub {
--    owner = "mjakeman";
--    repo = "extension-manager";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-0AK7wU04gQCS/3FvoAwAEmaP/jC23EduOSRncLjt4l8=";
--  };
--
--  nativeBuildInputs = [
--    appstream
--    blueprint-compiler
--    desktop-file-utils
--    meson
--    ninja
--    pkg-config
--    wrapGAppsHook4
--  ];
--
--  buildInputs = [
--    gettext
--    gtk4
--    json-glib
--    libadwaita
--    libbacktrace
--    libsoup_3
--    libxml2
--  ];
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "Utility for browsing and installing GNOME Shell Extensions";
--    homepage = "https://github.com/mjakeman/extension-manager";
--    changelog = "https://github.com/mjakeman/extension-manager/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ arthsmn ];
--    mainProgram = "extension-manager";
--    platforms = lib.platforms.linux;
--  };
--})
+diff --git a/pkgs/by-name/er/erofs-utils/package.nix b/pkgs/by-name/er/erofs-utils/package.nix
+index 32d0ba0f81fe..b4897125f0b1 100644
+--- a/pkgs/by-name/er/erofs-utils/package.nix
++++ b/pkgs/by-name/er/erofs-utils/package.nix
+@@ -6,10 +6,12 @@
+   pkg-config,
+   fuse,
+   util-linux,
++  xxHash,
+   lz4,
+   xz,
+   zlib,
+   zstd,
++  libdeflate,
+   libselinux,
+   fuseSupport ? stdenv.hostPlatform.isLinux,
+   selinuxSupport ? false,
+@@ -23,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
+ 
++  enableParallelBuilding = true;
++  strictDeps = true;
++
+   src = fetchurl {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-${finalAttrs.version}.tar.gz";
+     hash = "sha256-zYYRJw6chv4GL2RxA8pq2p7XEORDD91ZYNUUd3kZIA0=";
+@@ -35,16 +40,22 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs =
+     [
+       util-linux
++      xxHash
+       lz4
+       zlib
+       xz
+       zstd
++      libdeflate
+     ]
+     ++ lib.optionals fuseSupport [ fuse ]
+     ++ lib.optionals selinuxSupport [ libselinux ];
+ 
+   configureFlags =
+-    [ "MAX_BLOCK_SIZE=4096" ]
++    [
++      "MAX_BLOCK_SIZE=4096"
++      "--enable-multithreading"
++      "--with-libdeflate"
++    ]
+     ++ lib.optional fuseSupport "--enable-fuse"
+     ++ lib.optional selinuxSupport "--with-selinux";
+ 

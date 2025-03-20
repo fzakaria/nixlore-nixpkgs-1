@@ -1,23 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix some more `sourceRoot`s
-Date: Thu, 20 Mar 2025 12:01:16 +0000
-Message-ID: <391287.rc2005472629@nixpkgs.nixlore.dev>
-In-Reply-To: <391287.rc2005132720@nixpkgs.nixlore.dev>
-References: <391287@nixpkgs.nixlore.dev> <391287.rc2005132720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11] Backport paretosecurity into 24.11
+Date: Thu, 20 Mar 2025 12:01:22 +0000
+Message-ID: <391238.merged.1742472082@nixpkgs.nixlore.dev>
+In-Reply-To: <391238@nixpkgs.nixlore.dev>
+References: <391238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391287#discussion_r2005472629
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391238
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix b/pkgs/os-specific/darwin/apple-source-releases/locale/package.nix
-> @@ -6,7 +6,7 @@
->    stdenvNoCC,
->  }:
->  
-> -stdenvNoCC.mkDerivation {
-> +stdenvNoCC.mkDerivation rec {
-
-Done.
+Merged into release-24.11 as 3d756167a445f0e60a4a1c67b6d6078d116f6ee9.

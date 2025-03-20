@@ -1,15 +1,20 @@
-From: "tmm1" <tmm1@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_code-cursor_0.45.11_=E2=86=92_0.46.8?=
-Date: Thu, 20 Mar 2025 01:18:05 +0000
-Message-ID: <386176.c2738761008@nixpkgs.nixlore.dev>
-In-Reply-To: <386176@nixpkgs.nixlore.dev>
-References: <386176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassette: 0.2.0 -> 0.2.1
+Date: Thu, 20 Mar 2025 03:15:10 +0000
+Message-ID: <386362.c2739023659@nixpkgs.nixlore.dev>
+In-Reply-To: <386362@nixpkgs.nixlore.dev>
+References: <386362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386176#issuecomment-2738761008
-X-GitHub-Login: tmm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386362#issuecomment-2739023659
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added version number to the payload. Is that sufficient?
+Hash mismatch on ofborg:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/nlqabs6w67xr604mw77il2xbil2r06k2-source.drv':
+         specified: sha256-/IsR8clCrD/TDZrS1NmxBtlLBpg2pYpIy/Y4LT9kDcs=
+            got:    sha256-DXCOrCntOgUPYMVRqC4jDNTFgUjShCBoYQgLtSnuz6U=
+```

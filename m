@@ -1,65 +1,74 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] cosmic-workspaces-epoch: refactor
-Date: Thu, 20 Mar 2025 15:26:01 +0000
-Message-ID: <391588.patch.a7a13408d46f@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] cosmic-workspaces-epoch: use libcosmicAppHook
+Date: Thu, 20 Mar 2025 15:26:02 +0000
+Message-ID: <391588.patch.4f980464da80@nixpkgs.nixlore.dev>
 In-Reply-To: <391588@nixpkgs.nixlore.dev>
 References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/a7a13408d46f6f986565d8cccd99bfbd8f9bc6aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588/commits/4f980464da80bb662809c872e2d2d2a2295f816c
 X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../co/cosmic-workspaces-epoch/package.nix        | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../co/cosmic-workspaces-epoch/package.nix    | 22 +++++--------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-index d750cff7e77f..0dbfd77be359 100644
+index 0dbfd77be359..5050781bcad2 100644
 --- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
 +++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-@@ -11,14 +11,14 @@
-   wayland,
+@@ -2,13 +2,11 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  libcosmicAppHook,
+   pkg-config,
+-  libxkbcommon,
+   libinput,
+-  libglvnd,
+   libgbm,
+   udev,
+-  wayland,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-workspaces-epoch";
-   version = "1.0.0-alpha.5.1";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -27,15 +25,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-workspaces-epoch";
--    rev = "epoch-${version}";
-+    tag = "epoch-${finalAttrs.version}";
-     hash = "sha256-lAK7DZWwNMr30u6Uopew9O/6FIG6e2SgcdA+cD/K5Ok=";
-   };
- 
-@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage rec {
    separateDebugInfo = true;
  
-   nativeBuildInputs = [ pkg-config ];
-+
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    libcosmicAppHook
++  ];
+ 
    buildInputs = [
-     libxkbcommon
+-    libxkbcommon
      libinput
-@@ -53,12 +54,12 @@ rustPlatform.buildRustPackage rec {
-     "-Wl,--pop-state"
+-    libglvnd
+     libgbm
+     udev
+-    wayland
    ];
  
--  meta = with lib; {
-+  meta = {
+   postInstall = ''
+@@ -44,16 +42,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     cp data/*.svg $out/share/icons/hicolor/scalable/apps/
+   '';
+ 
+-  # Force linking to libEGL, which is always dlopen()ed, and to
+-  # libwayland-client, which is always dlopen()ed except by the
+-  # obscure winit backend.
+-  RUSTFLAGS = map (a: "-C link-arg=${a}") [
+-    "-Wl,--push-state,--no-as-needed"
+-    "-lEGL"
+-    "-lwayland-client"
+-    "-Wl,--pop-state"
+-  ];
+-
+   meta = {
      homepage = "https://github.com/pop-os/cosmic-workspaces-epoch";
      description = "Workspaces Epoch for the COSMIC Desktop Environment";
-     mainProgram = "cosmic-workspaces";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ nyabinary ];
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ nyabinary ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})

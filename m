@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Thu, 20 Mar 2025 18:25:08 +0000
-Message-ID: <388735.r2703683445@nixpkgs.nixlore.dev>
-In-Reply-To: <388735@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
+Date: Thu, 20 Mar 2025 18:36:25 +0000
+Message-ID: <388953.c2741345898@nixpkgs.nixlore.dev>
+In-Reply-To: <388953@nixpkgs.nixlore.dev>
+References: <388953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#pullrequestreview-2703683445
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#issuecomment-2741345898
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@SuperSandro2000 please re-review this

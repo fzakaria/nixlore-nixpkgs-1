@@ -1,23 +1,47 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] restate: 1.1.6 -> 1.2.1
-Date: Thu, 20 Mar 2025 10:34:02 +0000
-Message-ID: <382395.rc2005283199@nixpkgs.nixlore.dev>
-In-Reply-To: <382395.rc1997208729@nixpkgs.nixlore.dev>
-References: <382395@nixpkgs.nixlore.dev> <382395.rc1997208729@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 12:19:24 +0000
+Message-ID: <382395.c2740273940@nixpkgs.nixlore.dev>
+In-Reply-To: <382395@nixpkgs.nixlore.dev>
+References: <382395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382395#discussion_r2005283199
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382395#issuecomment-2740273940
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
-> @@ -94,6 +93,12 @@ rustPlatform.buildRustPackage rec {
->    versionCheckProgramArg = [ "--version" ];
->    doInstallCheck = true;
->  
-> +  # Disable flaky tests, see: https://github.com/NixOS/nixpkgs/pull/382395#issuecomment-2726541403
-> +  checkFlags = [
+## `nixpkgs-review` result
 
-Hope it works this time.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382395`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- restate
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- restate
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- restate
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- restate

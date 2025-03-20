@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lgogdownloader: 3.16 -> 3.17
-Date: Thu, 20 Mar 2025 00:55:35 +0000
-Message-ID: <391422.patch.1370e4d8d123@nixpkgs.nixlore.dev>
-In-Reply-To: <391422@nixpkgs.nixlore.dev>
-References: <391422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: package `nix-eval-jobs`
+Date: Thu, 20 Mar 2025 01:01:12 +0000
+Message-ID: <391402.rc2004582827@nixpkgs.nixlore.dev>
+In-Reply-To: <391402.rc2004477565@nixpkgs.nixlore.dev>
+References: <391402@nixpkgs.nixlore.dev> <391402.rc2004477565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391422/commits/1370e4d8d123bbfdc9e8a07f68818070303dedf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391402#discussion_r2004582827
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lg/lgogdownloader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17497,13 +17497,16 @@ with pkgs;
+> [...]
+> +  lixPackages = recurseIntoAttrs (callPackage ../tools/package-management/lix {
+>      storeDir = config.nix.storeDir or "/nix/store";
+>      stateDir = config.nix.stateDir or "/nix/var";
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    });
+>  
+> -  lix = lixVersions.stable;
+> +  # Alias for compatibility, can be removed in 25.05.
 
-diff --git a/pkgs/by-name/lg/lgogdownloader/package.nix b/pkgs/by-name/lg/lgogdownloader/package.nix
-index 2dfee512b8a8..4136ae04bcd7 100644
---- a/pkgs/by-name/lg/lgogdownloader/package.nix
-+++ b/pkgs/by-name/lg/lgogdownloader/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lgogdownloader";
--  version = "3.16";
-+  version = "3.17";
- 
-   src = fetchFromGitHub {
-     owner = "Sude-";
-     repo = "lgogdownloader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-coPUPercfpB8LilBn5Uww9rEM+X9QAgzDECtQ1Ui/hg=";
-+    hash = "sha256-rERcwPVuioZT4lqw4SUaM0TQIks6ggA5x8fuI+1GAsk=";
-   };
- 
-   nativeBuildInputs = [
+hmm yeah, I could either remove it wholesale or do like ... idk, map it i guess?

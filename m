@@ -1,41 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] showtime: 47.0 -> 48.0
-Date: Thu, 20 Mar 2025 02:22:34 +0000
-Message-ID: <391449.patch.91154a95646c@nixpkgs.nixlore.dev>
-In-Reply-To: <391449@nixpkgs.nixlore.dev>
-References: <391449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] fastlane: 2.220.0 -> 2.227.0
+Date: Thu, 20 Mar 2025 02:22:56 +0000
+Message-ID: <391450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391449/commits/91154a95646c550ed3c87b8e21ba2ef28b39d872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391450
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9860873d3497f39587b4b99c7d9a4b1ea7cc9064)
----
- pkgs/by-name/sh/showtime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #390795.
 
-diff --git a/pkgs/by-name/sh/showtime/package.nix b/pkgs/by-name/sh/showtime/package.nix
-index 64613e6b3ac0..8e800045389c 100644
---- a/pkgs/by-name/sh/showtime/package.nix
-+++ b/pkgs/by-name/sh/showtime/package.nix
-@@ -19,7 +19,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "showtime";
--  version = "47.0";
-+  version = "48.0";
-   pyproject = false;
- 
-   src = fetchFromGitLab {
-@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "Incubator";
-     repo = "showtime";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Bnz+LFyvwSjkrbePmoVZZqy2pNLqiyJTsZsSuUyDy+E=";
-+    hash = "sha256-w6ERJNBw+YgPHfm24KKYFS6T4EKEguHOeron0ofLxIg=";
-   };
- 
-   strictDeps = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391450
+base-commit: c84318386ea4b8e158b1fdafc3336de880c2e99f

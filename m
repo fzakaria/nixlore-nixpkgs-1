@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "DynamicGoose" <DynamicGoose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editline: recognize `Alt-Left`/`Alt-Right` on more platforms
-Date: Thu, 20 Mar 2025 19:58:33 +0000
-Message-ID: <391426.merged.1742500713@nixpkgs.nixlore.dev>
-In-Reply-To: <391426@nixpkgs.nixlore.dev>
-References: <391426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cascadia-code: add useVariableFont option
+Date: Thu, 20 Mar 2025 19:59:30 +0000
+Message-ID: <391207.c2741529835@nixpkgs.nixlore.dev>
+In-Reply-To: <391207@nixpkgs.nixlore.dev>
+References: <391207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391426
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391207#issuecomment-2741529835
+X-GitHub-Login: DynamicGoose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e83345870e4c1c38b5ade36fe4c89a154f8da403.
+Anyway. Fixed that.

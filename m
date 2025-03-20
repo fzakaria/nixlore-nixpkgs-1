@@ -1,19 +1,26 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "sdedovic" <sdedovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.image: 2.14.0 -> 2.16.0
-Date: Thu, 20 Mar 2025 06:17:12 +0000
-Message-ID: <391461.r2701410112@nixpkgs.nixlore.dev>
-In-Reply-To: <391461@nixpkgs.nixlore.dev>
-References: <391461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsx: init at 4.19.3
+Date: Thu, 20 Mar 2025 06:20:29 +0000
+Message-ID: <391467.c2739332231@nixpkgs.nixlore.dev>
+In-Reply-To: <391467@nixpkgs.nixlore.dev>
+References: <391467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391461#pullrequestreview-2701410112
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391467#issuecomment-2739332231
+X-GitHub-Login: sdedovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-The same 3 unit tests (1x `imshowpari.m` and 2x `montage.m`) fail in both versions, so nothing obvious broke.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
+Command: `nixpkgs-review pr 391467`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tsx

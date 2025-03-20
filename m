@@ -1,107 +1,59 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lix: package `nix-eval-jobs`
-Date: Thu, 20 Mar 2025 23:10:16 +0000
-Message-ID: <391402.c2741858349@nixpkgs.nixlore.dev>
-In-Reply-To: <391402@nixpkgs.nixlore.dev>
-References: <391402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nodriver: 0.40 -> 0.41
+Date: Thu, 20 Mar 2025 23:12:51 +0000
+Message-ID: <391487.c2741861143@nixpkgs.nixlore.dev>
+In-Reply-To: <391487@nixpkgs.nixlore.dev>
+References: <391487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391402#issuecomment-2741858349
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391487#issuecomment-2741861143
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open question: What should the structure of the attribute set be?
+## `nixpkgs-review` result
 
-## Previous
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This is what it previously looked like:
+Command: `nixpkgs-review pr 391487`
 
-```
-lixPackages
-  lix_2_90
-    lix
-    nix-eval-jobs
-  lix_2_91
-    ...
-  latest
-  stable
-```
+---
+### `x86_64-linux`
 
-Pros:
-- All versions clearly listed in one attribute set
+  :white_check_mark: 4 packages built:
 
-Cons:
-- Kinda clumsy to access different versions, it's weird that `lixPackages.lix_2_90` isn't actually Lix and you need `lixPackages.lix_2_90.lix` for that
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist
 
-## LLVM-style
+---
+### `aarch64-linux`
 
-We could have it be like LLVM or the Linux kernel:
+  :white_check_mark: 4 packages built:
 
-```
-lixPackages_2_90
-  lix
-  nix-eval-jobs
-lixPackages_2_91
-  ...
-lixPackages_latest
-```
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist
 
-Pros:
-- All versions accessible at top-level
-- `lixPackages_2_90.lix` is a pretty clear name
+---
+### `x86_64-darwin`
 
-Cons:
-- No single place to access all the versions. The kernel has `linuxKernel.packages`, but there's not really a good corresponding name for Lix. LLVM doesn't export any such attribute; there's `llvmPackagesSet` but it's not exported.
+  :white_check_mark: 4 packages built:
 
-## Compromise-ish
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist
 
-This is the new structure I went with:
+---
+### `aarch64-darwin`
 
-```
-lixPackageSets
-  "2.90"
-    lix
-    nix-eval-jobs
-  "2.91"
-  stable
-  latest
-lixPackages_2_90
-  lix
-  nix-eval-jobs
-lixPackages_stable
-...
-```
+  :white_check_mark: 4 packages built:
 
-Pros:
-- All versions accessible at top level
-- All versions accessible in one place under `lixPackageSets`
-- `lixPackages_2_90.lix` is a good name
-
-Cons:
-- Versions under `lixPackageSets` have attr names that start with digits, so you need to quote them to access them: `lixPackageSets."2.90"`
-- Attr names under `lixPackageSets` don't match attr names under `pkgs`, so the aliases need to be maintained manually: `lixPackages_2_90 = lixPackageSets."2.90"`
-- This also makes the logic to set up the `lixVersions` alias a bit complex, although we'll only pay that cost for a few months
-
-## Compromise-ish 2
-
-Having top-level aliases is seen as clumsy and leading to bad code, particularly with LLVM and kernel package sets. Here's the new new structure:
-
-```
-lixPackageSets
-  lix_2_90
-    lix
-    nix-eval-jobs
-  lix_2_91
-  stable
-  latest
-```
-
-
-Pros:
-- All versions accessible in one place under `lixPackageSets`
-- No quoted attr names
-
-Cons:
-- `lixPackageSets.lix_2_90.lix` makes you type `lix` _three_ times, which sucks
+- python312Packages.nodriver
+- python312Packages.nodriver.dist
+- python313Packages.nodriver
+- python313Packages.nodriver.dist

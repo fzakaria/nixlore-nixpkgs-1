@@ -1,18 +1,20 @@
-From: "joshperry" <joshperry@users.noreply.github.com>
+From: "Joshua Perry" <josh@6bit.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjxl: propagate lcms2 dependency
-Date: Thu, 20 Mar 2025 21:44:06 +0000
-Message-ID: <391677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjxl: propagate lcms2 dependency
+Date: Thu, 20 Mar 2025 21:44:07 +0000
+Message-ID: <391677.patch.3386e675e701@nixpkgs.nixlore.dev>
+In-Reply-To: <391677@nixpkgs.nixlore.dev>
+References: <391677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391677/commits/3386e675e7018b897d77b48fe98e071ca18bea43
 X-GitHub-Login: joshperry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Getting an error configuring ladybird which uses libjxl but doesn't
+directly depend on lcms2.
 
-Getting an error configuring ladybird which uses libjxl but doesn't directly depend on lcms2.
 ```
 --   Found libjxl, version 0.11.1
 Package 'lcms2', required by 'libjxl_cms', not found
@@ -20,36 +22,27 @@ Package lcms2 was not found in the pkg-config search path.
 Perhaps you should add the directory containing `lcms2.pc'
 to the PKG_CONFIG_PATH environment variable
 ```
-Tried running nixpkgs-review but it wanted to use 300GB of disk, though I am new at this so guidance appreciated.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libjxl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391677
-base-commit: 2a725d40de138714db4872dc7405d86457aa17ad
+diff --git a/pkgs/by-name/li/libjxl/package.nix b/pkgs/by-name/li/libjxl/package.nix
+index e9860f5867f2..6c1c692d06eb 100644
+--- a/pkgs/by-name/li/libjxl/package.nix
++++ b/pkgs/by-name/li/libjxl/package.nix
+@@ -79,7 +79,6 @@ stdenv.mkDerivation rec {
+   # conclusively in its README or otherwise; they can best be determined
+   # by checking the CMake output for "Could NOT find".
+   buildInputs = [
+-    lcms2
+     giflib
+     gperftools # provides `libtcmalloc`
+     gtest
+@@ -93,6 +92,7 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [
+     brotli
++    lcms2
+     libhwy
+   ];
+ 

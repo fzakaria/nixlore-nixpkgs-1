@@ -1,102 +1,137 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] lib/addCheck: add support for new merge
-Date: Thu, 20 Mar 2025 11:42:41 +0000
-Message-ID: <391544.patch.5d72133a228d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] lib/modules: optimize performance by inlining bindings
+Date: Thu, 20 Mar 2025 11:42:42 +0000
+Message-ID: <391544.patch.ebafc3eb747a@nixpkgs.nixlore.dev>
 In-Reply-To: <391544@nixpkgs.nixlore.dev>
 References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/5d72133a228d173e3048e8efa2bb6578c2cb2bd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/ebafc3eb747aa13967aac8b35590c3ebb7d889a7
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 49 +++++++++++++++++++++++++++++++------------------
- 1 file changed, 31 insertions(+), 18 deletions(-)
+ lib/modules.nix | 49 ++++++++++++++++++++++++++-----------------------
+ lib/types.nix   | 40 ++++++++++++++++++++++------------------
+ 2 files changed, 48 insertions(+), 41 deletions(-)
 
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 8b9a925d718a..d7125e60b8e5 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -1185,29 +1185,32 @@ let
+         throw
+           "The option `${showOption loc}' was accessed but has no value defined. Try setting the option.";
+ 
+-    ensureMergedValueEnvelope =
+-      v:
+-      if attrNames v == attrNames defaultCheckedAndMerged then
+-        v
+-      else
+-        throw "Invalid 'type.merge.v2' of type: '${type.name}' must return exactly the following attributes: ${builtins.toJSON (attrNames defaultCheckedAndMerged)} but got ${builtins.toJSON (attrNames v)}";
+-
+-    defaultCheckedAndMerged = {
+-      headError = null;
+-      value = mergedValue;
+-      valueMeta = { };
+-    };
+-
+-    checkedAndMerged = ensureMergedValueEnvelope (
+-      if type.merge ? v2 then
+-        type.merge.v2 {
+-          inherit loc;
+-          defs = defsFinal;
+-        }
+-      else
+-        defaultCheckedAndMerged
+-
+-    );
++    checkedAndMerged =
++      (
++        # This function (which is immediately applied) checks that type.merge
++        # returns the proper attrset.
++        # Once use of the merge.v2 feature has propagated, consider removing this
++        # for an estimated one thousandth performance improvement (NixOS by nr.thunks).
++        {
++          headError,
++          value,
++          valueMeta,
++        }@args:
++        args
++      )
++        (
++          if type.merge ? v2 then
++            type.merge.v2 {
++              inherit loc;
++              defs = defsFinal;
++            }
++          else
++            {
++              headError = null;
++              value = mergedValue;
++              valueMeta = { };
++            }
++        );
+ 
+     isDefined = defsFinal != [ ];
+ 
 diff --git a/lib/types.nix b/lib/types.nix
-index b550125a4f28..a6b3e6fb83fb 100644
+index a6b3e6fb83fb..40d0eb6c49f8 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -20,7 +20,6 @@ let
-     toList
-     ;
-   inherit (lib.lists)
--    all
-     concatLists
-     count
-     elemAt
-@@ -758,16 +757,14 @@ let
-       nonEmptyListOf =
-         elemType:
-         let
--          list = types.listOf elemType;
-+          list = addCheck (types.listOf elemType) (l: l != [ ]);
-         in
--        addCheck (
--          list
--          // {
--            description = "non-empty ${optionDescriptionPhrase (class: class == "noun") list}";
--            emptyValue = { }; # no .value attr, meaning unset
--            substSubModules = m: nonEmptyListOf (elemType.substSubModules m);
--          }
--        ) (l: l != [ ]);
-+        list
-+        // {
-+          description = "non-empty ${optionDescriptionPhrase (class: class == "noun") list}";
-+          emptyValue = { }; # no .value attr, meaning unset
-+          substSubModules = m: nonEmptyListOf (elemType.substSubModules m);
-+        };
- 
-       attrsOf = elemType: attrsWith { inherit elemType; };
- 
-@@ -1500,7 +1497,7 @@ let
-           } convertible to it";
-           check = x: (coercedType.check x && finalType.check (coerceFunc x)) || finalType.check x;
-           merge = {
--            __funtor =
-+            __functor =
-               self: loc: defs:
-               (self.v2 { inherit loc defs; }).value;
+@@ -1503,23 +1503,27 @@ let
              v2 =
-@@ -1558,15 +1555,31 @@ let
-       */
-       addCheck =
-         elemType: check:
--        let
--          final = elemType // {
-+        if elemType.merge ? v2 then
-+          elemType
-+          // {
-+            check = x: elemType.check x && check x;
-+            merge = {
-+              __functor =
-+                self: loc: defs:
-+                (self.v2 { inherit loc defs; }).value;
-+              v2 =
-+                { loc, defs }:
-+                let
-+                  orig = elemType.merge.v2 { inherit loc defs; };
-+                  headError' = if orig.headError != null then orig.headError else checkDefsForError check loc defs;
-+                in
-+                orig
-+                // {
-+                  headError = headError';
-+                };
-+            };
-+          }
-+        else
-+          elemType
-+          // {
-             check = x: elemType.check x && check x;
--            # addCheck discards the merge.v2 function
--            #
--            merge = if elemType.merge ? v2 then elemType.merge.__functor { inherit final; } else elemType.merge;
+               { loc, defs }:
+               let
+-                isMergeV2 = coercedType.merge ? v2;
+-                coerceDef =
+-                  def:
+-                  let
+-                    merged = coercedType.merge.v2 {
+-                      inherit loc;
+-                      defs = [ def ];
+-                    };
+-                  in
+-                  if isMergeV2 then
+-                    if merged.headError == null then coerceFunc def.value else def.value
+-                  else if coercedType.check def.value then
+-                    coerceFunc def.value
+-                  else
+-                    def.value;
+-
+-                finalDefs = (map (def: def // { value = coerceDef def; }) defs);
++                finalDefs = (
++                  map (
++                    def:
++                    def
++                    // {
++                      value =
++                        let
++                          merged = coercedType.merge.v2 {
++                            inherit loc;
++                            defs = [ def ];
++                          };
++                        in
++                        if coercedType.merge ? v2 then
++                          if merged.headError == null then coerceFunc def.value else def.value
++                        else if coercedType.check def.value then
++                          coerceFunc def.value
++                        else
++                          def.value;
++                    }
++                  ) defs
++                );
+               in
+               if finalType.merge ? v2 then
+                 finalType.merge.v2 {
+@@ -1530,7 +1534,7 @@ let
+                 {
+                   value = finalType.merge loc finalDefs;
+                   valueMeta = { };
+-                  headError = checkDefsForError check loc finalDefs;
++                  headError = checkDefsForError check loc defs;
+                 };
            };
--        in
--        final;
-     };
- 
-     /**
+           emptyValue = finalType.emptyValue;

@@ -1,15 +1,34 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpraWithNvenc: 6.2.3 -> 6.2.5
-Date: Thu, 20 Mar 2025 05:05:48 +0000
-Message-ID: <390692.closed.1742447148@nixpkgs.nixlore.dev>
-In-Reply-To: <390692@nixpkgs.nixlore.dev>
-References: <390692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_{8,9,10}: add updateScript; pnpm_10: 10.6.3 -> 10.6.5
+Date: Thu, 20 Mar 2025 05:33:38 +0000
+Message-ID: <390687.c2739217272@nixpkgs.nixlore.dev>
+In-Reply-To: <390687@nixpkgs.nixlore.dev>
+References: <390687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390692
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390687#issuecomment-2739217272
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390687`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- aonsoku
+- authelia
+- fedistar
+- pnpm (pnpm_10)
+- renovate
+- vencord
+- vencord-web-extension
+- webcord-vencord
+- youtube-music

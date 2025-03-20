@@ -1,27 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Cut off virtualisation.vmVariant.virtualisation.vmVariant
-Date: Thu, 20 Mar 2025 14:12:03 +0000
-Message-ID: <390717.rc2005738929@nixpkgs.nixlore.dev>
-In-Reply-To: <390717@nixpkgs.nixlore.dev>
-References: <390717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libreoffice-still: 24.8.4.2 -> 24.8.5.2
+Date: Thu, 20 Mar 2025 14:26:20 +0000
+Message-ID: <390808.c2740641934@nixpkgs.nixlore.dev>
+In-Reply-To: <390808@nixpkgs.nixlore.dev>
+References: <390808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390717#discussion_r2005738929
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390808#issuecomment-2740641934
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -833,6 +833,16 @@ in {
-> [...]
-> +      (pkgs.nixos { nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform; })
-> +      .config.virtualisation.vmVariant.system.build.vm;
-> +  };
-> +  nixos-rebuild-build-vm-with-bootloader-image-script = callTest {
-> +    test =
-> +      (pkgs.nixos { nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform; })
-> +      .config.virtualisation.vmVariantWithBootLoader.system.build.vmWithBootLoader;
-> +  };
-
-Since #391021 has been merged these seem extraneous.
+https://github.com/nix-community/infra you can apply there.

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binary-ninja: init at 4.2.6455
-Date: Tue, 18 Mar 2025 23:26:45 +0000
-Message-ID: <360314.merged.1742340405@nixpkgs.nixlore.dev>
-In-Reply-To: <360314@nixpkgs.nixlore.dev>
-References: <360314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldmud: various build fixes
+Date: Thu, 20 Mar 2025 16:27:29 +0000
+Message-ID: <360262.c2741033783@nixpkgs.nixlore.dev>
+In-Reply-To: <360262@nixpkgs.nixlore.dev>
+References: <360262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360314
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360262#issuecomment-2741033783
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 244027cf5c105e1352d4c03cfceece22ccaaee9e.
+> At this point, the package won't build even with this PR. Probably some change in libxml2 triggered that.
+
+@vcunat Indeed you are correct. Thanks for flagging.
+
+I pushed two commits (one fixing the `libxml2` issue, and one fixing `ldmud-full` for `mariadb-connector-c`) and updated the PR description.

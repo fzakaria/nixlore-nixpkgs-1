@@ -1,15 +1,17 @@
-From: "phucisstupid" <phucisstupid@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update default.nix
+Subject: Re: [PATCH 0/1] [Backport release-24.11] paretosecurity: 0.0.87 -> 0.0.88
 Date: Thu, 20 Mar 2025 13:23:29 +0000
-Message-ID: <391470.closed.1742477009@nixpkgs.nixlore.dev>
-In-Reply-To: <391470@nixpkgs.nixlore.dev>
-References: <391470@nixpkgs.nixlore.dev>
+Message-ID: <391552.r2702729960@nixpkgs.nixlore.dev>
+In-Reply-To: <391552@nixpkgs.nixlore.dev>
+References: <391552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391470
-X-GitHub-Login: phucisstupid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391552#pullrequestreview-2702729960
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

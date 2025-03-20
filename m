@@ -1,29 +1,27 @@
 From: "adfaure" <adfaure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Thu, 20 Mar 2025 16:50:07 +0000
-Message-ID: <391520.rc2006067934@nixpkgs.nixlore.dev>
-In-Reply-To: <391520.rc2006050044@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev> <391520.rc2006050044@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 16:56:06 +0000
+Message-ID: <391520.rc2006079923@nixpkgs.nixlore.dev>
+In-Reply-To: <391520.rc2005981333@nixpkgs.nixlore.dev>
+References: <391520@nixpkgs.nixlore.dev> <391520.rc2005981333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2006067934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2006079923
 X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammar.nix b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
-> @@ -34,6 +35,16 @@ stdenv.mkDerivation ({
-> [...]
->    '';
->  
-> +  doCheck = !isBroken;
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    # HOME is needed because tree-sitter needs a writable home folder
-> +    HOME=. ${lib.getExe tree-sitter} test
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+> @@ -55,6 +56,8 @@ let
+>      "ruby-tree-sitter.old"
+>      # this is the (unmaintained) rust language bindings, tree-sitter-rust is the grammar
+>      "rust-tree-sitter"
+> +    # this is the kotlin language bindings, tree-sitter-kotlin is the grammar
+> +    "kotlin-tree-sitter"
 
-Nice, I wasn't aware of this hook.
+Thank you for the clarification.
 
-Amended.
+I don't want to rebase now because it will make the MR less readable. 
+
+But I can definitely do that just before merging.

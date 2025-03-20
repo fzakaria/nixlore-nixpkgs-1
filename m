@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mautrix-gmessages: 0.6.0 -> 0.6.1
-Date: Thu, 20 Mar 2025 02:45:44 +0000
-Message-ID: <390679.merged.1742438744@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 02:46:14 +0000
+Message-ID: <390679.c2738978483@nixpkgs.nixlore.dev>
 In-Reply-To: <390679@nixpkgs.nixlore.dev>
 References: <390679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390679
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390679#issuecomment-2738978483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b6d8d4b85b64c3ae548b49a834c76a28f1f9ab1.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-390679-to-release-24.11 origin/release-24.11
+cd .worktree/backport-390679-to-release-24.11
+git switch --create backport-390679-to-release-24.11
+git cherry-pick -x 5e8c03318172dbf4a21df850da160d6b4f7f37c5
+```

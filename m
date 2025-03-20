@@ -1,17 +1,15 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qir-runner: 0.7.5 -> 0.7.6
-Date: Thu, 20 Mar 2025 23:55:52 +0000
-Message-ID: <391640.r2704386681@nixpkgs.nixlore.dev>
-In-Reply-To: <391640@nixpkgs.nixlore.dev>
-References: <391640@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ytmdesktop_2.0.7_=E2=86=92_2.0.8?=
+Date: Thu, 20 Mar 2025 23:56:29 +0000
+Message-ID: <391611.c2741908523@nixpkgs.nixlore.dev>
+In-Reply-To: <391611@nixpkgs.nixlore.dev>
+References: <391611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391640#pullrequestreview-2704386681
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391611#issuecomment-2741908523
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbenno <bbenno@users.noreply.github.com>
+See https://github.com/NixOS/nixpkgs/pull/391524 for the update

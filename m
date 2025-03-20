@@ -1,63 +1,45 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] gd: clean up; lib/licenses: add GD License
-Date: Thu, 20 Mar 2025 09:38:25 +0000
-Message-ID: <391525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] gd: build against fontconfig unconditionally
+Date: Thu, 20 Mar 2025 09:38:26 +0000
+Message-ID: <391525.patch.cbbb75996cc6@nixpkgs.nixlore.dev>
+In-Reply-To: <391525@nixpkgs.nixlore.dev>
+References: <391525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391525/commits/cbbb75996cc6d5e7b4dd23de3d843c999966f4e9
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clean up and improvements:
+fontconfig support does not depend on X and enabling it irrespective of
+the withXorg argument is necessary to build a number of packages
+generating documentation with Doxygen, including wayland, in an X‐less
+environment.
 
-- Build with `fontconfig` irrespective of `withXorg`, as it has no dependency on X,
-- provide more precise licence information,
-- re‐enable tests,
-- provide an update script,
-- remove unnecessary `hardeningDisable`,
-- use `autoreconfHook` to generate automake / autoconf build files,
-- ~use `finalAttrs` pattern~,
-- ~remove use of `with lib;`~, and
-- convert hashes to SRI form.
-
-Including `fontconfig` irrespective of the `withXorg` argument is necessary to build a number of packages generating documentation with Doxygen like `wayland` in an X‐less environment. If anyone really needs GD without `fontconfig`, they can still set the argument to `null`.
-
-The licence added is specific to the GD graphics library and roughly comparable to a two‐clause BSD licence. It allows distribution, modification and derivation, provided that the authors are credited in user‐accessible supporting documentation.
-
-While neither OSI‐approved nor classified by the FSF, it is included in the SPDX License List.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The package can still be built without fontconfig support if needed by
+setting the fontconfig argument to null.
 ---
+ pkgs/by-name/gd/gd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391525
-base-commit: 90f3317b2d16e42d33841e11381a0c15c88bd7a6
+diff --git a/pkgs/by-name/gd/gd/package.nix b/pkgs/by-name/gd/gd/package.nix
+index 022385815411..2d3992fab4d2 100644
+--- a/pkgs/by-name/gd/gd/package.nix
++++ b/pkgs/by-name/gd/gd/package.nix
+@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     zlib
+     freetype
++    fontconfig
+     libpng
+     libjpeg
+     libwebp
+@@ -60,7 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libavif
+   ]
+   ++ lib.optionals withXorg [
+-    fontconfig
+     libxpm
+   ];
+ 

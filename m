@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Thu, 20 Mar 2025 16:24:24 +0000
-Message-ID: <367406.rc2006022687@nixpkgs.nixlore.dev>
-In-Reply-To: <367406.patch.2ddb856be5f6@nixpkgs.nixlore.dev>
-References: <367406@nixpkgs.nixlore.dev> <367406.patch.2ddb856be5f6@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 16:46:19 +0000
+Message-ID: <367406.rc2006059885@nixpkgs.nixlore.dev>
+In-Reply-To: <367406.rc2006022687@nixpkgs.nixlore.dev>
+References: <367406@nixpkgs.nixlore.dev> <367406.rc2006022687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#discussion_r2006022687
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#discussion_r2006059885
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,8 @@ Content-Transfer-Encoding: 8bit
 >    openethereum = throw "openethereum development has ceased by upstream. Use alternate clients such as go-ethereum, erigon, or nethermind"; # Added 2024-05-13
 > +  openexr_3 = openexr; # Added 2025-03-12
 
-Is there some policy or convention that decides if a versioned package could stay inside `pkgs`?
+> and let openexr = openexr_3?
 
-I would imagine that, in the future, there might be `openexr_4`, and that `openexr_3` would reach the end of its lifecycle. Should we leave `openexr_3` inside `pkgs` and let `openexr = openexr_3`?
+you mean openexr_4 here? If yes, I'd say yes, that's what we should do, only because that is what is generally done in nixpkgs as far as I know. We only keep openexr_2 because we don't have any choice, but we would get rid of it as soon as no other package depends on it, what do you think?
+
+It's always difficult to only have one version of widely used library in a package set. In the geospatial set of packages, we have the same "issue" with geos for instance.

@@ -1,16 +1,33 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Thu, 20 Mar 2025 17:05:24 +0000
-Message-ID: <388735.c2741133132@nixpkgs.nixlore.dev>
-In-Reply-To: <388735@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 17:20:37 +0000
+Message-ID: <388735.rc2006119379@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#issuecomment-2741133132
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2006119379
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @osbm @Sigmanificient for your feedback 🙏. 
-I took it in consideration in new commits (to be squashed).
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    owner = "apple";
+> +    repo = "ml-cross-entropy";
+> +    rev = "24fbe4b5dab9a6c250a014573613c1890190536c"; # no tags
+> +    hash = "sha256-BVPon+T7chkpozX/IZU3KZMw1zRzlYVvF/22JWKjT2Y=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +  nativeBuildInputs = [ setuptools-scm ];
+
+You can just merge these
+```nix
+build-system = [
+  setuptools
+  setuptools-scm
+];
+```

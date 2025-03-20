@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_tle: 1.4.0 -> 1.5.0
-Date: Thu, 20 Mar 2025 15:47:50 +0000
-Message-ID: <391592.patch.44e782ed5a49@nixpkgs.nixlore.dev>
-In-Reply-To: <391592@nixpkgs.nixlore.dev>
-References: <391592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 134.0.6998.88 -> 134.0.6998.117
+Date: Thu, 20 Mar 2025 15:52:39 +0000
+Message-ID: <391593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391592/commits/44e782ed5a4931ef490ed167de6b5aa21b117333
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_tle.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #391550.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_tle.nix b/pkgs/servers/sql/postgresql/ext/pg_tle.nix
-index e8c45d2a026a..55c83a82f7ea 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_tle.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_tle.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension rec {
-   pname = "pg_tle";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "pg_tle";
-     tag = "v${version}";
--    hash = "sha256-crxj5R9jblIv0h8lpqddAoYe2UqgUlnvbOajKTzVces=";
-+    hash = "sha256-GuHlmFQjMr9Kv4NqIm9mcVfLc36EQVj5Iy7Kh26k0l4=";
-   };
- 
-   buildInputs = postgresql.buildInputs;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391593
+base-commit: 005fba1c2b781d37edb2858194ff52f0a90733fd

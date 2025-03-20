@@ -1,88 +1,44 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] opencollada: formatting
-Date: Thu, 20 Mar 2025 15:53:40 +0000
-Message-ID: <391594.patch.e6bcd21f1f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] opencollada: remove unneeded Apple SDK
+Date: Thu, 20 Mar 2025 15:53:41 +0000
+Message-ID: <391594.patch.625c383164dc@nixpkgs.nixlore.dev>
 In-Reply-To: <391594@nixpkgs.nixlore.dev>
 References: <391594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391594/commits/e6bcd21f1f792390ed20c73c296cb1f8b0116e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391594/commits/625c383164dca6eb553a7edbc246a00153798aee
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alphabetize params, reorder attrs to be more idiomatic, adjust spacing.
+Per PR review:
+
+> Our darwin SDK has been reworked, so these frameworks are not needed
+> and provide empty dummies.
 ---
- pkgs/by-name/op/opencollada/package.nix | 34 ++++++++++++-------------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+ pkgs/by-name/op/opencollada/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/op/opencollada/package.nix b/pkgs/by-name/op/opencollada/package.nix
-index 2e12e13f56c4..274c258ca85c 100644
+index 274c258ca85c..58d743702fee 100644
 --- a/pkgs/by-name/op/opencollada/package.nix
 +++ b/pkgs/by-name/op/opencollada/package.nix
-@@ -1,18 +1,17 @@
+@@ -1,6 +1,5 @@
  {
--  lib,
--  stdenv,
-+  cmake,
-+  darwin,
+   cmake,
+-  darwin,
    fetchFromGitHub,
    fetchurl,
--  cmake,
--  pkg-config,
-+  lib,
-   libxml2,
-   pcre,
--  darwin,
-+  pkg-config,
-+  stdenv,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "opencollada";
--
-   version = "1.6.68";
- 
-   src = fetchFromGitHub {
-@@ -32,10 +31,22 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  postPatch =
-+    ''
-+      # Drop blanket -Werror as it tends to fail on newer toolchain for
-+      # minor warnings. In this case it was gcc-13 build failure.
-+      substituteInPlace DAEValidator/CMakeLists.txt --replace-fail ' -Werror"' '"'
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      substituteInPlace GeneratedSaxParser/src/GeneratedSaxParserUtils.cpp \
-+        --replace math.h cmath
-+    '';
-+
-   nativeBuildInputs = [
-     cmake
+   lib,
+@@ -47,10 +46,6 @@ stdenv.mkDerivation rec {
      pkg-config
    ];
-+
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
-     with darwin.apple_sdk.frameworks; [ AGL ]
-   );
-@@ -45,17 +56,6 @@ stdenv.mkDerivation rec {
-     pcre
-   ];
  
--  postPatch =
--    ''
--      # Drop blanket -Werror as it tends to fail on newer toolchain for
--      # minor warnings. In this case it was gcc-13 build failure.
--      substituteInPlace DAEValidator/CMakeLists.txt --replace-fail ' -Werror"' '"'
--    ''
--    + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      substituteInPlace GeneratedSaxParser/src/GeneratedSaxParserUtils.cpp \
--        --replace math.h cmath
--    '';
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
+-    with darwin.apple_sdk.frameworks; [ AGL ]
+-  );
 -
-   meta = {
-     description = "Library for handling the COLLADA file format";
-     homepage = "https://github.com/KhronosGroup/OpenCOLLADA/";
+   propagatedBuildInputs = [
+     libxml2
+     pcre

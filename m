@@ -1,21 +1,24 @@
-From: "izelnakri" <izelnakri@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitbox-bridge: add systemd service and udev rule for linux distributions
-Date: Thu, 20 Mar 2025 20:21:24 +0000
-Message-ID: <391415.c2741574825@nixpkgs.nixlore.dev>
-In-Reply-To: <391415@nixpkgs.nixlore.dev>
-References: <391415@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 20:24:02 +0000
+Message-ID: <391415.rc2006401426@nixpkgs.nixlore.dev>
+In-Reply-To: <391415.patch.da388d364496@nixpkgs.nixlore.dev>
+References: <391415@nixpkgs.nixlore.dev> <391415.patch.da388d364496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391415#issuecomment-2741574825
-X-GitHub-Login: izelnakri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391415#discussion_r2006401426
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @HeitorAugustoLN @ethancedwards8 @JohnRTitor This PR is ready for a review, afterwards I plan to create another PR where I'll add `services.bitbox-bridge` functionality for:
+> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
+> @@ -34,6 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      libudev-zero
+>    ];
+>  
+> +  postInstall = lib.optionals stdenv.hostPlatform.isLinux ''
 
-- `services.bitbox-bridge.enable`
-- `services.bitbox-bridge.port`
-- `services.bitbox-bridge.runOnMount`
-
-Thus I appreciate if we could review/merge this PR as early as possible, at your convenience ;)
+```suggestion
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+```

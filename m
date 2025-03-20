@@ -1,83 +1,42 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] postgresql: fix cross for FreeBSD
-Date: Thu, 20 Mar 2025 20:36:41 +0000
-Message-ID: <391655.patch.247053e4accc@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] minio: 2025-02-07T23-21-09Z -> 2025-03-12T18-04-18Z
+Date: Thu, 20 Mar 2025 20:36:42 +0000
+Message-ID: <391655.patch.2b72f1e3b03e@nixpkgs.nixlore.dev>
 In-Reply-To: <391655@nixpkgs.nixlore.dev>
 References: <391655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391655/commits/247053e4accc2dc396b64b815411e65ef1bd68d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391655/commits/2b72f1e3b03e8647d910a5ff4d05078b5a9b7588
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix dependencies (uuid and locale)
-- Add the --export-dynamic flag - it is applicable for all
-  autotools-based cross configurations starting with v16.
 ---
- pkgs/servers/sql/postgresql/generic.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ pkgs/servers/minio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index ca157411536e..1e363319b792 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -19,6 +19,7 @@ let
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 1a38294ebac5..cd43042c2d97 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -30,16 +30,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "minio";
+-  version = "2025-02-07T23-21-09Z";
++  version = "2025-03-12T18-04-18Z";
  
-       # runtime dependencies
-       darwin,
-+      freebsd,
-       glibc,
-       libuuid,
-       libxml2,
-@@ -38,6 +39,7 @@ let
-       makeWrapper,
-       pkg-config,
-       removeReferencesTo,
-+      buildPackages,
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    hash = "sha256-oqyNBAF8gbaDbKUbkiwJTw1/5SpZ338FOAHY2CDSMAw=";
++    hash = "sha256-wN8eiBn1XGsaxeuFvJ9KJtL5flBfNq0dYcuIbkgl2Ko=";
+   };
  
-       # passthru
-       buildEnv,
-@@ -265,7 +267,7 @@ let
-           "--with-system-tzdata=${tzdata}/share/zoneinfo"
-           "--enable-debug"
-           (lib.optionalString systemdSupport "--with-systemd")
--          "--with-uuid=e2fs"
-+          (if stdenv.hostPlatform.isFreeBSD then "--with-uuid=bsd" else "--with-uuid=e2fs")
-         ]
-         ++ lib.optionals lz4Enabled [ "--with-lz4" ]
-         ++ lib.optionals zstdEnabled [ "--with-zstd" ]
-@@ -277,6 +279,18 @@ let
-         ++ lib.optionals (stdenv'.hostPlatform.isDarwin && atLeast "16" && olderThan "18") [
-           "LDFLAGS_EX_BE=-Wl,-export_dynamic"
-         ]
-+        # some version of this flag is required in all cross configurations
-+        # since it cannot be automatically detected
-+        ++
-+          lib.optionals
-+            (
-+              (!stdenv'.hostPlatform.isDarwin)
-+              && (!(stdenv'.buildPlatform.canExecute stdenv.hostPlatform))
-+              && atLeast "16"
-+            )
-+            [
-+              "LDFLAGS_EX_BE=-Wl,--export-dynamic"
-+            ]
-         ++ lib.optionals (atLeast "17" && !perlSupport) [ "--without-perl" ]
-         ++ lib.optionals ldapSupport [ "--with-ldap" ]
-         ++ lib.optionals tclSupport [ "--with-tcl" ]
-@@ -304,7 +318,12 @@ let
+-  vendorHash = "sha256-zb/A7vOsZIMLkGVmgVbrCt/lY2K8v7ofTgSA0Z3dvXA=";
++  vendorHash = "sha256-z8uaMUdboJzQ2pSeG6IGhArnxH40+INrBAjpnmZMdg8=";
  
-           (replaceVars ./patches/locale-binary-path.patch {
-             locale = "${
--              if stdenv.hostPlatform.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc
-+              if stdenv.hostPlatform.isDarwin then
-+                darwin.adv_cmds
-+              else if stdenv.hostPlatform.isFreeBSD then
-+                freebsd.locale
-+              else
-+                lib.getBin stdenv.cc.libc
-             }/bin/locale";
-           })
-         ]
+   doCheck = false;
+ 

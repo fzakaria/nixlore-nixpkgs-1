@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glaze: 5.0.0 -> 5.0.1
-Date: Thu, 20 Mar 2025 20:21:48 +0000
-Message-ID: <391653.patch.a7b4cd943a6c@nixpkgs.nixlore.dev>
-In-Reply-To: <391653@nixpkgs.nixlore.dev>
-References: <391653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.177.11 -> 0.178.5
+Date: Thu, 20 Mar 2025 20:22:08 +0000
+Message-ID: <391630.rc2006398872@nixpkgs.nixlore.dev>
+In-Reply-To: <391630.patch.1efd7847d1f9@nixpkgs.nixlore.dev>
+References: <391630@nixpkgs.nixlore.dev> <391630.patch.1efd7847d1f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391653/commits/a7b4cd943a6cbd622f5eadc93bd1d1f8892b2038
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391630#discussion_r2006398872
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glaze/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -110,16 +110,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    };
+>  
+>    patches = [
+> -    # Zed uses cargo-install to install cargo-about during the script execution.
+> -    # We provide cargo-about ourselves and can skip this step.
+> -    # Until https://github.com/zed-industries/zed/issues/19971 is fixed,
+> -    # we also skip any crate for which the license cannot be determined.
+> -    ./0001-generate-licenses.patch
 
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index 64a308184d93..453cdd80532c 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (final: {
-   pname = "glaze";
--  version = "5.0.0";
-+  version = "5.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "stephenberry";
-     repo = "glaze";
-     rev = "v${final.version}";
--    hash = "sha256-NjR/MsjnnLH2jVHrQXyWnyWOvsDQYbP/V9mWSII8mnc=";
-+    hash = "sha256-9ru8T0xUmkKBg6rNg+myzU8bjqWkQGG2B0APPHjyAAE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Perhaps also re-number the remaining patch?

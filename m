@@ -1,177 +1,47 @@
-From: "hustlerone" <nine-ball@tutanota.com>
+From: "CnTeng" <CnTeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kmscon: run agetty under kmscon
-Date: Thu, 20 Mar 2025 14:18:50 +0000
-Message-ID: <391574.patch.0b68ffcf72d7@nixpkgs.nixlore.dev>
-In-Reply-To: <391574@nixpkgs.nixlore.dev>
-References: <391574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kulala-fmt: 1.4.0 -> 2.10.0
+Date: Thu, 20 Mar 2025 14:20:21 +0000
+Message-ID: <391575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574/commits/0b68ffcf72d7f2563ae40557d37e69d67a783108
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391575
+X-GitHub-Login: CnTeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/ttys/getty.nix  | 12 ++++
- nixos/modules/services/ttys/kmscon.nix | 85 ++++++++++++++++++--------
- 2 files changed, 70 insertions(+), 27 deletions(-)
+Switch from go to ts.
 
-diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-index 01d2858602b6..69558d932162 100644
---- a/nixos/modules/services/ttys/getty.nix
-+++ b/nixos/modules/services/ttys/getty.nix
-@@ -125,6 +125,18 @@ in
-         '';
-       };
- 
-+      kmscon = mkOption {
-+        type = types.str;
-+        default = gettyCmd "--noclear - -- $$TERM";
-+        readOnly = true;
-+        visible = false;
-+        description = ''
-+          This is a read-only option.
-+
-+          This passes through the arguments required to run agetty under kmscon.
-+        '';
-+      };
-+
-     };
- 
-   };
-diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
-index 70d3e15e6e36..c85ce7100432 100644
---- a/nixos/modules/services/ttys/kmscon.nix
-+++ b/nixos/modules/services/ttys/kmscon.nix
-@@ -16,8 +16,7 @@ let
-     ;
- 
-   cfg = config.services.kmscon;
--
--  autologinArg = lib.optionalString (cfg.autologinUser != null) "-f ${cfg.autologinUser}";
-+  gettyCmd = config.services.getty.kmscon;
- 
-   configDir = pkgs.writeTextFile {
-     name = "kmscon-config";
-@@ -26,19 +25,26 @@ let
-   };
- in
- {
-+  imports = [
-+    (lib.mkRemovedOptionModule [ "services" "kmscon" "autologinUser" ] ''
-+      Autologin is now handled by the agetty module.
-+
-+      Check `services.getty.autologinUser` instead.
-+    '')
-+  ];
-+
-   options = {
-     services.kmscon = {
-       enable = mkEnableOption ''
--        kmscon as the virtual console instead of gettys.
--        kmscon is a kms/dri-based userspace virtual terminal implementation.
--        It supports a richer feature set than the standard linux console VT,
--        including full unicode support, and when the video card supports drm
--        should be much faster
-+        Use kmscon instead of autovt.
-+
-+        Kmscon is a simple terminal emulator based on linux kernel mode setting (KMS).
-+        It is an attempt to replace the in-kernel VT implementation with a userspace console.
-       '';
- 
-       package = mkPackageOption pkgs "kmscon" { };
- 
--      hwRender = mkEnableOption "3D hardware acceleration to render the console";
-+      hwRender = mkEnableOption "Enable hardware acceleration + DRM backend";
- 
-       fonts = mkOption {
-         description = "Fonts used by kmscon, in order of priority.";
-@@ -63,7 +69,7 @@ in
-           nullOr (nonEmptyListOf fontType);
-       };
- 
--      useXkbConfig = mkEnableOption "" // {
-+      useXkbConfig = mkEnableOption "Use XKB" // {
-         description = "Whether to configure keymap from xserver keyboard settings.";
-       };
- 
-@@ -80,35 +86,60 @@ in
-         default = "";
-         example = "--term xterm-256color";
-       };
--
--      autologinUser = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        description = ''
--          Username of the account that will be automatically logged in at the console.
--          If unspecified, a login prompt is shown as usual.
--        '';
--      };
-     };
-   };
- 
-   config = mkIf cfg.enable {
--    systemd.packages = [ cfg.package ];
-+    meta.maintainers = with lib.maintainers; [ hustlerone ];
-+    systemd.packages = [
-+      cfg.package
-+    ];
- 
-     systemd.services."kmsconvt@" = {
-+      description = "KMS System Console on %I";
-+      documentation = [ "man:kmscon(1)" ];
-+
-+      before = [
-+        "getty.target"
-+      ];
-+
-       after = [
--        "systemd-logind.service"
--        "systemd-vconsole-setup.service"
-+        "systemd-user-sessions.service"
-+        "plymouth-quit-wait.service"
-+        "rc-local.service"
-       ];
--      requires = [ "systemd-logind.service" ];
- 
--      serviceConfig.ExecStart = [
--        ""
--        ''
--          ${cfg.package}/bin/kmscon "--vt=%I" ${cfg.extraOptions} --seats=seat0 --no-switchvt --configdir ${configDir} --login -- ${pkgs.shadow}/bin/login -p ${autologinArg}
--        ''
-+      conflicts = [
-+        "getty@%i.service"
-       ];
- 
-+      onFailure = [
-+        "getty@%i.service"
-+      ];
-+
-+      wantedBy = [
-+        "getty.target"
-+      ];
-+
-+      unitConfig = {
-+        IgnoreOnIsolate = "yes";
-+        ConditionPathExists = "/dev/tty0";
-+      };
-+
-+      serviceConfig = {
-+        ExecStart = "${pkgs.kmscon}/bin/kmscon --vt=%I --seats=seat0 --no-switchvt ${
-+          lib.optionalString (!cfg.hwRender) "--no-drm"
-+        } --configdir ${configDir} --login -- ${gettyCmd}";
-+
-+        ## I know that usually we'd be using /bin/login directly, but this is what upstream's doing.
-+
-+        UtmpIdentifier = "%I";
-+        TTYPath = "/dev/%I";
-+        TTYReset = true;
-+        TTYVHangup = true;
-+        TTYVTDisallocate = true;
-+      };
-+
-       restartIfChanged = false;
-       aliases = [ "autovt@.service" ];
-     };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391575
+base-commit: ac95911865b5823bc122be75177b2b187dc65ee4

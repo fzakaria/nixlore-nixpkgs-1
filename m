@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could not start systemd-vconsole-setup.service during boot
-Date: Fri, 24 Jan 2025 18:04:58 +0000
-Message-ID: <312452.c2613106836@nixpkgs.nixlore.dev>
-In-Reply-To: <312452@nixpkgs.nixlore.dev>
-References: <312452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ejabberd: support rfc42 style options
+Date: Thu, 20 Mar 2025 16:55:34 +0000
+Message-ID: <312316.rc2006078411@nixpkgs.nixlore.dev>
+In-Reply-To: <312316.patch.62fc8dbfb7ca@nixpkgs.nixlore.dev>
+References: <312316@nixpkgs.nixlore.dev> <312316.patch.62fc8dbfb7ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312452#issuecomment-2613106836
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312316#discussion_r2006078411
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> systemd.services.systemd-vconsole-setup.unitConfig.After="local-fs.target";
+> diff --git a/nixos/modules/services/networking/ejabberd.nix b/nixos/modules/services/networking/ejabberd.nix
+> @@ -77,13 +93,15 @@ in {
+>          description = "Add ImageMagick to server's path; allows for image thumbnailing";
+>        };
+>      };
+> -
+>    };
+>  
+> -
+>    ###### implementation
 
-I think that's a reasonable modification. CC @ElvishJerricco what do you think?
+```suggestion
+```

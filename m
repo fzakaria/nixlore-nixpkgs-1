@@ -1,280 +1,193 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta' attributes
-Date: Thu, 20 Mar 2025 11:42:36 +0000
-Message-ID: <391544.patch.644527dd5712@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] lib.modules: add tests for option valueMeta
+Date: Thu, 20 Mar 2025 11:42:37 +0000
+Message-ID: <391544.patch.8fa33000a388@nixpkgs.nixlore.dev>
 In-Reply-To: <391544@nixpkgs.nixlore.dev>
 References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/644527dd57127fd46c40de1fc90d096a6db962b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/8fa33000a388cc63e1d66cae5da47937fe05886f
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows individual types to add attributes that would be discarded during normal evaluation.
-Some examples:
-
-types.submodule performs a submodule evluation which yields an 'evalModules' result.
-It returns '.config' but makes the original result accessible via 'valueMeta' allowing introspection of '.options' and all other kinds of module evaluation results
-
-types.attrsOf returns an attribute set of the nestedType.
-It makes each valueMeta available under the corresponding attribute name.
 ---
- lib/modules.nix |  14 +++++-
- lib/types.nix   | 129 +++++++++++++++++++++++++++++++-----------------
- 2 files changed, 98 insertions(+), 45 deletions(-)
+ lib/tests/modules.sh                          | 13 ++++
+ .../modules/composed-types-valueMeta.nix      | 75 +++++++++++++++++++
+ lib/tests/modules/types-valueMeta.nix         | 60 +++++++++++++++
+ 3 files changed, 148 insertions(+)
+ create mode 100644 lib/tests/modules/composed-types-valueMeta.nix
+ create mode 100644 lib/tests/modules/types-valueMeta.nix
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index cc3148b0eea7..8394cd0b77a8 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1121,6 +1121,7 @@ let
-       files = map (def: def.file) res.defsFinal;
-       definitionsWithLocations = res.defsFinal;
-       inherit (res) isDefined;
-+      inherit (res.checkedAndMerged) valueMeta;
-       # This allows options to be correctly displayed using `${options.path.to.it}`
-       __toString = _: showOption loc;
-     };
-@@ -1164,7 +1165,9 @@ let
-     # Type-check the remaining definitions, and merge them. Or throw if no definitions.
-     mergedValue =
-       if isDefined then
--        if all (def: type.check def.value) defsFinal then
-+        if type.checkAndMerge or null != null then
-+          checkedAndMerged.value
-+        else if all (def: type.check def.value) defsFinal then
-           type.merge loc defsFinal
-         else
-           let
-@@ -1177,6 +1180,15 @@ let
-         throw
-           "The option `${showOption loc}' was accessed but has no value defined. Try setting the option.";
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 301808ae6651..9daf0cd8453d 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -761,6 +761,19 @@ checkConfigOutput '"bar"' config.sub.conditionalImportAsNixos.foo ./specialArgs-
+ checkConfigError 'attribute .*bar.* not found' config.sub.conditionalImportAsNixos.bar ./specialArgs-class.nix
+ checkConfigError 'attribute .*foo.* not found' config.sub.conditionalImportAsDarwin.foo ./specialArgs-class.nix
+ checkConfigOutput '"foo"' config.sub.conditionalImportAsDarwin.bar ./specialArgs-class.nix
++# Check that some types expose the 'valueMeta'
++checkConfigOutput '\{\}' options.str.valueMeta ./types-valueMeta.nix
++checkConfigOutput '["foo", "bar"]' config.attrsOfResult ./types-valueMeta.nix
++checkConfigOutput '2' config.listOfResult ./types-valueMeta.nix
++
++# Check that composed types expose the 'valueMeta'
++# attrsOf submodule (also on merged options,types)
++checkConfigOutput '42' options.attrsOfModule.valueMeta.attrs.foo.options.bar.value ./composed-types-valueMeta.nix
++checkConfigOutput '42' options.mergedAttrsOfModule.valueMeta.attrs.foo.options.bar.value ./composed-types-valueMeta.nix
++
++# listOf submodule (also on merged options,types)
++checkConfigOutput '42' config.listResult ./composed-types-valueMeta.nix
++checkConfigOutput '42' config.mergedListResult ./composed-types-valueMeta.nix
  
-+    checkedAndMerged =
-+      if type.checkAndMerge or null != null then
-+        type.checkAndMerge loc defsFinal
-+      else
-+        {
-+          value = mergedValue;
-+          valueMeta = { };
+ cat <<EOF
+ ====== module tests ======
+diff --git a/lib/tests/modules/composed-types-valueMeta.nix b/lib/tests/modules/composed-types-valueMeta.nix
+new file mode 100644
+index 000000000000..b95a0c8c6112
+--- /dev/null
++++ b/lib/tests/modules/composed-types-valueMeta.nix
+@@ -0,0 +1,75 @@
++{ lib, ... }:
++let
++  inherit (lib) types mkOption;
++
++  attrsOfModule = mkOption {
++    type = types.attrsOf (
++      types.submodule {
++        options.bar = mkOption {
++          type = types.int;
++        };
++      }
++    );
++  };
++
++  listOfModule = mkOption {
++    type = types.listOf (
++      types.submodule {
++        options.bar = mkOption {
++          type = types.int;
++        };
++      }
++    );
++  };
++
++in
++{
++  imports = [
++    #  Module A
++    ({
++      options.attrsOfModule = attrsOfModule;
++      options.mergedAttrsOfModule = attrsOfModule;
++      options.listOfModule = listOfModule;
++      options.mergedListOfModule = listOfModule;
++    })
++    # Module B
++    ({
++      options.mergedAttrsOfModule = attrsOfModule;
++      options.mergedListOfModule = listOfModule;
++    })
++    # Values
++    # It is important that the value is defined in a separate module
++    # Without valueMeta the actual value and sub-options wouldn't be accessible via:
++    # options.attrsOfModule.type.getSubOptions
++    ({
++      attrsOfModule = {
++        foo.bar = 42;
++      };
++      mergedAttrsOfModule = {
++        foo.bar = 42;
++      };
++    })
++    (
++      { options, ... }:
++      {
++        config.listOfModule = [
++          {
++            bar = 42;
++          }
++        ];
++        config.mergedListOfModule = [
++          {
++            bar = 42;
++          }
++        ];
++        # Result options to expose the list module to bash as plain attribute path
++        options.listResult = mkOption {
++          default = (builtins.head options.listOfModule.valueMeta.list).options.bar.value;
++        };
++        options.mergedListResult = mkOption {
++          default = (builtins.head options.mergedListOfModule.valueMeta.list).options.bar.value;
++        };
++      }
++    )
++  ];
++}
+diff --git a/lib/tests/modules/types-valueMeta.nix b/lib/tests/modules/types-valueMeta.nix
+new file mode 100644
+index 000000000000..3004898f112a
+--- /dev/null
++++ b/lib/tests/modules/types-valueMeta.nix
+@@ -0,0 +1,60 @@
++{ lib, ... }:
++let
++  inherit (lib) types mkOption;
++
++  inherit (types)
++    # attrsOf uses attrsWith internally
++    attrsOf
++    listOf
++    submoduleOf
++    str
++    ;
++in
++{
++  imports = [
++    (
++      { options, ... }:
++      {
++        # Should have an empty valueMeta
++        options.str = mkOption {
++          type = str;
 +        };
 +
-     isDefined = defsFinal != [ ];
- 
-     optionalValue = if isDefined then { value = mergedValue; } else { };
-diff --git a/lib/types.nix b/lib/types.nix
-index dcb536c4723b..9ef1712ef1d1 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -48,6 +48,7 @@ let
-     mergeOneOption
-     mergeUniqueOption
-     showFiles
-+    showDefs
-     showOption
-     ;
-   inherit (lib.strings)
-@@ -204,6 +205,10 @@ let
-         # definition values and locations (e.g. [ { file = "/foo.nix";
-         # value = 1; } { file = "/bar.nix"; value = 2 } ]).
-         merge ? mergeDefaultOption,
-+        #
-+        # This field does not have a default implementation, so that users' changes
-+        # to `check` and `merge` are propagated.
-+        checkAndMerge ? null,
-         # Whether this type has a value representing nothingness. If it does,
-         # this should be a value of the form { value = <the nothing value>; }
-         # If it doesn't, this should be {}
-@@ -252,6 +257,7 @@ let
-           deprecationMessage
-           nestedTypes
-           descriptionClass
-+          checkAndMerge
-           ;
-         functor =
-           if functor ? wrappedDeprecationMessage then
-@@ -705,10 +711,11 @@ let
-           }";
-           descriptionClass = "composite";
-           check = isList;
--          merge =
-+          merge = loc: defs: (checkAndMerge loc defs).value;
-+          checkAndMerge =
-             loc: defs:
--            map (x: x.value) (
--              filter (x: x ? value) (
-+            let
-+              evals = filter (x: x.optionalValue ? value) (
-                 concatLists (
-                   imap1 (
-                     n: def:
-@@ -719,12 +726,16 @@ let
-                           inherit (def) file;
-                           value = def';
-                         }
--                      ]).optionalValue
-+                      ])
-                     ) def.value
-                   ) defs
-                 )
--              )
--            );
-+              );
-+            in
-+            {
-+              value = map (x: x.optionalValue.value or x.mergedValue) evals;
-+              valueMeta.list = map (v: v.checkedAndMerged.valueMeta) evals;
-+            };
-           emptyValue = {
-             value = [ ];
-           };
-@@ -740,14 +751,16 @@ let
-       nonEmptyListOf =
-         elemType:
-         let
--          list = addCheck (types.listOf elemType) (l: l != [ ]);
-+          list = types.listOf elemType;
-         in
--        list
--        // {
--          description = "non-empty ${optionDescriptionPhrase (class: class == "noun") list}";
--          emptyValue = { }; # no .value attr, meaning unset
--          substSubModules = m: nonEmptyListOf (elemType.substSubModules m);
--        };
-+        addCheck (
-+          list
-+          // {
-+            description = "non-empty ${optionDescriptionPhrase (class: class == "noun") list}";
-+            emptyValue = { }; # no .value attr, meaning unset
-+            substSubModules = m: nonEmptyListOf (elemType.substSubModules m);
-+          }
-+        ) (l: l != [ ]);
- 
-       attrsOf = elemType: attrsWith { inherit elemType; };
- 
-@@ -801,42 +814,38 @@ let
-           lazy ? false,
-           placeholder ? "name",
-         }:
--        mkOptionType {
-+        mkOptionType rec {
-           name = if lazy then "lazyAttrsOf" else "attrsOf";
-           description =
-             (if lazy then "lazy attribute set" else "attribute set")
-             + " of ${optionDescriptionPhrase (class: class == "noun" || class == "composite") elemType}";
-           descriptionClass = "composite";
-           check = isAttrs;
--          merge =
--            if lazy then
--              (
--                # Lazy merge Function
--                loc: defs:
--                zipAttrsWith
--                  (
--                    name: defs:
--                    let
--                      merged = mergeDefinitions (loc ++ [ name ]) elemType defs;
--                      # mergedValue will trigger an appropriate error when accessed
--                    in
--                    merged.optionalValue.value or elemType.emptyValue.value or merged.mergedValue
--                  )
--                  # Push down position info.
--                  (pushPositions defs)
--              )
--            else
--              (
--                # Non-lazy merge Function
--                loc: defs:
--                mapAttrs (n: v: v.value) (
--                  filterAttrs (n: v: v ? value) (
--                    zipAttrsWith (name: defs: (mergeDefinitions (loc ++ [ name ]) elemType (defs)).optionalValue)
--                      # Push down position info.
--                      (pushPositions defs)
--                  )
--                )
--              );
-+          merge = loc: defs: (checkAndMerge loc defs).value;
-+          checkAndMerge =
-+            loc: defs:
-+            let
-+              evals =
-+                if lazy then
-+                  zipAttrsWith (name: defs: mergeDefinitions (loc ++ [ name ]) elemType defs) (pushPositions defs)
-+                else
-+                  # Filtering makes the merge function more strict
-+                  # Meaning it is less lazy
-+                  filterAttrs (n: v: v.optionalValue ? value) (
-+                    zipAttrsWith (name: defs: mergeDefinitions (loc ++ [ name ]) elemType defs) (pushPositions defs)
-+                  );
-+            in
-+            {
-+              value = mapAttrs (
-+                n: v:
-+                if lazy then
-+                  v.optionalValue.value or elemType.emptyValue.value or v.mergedValue
-+                else
-+                  v.optionalValue.value
-+              ) evals;
-+              valueMeta.attrs = mapAttrs (n: v: v.checkedAndMerged.valueMeta) evals;
-+            };
++        # Should have some valueMeta which is an attribute set of the nested valueMeta
++        options.attrsOf = mkOption {
++          type = attrsOf str;
++          default = {
++            foo = "foo";
++            bar = "bar";
++          };
++        };
++        options.attrsOfResult = mkOption {
++          default = builtins.attrNames options.attrsOf.valueMeta.attrs;
++        };
 +
-           emptyValue = {
-             value = { };
-           };
-@@ -1236,6 +1245,18 @@ let
-               modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
-               prefix = loc;
-             }).config;
-+          checkAndMerge =
-+            loc: defs:
-+            let
-+              configuration = base.extendModules {
-+                modules = [ { _module.args.name = last loc; } ] ++ allModules defs;
-+                prefix = loc;
-+              };
-+            in
-+            {
-+              value = configuration.config;
-+              valueMeta = configuration;
-+            };
-           emptyValue = {
-             value = { };
-           };
-@@ -1451,6 +1472,7 @@ let
-           nestedTypes.coercedType = coercedType;
-           nestedTypes.finalType = finalType;
-         };
++        # Should have some valueMeta which is the list of the nested valueMeta of types.str
++        # [ {} {} ]
++        options.listOf = mkOption {
++          type = listOf str;
++          default = [
++            "foo"
++            "bar"
++          ];
++        };
++        options.listOfResult = mkOption {
++          default = builtins.length options.listOf.valueMeta.list;
++        };
 +
-       /**
-         Augment the given type with an additional type check function.
- 
-@@ -1459,7 +1481,26 @@ let
-         Fixing is not trivial, we appreciate any help!
-         :::
-       */
--      addCheck = elemType: check: elemType // { check = x: elemType.check x && check x; };
-+      addCheck =
-+        elemType: check:
-+        elemType
-+        // {
-+          check = x: elemType.check x && check x;
-+        }
-+        // (lib.optionalAttrs (elemType.checkAndMerge != null) {
-+          checkAndMerge =
-+            loc: defs:
-+            let
-+              v = (elemType.checkAndMerge loc defs);
-+            in
-+            if all (def: elemType.check def.value && check def.value) defs then
-+              v
-+            else
-+              let
-+                allInvalid = filter (def: !elemType.check def.value || !check def.value) defs;
-+              in
-+              throw "A definition for option `${showOption loc}' is not of type `${elemType.description}'. Definition values:${showDefs allInvalid}";
-+        });
- 
-     };
- 
++        # Should have some valueMeta which is the submodule evaluation
++        # { _module, options, config, ...}
++        options.submoduleOf = mkOption {
++          type = submoduleOf {
++            options.str = mkOption {
++              type = str;
++            };
++          };
++        };
++      }
++    )
++  ];
++}

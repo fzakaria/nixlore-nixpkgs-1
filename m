@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] showoff: Update ruby gems.
-Date: Thu, 20 Mar 2025 02:19:48 +0000
-Message-ID: <391291.merged.1742437188@nixpkgs.nixlore.dev>
-In-Reply-To: <391291@nixpkgs.nixlore.dev>
-References: <391291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] protonplus: 0.4.25 -> 0.4.27
+Date: Thu, 20 Mar 2025 02:20:04 +0000
+Message-ID: <391446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391291
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391446
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13504d8ffeafe13897b5f724ed60bc8eb384ed1e.
+Bot-based backport to `release-24.11`, triggered by a label in #390809.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391446
+base-commit: c84318386ea4b8e158b1fdafc3336de880c2e99f

@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fake-gcs-server: disable checks
-Date: Wed, 19 Mar 2025 21:29:22 +0000
-Message-ID: <389286.merged.1742419762@nixpkgs.nixlore.dev>
-In-Reply-To: <389286@nixpkgs.nixlore.dev>
-References: <389286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsemeeter: init at 1.2.14
+Date: Thu, 20 Mar 2025 00:46:32 +0000
+Message-ID: <389441.rc2004560072@nixpkgs.nixlore.dev>
+In-Reply-To: <389441.patch.3e9bf474d456@nixpkgs.nixlore.dev>
+References: <389441@nixpkgs.nixlore.dev> <389441.patch.3e9bf474d456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389286
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389441#discussion_r2004560072
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5ff48b506092af4abd1807ac908d32023903792.
+> diff --git a/pkgs/by-name/pu/pulsemeeter/package.nix b/pkgs/by-name/pu/pulsemeeter/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  libappindicator,
+> +  libpulseaudio,
+> +  gobject-introspection,
+> +  wrapGAppsHook4,
+> +  ladspaPlugins,
+> +  bash,
+> +# noise-suppression-for-voice,
+> +# pulse-vumeter,
+
+What are these doing here?

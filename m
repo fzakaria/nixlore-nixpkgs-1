@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreoffice-still: 24.8.4.2 -> 24.8.5.2
-Date: Thu, 20 Mar 2025 10:52:58 +0000
-Message-ID: <390808.c2739943449@nixpkgs.nixlore.dev>
-In-Reply-To: <390808@nixpkgs.nixlore.dev>
-References: <390808@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.betterproto
+Date: Thu, 20 Mar 2025 11:04:29 +0000
+Message-ID: <391002.closed.1742468669@nixpkgs.nixlore.dev>
+In-Reply-To: <391002@nixpkgs.nixlore.dev>
+References: <391002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390808#issuecomment-2739943449
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391002
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libreoffice-still
+Closed.

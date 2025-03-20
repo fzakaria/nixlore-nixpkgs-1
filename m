@@ -1,49 +1,54 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "Martin Schwaighofer" <3856390+mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.sigstore: use sigstore-protobuf-specs 0.3.2
-Date: Thu, 20 Mar 2025 23:23:50 +0000
-Message-ID: <391693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sigstore: use sigstore-protobuf-specs 0.3.2
+Date: Thu, 20 Mar 2025 23:23:51 +0000
+Message-ID: <391693.patch.a600c66d5340@nixpkgs.nixlore.dev>
+In-Reply-To: <391693@nixpkgs.nixlore.dev>
+References: <391693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391693/commits/a600c66d534027dbec3e08dc9bd0a73eebb247dc
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #391540
-
-I fiddled a bit with the components involved. The way to make this build was to depend on exactly the correct version of `sigstore-protobuf-specs`. I'm assuming that package is not used for anything else, so this fix should be fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sigstore-protobuf-specs/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391693
-base-commit: d9394d28ba4b1a773d50987b90f664b80c7fd202
+diff --git a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+index e3f8bb0f17d7..29b10ba1e85a 100644
+--- a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
++++ b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+@@ -5,11 +5,12 @@
+   fetchPypi,
+   buildPythonPackage,
+   betterproto,
++  pydantic,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sigstore-protobuf-specs";
+-  version = "0.3.5";
++  version = "0.3.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -17,12 +18,15 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "sigstore_protobuf_specs";
+     inherit version;
+-    hash = "sha256-yl0XAXrefexbuaABweDkXa5G+L2lk+j6sG6mjurBzpw=";
++    hash = "sha256-yuBBtAUCYAuKYz9DwldpXQIiqU76HlEQp+x62njDnZk=";
+   };
+ 
+   nativeBuildInputs = [ flit-core ];
+ 
+-  propagatedBuildInputs = [ betterproto ];
++  propagatedBuildInputs = [
++    betterproto
++    pydantic
++  ];
+ 
+   # Module has no tests
+   doCheck = false;

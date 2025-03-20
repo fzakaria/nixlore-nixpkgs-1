@@ -1,21 +1,26 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdragon: update description to the one in upstream
-Date: Thu, 20 Mar 2025 11:24:09 +0000
-Message-ID: <391539.r2702255898@nixpkgs.nixlore.dev>
-In-Reply-To: <391539@nixpkgs.nixlore.dev>
-References: <391539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.0.87 -> 0.0.88
+Date: Thu, 20 Mar 2025 11:25:03 +0000
+Message-ID: <391532.c2740056219@nixpkgs.nixlore.dev>
+In-Reply-To: <391532@nixpkgs.nixlore.dev>
+References: <391532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391539#pullrequestreview-2702255898
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391532#issuecomment-2740056219
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM grats on your first contribution to nixpkgs!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If you are interested in maintaining this package, there are some other updates that can be done (such as changing `gpl3` to `gpl3Plus`, migrating to `by-name`, and possibly renaming to `dragon-drop`)
+Command: `nixpkgs-review pr 391532`
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paretosecurity

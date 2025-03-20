@@ -1,35 +1,94 @@
-From: "Joel Holdsworth" <joel@airwebreathe.org.uk>
+From: "coubi64" <coubi64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OWNERS: add @jhol as Docker tools owner
-Date: Thu, 20 Mar 2025 18:05:03 +0000
-Message-ID: <391621.patch.a34618952a66@nixpkgs.nixlore.dev>
-In-Reply-To: <391621@nixpkgs.nixlore.dev>
-References: <391621@nixpkgs.nixlore.dev>
+Subject: bambu-studio: failed to install network library
+Date: Thu, 20 Mar 2025 18:05:25 +0000
+Message-ID: <391622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391621/commits/a34618952a66f7e5c2e0f7eb06b9591d75b799c3
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391622
+X-GitHub-Login: coubi64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/OWNERS | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index ace82519d0d1..d716cc51125a 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -342,9 +342,9 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/top-level/php-packages.nix         @jtojnar @aanderse @drupol @globin @ma27 @talyz
- 
- # Docker tools
--/pkgs/build-support/docker                   @roberth
--/nixos/tests/docker-tools*                   @roberth
--/doc/build-helpers/images/dockertools.section.md  @roberth
-+/pkgs/build-support/docker                   @roberth @jhol
-+/nixos/tests/docker-tools*                   @roberth @jhol
-+/doc/build-helpers/images/dockertools.section.md  @roberth @jhol
- 
- # Blockchains
- /pkgs/applications/blockchains  @mmahut @RaghavSood
+- Stable (24.11)
+
+### Describe the bug
+
+With the latest bambu-studio package update, a library installation makes bambu-studio crash.
+
+In terminal, i have this error:
+
+> [frederic@pc-bureau:~]$ bambu-studio 
+[2025-03-20 18:58:48.774618] [0x00007f13875fd940] [trace]   Initializing StaticPrintConfigs
+add font of HarmonyOS_Sans_SC_Bold returns 1
+add font of HarmonyOS_Sans_SC_Regular returns 1
+loading network module at /home/frederic/.config/BambuStudio/plugins/libbambu_networking.so
+after dlopen, network_module is 0x2f9ffa40
+free(): invalid pointer
+Aborted (core dumped)
+
+
+
+
+### Steps to reproduce
+
+1) Launch Bambu Studio
+2) It tries to update and stop at 50%
+3) Then it crashes and shuts down
+
+### Expected behaviour
+
+update should succeed and application stay opened
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+[frederic@pc-bureau:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.19, NixOS, 24.11 (Vicuna), 24.11.715880.b75693fb46bf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/391622

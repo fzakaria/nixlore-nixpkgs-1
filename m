@@ -1,93 +1,45 @@
-From: "Silvio Ankermann" <silvio@booq.org>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mum: init at 0.5.1
-Date: Thu, 20 Mar 2025 21:09:07 +0000
-Message-ID: <391666.patch.381aa66c682e@nixpkgs.nixlore.dev>
-In-Reply-To: <391666@nixpkgs.nixlore.dev>
-References: <391666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.tensorrt: add linux-sbsa binaries for 10.8 and 10.9
+Date: Thu, 20 Mar 2025 21:19:05 +0000
+Message-ID: <391667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391666/commits/381aa66c682ed747cff7d9f79bab923dd9ccbc9e
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391667
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mum/package.nix | 68 +++++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/mu/mum/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/mu/mum/package.nix b/pkgs/by-name/mu/mum/package.nix
-new file mode 100644
-index 000000000000..0cc9ce86e3ab
---- /dev/null
-+++ b/pkgs/by-name/mu/mum/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cmake,
-+  pkg-config,
-+  alsa-lib,
-+  gdk-pixbuf,
-+  glib,
-+  libnotify,
-+  libopus,
-+  openssl,
-+  versionCheckHook,
-+  nix-update-script,
-+  installShellFiles,
-+
-+  withNotifications ? true,
-+  withOgg ? true,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mum";
-+  version = "0.5.1";
-+  src = fetchFromGitHub {
-+    owner = "mum-rs";
-+    repo = "mum";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r2isuwXq79dOQQWB+CsofYCLQYu9VKm7kzoxw103YV4=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-ey3nT6vZ5YOZGk08HykK9RxI7li+Sz+sER3HioGSXP0=";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    gdk-pixbuf
-+    glib
-+    libopus
-+    openssl
-+  ] ++ lib.optional withNotifications libnotify;
-+
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = lib.optional withNotifications "notifications" ++ lib.optional withOgg "ogg";
-+
-+  postInstall = ''
-+    installManPage documentation/*.{1,5}
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/mumctl";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Daemon/cli mumble client";
-+    homepage = "https://github.com/mum-rs/mum";
-+    changelog = "https://github.com/mum-rs/mum/releases/tag/v${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ lykos153 ];
-+    license = lib.licenses.mit;
-+  };
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391667
+base-commit: ea7081c5e52e941d51bdece429570609e2bea5c9

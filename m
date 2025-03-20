@@ -1,25 +1,25 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Thu, 20 Mar 2025 17:22:11 +0000
-Message-ID: <391520.rc2006121807@nixpkgs.nixlore.dev>
-In-Reply-To: <391520.rc2005983385@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev> <391520.rc2005983385@nixpkgs.nixlore.dev>
+Date: Thu, 20 Mar 2025 17:22:25 +0000
+Message-ID: <391520.rc2006122162@nixpkgs.nixlore.dev>
+In-Reply-To: <391520.rc2005981333@nixpkgs.nixlore.dev>
+References: <391520@nixpkgs.nixlore.dev> <391520.rc2005981333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2006121807
-X-GitHub-Login: adfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2006122162
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/update_impl.py b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
-> @@ -96,7 +117,7 @@ def fetchRepo() -> None:
->              "outputDir": outputDir,
->              "nixRepoAttrName": nixRepoAttrName,
->          }:
-> -            token: str | None = os.environ.get("GITHUB_TOKEN", None)
-> +            token: str | None = os.environ.get("NIXPKGS_GITHUB_TOKEN", None)
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+> @@ -55,6 +56,8 @@ let
+>      "ruby-tree-sitter.old"
+>      # this is the (unmaintained) rust language bindings, tree-sitter-rust is the grammar
+>      "rust-tree-sitter"
+> +    # this is the kotlin language bindings, tree-sitter-kotlin is the grammar
+> +    "kotlin-tree-sitter"
 
-The only occurrence is on master, where it explains how to use the script: https://github.com/NixOS/nixpkgs/blob/d1ff9abb5ce634284f78ecebbf4cb622bc866817/pkgs/development/tools/parsing/tree-sitter/default.nix#L29
+> I don't want to rebase now because it will make the MR less readable.
 
-The comment refers to `NIXPKGS_GITHUB_TOKEN`, while the script uses `GITHUB_TOKEN`, which is misleading. This change is necessary to make the comment useful. I’m fine with either name, but I felt prefixing it with `NIXPKGS_` was clearer.
+I disagree, it makes it easier to review if you have atomic commits (and fixups, see `git commit --fixup` and `git rebase --autosquash`).

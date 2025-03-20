@@ -1,60 +1,65 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] lib/modules: add nested 'headError.message'
-Date: Thu, 20 Mar 2025 11:42:44 +0000
-Message-ID: <391544.patch.50bef1944874@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] types/merge: move 'configuration' of submodules into nested attribute set
+Date: Thu, 20 Mar 2025 11:42:45 +0000
+Message-ID: <391544.patch.cd2e5bd46c01@nixpkgs.nixlore.dev>
 In-Reply-To: <391544@nixpkgs.nixlore.dev>
 References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/50bef19448743f2bd8c304c355e99d86470d97a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544/commits/cd2e5bd46c016666f8cd3c00f95d692479c3027d
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make headError extensible other information needs to be passed
-This seems to improve performance slightly
 ---
- lib/modules.nix | 2 +-
- lib/types.nix   | 8 +++++---
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ lib/tests/modules.sh                           | 4 ++--
+ lib/tests/modules/composed-types-valueMeta.nix | 4 ++--
+ lib/types.nix                                  | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index d7125e60b8e5..bb16acac7e24 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1169,7 +1169,7 @@ let
-           # check and merge share the same closure
-           # .headError is either non-present null or an error describing string
-           if checkedAndMerged.headError or null != null then
--            throw "A definition for option `${showOption loc}' is not of type `${type.description}'. TypeError: ${checkedAndMerged.headError}"
-+            throw "A definition for option `${showOption loc}' is not of type `${type.description}'. TypeError: ${checkedAndMerged.headError.message}"
-           else
-             checkedAndMerged.value
-         else if all (def: type.check def.value) defsFinal then
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index f48f04ae985a..bbc4ee9bdfe6 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -768,8 +768,8 @@ checkConfigOutput '2' config.listOfResult ./types-valueMeta.nix
+ 
+ # Check that composed types expose the 'valueMeta'
+ # attrsOf submodule (also on merged options,types)
+-checkConfigOutput '42' options.attrsOfModule.valueMeta.attrs.foo.options.bar.value ./composed-types-valueMeta.nix
+-checkConfigOutput '42' options.mergedAttrsOfModule.valueMeta.attrs.foo.options.bar.value ./composed-types-valueMeta.nix
++checkConfigOutput '42' options.attrsOfModule.valueMeta.attrs.foo.configuration.options.bar.value ./composed-types-valueMeta.nix
++checkConfigOutput '42' options.mergedAttrsOfModule.valueMeta.attrs.foo.configuration.options.bar.value ./composed-types-valueMeta.nix
+ 
+ # listOf submodule (also on merged options,types)
+ checkConfigOutput '42' config.listResult ./composed-types-valueMeta.nix
+diff --git a/lib/tests/modules/composed-types-valueMeta.nix b/lib/tests/modules/composed-types-valueMeta.nix
+index b95a0c8c6112..734917f8b67d 100644
+--- a/lib/tests/modules/composed-types-valueMeta.nix
++++ b/lib/tests/modules/composed-types-valueMeta.nix
+@@ -64,10 +64,10 @@ in
+         ];
+         # Result options to expose the list module to bash as plain attribute path
+         options.listResult = mkOption {
+-          default = (builtins.head options.listOfModule.valueMeta.list).options.bar.value;
++          default = (builtins.head options.listOfModule.valueMeta.list).configuration.options.bar.value;
+         };
+         options.mergedListResult = mkOption {
+-          default = (builtins.head options.mergedListOfModule.valueMeta.list).options.bar.value;
++          default = (builtins.head options.mergedListOfModule.valueMeta.list).configuration.options.bar.value;
+         };
+       }
+     )
 diff --git a/lib/types.nix b/lib/types.nix
-index 40d0eb6c49f8..6b8386089eac 100644
+index 6b8386089eac..6b51f9254a00 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -104,7 +104,7 @@ let
-     let
-       invalidDefs = filter (def: !check def.value) defs;
-     in
--    if invalidDefs != [ ] then "Definition values: ${showDefs invalidDefs}" else null;
-+    if invalidDefs != [ ] then { message = "Definition values: ${showDefs invalidDefs}"; } else null;
- 
-   outer_types = rec {
-     isType = type: x: (x._type or "") == type;
-@@ -1450,8 +1450,10 @@ let
-                       valueMeta = {
-                         inherit headError;
-                       };
--                      headError = "The option `${showOption loc}` is neither a value of type `${t1.description}` nor `${t2.description}`, Definition values: ${showDefs defs}";
--                      value = null;
-+                      headError = {
-+                        message = "The option `${showOption loc}` is neither a value of type `${t1.description}` nor `${t2.description}`, Definition values: ${showDefs defs}";
-+                      };
-+                      value = abort "(t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type.";
-                     };
-               in
-               checkedAndMerged;
+@@ -1264,7 +1264,7 @@ let
+               {
+                 headError = checkDefsForError check loc defs;
+                 value = configuration.config;
+-                valueMeta = configuration;
++                valueMeta = { inherit configuration; };
+               };
+           };
+           emptyValue = {

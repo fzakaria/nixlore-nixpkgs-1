@@ -1,19 +1,17 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: Fix reading generations for primary profile and specialisations
-Date: Thu, 20 Mar 2025 08:18:38 +0000
-Message-ID: <391210.r2701644875@nixpkgs.nixlore.dev>
-In-Reply-To: <391210@nixpkgs.nixlore.dev>
-References: <391210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nextcloud: update
+Date: Thu, 20 Mar 2025 08:20:41 +0000
+Message-ID: <391408.c2739543739@nixpkgs.nixlore.dev>
+In-Reply-To: <391408@nixpkgs.nixlore.dev>
+References: <391408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391210#pullrequestreview-2701644875
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391408#issuecomment-2739543739
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Duplicate of #391326?
 
-Tested, works
-
-Reviewed-by: lzcunt <lzcunt@users.noreply.github.com>
+Indeed!

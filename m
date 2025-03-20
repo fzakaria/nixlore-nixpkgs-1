@@ -1,43 +1,41 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "misilelaboratory" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] tzdata: Fix compilation for FreeBSD pkgsStatic
-Date: Thu, 20 Mar 2025 20:36:55 +0000
-Message-ID: <391655.patch.52337ac5f518@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] expat: 2.6.4 -> 2.7.0
+Date: Thu, 20 Mar 2025 20:36:56 +0000
+Message-ID: <391655.patch.102f4b0e09a3@nixpkgs.nixlore.dev>
 In-Reply-To: <391655@nixpkgs.nixlore.dev>
 References: <391655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391655/commits/52337ac5f518ae1782243dba82b3352d710ccc75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391655/commits/102f4b0e09a3e4bd68046253ca058d2c229bb6ec
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The TIMEX and FITS_IN stuff here is sketchy, but ultimately it is
-replicating a feature from some other libc which tells tzdata that it
-should not reimplement timegm and friends.
-
-These flags don't break the shared build, but the shared build only
-worked because tzdata was allowed to redefine symbols from libc. This no
-longer works when statically linking libc.a.
+https://github.com/libexpat/libexpat/blob/R_2_7_0/expat/Changes
 ---
- pkgs/by-name/tz/tzdata/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ex/expat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index 00b44e0a59c6..68ddcb8a2fb8 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -57,6 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
-       "CFLAGS+=-DHAVE_SETENV=0"
-       "CFLAGS+=-DHAVE_SYMLINK=0"
-       "CFLAGS+=-DRESERVE_STD_EXT_IDS"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-+      "CFLAGS+=-DNETBSD_INSPIRED=0"
-+      "CFLAGS+=-DSTD_INSPIRED=0"
-+      "CFLAGS+=-DUSE_TIMEX_T=1"
-+      "CFLAGS+=-DMKTIME_FITS_IN\\(min,max\\)=0"
-+      "CFLAGS+=-DEXTERN_TIMEOFF=1"
-     ];
+diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
+index c58856b24772..66617a03b59d 100644
+--- a/pkgs/by-name/ex/expat/package.nix
++++ b/pkgs/by-name/ex/expat/package.nix
+@@ -18,7 +18,7 @@
+ # files.
  
-   enableParallelBuilding = true;
+ let
+-  version = "2.6.4";
++  version = "2.7.0";
+   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     url =
+       with finalAttrs;
+       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
+-    hash = "sha256-ppVina4EcFWzfVCg/0d20dRdCkyELPTM7hWEQfVf9+4=";
++    hash = "sha256-Jd8T3SgZ6F+yehzgQxdytwR9cq+BrnjcJrTG4IBfSNE=";
+   };
+ 
+   strictDeps = true;

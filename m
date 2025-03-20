@@ -1,33 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cosmic-applets: 1.0.0-alpha.1 -> 1.0.0-alpha.6
-Date: Thu, 20 Mar 2025 10:06:39 +0000
-Message-ID: <391521.c2739822825@nixpkgs.nixlore.dev>
-In-Reply-To: <391521@nixpkgs.nixlore.dev>
-References: <391521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
+Date: Thu, 20 Mar 2025 10:07:21 +0000
+Message-ID: <391514.c2739824629@nixpkgs.nixlore.dev>
+In-Reply-To: <391514@nixpkgs.nixlore.dev>
+References: <391514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391521#issuecomment-2739822825
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2739824629
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391521`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-applets
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-applets
+That's not what `stateVersion` is for, really.

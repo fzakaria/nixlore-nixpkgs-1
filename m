@@ -1,27 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miktex: init at 25.2
-Date: Fri, 21 Mar 2025 08:42:32 +0000
-Message-ID: <391729.rc2007097779@nixpkgs.nixlore.dev>
-In-Reply-To: <391729.patch.3b5793deb59c@nixpkgs.nixlore.dev>
-References: <391729@nixpkgs.nixlore.dev> <391729.patch.3b5793deb59c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 1.39.1 -> 1.39.2
+Date: Fri, 21 Mar 2025 08:44:47 +0000
+Message-ID: <391717.r2705144931@nixpkgs.nixlore.dev>
+In-Reply-To: <391717@nixpkgs.nixlore.dev>
+References: <391717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391729#discussion_r2007097779
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391717#pullrequestreview-2705144931
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miktex/package.nix b/pkgs/by-name/mi/miktex/package.nix
-> @@ -0,0 +1,202 @@
-> [...]
-> +  libressl,
-> +  pixman,
-> +  libpng,
-> +  poppler,
-> +  popt,
-> +  uriparser,
-> +  zziplib,
-> +  kdePackages,
+Approved.
 
-Why do you use kdePackages instead of qt6? What's the difference?
+LGTM
+
+Reviewed-by: arnarg <arnarg@users.noreply.github.com>

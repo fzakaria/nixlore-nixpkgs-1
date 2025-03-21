@@ -1,59 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mkdocs-awesome-nav: 2.10.1 -> 3.0.0
-Date: Fri, 21 Mar 2025 12:44:19 +0000
-Message-ID: <389086.c2743261805@nixpkgs.nixlore.dev>
-In-Reply-To: <389086@nixpkgs.nixlore.dev>
-References: <389086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.hypothesis: remove enum34
+Date: Fri, 21 Mar 2025 14:07:49 +0000
+Message-ID: <389263.c2743481054@nixpkgs.nixlore.dev>
+In-Reply-To: <389263@nixpkgs.nixlore.dev>
+References: <389263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389086#issuecomment-2743261805
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389263#issuecomment-2743481054
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> `python2Packages.hypothesis` does not eval anyway
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389086`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mkdocs-awesome-nav
-- python312Packages.mkdocs-awesome-nav.dist
-- python313Packages.mkdocs-awesome-nav
-- python313Packages.mkdocs-awesome-nav.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mkdocs-awesome-nav
-- python312Packages.mkdocs-awesome-nav.dist
-- python313Packages.mkdocs-awesome-nav
-- python313Packages.mkdocs-awesome-nav.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mkdocs-awesome-nav
-- python312Packages.mkdocs-awesome-nav.dist
-- python313Packages.mkdocs-awesome-nav
-- python313Packages.mkdocs-awesome-nav.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mkdocs-awesome-nav
-- python312Packages.mkdocs-awesome-nav.dist
-- python313Packages.mkdocs-awesome-nav
-- python313Packages.mkdocs-awesome-nav.dist
+Before this PR, `python2Packages.hypothesis` _did eval successfully_ with `allowUnsafe`. Hence the patch broke hypothesis on python 2.7, which is unfortunately necessary for some legacy applications (such as gimp2 plugins). Is it okay if I make a PR to revert this patch? 🥺 I know python2 is unsafe (and not evaluated by hydra) but it is still relied on by some old apps, unfortunately...

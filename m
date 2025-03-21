@@ -1,15 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] freeimage: unstable-2021-11-01 -> 3.18.0-unstable-2024-04-18
-Date: Fri, 21 Mar 2025 14:13:48 +0000
-Message-ID: <369766.merged.1742566428@nixpkgs.nixlore.dev>
-In-Reply-To: <369766@nixpkgs.nixlore.dev>
-References: <369766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chafa: support avif, jxl and svg image formats; add zsh completion; split outputs
+Date: Fri, 21 Mar 2025 17:14:07 +0000
+Message-ID: <369630.rc2008000834@nixpkgs.nixlore.dev>
+In-Reply-To: <369630.rc2007330173@nixpkgs.nixlore.dev>
+References: <369630@nixpkgs.nixlore.dev> <369630.rc2007330173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369766
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369630#discussion_r2008000834
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 218681f7b4b72d57f035450863f54c0c49e9748d.
+> diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
+> @@ -27,22 +30,30 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  outputs = [
+> +    "bin"
+> +    "dev"
+> +    "man"
+> +    "out"
+> +  ];
+> +
+
+Nope, that's fine.

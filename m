@@ -1,17 +1,29 @@
-From: "xbz-24" <xbz-24@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dpp: 10.1.1 -> 10.1.2
-Date: Fri, 21 Mar 2025 01:34:57 +0000
-Message-ID: <391712.r2704508419@nixpkgs.nixlore.dev>
-In-Reply-To: <391712@nixpkgs.nixlore.dev>
-References: <391712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliflux: init at 1.8.0
+Date: Fri, 21 Mar 2025 01:46:09 +0000
+Message-ID: <391697.rc2006714050@nixpkgs.nixlore.dev>
+In-Reply-To: <391697.patch.b4eaaeeef8e8@nixpkgs.nixlore.dev>
+References: <391697@nixpkgs.nixlore.dev> <391697.patch.b4eaaeeef8e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391712#pullrequestreview-2704508419
-X-GitHub-Login: xbz-24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391697#discussion_r2006714050
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cl/cliflux/package.nix b/pkgs/by-name/cl/cliflux/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cliflux";
+> +  version = "1.8.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "spencerwi";
+> +    repo = "cliflux";
+> +    rev = "v${version}";
 
-Reviewed-by: xbz-24 <xbz-24@users.noreply.github.com>
+```suggestion
+    tag = "v${version}";
+```

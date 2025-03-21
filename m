@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ckzg: 2.0.1 -> 2.1.0
-Date: Fri, 21 Mar 2025 20:56:37 +0000
-Message-ID: <390840.merged.1742590597@nixpkgs.nixlore.dev>
-In-Reply-To: <390840@nixpkgs.nixlore.dev>
-References: <390840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlir: emit libMLIR.so for not-static host platforms
+Date: Fri, 21 Mar 2025 21:33:55 +0000
+Message-ID: <390756.c2744489788@nixpkgs.nixlore.dev>
+In-Reply-To: <390756@nixpkgs.nixlore.dev>
+References: <390756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390840
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390756#issuecomment-2744489788
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd9e50c08e60badd5542ad7e875a422c2441b5f1.
+I think we're good to merge here, I'll merge it

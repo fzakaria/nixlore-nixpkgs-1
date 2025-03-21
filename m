@@ -1,17 +1,21 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ISSUE_TEMPLATES: remove the package request template
-Date: Fri, 21 Mar 2025 19:21:19 +0000
-Message-ID: <391926.r2707042666@nixpkgs.nixlore.dev>
-In-Reply-To: <391926@nixpkgs.nixlore.dev>
-References: <391926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] workflows/build-nixos-manual: run on aarch64-linux too and upload the result
+Date: Fri, 21 Mar 2025 19:22:58 +0000
+Message-ID: <391928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391926#pullrequestreview-2707042666
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391928
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Since we distribute for `aarch64-linux` platform too, it makes sense the CI to test both platforms for NixOS module (manual) related changes.
 
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Additionally upload the result dir, so if anyone wants to check it without building locally, they totally can.
+
+Tested in https://github.com/JohnRTitor/nixpkgs/actions/runs/13999244787
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391928
+base-commit: 8dbc39f6e074b2263335787d307319b115b58293

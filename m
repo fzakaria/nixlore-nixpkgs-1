@@ -1,24 +1,21 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
-Date: Fri, 21 Mar 2025 12:29:53 +0000
-Message-ID: <390602.rc2007484629@nixpkgs.nixlore.dev>
-In-Reply-To: <390602.rc2007466667@nixpkgs.nixlore.dev>
-References: <390602@nixpkgs.nixlore.dev> <390602.rc2007466667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/test-driver: improve error reporting and assertions
+Date: Fri, 21 Mar 2025 12:41:12 +0000
+Message-ID: <390996.c2743254718@nixpkgs.nixlore.dev>
+In-Reply-To: <390996@nixpkgs.nixlore.dev>
+References: <390996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#discussion_r2007484629
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390996#issuecomment-2743254718
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jb/jbigkit/package.nix b/pkgs/by-name/jb/jbigkit/package.nix
-> @@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-3nEGtr+vSV1oZcfdesbKE4G9EuDYFAXqgefyFnJj2TI=";
->    };
->  
-> -  patches = [
-> +  patches = lib.optional stdenv.hostPlatform.isLinux [
+@tfc as discussed yesterday, there are now two classes:
+* `MachineError` that gets the full stacktrace, but a special error-prefix
+* `RequestedAssertionFailed` for failing `unittest` assertions and failing `machine.succeed` etc. with a prefix as well and a collapsed stack trace.
 
-Although these patches are able to work, I don't think they are necessary. The builds with homebrew are successful: https://github.com/Homebrew/homebrew-core/blob/4cd5165d5645d6cc0c7e10f543c2bceddfd44b32/Formula/j/jbigkit.rb
-And I also haven't found any issues after testing.
+I pushed another commit switching to the `ipython` integration of ptpython to not stop interactive sessions on `sys.exit` (fixes #180089 and also the handlers on this branch that use sys.exit after the exception printing).
+
+Let me know if I missed something!

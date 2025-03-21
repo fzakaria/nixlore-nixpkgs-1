@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] or-tools: 9.7 -> 9.11
-Date: Fri, 21 Mar 2025 21:07:04 +0000
-Message-ID: <327509.c2744448601@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 21:56:36 +0000
+Message-ID: <327509.c2744534576@nixpkgs.nixlore.dev>
 In-Reply-To: <327509@nixpkgs.nixlore.dev>
 References: <327509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327509#issuecomment-2744448601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327509#issuecomment-2744534576
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,11 +19,10 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 327509`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  :x: 1 package failed to build:
 
-- openroad
 - python313Packages.ortools (python313Packages.ortools.python)
 
   :white_check_mark: 6 packages built:

@@ -1,27 +1,58 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copilot-language-server: fix dynamically linked error in copilot-language-server derivation
-Date: Fri, 21 Mar 2025 22:09:51 +0000
-Message-ID: <391748.rc2008404429@nixpkgs.nixlore.dev>
-In-Reply-To: <391748.patch.b4915b8bb6f2@nixpkgs.nixlore.dev>
-References: <391748@nixpkgs.nixlore.dev> <391748.patch.b4915b8bb6f2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mkosi_24.3-unstable-2024-08-28_=E2=86=92_25.3?=
+Date: Fri, 21 Mar 2025 22:10:24 +0000
+Message-ID: <391967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391748#discussion_r2008404429
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391967
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-> @@ -37,10 +36,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +
-> +  nativeBuildInputs = [ autoPatchelfHook ];
-> +  buildInputs = [ stdenv.cc.cc.lib ];
-> +
->    installPhase = ''
->      runHook preInstall
->  
-> -    install -Dt "$out"/bin "${os}-${arch}"/copilot-language-server
+### Nixpkgs version
 
-Why removing this ?
+- Unstable (25.05)
+
+### Package name
+
+mkosi
+
+### Upstream version
+
+25.3
+
+### Nixpkgs version
+
+unstable
+
+### Changelog
+
+https://github.com/systemd/mkosi/releases/tag/v25.3
+
+### Notify maintainers
+
+@malt3 
+@msanft 
+
+(I have tried updating myself but rebasing the patches seems a bit too difficult for me.)
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/391967

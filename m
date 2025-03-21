@@ -1,85 +1,232 @@
 From: "stove" <stove@rivosinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cc-wrapper: add support for llvm flang
-Date: Fri, 21 Mar 2025 20:33:28 +0000
-Message-ID: <391942.patch.22daf679eb4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] flang,flang-rt: add initial packages
+Date: Fri, 21 Mar 2025 20:33:29 +0000
+Message-ID: <391942.patch.11f9ea159871@nixpkgs.nixlore.dev>
 In-Reply-To: <391942@nixpkgs.nixlore.dev>
 References: <391942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391942/commits/22daf679eb4f1ac70837bb1f3513547889c7d902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391942/commits/11f9ea1598716fe74ab92ae385b594d995f66854
 X-GitHub-Login: picostove
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flang mostly looks like clang, but supports only a subset of flags
-and has a different flag to invoke the compiler (-fc1).
 ---
- pkgs/build-support/cc-wrapper/cc-wrapper.sh |  2 +-
- pkgs/build-support/cc-wrapper/default.nix   | 19 ++++++++++++-------
- 2 files changed, 13 insertions(+), 8 deletions(-)
+ .../compilers/llvm/common/default.nix         | 22 +++++
+ .../llvm/common/flang-rt/default.nix          | 77 ++++++++++++++++++
+ .../compilers/llvm/common/flang/default.nix   | 81 +++++++++++++++++++
+ 3 files changed, 180 insertions(+)
+ create mode 100644 pkgs/development/compilers/llvm/common/flang-rt/default.nix
+ create mode 100644 pkgs/development/compilers/llvm/common/flang/default.nix
 
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index a6120931381e..0726eb4bfd52 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -44,7 +44,7 @@ while (( "$n" < "$nParams" )); do
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index 225abc626e42..9f2378372f12 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -474,6 +474,25 @@ let
+       bolt = callPackage ./bolt {
+       };
+     }
++    // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "21") {
++      flang-unwrapped = callPackage ./flang {
++        # The C++ template instantiations in flang frequently cause g++ to be
++        # OOM-killed, so use clang++ instead.
++        stdenv = overrideCC stdenv buildLlvmTools.clang;
++      };
++      flang = wrapCCWith (rec {
++        inherit (buildLlvmTools.clang) libcxx;
++        cc = tools.flang-unwrapped;
++        bintools = bintools';
++        extraPackages = [ targetLlvmLibraries.flang-rt ];
++        extraBuildCommands =
++          mkExtraBuildCommands0 cc
++          + ''
++            ln -s "${targetLlvmLibraries.flang-rt}/lib/clang/${clangVersion}/lib/${stdenv.targetPlatform.config}" "$rsrc"/lib
++            echo -L"$rsrc"/lib >> $out/nix-support/cc-ldflags
++          '';
++      });
++    }
+   );
  
-     case "$p" in
-         -[cSEM] | -MM) dontLink=1 ;;
--        -cc1) cc1=1 ;;
-+        -cc1 | -fc1) cc1=1 ;;
-         -nostdinc) cInclude=0 cxxInclude=0 ;;
-         -nostdinc++) cxxInclude=0 ;;
-         -nostdlib) cxxLibrary=0 ;;
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index eadcd5bf0bcc..a0efd9760d39 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -444,10 +444,15 @@ stdenvNoCC.mkDerivation {
-     ''
+   libraries = lib.makeExtensible (
+@@ -581,6 +600,9 @@ let
+         libc = if stdenv.targetPlatform.libc == "llvm" then libraries.libc-full else libraries.libc-overlay;
+       }
+     )
++    // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "21") {
++      flang-rt = callPackage ./flang-rt { };
++    }
+   );
  
-     + optionalString cc.langFortran or false ''
--      wrap ${targetPrefix}gfortran $wrapper $ccPath/${targetPrefix}gfortran
--      ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}g77
--      ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}f77
--      export named_fc=${targetPrefix}gfortran
-+      if [ -e $ccPath/${targetPrefix}gfortran ]; then
-+        wrap ${targetPrefix}gfortran $wrapper $ccPath/${targetPrefix}gfortran
-+        ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}g77
-+        ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}f77
-+        export named_fc=${targetPrefix}gfortran
-+      elif [ -e $ccPath/flang ]; then
-+        wrap ${targetPrefix}flang $wrapper $ccPath/flang
-+        export named_fc=${targetPrefix}flang
-+      fi
-     ''
- 
-     + optionalString cc.langJava or false ''
-@@ -556,7 +561,7 @@ stdenvNoCC.mkDerivation {
-       touch "$out/nix-support/libc-ldflags"
-     '' + optionalString (!isArocc) ''
-       echo "-B${libc_lib}${libc.libdir or "/lib/"}" >> $out/nix-support/libc-crt1-cflags
--    '' + optionalString (!(cc.langD or false)) ''
-+    '' + optionalString (!(cc.langD or false) && !(cc.langFortran or false)) ''
-       echo "-${if isArocc then "I" else "idirafter"} ${libc_dev}${libc.incdir or "/include"}" >> $out/nix-support/libc-cflags
-     '' + optionalString (isGNU && (!(cc.langD or false))) ''
-       for dir in "${cc}"/lib/gcc/*/*/include-fixed; do
-@@ -592,7 +597,7 @@ stdenvNoCC.mkDerivation {
-     # already knows how to find its own libstdc++, and adding
-     # additional -isystem flags will confuse gfortran (see
-     # https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903)
--    + optionalString (libcxx == null && isClang && (useGccForLibs && gccForLibs.langCC or false)) ''
-+    + optionalString (libcxx == null && isClang && (cc.langCC or false) && (useGccForLibs && gccForLibs.langCC or false)) ''
-       for dir in ${gccForLibs}/include/c++/*; do
-         echo "-isystem $dir" >> $out/nix-support/libcxx-cxxflags
-       done
-@@ -646,7 +651,7 @@ stdenvNoCC.mkDerivation {
-     # no `/usr/include`, there’s essentially no risk to dropping
-     # the flag there. See discussion in NixOS/nixpkgs#191152.
-     #
--    + optionalString ((cc.isClang or false) && !(cc.isROCm or false) && !targetPlatform.isDarwin) ''
-+    + optionalString ((cc.isClang or false) && !(cc.isROCm or false) && !targetPlatform.isDarwin && ((cc.langC or false) || (cc.langCC or false))) ''
-       echo " -nostdlibinc" >> $out/nix-support/cc-cflags
-     ''
- 
+   noExtend = extensible: lib.attrsets.removeAttrs extensible [ "extend" ];
+diff --git a/pkgs/development/compilers/llvm/common/flang-rt/default.nix b/pkgs/development/compilers/llvm/common/flang-rt/default.nix
+new file mode 100644
+index 000000000000..2698b2059694
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/flang-rt/default.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  llvm_meta,
++  src ? null,
++  monorepoSrc ? null,
++  runCommand,
++  cmake,
++  libclang,
++  libllvm,
++  mlir,
++  ninja,
++  python3,
++  flang-unwrapped,
++  version,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "flang-rt";
++  inherit version;
++
++  src =
++    if monorepoSrc != null then
++      runCommand "${finalAttrs.pname}-src-${version}"
++        {
++          inherit (monorepoSrc) passthru;
++        }
++        (''
++          mkdir -p "$out"
++          cp -r ${monorepoSrc}/cmake "$out"
++
++          mkdir -p "$out/llvm"
++          cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
++          cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
++          cp -r ${monorepoSrc}/third-party "$out"
++
++          cp -r ${monorepoSrc}/${finalAttrs.pname} "$out"
++          cp -r ${monorepoSrc}/flang "$out"
++          cp -r ${monorepoSrc}/runtimes "$out"
++        '')
++    else
++      src;
++
++  sourceRoot = "${finalAttrs.src.name}/runtimes";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [
++    flang-unwrapped
++    cmake
++    ninja
++    python3
++  ];
++  buildInputs = [
++    libclang
++    libllvm
++    mlir
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "LLVM_DEFAULT_TARGET_TRIPLE" stdenv.hostPlatform.config)
++    (lib.cmakeFeature "CMAKE_Fortran_COMPILER" "${flang-unwrapped}/bin/flang")
++    (lib.cmakeBool "CMAKE_Fortran_COMPILER_WORKS" true)
++    (lib.cmakeBool "CMAKE_Fortran_COMPILER_SUPPORTS_F90" true)
++    (lib.cmakeFeature "CLANG_DIR" "${libclang.dev}/lib/cmake/clang")
++    (lib.cmakeFeature "MLIR_DIR" "${mlir.dev}/lib/cmake/mlir")
++    (lib.cmakeFeature "LLVM_DIR" "${libllvm.dev}/lib/cmake/llvm")
++    (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "flang-rt")
++  ];
++
++  meta = llvm_meta // {
++    homepage = "https://flang.llvm.org";
++    description = "LLVM Fortran Runtime";
++  };
++})
+diff --git a/pkgs/development/compilers/llvm/common/flang/default.nix b/pkgs/development/compilers/llvm/common/flang/default.nix
+new file mode 100644
+index 000000000000..cd9544ed2306
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/flang/default.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  stdenv,
++  llvm_meta,
++  src ? null,
++  monorepoSrc ? null,
++  runCommand,
++  cmake,
++  libclang,
++  libllvm,
++  libxml2,
++  python3,
++  lit,
++  mlir,
++  ninja,
++  version,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "flang";
++  inherit version;
++
++  src =
++
++    if monorepoSrc != null then
++      runCommand "${finalAttrs.pname}-src-${finalAttrs.version}"
++        {
++          inherit (monorepoSrc) passthru;
++        }
++        ''
++          mkdir -p "$out"
++          cp -r ${monorepoSrc}/cmake "$out"
++          cp -r ${monorepoSrc}/flang-rt "$out"
++          cp -r ${monorepoSrc}/${finalAttrs.pname} "$out"
++        ''
++    else
++      src;
++
++  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    python3
++  ];
++  buildInputs = [
++    libclang
++    libllvm
++    libxml2
++    mlir
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "CLANG_DIR" "${libclang.dev}/lib/cmake/clang")
++    (lib.cmakeFeature "MLIR_DIR" "${mlir.dev}/lib/cmake/mlir")
++    (lib.cmakeFeature "LLVM_DIR" "${libllvm.dev}/lib/cmake/llvm")
++    (lib.cmakeBool "MLIR_LINK_MLIR_DYLIB" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeFeature "LLVM_EXTERNAL_LIT" "${lit}/bin/lit")
++    (lib.cmakeFeature "LLVM_LIT_ARGS" "-v")
++    # Tests depend on test libs from MLIR which are only available in a
++    # build tree.
++    (lib.cmakeBool "FLANG_INCLUDE_TESTS" false)
++  ];
++
++  passthru = {
++    # Used by cc-wrapper to determine whether or not the default setup hook is enabled.
++    langC = false;
++    langCC = false;
++    langFortran = true;
++    isClang = true;
++
++    hardeningUnsupportedFlags = [
++      "zerocallusedregs"
++      "stackprotector"
++    ];
++  };
++
++  meta = llvm_meta // {
++    homepage = "https://flang.llvm.org";
++    description = "LLVM Fortran Compiler";
++  };
++})

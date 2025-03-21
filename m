@@ -1,28 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "adfaure" <adfaure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitbox-bridge: add systemd service and udev rule for linux distributions
-Date: Fri, 21 Mar 2025 17:15:01 +0000
-Message-ID: <391415.rc2008002154@nixpkgs.nixlore.dev>
-In-Reply-To: <391415.patch.da388d364496@nixpkgs.nixlore.dev>
-References: <391415@nixpkgs.nixlore.dev> <391415.patch.da388d364496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
+Date: Fri, 21 Mar 2025 17:16:01 +0000
+Message-ID: <391520.c2743983199@nixpkgs.nixlore.dev>
+In-Reply-To: <391520@nixpkgs.nixlore.dev>
+References: <391520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391415#discussion_r2008002154
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2743983199
+X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
-> @@ -34,6 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      libudev-zero
->    ];
->  
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    mkdir -p $out/lib/systemd/user
-> +    substitute ${./bitbox-bridge.service} $out/lib/systemd/user/bitbox-bridge.service \
-> +      --subst-var-by bitbox-bridge $out/bin/bitbox-bridge
-> +    install -Dt $out/lib/udev/rules.d ${./rules.d}/*
+> > > We should keep the commit history clean- can we squash the fixups?
+> > 
+> > 
+> > I split everything into atomics commit for the review.
+> > Indeed, the goal is to merge, but should I do it know?
+> > Please be mindful of my time, git manipulations like that take time and can be error-prone.
+> 
+> The commit conventions specify that fixups should be squashed if I understand this correctly:
+> 
+> https://github.com/NixOS/nixpkgs/blob/34d74de2485e173ddd16f321d3373e37aa0039b6/CONTRIBUTING.md?plain=1#L498-L499
 
-De we have to maintain the udev rules ourselves, on Nixpkgs? Does upstream not provide these in their repo? 
-
-EDIT: Looks like we can copy these from the src. https://github.com/BitBoxSwiss/bitbox-bridge/blob/63385207a0fb37f9bd7f0ff351214981a9b76d75/bitbox-bridge/release/linux/hid-digitalbitbox.rules
+It is done! Please let me know if it works for you.

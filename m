@@ -1,81 +1,47 @@
-From: "Jono" <jono@foodnotblogs.com>
+From: "eduhoribe" <eduhoribe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ticktick: add arch64 binary
-Date: Fri, 21 Mar 2025 01:01:10 +0000
-Message-ID: <391709.patch.9cc14708b60a@nixpkgs.nixlore.dev>
-In-Reply-To: <391709@nixpkgs.nixlore.dev>
-References: <391709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orca-slicer: v2.3.0-rc -> v2.3.0
+Date: Fri, 21 Mar 2025 01:04:04 +0000
+Message-ID: <391710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391709/commits/9cc14708b60a9f5806897724c96cfd174d9e83a4
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391710
+X-GitHub-Login: eduhoribe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/ticktick/package.nix | 34 ++++++++++++++++++++--------
- 1 file changed, 25 insertions(+), 9 deletions(-)
+https://github.com/SoftFever/OrcaSlicer/releases/tag/v2.3.0
 
-diff --git a/pkgs/by-name/ti/ticktick/package.nix b/pkgs/by-name/ti/ticktick/package.nix
-index 188aee8e1783..0176b8a30811 100644
---- a/pkgs/by-name/ti/ticktick/package.nix
-+++ b/pkgs/by-name/ti/ticktick/package.nix
-@@ -14,14 +14,26 @@
-   xdg-utils,
-   systemd,
- }:
-+let
-+  baseUrl = "https://d2atcrkye2ik4e.cloudfront.net/download";
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ticktick";
-   version = "6.0.21";
- 
--  src = fetchurl {
--    url = "https://d2atcrkye2ik4e.cloudfront.net/download/linux/linux_deb_x64/ticktick-${finalAttrs.version}-amd64.deb";
--    hash = "sha256-e5N20FL2c6XdkDax0SMGigLuatXKZxb9c53sqQ5XVtM=";
--  };
-+  src =
-+    if stdenv.hostPlatform.system == "x86_64-linux" then
-+      fetchurl {
-+        url = "${baseUrl}/linux/linux_deb_x64/ticktick-${finalAttrs.version}-amd64.deb";
-+        hash = "sha256-e5N20FL2c6XdkDax0SMGigLuatXKZxb9c53sqQ5XVtM=";
-+      }
-+    else if stdenv.hostPlatform.system == "aarch64-linux" then
-+      fetchurl {
-+        url = "${baseUrl}/linux/linux_deb_arm64/ticktick-${finalAttrs.version}-arm64.deb";
-+        hash = "sha256-6/nzPL+TeEE31S0ngmsUFPZEfWtt4PVAEkMqSa8OpYI=";
-+      }
-+    else
-+      throw "Unsupported system: ${stdenv.hostPlatform.system}";
- 
-   nativeBuildInputs = [
-     wrapGAppsHook3
-@@ -40,9 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   # Needed to make the process get past zygote_linux fork()'ing
--  runtimeDependencies = [
--    systemd
--  ];
-+  runtimeDependencies = [ systemd ];
- 
-   unpackPhase = ''
-     runHook preUnpack
-@@ -71,8 +81,14 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Powerful to-do & task management app with seamless cloud synchronization across all your devices";
-     homepage = "https://ticktick.com/home/";
-     license = licenses.unfree;
--    maintainers = with maintainers; [ hbjydev ];
--    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [
-+      hbjydev
-+      jonocodes
-+    ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-   };
- })
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391710
+base-commit: c98309136616cd6664e46974bbae1c6109a49036

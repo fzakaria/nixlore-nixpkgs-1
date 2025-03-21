@@ -1,100 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.mcpadapt: init at 0.0.15
-Date: Fri, 21 Mar 2025 09:31:44 +0000
-Message-ID: <391788.patch.56561382a60c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.smolagents: 1.11.0 -> 1.12.0
+Date: Fri, 21 Mar 2025 09:31:45 +0000
+Message-ID: <391788.patch.a4359d6892b1@nixpkgs.nixlore.dev>
 In-Reply-To: <391788@nixpkgs.nixlore.dev>
 References: <391788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391788/commits/56561382a60c15ad227ff689c05ebe5c6b4419f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391788/commits/a4359d6892b12539c04a9d28e70fbe7be4d43a3b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MCP servers tool
+Diff: https://github.com/huggingface/smolagents/compare/refs/tags/v1.11.0...v1.12.0
 
-https://github.com/grll/mcpadapt
+Changelog: https://github.com/huggingface/smolagents/releases/tag/vv1.12.0
 ---
- .../python-modules/mcpadapt/default.nix       | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/mcpadapt/default.nix
+ pkgs/development/python-modules/smolagents/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcpadapt/default.nix b/pkgs/development/python-modules/mcpadapt/default.nix
-new file mode 100644
-index 000000000000..26de74d821ca
---- /dev/null
-+++ b/pkgs/development/python-modules/mcpadapt/default.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  jsonref,
-+  langchain,
-+  langgraph,
-+  llama-index,
-+  mcp,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  python-dotenv,
-+  smolagents,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mcpadapt";
-+  version = "0.0.15";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "grll";
-+    repo = "mcpadapt";
-+    tag = "v${version}";
-+    hash = "sha256-Cpm6jfdAyhMNc3bnDcF42G24VdStM2OpDTsGHS4IEMM=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    jsonref
-+    mcp
-+    python-dotenv
-+  ];
-+
-+  optional-dependencies = {
-+    langchain = [
-+      langchain
-+      # langchain-anthropic
-+      langgraph
-+    ];
-+    llamaindex = [ llama-index ];
-+  };
-+
-+  pythonImportsCheck = [ "mcpadapt" ];
-+
-+  # Circular dependency smolagents
-+  doCheck = false;
-+
-+  meta = {
-+    description = "MCP servers tool";
-+    homepage = "https://github.com/grll/mcpadapt";
-+    changelog = "https://github.com/grll/mcpadapt/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 91c1643f8a60..02c83b6f8cdc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8226,6 +8226,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
+index 678f2e9fb46a..61fa37b7f9c0 100644
+--- a/pkgs/development/python-modules/smolagents/default.nix
++++ b/pkgs/development/python-modules/smolagents/default.nix
+@@ -12,9 +12,11 @@
+   litellm,
+   markdownify,
+   mcp,
++  mcpadapt,
+   openai,
+   pandas,
+   pillow,
++  pytest-datadir,
+   pytestCheckHook,
+   python-dotenv,
+   rank-bm25,
+@@ -30,14 +32,14 @@
  
-   mcp = callPackage ../development/python-modules/mcp { };
+ buildPythonPackage rec {
+   pname = "smolagents";
+-  version = "1.11.0";
++  version = "1.12.0";
+   pyproject = true;
  
-+  mcpadapt = callPackage ../development/python-modules/mcpadapt { };
-+
-   mcstatus = callPackage ../development/python-modules/mcstatus { };
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "smolagents";
+     tag = "v${version}";
+-    hash = "sha256-6+fI5Zp2UyDgcCUXYT34zumDBqkIeW+TXnRNA+SFoxI=";
++    hash = "sha256-OgivL7L6IOqIEDHO3JUrxluMZoq768DD3hhUpIh1fac=";
+   };
  
-   mcuuid = callPackage ../development/python-modules/mcuuid { };
+   build-system = [ setuptools ];
+@@ -68,7 +70,7 @@ buildPythonPackage rec {
+     litellm = [ litellm ];
+     mcp = [
+       mcp
+-      # mcpadapt
++      mcpadapt
+     ];
+     # mlx-lm = [ mlx-lm ];
+     openai = [ openai ];
+@@ -98,6 +100,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     ipython
++    pytest-datadir
+     pytestCheckHook
+   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+ 

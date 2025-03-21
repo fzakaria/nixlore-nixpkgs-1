@@ -1,13 +1,13 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
-Date: Fri, 21 Mar 2025 12:16:12 +0000
-Message-ID: <390602.rc2007466667@nixpkgs.nixlore.dev>
-In-Reply-To: <390602.patch.c486c6f553d6@nixpkgs.nixlore.dev>
-References: <390602@nixpkgs.nixlore.dev> <390602.patch.c486c6f553d6@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 12:29:53 +0000
+Message-ID: <390602.rc2007484629@nixpkgs.nixlore.dev>
+In-Reply-To: <390602.rc2007466667@nixpkgs.nixlore.dev>
+References: <390602@nixpkgs.nixlore.dev> <390602.rc2007466667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#discussion_r2007466667
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#discussion_r2007484629
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -  patches = [
 > +  patches = lib.optional stdenv.hostPlatform.isLinux [
 
-Only the first two patches need to be conditioned, the remaining work okay on e.g. Darwin.
+Although these patches are able to work, I don't think they are necessary. The builds with homebrew are successful: https://github.com/Homebrew/homebrew-core/blob/4cd5165d5645d6cc0c7e10f543c2bceddfd44b32/Formula/j/jbigkit.rb
+And I also haven't found any issues after testing.

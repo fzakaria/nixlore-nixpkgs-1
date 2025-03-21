@@ -1,47 +1,94 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/systemd-user: enable systemd-tmpfiles-clean.timer
-Date: Fri, 21 Mar 2025 23:34:44 +0000
-Message-ID: <391976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd-user: enable systemd-tmpfiles-clean.timer
+Date: Fri, 21 Mar 2025 23:34:45 +0000
+Message-ID: <391976.patch.5241898a20e1@nixpkgs.nixlore.dev>
+In-Reply-To: <391976@nixpkgs.nixlore.dev>
+References: <391976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391976/commits/5241898a20e15031177759db454308929ee6c578
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Set systemd.user.timers.systemd-tmpfiles-clean.wantedBy when any user tmpfiles rules are set so NixOS knows to enable the unit. Previously (https://github.com/NixOS/nixpkgs/pull/207468) the systemd user unit `systemd-tmpfiles-clean.timer` was not enabled.
-
+Set systemd.user.timers.systemd-tmpfiles-clean.wantedBy when any user tmpfiles
+rules are set so NixOS knows to enable the unit.
 ---
+ nixos/modules/system/boot/systemd/user.nix  | 15 ++++++++++-----
+ nixos/tests/systemd-user-tmpfiles-rules.nix | 13 +++++++++++++
+ 2 files changed, 23 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391976
-base-commit: 3f078e495f172be43ae7379f006bbe300cca4158
+diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
+index 6d60e7c1e7f1..63472a66653b 100644
+--- a/nixos/modules/system/boot/systemd/user.nix
++++ b/nixos/modules/system/boot/systemd/user.nix
+@@ -12,6 +12,9 @@ with lib;
+ let
+   cfg = config.systemd.user;
+ 
++  hasTmpfiles =
++    cfg.tmpfiles.rules != [ ] || any (cfg': cfg'.rules != [ ]) (attrValues cfg.tmpfiles.users);
++
+   systemd = config.systemd.package;
+ 
+   inherit (systemdUtils.lib)
+@@ -210,11 +213,15 @@ in
+       // mapAttrs' (n: v: nameValuePair "${n}.target" (targetToUnit v)) cfg.targets
+       // mapAttrs' (n: v: nameValuePair "${n}.timer" (timerToUnit v)) cfg.timers;
+ 
++    systemd.user.timers = {
++      # enable systemd user tmpfiles
++      systemd-tmpfiles-clean.wantedBy = optional hasTmpfiles "timers.target";
++    }
+     # Generate timer units for all services that have a ‘startAt’ value.
+-    systemd.user.timers = mapAttrs (name: service: {
++    // (mapAttrs (name: service: {
+       wantedBy = [ "timers.target" ];
+       timerConfig.OnCalendar = service.startAt;
+-    }) (filterAttrs (name: service: service.startAt != [ ]) cfg.services);
++    }) (filterAttrs (name: service: service.startAt != [ ]) cfg.services));
+ 
+     # Provide the systemd-user PAM service, required to run systemd
+     # user instances.
+@@ -233,9 +240,7 @@ in
+     systemd.services.systemd-user-sessions.restartIfChanged = false; # Restart kills all active sessions.
+ 
+     # enable systemd user tmpfiles
+-    systemd.user.services.systemd-tmpfiles-setup.wantedBy = optional (
+-      cfg.tmpfiles.rules != [ ] || any (cfg': cfg'.rules != [ ]) (attrValues cfg.tmpfiles.users)
+-    ) "basic.target";
++    systemd.user.services.systemd-tmpfiles-setup.wantedBy = optional hasTmpfiles "basic.target";
+ 
+     # /run/current-system/sw/etc/xdg is in systemd's $XDG_CONFIG_DIRS so we can
+     # write the tmpfiles.d rules for everyone there
+diff --git a/nixos/tests/systemd-user-tmpfiles-rules.nix b/nixos/tests/systemd-user-tmpfiles-rules.nix
+index c74a52c4f169..a4a81bb61a85 100644
+--- a/nixos/tests/systemd-user-tmpfiles-rules.nix
++++ b/nixos/tests/systemd-user-tmpfiles-rules.nix
+@@ -21,6 +21,15 @@
+         users.alice.rules = [
+           "d %h/only_alice"
+         ];
++        users.bob.rules = [
++          "D %h/cleaned_up - - - 0"
++        ];
++      };
++
++      # run every 10 seconds
++      systemd.user.timers.systemd-tmpfiles-clean.timerConfig = {
++        OnStartupSec = "10s";
++        OnUnitActiveSec = "10s";
+       };
+     };
+ 
+@@ -36,5 +45,9 @@
+       machine.wait_until_succeeds("systemctl --user --machine=bob@ is-active systemd-tmpfiles-setup.service")
+       machine.succeed("[ -d ~bob/user_tmpfiles_created ]")
+       machine.succeed("[ ! -e ~bob/only_alice ]")
++
++      machine.succeed("systemctl --user --machine=bob@ is-active systemd-tmpfiles-clean.timer")
++      machine.succeed("runuser -u bob -- touch ~bob/cleaned_up/file")
++      machine.wait_until_fails("[ -e ~bob/cleaned_up/file ]")
+     '';
+ }

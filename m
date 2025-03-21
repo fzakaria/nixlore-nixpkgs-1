@@ -1,27 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbd: remove dependency on bash
-Date: Fri, 21 Mar 2025 16:30:26 +0000
-Message-ID: <391836.rc2007934208@nixpkgs.nixlore.dev>
-In-Reply-To: <391836.rc2007595661@nixpkgs.nixlore.dev>
-References: <391836@nixpkgs.nixlore.dev> <391836.rc2007595661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] dotnetCorePackages.sdk_9_0-bin: 9.0.201 -> 9.0.202
+Date: Fri, 21 Mar 2025 16:30:39 +0000
+Message-ID: <391864.r2706559996@nixpkgs.nixlore.dev>
+In-Reply-To: <391864@nixpkgs.nixlore.dev>
+References: <391864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836#discussion_r2007934208
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391864#pullrequestreview-2706559996
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
-> @@ -48,62 +58,88 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ]
-> +    ++ lib.optionals (withObsolete) [
-> +      # We install shell scripts as well. Due to strictDeps we must be
-> +      # explicit with the buildInputs.
-> +      bash
-> +    ];
-> +
-> +  disallowedReferences = lib.optionals (!withObsolete && !withCompression) [
+Approved.
 
-I added an explanation. Good point.
+Reviewed-by: corngood <corngood@users.noreply.github.com>

@@ -1,107 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chevron: 0.13.1 -> 0.14.0-unstable-2021-03-21
-Date: Fri, 21 Mar 2025 14:50:02 +0000
-Message-ID: <391879.c2743594815@nixpkgs.nixlore.dev>
-In-Reply-To: <391879@nixpkgs.nixlore.dev>
-References: <391879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.elfeed: patch in curl program path
+Date: Fri, 21 Mar 2025 14:50:43 +0000
+Message-ID: <391824.r2706236521@nixpkgs.nixlore.dev>
+In-Reply-To: <391824@nixpkgs.nixlore.dev>
+References: <391824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391879#issuecomment-2743594815
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391824#pullrequestreview-2706236521
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+LGTM.  Thanks.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391879`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- markdown-anki-decks
-- markdown-anki-decks.dist
-- python312Packages.chevron
-- python312Packages.chevron.dist
-- python312Packages.genanki
-- python312Packages.genanki.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python313Packages.chevron
-- python313Packages.chevron.dist
-- python313Packages.genanki
-- python313Packages.genanki.dist
-- python313Packages.notobuilder
-- python313Packages.notobuilder.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- markdown-anki-decks
-- markdown-anki-decks.dist
-- python312Packages.chevron
-- python312Packages.chevron.dist
-- python312Packages.genanki
-- python312Packages.genanki.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python313Packages.chevron
-- python313Packages.chevron.dist
-- python313Packages.genanki
-- python313Packages.genanki.dist
-- python313Packages.notobuilder
-- python313Packages.notobuilder.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- markdown-anki-decks
-- markdown-anki-decks.dist
-- python312Packages.chevron
-- python312Packages.chevron.dist
-- python312Packages.genanki
-- python312Packages.genanki.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python313Packages.chevron
-- python313Packages.chevron.dist
-- python313Packages.genanki
-- python313Packages.genanki.dist
-- python313Packages.notobuilder
-- python313Packages.notobuilder.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- markdown-anki-decks
-- markdown-anki-decks.dist
-- python312Packages.chevron
-- python312Packages.chevron.dist
-- python312Packages.genanki
-- python312Packages.genanki.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python313Packages.chevron
-- python313Packages.chevron.dist
-- python313Packages.genanki
-- python313Packages.genanki.dist
-- python313Packages.notobuilder
-- python313Packages.notobuilder.dist
+Similar to https://github.com/NixOS/nixpkgs/pull/391808#issuecomment-2743583251, could you move `elfeed` [here](https://github.com/NixOS/nixpkgs/blob/dbe55c5905b2f6080ec97fc91affbfa50c8b7b66/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix#L1062-L1064)?

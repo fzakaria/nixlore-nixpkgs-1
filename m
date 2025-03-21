@@ -1,43 +1,30 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] cosmic-comp: 1.0.0-alpha.2 -> 1.0.0-alpha.6
-Date: Fri, 21 Mar 2025 09:28:28 +0000
-Message-ID: <391787.patch.e41ccee608c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] cosmic-comp: add HeitorAugustoLN as a maintainer
+Date: Fri, 21 Mar 2025 09:28:29 +0000
+Message-ID: <391787.patch.e1cc6379ba25@nixpkgs.nixlore.dev>
 In-Reply-To: <391787@nixpkgs.nixlore.dev>
 References: <391787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391787/commits/e41ccee608c8dbe59bf43f1b9d5afb4f0e503b7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391787/commits/e1cc6379ba25711c30cb8b3bb1a4d3b86d42be2a
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-comp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-comp/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-index 7a7d68e2e963..8bceab677349 100644
+index 8bceab677349..90fb1c30c203 100644
 --- a/pkgs/by-name/co/cosmic-comp/package.nix
 +++ b/pkgs/by-name/co/cosmic-comp/package.nix
-@@ -21,17 +21,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-comp";
--  version = "1.0.0-alpha.2";
-+  version = "1.0.0-alpha.6";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-comp";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-IbGMp+4nRg4v5yRvp3ujGx7+nJ6wJmly6dZBXbQAnr8=";
-+    hash = "sha256-CygtVtzO8JJQv+G3yx/OCCy8BlPqyNqcmf3Mv1gFuT4=";
+@@ -80,6 +80,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       qyliss
+       nyabinary
++      HeitorAugustoLN
+     ];
+     platforms = lib.platforms.linux;
    };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-4ahdQ0lQbG+lifGlsJE0yci4j8pR7tYVsMww9LyYyAA=";
-+  cargoHash = "sha256-bfVsfrxGi0Lq/YRddCVhfqXL8kPGL9p4bqSNPsmjx0o=";
- 
-   separateDebugInfo = true;
- 

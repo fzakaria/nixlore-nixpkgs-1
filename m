@@ -1,29 +1,27 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: nightly-2025-01-25 -> nightly-2025-03-28
-Date: Thu, 20 Mar 2025 23:30:23 +0000
-Message-ID: <384323.rc2006603295@nixpkgs.nixlore.dev>
-In-Reply-To: <384323.rc2006599007@nixpkgs.nixlore.dev>
-References: <384323@nixpkgs.nixlore.dev> <384323.rc2006599007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra-html5: init at v17
+Date: Fri, 21 Mar 2025 03:17:14 +0000
+Message-ID: <384529.rc2006778387@nixpkgs.nixlore.dev>
+In-Reply-To: <384529.rc2006426222@nixpkgs.nixlore.dev>
+References: <384529@nixpkgs.nixlore.dev> <384529.rc2006426222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384323#discussion_r2006603295
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384529#discussion_r2006778387
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-> @@ -1,102 +1,78 @@
+> diff --git a/pkgs/by-name/xp/xpra-html5/package.nix b/pkgs/by-name/xp/xpra-html5/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> -        postPatch = null;
-> -      })
-> -    else
-> -      null;
-> -in
-> -rustPlatform.buildRustPackage {
-> -  inherit pname version;
-> +  version = "0-nightly-2025-03-18";
+> +stdenvNoCC.mkDerivation {
+> +  name = "xpra-html5";
+> +  inherit version;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Xpra-org";
+> +    repo = "xpra-html5";
+> +    rev = "v${version}";
 
-While historically there have been plenty of counterexamples, and I think until recently `buildRustPackage` didn't support this nomenclature... The nixpkgs guidelines specifically do require a digit prefix.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+Also needs to be tag

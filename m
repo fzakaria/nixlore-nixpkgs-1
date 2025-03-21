@@ -1,27 +1,24 @@
-From: "themadbit" <themadbit@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redocly: 1.29.0 -> 1.34.0
-Date: Fri, 21 Mar 2025 12:19:38 +0000
-Message-ID: <391700.rc2007470999@nixpkgs.nixlore.dev>
-In-Reply-To: <391700.rc2006995420@nixpkgs.nixlore.dev>
-References: <391700@nixpkgs.nixlore.dev> <391700.rc2006995420@nixpkgs.nixlore.dev>
+Subject: Re: cargo Building Wrong Package
+Date: Fri, 21 Mar 2025 12:23:19 +0000
+Message-ID: <391726.c2743215779@nixpkgs.nixlore.dev>
+In-Reply-To: <391726@nixpkgs.nixlore.dev>
+References: <391726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391700#discussion_r2007470999
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391726#issuecomment-2743215779
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redocly/package.nix b/pkgs/by-name/re/redocly/package.nix
-> @@ -29,13 +30,23 @@ buildNpmPackage rec {
-> [...]
-> +    EOF
-> +    chmod +x $out/bin/redocly
-> +
-> +    # Add telemetry and update notice flags
-> +    wrapProgram $out/bin/redocly \
->        --set-default REDOCLY_TELEMETRY off \
->        --set-default REDOCLY_SUPPRESS_UPDATE_NOTICE true
->    '';
+Well, stop using `nix-env` first off: https://stop-using-nix-env.privatevoid.net
 
-check latest commit. Formatting fails but I'm working on it
+And the correct command would be `nix-env -iA cargo` in any case to select by attribute name rather than the junk logic `nix-env` uses by default. (And upgrading with `nix-env` _is_ broken in the way described here, which is why it's best not used.)
+
+Development tools like `cargo` should be used in the context of a dev shell. You can pick between the options below:
+
+* https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments#ad-hoc-envs
+* https://nix.dev/tutorials/first-steps/declarative-shell#declarative-reproducible-envs
+
+Either way, this isn't a nixpkgs issue, just an issue of using `nix-env`.

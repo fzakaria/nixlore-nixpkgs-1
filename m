@@ -1,23 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
-Date: Fri, 21 Mar 2025 02:59:54 +0000
-Message-ID: <388953.rc2006767615@nixpkgs.nixlore.dev>
-In-Reply-To: <388953.rc2001498124@nixpkgs.nixlore.dev>
-References: <388953@nixpkgs.nixlore.dev> <388953.rc2001498124@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 03:04:06 +0000
+Message-ID: <388953.r2704611497@nixpkgs.nixlore.dev>
+In-Reply-To: <388953@nixpkgs.nixlore.dev>
+References: <388953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#discussion_r2006767615
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#pullrequestreview-2704611497
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-servers/h2o/basic.nix b/nixos/tests/web-servers/h2o/basic.nix
-> @@ -102,6 +109,9 @@ import ../../make-test-python.nix (
->                HTTP
->                TLS
->              ];
-> +            firewall.allowedUDPPorts = with port; [
-> +              TLS
+Approved.
 
-If you can’t come up with a response a couple days, this comment wasn’t helpful & needlessly increases scope.
+Adding an option to open the firewall should be done in a separate PR, let's keep concerns separate
+
+Reviewed-by: marijanp <marijanp@users.noreply.github.com>

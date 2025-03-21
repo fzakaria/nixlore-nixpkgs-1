@@ -1,27 +1,28 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbd: remove dependency on bash
-Date: Fri, 21 Mar 2025 16:14:27 +0000
-Message-ID: <391836.rc2007903774@nixpkgs.nixlore.dev>
-In-Reply-To: <391836.rc2007845114@nixpkgs.nixlore.dev>
-References: <391836@nixpkgs.nixlore.dev> <391836.rc2007845114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ungoogled-chromium: 134.0.6998.88-1 -> 134.0.6998.117-1
+Date: Fri, 21 Mar 2025 16:15:59 +0000
+Message-ID: <391843.c2743842087@nixpkgs.nixlore.dev>
+In-Reply-To: <391843@nixpkgs.nixlore.dev>
+References: <391843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836#discussion_r2007903774
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391843#issuecomment-2743842087
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
-> @@ -48,62 +58,88 @@ stdenv.mkDerivation rec {
-> [...]
-> -      src/vlock/Makefile.am
-> -  '';
-> +  postPatch =
-> +    ''
-> +      # Renaming keymaps with name clashes, because loadkeys just picks
-> +      # the first keymap it sees. The clashing names lead to e.g.
-> +      # "loadkeys no" defaulting to a norwegian dvorak map instead of
-> +      # the much more common qwerty one.
+## `nixpkgs-review` result
 
-Ah ha. Shame, but yes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391843`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf

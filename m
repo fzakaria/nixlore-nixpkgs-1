@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "brhoades" <brhoades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-network-connectivity: 2.7.1 -> 2.7.2
-Date: Fri, 21 Mar 2025 07:57:32 +0000
-Message-ID: <391736.merged.1742543852@nixpkgs.nixlore.dev>
-In-Reply-To: <391736@nixpkgs.nixlore.dev>
-References: <391736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapp: 0.64.0 -> 0.64.1
+Date: Fri, 21 Mar 2025 07:59:22 +0000
+Message-ID: <391746.r2705048601@nixpkgs.nixlore.dev>
+In-Reply-To: <391746@nixpkgs.nixlore.dev>
+References: <391746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391746#pullrequestreview-2705048601
+X-GitHub-Login: brhoades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9daf07284de575f612d1c53e25b9ca47d0b95b52.
+Approved.
+
+Reviewed-by: brhoades <brhoades@users.noreply.github.com>

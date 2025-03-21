@@ -1,47 +1,16 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotosocial: 0.18.2 -> 0.18.3
-Date: Fri, 21 Mar 2025 21:08:16 +0000
-Message-ID: <391947.patch.c531fff5cb0c@nixpkgs.nixlore.dev>
-In-Reply-To: <391947@nixpkgs.nixlore.dev>
-References: <391947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ultralytics: 8.3.92 -> 8.3.94
+Date: Fri, 21 Mar 2025 21:08:40 +0000
+Message-ID: <391884.c2744452054@nixpkgs.nixlore.dev>
+In-Reply-To: <391884@nixpkgs.nixlore.dev>
+References: <391884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391947/commits/c531fff5cb0c9f81bcb3c408202baf01ba49f84d
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391884#issuecomment-2744452054
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/superseriousbusiness/gotosocial/releases/tag/v0.18.3
-Changelog: https://github.com/superseriousbusiness/gotosocial/compare/v0.18.2...v0.18.3
----
- pkgs/by-name/go/gotosocial/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
-index 37d103925059..6a6f48c67f6d 100644
---- a/pkgs/by-name/go/gotosocial/package.nix
-+++ b/pkgs/by-name/go/gotosocial/package.nix
-@@ -9,11 +9,11 @@ let
-   owner = "superseriousbusiness";
-   repo = "gotosocial";
- 
--  version = "0.18.2";
-+  version = "0.18.3";
- 
-   web-assets = fetchurl {
-     url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
--    hash = "sha256-36UwUhf3FZ+/DMI0L/g88prbEwyj2ApoRdMK8f57KCU=";
-+    hash = "sha256-60aSiWHHHDxZggreqTVHip2Ld/PyN9T4k+NGjX/ONQc=";
-   };
- in
- buildGoModule rec {
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     inherit owner repo;
-     tag = "v${version}";
--    hash = "sha256-GHUHtTE8KQtm+sWr5K+WmOr3KY7gA9hDINIBTioXNlw=";
-+    hash = "sha256-fn3QrfTrKYWABRMF3imyoeVEpARl13fcq6Fu2GwsrcE=";
-   };
- 
-   vendorHash = null;
+i think that lap package is missing in the nixpkgs.
+`test_track_stream` test should have been disabled. i wonder why it didnt raise an error in the `x86-64_linux`. I can open another PR that disabled that test.

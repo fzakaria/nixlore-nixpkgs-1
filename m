@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.rtslib: 2.2.0 -> 2.2.2
-Date: Fri, 21 Mar 2025 22:40:32 +0000
-Message-ID: <389871.merged.1742596832@nixpkgs.nixlore.dev>
-In-Reply-To: <389871@nixpkgs.nixlore.dev>
-References: <389871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 1.3.9 -> 1.3.14; moonlight: improved stuff and fixed updating
+Date: Fri, 21 Mar 2025 22:40:56 +0000
+Message-ID: <389945.r2707476391@nixpkgs.nixlore.dev>
+In-Reply-To: <389945@nixpkgs.nixlore.dev>
+References: <389945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389871
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389945#pullrequestreview-2707476391
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2fcc2fd84f77552f43e144249471d86da6ee28f.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389945`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- moonlight
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

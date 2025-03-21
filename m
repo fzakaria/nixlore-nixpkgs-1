@@ -1,33 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] python312Packages.mypy-boto3-wafv2: 1.37.8 -> 1.37.14
-Date: Fri, 21 Mar 2025 08:00:40 +0000
-Message-ID: <391749.patch.78e08b1b88e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] python313Packages.botocore-stubs: 1.37.13 -> 1.37.17
+Date: Fri, 21 Mar 2025 08:00:41 +0000
+Message-ID: <391749.patch.123b6a76fa04@nixpkgs.nixlore.dev>
 In-Reply-To: <391749@nixpkgs.nixlore.dev>
 References: <391749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391749/commits/78e08b1b88e2d47d1a8f179fef4ae34473f53ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391749/commits/123b6a76fa04c1689909e911ce04b25bc1fcf8e1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 685e8fe9c197..8f105ec21806 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1398,8 +1398,8 @@ rec {
-       "sha256-nBigZ8YNNcy6TrQQ+dThN62xZ5IOq92EHbC3/tZbbuE=";
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index 38cdf6349819..329b8bd41de4 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -10,7 +10,7 @@
  
-   mypy-boto3-wafv2 =
--    buildMypyBoto3Package "wafv2" "1.37.8"
--      "sha256-kFDCZkFA474JtReUOZlN3Si0qZU21sUWOAUVTNl7uFo=";
-+    buildMypyBoto3Package "wafv2" "1.37.14"
-+      "sha256-wfndS06dDJCEqVLceB+WMTIh1laTi9eVfTzx23K47nk=";
+ buildPythonPackage rec {
+   pname = "botocore-stubs";
+-  version = "1.37.13";
++  version = "1.37.17";
+   pyproject = true;
  
-   mypy-boto3-wellarchitected =
-     buildMypyBoto3Package "wellarchitected" "1.37.0"
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "botocore_stubs";
+     inherit version;
+-    hash = "sha256-6h6aOA5BGcVwzAd6lMc3cn2MgeC4Z6PXXdlL6xe7F7c=";
++    hash = "sha256-ucOh6PtX+3C0mqU4DKvvqzLsAo2KHY9ayD3YNsW0Kag=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];

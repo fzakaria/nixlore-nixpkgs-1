@@ -1,26 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliflux: init at 1.8.0
-Date: Fri, 21 Mar 2025 00:02:00 +0000
-Message-ID: <391697.c2741914106@nixpkgs.nixlore.dev>
-In-Reply-To: <391697@nixpkgs.nixlore.dev>
-References: <391697@nixpkgs.nixlore.dev>
+Subject: Re: tpm2-psk11: disabling fapi no longer functions
+Date: Fri, 21 Mar 2025 00:10:07 +0000
+Message-ID: <391669.c2741924222@nixpkgs.nixlore.dev>
+In-Reply-To: <391669@nixpkgs.nixlore.dev>
+References: <391669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391697#issuecomment-2741914106
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391669#issuecomment-2741924222
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391697`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cliflux
+Thanks for the report. We must have missed this.

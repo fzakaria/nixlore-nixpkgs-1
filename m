@@ -1,16 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: replace SDL with SDL_compat
-Date: Thu, 20 Mar 2025 22:56:15 +0000
-Message-ID: <389106.c2741841311@nixpkgs.nixlore.dev>
-In-Reply-To: <389106@nixpkgs.nixlore.dev>
-References: <389106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: output config on failed gixy check
+Date: Fri, 21 Mar 2025 00:01:43 +0000
+Message-ID: <389550.r2704391944@nixpkgs.nixlore.dev>
+In-Reply-To: <389550@nixpkgs.nixlore.dev>
+References: <389550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389106#issuecomment-2741841311
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389550#pullrequestreview-2704391944
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says this change regressed the `powermanga` build in` staging-next`. Proposed a trivial change to fix it as:
-- https://github.com/NixOS/nixpkgs/pull/391687
+Approved.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>

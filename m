@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pysmartthings: 2.7.2 -> 2.7.4
-Date: Fri, 21 Mar 2025 12:00:21 +0000
-Message-ID: <391773.merged.1742558421@nixpkgs.nixlore.dev>
-In-Reply-To: <391773@nixpkgs.nixlore.dev>
-References: <391773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: 1.25.4 -> 1.25.5
+Date: Fri, 21 Mar 2025 12:03:11 +0000
+Message-ID: <391721.c2743173815@nixpkgs.nixlore.dev>
+In-Reply-To: <391721@nixpkgs.nixlore.dev>
+References: <391721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391773
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391721#issuecomment-2743173815
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef97a076871dadd22ca4d972fcd62b96aed13d43.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,31 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.rainbow-delimiters-nvim: unstable-2025-01-12 -> 0.9.0
-Date: Fri, 21 Mar 2025 11:38:38 +0000
-Message-ID: <391825.patch.f84f286e7485@nixpkgs.nixlore.dev>
-In-Reply-To: <391825@nixpkgs.nixlore.dev>
-References: <391825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lze: 0.8.1 -> 0.9.1
+Date: Fri, 21 Mar 2025 11:39:48 +0000
+Message-ID: <391813.c2743115165@nixpkgs.nixlore.dev>
+In-Reply-To: <391813@nixpkgs.nixlore.dev>
+References: <391813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391825/commits/f84f286e74855551a63c1bbdd5c55e6e0566e51b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391813#issuecomment-2743115165
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/non-generated/rainbow-delimiters-nvim/default.nix   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
-index 1e921dde3288..d24864fa7add 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/rainbow-delimiters-nvim/default.nix
-@@ -6,7 +6,7 @@
- }:
- vimUtils.buildVimPlugin {
-   pname = "rainbow-delimiters.nvim";
--  version = "unstable-2025-01-12";
-+  version = "0.9.0";
- 
-   src = fetchFromGitLab {
-     owner = "HiPhish";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391813`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- lua51Packages.lze
+- lua51Packages.lzextras
+- luaPackages.lze (lua52Packages.lze)
+- lua53Packages.lze
+- lua54Packages.lze
+- luajitPackages.lze
+- luajitPackages.lzextras
+- vimPlugins.lze
+- vimPlugins.lzextras

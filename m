@@ -1,34 +1,23 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/build-nixos-manual: upload result
-Date: Fri, 21 Mar 2025 19:23:00 +0000
-Message-ID: <391928.patch.0c2d6b0b38a9@nixpkgs.nixlore.dev>
-In-Reply-To: <391928@nixpkgs.nixlore.dev>
-References: <391928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ISSUE_TEMPLATES: remove the package request template
+Date: Fri, 21 Mar 2025 19:23:54 +0000
+Message-ID: <391926.r2707047241@nixpkgs.nixlore.dev>
+In-Reply-To: <391926@nixpkgs.nixlore.dev>
+References: <391926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391928/commits/0c2d6b0b38a966df30c6501cb7ae36de82175da8
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391926#pullrequestreview-2707047241
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
----
- .github/workflows/manual-nixos-v2.yml | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
-index 297aecb8ceb5..2681ee4ac488 100644
---- a/.github/workflows/manual-nixos-v2.yml
-+++ b/.github/workflows/manual-nixos-v2.yml
-@@ -41,3 +41,10 @@ jobs:
-           export NIX_PATH=nixpkgs=$(pwd)
-           nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux -o result-x86_64-linux
-           nix-build --option restrict-eval true nixos/release.nix -A manual.aarch64-linux -o result-aarch64-linux
-+
-+      - name: Upload NixOS manual
-+        uses: actions/upload-artifact@3850ca5b6c832f17a0f754f6293181ebbf4e161d # v3.2.5
-+        with:
-+          name: nixos-manual-result
-+          path: result-**
-+          if-no-files-found: error
+Yes, I think the incentives are bad here: it encourages people to add packages they don’t necessarily care about or don’t have the necessary domain knowledge to ensure are working over time. The result will often be broken packages or ones that get abandoned. As there is always going to be more and more software that Nixpkgs hasn’t packaged and achieving consensus that a piece of software is not worth packaging is hard, the number of these issues will basically inevitably grow forever.
+
+I don’t think there’s *never* an instance where it makes sense to open an issue for software Nixpkgs is missing – e.g. “we don’t package this piece of software that is required for this common piece of hardware to work properly on NixOS” is a reasonable bug report – but we don’t need an entire form template to encourage it, and the Discourse is often going to be a better place for these requests.
+
+I’ll leave time for others to comment, though.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

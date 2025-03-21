@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_golangci-lint-langserver_0.0.9_=E2=86=92_0.?= =?utf-8?q?0.10?=
-Date: Fri, 21 Mar 2025 07:46:27 +0000
-Message-ID: <391533.closed.1742543187@nixpkgs.nixlore.dev>
-In-Reply-To: <391533@nixpkgs.nixlore.dev>
-References: <391533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
+Date: Fri, 21 Mar 2025 07:50:25 +0000
+Message-ID: <391514.c2742597648@nixpkgs.nixlore.dev>
+In-Reply-To: <391514@nixpkgs.nixlore.dev>
+References: <391514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391533
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2742597648
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@K900
+Im fairly new to nixpkgs, but maybe an alias with deprecation warning would be possible? I think in the long term a rename would be good, but I can see the issue with just changing a production system.

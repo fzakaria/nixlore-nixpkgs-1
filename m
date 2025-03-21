@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.libpinyin: 1.16.0 -> 1.16.1
-Date: Fri, 21 Mar 2025 20:39:17 +0000
-Message-ID: <391872.merged.1742589557@nixpkgs.nixlore.dev>
-In-Reply-To: <391872@nixpkgs.nixlore.dev>
-References: <391872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: init at 1.14.2
+Date: Fri, 21 Mar 2025 20:39:47 +0000
+Message-ID: <391924.rc2008304184@nixpkgs.nixlore.dev>
+In-Reply-To: <391924.patch.201020854719@nixpkgs.nixlore.dev>
+References: <391924@nixpkgs.nixlore.dev> <391924.patch.201020854719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391872
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391924#discussion_r2008304184
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ecea1afda517459fe2710ca3d3206ea8042f99.
+> diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    "cmd/anubis"
+> +  ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-extldflags=-static"
+> +    "-X=github.com/TecharoHQ/anubis.Version=v${version}"
+
+```suggestion
+    "-X=github.com/TecharoHQ/anubis.Version=v${finalAttrs.version}"
+```

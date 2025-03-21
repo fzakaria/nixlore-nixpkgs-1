@@ -1,33 +1,48 @@
-From: "Cynik-CPU" <Cynik-CPU@users.noreply.github.com>
+From: "chris3k" <chris3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cargo Building Wrong Package
-Date: Fri, 21 Mar 2025 03:00:59 +0000
-Message-ID: <391726@nixpkgs.nixlore.dev>
+Subject: hplipWIthPlugin: curl for hplip-3.24.4-plugin.run returns error 403
+Date: Fri, 21 Mar 2025 03:04:42 +0000
+Message-ID: <391727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391726
-X-GitHub-Login: Cynik-CPU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391727
+X-GitHub-Login: chris3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-nix-env (Nix) 2.26.3
+- Stable (24.11)
 
 ### Describe the bug
 
-"cargo" the Rust compiler updates into "cargo-3ds" which is a different package.
+hplip plugin fetch step fails with error 403 when trying to download https://developers.hp.com/sites/default/files/hplip-3.24.4-plugin.run using curl with default user-agent.
 
-The reason why I think that this is not an issue on my end is because it's confirmed by the [Nix Package Versions website.](https://lazamar.co.uk/nix-versions/?package=cargo&version=1.83.0&fullName=cargo-1.83.0&keyName=cargo&revision=21808d22b1cda1898b71cf1a1beb524a97add2c4&channel=nixpkgs-unstable#instructions). When you look at the version numbers the latest two are from the same day, with the latest starting with "3ds" instead of "1." like the others.
+To fix this set user-agent to `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.159 Safari/537.36` or download plugin from https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/
 
 ### Steps to reproduce
 
-Step  1: Install cargo
-Step 2: Update cargo
+```
+# NIXPKGS_ALLOW_UNFREE=1 nix-shell -p hplipWithPlugin
+these 2 derivations will be built:
+  /nix/store/3szdhxqbxk0npbf1ihqkdhqb7qidv6gj-hplip-3.24.4-plugin.run.drv
+  /nix/store/1bjgqk33yza4qbxdll593aidydwgd223-hplip-3.24.4.drv
+building '/nix/store/3szdhxqbxk0npbf1ihqkdhqb7qidv6gj-hplip-3.24.4-plugin.run.drv'...
+
+trying https://developers.hp.com/sites/default/files/hplip-3.24.4-plugin.run
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 403
+error: cannot download hplip-3.24.4-plugin.run from any mirror
+error: builder for '/nix/store/3szdhxqbxk0npbf1ihqkdhqb7qidv6gj-hplip-3.24.4-plugin.run.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/1bjgqk33yza4qbxdll593aidydwgd223-hplip-3.24.4.drv' failed to build
+```
+
 
 ### Expected behaviour
 
-cargo-1.83.0 will change to cargo-3ds-0.1.3 after the update
+install hplip with plugin and enter to shell
 
 ### Screenshots
 
@@ -46,23 +61,19 @@ _No response_
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.13.7-arch1-1, Arch Linux, noversion, rolling`
- - multi-user?: `no`
+ - host os: `Linux 6.13.7, NixOS, 24.11 (Vicuna), 24.11.715880.b75693fb46bf`
+ - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.26.3`
- - nixpkgs: `/nix/store/bmgmgq4v4x9as2fss82fpv4xbcwgzkvj-nixpkgs/nixpkgs`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(kg): `"unstable"`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ### Notify maintainers
 
-@figsoda 
-@Mic92
-@tjni 
-@winterqt 
-@zowoq
+@ttuegel 
 
 ---
-
-It should just be a matter of removing or replacing the cargo-3ds version, godspeed.
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
@@ -81,4 +92,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/391726
+GitHub: https://github.com/NixOS/nixpkgs/issues/391727

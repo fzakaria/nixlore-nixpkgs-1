@@ -1,33 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cosmic-panel: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Fri, 21 Mar 2025 20:41:54 +0000
-Message-ID: <391940.c2744408116@nixpkgs.nixlore.dev>
-In-Reply-To: <391940@nixpkgs.nixlore.dev>
-References: <391940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.ec2-metadata: init at 2.14.0
+Date: Fri, 21 Mar 2025 20:42:05 +0000
+Message-ID: <391937.r2707218436@nixpkgs.nixlore.dev>
+In-Reply-To: <391937@nixpkgs.nixlore.dev>
+References: <391937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391940#issuecomment-2744408116
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391937#pullrequestreview-2707218436
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391940`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-panel
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-panel
+Reviewed-by: lf- <lf-@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shadcn-2.0.3: ERROR: noBrokenSymlinks: found 3 dangling symlinks and 0 reflexive symlinks
-Date: Fri, 21 Mar 2025 08:10:59 +0000
-Message-ID: <385020.c2742633678@nixpkgs.nixlore.dev>
-In-Reply-To: <385020@nixpkgs.nixlore.dev>
-References: <385020@nixpkgs.nixlore.dev>
+Subject: Re: libqmi: fails to cross-compile
+Date: Fri, 21 Mar 2025 10:58:17 +0000
+Message-ID: <384946.c2743020394@nixpkgs.nixlore.dev>
+In-Reply-To: <384946@nixpkgs.nixlore.dev>
+References: <384946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385020#issuecomment-2742633678
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384946#issuecomment-2743020394
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @arilotter, @donovanglover 
-
-You can check it? Because I no longer have a device with Darwin/MacOS at this time to check it myself.
+Fixed in staging.

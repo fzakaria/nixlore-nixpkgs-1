@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lief: build shared library when stdenv is not static
-Date: Fri, 21 Mar 2025 00:01:04 +0000
-Message-ID: <391478.merged.1742515264@nixpkgs.nixlore.dev>
-In-Reply-To: <391478@nixpkgs.nixlore.dev>
-References: <391478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: 2.0.7 -> 2.0.8
+Date: Fri, 21 Mar 2025 00:04:03 +0000
+Message-ID: <391524.c2741916520@nixpkgs.nixlore.dev>
+In-Reply-To: <391524@nixpkgs.nixlore.dev>
+References: <391524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391478
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391524#issuecomment-2741916520
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 827c0a4446204673ff888ac3f42ffc139eebf5ee.
+@NixOS/nixpkgs-merge-bot merge

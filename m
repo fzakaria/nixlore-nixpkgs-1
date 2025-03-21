@@ -1,27 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/build-nixos-manual: run on aarch64-linux too and upload the result
-Date: Fri, 21 Mar 2025 20:03:20 +0000
-Message-ID: <391928.rc2008262255@nixpkgs.nixlore.dev>
-In-Reply-To: <391928.patch.0c2d6b0b38a9@nixpkgs.nixlore.dev>
-References: <391928@nixpkgs.nixlore.dev> <391928.patch.0c2d6b0b38a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] forgejo: 10.0.1 -> 10.0.2
+Date: Fri, 21 Mar 2025 20:04:27 +0000
+Message-ID: <391925.c2744339155@nixpkgs.nixlore.dev>
+In-Reply-To: <391925@nixpkgs.nixlore.dev>
+References: <391925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391928#discussion_r2008262255
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391925#issuecomment-2744339155
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
-> @@ -34,7 +34,17 @@ jobs:
-> [...]
-> +          export NIX_PATH=nixpkgs=$(pwd)
-> +          nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux -o result-x86_64-linux
-> +          nix-build --option restrict-eval true nixos/release.nix -A manual.aarch64-linux -o result-aarch64-linux
-> +
-> +      - name: Upload NixOS manual
-> +        uses: actions/upload-artifact@3850ca5b6c832f17a0f754f6293181ebbf4e161d # v3.2.5
-> +        with:
-> +          name: nixos-manual-${{ matrix.system }}
+## `nixpkgs-review` result
 
-A left-over from the matrix!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391925`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- forgejo
+- forgejo-lts
+- forgejo-lts.data
+- forgejo.data

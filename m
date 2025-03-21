@@ -1,15 +1,47 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.8.0 -> 2.8.1
-Date: Fri, 21 Mar 2025 02:19:12 +0000
-Message-ID: <391191.merged.1742523552@nixpkgs.nixlore.dev>
-In-Reply-To: <391191@nixpkgs.nixlore.dev>
-References: <391191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terramate: 0.12.1 -> 0.13.0
+Date: Fri, 21 Mar 2025 02:30:56 +0000
+Message-ID: <391159.c2742097900@nixpkgs.nixlore.dev>
+In-Reply-To: <391159@nixpkgs.nixlore.dev>
+References: <391159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391159#issuecomment-2742097900
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024a0bccdadffc49aaffb283ba158be98343350e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391159`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terramate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terramate
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- terramate
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- terramate

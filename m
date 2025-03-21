@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrefine: 3.9.0 -> 3.9.1
-Date: Fri, 21 Mar 2025 22:06:09 +0000
-Message-ID: <391463.merged.1742594769@nixpkgs.nixlore.dev>
-In-Reply-To: <391463@nixpkgs.nixlore.dev>
-References: <391463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
+Date: Fri, 21 Mar 2025 22:06:53 +0000
+Message-ID: <391520.c2744559723@nixpkgs.nixlore.dev>
+In-Reply-To: <391520@nixpkgs.nixlore.dev>
+References: <391520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391463
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2744559723
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b64fcd880f7891c440190ec94f9ea2f19c566e47.
+One wrench to throw in here, I don't know if some of the changes need to target staging.. I think we've had `tree-sitter` go through it, in the past.

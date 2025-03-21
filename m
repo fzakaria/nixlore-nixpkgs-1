@@ -1,19 +1,17 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
-Date: Fri, 21 Mar 2025 03:04:06 +0000
-Message-ID: <388953.r2704611497@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 10:36:32 +0000
+Message-ID: <388953.c2742971795@nixpkgs.nixlore.dev>
 In-Reply-To: <388953@nixpkgs.nixlore.dev>
 References: <388953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#pullrequestreview-2704611497
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#issuecomment-2742971795
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Adding an option to open the firewall should be done in a separate PR, let's keep concerns separate
-
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2315

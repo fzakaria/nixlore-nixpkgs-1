@@ -1,19 +1,23 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legcord: add `autoPatchElfHook` for venmic module
-Date: Fri, 21 Mar 2025 01:29:24 +0000
-Message-ID: <388827.c2742012660@nixpkgs.nixlore.dev>
-In-Reply-To: <388827@nixpkgs.nixlore.dev>
-References: <388827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
+Date: Fri, 21 Mar 2025 02:59:54 +0000
+Message-ID: <388953.rc2006767615@nixpkgs.nixlore.dev>
+In-Reply-To: <388953.rc2001498124@nixpkgs.nixlore.dev>
+References: <388953@nixpkgs.nixlore.dev> <388953.rc2001498124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388827#issuecomment-2742012660
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#discussion_r2006767615
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I can maybe just merge this into my PR if that's okay to you? @wrmilling
-> 
-> Sure, just reference this PR so this conversation/decisions don't get disconnected from what gets merged.
+> diff --git a/nixos/tests/web-servers/h2o/basic.nix b/nixos/tests/web-servers/h2o/basic.nix
+> @@ -102,6 +109,9 @@ import ../../make-test-python.nix (
+>                HTTP
+>                TLS
+>              ];
+> +            firewall.allowedUDPPorts = with port; [
+> +              TLS
 
-Done #390517
+If you can’t come up with a response a couple days, this comment wasn’t helpful & needlessly increases scope.

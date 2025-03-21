@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ollama_0.6.0_=E2=86=92_0.6.2?=
-Date: Fri, 21 Mar 2025 17:07:51 +0000
-Message-ID: <391894.closed.1742576871@nixpkgs.nixlore.dev>
-In-Reply-To: <391894@nixpkgs.nixlore.dev>
-References: <391894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.typst: 0.13.1 -> 0.13.2
+Date: Fri, 21 Mar 2025 17:08:17 +0000
+Message-ID: <391856.merged.1742576897@nixpkgs.nixlore.dev>
+In-Reply-To: <391856@nixpkgs.nixlore.dev>
+References: <391856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391894
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391856
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 40308bdcccbade634f37270470303b5cefa1a1af.

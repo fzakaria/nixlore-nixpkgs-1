@@ -1,33 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint-langserver: 0.0.9 -> 0.0.10
-Date: Fri, 21 Mar 2025 04:00:25 +0000
-Message-ID: <391647.c2742191385@nixpkgs.nixlore.dev>
-In-Reply-To: <391647@nixpkgs.nixlore.dev>
-References: <391647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libselinux: fix build on 32-bit LFS platforms
+Date: Fri, 21 Mar 2025 04:03:59 +0000
+Message-ID: <391728.c2742196582@nixpkgs.nixlore.dev>
+In-Reply-To: <391728@nixpkgs.nixlore.dev>
+References: <391728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391647#issuecomment-2742191385
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391728#issuecomment-2742196582
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I've also checked we still get the two symbols in x86
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+~~~ bash
+# nm -D /nix/store/4agsd6q8snyzihf1zkn3n7izdmxafycb-libselinux-i686-unknown-linux-gnu-3.8/lib/libselinux.so | grep add
+         U ___tls_get_addr@GLIBC_2.3
+000091cd T avc_add_callback@@LIBSELINUX_1.0
+0001b358 T matchpathcon_filespec_add@@LIBSELINUX_1.0
+0001b0fb T matchpathcon_filespec_add64@@LIBSELINUX_3.8
+         U readdir64@GLIBC_2.2
+0001eadd T selinux_failsafe_context_path@@LIBSELINUX_1.0
+~~~
 
-Command: `nixpkgs-review pr 391647`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- golangci-lint-langserver
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- golangci-lint-langserver
+as expected this causes a mass rebuild so I'll target staging

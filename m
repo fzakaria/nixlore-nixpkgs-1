@@ -1,23 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] legcord: refactor; 1.1.0 -> 1.1.1
-Date: Fri, 21 Mar 2025 20:47:22 +0000
-Message-ID: <390517.c2744416812@nixpkgs.nixlore.dev>
-In-Reply-To: <390517@nixpkgs.nixlore.dev>
-References: <390517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poco: add checkPhase
+Date: Fri, 21 Mar 2025 20:54:51 +0000
+Message-ID: <390150.c2744429840@nixpkgs.nixlore.dev>
+In-Reply-To: <390150@nixpkgs.nixlore.dev>
+References: <390150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390517#issuecomment-2744416812
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2744429840
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, one change I forgot in the review, you should split up your commits if I am not mistaken:
-> 
->     * legcord: 1.1.0 -> 1.1.1
-> 
->     * legcord: refactor
-> 
->     * legcord: add nyabinary as maintainer
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-done :3
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5300

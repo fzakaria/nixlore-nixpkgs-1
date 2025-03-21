@@ -1,19 +1,17 @@
-From: "StefanoDeVuono" <StefanoDeVuono@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xeus: 3.2.0 -> 5.2.0
-Date: Fri, 21 Mar 2025 01:40:13 +0000
-Message-ID: <385730.c2742023262@nixpkgs.nixlore.dev>
-In-Reply-To: <385730@nixpkgs.nixlore.dev>
-References: <385730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_20.libc-full: fix building
+Date: Fri, 21 Mar 2025 05:02:56 +0000
+Message-ID: <385706.c2742303324@nixpkgs.nixlore.dev>
+In-Reply-To: <385706@nixpkgs.nixlore.dev>
+References: <385706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385730#issuecomment-2742023262
-X-GitHub-Login: StefanoDeVuono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385706#issuecomment-2742303324
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so I pinned `xeus_3_2_0` in pkgs/applications/editors/jupyter-kernels/xeus-cling/xeus-cling.nix as well as pkgs/by-name/xe/xeus-zmq/package.nix (which I have a draft PR to update--I'll look into drafting an update to xeus-cling as well).
+I've gone ahead and mark `pkgsLLVMLibc` as static since it doesn't have a dynamic linker, this required symlinking `Scrt1.o` as `crt1.o` since the LLVM libc CMake doesn't do that. I've also added scudo as detailed in https://libc.llvm.org/full_host_build.html so we can get malloc.
 
-I also updated to 5.2.0.
-
-Thanks!
+`pkgsLLVM.pkgsLLVMLibc.stdenv` *almost* builds now. It requires overriding `llvmPackages` to `llvmPackages_git` and changing `libcCrossChooser` to pull the libc from there as well.

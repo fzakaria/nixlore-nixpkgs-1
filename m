@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Cross-reference roles syntax doc & implementation
-Date: Wed, 19 Mar 2025 09:43:25 +0000
-Message-ID: <374035.merged.1742377405@nixpkgs.nixlore.dev>
-In-Reply-To: <374035@nixpkgs.nixlore.dev>
-References: <374035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digimend: Backport fix to enable building with Linux 6.12
+Date: Fri, 21 Mar 2025 18:34:03 +0000
+Message-ID: <373869.c2744157136@nixpkgs.nixlore.dev>
+In-Reply-To: <373869@nixpkgs.nixlore.dev>
+References: <373869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374035
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373869#issuecomment-2744157136
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 375187098a332432e1301a221283ee35626413b3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5299

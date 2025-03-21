@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] multiviewer-for-f1: add update script
-Date: Fri, 21 Mar 2025 07:37:27 +0000
-Message-ID: <336246.merged.1742542647@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 14:47:32 +0000
+Message-ID: <336246.c2743586739@nixpkgs.nixlore.dev>
 In-Reply-To: <336246@nixpkgs.nixlore.dev>
 References: <336246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336246
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336246#issuecomment-2743586739
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 978d82014ed25e97a4743e456effaa5455e559c3.
+Merge this before my PR will break my PR I think. https://github.com/NixOS/nixpkgs/pull/391691

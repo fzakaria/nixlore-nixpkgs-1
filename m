@@ -1,43 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fselect: 0.8.9 -> 0.8.10
-Date: Fri, 21 Mar 2025 13:15:35 +0000
-Message-ID: <391861.patch.8e6931147ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <391861@nixpkgs.nixlore.dev>
-References: <391861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 134.0.6998.88 -> 134.0.6998.117
+Date: Fri, 21 Mar 2025 13:15:41 +0000
+Message-ID: <391593.c2743337245@nixpkgs.nixlore.dev>
+In-Reply-To: <391593@nixpkgs.nixlore.dev>
+References: <391593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391861/commits/8e6931147ad70ccbf18804ee04958dbee7caad02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391593#issuecomment-2743337245
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Command: `nixpkgs-review pr 391593`
 ---
- pkgs/by-name/fs/fselect/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fs/fselect/package.nix b/pkgs/by-name/fs/fselect/package.nix
-index fdfbea77693e..b01e0f8185cc 100644
---- a/pkgs/by-name/fs/fselect/package.nix
-+++ b/pkgs/by-name/fs/fselect/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fselect";
--  version = "0.8.9";
-+  version = "0.8.10";
- 
-   src = fetchFromGitHub {
-     owner = "jhspetersson";
-     repo = "fselect";
-     rev = version;
--    sha256 = "sha256-oZnA033/gKg5qppEvP+miNTTTwDpOlhUz8OOnKt5cx0=";
-+    sha256 = "sha256-9JSyPNXiBMwPxhVWL5M6o/nnzDJv5MmWYqC1veinZuI=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-4NpyHcTJhLO0xeva/qcKE5WiS15hHvQ9HO8ENgplfvo=";
-+  cargoHash = "sha256-cRF/drfdmUccb9Y/RKB3Bs748Y5dJUCgsFJxklAZB9Q=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 36 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- flaresolverr
+- gotenberg
+- grafana-kiosk
+- mermaid-cli
+- mermaid-filter
+- percollate
+- pinnwand
+- pinnwand.dist
+- playwright-test
+- puppeteer-cli
+- python311Packages.great-tables
+- python311Packages.great-tables.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python311Packages.shiny
+- python311Packages.shiny.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+~~~bash
+# nix-build -A stable nixos/tests/chromium.nix
+/nix/store/9pcmysbml2z8vmw13bdgzyvri5m7aqf1-vm-test-run-chromium-stable
+~~~

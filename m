@@ -1,51 +1,67 @@
 From: "Rob Pilling" <robpilling@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ebusd: update to 24.1 and add new log facility option ("device")
-Date: Fri, 21 Mar 2025 12:40:43 +0000
-Message-ID: <391842.patch.329fdc57631f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ebusd: remove gcc patch, update cmake patch and change dir usage
+Date: Fri, 21 Mar 2025 12:40:44 +0000
+Message-ID: <391842.patch.cf8f830247b8@nixpkgs.nixlore.dev>
 In-Reply-To: <391842@nixpkgs.nixlore.dev>
 References: <391842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391842/commits/329fdc57631f3a5ca3af3e75d6fc6c3f9f099cea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391842/commits/cf8f830247b8e330ac4b29bdaeea3a83f69de411
 X-GitHub-Login: bobrippling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/home-automation/ebusd.nix | 1 +
- pkgs/by-name/eb/ebusd/package.nix                | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/eb/ebusd/package.nix               | 12 +++++-------
+ pkgs/by-name/eb/ebusd/patches/ebusd-cmake.patch |  4 ++--
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/services/home-automation/ebusd.nix b/nixos/modules/services/home-automation/ebusd.nix
-index a0bff26e2ae3..b37c8bd2feae 100644
---- a/nixos/modules/services/home-automation/ebusd.nix
-+++ b/nixos/modules/services/home-automation/ebusd.nix
-@@ -73,6 +73,7 @@ in
-           "main"
-           "network"
-           "bus"
-+          "device"
-           "update"
-           "other"
-         ];
 diff --git a/pkgs/by-name/eb/ebusd/package.nix b/pkgs/by-name/eb/ebusd/package.nix
-index 4527d330a1cc..081c0686dcb1 100644
+index 081c0686dcb1..d0549942bcc9 100644
 --- a/pkgs/by-name/eb/ebusd/package.nix
 +++ b/pkgs/by-name/eb/ebusd/package.nix
-@@ -16,13 +16,13 @@
+@@ -41,14 +41,12 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "ebusd";
--  version = "23.3";
-+  version = "24.1";
+   patches = [
+     ./patches/ebusd-cmake.patch
+-    # Upstream patch for gcc-13 copmpatibility:
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/john30/ebusd/commit/3384f3780087bd6b94d46bf18cdad18201ad516c.patch";
+-      hash = "sha256-+wZDHjGaIhBCqhy2zmIE8Ko3uAiw8kfKx64etCqRQjM=";
+-    })
+   ];
  
-   src = fetchFromGitHub {
-     owner = "john30";
-     repo = "ebusd";
-     rev = version;
--    sha256 = "sha256-K3gZ5OudNA92S38U1+HndxjA7OVfh2ymYf8OetB646M=";
-+    sha256 = "sha256-+3QOB7/yCgR4j2UGfhWQ5s5sldoNfWSzX7qa//FHeJ4=";
-   };
++  preInstall = ''
++    mkdir -p $out/usr/bin
++  '';
++
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_SYSCONFDIR=${placeholder "out"}/etc"
+     "-DCMAKE_INSTALL_BINDIR=${placeholder "out"}/bin"
+@@ -56,7 +54,7 @@ stdenv.mkDerivation rec {
+   ];
  
-   nativeBuildInputs = [
+   postInstall = ''
+-    mv $out/usr/bin $out
++    rmdir $out/usr/bin
+     rmdir $out/usr
+   '';
+ 
+diff --git a/pkgs/by-name/eb/ebusd/patches/ebusd-cmake.patch b/pkgs/by-name/eb/ebusd/patches/ebusd-cmake.patch
+index 347caa88a615..23498ca39a85 100644
+--- a/pkgs/by-name/eb/ebusd/patches/ebusd-cmake.patch
++++ b/pkgs/by-name/eb/ebusd/patches/ebusd-cmake.patch
+@@ -1,9 +1,9 @@
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -184,16 +184,11 @@
++@@ -179,16 +179,11 @@
+  add_subdirectory(src/lib/knx)
+  add_subdirectory(src/tools)
+-
++ 
+ -if(EXISTS "${ROOT}/etc/debian_version")
+ -  install(FILES ${CMAKE_SOURCE_DIR}/contrib/debian/default/ebusd DESTINATION /etc/default/)
+ -  install(FILES ${CMAKE_SOURCE_DIR}/contrib/debian/init.d/ebusd DESTINATION /etc/init.d/)

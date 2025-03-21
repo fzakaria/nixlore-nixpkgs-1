@@ -2,14 +2,14 @@ From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] legcord: add `autoPatchElfHook` for venmic module
 Date: Fri, 21 Mar 2025 16:59:21 +0000
-Message-ID: <388827.c2743944744@nixpkgs.nixlore.dev>
+Message-ID: <388827.closed.1742576361@nixpkgs.nixlore.dev>
 In-Reply-To: <388827@nixpkgs.nixlore.dev>
 References: <388827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388827#issuecomment-2743944744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388827
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing this, since this is merged into the other PR now :3
+Closed without merging.

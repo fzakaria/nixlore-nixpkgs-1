@@ -1,15 +1,18 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoclue2: set default location service to beaconDB
-Date: Fri, 21 Mar 2025 15:15:37 +0000
-Message-ID: <391845.c2743687324@nixpkgs.nixlore.dev>
-In-Reply-To: <391845@nixpkgs.nixlore.dev>
-References: <391845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 10.0.1 -> 10.0.2
+Date: Fri, 21 Mar 2025 15:20:57 +0000
+Message-ID: <391862.c2743703010@nixpkgs.nixlore.dev>
+In-Reply-To: <391862@nixpkgs.nixlore.dev>
+References: <391862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391845#issuecomment-2743687324
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391862#issuecomment-2743703010
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't firefox have to set `geo.provider.network.url` in `about:config` to https://api.beacondb.net/v1/geolocate as well?
+> ssh is segfaulting in forgejo.passthru.tests.mysql ( 😬 )
+
+Lower the build concurrency on your machine.
+`nix-build --max-jobs 1` or in case of your `nixpkgs-review` command, use `nixpkgs-review pr 391862 --build-args '--max-jobs 1' --package forgejo --package forgejo.passthru.tests`.

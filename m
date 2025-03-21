@@ -1,77 +1,113 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] cosmic-comp: refactor
-Date: Fri, 21 Mar 2025 09:28:24 +0000
-Message-ID: <391787.patch.c92473100a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cosmic-comp: use libcosmicAppHook
+Date: Fri, 21 Mar 2025 09:28:25 +0000
+Message-ID: <391787.patch.a1b73116f02f@nixpkgs.nixlore.dev>
 In-Reply-To: <391787@nixpkgs.nixlore.dev>
 References: <391787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391787/commits/c92473100a5f6bba0cfd4e9b6ba3796d399c95d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391787/commits/a1b73116f02f55dc961bdeb6d09b33732a144106
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-comp/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/co/cosmic-comp/package.nix | 51 +++++--------------------
+ 1 file changed, 10 insertions(+), 41 deletions(-)
 
 diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-index 1c0bf7489aef..40c1593a9abe 100644
+index 40c1593a9abe..d1b15ea87d5d 100644
 --- a/pkgs/by-name/co/cosmic-comp/package.nix
 +++ b/pkgs/by-name/co/cosmic-comp/package.nix
-@@ -20,14 +20,14 @@
+@@ -3,20 +3,17 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+-  makeBinaryWrapper,
+-  pixman,
++  libcosmicAppHook,
+   pkg-config,
+-  libinput,
+-  libglvnd,
+-  libxkbcommon,
+   libgbm,
++  libinput,
++  pixman,
+   seatd,
+   udev,
+   xwayland,
+-  wayland,
+-  xorg,
+-  useXWayland ? true,
+   systemd,
++
++  useXWayland ? true,
    useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-comp";
-   version = "1.0.0-alpha.2";
+@@ -37,34 +34,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   separateDebugInfo = true;
  
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-comp";
--    rev = "epoch-${version}";
-+    tag = "epoch-${finalAttrs.version}";
-     hash = "sha256-IbGMp+4nRg4v5yRvp3ujGx7+nJ6wJmly6dZBXbQAnr8=";
-   };
- 
-@@ -40,6 +40,7 @@ rustPlatform.buildRustPackage rec {
-     makeBinaryWrapper
+   nativeBuildInputs = [
+-    makeBinaryWrapper
++    libcosmicAppHook
      pkg-config
    ];
-+
+ 
    buildInputs = [
-     libglvnd
-     libinput
-@@ -65,7 +66,7 @@ rustPlatform.buildRustPackage rec {
-   ];
+-    libglvnd
+-    libinput
+-    libxkbcommon
+     libgbm
++    libinput
+     pixman
+     seatd
+     udev
+-    wayland
+   ] ++ lib.optional useSystemd systemd;
  
+   # Only default feature is systemd
+   buildNoDefaultFeatures = !useSystemd;
+ 
+-  # Force linking to libEGL, which is always dlopen()ed, and to
+-  # libwayland-client, which is always dlopen()ed except by the
+-  # obscure winit backend.
+-  RUSTFLAGS = map (a: "-C link-arg=${a}") [
+-    "-Wl,--push-state,--no-as-needed"
+-    "-lEGL"
+-    "-lwayland-client"
+-    "-Wl,--pop-state"
+-  ];
+-
    makeFlags = [
--    "prefix=$(out)"
-+    "prefix=${placeholder "out"}"
+     "prefix=${placeholder "out"}"
      "CARGO_TARGET_DIR=target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-   ];
+@@ -72,24 +56,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-@@ -90,15 +91,15 @@ rustPlatform.buildRustPackage rec {
-       wrapProgram $out/bin/cosmic-comp "''${wrapProgramArgs[@]}"
-     '';
+   dontCargoInstall = true;
  
--  meta = with lib; {
-+  meta = {
+-  # These libraries are only used by the X11 backend, which will not
+-  # be the common case, so just make them available, don't link them.
+-  postInstall =
+-    ''
+-      wrapProgramArgs=(--prefix LD_LIBRARY_PATH : ${
+-        lib.makeLibraryPath [
+-          xorg.libX11
+-          xorg.libXcursor
+-          xorg.libXi
+-        ]
+-      })
+-    ''
+-    + lib.optionalString useXWayland ''
+-      wrapProgramArgs+=(--prefix PATH : ${lib.makeBinPath [ xwayland ]})
+-    ''
+-    + ''
+-      wrapProgram $out/bin/cosmic-comp "''${wrapProgramArgs[@]}"
+-    '';
++  preFixup = lib.optionalString useXWayland ''
++    libcosmicAppWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ xwayland ]})
++  '';
+ 
+   meta = {
      homepage = "https://github.com/pop-os/cosmic-comp";
-     description = "Compositor for the COSMIC Desktop Environment";
-     mainProgram = "cosmic-comp";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-       qyliss
-       nyabinary
-     ];
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-   };
--}
-+})

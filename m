@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mim-solvers: 0.0.5 -> 0.1.0
-Date: Fri, 21 Mar 2025 19:43:39 +0000
-Message-ID: <391930.patch.8bc16b7fa739@nixpkgs.nixlore.dev>
-In-Reply-To: <391930@nixpkgs.nixlore.dev>
-References: <391930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/build-nixos-manual: run on aarch64-linux too and upload the result
+Date: Fri, 21 Mar 2025 19:46:06 +0000
+Message-ID: <391928.rc2008233549@nixpkgs.nixlore.dev>
+In-Reply-To: <391928.rc2008222881@nixpkgs.nixlore.dev>
+References: <391928@nixpkgs.nixlore.dev> <391928.rc2008222881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391930/commits/8bc16b7fa739b8d31bcdc97984e6cf20378910fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391928#discussion_r2008233549
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mim-solvers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
+> @@ -19,7 +19,15 @@ permissions: {}
+> [...]
+> +      fail-fast: false
+> +      matrix:
+> +        system:
+> +          - x86_64-linux
+> +          - aarch64-linux
+> +    runs-on: >-
+> +      ${{ (matrix.system == 'x86_64-linux' && 'ubuntu-24.04')
+> +      || (matrix.system == 'aarch64-linux' && 'ubuntu-24.04-arm') }}
 
-diff --git a/pkgs/by-name/mi/mim-solvers/package.nix b/pkgs/by-name/mi/mim-solvers/package.nix
-index 7bc0723a3044..2eeb9e166389 100644
---- a/pkgs/by-name/mi/mim-solvers/package.nix
-+++ b/pkgs/by-name/mi/mim-solvers/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mim-solvers";
--  version = "0.0.5";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "machines-in-motion";
-     repo = "mim_solvers";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XV8EJqCOTYqljZe2PQvnhIaPUOJ+bBjRIoshdeqZycA=";
-+    hash = "sha256-jUL/kyXKODpcCURG7e7/qNarvwm4+EnzZRL2Wix5Jbs=";
-   };
- 
-   # eigenpy is not used without python support
+> but I have never waited for the nixos-manual job ever - eval takes way longer anyway
+
+Yeah, this will be done, by the time Eval finishes. My main goal is to get the artifacts here, if needed.
+
+> `-A manual.aarch64-linux` - but that should also work on an x86_64 machine
+
+welp, yup, you are correct.

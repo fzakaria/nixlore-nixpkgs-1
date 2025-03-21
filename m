@@ -1,54 +1,35 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootQemuX86_64: init
-Date: Fri, 21 Mar 2025 21:46:45 +0000
-Message-ID: <391962.patch.40eb468abdb1@nixpkgs.nixlore.dev>
-In-Reply-To: <391962@nixpkgs.nixlore.dev>
-References: <391962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] restic: refactor, use finalAttrs pattern
+Date: Fri, 21 Mar 2025 21:48:40 +0000
+Message-ID: <391952.rc2008376112@nixpkgs.nixlore.dev>
+In-Reply-To: <391952@nixpkgs.nixlore.dev>
+References: <391952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391962/commits/40eb468abdb152ee9985d607869efd077a4807ca
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391952#discussion_r2008376112
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix     | 12 ++++++++++++
- pkgs/top-level/all-packages.nix |  1 +
- 2 files changed, 13 insertions(+)
+> diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+> @@ -59,16 +55,19 @@ buildGoModule rec {
+> [...]
+> -  meta = with lib; {
+> +  # The TestRestoreWithPermissionFailure test fails in Nix’s build sandbox
+> +  checkFlags = [ "-skip=^TestRestoreWithPermissionFailure$|^TestMount$|^TestMountSameTimestamps$" ];
+> +
+> +  meta = {
+>      homepage = "https://restic.net";
+> -    changelog = "https://github.com/restic/restic/blob/${src.rev}/CHANGELOG.md";
+> +    changelog = "https://github.com/restic/restic/blob/${finalAttrs.rev}/CHANGELOG.md";
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 02fd32cee2c9..374c25964a9f 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -607,6 +607,18 @@ in
-     filesToInstall = [ "u-boot.rom" ];
-   };
- 
-+  ubootQemuX86_64 = buildUBoot {
-+    defconfig = "qemu-x86_64_defconfig";
-+    extraConfig = ''
-+      CONFIG_USB_UHCI_HCD=y
-+      CONFIG_USB_EHCI_HCD=y
-+      CONFIG_USB_EHCI_GENERIC=y
-+      CONFIG_USB_XHCI_HCD=y
-+    '';
-+    extraMeta.platforms = [ "x86_64-linux" ];
-+    filesToInstall = [ "u-boot.rom" ];
-+  };
-+
-   ubootQuartz64B = buildUBoot {
-     defconfig = "quartz64-b-rk3566_defconfig";
-     extraMeta.platforms = [ "aarch64-linux" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index efd4f3ec464f..1219b01f75f4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13303,6 +13303,7 @@ with pkgs;
-     ubootQemuArm
-     ubootQemuRiscv64Smode
-     ubootQemuX86
-+    ubootQemuX86_64
-     ubootQuartz64B
-     ubootRaspberryPi
-     ubootRaspberryPi2
+```suggestion
+    changelog = "https://github.com/restic/restic/blob/v${finalAttrs.version}/CHANGELOG.md";
+```
+
+or (above is preferred)
+
+```suggestion
+    changelog = "https://github.com/restic/restic/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+```

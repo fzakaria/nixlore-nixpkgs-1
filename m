@@ -1,20 +1,15 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/test-driver: improve error reporting and assertions
-Date: Fri, 21 Mar 2025 13:48:16 +0000
-Message-ID: <390996.r2705957527@nixpkgs.nixlore.dev>
-In-Reply-To: <390996@nixpkgs.nixlore.dev>
-References: <390996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ercn: only override when necessary
+Date: Fri, 21 Mar 2025 15:05:36 +0000
+Message-ID: <390980.merged.1742569536@nixpkgs.nixlore.dev>
+In-Reply-To: <390980@nixpkgs.nixlore.dev>
+References: <390980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390996#pullrequestreview-2705957527
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390980
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Just a few nitpicks and a comment to explain what's going on in that exception handler.
-Good call on the `MachineError` base exception class, naming is hard 👍
-
-Reviewed-by: bew <bew@users.noreply.github.com>
+Merged into master as fd7860ac7d388af13fbd2cd5ad0b804221508856.

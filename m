@@ -1,75 +1,47 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.libv8: drop
-Date: Fri, 21 Mar 2025 21:59:45 +0000
-Message-ID: <391964.patch.6b757a7363df@nixpkgs.nixlore.dev>
-In-Reply-To: <391964@nixpkgs.nixlore.dev>
-References: <391964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ltex-ls-plus: add jvm option
+Date: Fri, 21 Mar 2025 22:00:26 +0000
+Message-ID: <391965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391964/commits/6b757a7363dfe7e2b86ad16704ebffcd3d295087
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391965
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project was marked as abandoned, and Python2 is EOL
----
- .../ruby-modules/gem-config/default.nix       | 23 -------------------
- pkgs/top-level/ruby-packages.nix              | 10 --------
- 2 files changed, 33 deletions(-)
+It's nice to be able to configure JVM options used by ltex-ls-plus. According to [this](https://github.com/ltex-plus/ltex-ls-plus/blob/3e6567d271d3a5c26f177839aed279bf706af318/pom.xml#L374-L375) part of the source code, it follows the env var `JAVA_OPTS`. This PR exposes this `JAVA_OPTS` via the package's arguments.
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index a6fcb8102a4e..38684bd94904 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -486,29 +486,6 @@ in
-     '';
-   };
- 
--  # note that you need version >= v3.16.14.8,
--  # otherwise the gem will fail to link to the libv8 binary.
--  # see: https://github.com/cowboyd/libv8/pull/161
--  libv8 = attrs: {
--    buildInputs = [ which nodejs.libv8 python2 ];
--    buildFlags = [ "--with-system-v8=true" ];
--    dontBuild = false;
--    # The gem includes broken symlinks which are ignored during unpacking, but
--    # then fail during build. Since the content is missing anyway, touching the
--    # files is enough to unblock the build.
--    preBuild = ''
--      touch vendor/depot_tools/cbuildbot vendor/depot_tools/chrome_set_ver vendor/depot_tools/cros_sdk
--    '';
--    postPatch = ''
--      substituteInPlace ext/libv8/extconf.rb \
--        --replace "location = Libv8::Location::Vendor.new" \
--                  "location = Libv8::Location::System.new"
--    '';
--    meta.broken = true; # At 2023-01-20, errors as:
--                        #   "Failed to build gem native extension."
--                        # Requires Python 2. Project is abandoned.
--  };
--
-   execjs = attrs: {
-     propagatedBuildInputs = [ nodejs.libv8 ];
-   };
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index b321a80017f4..e0c23f09f7f0 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -2166,16 +2166,6 @@
-     };
-     version = "3.17.0.3";
-   };
--  libv8 = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "0kd4d5x9sxsbpbsk4xp66rxbmj2x3iglwirqws56wp7dzf7cd978";
--      type = "gem";
--    };
--    version = "8.4.255.0.1";
--  };
-   libxml-ruby = {
-     groups = ["default"];
-     platforms = [];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391965
+base-commit: 59e6a84a7b5469c17db5b13a55f646453672c69a

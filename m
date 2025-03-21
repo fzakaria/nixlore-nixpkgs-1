@@ -1,13 +1,13 @@
-From: "99jte" <99jte@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix khelpcenter manpages
-Date: Fri, 21 Mar 2025 07:37:16 +0000
-Message-ID: <389602.rc2007015718@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 07:38:20 +0000
+Message-ID: <389602.rc2007016853@nixpkgs.nixlore.dev>
 In-Reply-To: <389602.rc1994991370@nixpkgs.nixlore.dev>
 References: <389602@nixpkgs.nixlore.dev> <389602.rc1994991370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r2007015718
-X-GitHub-Login: 99jte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r2007016853
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +         mc.setFileName("/etc/man.config"); // Mandrake
 > ++    if (!mc.exists())
 
-PR'd to upstream and not merged yet but I don't see why they'd oppose it; worth keeping here or should I remove it?
+Keep it here, add a link to the upstream change.

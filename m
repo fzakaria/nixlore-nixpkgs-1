@@ -1,27 +1,29 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miktex: init at 25.2
-Date: Fri, 21 Mar 2025 09:47:00 +0000
-Message-ID: <391729.rc2007216364@nixpkgs.nixlore.dev>
-In-Reply-To: <391729.rc2007075206@nixpkgs.nixlore.dev>
-References: <391729@nixpkgs.nixlore.dev> <391729.rc2007075206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.google-cloud-iam-logging: 1.4.1 -> 1.4.2
+Date: Fri, 21 Mar 2025 09:47:03 +0000
+Message-ID: <391781.c2742848229@nixpkgs.nixlore.dev>
+In-Reply-To: <391781@nixpkgs.nixlore.dev>
+References: <391781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391729#discussion_r2007216364
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391781#issuecomment-2742848229
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miktex/package.nix b/pkgs/by-name/mi/miktex/package.nix
-> @@ -0,0 +1,202 @@
-> [...]
-> +  xz,
-> +  mpfr,
-> +  mpfi,
-> +  libmspack,
-> +  libressl,
-> +  pixman,
-> +  libpng,
-> +  poppler,
+## `nixpkgs-review` result
 
-But this is not added to buildInputs so it's not used anyway. If it's required you need to add it somewhere.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391781`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.google-cloud-iam-logging
+- python312Packages.google-cloud-iam-logging.dist
+- python313Packages.google-cloud-iam-logging
+- python313Packages.google-cloud-iam-logging.dist

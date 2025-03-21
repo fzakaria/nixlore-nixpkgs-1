@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] epson-escpr2: 1.2.27 -> 1.2.28
-Date: Fri, 21 Mar 2025 11:16:40 +0000
-Message-ID: <391821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epson-escpr2: 1.2.27 -> 1.2.28
+Date: Fri, 21 Mar 2025 11:16:41 +0000
+Message-ID: <391821.patch.1507dd42e713@nixpkgs.nixlore.dev>
+In-Reply-To: <391821@nixpkgs.nixlore.dev>
+References: <391821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391821/commits/1507dd42e71340756e47cc74556ff4592766aa1e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #391052.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit fb51d4a7526a45fc8fae4a604237912912ca5ac1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/391821
-base-commit: b393925ca6963c33dac1f65122802ffa6e06dd95
+ pkgs/by-name/ep/epson-escpr2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
+index 958a2314713a..7861ad96ceb3 100644
+--- a/pkgs/by-name/ep/epson-escpr2/package.nix
++++ b/pkgs/by-name/ep/epson-escpr2/package.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "epson-inkjet-printer-escpr2";
+-  version = "1.2.27";
++  version = "1.2.28";
+ 
+   src = fetchurl {
+     # To find the most recent version go to
+     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
+     # and retrieve the download link for source package for arm CPU for the tar.gz (the x86 link targets to rpm source files)
+-    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/77/53/1540531c6f47c62d3846d9a8943b1ecec7f825a1/epson-inkjet-printer-escpr2-1.2.27-1.tar.gz";
+-    hash = "sha256-h1RaqkN+hdVGVy0ancqfYoeNp/TTfJYy5oRxhPizO2Q=";
++    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/80/15/8bd63ccd14a1966e9c3658d374686c5bb104bb04/epson-inkjet-printer-escpr2-1.2.28-1.tar.gz";
++    hash = "sha256-lv8Hgo7JzT4igY8ek7EXdyFO34l735dpMC+gWkO5rvY=";
+   };
+ 
+   buildInputs = [ cups ];

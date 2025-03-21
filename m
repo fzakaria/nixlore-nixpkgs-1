@@ -1,15 +1,32 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] errands: 46.2.6 -> 46.2.8
-Date: Fri, 21 Mar 2025 18:17:57 +0000
-Message-ID: <390151.c2744123764@nixpkgs.nixlore.dev>
-In-Reply-To: <390151@nixpkgs.nixlore.dev>
-References: <390151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] legcord: refactor; 1.1.0 -> 1.1.1
+Date: Fri, 21 Mar 2025 19:09:00 +0000
+Message-ID: <390517.r2707012841@nixpkgs.nixlore.dev>
+In-Reply-To: <390517@nixpkgs.nixlore.dev>
+References: <390517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390151#issuecomment-2744123764
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390517#pullrequestreview-2707012841
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/391913
+Approved.
+
+As far as I can tell with limited testing of venmic and legcord, seems to work without errors:
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390517`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- legcord
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

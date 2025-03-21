@@ -1,79 +1,64 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] intel-graphics-compiler: 1.0.17384.11 ->2.8.3, minor cleanup
-Date: Fri, 21 Mar 2025 02:13:26 +0000
-Message-ID: <391718.patch.d355071566ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] intel-compute-runtime: 24.52.32224.5 -> 25.09.32961.5, minor cleanup
+Date: Fri, 21 Mar 2025 02:13:27 +0000
+Message-ID: <391718.patch.7615b18b2fda@nixpkgs.nixlore.dev>
 In-Reply-To: <391718@nixpkgs.nixlore.dev>
 References: <391718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391718/commits/d355071566ce1ff564f1fa3db919136ca2f5782f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391718/commits/7615b18b2fdad13a35603258dcb9f6dc44661d6f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../in/intel-graphics-compiler/package.nix    | 31 +++++++++----------
- 1 file changed, 15 insertions(+), 16 deletions(-)
+ .../by-name/in/intel-compute-runtime/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/in/intel-graphics-compiler/package.nix b/pkgs/by-name/in/intel-graphics-compiler/package.nix
-index 851e5bac3bb5..b8e63635ac24 100644
---- a/pkgs/by-name/in/intel-graphics-compiler/package.nix
-+++ b/pkgs/by-name/in/intel-graphics-compiler/package.nix
-@@ -22,24 +22,33 @@ let
-   vc_intrinsics_src = fetchFromGitHub {
-     owner = "intel";
-     repo = "vc-intrinsics";
--    rev = "v0.19.0";
--    hash = "sha256-vOK7xfOR+aDpdGd8oOFLJc1Ct1S5BCJmLN6Ubn5wlkQ=";
-+    rev = "v0.22.1";
-+    hash = "sha256-dSK+kNEZoF4bBx24S0No9aZLZiHK0U9TR1jRyEBL+2U=";
-   };
+diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
+index bcccc4f6d899..ea453d6058f6 100644
+--- a/pkgs/by-name/in/intel-compute-runtime/package.nix
++++ b/pkgs/by-name/in/intel-compute-runtime/package.nix
+@@ -12,13 +12,13 @@
  
-   inherit (llvmPackages_14) lld llvm;
-   inherit (if buildWithPatches then opencl-clang else llvmPackages_14) clang libclang;
-   spirv-llvm-translator' = spirv-llvm-translator.override { inherit llvm; };
--in
- 
-+  # Handholding the braindead build script
-+  # cmake requires an absolute path
-+  prebuilds = runCommandLocal "igc-cclang-prebuilds" { } ''
-+    mkdir $out
-+    ln -s ${clang}/bin/clang $out/
-+    ln -s ${opencl-clang}/lib/* $out/
-+    ln -s ${lib.getLib libclang}/lib/clang/${lib.getVersion clang}/include/opencl-c.h $out/
-+    ln -s ${lib.getLib libclang}/lib/clang/${lib.getVersion clang}/include/opencl-c-base.h $out/
-+  '';
-+in
  stdenv.mkDerivation rec {
-   pname = "intel-graphics-compiler";
--  version = "1.0.17384.11";
-+  version = "2.8.3";
+   pname = "intel-compute-runtime";
+-  version = "24.52.32224.5";
++  version = "25.09.32961.5";
  
    src = fetchFromGitHub {
      owner = "intel";
-     repo = "intel-graphics-compiler";
--    rev = "igc-${version}";
--    hash = "sha256-O4uMaPauRv2aMgM2B7XdzCcjI5JghsjX5XbkeloLyck=";
-+    tag = "v${version}";
-+    hash = "sha256-1YzvzVmMW5s4keQfa7r6xfyVg7RWSdKNgBtdTN6SADg=";
+     repo = "compute-runtime";
+-    rev = version;
+-    hash = "sha256-Unoh33bZFsMCqJ2hWEYVEdMF2V/aSIDynThz1pUyM7Q=";
++    tag = version;
++    hash = "sha256-oOafnYq4p0MubgsjV2kdW/pd7s0N5xmUnWVLg2JAIS8=";
    };
  
-   postPatch = ''
-@@ -77,16 +86,6 @@ stdenv.mkDerivation rec {
-   # testing is done via intel-compute-runtime
-   doCheck = false;
+   nativeBuildInputs = [
+@@ -34,11 +34,11 @@ stdenv.mkDerivation rec {
+   ];
  
--  # Handholding the braindead build script
--  # cmake requires an absolute path
--  prebuilds = runCommandLocal "igc-cclang-prebuilds" { } ''
--    mkdir $out
--    ln -s ${clang}/bin/clang $out/
--    ln -s ${opencl-clang}/lib/* $out/
--    ln -s ${lib.getLib libclang}/lib/clang/${lib.getVersion clang}/include/opencl-c.h $out/
--    ln -s ${lib.getLib libclang}/lib/clang/${lib.getVersion clang}/include/opencl-c-base.h $out/
--  '';
--
    cmakeFlags = [
-     "-DVC_INTRINSICS_SRC=${vc_intrinsics_src}"
-     "-DCCLANG_BUILD_PREBUILDS=ON"
+-    "-DSKIP_UNIT_TESTS=1"
+-    "-DIGC_DIR=${intel-graphics-compiler}"
+-    "-DOCL_ICD_VENDORDIR=${placeholder "out"}/etc/OpenCL/vendors"
++    (lib.cmakeBool "SKIP_UNIT_TESTS" true)
++    (lib.cmakeFeature "IGC_DIR" (builtins.toString intel-graphics-compiler))
++    (lib.cmakeFeature "OCL_ICD_VENDORDIR" "${placeholder "out"}/etc/OpenCL/vendors")
+     # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+   ];
+ 
+   outputs = [
+@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Intel Graphics Compute Runtime oneAPI Level Zero and  OpenCL, supporting 12th Gen and newer";
++    description = "Intel Graphics Compute Runtime oneAPI Level Zero and OpenCL, supporting 12th Gen and newer";
+     mainProgram = "ocloc";
+     homepage = "https://github.com/intel/compute-runtime";
+     changelog = "https://github.com/intel/compute-runtime/releases/tag/${version}";

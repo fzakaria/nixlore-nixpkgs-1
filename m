@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-codspeed: 2.4.0 -> 2.9.1
-Date: Fri, 21 Mar 2025 06:45:04 +0000
-Message-ID: <391472.merged.1742539504@nixpkgs.nixlore.dev>
-In-Reply-To: <391472@nixpkgs.nixlore.dev>
-References: <391472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
+Date: Fri, 21 Mar 2025 07:08:25 +0000
+Message-ID: <391514.c2742533277@nixpkgs.nixlore.dev>
+In-Reply-To: <391514@nixpkgs.nixlore.dev>
+References: <391514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391472
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2742533277
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6d37a3eb99bc40fd4c50e20bf47553a849a4298.
+Looking at renaming the module, it seems like it'll be _really_ invasive right now, and I don't really see a good reason to immediately do it.

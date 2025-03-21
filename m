@@ -1,56 +1,30 @@
-From: "minhtrancccp" <minhtrancccp@users.noreply.github.com>
+From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: jqfmt
-Date: Fri, 21 Mar 2025 09:19:49 +0000
-Message-ID: <391786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Fix outdated references in the NixOS manual
+Date: Fri, 21 Mar 2025 09:21:33 +0000
+Message-ID: <391626.rc2007165030@nixpkgs.nixlore.dev>
+In-Reply-To: <391626.rc2006278308@nixpkgs.nixlore.dev>
+References: <391626@nixpkgs.nixlore.dev> <391626.rc2006278308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391786
-X-GitHub-Login: minhtrancccp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391626#discussion_r2007165030
+X-GitHub-Login: OluchiTheAnalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+> diff --git a/nixos/doc/manual/development/writing-documentation.chapter.md b/nixos/doc/manual/development/writing-documentation.chapter.md
+> @@ -11,12 +11,12 @@ The sources of the [](#book-nixos-manual) are in the
+> [...]
+> -You can quickly validate your edits with `make`:
+> +You can quickly validate your edits with `devmode`:
+>  
+>  ```ShellSession
+>  $ cd /path/to/nixpkgs/nixos/doc/manual
+>  $ nix-shell
+> -nix-shell$ devmode
+> +[nix-shell:~]$ devmode
 
-like gofmt, but for jq
+Hello @drupol 👋🏻 
+Please could you leave a link to the user contributor guide? There are so many documentations and I am finding it hard to locate the user contributor guide.
 
-### Upstream homepage
-
-https://github.com/noperator/jqfmt
-
-### Source URL
-
-https://github.com/noperator/jqfmt
-
-### License
-
-unfree
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/391786
+Thank you.

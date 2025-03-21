@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mim-solvers: 0.0.5 -> 0.1.0
-Date: Fri, 21 Mar 2025 22:05:52 +0000
-Message-ID: <391930.c2744556806@nixpkgs.nixlore.dev>
-In-Reply-To: <391930@nixpkgs.nixlore.dev>
-References: <391930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] restic: refactor, use finalAttrs pattern
+Date: Fri, 21 Mar 2025 22:06:04 +0000
+Message-ID: <391952.rc2008397782@nixpkgs.nixlore.dev>
+In-Reply-To: <391952.rc2008376112@nixpkgs.nixlore.dev>
+References: <391952@nixpkgs.nixlore.dev> <391952.rc2008376112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391930#issuecomment-2744556806
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391952#discussion_r2008397782
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+> @@ -59,16 +55,19 @@ buildGoModule rec {
+> [...]
+> -  meta = with lib; {
+> +  # The TestRestoreWithPermissionFailure test fails in Nix’s build sandbox
+> +  checkFlags = [ "-skip=^TestRestoreWithPermissionFailure$|^TestMount$|^TestMountSameTimestamps$" ];
+> +
+> +  meta = {
+>      homepage = "https://restic.net";
+> -    changelog = "https://github.com/restic/restic/blob/${src.rev}/CHANGELOG.md";
+> +    changelog = "https://github.com/restic/restic/blob/${finalAttrs.rev}/CHANGELOG.md";
+
+Sure, is that a typical use-case that you would overwrite it with a `src` without `rev` and then look at the changelog of that resulting derivation? But ok it makes sense. I have changed it.

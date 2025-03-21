@@ -1,46 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] q2pro: 0-unstable-2025-03-08 -> 0-unstable-2025-03-20
-Date: Fri, 21 Mar 2025 11:05:31 +0000
-Message-ID: <391814.patch.648825e6720a@nixpkgs.nixlore.dev>
-In-Reply-To: <391814@nixpkgs.nixlore.dev>
-References: <391814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] normaliz: migrate to flint3
+Date: Fri, 21 Mar 2025 11:06:00 +0000
+Message-ID: <391815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391814/commits/648825e6720a9fabd49d0c1662e5db9a30afdf02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391815
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/q2/q2pro/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/q2/q2pro/package.nix b/pkgs/by-name/q2/q2pro/package.nix
-index 72f5706e52ae..c73d7a6e7d58 100644
---- a/pkgs/by-name/q2/q2pro/package.nix
-+++ b/pkgs/by-name/q2/q2pro/package.nix
-@@ -30,18 +30,18 @@
- 
- stdenv.mkDerivation (finalAttrs: rec {
-   pname = "q2pro";
--  version = "0-unstable-2025-03-08";
-+  version = "0-unstable-2025-03-20";
- 
-   src = fetchFromGitHub {
-     owner = "skullernet";
-     repo = "q2pro";
--    rev = "700559cd4669c1e2f899a4eae869395c33dd4933";
--    hash = "sha256-zJYEeVPyppVISjKC0L8zfjfoG0c8TjmSAML4gPryT0A=";
-+    rev = "ef4001c596344aea179fc673a07de53fc0ab6a9d";
-+    hash = "sha256-PTNxh7UGKT1GZk8Rbub2l6EBLBy+n46AiS4BAyDALX8=";
-   };
- 
-   # build date and rev number is displayed in the game's console
--  revCount = "3697"; # git rev-list --count ${src.rev}
--  SOURCE_DATE_EPOCH = "1741434552"; # git show -s --format=%ct ${src.rev}
-+  revCount = "3724"; # git rev-list --count ${src.rev}
-+  SOURCE_DATE_EPOCH = "1742479264"; # git show -s --format=%ct ${src.rev}
- 
-   nativeBuildInputs =
-     [
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391815
+base-commit: a998a82e15c93b788c3acffc111da6cfdf33cd56

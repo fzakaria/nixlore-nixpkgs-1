@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.azurerm: 4.21.1 -> 4.23.0
-Date: Fri, 21 Mar 2025 04:59:15 +0000
-Message-ID: <390293.merged.1742533155@nixpkgs.nixlore.dev>
-In-Reply-To: <390293@nixpkgs.nixlore.dev>
-References: <390293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk-cli: init at 1.22.15
+Date: Fri, 21 Mar 2025 09:54:13 +0000
+Message-ID: <390265.c2742867715@nixpkgs.nixlore.dev>
+In-Reply-To: <390265@nixpkgs.nixlore.dev>
+References: <390265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390293
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390265#issuecomment-2742867715
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8dd7c8cf46c52a6dcc2c74111321462ae149f0d.
+I'd like to keep them both. Since I use Trunk Launcher Generally and use Trunk CLI only on NixOS(have no choice but to).

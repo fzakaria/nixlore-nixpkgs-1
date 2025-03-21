@@ -1,17 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-of-theseus: init at 0-unstable-2023-02-13
-Date: Fri, 21 Mar 2025 15:55:12 +0000
-Message-ID: <391587.c2743792104@nixpkgs.nixlore.dev>
-In-Reply-To: <391587@nixpkgs.nixlore.dev>
-References: <391587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nextcloud-whiteboard-server: add meta.mainProgram
+Date: Fri, 21 Mar 2025 15:56:03 +0000
+Message-ID: <391874.merged.1742572563@nixpkgs.nixlore.dev>
+In-Reply-To: <391874@nixpkgs.nixlore.dev>
+References: <391874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#issuecomment-2743792104
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391874
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toastal thank you for the clear instructions;
-
-I was kind of at first like "ugh" with all the feedback but at least you were very clear on what I had to do -- so it wasn't too bad :pray:
+Merged into release-24.11 as 4063265f49848f685e8d4b2456688a4373568846.

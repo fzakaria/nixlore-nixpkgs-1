@@ -1,35 +1,24 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsukimi: 0.19.4 -> 0.20.0, add versionCheckHook
-Date: Fri, 21 Mar 2025 05:42:13 +0000
-Message-ID: <391735.c2742352209@nixpkgs.nixlore.dev>
-In-Reply-To: <391735@nixpkgs.nixlore.dev>
-References: <391735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-of-theseus: init at 0-unstable-2023-02-13
+Date: Fri, 21 Mar 2025 05:48:51 +0000
+Message-ID: <391587.rc2006890174@nixpkgs.nixlore.dev>
+In-Reply-To: <391587.patch.789e4447e738@nixpkgs.nixlore.dev>
+References: <391587@nixpkgs.nixlore.dev> <391587.patch.789e4447e738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391735#issuecomment-2742352209
-X-GitHub-Login: merrkry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#discussion_r2006890174
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gi/git-of-theseus/package.nix b/pkgs/by-name/gi/git-of-theseus/package.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  python3,
+> +  fetchFromGitHub,
+> +  lib,
+> +}:
+> +python3.pkgs.buildPythonApplication rec {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 391735`
-
-Logs: https://github.com/merrkry/nixpkgs-review-gha/actions/runs/13985268497
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsukimi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsukimi
+I think `rec` can be removed here now.

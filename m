@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] forgejo: 10.0.1 -> 10.0.2
-Date: Fri, 21 Mar 2025 20:04:27 +0000
-Message-ID: <391925.c2744339155@nixpkgs.nixlore.dev>
-In-Reply-To: <391925@nixpkgs.nixlore.dev>
-References: <391925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youki: 0.5.2 -> 0.5.3
+Date: Fri, 21 Mar 2025 20:04:58 +0000
+Message-ID: <391921.c2744340004@nixpkgs.nixlore.dev>
+In-Reply-To: <391921@nixpkgs.nixlore.dev>
+References: <391921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391925#issuecomment-2744339155
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391921#issuecomment-2744340004
+X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391925`
+Command: `nixpkgs-review pr 391921`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- forgejo
-- forgejo-lts
-- forgejo-lts.data
-- forgejo.data
+- youki

@@ -1,15 +1,15 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
-Date: Fri, 21 Mar 2025 10:48:23 +0000
-Message-ID: <388953.reopened.1742554103@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 10:49:21 +0000
+Message-ID: <388953.c2743001288@nixpkgs.nixlore.dev>
 In-Reply-To: <388953@nixpkgs.nixlore.dev>
 References: <388953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#issuecomment-2743001288
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Heh. Great accidental palm click too.

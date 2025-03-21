@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Vladimir-csp" <Vladimir-csp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1341 -> 3.0.1342
-Date: Fri, 21 Mar 2025 10:30:37 +0000
-Message-ID: <391794.c2742954843@nixpkgs.nixlore.dev>
-In-Reply-To: <391794@nixpkgs.nixlore.dev>
-References: <391794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers: don't force graphical-session.target activation for UWSM sessions
+Date: Fri, 21 Mar 2025 10:30:39 +0000
+Message-ID: <391801.c2742954926@nixpkgs.nixlore.dev>
+In-Reply-To: <391801@nixpkgs.nixlore.dev>
+References: <391801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391794#issuecomment-2742954843
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391801#issuecomment-2742954926
+X-GitHub-Login: Vladimir-csp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391794`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+When is this code being executed? If during session startup, then maybe something like this may be tested on being non-empty: `systemctl --user list-units --state=active,activating -ql --plain wayland-wm-env@*.service wayland-wm@*.service`

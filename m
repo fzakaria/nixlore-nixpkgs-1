@@ -1,15 +1,21 @@
-From: "SemtexError" <SemtexError@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-ef: 9.0.2 -> 9.0.3
-Date: Fri, 21 Mar 2025 08:03:07 +0000
-Message-ID: <391751.closed.1742544187@nixpkgs.nixlore.dev>
-In-Reply-To: <391751@nixpkgs.nixlore.dev>
-References: <391751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly: 1.29.0 -> 1.34.0
+Date: Fri, 21 Mar 2025 08:03:46 +0000
+Message-ID: <391700.rc2007047098@nixpkgs.nixlore.dev>
+In-Reply-To: <391700.rc2006985745@nixpkgs.nixlore.dev>
+References: <391700@nixpkgs.nixlore.dev> <391700.rc2006985745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391751
-X-GitHub-Login: SemtexError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391700#discussion_r2007047098
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/re/redocly/package.nix b/pkgs/by-name/re/redocly/package.nix
+> @@ -1,5 +1,6 @@
+>  {
+>    lib,
+> +  pkgs,
+
+ok. Working on that

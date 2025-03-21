@@ -1,15 +1,17 @@
-From: "KucharczykL" <KucharczykL@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sgdboop: init at 1.2.8
-Date: Tue, 28 Jan 2025 10:58:11 +0000
-Message-ID: <269369.c2618664716@nixpkgs.nixlore.dev>
-In-Reply-To: <269369@nixpkgs.nixlore.dev>
-References: <269369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
+Date: Fri, 21 Mar 2025 22:04:32 +0000
+Message-ID: <269551.c2744553329@nixpkgs.nixlore.dev>
+In-Reply-To: <269551@nixpkgs.nixlore.dev>
+References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269369#issuecomment-2618664716
-X-GitHub-Login: KucharczykL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-2744553329
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, was this closed by accident? Would be nice to have it!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/fhs-folders-in/62005/4

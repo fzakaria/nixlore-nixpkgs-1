@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] python312Packages.mypy-boto3-network-firewall: 1.37.0 -> 1.37.17
-Date: Fri, 21 Mar 2025 08:00:36 +0000
-Message-ID: <391749.patch.06580a673fd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] python312Packages.mypy-boto3-route53: 1.37.0 -> 1.37.15
+Date: Fri, 21 Mar 2025 08:00:37 +0000
+Message-ID: <391749.patch.9c4b55a5c58a@nixpkgs.nixlore.dev>
 In-Reply-To: <391749@nixpkgs.nixlore.dev>
 References: <391749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391749/commits/06580a673fd6915d9ec7a3c9125bc721616512df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391749/commits/9c4b55a5c58ac49d5a198b9af4fa6a8d3848ae6d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e67f27a0ee4c..de2a2259d44c 100644
+index de2a2259d44c..eb1401a5a47e 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -950,8 +950,8 @@ rec {
-       "sha256-gA8+WKvFzCegzUUWvsTbEmHkYPLIomBrqaIRJHkJqhE=";
+@@ -1134,8 +1134,8 @@ rec {
+       "sha256-axaTu4XmHGc3a/Uzs1/0IqLJdZFBfEQ9pzi42XW11y0=";
  
-   mypy-boto3-network-firewall =
--    buildMypyBoto3Package "network-firewall" "1.37.0"
--      "sha256-O9iEc3Yla0/bmvhouX1PLQQET79uJlbQtuz7aKrOekY=";
-+    buildMypyBoto3Package "network-firewall" "1.37.17"
-+      "sha256-Lth+Py9qwXU+mnbV21d9H7QoONrwWU1UmMCJWorypxs=";
+   mypy-boto3-route53 =
+-    buildMypyBoto3Package "route53" "1.37.0"
+-      "sha256-mI9acOp7w3pD+5eD3z7pSgTxZHjYWWbkRnWYUWy7UpE=";
++    buildMypyBoto3Package "route53" "1.37.15"
++      "sha256-sXSxaqe0kqx1ZCinJKI67ekBZW81RwoC1fSEDrlCDc4=";
  
-   mypy-boto3-networkmanager =
-     buildMypyBoto3Package "networkmanager" "1.37.0"
+   mypy-boto3-route53-recovery-cluster =
+     buildMypyBoto3Package "route53-recovery-cluster" "1.37.0"

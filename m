@@ -1,54 +1,39 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "Scott Edlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/homepage-dashboard: fix shellcheck SC2115
-Date: Fri, 21 Mar 2025 17:01:07 +0000
-Message-ID: <391902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/homepage-dashboard: fix shellcheck SC2115
+Date: Fri, 21 Mar 2025 17:01:08 +0000
+Message-ID: <391902.patch.31ad29e157aa@nixpkgs.nixlore.dev>
+In-Reply-To: <391902@nixpkgs.nixlore.dev>
+References: <391902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391902/commits/31ad29e157aa074ece4c49d93cc0f5c5eeb3c6d1
 X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed ShellCheck [SC2115](https://www.shellcheck.net/wiki/SC2115)
-
-Error with `systemd.enableStrictShellChecks = true;`:
-```
-unit-script-homepage-dashboard-pre-start> rm -rf "$NIXPKGS_HOMEPAGE_CACHE_DIR"/*
-unit-script-homepage-dashboard-pre-start>        ^-----------------------------^ SC2115 (warning): Use "${var:?}" to ensure this never expands to /* .
-```
-I also set `enableStrictShellChecks = true;` I'm open to removing it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Error if variable is null or unset.
 ---
+ nixos/modules/services/misc/homepage-dashboard.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391902
-base-commit: 4df8d8b03a688be23f04f30072b3d6c066b95dfa
+diff --git a/nixos/modules/services/misc/homepage-dashboard.nix b/nixos/modules/services/misc/homepage-dashboard.nix
+index db21a57989ad..3a3bc8f6d60e 100644
+--- a/nixos/modules/services/misc/homepage-dashboard.nix
++++ b/nixos/modules/services/misc/homepage-dashboard.nix
+@@ -255,12 +255,14 @@ in
+           Restart = "on-failure";
+         };
+ 
++        enableStrictShellChecks = true;
++
+         preStart = ''
+           # Related:
+           # * https://github.com/NixOS/nixpkgs/issues/346016 ("homepage-dashboard: cache dir is not cleared upon version upgrade")
+           # * https://github.com/gethomepage/homepage/discussions/4560 ("homepage NixOS package does not clear cache on upgrade leaving broken state")
+           # * https://github.com/vercel/next.js/discussions/58864 ("Feature Request: Allow configuration of cache dir")
+-          rm -rf "$NIXPKGS_HOMEPAGE_CACHE_DIR"/*
++          rm -rf "''${NIXPKGS_HOMEPAGE_CACHE_DIR:?}"/*
+         '';
+       };
+ 

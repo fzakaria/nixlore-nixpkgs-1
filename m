@@ -1,17 +1,21 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
-Date: Fri, 21 Mar 2025 06:13:31 +0000
-Message-ID: <332296.c2742432882@nixpkgs.nixlore.dev>
-In-Reply-To: <332296@nixpkgs.nixlore.dev>
-References: <332296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcv-rack: 2.6.0 -> 2.6.6; add darwin support; modernize
+Date: Fri, 21 Mar 2025 15:42:49 +0000
+Message-ID: <332358.c2743761349@nixpkgs.nixlore.dev>
+In-Reply-To: <332358@nixpkgs.nixlore.dev>
+References: <332358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#issuecomment-2742432882
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332358#issuecomment-2743761349
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this ready to be merged?
+After a long time and invaluable input and help from @dwt, this PR is now ready for review!
 
-I've been merging this into my nixpkgs flake and using it for a few months now. I would say its good to go!
+Friendly ping to the maintainers @jpotier, @nathyong, @ddelabru,
+as well as previous participants @matteo-pacini, @DontEatOreo.
+
+For some reason modules updates that are downloaded are never actually stored and upon next launch of Rack the same list of updatable modules is shown.
+I assume this has to do with the user folder…

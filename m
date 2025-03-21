@@ -1,45 +1,129 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] restic: refactor, use finalAttrs pattern
-Date: Fri, 21 Mar 2025 21:29:35 +0000
-Message-ID: <391952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] restic: refactor, use `finalAttrs` pattern
+Date: Fri, 21 Mar 2025 21:29:36 +0000
+Message-ID: <391952.patch.f4702ecb22a9@nixpkgs.nixlore.dev>
+In-Reply-To: <391952@nixpkgs.nixlore.dev>
+References: <391952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391952/commits/f4702ecb22a92233012e25de7a2037e5a5ed8df4
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...ting-restore-with-permission-failure.patch | 25 ---------------
+ pkgs/by-name/re/restic/package.nix            | 32 ++++++++-----------
+ 2 files changed, 13 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/re/restic/0001-Skip-testing-restore-with-permission-failure.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391952
-base-commit: ff0345ac3dab07ffe65b3395d2408473882aa6b3
+diff --git a/pkgs/by-name/re/restic/0001-Skip-testing-restore-with-permission-failure.patch b/pkgs/by-name/re/restic/0001-Skip-testing-restore-with-permission-failure.patch
+deleted file mode 100644
+index 10664b57254c..000000000000
+--- a/pkgs/by-name/re/restic/0001-Skip-testing-restore-with-permission-failure.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-From 72f7d8abee34107b815e49540f2fad7f1ab0b2cc Mon Sep 17 00:00:00 2001
+-From: Simon Bruder <simon@sbruder.de>
+-Date: Thu, 25 Feb 2021 09:20:51 +0100
+-Subject: [PATCH] Skip testing restore with permission failure
+-
+-The test fails in sandboxed builds.
+----
+- cmd/restic/cmd_restore_integration_test.go | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/cmd/restic/cmd_restore_integration_test.go b/cmd/restic/cmd_restore_integration_test.go
+-index 2c7cbe1fb..f25f13754 100644
+---- a/cmd/restic/cmd_restore_integration_test.go
+-+++ b/cmd/restic/cmd_restore_integration_test.go
+-@@ -200,6 +200,7 @@ func TestRestoreLatest(t *testing.T) {
+- }
+- 
+- func TestRestoreWithPermissionFailure(t *testing.T) {
+-+	t.Skip("Skipping testing restore with permission failure")
+- 	env, cleanup := withTestEnvironment(t)
+- 	defer cleanup()
+- 
+--- 
+-2.41.0
+-
+diff --git a/pkgs/by-name/re/restic/package.nix b/pkgs/by-name/re/restic/package.nix
+index 47d67bfbd56c..9b270b8cc8c0 100644
+--- a/pkgs/by-name/re/restic/package.nix
++++ b/pkgs/by-name/re/restic/package.nix
+@@ -1,31 +1,26 @@
+ {
+-  stdenv,
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+   makeWrapper,
+-  nixosTests,
+   rclone,
++  nixosTests,
+   python3,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "restic";
+   version = "0.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "restic";
+     repo = "restic";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-lLinqZUOsZCPPybvVDB1f8o9Hl5qKYi0eHwJAaydsD8=";
+   };
+ 
+-  patches = [
+-    # The TestRestoreWithPermissionFailure test fails in Nix’s build sandbox
+-    ./0001-Skip-testing-restore-with-permission-failure.patch
+-  ];
+-
+   vendorHash = "sha256-4GVhG1sjFiuKyDUAgmSmFww5bDKIoCjejkkoSqkvU4E=";
+ 
+   subPackages = [ "cmd/restic" ];
+@@ -41,10 +36,6 @@ buildGoModule rec {
+     restic = nixosTests.restic;
+   };
+ 
+-  postPatch = ''
+-    rm cmd/restic/cmd_mount_integration_test.go
+-  '';
+-
+   postInstall = ''
+     wrapProgram $out/bin/restic --prefix PATH : '${rclone}/bin'
+   ''
+@@ -58,17 +49,20 @@ buildGoModule rec {
+     installManPage *.1
+   '';
+ 
+-  meta = with lib; {
++  # The TestRestoreWithPermissionFailure test fails in Nix’s build sandbox
++  checkFlags = [ "-skip=^TestRestoreWithPermissionFailure$|^TestMount$|^TestMountSameTimestamps$" ];
++
++  meta = {
+     homepage = "https://restic.net";
+-    changelog = "https://github.com/restic/restic/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/restic/restic/blob/v${finalAttrs.version}/CHANGELOG.md";
+     description = "Backup program that is fast, efficient and secure";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [
+       mbrgm
+       dotlambda
+       ryan4yin
+     ];
+     mainProgram = "restic";
+   };
+-}
++})

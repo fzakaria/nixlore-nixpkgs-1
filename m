@@ -1,39 +1,29 @@
-From: "Kovacsics Robert" <kovirobi@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg/portals/lxqt: Fix documentation string indent
-Date: Fri, 21 Mar 2025 17:47:19 +0000
-Message-ID: <391909.patch.357a75fda705@nixpkgs.nixlore.dev>
-In-Reply-To: <391909@nixpkgs.nixlore.dev>
-References: <391909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapper: add experimental support for bcachefs
+Date: Fri, 21 Mar 2025 17:49:42 +0000
+Message-ID: <391885.rc2008052232@nixpkgs.nixlore.dev>
+In-Reply-To: <391885.patch.109e366bf644@nixpkgs.nixlore.dev>
+References: <391885@nixpkgs.nixlore.dev> <391885.patch.109e366bf644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391909/commits/357a75fda7058668434fa46f118e71a15f52c608
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391885#discussion_r2008052232
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just spotted this while browsing the code, but double checked and it
-looks badly indented in the manpages and on the web too.
----
- nixos/modules/config/xdg/portals/lxqt.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+> @@ -55,10 +55,15 @@ let
+> [...]
+> +        "btrfs"
+> +        "bcachefs"
+> +      ];
+>        default = "btrfs";
+>        description = ''
+>          Filesystem type. Only btrfs is stable and tested.
+> +
+> +        bcachefs is only experimental
 
-diff --git a/nixos/modules/config/xdg/portals/lxqt.nix b/nixos/modules/config/xdg/portals/lxqt.nix
-index 7549666cb733..77a5f144730d 100644
---- a/nixos/modules/config/xdg/portals/lxqt.nix
-+++ b/nixos/modules/config/xdg/portals/lxqt.nix
-@@ -27,10 +27,10 @@ in
-       default = [ ];
-       example = lib.literalExpression ''
-         [
--                pkgs.libsForQt5.qtstyleplugin-kvantum
--                pkgs.breeze-qt5
--                pkgs.qtcurve
--              ];
-+          pkgs.libsForQt5.qtstyleplugin-kvantum
-+          pkgs.breeze-qt5
-+          pkgs.qtcurve
-+        ];
-       '';
-       description = ''
-         Extra Qt styles that will be available to the
+```suggestion
+        bcachefs support is experimental.
+```

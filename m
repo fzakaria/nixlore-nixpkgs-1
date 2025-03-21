@@ -1,45 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-of-theseus: init at 0-unstable-2023-02-13
-Date: Fri, 21 Mar 2025 05:59:14 +0000
-Message-ID: <391587.c2742394537@nixpkgs.nixlore.dev>
-In-Reply-To: <391587@nixpkgs.nixlore.dev>
-References: <391587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blender: 4.3.2 -> 4.4.0
+Date: Fri, 21 Mar 2025 05:59:42 +0000
+Message-ID: <391594.rc2006899151@nixpkgs.nixlore.dev>
+In-Reply-To: <391594.patch.310df2b3acd7@nixpkgs.nixlore.dev>
+References: <391594@nixpkgs.nixlore.dev> <391594.patch.310df2b3acd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#issuecomment-2742394537
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391594#discussion_r2006899151
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You will want to fix-up & reword the commits here via `git rebase`. Interactively you can:
+> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+> @@ -114,42 +112,15 @@ in
+> [...]
+> -  srcs = [
+> -    (fetchzip {
+> -      name = "source";
+> -      url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
+> -      hash = "sha256-LCU2JpQbvQ+W/jC+H8J2suh+X5sTLOG9TcE2EeHqVh4=";
+> -    })
+> -    (fetchgit {
+> -      name = "assets";
 
-```console
-$ git rebase -i HEAD~2
-```
-
-Will open the `$EDITOR`. Change
-
-```
-pick 5294d98663 git-of-theseus: init at 961bda0
-pick 84bc34afd6 Update package.nix
-```
-
-to
-
-```
-reword 5294d98663 git-of-theseus: init at 961bda0
-fixup  84bc34afd6 Update package.nix
-```
-
-Reset the commit message title to reflect the _new_ version @ `0-unstable-2023-02-13` instead of the hash.
-
-```console
-$ git rebase --continue
-```
-
-to fixup the initial commit with the new versions.
-
-Then remove the `with lib;` & `rec` (if possible). Use `git add -p` to interactively check over your changes then `git commit --amend` to amend the original commit. When you are ready to go `git push --force-with-lease origin git-of-theseus`.
-
-Since these are just fixups based on a review, they should not pollute the Git history.
+Maybe my crash and glitch came from missing some assets?

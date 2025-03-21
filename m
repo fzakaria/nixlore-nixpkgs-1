@@ -1,23 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramps: 5.2.4 -> 6.0.1
-Date: Fri, 21 Mar 2025 16:27:31 +0000
-Message-ID: <391563.c2743875192@nixpkgs.nixlore.dev>
-In-Reply-To: <391563@nixpkgs.nixlore.dev>
-References: <391563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd: remove dependency on bash
+Date: Fri, 21 Mar 2025 16:27:52 +0000
+Message-ID: <391836.rc2007929419@nixpkgs.nixlore.dev>
+In-Reply-To: <391836.rc2007598774@nixpkgs.nixlore.dev>
+References: <391836@nixpkgs.nixlore.dev> <391836.rc2007598774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391563#issuecomment-2743875192
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836#discussion_r2007929419
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the PR template under "Things Done" above
+> diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
+> @@ -13,10 +13,18 @@
+> [...]
+> +  withCompression ? true,
+> +  # Allow disabling the obsolete unicode_start/unicode_stop utilities,
+> +  # which unfortunately pull in bash into the closure.
+> +  withObsolete ? true,
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+> +  strictDeps = true;
 
-> [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
->
-> * [ ] (Package updates) Added a release notes entry if the change is major or breaking
-> * [ ] (Module updates) Added a release notes entry if the change is significant
-> * [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-
-Since this is a major version bump (5 -> 6) we should add a note in `nixos/doc/manual/release-notes/rl-2505.section.md` that people should backup first and outline any breaking changes
+They are still picked up automatically. I checked.

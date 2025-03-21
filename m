@@ -1,27 +1,26 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: 0.14.1 -> 0.15.1
-Date: Fri, 21 Mar 2025 05:51:05 +0000
-Message-ID: <391000.rc2006891803@nixpkgs.nixlore.dev>
-In-Reply-To: <391000.rc2006768022@nixpkgs.nixlore.dev>
-References: <391000@nixpkgs.nixlore.dev> <391000.rc2006768022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
+Date: Fri, 21 Mar 2025 06:48:17 +0000
+Message-ID: <390602.rc2006948591@nixpkgs.nixlore.dev>
+In-Reply-To: <390602.patch.c486c6f553d6@nixpkgs.nixlore.dev>
+References: <390602@nixpkgs.nixlore.dev> <390602.patch.c486c6f553d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391000#discussion_r2006891803
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#discussion_r2006948591
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llm-anthropic/default.nix b/pkgs/development/python-modules/llm-anthropic/default.nix
-> @@ -30,22 +30,15 @@ buildPythonPackage rec {
-> [...]
->      pytest-asyncio
->      pytest-recording
-> +    writableTmpDirAsHomeHook
->    ];
+> diff --git a/pkgs/by-name/jb/jbigkit/package.nix b/pkgs/by-name/jb/jbigkit/package.nix
+> @@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-3nEGtr+vSV1oZcfdesbKE4G9EuDYFAXqgefyFnJj2TI=";
+>    };
 >  
->    pythonImportsCheck = [ "llm_anthropic" ];
->  
-> -  passthru.updateScript = nix-update-script { };
+> -  patches = [
+> +  patches = lib.optional (!stdenv.hostPlatform.isDarwin) [
 
-Python build system (`buildPythonPackage`) already includes an `updateScript`: https://github.com/NixOS/nixpkgs/blob/98badb5358b743bee2b418506b98d77439cdbc57/pkgs/development/interpreters/python/mk-python-derivation.nix#L408
+```suggestion
+  patches = lib.optional stdenv.hostPlatform.isLinux [
+```
+Maybe this is more accurate.

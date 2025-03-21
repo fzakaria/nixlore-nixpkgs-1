@@ -1,38 +1,29 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lix: package `nix-eval-jobs`
-Date: Fri, 21 Mar 2025 01:24:05 +0000
-Message-ID: <391402.rc2006699396@nixpkgs.nixlore.dev>
-In-Reply-To: <391402.rc2006665411@nixpkgs.nixlore.dev>
-References: <391402@nixpkgs.nixlore.dev> <391402.rc2006665411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.meross-iot: 0.4.7.5 -> 0.4.9.0
+Date: Fri, 21 Mar 2025 01:24:12 +0000
+Message-ID: <391060.c2742007296@nixpkgs.nixlore.dev>
+In-Reply-To: <391060@nixpkgs.nixlore.dev>
+References: <391060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391402#discussion_r2006699396
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391060#issuecomment-2742007296
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-> @@ -3,58 +3,81 @@
-> [...]
-> +  makeLixScope =
-> +    {
-> +      lix,
-> +      nix-eval-jobs,
-> +    }:
-> +    lib.makeScope newScope (
-> +      self:
-> +      lib.recurseIntoAttrs {
+## `nixpkgs-review` result
 
-hm. i am not sure. probably yes and probably yes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-you can test it with `nix-eval-jobs --expr 'with import ./. {}; { inherit lixPackages; }'` or something like that and confirm it has all the expected attributes; it obeys recurseForDerivations.
+Command: `nixpkgs-review pr 391060`
 
-```
-dev/nixpkgs » nix-eval-jobs --expr 'with import ./. {}; { inherit lixPackages_stable; }' | jq -rs '.[] | .attr'
-lixPackages_stable.Security
-lixPackages_stable.aws-sdk-cpp
-lixPackages_stable.boehmgc
-lixPackages_stable.lix
-lixPackages_stable.nix-eval-jobs
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.meross-iot
+- python312Packages.meross-iot.dist
+- python313Packages.meross-iot
+- python313Packages.meross-iot.dist

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.57.0 -> 0.57.1
-Date: Fri, 21 Mar 2025 09:36:27 +0000
-Message-ID: <391777.c2742822095@nixpkgs.nixlore.dev>
-In-Reply-To: <391777@nixpkgs.nixlore.dev>
-References: <391777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pywizlight: 0.5.14 -> 0.6.0
+Date: Fri, 21 Mar 2025 09:36:53 +0000
+Message-ID: <391772.c2742823193@nixpkgs.nixlore.dev>
+In-Reply-To: <391772@nixpkgs.nixlore.dev>
+References: <391772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391777#issuecomment-2742822095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391772#issuecomment-2742823193
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391777`
+Command: `nixpkgs-review pr 391772`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.shelly
-- home-assistant-component-tests.switchbot
-- python312Packages.pyswitchbot
-- python312Packages.pyswitchbot.dist
-- python313Packages.pyswitchbot
-- python313Packages.pyswitchbot.dist
+- home-assistant-component-tests.wiz
+- python312Packages.pywizlight
+- python312Packages.pywizlight.dist
+- python313Packages.pywizlight
+- python313Packages.pywizlight.dist

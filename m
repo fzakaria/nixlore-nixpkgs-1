@@ -1,17 +1,31 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.elfeed: patch in curl program path
-Date: Fri, 21 Mar 2025 14:50:43 +0000
-Message-ID: <391824.r2706236521@nixpkgs.nixlore.dev>
-In-Reply-To: <391824@nixpkgs.nixlore.dev>
-References: <391824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unearth: 0.17.2 -> 0.17.3
+Date: Fri, 21 Mar 2025 14:50:56 +0000
+Message-ID: <391855.c2743597150@nixpkgs.nixlore.dev>
+In-Reply-To: <391855@nixpkgs.nixlore.dev>
+References: <391855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391824#pullrequestreview-2706236521
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391855#issuecomment-2743597150
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.  Thanks.
+## `nixpkgs-review` result
 
-Similar to https://github.com/NixOS/nixpkgs/pull/391808#issuecomment-2743583251, could you move `elfeed` [here](https://github.com/NixOS/nixpkgs/blob/dbe55c5905b2f6080ec97fc91affbfa50c8b7b66/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix#L1062-L1064)?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391855`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- pdm
+- pdm.dist
+- python312Packages.unearth
+- python312Packages.unearth.dist
+- python313Packages.unearth
+- python313Packages.unearth.dist

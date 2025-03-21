@@ -1,15 +1,20 @@
-From: "psentee" <psentee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplipWIthPlugin: curl for hplip-3.24.4-plugin.run returns error 403
-Date: Fri, 21 Mar 2025 12:32:26 +0000
-Message-ID: <391727.c2743235969@nixpkgs.nixlore.dev>
-In-Reply-To: <391727@nixpkgs.nixlore.dev>
-References: <391727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] triforce-lv2: init at 0.2.0
+Date: Fri, 21 Mar 2025 12:32:49 +0000
+Message-ID: <391841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391727#issuecomment-2743235969
-X-GitHub-Login: psentee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391841
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, once you prefetch the file into the nix store (e.g. by `:b pkgs.fetchurl { …; curlOptsList = […]; }` in a `nix shell` - maybe there's some prefetch script that will do the trick, but this way I was sure the output hash will be same as the one used by the package), the unpatched package builds just fine.
+Bot-based backport to `release-24.11`, triggered by a label in #391796.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391841
+base-commit: b393925ca6963c33dac1f65122802ffa6e06dd95

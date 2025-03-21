@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] buildRustPackage: support fixed-point arguments via lib.extendMkDerivation
-Date: Fri, 21 Mar 2025 10:51:48 +0000
-Message-ID: <391398.merged.1742554308@nixpkgs.nixlore.dev>
-In-Reply-To: <391398@nixpkgs.nixlore.dev>
-References: <391398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: symlink CLI programs to bin output on Darwin
+Date: Fri, 21 Mar 2025 10:56:40 +0000
+Message-ID: <391340.rc2007335956@nixpkgs.nixlore.dev>
+In-Reply-To: <391340.rc2007326191@nixpkgs.nixlore.dev>
+References: <391340@nixpkgs.nixlore.dev> <391340.rc2007326191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391398
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391340#discussion_r2007335956
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5c398df315b0d8a026879298db853da558782b09.
+> diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
+> @@ -110,11 +110,20 @@ stdenv.mkDerivation rec {
+> [...]
+>      '';
+>  
+> -  # See https://github.com/keepassxreboot/keepassxc/blob/cd7a53abbbb81e468efb33eb56eefc12739969b8/src/browser/NativeMessageInstaller.cpp#L317
+> -  postInstall = lib.optionalString withKeePassBrowser ''
+> -    mkdir -p "$out/lib/mozilla/native-messaging-hosts"
+> -    substituteAll "${./firefox-native-messaging-host.json}" "$out/lib/mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json"
+> -  '';
+> +  postInstall = lib.concatStringsSep "\n" [
+
+`lib.concatLines` should allow you to drop the explicit `"\n"`.

@@ -1,39 +1,26 @@
-From: "nat" <nat@nekopon.pl>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jazz2: 3.1.0 -> 3.2.0
-Date: Fri, 21 Mar 2025 16:25:33 +0000
-Message-ID: <391892.patch.ba330a9d5966@nixpkgs.nixlore.dev>
-In-Reply-To: <391892@nixpkgs.nixlore.dev>
-References: <391892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraspace: Update ruby gems to fix CVE-2024-49761
+Date: Fri, 21 Mar 2025 16:27:18 +0000
+Message-ID: <391891.c2743873157@nixpkgs.nixlore.dev>
+In-Reply-To: <391891@nixpkgs.nixlore.dev>
+References: <391891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391892/commits/ba330a9d5966aa5d914152e227b0047f7a73a231
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391891#issuecomment-2743873157
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deathkiller/jazz2-native/compare/3.1.0...3.2.0
----
- pkgs/by-name/ja/jazz2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ja/jazz2/package.nix b/pkgs/by-name/ja/jazz2/package.nix
-index 2816f966d073..d986ff7195a9 100644
---- a/pkgs/by-name/ja/jazz2/package.nix
-+++ b/pkgs/by-name/ja/jazz2/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jazz2";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "deathkiller";
-     repo = "jazz2-native";
-     rev = finalAttrs.version;
--    hash = "sha256-bPVCowop8bocUEXTQI5X4+6FgddKVOMfaXTrbvjrnjI=";
-+    hash = "sha256-9Fsm4hiNIEi5OVZLOLccSUkFmHnQ+ZUoBor+DZ9edVo=";
-   };
- 
-   patches = [ ./nocontent.patch ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terraspace

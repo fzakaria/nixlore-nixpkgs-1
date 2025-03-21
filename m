@@ -1,18 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
-Date: Fri, 21 Mar 2025 13:29:28 +0000
-Message-ID: <390602.r2705951338@nixpkgs.nixlore.dev>
-In-Reply-To: <390602@nixpkgs.nixlore.dev>
-References: <390602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/test-driver: improve error reporting and assertions
+Date: Fri, 21 Mar 2025 13:30:59 +0000
+Message-ID: <390996.rc2007586423@nixpkgs.nixlore.dev>
+In-Reply-To: <390996.patch.deff22bcc8ba@nixpkgs.nixlore.dev>
+References: <390996@nixpkgs.nixlore.dev> <390996.patch.deff22bcc8ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#pullrequestreview-2705951338
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390996#discussion_r2007586423
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/lib/test-driver/src/test_driver/errors.py b/nixos/lib/test-driver/src/test_driver/errors.py
+> @@ -0,0 +1,20 @@
+> [...]
+> +class RequestedAssertionFailed(AssertionError):
+> +    """
+> +    Special assertion that gets thrown on an assertion error,
+> +    e.g. a failing `t.assertEqual(...)` or `machine.succeed(...)`.
+> +
+> +    This gets special treatment in error reporting: i.e. it gets
+> +    `!!!` as prefix just as `MachineError`, but all stack frames that are
+> +    not from `testScript` also get removed.
 
-1. First the common patches, then the specialisation
-2. Use `lib.optionals`
+(see next comment for an alternative)
+```suggestion
+    not from `testScript` get removed.
+```

@@ -1,37 +1,49 @@
-From: "mildsunrise" <mildsunrise@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LLVM platform stdenvs lack __atomic_* routines
-Date: Fri, 21 Mar 2025 06:14:50 +0000
-Message-ID: <391740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SDL2_image: 2.8.5 -> 2.8.8
+Date: Fri, 21 Mar 2025 06:19:23 +0000
+Message-ID: <391741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391740
-X-GitHub-Login: mildsunrise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391741
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In certain occasions, both gcc and LLVM emit libcalls to a set of equivalent `__atomic_*` routines.
-- gcc implements these routines in its libatomic module, which programs are expected to link explicitly (`-latomic`)
-- LLVM implements these routines in compiler-rt, but the routines are not built by default
+Changes:
+- https://github.com/libsdl-org/SDL_image/releases/tag/release-2.8.6
+- https://github.com/libsdl-org/SDL_image/releases/tag/release-2.8.8
 
-This means specifying `useLLVM = true;` for a platform yields an stdenv that does not provide these routines anywhere, making it impossible to build certain programs. Trivial example:
-```nix
-let
-pkgs = import <nixpkgs> {
-  crossSystem = {
-    config = "x86_64-unknown-linux-gnu";
-    useLLVM = true;
-  };
-};
-source = pkgs.writeText "test.c" ''
-  int main() { __int128 src, dst; __atomic_load(&src, &dst, __ATOMIC_SEQ_CST); }
-'';
-in pkgs.runCommandCC "test" {} ''
-  source $stdenv/setup
-  $CC ${source} -o $out
-''
-```
-I'm not sure how we should fix that. Since the set of routines should coincide, perhaps after #132340 we could try using gcc's libatomic in LLVM stdenvs. Assuming we want to use compiler-rt's implementation (which btw does not depend on pthreads), their [recommended setup](https://github.com/llvm/llvm-project/blob/f5f6af8e7c0168327015717fc0b452f6152319af/compiler-rt/lib/builtins/CMakeLists.txt#L230) seems to be shipping those symbols in a shared library (which I presume would be named `libatomic.so` to match gcc's requirements on user builds). But from feedback I got, I think we do not plan on shipping these symbols in a separate library and would instead like to ship them in `builtins.a`? I'm not sure and this is the first thing I'd like to understand before attempting to fix anything.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/391740
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391741
+base-commit: 4dab2ffe0756e0bacce24baef920ea7c5e6daefe

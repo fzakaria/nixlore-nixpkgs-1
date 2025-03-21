@@ -1,49 +1,63 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.dask-awkward: 2025.2.0 -> 2025.3.0
-Date: Fri, 21 Mar 2025 16:56:35 +0000
-Message-ID: <391900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.dask-awkward: 2025.2.0 -> 2025.3.0
+Date: Fri, 21 Mar 2025 16:56:36 +0000
+Message-ID: <391900.patch.eacf3a6077f2@nixpkgs.nixlore.dev>
+In-Reply-To: <391900@nixpkgs.nixlore.dev>
+References: <391900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391900/commits/eacf3a6077f29e14a4111d153489f45aecf154ab
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/dask-contrib/dask-awkward/compare/refs/tags/2025.2.0...2025.3.0
 
 Changelog: https://github.com/dask-contrib/dask-awkward/releases/tag/2025.3.0
-
-cc @veprbl
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dask-awkward/default.nix           | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391900
-base-commit: 8740f028a1a8642496a66164b7c83a6c8a839b7a
+diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
+index 8031a140ffbf..d639f09d883c 100644
+--- a/pkgs/development/python-modules/dask-awkward/default.nix
++++ b/pkgs/development/python-modules/dask-awkward/default.nix
+@@ -17,7 +17,6 @@
+   pyarrow,
+ 
+   # tests
+-  dask-histogram,
+   distributed,
+   hist,
+   pandas,
+@@ -27,14 +26,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dask-awkward";
+-  version = "2025.2.0";
++  version = "2025.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dask-contrib";
+     repo = "dask-awkward";
+     tag = version;
+-    hash = "sha256-hhAY2cPUOYnP86FGsLvxlMeoEwY+sTrjPMKyuZrO0/M=";
++    hash = "sha256-z4dRGNoqwIEOwaz5U0DqCh/chZtopiLNvvvfl0bJxxI=";
+   };
+ 
+   build-system = [
+@@ -75,12 +74,6 @@ buildPythonPackage rec {
+     "test_distance_behavior"
+   ];
+ 
+-  disabledTestPaths = [
+-    # TypeError: Blockwise.__init__() got an unexpected keyword argument 'dsk'
+-    # https://github.com/dask-contrib/dask-awkward/issues/557
+-    "tests/test_str.py"
+-  ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = {

@@ -1,50 +1,81 @@
-From: "Henri Rosten" <henri.rosten@unikie.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulnix: 1.10.2 -> 1.11.0
-Date: Fri, 21 Mar 2025 09:06:54 +0000
-Message-ID: <391784.patch.7115a2b73d4e@nixpkgs.nixlore.dev>
-In-Reply-To: <391784@nixpkgs.nixlore.dev>
-References: <391784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ray: 2.43.0 -> 2.44.0
+Date: Fri, 21 Mar 2025 09:11:44 +0000
+Message-ID: <391754.c2742762277@nixpkgs.nixlore.dev>
+In-Reply-To: <391754@nixpkgs.nixlore.dev>
+References: <391754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391784/commits/7115a2b73d4e914496f426785c9b77be1961ca6c
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391754#issuecomment-2742762277
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
----
- pkgs/by-name/vu/vulnix/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vu/vulnix/package.nix b/pkgs/by-name/vu/vulnix/package.nix
-index ff03799f0694..7ce9413457d8 100644
---- a/pkgs/by-name/vu/vulnix/package.nix
-+++ b/pkgs/by-name/vu/vulnix/package.nix
-@@ -6,21 +6,18 @@
-   ronn,
- }:
- 
--python3Packages.buildPythonApplication {
-+python3Packages.buildPythonApplication rec {
-   pname = "vulnix";
--  version = "1.10.2";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "vulnix";
--    rev = "9abfc80da0b4135e982332e448a3969f3b28785b";
--    hash = "sha256-gSgAGN7LlciW4uY3VS49CbZ9WuRUcduJ5V7JesA8OVo=";
-+    tag = version;
-+    hash = "sha256-bQjmAmTRP/ce25hSP1nTtuDmUtk46DxkKWtylJRoj3s=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "--flake8" ""
--  '';
-+  __darwinAllowLocalNetworking = true;
- 
-   outputs = [
-     "out"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391754`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- vllm
+- vllm.dist
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- vllm
+- vllm.dist
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.ray
+- python312Packages.ray.dist

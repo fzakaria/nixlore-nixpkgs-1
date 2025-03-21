@@ -1,30 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dstask: 0.26 -> 0.27 & shell completion
-Date: Fri, 21 Mar 2025 23:04:12 +0000
-Message-ID: <388299.rc2008457816@nixpkgs.nixlore.dev>
-In-Reply-To: <388299.patch.2c66f43c6ae1@nixpkgs.nixlore.dev>
-References: <388299@nixpkgs.nixlore.dev> <388299.patch.2c66f43c6ae1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Fri, 21 Mar 2025 23:26:20 +0000
+Message-ID: <388463.c2744669394@nixpkgs.nixlore.dev>
+In-Reply-To: <388463@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388299#discussion_r2008457816
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2744669394
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ds/dstask/package.nix b/pkgs/by-name/ds/dstask/package.nix
-> @@ -1,29 +1,45 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "naggie";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "sha256-xZFQQDK+yGAv4IbuNe2dvNa3GDASeJY2mOYw94goAIM=";
-> +    rev = version;
-> +    sha256 = "sha256-bepG8QuOJnV2j1AWNSmfExx+Kpg0TIIhhuS54kftbQc=";
+> @2xsaiko what's your opinion on using options like `sslServerCert`, `enablePAM`, `enableQuota`, etc. to set parts of the config file now that there's a `settings` option? Do you think we should carry some of them over for setup convenience or just have users configure everything themselves via `settings`?
 
-```suggestion
-    tag = version;
-    hash = "sha256-bepG8QuOJnV2j1AWNSmfExx+Kpg0TIIhhuS54kftbQc=";
-```
+There's a bunch of config values that depend on these, they are not just options that set a single config value, I'd keep them. Especially enablePAM, since it also enables the PAM module.
+
+mailLocation would be a candidate that could be removed imo, since the only thing it does is mail_location in the config. If you do, make sure to keep the default though.

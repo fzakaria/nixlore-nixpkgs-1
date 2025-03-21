@@ -1,27 +1,15 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Fri, 21 Mar 2025 10:42:25 +0000
-Message-ID: <388735.rc2007315669@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.rc2006205219@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.rc2006205219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
+Date: Fri, 21 Mar 2025 10:48:04 +0000
+Message-ID: <388953.c2742998597@nixpkgs.nixlore.dev>
+In-Reply-To: <388953@nixpkgs.nixlore.dev>
+References: <388953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2007315669
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#issuecomment-2742998597
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "cut_cross_entropy"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
-> +    homepage = "https://github.com/apple/ml-cross-entropy";
-> +    license = lib.licenses.asl20;
-
-It also does not match the Apple Public Source Licenses
+↑ Ignore. I thought you could post your own pull requests in that thread to help gain eyes for merges. Someone else would have to do it.

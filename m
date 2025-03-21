@@ -1,15 +1,46 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.3.5 -> 2025.3.19
+Subject: [PATCH 3/5] cosmic-panel: add updateScript
 Date: Fri, 21 Mar 2025 20:29:32 +0000
-Message-ID: <391795.merged.1742588972@nixpkgs.nixlore.dev>
-In-Reply-To: <391795@nixpkgs.nixlore.dev>
-References: <391795@nixpkgs.nixlore.dev>
+Message-ID: <391940.patch.46e8a27d0970@nixpkgs.nixlore.dev>
+In-Reply-To: <391940@nixpkgs.nixlore.dev>
+References: <391940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391795
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391940/commits/46e8a27d0970a957711c0edbca7d41bb08e94e9d
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 327fbc51546eb030f74c4891472043f7efacbc98.
+---
+ pkgs/by-name/co/cosmic-panel/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
+index 51dde281a9d4..83ae46b3bd3f 100644
+--- a/pkgs/by-name/co/cosmic-panel/package.nix
++++ b/pkgs/by-name/co/cosmic-panel/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   libcosmicAppHook,
+   just,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -38,6 +39,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-panel"
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version"
++      "unstable"
++      "--version-regex"
++      "epoch-(.*)"
++    ];
++  };
++
+   meta = {
+     homepage = "https://github.com/pop-os/cosmic-panel";
+     description = "Panel for the COSMIC Desktop Environment";

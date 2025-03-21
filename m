@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Kernald" <Kernald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.rtslib-fb: rename from python3Packages.rtslib, 2.2.0 -> 2.2.2, refactor
-Date: Fri, 21 Mar 2025 22:54:39 +0000
-Message-ID: <389906.closed.1742597679@nixpkgs.nixlore.dev>
-In-Reply-To: <389906@nixpkgs.nixlore.dev>
-References: <389906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport of #389509 to release 24.11
+Date: Fri, 21 Mar 2025 23:09:51 +0000
+Message-ID: <389756.c2744655005@nixpkgs.nixlore.dev>
+In-Reply-To: <389756@nixpkgs.nixlore.dev>
+References: <389756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389906
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389756#issuecomment-2744655005
+X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Tbh, all that this PR does is update plugin versions, hence requiring a newer version of the IDE.
+
+Meaning that this PR is not really to be back-ported to 24.11 either way, really. I agree that the process of updating plugins or add new plugins probably needs improvements, but as such it's blocking anyone with IntelliJ and plugins on 24.11 to be stuck in limbo and unable to update nixpkgs at all since this has been merged. I'd definitely appreciate if we could roll this back until we come up with a proper solution.

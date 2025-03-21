@@ -1,34 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.fastcore: 1.7.29 -> 1.8.0
-Date: Fri, 21 Mar 2025 08:24:01 +0000
-Message-ID: <391767.patch.def26e99f7cd@nixpkgs.nixlore.dev>
-In-Reply-To: <391767@nixpkgs.nixlore.dev>
-References: <391767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miktex: init at 25.2
+Date: Fri, 21 Mar 2025 08:26:12 +0000
+Message-ID: <391729.rc2007075206@nixpkgs.nixlore.dev>
+In-Reply-To: <391729.patch.3b5793deb59c@nixpkgs.nixlore.dev>
+References: <391729@nixpkgs.nixlore.dev> <391729.patch.3b5793deb59c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391767/commits/def26e99f7cd41ecb8156dedeb4978d624856304
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391729#discussion_r2007075206
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fastai/fastcore/compare/refs/tags/1.7.29...1.8.0
+> diff --git a/pkgs/by-name/mi/miktex/package.nix b/pkgs/by-name/mi/miktex/package.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +  xz,
+> +  mpfr,
+> +  mpfi,
+> +  libmspack,
+> +  libressl,
+> +  pixman,
+> +  libpng,
+> +  poppler,
 
-Changelog: https://github.com/fastai/fastcore/blob/1.8.0/CHANGELOG.md
----
- pkgs/development/python-modules/fastcore/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index 9bec5b02bfb6..cdb83a23cab7 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastcore";
--  version = "1.7.29";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
+```suggestion
+```

@@ -1,31 +1,19 @@
-From: "Tanya" <tanyaarora1866@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] copilot-language-server: 1.280.0 -> 1.290.0
-Date: Fri, 21 Mar 2025 07:57:09 +0000
-Message-ID: <391748.patch.b4915b8bb6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <391748@nixpkgs.nixlore.dev>
-References: <391748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-network-connectivity: 2.7.1 -> 2.7.2
+Date: Fri, 21 Mar 2025 07:57:26 +0000
+Message-ID: <391736.r2705042851@nixpkgs.nixlore.dev>
+In-Reply-To: <391736@nixpkgs.nixlore.dev>
+References: <391736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391748/commits/b4915b8bb6f28c989346e62759c13f4659306c98
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391736#pullrequestreview-2705042851
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated copilot-language-server to 1.290.0
----
- pkgs/by-name/co/copilot-language-server/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index a19c7e3cee4b..8992b5170307 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -50,7 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

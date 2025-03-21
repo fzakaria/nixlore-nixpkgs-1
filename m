@@ -1,49 +1,41 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audiobookshelf: unpin nodejs
-Date: Fri, 21 Mar 2025 13:40:26 +0000
-Message-ID: <391869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audiobookshelf: unpin nodejs
+Date: Fri, 21 Mar 2025 13:40:27 +0000
+Message-ID: <391869.patch.cde96fe1c9ee@nixpkgs.nixlore.dev>
+In-Reply-To: <391869@nixpkgs.nixlore.dev>
+References: <391869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391869/commits/cde96fe1c9ee2f6f35bc91e07238318f2df990a2
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes core dumping
-
-Closes #391844
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/au/audiobookshelf/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391869
-base-commit: a9a0ef5f9303efe1e3282e51ca0ef70699a0c5b8
+diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
+index f7ec693a8fb4..23e328d7a4af 100644
+--- a/pkgs/by-name/au/audiobookshelf/package.nix
++++ b/pkgs/by-name/au/audiobookshelf/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   runCommand,
+   buildNpmPackage,
+-  nodejs_18,
++  nodejs,
+   ffmpeg-full,
+   nunicode,
+   util-linux,
+@@ -14,8 +14,6 @@
+ }:
+ 
+ let
+-  nodejs = nodejs_18;
+-
+   source = builtins.fromJSON (builtins.readFile ./source.json);
+   pname = "audiobookshelf";
+ 

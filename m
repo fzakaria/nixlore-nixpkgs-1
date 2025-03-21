@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.google-cloud-bigquery-logging: 1.6.1 -> 1.6.2
-Date: Fri, 21 Mar 2025 10:54:16 +0000
-Message-ID: <391780.merged.1742554456@nixpkgs.nixlore.dev>
-In-Reply-To: <391780@nixpkgs.nixlore.dev>
-References: <391780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.houdini-nvim: init at 2024-08-06
+Date: Fri, 21 Mar 2025 10:54:22 +0000
+Message-ID: <391809.r2705515353@nixpkgs.nixlore.dev>
+In-Reply-To: <391809@nixpkgs.nixlore.dev>
+References: <391809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391780
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391809#pullrequestreview-2705515353
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba5a076dd4f0cdf8e8b56e8c71a0cd686776ff91.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

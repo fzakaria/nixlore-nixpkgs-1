@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errands: fix src hash
-Date: Fri, 21 Mar 2025 20:49:01 +0000
-Message-ID: <391913.merged.1742590141@nixpkgs.nixlore.dev>
-In-Reply-To: <391913@nixpkgs.nixlore.dev>
-References: <391913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckb-next: 0.6.1 -> 0.6.2
+Date: Fri, 21 Mar 2025 20:49:24 +0000
+Message-ID: <391911.r2707229925@nixpkgs.nixlore.dev>
+In-Reply-To: <391911@nixpkgs.nixlore.dev>
+References: <391911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391913
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391911#pullrequestreview-2707229925
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd65cd233527acab9f10886ff93a9f617653c0ef.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

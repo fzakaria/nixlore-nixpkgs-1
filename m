@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
-Date: Fri, 21 Mar 2025 07:08:25 +0000
-Message-ID: <391514.c2742533277@nixpkgs.nixlore.dev>
-In-Reply-To: <391514@nixpkgs.nixlore.dev>
-References: <391514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datasets: 3.2.0 -> 3.4.1
+Date: Fri, 21 Mar 2025 07:17:12 +0000
+Message-ID: <391372.merged.1742541432@nixpkgs.nixlore.dev>
+In-Reply-To: <391372@nixpkgs.nixlore.dev>
+References: <391372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2742533277
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391372
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at renaming the module, it seems like it'll be _really_ invasive right now, and I don't really see a good reason to immediately do it.
+Merged into master as fa6ab1d7fdf29a4ff0ac65f01ffdaea84f105280.

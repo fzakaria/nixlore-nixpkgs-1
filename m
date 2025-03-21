@@ -1,43 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1344 -> 3.0.1345
-Date: Fri, 21 Mar 2025 21:43:40 +0000
-Message-ID: <391960.patch.fb621b3b7122@nixpkgs.nixlore.dev>
-In-Reply-To: <391960@nixpkgs.nixlore.dev>
-References: <391960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.lednetwf_ble: init at 0.0.14.2
+Date: Fri, 21 Mar 2025 21:43:56 +0000
+Message-ID: <391616.rc2008371897@nixpkgs.nixlore.dev>
+In-Reply-To: <391616.rc2008349773@nixpkgs.nixlore.dev>
+References: <391616@nixpkgs.nixlore.dev> <391616.rc2008349773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391960/commits/fb621b3b7122b91fb0adeab8f2539514edc7b7f0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391616#discussion_r2008371897
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1344...3.0.1345
+> diff --git a/pkgs/servers/home-assistant/custom-components/lednetwf_ble/package.nix b/pkgs/servers/home-assistant/custom-components/lednetwf_ble/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  dependencies = [
+> +    bluetooth-sensor-state-data
+> +    bleak-retry-connector
+> +    bleak
+> +
+> +    ibeacon-ble
+> +    led-ble
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1345/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Good catch
+I added them because something broke without them, but it turns that was an unrelated issue with my setup.
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index a7f291843a08..7b6bc1d6c60d 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1344";
-+  version = "3.0.1345";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-AB1ZNM0wMJPNhOdYGNAbk1Vjcx7Ir3kSqGcfkL0pIdw=";
-+    hash = "sha256-sqWGrXuM8cUzVPKzpCeVRdE6uVg6hMG/tl4TEjT23So=";
-   };
- 
-   build-system = [ setuptools ];
+Tested it again without and the integration still works. Removed both of them from the PR

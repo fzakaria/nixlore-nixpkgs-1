@@ -1,15 +1,20 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blender: 4.3.2 -> 4.4.0
-Date: Fri, 21 Mar 2025 14:06:25 +0000
-Message-ID: <391594.c2743477488@nixpkgs.nixlore.dev>
-In-Reply-To: <391594@nixpkgs.nixlore.dev>
-References: <391594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nextcloud-whiteboard-server: add meta.mainProgram
+Date: Fri, 21 Mar 2025 14:08:04 +0000
+Message-ID: <391874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391594#issuecomment-2743477488
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391874
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually I’m seeing the workspace switch icon flashing on 4.3.2 as well, so I don’t think it’s an issue with the upgrade, but possibly some dependency update that’s happened in the interim.
+Bot-based backport to `release-24.11`, triggered by a label in #384859.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391874
+base-commit: e7a04ccc42104e0554f0a2325930fe98db9a5325

@@ -1,27 +1,15 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] freeimage: unstable-2021-11-01 -> 3.18.0-unstable-2024-04-18
-Date: Fri, 21 Mar 2025 11:31:27 +0000
-Message-ID: <369766.rc2007388584@nixpkgs.nixlore.dev>
-In-Reply-To: <369766.rc2006672146@nixpkgs.nixlore.dev>
-References: <369766@nixpkgs.nixlore.dev> <369766.rc2006672146@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 14:13:48 +0000
+Message-ID: <369766.merged.1742566428@nixpkgs.nixlore.dev>
+In-Reply-To: <369766@nixpkgs.nixlore.dev>
+References: <369766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369766#discussion_r2007388584
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369766
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freeimage/package.nix b/pkgs/by-name/fr/freeimage/package.nix
-> @@ -14,17 +14,16 @@
-> [...]
->    fixDarwinDylibNames,
-> -  autoSignDarwinBinariesHook,
->  }:
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "freeimage";
-> -  version = "unstable-2021-11-01";
-> +  version = "unstable-2024-04-18";
-
-Thanks!
+Merged into master as 218681f7b4b72d57f035450863f54c0c49e9748d.

@@ -1,15 +1,24 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto: build shared libs, debuginfo, etc.
-Date: Fri, 21 Mar 2025 17:11:58 +0000
-Message-ID: <391424.merged.1742577118@nixpkgs.nixlore.dev>
-In-Reply-To: <391424@nixpkgs.nixlore.dev>
-References: <391424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitbox-bridge: add systemd service and udev rule for linux distributions
+Date: Fri, 21 Mar 2025 17:14:08 +0000
+Message-ID: <391415.rc2008000836@nixpkgs.nixlore.dev>
+In-Reply-To: <391415.patch.da388d364496@nixpkgs.nixlore.dev>
+References: <391415@nixpkgs.nixlore.dev> <391415.patch.da388d364496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391424
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391415#discussion_r2008000836
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a593e6b5a2f66e15c249a72cac030734aa2949e.
+> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
+> @@ -34,6 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      libudev-zero
+>    ];
+>  
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    mkdir -p $out/lib/systemd/user
+> +    substitute ${./bitbox-bridge.service} $out/lib/systemd/user/bitbox-bridge.service \
+
+Installing systemd service manually is a bad idea. Please use the module system. `systemd.user.services` suboptions should be what you are looking for.

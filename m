@@ -1,17 +1,17 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] restic: refactor, use finalAttrs pattern
-Date: Fri, 21 Mar 2025 22:10:38 +0000
-Message-ID: <391952.c2744564777@nixpkgs.nixlore.dev>
-In-Reply-To: <391952@nixpkgs.nixlore.dev>
-References: <391952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] copilot-language-server: fix dynamically linked error in copilot-language-server derivation
+Date: Fri, 21 Mar 2025 22:11:03 +0000
+Message-ID: <391748.r2707419120@nixpkgs.nixlore.dev>
+In-Reply-To: <391748@nixpkgs.nixlore.dev>
+References: <391748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391952#issuecomment-2744564777
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391748#pullrequestreview-2707419120
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> finalAtttrs should be part of the refactoring commit
+Changes requested.
 
-done
+Added a question and the PR title is incorrect.

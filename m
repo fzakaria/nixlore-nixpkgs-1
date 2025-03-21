@@ -1,48 +1,39 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] snac2: use `versionCheckHook`
-Date: Fri, 21 Mar 2025 08:19:41 +0000
-Message-ID: <391755.patch.b342cbe2cad3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] snac2: 2.73 -> 2.74
+Date: Fri, 21 Mar 2025 08:19:42 +0000
+Message-ID: <391755.patch.8c3e22fa403e@nixpkgs.nixlore.dev>
 In-Reply-To: <391755@nixpkgs.nixlore.dev>
 References: <391755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391755/commits/b342cbe2cad329a8923e161dceb7f54db83332f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391755/commits/8c3e22fa403efd282da6ffbfad1b0db26cedb590
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snac2/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/sn/snac2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sn/snac2/package.nix b/pkgs/by-name/sn/snac2/package.nix
-index 35c5559353e4..7bb4dc435519 100644
+index 7bb4dc435519..27921a048117 100644
 --- a/pkgs/by-name/sn/snac2/package.nix
 +++ b/pkgs/by-name/sn/snac2/package.nix
-@@ -5,8 +5,7 @@
-   curl,
-   openssl,
-   nix-update-script,
--  testers,
--  snac2,
-+  versionCheckHook,
- }:
+@@ -10,14 +10,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -35,11 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-   );
+   pname = "snac2";
+-  version = "2.73";
++  version = "2.74";
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/snac";
-+  doInstallCheck = true;
-+
-   passthru = {
--    tests.version = testers.testVersion {
--      package = snac2;
--      command = "${finalAttrs.meta.mainProgram} || true";
--    };
-     updateScript = nix-update-script { };
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "grunfink";
+     repo = "snac2";
+     tag = finalAttrs.version;
+-    hash = "sha256-5LKDwp5f5BWhm+9uVBlv3mJpLLQ+ETP9lcRXlfD579Y=";
++    hash = "sha256-jFII9MP+jmtguqE+QMQLbDQ6tSuhie0FhXeSyf42AaQ=";
    };
  
+   buildInputs = [

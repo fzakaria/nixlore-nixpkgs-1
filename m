@@ -1,28 +1,27 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miktex: init at 25.2
-Date: Fri, 21 Mar 2025 08:26:12 +0000
-Message-ID: <391729.rc2007075206@nixpkgs.nixlore.dev>
-In-Reply-To: <391729.patch.3b5793deb59c@nixpkgs.nixlore.dev>
-References: <391729@nixpkgs.nixlore.dev> <391729.patch.3b5793deb59c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.39.0 -> 2.39.1
+Date: Fri, 21 Mar 2025 08:26:24 +0000
+Message-ID: <391720.c2742661710@nixpkgs.nixlore.dev>
+In-Reply-To: <391720@nixpkgs.nixlore.dev>
+References: <391720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391729#discussion_r2007075206
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391720#issuecomment-2742661710
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miktex/package.nix b/pkgs/by-name/mi/miktex/package.nix
-> @@ -0,0 +1,202 @@
-> [...]
-> +  xz,
-> +  mpfr,
-> +  mpfi,
-> +  libmspack,
-> +  libressl,
-> +  pixman,
-> +  libpng,
-> +  poppler,
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391720`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man

@@ -1,47 +1,65 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpressPackages: make visible in search
-Date: Fri, 21 Mar 2025 21:40:18 +0000
-Message-ID: <391958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpressPackages: recurseIntoAttrs
+Date: Fri, 21 Mar 2025 21:40:19 +0000
+Message-ID: <391958.patch.e5571da75df3@nixpkgs.nixlore.dev>
+In-Reply-To: <391958@nixpkgs.nixlore.dev>
+References: <391958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391958/commits/e5571da75df39f31de9fde333a26041c44bae64f
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make wordpress plugins searchable on search.nixos.org
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../web-apps/wordpress/packages/default.nix   | 22 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 13 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391958
-base-commit: 1333865d9e2e670c3f2dddff2604d996e3656fd1
+diff --git a/pkgs/servers/web-apps/wordpress/packages/default.nix b/pkgs/servers/web-apps/wordpress/packages/default.nix
+index d874bf3b4db2..a0b64dd245d7 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/default.nix
++++ b/pkgs/servers/web-apps/wordpress/packages/default.nix
+@@ -184,16 +184,18 @@ let
+     }
+     // lib.mapAttrs (
+       type: pkgs:
+-      lib.makeExtensible (
+-        _:
+-        lib.mapAttrs (
+-          pname: data:
+-          self.mkOfficialWordpressDerivation {
+-            type = lib.removeSuffix "s" type;
+-            inherit pname data;
+-            license = sourceJson.${type}.${pname};
+-          }
+-        ) pkgs
++      lib.recurseIntoAttrs (
++        lib.makeExtensible (
++          _:
++          lib.mapAttrs (
++            pname: data:
++            self.mkOfficialWordpressDerivation {
++              type = lib.removeSuffix "s" type;
++              inherit pname data;
++              license = sourceJson.${type}.${pname};
++            }
++          ) pkgs
++        )
+       )
+     ) generatedJson;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1fb79a10b39..882d597ebad9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19261,7 +19261,7 @@ with pkgs;
+     wordpress_6_7
+     ;
+ 
+-  wordpressPackages = (
++  wordpressPackages = recurseIntoAttrs (
+     callPackage ../servers/web-apps/wordpress/packages {
+       plugins = lib.importJSON ../servers/web-apps/wordpress/packages/plugins.json;
+       themes = lib.importJSON ../servers/web-apps/wordpress/packages/themes.json;

@@ -1,19 +1,15 @@
-From: "bchmnn" <bchmnn@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isisdl: 1.3.20 -> 1.3.21
-Date: Fri, 21 Mar 2025 16:16:06 +0000
-Message-ID: <390416.r2706518131@nixpkgs.nixlore.dev>
-In-Reply-To: <390416@nixpkgs.nixlore.dev>
-References: <390416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] driversi686Linux.amdvlk: 2025.Q1.2 -> 2025.Q1.3
+Date: Fri, 21 Mar 2025 16:31:33 +0000
+Message-ID: <390190.merged.1742574693@nixpkgs.nixlore.dev>
+In-Reply-To: <390190@nixpkgs.nixlore.dev>
+References: <390190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390416#pullrequestreview-2706518131
-X-GitHub-Login: bchmnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390190
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: bchmnn <bchmnn@users.noreply.github.com>
+Merged into master as f129577ed123c0c1ec141c3d8967fd964ede8987.

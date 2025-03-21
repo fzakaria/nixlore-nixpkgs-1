@@ -1,60 +1,211 @@
-From: "mjarosie" <mjarosie@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_ollama_0.6.0_=E2=86=92_0.6.2?=
-Date: Fri, 21 Mar 2025 16:34:43 +0000
-Message-ID: <391894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wadler-lindig: 0.1.3 -> 0.1.4
+Date: Fri, 21 Mar 2025 16:35:40 +0000
+Message-ID: <391835.c2743893645@nixpkgs.nixlore.dev>
+In-Reply-To: <391835@nixpkgs.nixlore.dev>
+References: <391835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391894
-X-GitHub-Login: mjarosie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391835#issuecomment-2743893645
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-ollama
-
-### Upstream version
-
-0.6.2
-
-### Nixpkgs version
-
-0.6.0
-
-### Changelog
-
-https://github.com/ollama/ollama/compare/v0.6.0...v0.6.2
-
-### Notify maintainers
-
-@abysssol 
-@dit7ya 
-@elohmeier 
-@prusnak 
-@RoyDubnium 
+Command: `nixpkgs-review pr 391835`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 48 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.jaxtyping
+- python312Packages.jaxtyping.dist
+- python312Packages.linear-operator
+- python312Packages.linear-operator.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python312Packages.wadler-lindig
+- python312Packages.wadler-lindig.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.equinox
+- python313Packages.equinox.dist
+- python313Packages.flowmc
+- python313Packages.flowmc.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.jaxtyping
+- python313Packages.jaxtyping.dist
+- python313Packages.linear-operator
+- python313Packages.linear-operator.dist
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
+- python313Packages.wadler-lindig
+- python313Packages.wadler-lindig.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/391894
+### `aarch64-linux`
+
+  :white_check_mark: 48 packages built:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.jaxtyping
+- python312Packages.jaxtyping.dist
+- python312Packages.linear-operator
+- python312Packages.linear-operator.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python312Packages.wadler-lindig
+- python312Packages.wadler-lindig.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.equinox
+- python313Packages.equinox.dist
+- python313Packages.flowmc
+- python313Packages.flowmc.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.jaxtyping
+- python313Packages.jaxtyping.dist
+- python313Packages.linear-operator
+- python313Packages.linear-operator.dist
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
+- python313Packages.wadler-lindig
+- python313Packages.wadler-lindig.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.jaxtyping
+- python312Packages.jaxtyping.dist
+- python312Packages.linear-operator
+- python312Packages.linear-operator.dist
+- python312Packages.wadler-lindig
+- python312Packages.wadler-lindig.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.jaxtyping
+- python313Packages.jaxtyping.dist
+- python313Packages.linear-operator
+- python313Packages.linear-operator.dist
+- python313Packages.wadler-lindig
+- python313Packages.wadler-lindig.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 48 packages built:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.jaxtyping
+- python312Packages.jaxtyping.dist
+- python312Packages.linear-operator
+- python312Packages.linear-operator.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+- python312Packages.paramax
+- python312Packages.paramax.dist
+- python312Packages.wadler-lindig
+- python312Packages.wadler-lindig.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.botorch
+- python313Packages.botorch.dist
+- python313Packages.equinox
+- python313Packages.equinox.dist
+- python313Packages.flowmc
+- python313Packages.flowmc.dist
+- python313Packages.gpytorch
+- python313Packages.gpytorch.dist
+- python313Packages.jaxtyping
+- python313Packages.jaxtyping.dist
+- python313Packages.linear-operator
+- python313Packages.linear-operator.dist
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python313Packages.paramax
+- python313Packages.paramax.dist
+- python313Packages.wadler-lindig
+- python313Packages.wadler-lindig.dist

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-rss: 0-unstable-2025-02-26 -> 0-unstable-2025-03-14
-Date: Fri, 21 Mar 2025 17:02:10 +0000
-Message-ID: <390297.merged.1742576530@nixpkgs.nixlore.dev>
-In-Reply-To: <390297@nixpkgs.nixlore.dev>
-References: <390297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.11] errands: 46.2.6 -> 46.2.8
+Date: Fri, 21 Mar 2025 18:17:57 +0000
+Message-ID: <390151.c2744123764@nixpkgs.nixlore.dev>
+In-Reply-To: <390151@nixpkgs.nixlore.dev>
+References: <390151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390297
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390151#issuecomment-2744123764
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abc20b840db3dc57565502905f4e8c1ba0ef03e.
+https://github.com/NixOS/nixpkgs/pull/391913

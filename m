@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsbck: 0.3.10 -> 0.3.12
-Date: Fri, 21 Mar 2025 19:59:37 +0000
-Message-ID: <391682.merged.1742587177@nixpkgs.nixlore.dev>
-In-Reply-To: <391682@nixpkgs.nixlore.dev>
-References: <391682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.6 -> 0.3.8
+Date: Fri, 21 Mar 2025 20:01:17 +0000
+Message-ID: <391734.rc2008256841@nixpkgs.nixlore.dev>
+In-Reply-To: <391734.rc2007739212@nixpkgs.nixlore.dev>
+References: <391734@nixpkgs.nixlore.dev> <391734.rc2007739212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391682
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391734#discussion_r2008256841
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69a0fed1f7cc3b11606b2345bcfa8382f149910d.
+> diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+> @@ -40,27 +41,19 @@ let
+> [...]
+> -    # fix segfault when running tests due to missing default Metal devices
+> -    (fetchpatch2 {
+> -      url = "https://github.com/ggml-org/llama.cpp/commit/acd38efee316f3a5ed2e6afcbc5814807c347053.patch?full_index=1";
+> -      stripLen = 1;
+> -      extraPrefix = "vendor/llama.cpp/";
+> -      hash = "sha256-71+Lpg9z5KPlaQTX9D85KS2LXFWLQNJJ18TJyyq3/pU=";
+> -    })
+> -  ];
+
+removed

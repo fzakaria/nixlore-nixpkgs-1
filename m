@@ -1,25 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix build
-Date: Fri, 21 Mar 2025 09:54:50 +0000
-Message-ID: <391331.rc2007231908@nixpkgs.nixlore.dev>
-In-Reply-To: <391331.patch.8a1adc82a95a@nixpkgs.nixlore.dev>
-References: <391331@nixpkgs.nixlore.dev> <391331.patch.8a1adc82a95a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
+Date: Fri, 21 Mar 2025 09:58:43 +0000
+Message-ID: <391514.c2742879807@nixpkgs.nixlore.dev>
+In-Reply-To: <391514@nixpkgs.nixlore.dev>
+References: <391514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391331#discussion_r2007231908
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2742879807
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-> @@ -43,6 +43,12 @@ buildPythonPackage rec {
->        --replace "--cov-report=term-missing" ""
->    '';
->  
-> +  # otherwise "tests/test_inotify_c.py::test_select_fd"
-> +  # fails with "OSError: [Errno 24] Too many open files"
-> +  preCheck = ''
-> +    ulimit -n 4096
+That is fair. I think adding that info into the enable description would be the minimum though. 
 
-Do the other tests open at most 2048 files?
+I don't think it's a good idea to just call it redis, cause it isn't and there is a possibility of differences. 
+
+But after doing this I think it is acceptable

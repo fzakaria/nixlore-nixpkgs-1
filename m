@@ -1,81 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pychromecast: 14.0.5 -> 14.0.6
-Date: Fri, 21 Mar 2025 11:46:23 +0000
-Message-ID: <391830.patch.f2d042928ad2@nixpkgs.nixlore.dev>
-In-Reply-To: <391830@nixpkgs.nixlore.dev>
-References: <391830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.reolink-aio: 0.12.2 -> 0.12.3
+Date: Fri, 21 Mar 2025 11:46:43 +0000
+Message-ID: <391831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391830/commits/f2d042928ad2ff775324448e7882ec427f85f8f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391831
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/pychromecast/compare/refs/tags/14.0.5...14.0.6
+Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.12.2...0.12.3
 
-Changelog: https://github.com/home-assistant-libs/pychromecast/releases/tag/14.0.6
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.12.3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pychromecast/default.nix   | 28 ++++++-------------
- 1 file changed, 9 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index dba7ba778363..97b2b32ade17 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -2,38 +2,28 @@
-   lib,
-   buildPythonPackage,
-   casttube,
--  fetchPypi,
-+  fetchFromGitHub,
-   pythonOlder,
-   protobuf,
-   setuptools,
--  wheel,
-   zeroconf,
- }:
- 
- buildPythonPackage rec {
-   pname = "pychromecast";
--  version = "14.0.5";
-+  version = "14.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
- 
--  src = fetchPypi {
--    pname = "PyChromecast";
--    inherit version;
--    hash = "sha256-qGce5OpKcJXi4GcOIhUUXsHj4KoHN/901kiuTcJosrE=";
-+  src = fetchFromGitHub {
-+    owner = "home-assistant-libs";
-+    repo = "pychromecast";
-+    tag = version;
-+    hash = "sha256-fyF/3F/K4bSOEepCArhK+v+W6tet82r1EW22g74mQlw=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "setuptools~=65.6" "setuptools" \
--      --replace-fail "wheel~=0.37.1" "wheel" \
--      --replace-fail "protobuf>=4.25.1" "protobuf"
--  '';
--
--  nativeBuildInputs = [
--    setuptools
--    wheel
--  ];
-+  build-system = [ setuptools ];
- 
-   propagatedBuildInputs = [
-     casttube
-@@ -49,7 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for Python to communicate with the Google Chromecast";
-     homepage = "https://github.com/home-assistant-libs/pychromecast";
--    changelog = "https://github.com/home-assistant-libs/pychromecast/releases/tag/${version}";
-+    changelog = "https://github.com/home-assistant-libs/pychromecast/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ abbradar ];
-     platforms = platforms.unix;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391831
+base-commit: e000e1cbd4dd584732a6314c5a70a0032327e416

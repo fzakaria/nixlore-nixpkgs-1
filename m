@@ -1,15 +1,22 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audiobookshelf: crashes on startup
-Date: Fri, 21 Mar 2025 17:13:55 +0000
-Message-ID: <391844.c2743978793@nixpkgs.nixlore.dev>
-In-Reply-To: <391844@nixpkgs.nixlore.dev>
-References: <391844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.smolagents: disable test that requires missing dep `mlx-lm`
+Date: Fri, 21 Mar 2025 17:14:52 +0000
+Message-ID: <391629.rc2008001917@nixpkgs.nixlore.dev>
+In-Reply-To: <391629.rc2006445321@nixpkgs.nixlore.dev>
+References: <391629@nixpkgs.nixlore.dev> <391629.rc2006445321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391844#issuecomment-2743978793
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391629#discussion_r2008001917
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, thanks for the quick fix!!
+> diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
+> @@ -109,6 +109,7 @@ buildPythonPackage rec {
+>      "test_e2b_executor_instantiation"
+>      "test_flatten_messages_as_text_for_all_models"
+>      "test_from_mcp"
+> +    "test_get_mlx"
+
+Good catch, thanks! Fixed.

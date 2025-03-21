@@ -1,15 +1,61 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.jq-mode: patch in jq program
-Date: Fri, 21 Mar 2025 14:46:16 +0000
-Message-ID: <391808.c2743583251@nixpkgs.nixlore.dev>
-In-Reply-To: <391808@nixpkgs.nixlore.dev>
-References: <391808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.6 -> 0.3.8
+Date: Fri, 21 Mar 2025 14:49:30 +0000
+Message-ID: <391734.c2743593471@nixpkgs.nixlore.dev>
+In-Reply-To: <391734@nixpkgs.nixlore.dev>
+References: <391734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391808#issuecomment-2743583251
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391734#issuecomment-2743593471
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know that `melpa-packages.nix` is not sorted.  However, we try to keep the tail of that file sorted.  Could you move `jq-mode` [here](https://github.com/NixOS/nixpkgs/blob/dbe55c5905b2f6080ec97fc91affbfa50c8b7b66/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix#L1296-L1298)?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391734`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.llama-cpp-python
+- python312Packages.llama-cpp-python.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python313Packages.llama-cpp-python
+- python313Packages.llama-cpp-python.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.llama-cpp-python
+- python312Packages.llama-cpp-python.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python313Packages.llama-cpp-python
+- python313Packages.llama-cpp-python.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.llama-cpp-python
+- python312Packages.llama-cpp-python.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python313Packages.llama-cpp-python
+- python313Packages.llama-cpp-python.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist

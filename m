@@ -1,63 +1,49 @@
-From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang+git@icloud.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ltex-ls-plus: add jvm option
-Date: Fri, 21 Mar 2025 22:00:27 +0000
-Message-ID: <391965.patch.5d7dcd162f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <391965@nixpkgs.nixlore.dev>
-References: <391965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mono: remove llvm build
+Date: Fri, 21 Mar 2025 22:01:13 +0000
+Message-ID: <391966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391965/commits/5d7dcd162f9e8b85f7b624a7b501cee65326f7bd
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391966
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/ltex-ls-plus/package.nix | 25 ++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+The LLVM build requires python2, and has been disabled by default. As Python2 is EOL, this part of the mono package can be safely removed.
 
-diff --git a/pkgs/by-name/lt/ltex-ls-plus/package.nix b/pkgs/by-name/lt/ltex-ls-plus/package.nix
-index 08b74fc4b9da..6bb2bccebb20 100644
---- a/pkgs/by-name/lt/ltex-ls-plus/package.nix
-+++ b/pkgs/by-name/lt/ltex-ls-plus/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   makeBinaryWrapper,
-   jre_headless,
-+  jvmOptions ? [ ],
- }:
- 
- stdenvNoCC.mkDerivation rec {
-@@ -17,18 +18,22 @@ stdenvNoCC.mkDerivation rec {
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
--  installPhase = ''
--    runHook preInstall
-+  installPhase =
-+    let
-+      java_opts = lib.optionalString (jvmOptions != [ ]) ''--set JAVA_OPTS "${toString jvmOptions}"'';
-+    in
-+    ''
-+      runHook preInstall
- 
--    mkdir -p $out
--    cp -rfv bin/ lib/ $out
--    rm -fv $out/bin/.lsp-cli.json $out/bin/*.bat
--    for file in $out/bin/{ltex-ls-plus,ltex-cli-plus}; do
--      wrapProgram $file --set JAVA_HOME "${jre_headless}"
--    done
-+      mkdir -p $out
-+      cp -rfv bin/ lib/ $out
-+      rm -fv $out/bin/.lsp-cli.json $out/bin/*.bat
-+      for file in $out/bin/{ltex-ls-plus,ltex-cli-plus}; do
-+        wrapProgram $file --set JAVA_HOME "${jre_headless}" ${java_opts}
-+      done
- 
--    runHook postInstall
--  '';
-+      runHook postInstall
-+    '';
- 
-   meta =
-     let
+Requesting @thoughtpolice for reviewing, as the `llvm.nix` file contained their name.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391966
+base-commit: b64fcd880f7891c440190ec94f9ea2f19c566e47

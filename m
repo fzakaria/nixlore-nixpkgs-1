@@ -1,31 +1,31 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatch: fix build on darwin
-Date: Fri, 21 Mar 2025 22:45:14 +0000
-Message-ID: <391968.r2707480694@nixpkgs.nixlore.dev>
-In-Reply-To: <391968@nixpkgs.nixlore.dev>
-References: <391968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-ai-vision-imageanalysis: fix meta attributes
+Date: Fri, 21 Mar 2025 22:48:58 +0000
+Message-ID: <391959.c2744619208@nixpkgs.nixlore.dev>
+In-Reply-To: <391959@nixpkgs.nixlore.dev>
+References: <391959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391968#pullrequestreview-2707480694
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391959#issuecomment-2744619208
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391968`
+Command: `nixpkgs-review pr 391959`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- hatch
-- hatch.dist
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+- owocr
+- owocr.dist
+- python312Packages.azure-ai-vision-imageanalysis
+- python312Packages.azure-ai-vision-imageanalysis.dist
+- python313Packages.azure-ai-vision-imageanalysis
+- python313Packages.azure-ai-vision-imageanalysis.dist

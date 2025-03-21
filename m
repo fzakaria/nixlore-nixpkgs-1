@@ -1,59 +1,45 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.42.0 -> 0.42.1
-Date: Fri, 21 Mar 2025 08:57:03 +0000
-Message-ID: <391783.patch.b74dedbfac3d@nixpkgs.nixlore.dev>
-In-Reply-To: <391783@nixpkgs.nixlore.dev>
-References: <391783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulnix: 1.10.2 -> 1.11.0
+Date: Fri, 21 Mar 2025 09:06:53 +0000
+Message-ID: <391784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391783/commits/b74dedbfac3dc04362a41524082847e72a6bf02b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391784
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zellij-org/zellij/compare/refs/tags/v0.42.0...v0.42.1
+## Things done
 
-Changelog: https://github.com/zellij-org/zellij/blob/v0.42.1/CHANGELOG.md
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ze/zellij/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
-index 3ba274737a82..65c7e5b406d1 100644
---- a/pkgs/by-name/ze/zellij/package.nix
-+++ b/pkgs/by-name/ze/zellij/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zellij";
--  version = "0.42.0";
-+  version = "0.42.1";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qvm8mRm/YYcuNX2Rv0tYjcIXjaF9dkwd7wpL++ho3t0=";
-+    hash = "sha256-EK+eQfNhfVxjIsoyj43tcRjHDT9O8/n7hUz24BC42nw=";
-   };
- 
-   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-cAO8A/e6tkUY7pm/T4Riz4UPIc22oj5FFC6sQL1QIuc=";
-+  cargoHash = "sha256-0+cU2C6zjVv2G8h7oK0ztMDdukVR6QRzN81/SfLZapY=";
- 
-   env.OPENSSL_NO_VENDOR = 1;
- 
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
--  versionCheckProgramArg = [ "--version" ];
-+  versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
-   # Ensure that we don't vendor curl, but instead link against the libcurl from nixpkgs
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391784
+base-commit: 398f1f1892a56d1e058d21b0d279512fcc181d3e

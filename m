@@ -1,26 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitbox-bridge: add systemd service and udev rule for linux distributions
-Date: Fri, 21 Mar 2025 19:29:27 +0000
-Message-ID: <391415.rc2008211302@nixpkgs.nixlore.dev>
-In-Reply-To: <391415.rc2008000836@nixpkgs.nixlore.dev>
-References: <391415@nixpkgs.nixlore.dev> <391415.rc2008000836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpu-tools: 1.30 -> 2.0
+Date: Fri, 21 Mar 2025 20:04:00 +0000
+Message-ID: <391192.merged.1742587440@nixpkgs.nixlore.dev>
+In-Reply-To: <391192@nixpkgs.nixlore.dev>
+References: <391192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391415#discussion_r2008211302
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391192
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
-> @@ -34,6 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      libudev-zero
->    ];
->  
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    mkdir -p $out/lib/systemd/user
-> +    substitute ${./bitbox-bridge.service} $out/lib/systemd/user/bitbox-bridge.service \
-
-> This PR adds this functionality for the ones who don't use `NixOS`
-
-I suppose you are right, but instead of having the same copy in two places, we can just copy the upstream one at install time, see below.
+Merged into master as 8dbc39f6e074b2263335787d307319b115b58293.

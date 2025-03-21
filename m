@@ -1,29 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1343 -> 3.0.1344
-Date: Fri, 21 Mar 2025 19:04:48 +0000
-Message-ID: <391906.c2744227772@nixpkgs.nixlore.dev>
-In-Reply-To: <391906@nixpkgs.nixlore.dev>
-References: <391906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 10.0.1 -> 10.0.2
+Date: Fri, 21 Mar 2025 19:07:04 +0000
+Message-ID: <391862.r2707009162@nixpkgs.nixlore.dev>
+In-Reply-To: <391862@nixpkgs.nixlore.dev>
+References: <391862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391906#issuecomment-2744227772
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391862#pullrequestreview-2707009162
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+forgejo.tests on aarch64-linux
+/nix/store/a754s3vjb7pg6s0k1c1ii5lspxfx65x7-vm-test-run-forgejo-mysql
+/nix/store/xyv6fylqdhahmc95l7v5z5v6i23bbdc0-vm-test-run-forgejo-postgres
+/nix/store/j0jk30wf2bn070b7vhlpla33a9wv71vi-vm-test-run-forgejo-sqlite3
 
-Command: `nixpkgs-review pr 391906`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

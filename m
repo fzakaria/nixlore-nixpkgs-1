@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mcpadapt: init at 0.0.15, python313Packages.smolagents: 1.11.0 -> 1.12.0
-Date: Fri, 21 Mar 2025 21:33:00 +0000
-Message-ID: <391788.merged.1742592780@nixpkgs.nixlore.dev>
-In-Reply-To: <391788@nixpkgs.nixlore.dev>
-References: <391788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.39.1 -> 1.40.0
+Date: Fri, 21 Mar 2025 21:33:46 +0000
+Message-ID: <391810.c2744489505@nixpkgs.nixlore.dev>
+In-Reply-To: <391810@nixpkgs.nixlore.dev>
+References: <391810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391788
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391810#issuecomment-2744489505
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c80732eec0aa80af738e7599c4d8b6e889e74d6.
+Result of `nixpkgs-review pr 391810` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- bruno
+- bruno-cli

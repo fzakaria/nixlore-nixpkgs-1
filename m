@@ -1,24 +1,50 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo Building Wrong Package
-Date: Fri, 21 Mar 2025 12:23:19 +0000
-Message-ID: <391726.c2743215779@nixpkgs.nixlore.dev>
-In-Reply-To: <391726@nixpkgs.nixlore.dev>
-References: <391726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbd: remove dependency on bash
+Date: Fri, 21 Mar 2025 12:25:27 +0000
+Message-ID: <391836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391726#issuecomment-2743215779
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, stop using `nix-env` first off: https://stop-using-nix-env.privatevoid.net
+This PR makes the parts of `kbd` optional that depend on bash:
 
-And the correct command would be `nix-env -iA cargo` in any case to select by attribute name rather than the junk logic `nix-env` uses by default. (And upgrading with `nix-env` _is_ broken in the way described here, which is why it's best not used.)
+- Compression support is now optional. It only saves 2MB (and is not useful, in case you have a compressed /nix/store) and pulls in bash via `popen` calls.
+- Installing `unicode_start` and `unicode_stop` are now optional. As far as I can tell, these are not used anyhow?
 
-Development tools like `cargo` should be used in the context of a dev shell. You can pick between the options below:
+## Things done
 
-* https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments#ad-hoc-envs
-* https://nix.dev/tutorials/first-steps/declarative-shell#declarative-reproducible-envs
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Either way, this isn't a nixpkgs issue, just an issue of using `nix-env`.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391836
+base-commit: 482a6cc2eeba57a4f11d4829b71cdaf7f552ac65

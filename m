@@ -1,16 +1,15 @@
-From: "themadbit" <themadbit@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redocly: provide completions
-Date: Fri, 21 Mar 2025 01:21:19 +0000
-Message-ID: <389761.c2742002238@nixpkgs.nixlore.dev>
-In-Reply-To: <389761@nixpkgs.nixlore.dev>
-References: <389761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.huaweicloud: 1.73.0 -> 1.73.1
+Date: Fri, 21 Mar 2025 04:58:15 +0000
+Message-ID: <389664.merged.1742533095@nixpkgs.nixlore.dev>
+In-Reply-To: <389664@nixpkgs.nixlore.dev>
+References: <389664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389761#issuecomment-2742002238
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389664
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrote a wrapper that forces the argv[1] to be named `redocly` as that is the convention with nodejs cli process.
-Check [PR](https://github.com/NixOS/nixpkgs/pull/391700)
+Merged into master as 26cc2725ba3daa1e0b5941c9dcb44c4e8aba9f31.

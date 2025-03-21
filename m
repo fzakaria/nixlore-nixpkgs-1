@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.68 -> 0.69
-Date: Fri, 21 Mar 2025 09:54:04 +0000
-Message-ID: <391766.c2742867355@nixpkgs.nixlore.dev>
-In-Reply-To: <391766@nixpkgs.nixlore.dev>
-References: <391766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cosmic-comp: 1.0.0-alpha.2 -> 1.0.0-alpha.6
+Date: Fri, 21 Mar 2025 09:54:47 +0000
+Message-ID: <391787.c2742869099@nixpkgs.nixlore.dev>
+In-Reply-To: <391787@nixpkgs.nixlore.dev>
+References: <391787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391766#issuecomment-2742867355
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391787#issuecomment-2742869099
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,28 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391766`
+Command: `nixpkgs-review pr 391787`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 2 packages built:
 
-- arelle (python312Packages.arelle)
-- arelle.dist (python312Packages.arelle.dist)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- calcure.dist
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.dist
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python312Packages.holidays.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
-- python313Packages.holidays
-- python313Packages.holidays.dist
-- python313Packages.prophet
-- python313Packages.prophet.dist
+- cosmic-comp
+- cosmic-comp.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cosmic-comp
+- cosmic-comp.debug

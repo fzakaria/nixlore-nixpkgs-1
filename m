@@ -1,42 +1,26 @@
-From: "Tanya" <tanyaarora1866@gmail.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yandex-disk: fix missing libstdc++.so.6
-Date: Fri, 21 Mar 2025 16:11:12 +0000
-Message-ID: <391887.patch.eb6cf22e8ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <391887@nixpkgs.nixlore.dev>
-References: <391887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pueue: 3.4.1 -> 4.0.0
+Date: Fri, 21 Mar 2025 16:12:28 +0000
+Message-ID: <391881.c2743834207@nixpkgs.nixlore.dev>
+In-Reply-To: <391881@nixpkgs.nixlore.dev>
+References: <391881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391887/commits/eb6cf22e8ee7d1307705d8cac7c1f81b8135c2ca
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391881#issuecomment-2743834207
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yandex-disk/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yandex-disk/package.nix b/pkgs/by-name/ya/yandex-disk/package.nix
-index 95b2295835e8..c62d25c63aa0 100644
---- a/pkgs/by-name/ya/yandex-disk/package.nix
-+++ b/pkgs/by-name/ya/yandex-disk/package.nix
-@@ -14,7 +14,7 @@ let
-     if stdenv.hostPlatform.is64bit then
-       {
-         arch = "x86_64";
--        gcclib = "${lib.getLib stdenv.cc.cc}/lib64";
-+        gcclib = "${lib.getLib stdenv.cc.cc}/lib";
-         sha256 = "sha256-HH/pLZmDr6m/B3e6MHafDGnNWR83oR2y1ijVMR/LOF0=";
-         webarchive = "20220519080155";
-       }
-@@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
-     sha256 = p.sha256;
-   };
- 
-+  buildInputs = [
-+    zlib
-+    stdenv.cc.cc
-+  ];
-   builder = writeText "builder.sh" ''
-     mkdir -pv $out/bin
-     mkdir -pv $out/share
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391881 --checkout commit`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pueue

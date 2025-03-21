@@ -1,31 +1,33 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: init at 1.14.2
-Date: Fri, 21 Mar 2025 20:41:45 +0000
-Message-ID: <391924.rc2008306321@nixpkgs.nixlore.dev>
-In-Reply-To: <391924.patch.201020854719@nixpkgs.nixlore.dev>
-References: <391924@nixpkgs.nixlore.dev> <391924.patch.201020854719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cosmic-panel: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
+Date: Fri, 21 Mar 2025 20:41:54 +0000
+Message-ID: <391940.c2744408116@nixpkgs.nixlore.dev>
+In-Reply-To: <391940@nixpkgs.nixlore.dev>
+References: <391940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391924#discussion_r2008306321
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391940#issuecomment-2744408116
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    "-extldflags=-static"
-> +    "-X=github.com/TecharoHQ/anubis.Version=v${version}"
-> +  ];
-> +
-> +  checkFlags = [
-> +    "-skip=^TestLookup$" # requires internet
-> +  ];
-> +
+## `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  passthru.updateScript = nix-update-script { };
+Command: `nixpkgs-review pr 391940`
 
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-panel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-panel

@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.qpsolvers: 4.4.0 -> 4.5.0
-Date: Fri, 21 Mar 2025 21:50:51 +0000
-Message-ID: <389112.c2744519576@nixpkgs.nixlore.dev>
-In-Reply-To: <389112@nixpkgs.nixlore.dev>
-References: <389112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] managarr: add DarkAlex and Nindouja as maintainers
+Date: Fri, 21 Mar 2025 22:03:42 +0000
+Message-ID: <389382.c2744551098@nixpkgs.nixlore.dev>
+In-Reply-To: <389382@nixpkgs.nixlore.dev>
+References: <389382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389112#issuecomment-2744519576
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389382#issuecomment-2744551098
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389112`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.qpsolvers
-- python312Packages.qpsolvers.dist
+There are two commits with the same commit message and the PR title doesn't make any sense.

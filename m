@@ -1,41 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 289 -> 293
-Date: Fri, 21 Mar 2025 18:38:07 +0000
-Message-ID: <391916.patch.f7e326639cbd@nixpkgs.nixlore.dev>
-In-Reply-To: <391916@nixpkgs.nixlore.dev>
-References: <391916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] cassandra: 4.1.7 -> 4.1.8, cassandra_3_11: 3.11.12 -> 3.11.18, cassandra_3_0: 3.0.28 -> 3.0.31
+Date: Fri, 21 Mar 2025 18:39:11 +0000
+Message-ID: <391917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391916/commits/f7e326639cbd621e61d6570143bf02f653d90d59
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://diffoscope.org/news/diffoscope-290-released/
-- https://diffoscope.org/news/diffoscope-291-released/
-- https://diffoscope.org/news/diffoscope-292-released/
-- https://diffoscope.org/news/diffoscope-293-released/
----
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #379398.
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index 0e8c65a8c5d0..98e4e8d584b0 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -106,11 +106,11 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "289";
-+  version = "293";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-EvIUBGXuZjzZHjNAwLWNhLrqAM73DDKr/py2mX6vt3M=";
-+    hash = "sha256-DZLeZhhWHcBGbO0lCucs5+6kXfwKk71Iwxhjej0ClLE=";
-   };
- 
-   outputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/391917
+base-commit: edc7ccb7b03dd25ecf489743e4b9ead46307efc5

@@ -1,21 +1,17 @@
 From: "hbjydev" <hbjydev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ticktick: add arm package
-Date: Fri, 21 Mar 2025 01:23:50 +0000
-Message-ID: <391709.rc2006699263@nixpkgs.nixlore.dev>
-In-Reply-To: <391709.patch.9cc14708b60a@nixpkgs.nixlore.dev>
-References: <391709@nixpkgs.nixlore.dev> <391709.patch.9cc14708b60a@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 01:24:51 +0000
+Message-ID: <391709.r2704495858@nixpkgs.nixlore.dev>
+In-Reply-To: <391709@nixpkgs.nixlore.dev>
+References: <391709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391709#discussion_r2006699263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391709#pullrequestreview-2704495858
 X-GitHub-Login: hbjydev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/ticktick/package.nix b/pkgs/by-name/ti/ticktick/package.nix
-> @@ -72,7 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://ticktick.com/home/";
->      license = licenses.unfree;
->      maintainers = with maintainers; [ hbjydev ];
+Changes requested.
 
-You'll need to add yourself to the maintainers list for ARM, I have no test hardware for the platform I can run NixOS or Nix on.
+Couple notes. Largely happy with it, just got one or two things I'd like to get acknowledged/actioned/answered before I give it a formal 👍🏻

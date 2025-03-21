@@ -1,86 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.46.6_=E2=86=92_2.48.0?=
-Date: Fri, 21 Mar 2025 21:10:56 +0000
-Message-ID: <391948.patch.abde395d5e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <391948@nixpkgs.nixlore.dev>
-References: <391948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdevelop: 5.5.225 -> 5.5.226
+Date: Fri, 21 Mar 2025 21:12:09 +0000
+Message-ID: <391875.merged.1742591529@nixpkgs.nixlore.dev>
+In-Reply-To: <391875@nixpkgs.nixlore.dev>
+References: <391875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391948/commits/abde395d5e5aeeaa9eea17ee1e3065614ffd2039
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391875
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- speech synthesis no longer experimental
-- do not rely on icu being propagated from harfbuzz
-
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.46.6...webkitgtk-2.48.0
-https://webkitgtk.org/2024/10/29/webkitgtk2.47.1-released.html
-https://webkitgtk.org/2024/11/26/webkitgtk2.47.2-released.html
-https://webkitgtk.org/2025/01/21/webkitgtk2.47.3-released.html
-https://webkitgtk.org/2025/02/05/webkitgtk2.47.4-released.html
-https://webkitgtk.org/2025/02/25/webkitgtk2.47.90-released.html
-https://webkitgtk.org/2025/03/14/webkitgtk2.48.0-released.html
-https://webkitgtk.org/security/WSA-2025-0002.html
-
-CVE-2024-44192, CVE-2024-54467, CVE-2025-24201
----
- pkgs/development/libraries/webkitgtk/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index e1609e6f2ed3..7efd167223f0 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -37,6 +37,7 @@
-   libxslt,
-   harfbuzz,
-   hyphen,
-+  icu,
-   libsysprof-capture,
-   libpthreadstubs,
-   nettle,
-@@ -79,7 +80,7 @@
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.46.6";
-+  version = "2.48.0";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${
-     if lib.versionAtLeast gtk3.version "4.0" then
-       "6.0"
-@@ -99,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-8rMd5pMiC6m6t2zm3f5bC/qyUVyysKcPPFTUBQdmwys=";
-+    hash = "sha256-lJBKVc8S1EpONs6tr/8C1G2nPXa+m0dp80y/3w7r+I4=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
-@@ -135,6 +136,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-       at-spi2-core
-       cairo # required even when using skia
-       enchant2
-+      flite
-       libavif
-       libepoxy
-       libjxl
-@@ -143,6 +145,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-       gst-plugins-base
-       harfbuzz
-       hyphen
-+      icu
-       libGL
-       libGLU
-       libgbm
-@@ -186,7 +189,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-       geoclue2
-     ]
-     ++ lib.optionals enableExperimental [
--      flite
-+      # For ENABLE_WEB_RTC
-       openssl
-     ]
-     ++ lib.optionals withLibsecret [
+Merged into master as b853c408d30bac774885f7c08dfd399e936bbd29.

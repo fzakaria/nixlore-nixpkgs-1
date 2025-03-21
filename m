@@ -1,27 +1,23 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: 0.14.1 -> 0.15.1
-Date: Fri, 21 Mar 2025 12:01:49 +0000
-Message-ID: <391000.rc2007448240@nixpkgs.nixlore.dev>
-In-Reply-To: <391000.rc2006768022@nixpkgs.nixlore.dev>
-References: <391000@nixpkgs.nixlore.dev> <391000.rc2006768022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbigkit: fix darwin compile and link
+Date: Fri, 21 Mar 2025 12:16:12 +0000
+Message-ID: <390602.rc2007466667@nixpkgs.nixlore.dev>
+In-Reply-To: <390602.patch.c486c6f553d6@nixpkgs.nixlore.dev>
+References: <390602@nixpkgs.nixlore.dev> <390602.patch.c486c6f553d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391000#discussion_r2007448240
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390602#discussion_r2007466667
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llm-anthropic/default.nix b/pkgs/development/python-modules/llm-anthropic/default.nix
-> @@ -30,22 +30,15 @@ buildPythonPackage rec {
-> [...]
->      pytest-asyncio
->      pytest-recording
-> +    writableTmpDirAsHomeHook
->    ];
+> diff --git a/pkgs/by-name/jb/jbigkit/package.nix b/pkgs/by-name/jb/jbigkit/package.nix
+> @@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-3nEGtr+vSV1oZcfdesbKE4G9EuDYFAXqgefyFnJj2TI=";
+>    };
 >  
->    pythonImportsCheck = [ "llm_anthropic" ];
->  
-> -  passthru.updateScript = nix-update-script { };
+> -  patches = [
+> +  patches = lib.optional stdenv.hostPlatform.isLinux [
 
-Ah thanks
+Only the first two patches need to be conditioned, the remaining work okay on e.g. Darwin.

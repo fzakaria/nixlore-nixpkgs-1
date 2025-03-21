@@ -1,30 +1,47 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] cosmic-comp: add HeitorAugustoLN as a maintainer
-Date: Fri, 21 Mar 2025 09:28:29 +0000
-Message-ID: <391787.patch.e1cc6379ba25@nixpkgs.nixlore.dev>
-In-Reply-To: <391787@nixpkgs.nixlore.dev>
-References: <391787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.42.0 -> 0.42.1
+Date: Fri, 21 Mar 2025 09:28:58 +0000
+Message-ID: <391783.c2742803826@nixpkgs.nixlore.dev>
+In-Reply-To: <391783@nixpkgs.nixlore.dev>
+References: <391783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391787/commits/e1cc6379ba25711c30cb8b3bb1a4d3b86d42be2a
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391783#issuecomment-2742803826
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-comp/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-index 8bceab677349..90fb1c30c203 100644
---- a/pkgs/by-name/co/cosmic-comp/package.nix
-+++ b/pkgs/by-name/co/cosmic-comp/package.nix
-@@ -80,6 +80,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       qyliss
-       nyabinary
-+      HeitorAugustoLN
-     ];
-     platforms = lib.platforms.linux;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391783`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zellij
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zellij
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zellij
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zellij

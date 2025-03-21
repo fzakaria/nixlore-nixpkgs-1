@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cusparselt: init at 0.7.1
-Date: Fri, 21 Mar 2025 19:44:48 +0000
-Message-ID: <390863.merged.1742586288@nixpkgs.nixlore.dev>
-In-Reply-To: <390863@nixpkgs.nixlore.dev>
-References: <390863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ckzg: 2.0.1 -> 2.1.0
+Date: Fri, 21 Mar 2025 20:56:37 +0000
+Message-ID: <390840.merged.1742590597@nixpkgs.nixlore.dev>
+In-Reply-To: <390840@nixpkgs.nixlore.dev>
+References: <390840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390863
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390840
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b9c962cc03e61374f6e54cb0c9545fd92a5b888.
+Merged into master as fd9e50c08e60badd5542ad7e875a422c2441b5f1.

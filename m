@@ -1,28 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 10.0.1 -> 10.0.2
-Date: Fri, 21 Mar 2025 15:45:59 +0000
-Message-ID: <391862.c2743768588@nixpkgs.nixlore.dev>
-In-Reply-To: <391862@nixpkgs.nixlore.dev>
-References: <391862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-of-theseus: init at 0-unstable-2023-02-13
+Date: Fri, 21 Mar 2025 15:55:12 +0000
+Message-ID: <391587.c2743792104@nixpkgs.nixlore.dev>
+In-Reply-To: <391587@nixpkgs.nixlore.dev>
+References: <391587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391862#issuecomment-2743768588
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#issuecomment-2743792104
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@toastal thank you for the clear instructions;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391862 --package forgejo`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- forgejo
-- forgejo.data (forgejo.data.data)
-- forgejo.passthru.tests.mysql
+I was kind of at first like "ugh" with all the feedback but at least you were very clear on what I had to do -- so it wasn't too bad :pray:

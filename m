@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyytlounge: 2.2.1 -> 2.3.0
-Date: Fri, 21 Mar 2025 23:01:32 +0000
-Message-ID: <391972.patch.f9863deaec83@nixpkgs.nixlore.dev>
-In-Reply-To: <391972@nixpkgs.nixlore.dev>
-References: <391972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltex-ls-plus: add jvm option
+Date: Fri, 21 Mar 2025 23:03:18 +0000
+Message-ID: <391965.c2744644217@nixpkgs.nixlore.dev>
+In-Reply-To: <391965@nixpkgs.nixlore.dev>
+References: <391965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391972/commits/f9863deaec83ec414f7dfe2d4bf1f5e0e05e3630
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391965#issuecomment-2744644217
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyytlounge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyytlounge/default.nix b/pkgs/development/python-modules/pyytlounge/default.nix
-index fbefe276d19c..0527f9feb6a4 100644
---- a/pkgs/development/python-modules/pyytlounge/default.nix
-+++ b/pkgs/development/python-modules/pyytlounge/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyytlounge";
--  version = "2.2.1";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "FabioGNR";
-     repo = "pyytlounge";
-     tag = "v${version}";
--    hash = "sha256-ZK52xh6IGhINQMakfjG759earUgvNoTNeBcUlFBSALo=";
-+    hash = "sha256-VcGZV5AjRWtJeHT6+PUn23k6g1dRFzZM/JWGkVhF4ec=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391965`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ltex-ls-plus

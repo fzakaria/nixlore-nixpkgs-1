@@ -1,47 +1,56 @@
-From: "JackTheMico" <JackTheMico@users.noreply.github.com>
+From: "Jack Wenyoung" <dlwxxxdlw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.houdini-nvim: init at 2024-08-06
-Date: Fri, 21 Mar 2025 10:42:42 +0000
-Message-ID: <391809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.houdini: init
+Date: Fri, 21 Mar 2025 10:42:43 +0000
+Message-ID: <391809.patch.1d4d535479e6@nixpkgs.nixlore.dev>
+In-Reply-To: <391809@nixpkgs.nixlore.dev>
+References: <391809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391809/commits/1d4d535479e6833833a4a393ceac920fac1c3f04
 X-GitHub-Login: JackTheMico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds https://github.com/TheBlob42/houdini.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+add houdini name
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391809
-base-commit: 0f0e0f2e42655e55ca518f3b426ffe02083acb3a
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 94a8a410f9fe..4928f5c7b88e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5904,6 +5904,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  houdini-nvim = buildVimPlugin {
++    pname = "houdini.nvim";
++    version = "2024-08-06";
++    src = fetchFromGitHub {
++      owner = "TheBlob42";
++      repo = "houdini.nvim";
++      rev = "1b7ec0a713a2aa9965848d8b93f66dc93716fd1c";
++      sha256 = "05np3p0lnsra6c6vx3h81vrba3nhwxrqb5l3qkdbx5bl58dds9bn";
++    };
++    meta.homepage = "https://github.com/TheBlob42/houdini.nvim";
++    meta.hydraPlatforms = [ ];
++  };
++
+   hover-nvim = buildVimPlugin {
+     pname = "hover.nvim";
+     version = "2024-12-11";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 1f111ca7a914..c8dcabe943a0 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -452,6 +452,7 @@ https://github.com/edluffy/hologram.nvim/,,
+ https://github.com/urbit/hoon.vim/,,
+ https://github.com/smoka7/hop.nvim/,,
+ https://github.com/rktjmp/hotpot.nvim/,,
++https://github.com/TheBlob42/houdini.nvim/,HEAD,
+ https://github.com/lewis6991/hover.nvim/,HEAD,
+ https://github.com/othree/html5.vim/,HEAD,
+ https://github.com/julienvincent/hunk.nvim/,HEAD,

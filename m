@@ -1,12 +1,12 @@
 From: "pmeinhold" <pmeinhold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] scipoptsuite: init at 9.2.1
-Date: Fri, 21 Mar 2025 08:55:26 +0000
-Message-ID: <374527.rc2007116226@nixpkgs.nixlore.dev>
-In-Reply-To: <374527.rc2001421863@nixpkgs.nixlore.dev>
-References: <374527@nixpkgs.nixlore.dev> <374527.rc2001421863@nixpkgs.nixlore.dev>
+Date: Fri, 21 Mar 2025 09:15:19 +0000
+Message-ID: <374527.rc2007155120@nixpkgs.nixlore.dev>
+In-Reply-To: <374527.rc2001458211@nixpkgs.nixlore.dev>
+References: <374527@nixpkgs.nixlore.dev> <374527.rc2001458211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374527#discussion_r2007116226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374527#discussion_r2007155120
 X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sc/scipopt-ug/package.nix b/pkgs/by-name/sc/scipopt-ug/package.nix
 > @@ -0,0 +1,39 @@
 > [...]
-> +  mpi,
-> +}:
+> +  buildInputs = [
+> +    scipopt-scip
+> +    mpi
+> +    zlib
+> +  ];
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "scipopt-ug";
-> +  version = "1.0.0-beta6";
-> +
-> +  # Take the SCIPOptSuite source since no other source exists publicly.
+> +  meta = {
+> +    maintainers = with lib.maintainers; [ fettgoenner ];
 
-Honestly, I don't know. Didn't ask (yet) and didn't find any explanation.
+Will add this for each package.

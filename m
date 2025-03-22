@@ -1,27 +1,35 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xeus: 3.2.0 -> 5.2.0
-Date: Sat, 22 Mar 2025 09:09:46 +0000
-Message-ID: <385730.rc2008721956@nixpkgs.nixlore.dev>
-In-Reply-To: <385730.rc2007409105@nixpkgs.nixlore.dev>
-References: <385730@nixpkgs.nixlore.dev> <385730.rc2007409105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cli11: 2.4.2 -> 2.5.0
+Date: Sat, 22 Mar 2025 19:56:41 +0000
+Message-ID: <385557.c2745495631@nixpkgs.nixlore.dev>
+In-Reply-To: <385557@nixpkgs.nixlore.dev>
+References: <385557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385730#discussion_r2008721956
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385557#issuecomment-2745495631
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cling/xeus-cling.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cling/xeus-cling.nix
-> @@ -34,6 +34,18 @@ let
-> [...]
-> +    version = "3.2.0";
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "jupyter-xeus";
-> +      repo = "xeus";
-> +      version = "3.2.0";
-> +      sha256 = "sha256-D/dJ0SHxTHJw63gHD6FRZS7O2TVZ0voIv2mQASEjLA8=";
-> +    };
+## `nixpkgs-review` result
 
-I meant `xtl`, sorry.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385557`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- justbuild
+- torrenttools
+
+  :white_check_mark: 5 packages built:
+
+- cli11
+- micromamba
+- osm2pgsql
+- ueberzugpp
+- ytfzf

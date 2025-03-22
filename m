@@ -1,31 +1,58 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lcevcdec: 3.2.1 -> 3.3.5
-Date: Sat, 22 Mar 2025 14:52:19 +0000
-Message-ID: <392115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lcevcdec: 3.2.1 -> 3.3.5
+Date: Sat, 22 Mar 2025 14:52:20 +0000
+Message-ID: <392115.patch.43fc86ffb7a2@nixpkgs.nixlore.dev>
+In-Reply-To: <392115@nixpkgs.nixlore.dev>
+References: <392115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392115/commits/43fc86ffb7a2476d98272ed55de5402aa7a68738
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream finally resolved all build issues on GCC 14, making the patch obsolete.
-
-https://github.com/v-novaltd/LCEVCdec/issues/13
-https://github.com/v-novaltd/LCEVCdec/issues/11
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/392115
-base-commit: fe3ec4e667e9540ccd3a6eb9d8823ecd6dd23bad
+ pkgs/by-name/lc/lcevcdec/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/lc/lcevcdec/package.nix b/pkgs/by-name/lc/lcevcdec/package.nix
+index e27c62ca9358..174c2557a506 100644
+--- a/pkgs/by-name/lc/lcevcdec/package.nix
++++ b/pkgs/by-name/lc/lcevcdec/package.nix
+@@ -2,7 +2,6 @@
+   cmake,
+   copyPkgconfigItems,
+   fetchFromGitHub,
+-  fetchpatch,
+   fmt,
+   git,
+   gitUpdater,
+@@ -19,7 +18,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lcevcdec";
+-  version = "3.2.1";
++  version = "3.3.5";
+ 
+   outputs = [
+     "out"
+@@ -31,17 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "v-novaltd";
+     repo = "LCEVCdec";
+     tag = finalAttrs.version;
+-    hash = "sha256-Nf0YntB1A3AH0MTXlfUHhxYbzZqeB0EH9Fe9Xrqdsts=";
++    hash = "sha256-PcV31lLABv7SGzrD/+rR9j1Z9/uZrp1hFPdW0EZwOqc=";
+   };
+ 
+-  patches = [
+-    # fix for build with GCC 14
+-    (fetchpatch {
+-      url = "https://github.com/v-novaltd/LCEVCdec/commit/43ef5a17ec1ced77f834136945b3cbfe2e46b9b4.patch";
+-      hash = "sha256-8OgPh6v+nmRIUB6flR93qOjvaL8fUJdqIe48ZA+8Pr0=";
+-    })
+-  ];
+-
+   postPatch =
+     ''
+       substituteInPlace cmake/tools/version_files.py \

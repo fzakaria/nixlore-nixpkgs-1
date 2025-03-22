@@ -1,87 +1,134 @@
-From: "thomie" <thomie@users.noreply.github.com>
+From: "Thomas Miedema" <thomasmiedema@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskell-generic-builder: fix bug when buildTarget does not depend on library
-Date: Sat, 22 Mar 2025 23:36:37 +0000
-Message-ID: <392228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tests.haskell.setBuildTarget: test a build failure
+Date: Sat, 22 Mar 2025 23:36:38 +0000
+Message-ID: <392228.patch.dc6d981b6f89@nixpkgs.nixlore.dev>
+In-Reply-To: <392228@nixpkgs.nixlore.dev>
+References: <392228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392228/commits/dc6d981b6f893305d3891dfe8cfab9cbe5b8e158
 X-GitHub-Login: thomie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Proposal
-Run `./Setup configure ${buildTarget}` instead of   `./Setup configure`
-
-### Justification
-
-Currently, the generic builder essentially runs:
-```
-  ./Setup configure
-  ./Setup build ${buildTarget}
-  ./Setup copy
-  ./Setup register
-```
-Now consider the scenario of a haskell package containing a library and an executable (`foo`), but the executable does not depend on the library. See the changes in `pkgs/test/haskell/setBuildTarget` for an example.
-
-In case the nix package defines `buildTarget=foo`, the generic builder does configure the library (since it always configures all targets), but doesn't build it (it only builds the `foo` executable).
-
-This causes a problem in the register step, because `Setup` will try to register a library that hasn't been built, and GHC will fail with:
-```
-      Error: Setup: '/nix/store/ah2iqzixws3fkhvlml0859hqzjjrvgsz-ghc-9.8.4/bin/ghc'
-      exited with an error:
-      <command line>: Could not find module ‘SomeModule’.
-      Use -v to see a list of the files searched for.
-```
-To fix, we change the generic builder to run:
-```
-  ./Setup configure ${buildTarget}
-  ./Setup build ${buildTarget}
-  ./Setup copy
-  ./Setup register
-```
-Should save some cpu cycles as well.
-
-Relevant: https://github.com/NixOS/nixpkgs/pull/120249.
-
-~~I'm afraid it will rebuild all haskell packages. I'm not sure what to do about that.~~
-
-### Commits:
-1. Add a new test
-2. Demonstrate the bug
-3. Fix the bug
-~4. Prevent rebuilding too many packages (this commit should probably not be merged?)~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Show that not building the test-suite (that is mentioned in the .cabal
+file) is a failure when doCheck=true.
 ---
+ pkgs/test/haskell/default.nix                 |  2 +-
+ pkgs/test/haskell/setBuildTarget/default.nix  | 45 +++++++++++++------
+ .../src/haskell-setBuildTarget.cabal          |  6 +++
+ .../haskell/setBuildTarget/src/sometest.hs    |  4 ++
+ 4 files changed, 43 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/test/haskell/setBuildTarget/src/sometest.hs
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392228
-base-commit: 0ffb4ba7a851bb89d082e00d55c00d0723b4b0ca
+diff --git a/pkgs/test/haskell/default.nix b/pkgs/test/haskell/default.nix
+index 8f1f21d65b51..1814435afcf6 100644
+--- a/pkgs/test/haskell/default.nix
++++ b/pkgs/test/haskell/default.nix
+@@ -4,7 +4,7 @@ lib.recurseIntoAttrs {
+   shellFor = callPackage ./shellFor { };
+   cabalSdist = callPackage ./cabalSdist { };
+   documentationTarball = callPackage ./documentationTarball { };
+-  setBuildTarget = callPackage ./setBuildTarget { };
++  setBuildTarget = lib.recurseIntoAttrs (callPackage ./setBuildTarget { });
+   incremental = callPackage ./incremental { };
+   upstreamStackHpackVersion = callPackage ./upstreamStackHpackVersion { };
+ }
+diff --git a/pkgs/test/haskell/setBuildTarget/default.nix b/pkgs/test/haskell/setBuildTarget/default.nix
+index 68f9b25dba75..e7956b0086f4 100644
+--- a/pkgs/test/haskell/setBuildTarget/default.nix
++++ b/pkgs/test/haskell/setBuildTarget/default.nix
+@@ -1,6 +1,13 @@
+-{ pkgs, haskellPackages }:
++{
++  haskell,
++  haskellPackages,
++  pkgs,
++  testers,
++}:
+ 
+ let
++  inherit (haskell.lib.compose) doCheck dontCheck setBuildTarget;
++
+   # This can be regenerated by running `cabal2nix ./src` in the current directory.
+   pkgDef =
+     {
+@@ -15,6 +22,7 @@ let
+       isLibrary = false;
+       isExecutable = true;
+       executableHaskellDepends = [ base ];
++      testHaskellDepends = [ base ];
+       license = "unknown";
+     };
+ 
+@@ -23,7 +31,7 @@ let
+   test =
+     target: excluded:
+     let
+-      only = pkgs.haskell.lib.compose.setBuildTarget target drv;
++      only = dontCheck (setBuildTarget target drv);
+     in
+     ''
+       if [[ ! -f "${only}/bin/${target}" ]]; then
+@@ -38,14 +46,25 @@ let
+     '';
+ 
+ in
+-pkgs.runCommand "test haskell.lib.compose.setBuildTarget"
+-  {
+-    meta = {
+-      inherit (drv.meta) platforms;
+-    };
+-  }
+-  ''
+-    ${test "foo" "bar"}
+-    ${test "bar" "foo"}
+-    touch "$out"
+-  ''
++{
++  pass-setBuildTarget =
++    pkgs.runCommand "test haskell.lib.compose.setBuildTarget"
++      { meta = { inherit (drv.meta) platforms; }; }
++      ''
++        ${test "foo" "bar"}
++        ${test "bar" "foo"}
++        touch "$out"
++      '';
++
++  # Not building the test-suite (that is mentioned in the .cabal file) is a
++  # failure when doCheck=true.
++  fail-doCheck-setBuildTarget =
++    pkgs.runCommand "fail-doCheck-setBuildTarget"
++      { result = testers.testBuildFailure (doCheck (setBuildTarget "exe:foo" drv)); }
++      ''
++        echo Checking testBuildFailure.log:
++        grep -F 'Test suite sometest: FAIL' $result/testBuildFailure.log
++        grep -F '/build/src/dist/build/sometest/sometest: cannot execute: required file not found' $result/testBuildFailure.log
++        touch "$out"
++      '';
++}
+diff --git a/pkgs/test/haskell/setBuildTarget/src/haskell-setBuildTarget.cabal b/pkgs/test/haskell/setBuildTarget/src/haskell-setBuildTarget.cabal
+index 7395e139451c..d59a7ca933cb 100644
+--- a/pkgs/test/haskell/setBuildTarget/src/haskell-setBuildTarget.cabal
++++ b/pkgs/test/haskell/setBuildTarget/src/haskell-setBuildTarget.cabal
+@@ -14,3 +14,9 @@ executable bar
+   main-is:             Bar.hs
+   build-depends:       base
+   default-language:    Haskell2010
++
++test-suite sometest
++  type:                exitcode-stdio-1.0
++  main-is:             sometest.hs
++  build-depends:       base
++  default-language:    Haskell2010
+diff --git a/pkgs/test/haskell/setBuildTarget/src/sometest.hs b/pkgs/test/haskell/setBuildTarget/src/sometest.hs
+new file mode 100644
+index 000000000000..d82a4bd93b7e
+--- /dev/null
++++ b/pkgs/test/haskell/setBuildTarget/src/sometest.hs
+@@ -0,0 +1,4 @@
++module Main where
++
++main :: IO ()
++main = return ()

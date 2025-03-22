@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: open-policy-agent on aarch64-linux
-Date: Sat, 22 Mar 2025 20:53:37 +0000
-Message-ID: <390371.c2745675153@nixpkgs.nixlore.dev>
-In-Reply-To: <390371@nixpkgs.nixlore.dev>
-References: <390371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-stakeholder: init at 0-unstable-2025-03-15
+Date: Sat, 22 Mar 2025 21:12:17 +0000
+Message-ID: <390236.rc2008925430@nixpkgs.nixlore.dev>
+In-Reply-To: <390236.patch.8333a23b7d9f@nixpkgs.nixlore.dev>
+References: <390236@nixpkgs.nixlore.dev> <390236.patch.8333a23b7d9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390371#issuecomment-2745675153
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390236#discussion_r2008925430
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be a race condition but I would be fine with just conditional ignoring the test unless it is flaky.
+> diff --git a/pkgs/by-name/ru/rust-stakeholder/package.nix b/pkgs/by-name/ru/rust-stakeholder/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = "rust-stakeholder";
+> +    rev = "aacdccbed72be34e0231e6d15cecb6d87a9a5ef6";
+> +    hash = "sha256-YnXqvZlItCoAUEYUpRVQLM4fuLaf9Wd+OFY9ItSg25U=";
+> +  };
+> +
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-NxO+7Wh8Ff6RPFtmbEa3EJszfDaZDXGWZDAoXPEAnpI=";
+> +
+
+Have you tried adding `versionCheckHook`?

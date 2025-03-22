@@ -1,15 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/config/sysfs: init module
-Date: Sat, 22 Mar 2025 19:00:11 +0000
-Message-ID: <391329.c2745411466@nixpkgs.nixlore.dev>
-In-Reply-To: <391329@nixpkgs.nixlore.dev>
-References: <391329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.17 -> 0.2.18
+Date: Sat, 22 Mar 2025 19:14:47 +0000
+Message-ID: <391510.c2745416399@nixpkgs.nixlore.dev>
+In-Reply-To: <391510@nixpkgs.nixlore.dev>
+References: <391510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391329#issuecomment-2745411466
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391510#issuecomment-2745416399
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reduced the number of individual services by using unit templates and instances.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npins: 0.2.4 -> 0.3.0
-Date: Sat, 22 Mar 2025 19:08:33 +0000
-Message-ID: <389960.c2745414425@nixpkgs.nixlore.dev>
-In-Reply-To: <389960@nixpkgs.nixlore.dev>
-References: <389960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isabelle: 2024 -> 2025
+Date: Sat, 22 Mar 2025 19:19:25 +0000
+Message-ID: <389562.c2745417804@nixpkgs.nixlore.dev>
+In-Reply-To: <389562@nixpkgs.nixlore.dev>
+References: <389562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389960#issuecomment-2745414425
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389562#issuecomment-2745417804
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-389960-to-release-24.11 origin/release-24.11
-cd .worktree/backport-389960-to-release-24.11
-git switch --create backport-389960-to-release-24.11
-git cherry-pick -x 7803dc04a1761490eafc995093e1d944bd8f93bd
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 389562`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- isabelle
+- isabelle-components.isabelle-linter
+- tlaps
+- vampire

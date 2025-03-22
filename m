@@ -1,125 +1,15 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azerothcore: init at 4.0.0-unstable-20250322
-Date: Sat, 22 Mar 2025 14:37:24 +0000
-Message-ID: <392111.patch.79df26948cbe@nixpkgs.nixlore.dev>
-In-Reply-To: <392111@nixpkgs.nixlore.dev>
-References: <392111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] pyfa: 2.61.3 -> 2.62.1
+Date: Sat, 22 Mar 2025 14:39:32 +0000
+Message-ID: <392110.c2745301926@nixpkgs.nixlore.dev>
+In-Reply-To: <392110@nixpkgs.nixlore.dev>
+References: <392110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392111/commits/79df26948cbe3066fda74c61299659256e58186a
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392110#issuecomment-2745301926
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azerothcore/package.nix | 100 ++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
- create mode 100644 pkgs/by-name/az/azerothcore/package.nix
-
-diff --git a/pkgs/by-name/az/azerothcore/package.nix b/pkgs/by-name/az/azerothcore/package.nix
-new file mode 100644
-index 000000000000..0c7debb51815
---- /dev/null
-+++ b/pkgs/by-name/az/azerothcore/package.nix
-@@ -0,0 +1,100 @@
-+{
-+  lib,
-+  clangStdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  git,
-+  boost,
-+  openssl,
-+  zlib,
-+  readline,
-+  bzip2,
-+  mysql84,
-+
-+  modules ? {
-+    mod-guildhouse = fetchFromGitHub {
-+      owner = "azerothcore";
-+      repo = "mod-guildhouse";
-+      rev = "23b86dcc78471c50c60b3fc27e07e4cda8a3e200";
-+      hash = "sha256-K1N9iYoQFmhK079JVOsD27xzFH1CmWxKk0DfVegZFJM=";
-+    };
-+    mod-autobalance = fetchFromGitHub {
-+      owner = "azerothcore";
-+      repo = "mod-autobalance";
-+      rev = "2bf60989fc2384d4f92be4e2804aeca0ac6ed077";
-+      hash = "sha256-kgkVlu1d9Dz5T3GD/e37QZHkCZKjut+PFkCo+PRkAUE=";
-+    };
-+    mod-ah-bot = fetchFromGitHub {
-+      owner = "azerothcore";
-+      repo = "mod-ah-bot";
-+      rev = "60d80b8673abb722178d9bd64349d0ff4765de98";
-+      hash = "sha256-EkQhR64/pAhYDjsSlwRs/4uN3WfbZNbu2czwht2u8x8=";
-+    };
-+  },
-+  buildTools ? "all",
-+  buildApps ? "all",
-+  buildScripts ? "static",
-+  buildModules ? "static",
-+}:
-+
-+let
-+  linkModules = lib.concatMapAttrsStringSep "\n" (
-+    name: source: ''ln -s "${source}" "modules/${name}"''
-+  );
-+in
-+clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "azerothcore";
-+  version = "4.0.0-unstable-20250322";
-+
-+  src = fetchFromGitHub {
-+    owner = "azerothcore";
-+    repo = "azerothcore-wotlk";
-+    rev = "ae76703b755cbb73efc76c768a8859bf140f78e9";
-+    hash = "sha256-7Iu0Q3iau73KV1Sw7vo8OBJQjpshTd/dhx6C2SDteN0=";
-+    leaveDotGit = true;
-+  };
-+
-+  # Darwin uses ld64 as linker, which does not understand this parameter
-+  postPatch = lib.optionalString clangStdenv.hostPlatform.isDarwin ''
-+    substituteInPlace src/cmake/compiler/clang/settings.cmake \
-+      --replace-fail "--no-undefined" ""
-+  '';
-+
-+  preConfigure = linkModules modules;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    git
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    openssl
-+    zlib
-+    readline
-+    bzip2
-+    # Since https://github.com/azerothcore/azerothcore-wotlk/pull/19451, azerothcore
-+    # is not compatible with MariaDB and mariadb-connector-c anymore, which libmysqlclient
-+    # unfortunately is aliased to on nixpkgs.
-+    # However, the MySQL package itself contains the headers and libraries we need.
-+    mysql84
-+  ];
-+
-+  cmakeFlags = [
-+    "-DTOOLS_BUILD=${buildTools}"
-+    "-DAPPS_BUILD=${buildApps}"
-+    "-DSCRIPTS=${buildScripts}"
-+    "-DMODULES=${buildModules}"
-+    # Required to make try_compile pass
-+    "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
-+  ];
-+
-+  meta = {
-+    description = "Complete Open Source and Modular solution for MMO";
-+    homepage = "https://www.azerothcore.org/";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ niklaskorz ];
-+    mainProgram = "azerothcore-wotlk";
-+    platforms = lib.platforms.all;
-+  };
-+})
+@siphc I did this Backport since the other one got merged and i had time. Feel free to review if you want some practice

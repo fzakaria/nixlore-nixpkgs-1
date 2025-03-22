@@ -1,15 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.20.4 -> 1.20.5
-Date: Sat, 22 Mar 2025 03:24:36 +0000
-Message-ID: <391401.c2744944352@nixpkgs.nixlore.dev>
-In-Reply-To: <391401@nixpkgs.nixlore.dev>
-References: <391401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cascadia-code: add useVariableFont option
+Date: Sat, 22 Mar 2025 04:45:14 +0000
+Message-ID: <391207.r2707808537@nixpkgs.nixlore.dev>
+In-Reply-To: <391207@nixpkgs.nixlore.dev>
+References: <391207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391401#issuecomment-2744944352
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391207#pullrequestreview-2707808537
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.20.6 is out btw
+Approved.
+
+Reviewed-by: ryanccn <ryanccn@users.noreply.github.com>

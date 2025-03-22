@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.annotatedyaml: init at 0.4.4
-Date: Sat, 22 Mar 2025 07:56:45 +0000
-Message-ID: <392027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.annotatedyaml: init at 0.4.4
+Date: Sat, 22 Mar 2025 07:56:46 +0000
+Message-ID: <392027.patch.5000109c2ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <392027@nixpkgs.nixlore.dev>
+References: <392027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392027/commits/5000109c2ddd65667e2811db6b617f2331668c23
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,85 @@ Content-Transfer-Encoding: 8bit
 Annotated YAML that supports secrets for Python
 
 https://github.com/home-assistant-libs/annotatedyaml
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/annotatedyaml/default.nix  | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/annotatedyaml/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392027
-base-commit: 849ff7bf7cd5a1e486f9a0146b52d8bd1ebd3ec2
+diff --git a/pkgs/development/python-modules/annotatedyaml/default.nix b/pkgs/development/python-modules/annotatedyaml/default.nix
+new file mode 100644
+index 000000000000..2e849bf1cd22
+--- /dev/null
++++ b/pkgs/development/python-modules/annotatedyaml/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  cython,
++  fetchFromGitHub,
++  poetry-core,
++  propcache,
++  pytest-asyncio,
++  pytest-codspeed,
++  pytest-cov-stub,
++  pytestCheckHook,
++  pyyaml,
++  setuptools,
++  voluptuous,
++}:
++
++buildPythonPackage rec {
++  pname = "annotatedyaml";
++  version = "0.4.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = "annotatedyaml";
++    tag = "v${version}";
++    hash = "sha256-SKimMMqmA8twoojDncIAuUdB6DyoJsciuEneiVfTUg4=";
++  };
++
++  build-system = [
++    cython
++    poetry-core
++    setuptools
++  ];
++
++  dependencies = [
++    propcache
++    pyyaml
++    voluptuous
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-codspeed
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "annotatedyaml" ];
++
++  meta = {
++    description = "Annotated YAML that supports secrets for Python";
++    homepage = "https://github.com/home-assistant-libs/annotatedyaml";
++    changelog = "https://github.com/home-assistant-libs/annotatedyaml/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 91c1643f8a60..166e669f8435 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -636,6 +636,8 @@ self: super: with self; {
+ 
+   annotated-types = callPackage ../development/python-modules/annotated-types { };
+ 
++  annotatedyaml = callPackage ../development/python-modules/annotatedyaml { };
++
+   annoy = callPackage ../development/python-modules/annoy { };
+ 
+   anonip = callPackage ../development/python-modules/anonip { };

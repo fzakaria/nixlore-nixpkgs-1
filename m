@@ -1,31 +1,18 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] snakefmt: relax dependencies
-Date: Sat, 22 Mar 2025 15:23:16 +0000
-Message-ID: <392121.patch.6e751da348fd@nixpkgs.nixlore.dev>
-In-Reply-To: <392121@nixpkgs.nixlore.dev>
-References: <392121@nixpkgs.nixlore.dev>
+Subject: Re: Yaak: launches to blank window on AMD hardware
+Date: Sat, 22 Mar 2025 15:23:40 +0000
+Message-ID: <392063.c2745319312@nixpkgs.nixlore.dev>
+In-Reply-To: <392063@nixpkgs.nixlore.dev>
+References: <392063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392121/commits/6e751da348fd6f9ef76f50d4f26d6aeb73c6cba0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392063#issuecomment-2745319312
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snakefmt/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+After some testing on hyprland and also awesomeWM, I'm unable to identify what's causing it. Can you provide more info about your GPU? I'm on nvidia (gtx 1650 super), with beta drivers.
 
-diff --git a/pkgs/by-name/sn/snakefmt/package.nix b/pkgs/by-name/sn/snakefmt/package.nix
-index b2972cd6697e..44735da75e42 100644
---- a/pkgs/by-name/sn/snakefmt/package.nix
-+++ b/pkgs/by-name/sn/snakefmt/package.nix
-@@ -27,6 +27,8 @@ python3.pkgs.buildPythonApplication rec {
-     toml
-   ];
- 
-+  pythonRelaxDeps = [ "black" ];
-+
-   pythonImportsCheck = [ "snakefmt" ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
+![AwesomeWM](https://github.com/user-attachments/assets/14ef323f-54ce-4ebf-81d3-8a44e69e0787)
+![Hyprland](https://github.com/user-attachments/assets/876483f8-55b9-4516-aa4d-8b3cf16b48e8)

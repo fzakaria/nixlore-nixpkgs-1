@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.betterproto: fix build failure
-Date: Thu, 20 Mar 2025 23:59:39 +0000
-Message-ID: <383595.c2741911500@nixpkgs.nixlore.dev>
-In-Reply-To: <383595@nixpkgs.nixlore.dev>
-References: <383595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fixed man page typo
+Date: Sat, 22 Mar 2025 10:18:18 +0000
+Message-ID: <383743.r2707997312@nixpkgs.nixlore.dev>
+In-Reply-To: <383743@nixpkgs.nixlore.dev>
+References: <383743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383595#issuecomment-2741911500
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383743#pullrequestreview-2707997312
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think #391072 is more maintainable.
+Approved.
 
-I fully agree, https://github.com/NixOS/nixpkgs/pull/391698
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

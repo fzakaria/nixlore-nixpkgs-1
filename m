@@ -1,22 +1,15 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stown: new package contribution
-Date: Sat, 22 Mar 2025 11:02:05 +0000
-Message-ID: <389975.rc2008747797@nixpkgs.nixlore.dev>
-In-Reply-To: <389975.rc2008740896@nixpkgs.nixlore.dev>
-References: <389975@nixpkgs.nixlore.dev> <389975.rc2008740896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] mastodon: 4.3.4 -> 4.3.6
+Date: Sat, 22 Mar 2025 11:12:42 +0000
+Message-ID: <389693.c2745215630@nixpkgs.nixlore.dev>
+In-Reply-To: <389693@nixpkgs.nixlore.dev>
+References: <389693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389975#discussion_r2008747797
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389693#issuecomment-2745215630
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stown/package.nix b/pkgs/by-name/st/stown/package.nix
-> @@ -0,0 +1,46 @@
-> +{
-> +  fetchFromGitHub,
-> +  lib,
-> +  python3Packages,
-
-Will fix.
+Downgrading the Bundler version seems to do the job, the tests are passing.

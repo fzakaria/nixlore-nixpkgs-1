@@ -1,63 +1,27 @@
-From: "Daru" <mica.tui@proton.me>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ashell: 0.4.0 -> 0.4.1
-Date: Sat, 22 Mar 2025 14:22:52 +0000
-Message-ID: <392108.patch.46f89abe8559@nixpkgs.nixlore.dev>
-In-Reply-To: <392108@nixpkgs.nixlore.dev>
-References: <392108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elvis: unbreak
+Date: Sat, 22 Mar 2025 14:24:02 +0000
+Message-ID: <392102.c2745293833@nixpkgs.nixlore.dev>
+In-Reply-To: <392102@nixpkgs.nixlore.dev>
+References: <392102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392108/commits/46f89abe85595337c558284c0f23f69b20cb6487
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392102#issuecomment-2745293833
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ashell/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/as/ashell/package.nix b/pkgs/by-name/as/ashell/package.nix
-index f89bd96f66c4..a270b3fb92a2 100644
---- a/pkgs/by-name/as/ashell/package.nix
-+++ b/pkgs/by-name/as/ashell/package.nix
-@@ -9,20 +9,22 @@
-   pipewire,
-   libpulseaudio,
-   wayland,
-+  udev,
-+  vulkan-loader,
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "ashell";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "MalpenZibo";
-     repo = "ashell";
-     tag = version;
--    hash = "sha256-a0yvmAq/4TDe+W1FLeLPSLppX81G6fdAOhzDmDJg3II=";
-+    hash = "sha256-J97MRYYkNx8Ze4vcxZTDVOSQLCANyIBcDtqZEsEZ80w=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Vh/+4iApi+03ZmMIDSXc9Mn408v3wC+WlNJsXNcva+Q=";
-+  cargoHash = "sha256-XDcCCKq/NOzaKTDwVu0GCeGV70IlJ2TvD0w8ib+lEhg=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -33,12 +35,14 @@ rustPlatform.buildRustPackage rec {
-   runtimeDependencies = [
-     wayland
-     libGL
-+    vulkan-loader
-   ];
- 
-   buildInputs = [
-     libpulseaudio
-     libxkbcommon
-     pipewire
-+    udev
-   ] ++ runtimeDependencies;
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392102`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- elvis
+- elvis.man

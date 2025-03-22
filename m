@@ -1,152 +1,96 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.tensorflow: re-order inputs
-Date: Sat, 22 Mar 2025 00:57:11 +0000
-Message-ID: <391992.patch.b314d01ad1c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.tensorflow: cleanup dependencies
+Date: Sat, 22 Mar 2025 00:57:12 +0000
+Message-ID: <391992.patch.69ee6f700c6d@nixpkgs.nixlore.dev>
 In-Reply-To: <391992@nixpkgs.nixlore.dev>
 References: <391992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391992/commits/b314d01ad1c7138f3c499608cacb8b443059dec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391992/commits/69ee6f700c6d5a0d90e1af705cb7eaddda92f6bd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorflow/bin.nix         | 92 ++++++++++---------
- 1 file changed, 50 insertions(+), 42 deletions(-)
+ .../python-modules/tensorflow/bin.nix           | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index 79495d4e9ac2..619c4222fb5d 100644
+index 619c4222fb5d..f6cbe2090694 100644
 --- a/pkgs/development/python-modules/tensorflow/bin.nix
 +++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -1,40 +1,47 @@
- {
--  stdenv,
-   lib,
--  fetchurl,
-+  stdenv,
-   buildPythonPackage,
--  isPy3k,
-+  fetchurl,
-+
-+  # buildInputs
-+  llvmPackages,
-+
-+  # build-system
-+  distutils,
-+  wheel,
-+
-+  # dependencies
-+  jax,
-+  ml-dtypes,
-+  absl-py,
-   astor,
-+  astunparse,
-+  flatbuffers,
+@@ -9,27 +9,24 @@
+ 
+   # build-system
+   distutils,
+-  wheel,
+ 
+   # dependencies
+-  jax,
+   ml-dtypes,
+   absl-py,
+-  astor,
+   astunparse,
+   flatbuffers,
    gast,
    google-pasta,
--  wrapt,
-+  grpcio,
-+  h5py,
+   grpcio,
+   h5py,
++  libclang,
    numpy,
--  six,
--  termcolor,
-+  opt-einsum,
+   opt-einsum,
    packaging,
    protobuf,
--  absl-py,
--  grpcio,
--  mock,
-   scipy,
--  distutils,
--  wheel,
--  jax,
--  ml-dtypes,
--  opt-einsum,
--  tensorflow-estimator-bin,
-+  six,
+-  scipy,
++  requests,
+   six,
    tensorboard,
-+  tensorflow-estimator-bin,
-+  termcolor,
-+  typing-extensions,
-+  wrapt,
-+  isPy3k,
-+  mock,
-+
-   config,
-   cudaSupport ? config.cudaSupport,
-   cudaPackages,
-   zlib,
-   python,
-   addDriverRunpath,
--  astunparse,
--  flatbuffers,
--  h5py,
--  llvmPackages,
--  typing-extensions,
- }:
+-  tensorflow-estimator-bin,
+   termcolor,
+   typing-extensions,
+   wrapt,
+@@ -57,7 +54,6 @@ let
+   inherit (cudaPackages) cudatoolkit cudnn;
  
- # We keep this binary build for three reasons:
-@@ -68,38 +75,39 @@ buildPythonPackage rec {
+   isCudaJetson = cudaSupport && cudaPackages.cudaFlags.isJetsonBuild;
+-  isCudaX64 = cudaSupport && stdenv.hostPlatform.isx86_64;
+ in
+ buildPythonPackage rec {
+   pname = "tensorflow" + lib.optionalString cudaSupport "-gpu";
+@@ -77,7 +73,6 @@ buildPythonPackage rec {
  
-   buildInputs = [ llvmPackages.openmp ];
- 
-+  build-system = [
-+    distutils
-+    wheel
-+  ];
-+
-+  nativeBuildInputs =
-+    lib.optionals cudaSupport [ addDriverRunpath ]
-+    ++ lib.optionals isCudaJetson [ cudaPackages.autoAddCudaCompatRunpath ];
-+
-   dependencies = [
-+    (if isCudaX64 then jax else ml-dtypes)
-+    absl-py
-+    astor
-     astunparse
--    flatbuffers
--    typing-extensions
+   build-system = [
      distutils
-+    flatbuffers
-+    gast
-+    google-pasta
-+    grpcio
-+    h5py
-+    numpy
-+    opt-einsum
+-    wheel
+   ];
+ 
+   nativeBuildInputs =
+@@ -85,24 +80,22 @@ buildPythonPackage rec {
+     ++ lib.optionals isCudaJetson [ cudaPackages.autoAddCudaCompatRunpath ];
+ 
+   dependencies = [
+-    (if isCudaX64 then jax else ml-dtypes)
+     absl-py
+-    astor
+     astunparse
+-    distutils
+     flatbuffers
+     gast
+     google-pasta
+     grpcio
+     h5py
++    libclang
++    ml-dtypes
+     numpy
+     opt-einsum
      packaging
      protobuf
--    numpy
-     scipy
--    (if isCudaX64 then jax else ml-dtypes)
--    termcolor
--    grpcio
+-    scipy
++    requests
      six
--    astor
--    absl-py
--    gast
--    opt-einsum
--    google-pasta
--    wrapt
--    tensorflow-estimator-bin
      tensorboard
--    h5py
-+    tensorflow-estimator-bin
-+    termcolor
-+    typing-extensions
-+    wrapt
-   ] ++ lib.optional (!isPy3k) mock;
- 
--  build-system =
--    [
--      distutils
--      wheel
--    ]
--    ++ lib.optionals cudaSupport [ addDriverRunpath ]
--    ++ lib.optionals isCudaJetson [ cudaPackages.autoAddCudaCompatRunpath ];
--
-   preConfigure = ''
-     unset SOURCE_DATE_EPOCH
- 
+-    tensorflow-estimator-bin
+     termcolor
+     typing-extensions
+     wrapt

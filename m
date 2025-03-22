@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rseichter" <rseichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stown: new package contribution
-Date: Sat, 22 Mar 2025 11:39:50 +0000
-Message-ID: <389975.rc2008753860@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 12:10:33 +0000
+Message-ID: <389975.rc2008758867@nixpkgs.nixlore.dev>
 In-Reply-To: <389975.rc2008741508@nixpkgs.nixlore.dev>
 References: <389975@nixpkgs.nixlore.dev> <389975.rc2008741508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389975#discussion_r2008753860
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389975#discussion_r2008758867
+X-GitHub-Login: rseichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tree
 > +  ];
 
-Yes perfect! However, you have not included the hook itself yet, right?
+Sorry, should be fixed with the latest Git push.

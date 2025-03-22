@@ -1,93 +1,102 @@
-From: "hot burger" <33610620+hotburger@users.noreply.github.com>
+From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lms: 3.62.1 -> 3.64.0
-Date: Sat, 22 Mar 2025 23:54:08 +0000
-Message-ID: <392230.patch.eee5fd9ffa7d@nixpkgs.nixlore.dev>
-In-Reply-To: <392230@nixpkgs.nixlore.dev>
-References: <392230@nixpkgs.nixlore.dev>
+Subject: authelia: session retrieval failure
+Date: Sat, 22 Mar 2025 23:58:15 +0000
+Message-ID: <392231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392230/commits/eee5fd9ffa7d6f660775d24fd6174a3720445451
-X-GitHub-Login: alliumm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392231
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lms/package.nix | 32 +++-----------------------------
- 1 file changed, 3 insertions(+), 29 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
-index 91a16490a424..2e0e90e499c4 100644
---- a/pkgs/by-name/lm/lms/package.nix
-+++ b/pkgs/by-name/lm/lms/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  makeWrapper,
-   cmake,
-   pkg-config,
-   gtest,
-@@ -22,20 +21,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lms";
--  version = "3.62.1";
-+  version = "3.64.0";
- 
-   src = fetchFromGitHub {
-     owner = "epoupon";
-     repo = "lms";
-     rev = "v${version}";
--    hash = "sha256-LzDEK17Gh/r3tXGRItQfOeTCD9yGcRzIYMBX77MuwAU=";
-+    hash = "sha256-+DSMqe1TNFCjZrfuhLggymno9OjYONc5ZweREgMsh60=";
-   };
- 
-   strictDeps = true;
-   nativeBuildInputs = [
-     cmake
-     pkg-config
--    makeWrapper
-   ];
-   buildInputs = [
-     gtest
-@@ -58,7 +56,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/bin/ffmpeg" "${ffmpeg}/bin/ffmpeg"
-+    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/bin/ffmpeg" "${lib.getExe ffmpeg}"
-     substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/Wt/resources" "${wt}/share/Wt/resources"
-     substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/lms/docroot" "$out/share/lms/docroot"
-     substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/lms/approot" "$out/share/lms/approot"
-@@ -66,30 +64,6 @@ stdenv.mkDerivation rec {
-     install -Dm444 $out/share/lms/default.service -T $out/lib/systemd/system/lmsd.service
-   '';
- 
--  preFixup = ''
--    wrapProgram $out/bin/lms \
--      --prefix LD_LIBRARY_PATH : "${
--        lib.strings.makeLibraryPath [
--          libSM
--          libICE
--        ]
--      }"
--    wrapProgram $out/bin/lms-metadata \
--      --prefix LD_LIBRARY_PATH : "${
--        lib.strings.makeLibraryPath [
--          libSM
--          libICE
--        ]
--      }"
--    wrapProgram $out/bin/lms-recommendation \
--      --prefix LD_LIBRARY_PATH : "${
--        lib.strings.makeLibraryPath [
--          libSM
--          libICE
--        ]
--      }"
--  '';
--
-   meta = {
-     homepage = "https://github.com/epoupon/lms";
-     changelog = "https://github.com/epoupon/lms/releases/tag/${src.rev}";
+Unstable (25.05)
+
+### Describe the bug
+
+Authelia recently encountered a bug in handling of sessions that led to clearing of sessions within a short timeframe; see also: https://github.com/authelia/authelia/issues/8980
+
+While the nixpkgs version meets or exceeds the required version `4.39.1`, it does not apply all required options to correct the regression. The changeset to resolve this issue is described in this pr: https://github.com/authelia/authelia/pull/9004 - this includes an addition to the go build environment variables that are not handled for in the nixpkgs build process leading to the original problem still persisting.
+
+### Steps to reproduce
+
+Setup an authelia instance as per `services.authelia.instances.<name>.*`
+
+Authenticate to a downstream service, in my experience I did not even need to attempt to auth multiple times, instead API calls caused the upstream issue of a session termination.
+
+### Expected behaviour
+
+Authelia is does not terminate sessions as per https://github.com/authelia/authelia/issues/8980
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+NA - even in debug mode, authelia does not note the upstream issue in my experience
+
+### Additional context
+
+I have tested a local fix via;
+
+Addition of the following to `sources.nix`
+```nix
+env.GOEXPERIMENT = "nosynchashtriemap";
+```
+Modification of `default.nix` to include the above `env` content and utilise it within `buildGoModule` as en example:
+```nix
+...
+let
+  inherit (import ./sources.nix { inherit fetchFromGitHub; })
+    env
+    pname
+    version
+    src
+    vendorHash
+    ;
+
+  web = authelia-web;
+in
+buildGoModule rec {
+  inherit
+    env
+    pname
+    version
+    src
+    vendorHash
+    ;
+...
+```
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.19, NixOS, 25.05 (Warbler), 25.05.20250321.94c4dbe`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/dbg8dsy231ckdqdz6hjwzmp9cfa6bfqf-source
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/392231

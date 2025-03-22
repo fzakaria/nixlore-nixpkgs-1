@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware: add FreeJoy udev rules
-Date: Sat, 22 Mar 2025 01:00:14 +0000
-Message-ID: <371566.c2744745920@nixpkgs.nixlore.dev>
-In-Reply-To: <371566@nixpkgs.nixlore.dev>
-References: <371566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: fix mkDefaultListenVhost mapping for unix sockets
+Date: Sat, 22 Mar 2025 20:32:25 +0000
+Message-ID: <371561.c2745610010@nixpkgs.nixlore.dev>
+In-Reply-To: <371561@nixpkgs.nixlore.dev>
+References: <371561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371566#issuecomment-2744745920
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371561#issuecomment-2745610010
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/100

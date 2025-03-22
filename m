@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.python-snoo: 0.6.3 -> 0.6.4
-Date: Sat, 22 Mar 2025 00:19:01 +0000
-Message-ID: <391980.patch.6fc12971c082@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.zha: 0.0.52 -> 0.0.53
+Date: Sat, 22 Mar 2025 00:19:02 +0000
+Message-ID: <391980.patch.b56ca0ba583e@nixpkgs.nixlore.dev>
 In-Reply-To: <391980@nixpkgs.nixlore.dev>
 References: <391980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391980/commits/6fc12971c082cec6fc5691b507e5945e83298304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391980/commits/b56ca0ba583eab2fffc1c1cec5f925625a026f27
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Lash-L/python-snoo/blob/v0.6.4/CHANGELOG.md
+https://github.com/zigpy/zha/releases/tag/0.0.53
 ---
- pkgs/development/python-modules/python-snoo/default.nix | 4 ++--
+ pkgs/development/python-modules/zha/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-snoo/default.nix b/pkgs/development/python-modules/python-snoo/default.nix
-index 688d3f031d14..f50582fe90ec 100644
---- a/pkgs/development/python-modules/python-snoo/default.nix
-+++ b/pkgs/development/python-modules/python-snoo/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index a9fa51c1a1d0..1d32f8f6d1d8 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -27,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "python-snoo";
--  version = "0.6.3";
-+  version = "0.6.4";
+   pname = "zha";
+-  version = "0.0.52";
++  version = "0.0.53";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Lash-L";
-     repo = "python-snoo";
-     tag = "v${version}";
--    hash = "sha256-kY8LetiY5wMJ6BMeoWK8al1PDC00ODU8B4CXesxBZSU=";
-+    hash = "sha256-Lzyh9DbU9opKxx/2eb2yDEmwHCHsDkbcU6Xhqj0qOaU=";
+   disabled = pythonOlder "3.12";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha";
+     tag = version;
+-    hash = "sha256-tGVRlYUoXS3uEAis9NE3gYBjbY5KzMvx8+J67BgU3kI=";
++    hash = "sha256-EszxMIdZKmw1q9WNyeTSMaGU9or/6oBe7VGOzXMkUzg=";
    };
  
    postPatch = ''

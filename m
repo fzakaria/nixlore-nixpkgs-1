@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-03-13
-Date: Sat, 22 Mar 2025 16:40:59 +0000
-Message-ID: <389579.merged.1742661659@nixpkgs.nixlore.dev>
-In-Reply-To: <389579@nixpkgs.nixlore.dev>
-References: <389579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] mastodon: 4.3.4 -> 4.3.6
+Date: Sat, 22 Mar 2025 17:10:51 +0000
+Message-ID: <389693.c2745371629@nixpkgs.nixlore.dev>
+In-Reply-To: <389693@nixpkgs.nixlore.dev>
+References: <389693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389579
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389693#issuecomment-2745371629
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fcae17eabac8fdc6599d1c67d89726af3682613.
+Thanks! I ran the tests on x86_64 and deployed successfully to an aarch64 instance.

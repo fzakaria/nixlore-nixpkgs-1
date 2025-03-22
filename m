@@ -1,51 +1,152 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.tensorflow: cleanup dependencies
-Date: Sat, 22 Mar 2025 00:57:10 +0000
-Message-ID: <391992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.tensorflow: re-order inputs
+Date: Sat, 22 Mar 2025 00:57:11 +0000
+Message-ID: <391992.patch.b314d01ad1c7@nixpkgs.nixlore.dev>
+In-Reply-To: <391992@nixpkgs.nixlore.dev>
+References: <391992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391992/commits/b314d01ad1c7138f3c499608cacb8b443059dec9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.tensorflow: re-order inputs**
-- **python312Packages.tensorflow: cleanup dependencies**
-- **python312Packages.tensorflow: remove unnecessary dependency patching**
-
-cc @abbradar @jyp
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tensorflow/bin.nix         | 92 ++++++++++---------
+ 1 file changed, 50 insertions(+), 42 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391992
-base-commit: 98fe0d47934da5c73d190c8735ef8f5ffaa6cac3
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index 79495d4e9ac2..619c4222fb5d 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -1,40 +1,47 @@
+ {
+-  stdenv,
+   lib,
+-  fetchurl,
++  stdenv,
+   buildPythonPackage,
+-  isPy3k,
++  fetchurl,
++
++  # buildInputs
++  llvmPackages,
++
++  # build-system
++  distutils,
++  wheel,
++
++  # dependencies
++  jax,
++  ml-dtypes,
++  absl-py,
+   astor,
++  astunparse,
++  flatbuffers,
+   gast,
+   google-pasta,
+-  wrapt,
++  grpcio,
++  h5py,
+   numpy,
+-  six,
+-  termcolor,
++  opt-einsum,
+   packaging,
+   protobuf,
+-  absl-py,
+-  grpcio,
+-  mock,
+   scipy,
+-  distutils,
+-  wheel,
+-  jax,
+-  ml-dtypes,
+-  opt-einsum,
+-  tensorflow-estimator-bin,
++  six,
+   tensorboard,
++  tensorflow-estimator-bin,
++  termcolor,
++  typing-extensions,
++  wrapt,
++  isPy3k,
++  mock,
++
+   config,
+   cudaSupport ? config.cudaSupport,
+   cudaPackages,
+   zlib,
+   python,
+   addDriverRunpath,
+-  astunparse,
+-  flatbuffers,
+-  h5py,
+-  llvmPackages,
+-  typing-extensions,
+ }:
+ 
+ # We keep this binary build for three reasons:
+@@ -68,38 +75,39 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ llvmPackages.openmp ];
+ 
++  build-system = [
++    distutils
++    wheel
++  ];
++
++  nativeBuildInputs =
++    lib.optionals cudaSupport [ addDriverRunpath ]
++    ++ lib.optionals isCudaJetson [ cudaPackages.autoAddCudaCompatRunpath ];
++
+   dependencies = [
++    (if isCudaX64 then jax else ml-dtypes)
++    absl-py
++    astor
+     astunparse
+-    flatbuffers
+-    typing-extensions
+     distutils
++    flatbuffers
++    gast
++    google-pasta
++    grpcio
++    h5py
++    numpy
++    opt-einsum
+     packaging
+     protobuf
+-    numpy
+     scipy
+-    (if isCudaX64 then jax else ml-dtypes)
+-    termcolor
+-    grpcio
+     six
+-    astor
+-    absl-py
+-    gast
+-    opt-einsum
+-    google-pasta
+-    wrapt
+-    tensorflow-estimator-bin
+     tensorboard
+-    h5py
++    tensorflow-estimator-bin
++    termcolor
++    typing-extensions
++    wrapt
+   ] ++ lib.optional (!isPy3k) mock;
+ 
+-  build-system =
+-    [
+-      distutils
+-      wheel
+-    ]
+-    ++ lib.optionals cudaSupport [ addDriverRunpath ]
+-    ++ lib.optionals isCudaJetson [ cudaPackages.autoAddCudaCompatRunpath ];
+-
+   preConfigure = ''
+     unset SOURCE_DATE_EPOCH
+ 

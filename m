@@ -1,35 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] cosmic-comp: 1.0.0-alpha.2 -> 1.0.0-alpha.6
-Date: Sat, 22 Mar 2025 23:16:49 +0000
-Message-ID: <391787.c2745910169@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 23:17:13 +0000
+Message-ID: <391787.r2708394794@nixpkgs.nixlore.dev>
 In-Reply-To: <391787@nixpkgs.nixlore.dev>
 References: <391787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391787#issuecomment-2745910169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391787#pullrequestreview-2708394794
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM
 
-Command: `nixpkgs-review pr 391787`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-comp
-- cosmic-comp.debug
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-comp
-- cosmic-comp.debug
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

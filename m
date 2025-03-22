@@ -1,47 +1,153 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <197520219+emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaak: build from source
-Date: Sat, 22 Mar 2025 16:19:34 +0000
-Message-ID: <392141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaak: build from source
+Date: Sat, 22 Mar 2025 16:19:35 +0000
+Message-ID: <392141.patch.6adbdf8fc1c7@nixpkgs.nixlore.dev>
+In-Reply-To: <392141@nixpkgs.nixlore.dev>
+References: <392141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392141/commits/6adbdf8fc1c722d6e153c9a409fdf8d3a0381b7a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #392063
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yaak/package.nix | 110 ++++++++++++++++++++++++++-----
+ 1 file changed, 92 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392141
-base-commit: 45f53191eb69b0dbf82afbd3de6c32563304975b
+diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
+index 22145d3ff6e8..5ac65e3922ae 100644
+--- a/pkgs/by-name/ya/yaak/package.nix
++++ b/pkgs/by-name/ya/yaak/package.nix
+@@ -1,38 +1,112 @@
+ {
+-  appimageTools,
+-  fetchurl,
+   lib,
++  rustPlatform,
++  cargo-tauri,
++  npmHooks,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  pkg-config,
++  python3,
++  nodejs,
++  webkitgtk_4_1,
++  glib,
++  gtk3,
++  libsoup_2_4,
++  openssl,
++  pango,
++  cairo,
++  pixman,
++  protobuf,
++  perl,
++  makeWrapper,
++  nix-update-script,
+ }:
+-appimageTools.wrapType2 rec {
++
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "yaak";
+   version = "2025.1.2";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/mountain-loop/yaak/releases/download/v${version}/${pname}_${version}_amd64.AppImage";
+-    hash = "sha256-daUB2BW0y+6TYL6V591Yx/9JtgLdyuKEhCPjfG5L4WQ=";
++  src = fetchFromGitHub {
++    owner = "mountain-loop";
++    repo = "yaak";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-gD6gp7Qtf162zpRY0b3+g98GSH2aY07s2Auv4+lmbXQ=";
+   };
+ 
+-  contents = appimageTools.extract {
+-    inherit pname version src;
+-    postExtract = ''
+-      substituteInPlace $out/yaak.desktop --replace-fail 'yaak-app' 'yaak'
+-    '';
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-4D7ETUOLixpFB4luqQlwkGR/C6Ke6+ZmPg3dKKkrw7c=";
+   };
+ 
+-  extraInstallCommands = ''
+-    install -Dm444 ${contents}/yaak.desktop $out/share/applications/yaak.desktop
+-    for size in "32x32" "128x128" "256x256@2"; do
+-      install -Dm444 ${contents}/usr/share/icons/hicolor/$size/apps/yaak-app.png $out/share/icons/hicolor/$size/apps/yaak.png
+-    done
++  useFetchCargoVendor = true;
++
++  cargoHash = "sha256-YxOSfSyn+gUsw0HeKrkXZg568X9CAY1UWKnGHHWCC78=";
++
++  cargoRoot = "src-tauri";
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    npmHooks.npmConfigHook
++    pkg-config
++    nodejs
++    python3
++    protobuf
++    perl
++    makeWrapper
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    openssl
++    libsoup_2_4
++    webkitgtk_4_1
++    pango
++    cairo
++    pixman
++  ];
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  postPatch = ''
++    substituteInPlace src-tauri/tauri.conf.json \
++      --replace-fail '"createUpdaterArtifacts": "v1Compatible"' '"createUpdaterArtifacts": false'
++    substituteInPlace package.json \
++      --replace-fail '"bootstrap:vendor-node": "node scripts/vendor-node.cjs",' "" \
++      --replace-fail '"bootstrap:vendor-protoc": "node scripts/vendor-protoc.cjs",' ""
+   '';
+ 
++  preBuild = ''
++    mkdir -p src-tauri/vendored/node
++    ln -s ${nodejs}/bin/node src-tauri/vendored/node/yaaknode-x86_64-unknown-linux-gnu
++    mkdir -p src-tauri/vendored/protoc
++    ln -s ${protobuf}/bin/protoc src-tauri/vendored/protoc/yaakprotoc-x86_64-unknown-linux-gnu
++    ln -s ${protobuf}/include src-tauri/vendored/protoc/include
++  '';
++
++  # Permission denied (os error 13)
++  # write to src-tauri/vendored/protoc/include
++  doCheck = false;
++
++  preInstall = "pushd src-tauri";
++
++  postInstall = "popd";
++
++  postFixup = ''
++    wrapProgram $out/bin/yaak-app \
++      --inherit-argv0 \
++      --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Desktop API client for organizing and executing REST, GraphQL, and gRPC requests";
+     homepage = "https://yaak.app/";
++    changelog = "https://github.com/mountain-loop/yaak/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ redyf ];
+     mainProgram = "yaak";
+     platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+-}
++})

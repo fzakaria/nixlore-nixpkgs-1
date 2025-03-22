@@ -1,57 +1,77 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "Spencer Heywood" <github@heywoodlh.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: update containerd version
-Date: Sat, 22 Mar 2025 18:20:01 +0000
-Message-ID: <392169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: update containerd version
+Date: Sat, 22 Mar 2025 18:20:02 +0000
+Message-ID: <392169.patch.ee0169324a97@nixpkgs.nixlore.dev>
+In-Reply-To: <392169@nixpkgs.nixlore.dev>
+References: <392169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392169/commits/ee0169324a97c93bb3852683b3c9ae1bdb1c94d0
 X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #391969 for me -- at the very least k3s is not crashing on startup with this PR.
-
-I've only tried running k3s 1.32, should probably be tested with the other versions I updated but I'm unsure how best to do that most efficiently.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC k3s maintainers:
-@euank
-@frederictobiasc
-@marcusramberg
-@Mic92
-@rorosen
-@wrmilling
-
 ---
+ pkgs/applications/networking/cluster/k3s/1_29/versions.nix | 4 ++--
+ pkgs/applications/networking/cluster/k3s/1_30/versions.nix | 4 ++--
+ pkgs/applications/networking/cluster/k3s/1_31/versions.nix | 4 ++--
+ pkgs/applications/networking/cluster/k3s/1_32/versions.nix | 4 ++--
+ 4 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392169
-base-commit: 0830a0bb3aa85c88c01f8a01238856d884273e25
+diff --git a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+index 8c219b67f758..993d839d0b8c 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+@@ -9,7 +9,7 @@
+   k3sRootSha256 = "0svbi42agqxqh5q2ri7xmaw2a2c70s7q5y587ls0qkflw5vx4sl7";
+   k3sCNIVersion = "1.6.0-k3s1";
+   k3sCNISha256 = "0g7zczvwba5xqawk37b0v96xysdwanyf1grxn3l3lhxsgjjsmkd7";
+-  containerdVersion = "1.7.23-k3s2";
+-  containerdSha256 = "0lp9vxq7xj74wa7hbivvl5hwg2wzqgsxav22wa0p1l7lc1dqw8dm";
++  containerdVersion = "2.0.4-k3s2";
++  containerdSha256 = "sha256-Bmukq/OBCFhga9WVoG87kK3lWp7tv5I0KItegA20ZGw=";
+   criCtlVersion = "1.29.0-k3s1";
+ }
+diff --git a/pkgs/applications/networking/cluster/k3s/1_30/versions.nix b/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
+index b7cebb24dfef..c9dca5f835a1 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
+@@ -9,7 +9,7 @@
+   k3sRootSha256 = "0svbi42agqxqh5q2ri7xmaw2a2c70s7q5y587ls0qkflw5vx4sl7";
+   k3sCNIVersion = "1.6.0-k3s1";
+   k3sCNISha256 = "0g7zczvwba5xqawk37b0v96xysdwanyf1grxn3l3lhxsgjjsmkd7";
+-  containerdVersion = "1.7.23-k3s2";
+-  containerdSha256 = "0lp9vxq7xj74wa7hbivvl5hwg2wzqgsxav22wa0p1l7lc1dqw8dm";
++  containerdVersion = "2.0.4-k3s2";
++  containerdSha256 = "sha256-Bmukq/OBCFhga9WVoG87kK3lWp7tv5I0KItegA20ZGw=";
+   criCtlVersion = "1.29.0-k3s1";
+ }
+diff --git a/pkgs/applications/networking/cluster/k3s/1_31/versions.nix b/pkgs/applications/networking/cluster/k3s/1_31/versions.nix
+index c01e7775445b..0dea3745886c 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_31/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_31/versions.nix
+@@ -9,7 +9,7 @@
+   k3sRootSha256 = "0svbi42agqxqh5q2ri7xmaw2a2c70s7q5y587ls0qkflw5vx4sl7";
+   k3sCNIVersion = "1.6.0-k3s1";
+   k3sCNISha256 = "0g7zczvwba5xqawk37b0v96xysdwanyf1grxn3l3lhxsgjjsmkd7";
+-  containerdVersion = "1.7.23-k3s2";
+-  containerdSha256 = "0lp9vxq7xj74wa7hbivvl5hwg2wzqgsxav22wa0p1l7lc1dqw8dm";
++  containerdVersion = "2.0.4-k3s2";
++  containerdSha256 = "sha256-Bmukq/OBCFhga9WVoG87kK3lWp7tv5I0KItegA20ZGw=";
+   criCtlVersion = "1.31.0-k3s2";
+ }
+diff --git a/pkgs/applications/networking/cluster/k3s/1_32/versions.nix b/pkgs/applications/networking/cluster/k3s/1_32/versions.nix
+index b4ca9697224c..8d0f23a26b37 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_32/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_32/versions.nix
+@@ -9,7 +9,7 @@
+   k3sRootSha256 = "0svbi42agqxqh5q2ri7xmaw2a2c70s7q5y587ls0qkflw5vx4sl7";
+   k3sCNIVersion = "1.6.0-k3s1";
+   k3sCNISha256 = "0g7zczvwba5xqawk37b0v96xysdwanyf1grxn3l3lhxsgjjsmkd7";
+-  containerdVersion = "1.7.23-k3s2";
+-  containerdSha256 = "0lp9vxq7xj74wa7hbivvl5hwg2wzqgsxav22wa0p1l7lc1dqw8dm";
++  containerdVersion = "2.0.4-k3s2";
++  containerdSha256 = "sha256-Bmukq/OBCFhga9WVoG87kK3lWp7tv5I0KItegA20ZGw=";
+   criCtlVersion = "1.31.0-k3s2";
+ }

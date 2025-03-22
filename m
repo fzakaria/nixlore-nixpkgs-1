@@ -1,59 +1,87 @@
-From: "Lilin" <vxld100@tuta.io>
+From: "thomie" <thomie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnat14: add aarch64-linux support
-Date: Sat, 22 Mar 2025 23:31:52 +0000
-Message-ID: <392227.patch.5ab175530d26@nixpkgs.nixlore.dev>
-In-Reply-To: <392227@nixpkgs.nixlore.dev>
-References: <392227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskell-generic-builder: fix bug when buildTarget does not depend on library
+Date: Sat, 22 Mar 2025 23:36:37 +0000
+Message-ID: <392228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392227/commits/5ab175530d2651c70513610858fa218c94acf226
-X-GitHub-Login: vxld100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392228
+X-GitHub-Login: thomie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gnat-bootstrap/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+### Proposal
+Run `./Setup configure ${buildTarget}` instead of   `./Setup configure`
 
-diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
-index 35c6b3e57e57..a753a38def0d 100644
---- a/pkgs/development/compilers/gnat-bootstrap/default.nix
-+++ b/pkgs/development/compilers/gnat-bootstrap/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, autoPatchelfHook, fetchzip, xz, ncurses5, ncurses, readline, gmp, mpfr
--, expat, libipt, zlib, dejagnu, sourceHighlight, python3, elfutils, guile, glibc
-+, expat, libipt, zlib, zstd, dejagnu, sourceHighlight, python3, elfutils, guile, glibc
- , majorVersion
- }:
- 
-@@ -69,6 +69,11 @@ stdenv.mkDerivation(finalAttrs:
-         hash = "sha256-pH3IuOpCM9sY/ppTYcxBmgpsUiMrisIjmAa/rmmZXb4=";
-         upstreamTriplet = "x86_64-pc-linux-gnu";
-       };
-+      aarch64-linux = {
-+        inherit url;
-+        hash = "sha256-SVW/0yyj6ZH1GAjvD+unII+zSLGd3KGFt1bjjQ3SEFU=";
-+        upstreamTriplet = "aarch64-linux-gnu";
-+      };
-     }.${stdenv.hostPlatform.system} or throwUnsupportedSystem;
-   };
-   inherit (versionMap.${majorVersion}) gccVersion alireRevision upstreamTriplet;
-@@ -101,6 +106,8 @@ in {
- 
-   buildInputs = [
-     expat
-+  ] ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
-+    zstd
-   ] ++ lib.optionals (lib.versionAtLeast majorVersion "13") [
-     ncurses
-   ] ++ lib.optionals (lib.versionOlder majorVersion "13") [
-@@ -187,7 +194,7 @@ in {
-     homepage = "https://www.gnu.org/software/gnat";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ ethindp ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- })
+### Justification
+
+Currently, the generic builder essentially runs:
+```
+  ./Setup configure
+  ./Setup build ${buildTarget}
+  ./Setup copy
+  ./Setup register
+```
+Now consider the scenario of a haskell package containing a library and an executable (`foo`), but the executable does not depend on the library. See the changes in `pkgs/test/haskell/setBuildTarget` for an example.
+
+In case the nix package defines `buildTarget=foo`, the generic builder does configure the library (since it always configures all targets), but doesn't build it (it only builds the `foo` executable).
+
+This causes a problem in the register step, because `Setup` will try to register a library that hasn't been built, and GHC will fail with:
+```
+      Error: Setup: '/nix/store/ah2iqzixws3fkhvlml0859hqzjjrvgsz-ghc-9.8.4/bin/ghc'
+      exited with an error:
+      <command line>: Could not find module ‘SomeModule’.
+      Use -v to see a list of the files searched for.
+```
+To fix, we change the generic builder to run:
+```
+  ./Setup configure ${buildTarget}
+  ./Setup build ${buildTarget}
+  ./Setup copy
+  ./Setup register
+```
+Should save some cpu cycles as well.
+
+Relevant: https://github.com/NixOS/nixpkgs/pull/120249.
+
+~~I'm afraid it will rebuild all haskell packages. I'm not sure what to do about that.~~
+
+### Commits:
+1. Add a new test
+2. Demonstrate the bug
+3. Fix the bug
+~4. Prevent rebuilding too many packages (this commit should probably not be merged?)~
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392228
+base-commit: 0ffb4ba7a851bb89d082e00d55c00d0723b4b0ca

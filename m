@@ -1,15 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "arichtman" <arichtman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Sat, 22 Mar 2025 21:42:22 +0000
-Message-ID: <391520.r2708357678@nixpkgs.nixlore.dev>
-In-Reply-To: <391520@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-kcl: init at 0.9.0
+Date: Sat, 22 Mar 2025 22:06:48 +0000
+Message-ID: <391282.rc2008955887@nixpkgs.nixlore.dev>
+In-Reply-To: <391282.rc2008482462@nixpkgs.nixlore.dev>
+References: <391282@nixpkgs.nixlore.dev> <391282.rc2008482462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#pullrequestreview-2708357678
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391282#discussion_r2008955887
+X-GitHub-Login: arichtman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good, just one small nit.
+> diff --git a/pkgs/by-name/ku/kubectl-kcl/package.nix b/pkgs/by-name/ku/kubectl-kcl/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  pname = "kubectl-kcl";
+> +  version = "0.9.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kcl-lang";
+> +    repo = pname;
+
+amended

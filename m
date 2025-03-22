@@ -1,44 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whisparr: 2.0.0.819 -> 2.0.0.891
-Date: Sat, 22 Mar 2025 21:11:49 +0000
-Message-ID: <392203.patch.2917f1bd24a9@nixpkgs.nixlore.dev>
-In-Reply-To: <392203@nixpkgs.nixlore.dev>
-References: <392203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecryptfs: disable openssl module to fix build
+Date: Sat, 22 Mar 2025 21:13:31 +0000
+Message-ID: <392196.c2745751191@nixpkgs.nixlore.dev>
+In-Reply-To: <392196@nixpkgs.nixlore.dev>
+References: <392196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392203/commits/2917f1bd24a9d69d803144dd7ca8c9abc9dba234
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392196#issuecomment-2745751191
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whisparr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wh/whisparr/package.nix b/pkgs/by-name/wh/whisparr/package.nix
-index 365416e7e3a0..46f5c7f8f9f4 100644
---- a/pkgs/by-name/wh/whisparr/package.nix
-+++ b/pkgs/by-name/wh/whisparr/package.nix
-@@ -29,16 +29,16 @@ let
-     ."${system}" or (throw "Unsupported system: ${system}");
-   hash =
-     {
--      arm64-linux-hash = "sha256-CRZp8nUs35uM5VFhinR0IQcf/t624kIRvxuXuJ0eaE4=";
--      arm64-osx-hash = "sha256-nrJxQg0Qzp1cJZttpX+e2CwsniXeDV7ow8JvJX0gi4c=";
--      x64-linux-hash = "sha256-m3KyHPe+A3iO4MosFNeTYPWzyzXTFRU/0in+Tvxnamw=";
--      x64-osx-hash = "sha256-zvx3PTcTvIT2l32AheY8SN419ewUdmhyQ1O9GgVs2zI=";
-+      arm64-linux-hash = "sha256-GQSDButJqPmWbxhDIYqIZxhL2Bn4IpFP8Vinv6OsI9Q=";
-+      arm64-osx-hash = "sha256-6e2Pqb/V02I+9ZTxR2er+zMLEBE4ZnJcwkVEgqO04eU=";
-+      x64-linux-hash = "sha256-KZ24XPz1WwL4dK1wFT7x6jH2WU3NgFYLiSx2QfmstkA=";
-+      x64-osx-hash = "sha256-p749/sc7aAzuvwwlCOx+pNh4J7DIJIZlvsFRa/mIlMk=";
-     }
-     ."${arch}-${os}-hash";
- in
- stdenv.mkDerivation rec {
-   pname = "whisparr";
--  version = "2.0.0.819";
-+  version = "2.0.0.891";
- 
-   src = fetchurl {
-     name = "${pname}-${arch}-${os}-${version}.tar.gz";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392196`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ecryptfs

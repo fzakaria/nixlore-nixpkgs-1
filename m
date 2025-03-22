@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.translate-toolkit: 3.15.0 -> 3.15.1
-Date: Sat, 22 Mar 2025 01:57:24 +0000
-Message-ID: <392000.patch.3b513fabaf8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.translate-toolkit: add changelog
+Date: Sat, 22 Mar 2025 01:57:25 +0000
+Message-ID: <392000.patch.b56cea4dcee8@nixpkgs.nixlore.dev>
 In-Reply-To: <392000@nixpkgs.nixlore.dev>
 References: <392000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392000/commits/3b513fabaf8fe18380783f7265aa447b5d2fa6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392000/commits/b56cea4dcee80f94b432a3de472da7fcb77ddec0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/translate-toolkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/translate-toolkit/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-index 64bece61cff2..31691fc91773 100644
+index 31691fc91773..91d65d77ee00 100644
 --- a/pkgs/development/python-modules/translate-toolkit/default.nix
 +++ b/pkgs/development/python-modules/translate-toolkit/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "translate-toolkit";
--  version = "3.15.0";
-+  version = "3.15.1";
- 
-   pyproject = true;
-   build-system = [ setuptools-scm ];
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "translate_toolkit";
-     inherit version;
--    hash = "sha256-16evXSr6Znwber/UNSMVd86toWZGswPSQO7Y5ySCYIY=";
-+    hash = "sha256-Omapbrcv6+A5fGb34xLdlmoh3QAXN1+5VxoCRdyX9mM=";
+@@ -66,6 +66,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Useful localization tools for building localization & translation systems";
+     homepage = "https://toolkit.translatehouse.org/";
++    changelog = "https://docs.translatehouse.org/projects/translate-toolkit/en/latest/releases/${version}.html";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ erictapen ];
    };
- 
-   dependencies = [

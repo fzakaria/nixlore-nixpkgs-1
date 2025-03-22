@@ -1,15 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustypaste: 0.16.0 -> 0.16.1
-Date: Sat, 22 Mar 2025 13:36:08 +0000
-Message-ID: <391991.merged.1742650568@nixpkgs.nixlore.dev>
-In-Reply-To: <391991@nixpkgs.nixlore.dev>
-References: <391991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: init at 1.0.2
+Date: Sat, 22 Mar 2025 13:41:56 +0000
+Message-ID: <392040.rc2008774651@nixpkgs.nixlore.dev>
+In-Reply-To: <392040.patch.f7878586fecc@nixpkgs.nixlore.dev>
+References: <392040@nixpkgs.nixlore.dev> <392040.patch.f7878586fecc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391991
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392040#discussion_r2008774651
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a04f3fc2f090404cff7a8625eb53b6b8a2b40254.
+> diff --git a/pkgs/development/python-modules/bump-my-version/default.nix b/pkgs/development/python-modules/bump-my-version/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +  ];
+> +
+> +  preCheck = ''
+> +    export GIT_AUTHOR_NAME=test \
+> +    GIT_COMMITTER_NAME=test \
+> +    GIT_AUTHOR_EMAIL=test@example.com \
+> +    GIT_COMMITTER_EMAIL=test@example.com
+> +  '';
+
+```suggestion
+  env = {
+    GIT_AUTHOR_NAME = "test";
+    GIT_COMMITTER_NAME = "test";
+    GIT_AUTHOR_EMAIL = "test@example.com";
+    GIT_COMMITTER_EMAIL = "test@example.com";
+  };
+```

@@ -1,42 +1,45 @@
 From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blobfuse: add update script
-Date: Sat, 22 Mar 2025 06:11:11 +0000
-Message-ID: <392019.patch.dc2a1d8f342b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] blobfuse: 2.1.2 -> 2.4.1
+Date: Sat, 22 Mar 2025 06:11:12 +0000
+Message-ID: <392019.patch.d7b0058f42df@nixpkgs.nixlore.dev>
 In-Reply-To: <392019@nixpkgs.nixlore.dev>
 References: <392019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392019/commits/dc2a1d8f342bcfeab06282d1741a979b807ea589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392019/commits/d7b0058f42df98e3fdffbc80de4ff27e95df0035
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blobfuse/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/bl/blobfuse/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bl/blobfuse/package.nix b/pkgs/by-name/bl/blobfuse/package.nix
-index 6ec9a31943f4..9372ee41de8e 100644
+index 9372ee41de8e..2eb2b7b2a6ba 100644
 --- a/pkgs/by-name/bl/blobfuse/package.nix
 +++ b/pkgs/by-name/bl/blobfuse/package.nix
-@@ -5,6 +5,7 @@
-   fuse3,
-   testers,
-   blobfuse,
-+  nix-update-script,
+@@ -9,19 +9,19 @@
  }:
  
  let
-@@ -28,7 +29,10 @@ buildGoModule {
-   # https://github.com/NixOS/nixpkgs/pull/201196/files#diff-e669dbe391f8856f4564f26023fe147a7b720aeefe6869ab7a218f02a8247302R20
-   doCheck = false;
+-  version = "2.1.2";
++  version = "2.4.1";
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = "azure-storage-fuse";
+     rev = "blobfuse2-${version}";
+-    sha256 = "sha256-KzpD+6g1WwviydYE0v5pSH35zC41MrPlk5MitwAIgnE=";
++    sha256 = "sha256-QCrBsEh8o4GblCWNcJssm9c6uSQYVs+qrdzfmI9l278=";
+   };
+ in
+ buildGoModule {
+   pname = "blobfuse";
+   inherit version src;
  
--  passthru.tests.version = testers.testVersion { package = blobfuse; };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion { package = blobfuse; };
-+  };
+-  vendorHash = "sha256-+Z+mkTs/8qCtYcWZIMzsW9MQsC08KDJUHNbxyc6Ro5Y=";
++  vendorHash = "sha256-ZzpstCTABL9x5NM5tTiWZqOfI+BSKGZfb+ahbFUmcdo=";
  
-   meta = with lib; {
-     description = "Mount an Azure Blob storage as filesystem through FUSE";
+   buildInputs = [ fuse3 ];
+ 

@@ -1,47 +1,314 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.{miriway,morph-browser}: Migrate to runTest
-Date: Sat, 22 Mar 2025 14:51:20 +0000
-Message-ID: <392112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.miriway: Migrate to runTest
+Date: Sat, 22 Mar 2025 14:51:21 +0000
+Message-ID: <392112.patch.de76a1e8524a@nixpkgs.nixlore.dev>
+In-Reply-To: <392112@nixpkgs.nixlore.dev>
+References: <392112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392112/commits/de76a1e8524a2ace49db66776fdfae16bcf80108
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For #386873
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/miriway.nix   | 260 +++++++++++++++++++-------------------
+ 2 files changed, 130 insertions(+), 132 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392112
-base-commit: 39fec49349b9f05de69ee5604ce42528e5dd95ad
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2884fdc09d32..e2864ac0457c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -706,7 +706,7 @@ in {
+   miniflux = handleTest ./miniflux.nix {};
+   minio = handleTest ./minio.nix {};
+   miracle-wm = runTest ./miracle-wm.nix;
+-  miriway = handleTest ./miriway.nix {};
++  miriway = runTest ./miriway.nix;
+   misc = handleTest ./misc.nix {};
+   misskey = handleTest ./misskey.nix {};
+   mjolnir = handleTest ./matrix/mjolnir.nix {};
+diff --git a/nixos/tests/miriway.nix b/nixos/tests/miriway.nix
+index 012def1c4510..0835fa5dc89b 100644
+--- a/nixos/tests/miriway.nix
++++ b/nixos/tests/miriway.nix
+@@ -1,148 +1,146 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-  {
+-    name = "miriway";
+-
+-    meta = {
+-      maintainers = with lib.maintainers; [ OPNA2608 ];
+-    };
+-
+-    nodes.machine =
+-      { config, ... }:
+-      {
+-        imports = [
+-          ./common/auto.nix
+-          ./common/user-account.nix
+-        ];
+-
+-        # Seems to very rarely get interrupted by oom-killer
+-        virtualisation.memorySize = 2047;
++{ pkgs, lib, ... }:
++{
++  name = "miriway";
++
++  meta = {
++    maintainers = with lib.maintainers; [ OPNA2608 ];
++  };
++
++  nodes.machine =
++    { config, ... }:
++    {
++      imports = [
++        ./common/auto.nix
++        ./common/user-account.nix
++      ];
++
++      # Seems to very rarely get interrupted by oom-killer
++      virtualisation.memorySize = 2047;
++
++      test-support.displayManager.auto = {
++        enable = true;
++        user = "alice";
++      };
+ 
+-        test-support.displayManager.auto = {
+-          enable = true;
+-          user = "alice";
+-        };
++      programs.ydotool.enable = true;
+ 
+-        programs.ydotool.enable = true;
++      services.xserver.enable = true;
++      services.displayManager.defaultSession = lib.mkForce "miriway";
+ 
+-        services.xserver.enable = true;
+-        services.displayManager.defaultSession = lib.mkForce "miriway";
++      programs.miriway = {
++        enable = true;
++        config = ''
++          add-wayland-extensions=all
++          enable-x11=
+ 
+-        programs.miriway = {
+-          enable = true;
+-          config = ''
+-            add-wayland-extensions=all
+-            enable-x11=
++          ctrl-alt=t:foot --maximized
++          ctrl-alt=a:env WINIT_UNIX_BACKEND=x11 WAYLAND_DISPLAY= alacritty --option window.startup_mode=\"maximized\"
+ 
+-            ctrl-alt=t:foot --maximized
+-            ctrl-alt=a:env WINIT_UNIX_BACKEND=x11 WAYLAND_DISPLAY= alacritty --option window.startup_mode=\"maximized\"
++          shell-component=dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY
+ 
+-            shell-component=dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY
++          shell-component=foot --maximized
++        '';
++      };
+ 
+-            shell-component=foot --maximized
+-          '';
++      environment = {
++        shellAliases = {
++          test-wayland = "wayland-info | tee /tmp/test-wayland.out && touch /tmp/test-wayland-exit-ok";
++          test-x11 = "glinfo | tee /tmp/test-x11.out && touch /tmp/test-x11-exit-ok";
+         };
+ 
+-        environment = {
+-          shellAliases = {
+-            test-wayland = "wayland-info | tee /tmp/test-wayland.out && touch /tmp/test-wayland-exit-ok";
+-            test-x11 = "glinfo | tee /tmp/test-x11.out && touch /tmp/test-x11-exit-ok";
+-          };
++        systemPackages = with pkgs; [
++          mesa-demos
++          wayland-utils
++          foot
++          alacritty
++        ];
+ 
+-          systemPackages = with pkgs; [
+-            mesa-demos
+-            wayland-utils
+-            foot
+-            alacritty
+-          ];
+-
+-          # To help with OCR
+-          etc."xdg/foot/foot.ini".source = (pkgs.formats.ini { }).generate "foot.ini" {
+-            main = {
+-              font = "inconsolata:size=16";
+-            };
+-            colors = rec {
+-              foreground = "000000";
+-              background = "ffffff";
+-              regular2 = foreground;
+-            };
++        # To help with OCR
++        etc."xdg/foot/foot.ini".source = (pkgs.formats.ini { }).generate "foot.ini" {
++          main = {
++            font = "inconsolata:size=16";
+           };
+-          etc."xdg/alacritty/alacritty.toml".source = (pkgs.formats.toml { }).generate "alacritty.toml" {
+-            font = rec {
+-              normal.family = "Inconsolata";
+-              bold.family = normal.family;
+-              italic.family = normal.family;
+-              bold_italic.family = normal.family;
+-              size = 16;
++          colors = rec {
++            foreground = "000000";
++            background = "ffffff";
++            regular2 = foreground;
++          };
++        };
++        etc."xdg/alacritty/alacritty.toml".source = (pkgs.formats.toml { }).generate "alacritty.toml" {
++          font = rec {
++            normal.family = "Inconsolata";
++            bold.family = normal.family;
++            italic.family = normal.family;
++            bold_italic.family = normal.family;
++            size = 16;
++          };
++          colors = rec {
++            primary = {
++              foreground = "0x000000";
++              background = "0xffffff";
+             };
+-            colors = rec {
+-              primary = {
+-                foreground = "0x000000";
+-                background = "0xffffff";
+-              };
+-              normal = {
+-                green = primary.foreground;
+-              };
++            normal = {
++              green = primary.foreground;
+             };
+           };
+         };
+-
+-        fonts.packages = [ pkgs.inconsolata ];
+       };
+ 
+-    enableOCR = true;
+-
+-    testScript =
+-      { nodes, ... }:
+-      ''
+-        start_all()
+-        machine.wait_for_unit("multi-user.target")
+-
+-        # Wait for Miriway to complete startup
+-        machine.wait_for_file("/run/user/1000/wayland-0")
+-        machine.succeed("pgrep miriway-shell")
+-        machine.screenshot("miriway_launched")
+-
+-        # Test Wayland
+-        # We let Miriway start the first terminal, as we might get stuck if it's not ready to process the first keybind
+-        # machine.send_key("ctrl-alt-t")
+-        machine.wait_for_text(r"(alice|machine)")
+-        machine.send_chars("test-wayland\n")
+-        machine.wait_for_file("/tmp/test-wayland-exit-ok")
+-        machine.copy_from_vm("/tmp/test-wayland.out")
+-        machine.screenshot("foot_wayland_info")
+-
+-        # please actually register that we want to close the window
+-        machine.succeed("ydotool mousemove -- 10 10")
+-        machine.sleep(3)
+-
+-        machine.send_chars("exit\n")
+-
+-        # please actually register that we want to close the window
+-        machine.succeed("ydotool mousemove -- 10 10")
+-        machine.sleep(3)
+-
+-        machine.wait_until_fails("pgrep foot")
+-
+-        # Test XWayland
+-        machine.send_key("ctrl-alt-a")
+-        machine.wait_for_text(r"(alice|machine)")
+-        machine.send_chars("test-x11\n")
+-        machine.wait_for_file("/tmp/test-x11-exit-ok")
+-        machine.copy_from_vm("/tmp/test-x11.out")
+-        machine.screenshot("alacritty_glinfo")
+-
+-        # please actually register that we want to close the window
+-        machine.succeed("ydotool mousemove -- 10 10")
+-        machine.sleep(3)
+-
+-        machine.send_chars("exit\n")
+-
+-        # please actually register that we want to close the window
+-        machine.succeed("ydotool mousemove -- 10 10")
+-        machine.sleep(3)
+-
+-        machine.wait_until_fails("pgrep alacritty")
+-      '';
+-  }
+-)
++      fonts.packages = [ pkgs.inconsolata ];
++    };
++
++  enableOCR = true;
++
++  testScript =
++    { nodes, ... }:
++    ''
++      start_all()
++      machine.wait_for_unit("multi-user.target")
++
++      # Wait for Miriway to complete startup
++      machine.wait_for_file("/run/user/1000/wayland-0")
++      machine.succeed("pgrep miriway-shell")
++      machine.screenshot("miriway_launched")
++
++      # Test Wayland
++      # We let Miriway start the first terminal, as we might get stuck if it's not ready to process the first keybind
++      # machine.send_key("ctrl-alt-t")
++      machine.wait_for_text(r"(alice|machine)")
++      machine.send_chars("test-wayland\n")
++      machine.wait_for_file("/tmp/test-wayland-exit-ok")
++      machine.copy_from_vm("/tmp/test-wayland.out")
++      machine.screenshot("foot_wayland_info")
++
++      # please actually register that we want to close the window
++      machine.succeed("ydotool mousemove -- 10 10")
++      machine.sleep(3)
++
++      machine.send_chars("exit\n")
++
++      # please actually register that we want to close the window
++      machine.succeed("ydotool mousemove -- 10 10")
++      machine.sleep(3)
++
++      machine.wait_until_fails("pgrep foot")
++
++      # Test XWayland
++      machine.send_key("ctrl-alt-a")
++      machine.wait_for_text(r"(alice|machine)")
++      machine.send_chars("test-x11\n")
++      machine.wait_for_file("/tmp/test-x11-exit-ok")
++      machine.copy_from_vm("/tmp/test-x11.out")
++      machine.screenshot("alacritty_glinfo")
++
++      # please actually register that we want to close the window
++      machine.succeed("ydotool mousemove -- 10 10")
++      machine.sleep(3)
++
++      machine.send_chars("exit\n")
++
++      # please actually register that we want to close the window
++      machine.succeed("ydotool mousemove -- 10 10")
++      machine.sleep(3)
++
++      machine.wait_until_fails("pgrep alacritty")
++    '';
++}

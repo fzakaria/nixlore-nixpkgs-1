@@ -1,43 +1,40 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veilid: 0.4.3 -> 0.4.4
-Date: Sat, 22 Mar 2025 04:06:02 +0000
-Message-ID: <392006.patch.09aac85fe355@nixpkgs.nixlore.dev>
-In-Reply-To: <392006@nixpkgs.nixlore.dev>
-References: <392006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: 0.6.2 -> 0.6.3
+Date: Sat, 22 Mar 2025 04:10:21 +0000
+Message-ID: <392005.c2744969750@nixpkgs.nixlore.dev>
+In-Reply-To: <392005@nixpkgs.nixlore.dev>
+References: <392005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392006/commits/09aac85fe355774f37844cbc3712f4682bbc9de3
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392005#issuecomment-2744969750
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/veilid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/networking/veilid/default.nix b/pkgs/tools/networking/veilid/default.nix
-index fe30b37bf278..d6c66cc514cd 100644
---- a/pkgs/tools/networking/veilid/default.nix
-+++ b/pkgs/tools/networking/veilid/default.nix
-@@ -15,17 +15,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "veilid";
--  version = "0.4.3";
-+  version = "0.4.4";
- 
-   src = fetchFromGitLab {
-     owner = "veilid";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-D6mfYiUj9W+2l/is/KkzwIQ1Erbapf5dl4uWGKd42r4=";
-+    hash = "sha256-p9bQ90zUXVeVPUDuns+gmZb9SJHpAVrJOHe+RvEru7w=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-jjcx78iSIwMxbkJP5K0Xh9aIL1sDsX8cvjc5br8JjLM=";
-+  cargoHash = "sha256-xbtlZ7PP+RHPlW4a9UCmaCOcsQkDyPim3yPObbXVqns=";
- 
-   nativeBuildInputs = [
-     capnproto
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392005`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs

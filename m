@@ -1,17 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "djgoku" <djgoku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubectl-kcl: init at 0.9.0
-Date: Sat, 22 Mar 2025 23:07:50 +0000
-Message-ID: <391282.r2708393012@nixpkgs.nixlore.dev>
-In-Reply-To: <391282@nixpkgs.nixlore.dev>
-References: <391282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "emacs: set `FD_SETSIZE` and `DARWIN_UNLIMITED_SELECT` on darwin"
+Date: Sat, 22 Mar 2025 23:19:23 +0000
+Message-ID: <391475.c2745910978@nixpkgs.nixlore.dev>
+In-Reply-To: <391475@nixpkgs.nixlore.dev>
+References: <391475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391282#pullrequestreview-2708393012
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391475#issuecomment-2745910978
+X-GitHub-Login: djgoku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
+> Let's merge this revert because
+> 
+> - #391407 turns out to be controversial (even though no issue caused by it has shown)
+> 
+> - applying #391407 in a user config is easier than reverting it.
 
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.
+I ended up with the below flake to implement what I need. Also the max amount of process I could create with this was less than 5k (for reference).
+
+@jian-lin thanks again for all the help and sorry I caused you some extra work.
+
+flake.nix
+```
+
+{
+  inputs = {
+    flake-utils.url = "github:numtide/flake-utils";
+    emacs-overlay.url = "github:nix-community/emacs-overlay";
+    nixpkgs.follows = "emacs-overlay/nixpkgs";
+  };
+
+  outputs = { self, flake-utils, emacs-overlay, nixpkgs }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let
+        pkgs = import nixpkgs {
+          inherit system;
+          overlays = [ emacs-overlay.overlay ];
+        };
+      in rec {
+        packages.default = (pkgs.emacs-git-pgtk.override { }).overrideAttrs (old: rec {
+          NIX_CFLAGS_COMPILE = (old.env.NIX_CFLAGS_COMPILE or "")
+            + pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isDarwin
+            " -DFD_SETSIZE=10000 -DDARWIN_UNLIMITED_SELECT";
+        });
+      }
+    );
+}
+```

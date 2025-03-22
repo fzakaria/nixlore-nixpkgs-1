@@ -1,17 +1,27 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc: fix dependencies
-Date: Sat, 22 Mar 2025 15:45:10 +0000
-Message-ID: <392101.c2745326862@nixpkgs.nixlore.dev>
-In-Reply-To: <392101@nixpkgs.nixlore.dev>
-References: <392101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 6.2.2 -> 6.3.0
+Date: Sat, 22 Mar 2025 15:46:37 +0000
+Message-ID: <392124.c2745327413@nixpkgs.nixlore.dev>
+In-Reply-To: <392124@nixpkgs.nixlore.dev>
+References: <392124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392101#issuecomment-2745326862
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392124#issuecomment-2745327413
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As to changes: I see you added libmpeg2. Is this intended, and is this a good idea? libmpeg2 is unmaintained upstream for over a decade at this point, adding it as new dependency feels wrong.
+## `nixpkgs-review` result
 
-It was already present under its non-alias alias `mpeg2dec`, I just decided to move to the canonical name. If we remove it it seems people will no longer be able to play MPEG-2 files; however I have no idea how common they are.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392124 --package forgejo-runner.passthru.tests --package forgejo-runner`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- forgejo-runner
+- forgejo-runner.passthru.tests.sqlite3

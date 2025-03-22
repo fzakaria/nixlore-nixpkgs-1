@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chevron: 0.13.1 -> 0.14.0-unstable-2021-03-21
-Date: Sat, 22 Mar 2025 19:28:22 +0000
-Message-ID: <391879.merged.1742671702@nixpkgs.nixlore.dev>
-In-Reply-To: <391879@nixpkgs.nixlore.dev>
-References: <391879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: add libtorrent dependency
+Date: Sat, 22 Mar 2025 19:54:58 +0000
+Message-ID: <391999.c2745491087@nixpkgs.nixlore.dev>
+In-Reply-To: <391999@nixpkgs.nixlore.dev>
+References: <391999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391879
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391999#issuecomment-2745491087
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cec6992f27a0cb6e0f52c2e973be2cab171a099c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391999`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- flexget
+- flexget.dist

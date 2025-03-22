@@ -1,16 +1,15 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashell: 0.4.0 -> 0.4.1
-Date: Sat, 22 Mar 2025 14:57:01 +0000
-Message-ID: <392108.c2745308777@nixpkgs.nixlore.dev>
-In-Reply-To: <392108@nixpkgs.nixlore.dev>
-References: <392108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] microsoft-edge: fix aad sync
+Date: Sat, 22 Mar 2025 14:59:02 +0000
+Message-ID: <392113.merged.1742655542@nixpkgs.nixlore.dev>
+In-Reply-To: <392113@nixpkgs.nixlore.dev>
+References: <392113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392108#issuecomment-2745308777
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392113
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the `udev` and `vulkan-loader` dependencies to match the upstream flake package.
-Build should succeed now.
+Merged into release-24.11 as dbb787fda0438b1fe0abbeec021e7fb2d26bdb3f.

@@ -1,28 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.1.2 -> 4.2.0
-Date: Sat, 22 Mar 2025 16:53:32 +0000
-Message-ID: <390523.c2745359172@nixpkgs.nixlore.dev>
-In-Reply-To: <390523@nixpkgs.nixlore.dev>
-References: <390523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: 24.8.0.98 -> 24.11.0.85
+Date: Sat, 22 Mar 2025 17:19:00 +0000
+Message-ID: <390538.merged.1742663940@nixpkgs.nixlore.dev>
+In-Reply-To: <390538@nixpkgs.nixlore.dev>
+References: <390538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390523#issuecomment-2745359172
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390538
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 390523`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14010440386
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rocketchat-desktop
+Merged into master as 47481c358e0e20ea10dd398571cb3d8e9ed23f18.

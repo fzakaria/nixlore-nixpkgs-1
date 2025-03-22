@@ -1,42 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pyheos: 1.0.3 -> 1.0.4
-Date: Sat, 22 Mar 2025 16:38:40 +0000
-Message-ID: <392147.patch.80cac3db5937@nixpkgs.nixlore.dev>
-In-Reply-To: <392147@nixpkgs.nixlore.dev>
-References: <392147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yabai: 7.1.11 -> 7.1.12
+Date: Sat, 22 Mar 2025 16:40:15 +0000
+Message-ID: <392120.c2745348582@nixpkgs.nixlore.dev>
+In-Reply-To: <392120@nixpkgs.nixlore.dev>
+References: <392120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392147/commits/80cac3db5937ec8e54f2e0980efe1a861113e2ef
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392120#issuecomment-2745348582
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/andrewsayre/pyheos/compare/refs/tags/1.0.3...1.0.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/andrewsayre/pyheos/releases/tag/1.0.4
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 392120`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14010429122
+
 ---
- pkgs/development/python-modules/pyheos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-darwin`
 
-diff --git a/pkgs/development/python-modules/pyheos/default.nix b/pkgs/development/python-modules/pyheos/default.nix
-index 1989faadbb51..b1511a9ced1c 100644
---- a/pkgs/development/python-modules/pyheos/default.nix
-+++ b/pkgs/development/python-modules/pyheos/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyheos";
--  version = "1.0.3";
-+  version = "1.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "andrewsayre";
-     repo = "pyheos";
-     tag = version;
--    hash = "sha256-1Jv1889RSjuediG5RGRcNdr1OmlOhpzqodgjnNmE2RY=";
-+    hash = "sha256-sVh0mxhC0v1xtov4UNPMXGgYgMMTLZJaai11AOCMdiU=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- yabai
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yabai

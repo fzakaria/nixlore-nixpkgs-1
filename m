@@ -1,179 +1,283 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/test-driver: add a `dump()` function
-Date: Sat, 22 Mar 2025 15:09:10 +0000
-Message-ID: <392117.patch.22ec464bc501@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/test-driver: use breakpointHook to debug tests with pdb & ssh
+Date: Sat, 22 Mar 2025 15:09:11 +0000
+Message-ID: <392117.patch.ed15e1142cc1@nixpkgs.nixlore.dev>
 In-Reply-To: <392117@nixpkgs.nixlore.dev>
 References: <392117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392117/commits/22ec464bc501f53b0e0db78959d57627635c891c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392117/commits/ed15e1142cc154f4f8caef3d3ae6cac629b2cc2d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This function prefixes each line of the string given to it and prints it
-into the log. This is useful to make it clear where the output is
-actually coming from which may is expected to be useful in long VM-tests
-with `print()` statements in between.
+This uses the `attach.sh` from our `breakpointHook` to allow getting
+into the sandbox of the VM test. In there, it's now possible to do two
+things:
 
-I decided to not replace `print()` here since `print` has a `file=`
-argument that allows it to write anywhere, so it's not necessarily a
-replacement.
+* debugging the test script interactively with pdb[1] via
 
-Essentially,
+    telnet 127.0.0.1 4444
 
-    dump(machine.succeed("ip a"))
+* use the AF_VSOCK part to SSH into a VM.
 
-results in output like
-
-    machine: must succeed: ip a
-    machine: (finished: must succeed: ip a, in 0.01 seconds)
-    (test-script) 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
-    (test-script) [...]
-    (test-script) 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
-    (test-script) [...]
-    machine: ...
+[1] https://docs.python.org/3/library/pdb.html
 ---
- .../writing-nixos-tests.section.md            | 28 +++++++++++++++++++
- .../lib/test-driver/src/test_driver/driver.py |  6 ++--
- .../lib/test-driver/src/test_driver/logger.py | 24 +++++++++++++++-
- nixos/lib/test-script-prepend.py              |  1 +
- 4 files changed, 55 insertions(+), 4 deletions(-)
+ .../writing-nixos-tests.section.md            | 50 +++++++++++++++++++
+ nixos/doc/manual/redirects.json               |  6 +++
+ nixos/lib/test-driver/default.nix             |  8 +++
+ .../lib/test-driver/src/test_driver/driver.py | 43 ++++++++++++++++
+ nixos/lib/test-script-prepend.py              |  3 +-
+ nixos/lib/testing/run.nix                     |  9 ++++
+ 6 files changed, 118 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index 5b08975e5ea4..e516f1bd3db8 100644
+index e516f1bd3db8..421394c9766c 100644
 --- a/nixos/doc/manual/development/writing-nixos-tests.section.md
 +++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -205,6 +205,34 @@ way:
- }
+@@ -312,3 +312,53 @@ id-prefix: test-opt-
+ list-id: test-options-list
+ source: @NIXOS_TEST_OPTIONS_JSON@
  ```
- 
-+To print out values from the test script itself, e.g. for debugging or more detailed logs,
-+it's recommended to use `dump(…)` instead of `print()` since this prefixes each line of the
-+output to make it easier to spot between the other log output.
 +
-+For instance,
++## Accessing VMs in the sandbox with SSH {#sec-test-sandbox-breakpoint}
++
++As explained in [](#sec-nixos-test-ssh-access), it's possible to configure an
++SSH backdoor based on AF_VSOCK. This can be used to SSH into a VM of a running build
++in a sandbox.
++
++This can be either done when something in the test fails, e.g.
 +
 +```nix
 +{
 +  nodes.machine = {};
++  sshBackdoor.enable = true;
++
 +  testScript = ''
 +    start_all()
-+    machine.wait_for_unit("multi-user.target")
-+    dump(machine.succeed("uname -a"))
++    debug.enable_failure_hook()
++    machine.succeed("false")
 +  '';
-+};
++}
 +```
 +
-+will result in an output like this:
++For the AF_VSOCK feature to work, `/dev/vhost-vsock` is needed in the sandbox which
++can be done with e.g.
 +
 +```
-+machine: must succeed: uname -a
-+machine: (finished: must succeed: uname -a, in 0.02 seconds)
-+(test-script) Linux machine 6.12.19 #1-NixOS SMP PREEMPT_DYNAMIC Thu Mar 13 12:02:20 UTC 2025 x86_64 GNU/Linux
-+(finished: run the VM test script, in 14.40 seconds)
-+test script finished in 14.49s
-+cleanup
++nix-build -A nixosTests.foo --option sandbox-paths /dev/vhost-vsock
 +```
 +
- ## Failing tests early {#ssec-failing-tests-early}
++This will halt the test execution on a test-failure and print instructions
++on how to enter the sandbox shell of the VM test. Inside, one can log into
++e.g. `machine` with
++
++```
++ssh -F ./ssh_config vsock/3
++```
++
++As explained in [](#sec-nixos-test-ssh-access), the numbers for vsock start at `3`
++instead of `1`. So the first VM in the network (sorted alphabetically) can be
++accessed with `vsock/3`.
++
++Alternatively, it's possible to explicitly set a breakpoint with
++`debug.breakpoint()`. This also has the benefit, that one can step through
++`testScript` with `pdb` like this:
++
++```
++$ sudo /nix/store/eeeee-attach <id>
++bash# telnet 127.0.0.1 4444
++pdb$ …
++```
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 0abbf8970eba..a76e9783ad07 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1946,6 +1946,12 @@
+   "sec-test-the-test-framework": [
+     "index.html#sec-test-the-test-framework"
+   ],
++  "sec-nixos-test-ssh-access": [
++    "index.html#sec-nixos-test-ssh-access"
++  ],
++  "sec-test-sandbox-breakpoint": [
++    "index.html#sec-test-sandbox-breakpoint"
++  ],
+   "ch-testing-installer": [
+     "index.html#ch-testing-installer"
+   ],
+diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+index 91db5d8be3c2..cf20c2c9cde0 100644
+--- a/nixos/lib/test-driver/default.nix
++++ b/nixos/lib/test-driver/default.nix
+@@ -13,6 +13,8 @@
+   vde2,
+   extraPythonPackages ? (_: [ ]),
+   nixosTests,
++  breakpointHook,
++  openssh,
+ }:
+ python3Packages.buildPythonApplication {
+   pname = "nixos-test-driver";
+@@ -25,6 +27,11 @@ python3Packages.buildPythonApplication {
+     setuptools
+   ];
  
- To fail tests early when certain invariants are no longer met (instead of waiting for the build to time out), the decorator `polling_condition` is provided. For example, if we are testing a program `foo` that should not quit after being started, we might write the following:
++  postPatch = ''
++    substituteInPlace test_driver/driver.py \
++      --replace-fail "@attach@" "${breakpointHook.attach}"
++  '';
++
+   dependencies =
+     with python3Packages;
+     [
+@@ -32,6 +39,7 @@ python3Packages.buildPythonApplication {
+       junit-xml
+       ptpython
+       ipython
++      remote-pdb
+     ]
+     ++ extraPythonPackages python3Packages;
+ 
 diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index bf3dda06a617..f80ca0c48a8a 100644
+index f80ca0c48a8a..7cd8a05899bc 100644
 --- a/nixos/lib/test-driver/src/test_driver/driver.py
 +++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -159,6 +159,7 @@ class Driver:
+@@ -1,6 +1,9 @@
+ import os
++import random
+ import re
++import shutil
+ import signal
++import subprocess
+ import sys
+ import tempfile
+ import threading
+@@ -12,6 +15,7 @@ from typing import Any
+ from unittest import TestCase
+ 
+ from colorama import Style
++from remote_pdb import RemotePdb  # type:ignore
+ 
+ from test_driver.errors import MachineError, RequestedAssertionFailed
+ from test_driver.logger import AbstractLogger
+@@ -56,6 +60,34 @@ def pythonize_name(name: str) -> str:
+     return re.sub(r"^[^A-z_]|[^A-z0-9_]", "_", name)
+ 
+ 
++class Debug:
++    def __init__(self, logger: AbstractLogger) -> None:
++        self.breakpoint_on_failure = False
++        self.logger = logger
++
++    def enable_failure_hook(self) -> None:
++        self.breakpoint_on_failure = True
++
++    def breakpoint(self, host: str = "127.0.0.1", port: int = 4444) -> None:
++        rand_id = str(random.randrange(999999, 9999999))
++        self.logger.log_test_error(
++            f"Breakpoint reached, run 'sudo @attach@ {rand_id}'"
++        )
++        os.environ["bashInteractive"] = shutil.which("bash")  # type:ignore
++        if not os.fork():
++            subprocess.run(["sleep", rand_id])
++        else:
++            RemotePdb(host=host, port=port).set_trace(sys._getframe().f_back)
++
++    def break_on_failure(self) -> None:
++        rand_id = str(random.randrange(999999, 9999999))
++        self.logger.log_test_error(
++            f"Breakpoint reached, run 'sudo @attach@ {rand_id}'"
++        )
++        os.environ["bashInteractive"] = shutil.which("bash")  # type:ignore
++        subprocess.run(["sleep", rand_id])
++
++
+ class Driver:
+     """A handle to the driver that sets up the environment
+     and runs the tests"""
+@@ -67,6 +99,7 @@ class Driver:
+     global_timeout: int
+     race_timer: threading.Timer
+     logger: AbstractLogger
++    debug: Debug
+ 
+     def __init__(
+         self,
+@@ -84,6 +117,8 @@ class Driver:
+         self.race_timer = threading.Timer(global_timeout, self.terminate_test)
+         self.logger = logger
+ 
++        self.debug = Debug(self.logger)
++
+         tmp_dir = get_tmp_dir()
+ 
+         with self.logger.nested("start all VLans"):
+@@ -158,6 +193,7 @@ class Driver:
+             serial_stdout_on=self.serial_stdout_on,
              polling_condition=self.polling_condition,
              Machine=Machine,  # for typing
++            debug=self.debug,
              t=AssertionTester(),
-+            dump=self.logger.dump,
+             dump=self.logger.dump,
          )
-         machine_symbols = {pythonize_name(m.name): m for m in self.machines}
-         # If there's exactly one machine, make it available under the name
-@@ -219,10 +220,9 @@ class Driver:
-                     if lineno := frame.lineno:
-                         self.logger.log_test_error(f"    {code[lineno - 1].strip()}")
- 
--                self.logger.log_test_error("")  # blank line for readability
-+                self.logger.log_test_error("\n")  # blank line for readability
+@@ -224,7 +260,14 @@ class Driver:
                  exc_prefix = exc_type.__name__ if exc_type is not None else "Error"
--                for line in f"{exc_prefix}: {exc}".splitlines():
--                    self.logger.log_test_error(line)
-+                self.logger.log_test_error(f"{exc_prefix}: {exc}")
+                 self.logger.log_test_error(f"{exc_prefix}: {exc}")
  
++                if self.debug.breakpoint_on_failure:
++                    self.debug.break_on_failure()
++
                  sys.exit(1)
++            except Exception:
++                if self.debug.breakpoint_on_failure:
++                    self.debug.break_on_failure()
++                raise
  
-diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
-index a218d234fe3f..ab4ca47995ea 100644
---- a/nixos/lib/test-driver/src/test_driver/logger.py
-+++ b/nixos/lib/test-driver/src/test_driver/logger.py
-@@ -48,6 +48,10 @@ class AbstractLogger(ABC):
-     def log_test_error(self, *args, **kwargs) -> None:  # type:ignore
-         pass
- 
-+    @abstractmethod
-+    def dump(self, *args, **kwargs) -> None:  # type:ignore
-+        pass
-+
-     @abstractmethod
-     def log_serial(self, message: str, machine: str) -> None:
-         pass
-@@ -104,6 +108,9 @@ class JunitXMLLogger(AbstractLogger):
-     def log_test_error(self, *args, **kwargs) -> None:  # type: ignore
-         self.error(*args, **kwargs)
- 
-+    def dump(self, *args, **kwargs) -> None:  # type:ignore
-+        self.info(*args, **kwargs)
-+
-     def log_serial(self, message: str, machine: str) -> None:
-         if not self._print_serial_logs:
-             return
-@@ -172,6 +179,10 @@ class CompositeLogger(AbstractLogger):
-             logger.error(*args, **kwargs)
-         sys.exit(1)
- 
-+    def dump(self, *args, **kwargs) -> None:  # type:ignore
-+        for logger in self.logger_list:
-+            logger.dump(*args, **kwargs)
-+
-     def print_serial_logs(self, enable: bool) -> None:
-         for logger in self.logger_list:
-             logger.print_serial_logs(enable)
-@@ -236,7 +247,15 @@ class TerminalLogger(AbstractLogger):
-     def log_test_error(self, *args, **kwargs) -> None:  # type: ignore
-         prefix = Fore.RED + "!!! " + Style.RESET_ALL
-         # NOTE: using `warning` instead of `error` to ensure it does not exit after printing the first log
--        self.warning(f"{prefix}{args[0]}", *args[1:], **kwargs)
-+        self.__line_by_line_log(prefix, "warning", *args, **kwargs)
-+
-+    def dump(self, *args, **kwargs) -> None:  # type:ignore
-+        prefix = Fore.BLUE + Style.DIM + "(test-script) " + Style.RESET_ALL
-+        self.__line_by_line_log(prefix, "info", *args, **kwargs)
-+
-+    def __line_by_line_log(self, prefix: str, level: str, *args, **kwargs) -> None:  # type:ignore
-+        for line in args[0].splitlines():
-+            getattr(self, level)(f"{prefix}{line}", *args[1:], **kwargs)
- 
- 
- class XMLLogger(AbstractLogger):
-@@ -287,6 +306,9 @@ class XMLLogger(AbstractLogger):
-     def print_serial_logs(self, enable: bool) -> None:
-         self._print_serial_logs = enable
- 
-+    def dump(self, *args, **kwargs) -> None:  # type:ignore
-+        self.log(*args, **kwargs)
-+
-     def log_serial(self, message: str, machine: str) -> None:
-         if not self._print_serial_logs:
-             return
+     def run_tests(self) -> None:
+         """Run the test script (for non-interactive test runs)"""
 diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
-index 31dad14ef8dd..fbf0a5b0cb6e 100644
+index fbf0a5b0cb6e..004a3dc1a434 100644
 --- a/nixos/lib/test-script-prepend.py
 +++ b/nixos/lib/test-script-prepend.py
-@@ -53,3 +53,4 @@ serial_stdout_off: Callable[[], None]
- serial_stdout_on: Callable[[], None]
+@@ -1,7 +1,7 @@
+ # This file contains type hints that can be prepended to Nix test scripts so they can be type
+ # checked.
+ 
+-from test_driver.driver import Driver
++from test_driver.driver import Driver, Debug
+ from test_driver.vlan import VLan
+ from test_driver.machine import Machine
+ from test_driver.logger import AbstractLogger
+@@ -54,3 +54,4 @@ serial_stdout_on: Callable[[], None]
  polling_condition: PollingConditionProtocol
  t: TestCase
-+dump: Callable[[str], None]
+ dump: Callable[[str], None]
++debug: Debug
+diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+index 4ea0b1e9a034..20e0e553726f 100644
+--- a/nixos/lib/testing/run.nix
++++ b/nixos/lib/testing/run.nix
+@@ -51,12 +51,21 @@ in
+         ++ lib.optionals hostPkgs.stdenv.hostPlatform.isLinux [ "kvm" ]
+         ++ lib.optionals hostPkgs.stdenv.hostPlatform.isDarwin [ "apple-virt" ];
+ 
++      nativeBuildInputs = [
++        hostPkgs.openssh
++        hostPkgs.inetutils
++      ];
++
+       buildCommand = ''
+         mkdir -p $out
+ 
+         # effectively mute the XMLLogger
+         export LOGFILE=/dev/null
+ 
++        ln -sf \
++          ${hostPkgs.systemd}/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf \
++          ssh_config
++
+         ${config.driver}/bin/nixos-test-driver -o $out
+       '';
+ 

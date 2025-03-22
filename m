@@ -1,27 +1,15 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: expose tag/release changelogs in meta
-Date: Fri, 21 Mar 2025 10:32:30 +0000
-Message-ID: <383154.rc2007297797@nixpkgs.nixlore.dev>
-In-Reply-To: <383154.rc1962568645@nixpkgs.nixlore.dev>
-References: <383154@nixpkgs.nixlore.dev> <383154.rc1962568645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfsprogs: 6.12.0 -> 6.13.0
+Date: Sat, 22 Mar 2025 09:56:46 +0000
+Message-ID: <383151.c2745187438@nixpkgs.nixlore.dev>
+In-Reply-To: <383151@nixpkgs.nixlore.dev>
+References: <383151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383154#discussion_r2007297797
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383151#issuecomment-2745187438
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-> @@ -1,97 +1,165 @@
-> [...]
-> +      }
-> +      // lib.optionalAttrs (position != null) {
-> +        # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
-> +        position = "${position.file}:${toString position.line}";
-> +      }
-> +      // lib.optionalAttrs (tag != null) {
-> +        # GitHub exposes tag/release descriptions suitable for referencing
-> +        changelog = meta.changelog or "${baseUrl}/releases/tag/${tag}/CHANGELOG.md";
-
-Fixed, thanks for the improvement and sorry for the delay.
+#392052

@@ -1,15 +1,29 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cramfsprogs: 1.1 -> 2.1-unstable-2025-01-27
-Date: Sat, 22 Mar 2025 20:44:20 +0000
-Message-ID: <392079.c2745646961@nixpkgs.nixlore.dev>
-In-Reply-To: <392079@nixpkgs.nixlore.dev>
-References: <392079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.motmetrics: unbreak, 1.4.0-unstable-20240130 -> 1.4.0-unstable-2025-01-14
+Date: Sat, 22 Mar 2025 20:45:04 +0000
+Message-ID: <392194.c2745649204@nixpkgs.nixlore.dev>
+In-Reply-To: <392194@nixpkgs.nixlore.dev>
+References: <392194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392079#issuecomment-2745646961
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392194#issuecomment-2745649204
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikstur I fixed the version string. Thanks for the pointer to [the correct version style](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392194`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.motmetrics
+- python312Packages.motmetrics.dist
+- python313Packages.motmetrics
+- python313Packages.motmetrics.dist

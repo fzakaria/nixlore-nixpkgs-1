@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.tensorflow: cleanup dependencies
-Date: Sat, 22 Mar 2025 14:30:13 +0000
-Message-ID: <391992.merged.1742653813@nixpkgs.nixlore.dev>
-In-Reply-To: <391992@nixpkgs.nixlore.dev>
-References: <391992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] gotosocial: 0.18.2 -> 0.18.3
+Date: Sat, 22 Mar 2025 14:35:07 +0000
+Message-ID: <392013.r2708057001@nixpkgs.nixlore.dev>
+In-Reply-To: <392013@nixpkgs.nixlore.dev>
+References: <392013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391992
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392013#pullrequestreview-2708057001
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39fec49349b9f05de69ee5604ce42528e5dd95ad.
+Approved.
+
+Reviewed-by: blakesmith <blakesmith@users.noreply.github.com>

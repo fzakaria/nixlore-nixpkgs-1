@@ -1,17 +1,37 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix kmscon module
-Date: Sat, 22 Mar 2025 11:51:28 +0000
-Message-ID: <391574.c2745234257@nixpkgs.nixlore.dev>
-In-Reply-To: <391574@nixpkgs.nixlore.dev>
-References: <391574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: init at 1.14.2
+Date: Sat, 22 Mar 2025 11:56:37 +0000
+Message-ID: <391924.r2708014057@nixpkgs.nixlore.dev>
+In-Reply-To: <391924@nixpkgs.nixlore.dev>
+References: <391924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#issuecomment-2745234257
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391924#pullrequestreview-2708014057
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I suspect the current rev we're in actually works as intended and we actually have to disable DRM specifically.
+Approved.
 
-There also is the option to patch kmscon to allow it to free the gpu on demand. However, we would also have to modify every single derivation that starts a graphical session or needs /dev/dri/cardX so it also tells kmscon to free the GPU, just so we use DRM for kmscon (and I don't know any benefits of using DRM over fbcon for kmscon)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391924`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- anubis
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- anubis
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

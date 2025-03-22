@@ -1,45 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tshark: 4.4.4 -> 4.4.5
-Date: Sat, 22 Mar 2025 19:51:03 +0000
-Message-ID: <387146.c2745478443@nixpkgs.nixlore.dev>
-In-Reply-To: <387146@nixpkgs.nixlore.dev>
-References: <387146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport 24.11] teleport_15: 15.4.26 -> 15.4.29; teleport_16: 16.4.14 -> 16.4.16; teleport_17: 17.2.1 -> 17.2.9
+Date: Sat, 22 Mar 2025 20:46:29 +0000
+Message-ID: <387339.c2745653872@nixpkgs.nixlore.dev>
+In-Reply-To: <387339@nixpkgs.nixlore.dev>
+References: <387339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387146#issuecomment-2745478443
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387339#issuecomment-2745653872
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387146`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- credslayer
-- credslayer.dist
-
-  :white_check_mark: 15 packages built:
-
-- hfinger
-- hfinger.dist
-- python312Packages.dissect-cobaltstrike
-- python312Packages.dissect-cobaltstrike.dist
-- python312Packages.pyshark
-- python312Packages.pyshark.dist
-- python313Packages.dissect-cobaltstrike
-- python313Packages.dissect-cobaltstrike.dist
-- python313Packages.pyshark
-- python313Packages.pyshark.dist
-- termshark
-- tshark (wireshark-cli)
-- tshark.dev (wireshark-cli.dev)
-- wireshark (wireshark-qt)
-- wireshark.dev (wireshark-qt.dev)
+Thank you for testing this more deeply! I will create a PR marking it broken on x86_64-darwin in `release-24.11`.
+I hope, this can be lifted again on subsequent updates.

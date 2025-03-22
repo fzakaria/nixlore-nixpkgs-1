@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pvlib: 0.11.2 -> 0.12.0
-Date: Sat, 22 Mar 2025 19:53:36 +0000
-Message-ID: <392188.patch.3f5fa7efb5a6@nixpkgs.nixlore.dev>
-In-Reply-To: <392188@nixpkgs.nixlore.dev>
-References: <392188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tail-tray: 0.2.16 -> 0.2.18
+Date: Sat, 22 Mar 2025 19:55:18 +0000
+Message-ID: <392186.c2745492161@nixpkgs.nixlore.dev>
+In-Reply-To: <392186@nixpkgs.nixlore.dev>
+References: <392186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392188/commits/3f5fa7efb5a658987a29a215a27d22cf28744817
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392186#issuecomment-2745492161
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pvlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pvlib/default.nix b/pkgs/development/python-modules/pvlib/default.nix
-index 6051b9011e87..a55fee4c9c27 100644
---- a/pkgs/development/python-modules/pvlib/default.nix
-+++ b/pkgs/development/python-modules/pvlib/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "pvlib";
--  version = "0.11.2";
-+  version = "0.12.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NxZF9OZsJ45s8rGySHxiwrrUef9iom7YRCFtD4Q89cw=";
-+    hash = "sha256-IivLe4jyKJROf36TFwgrcYIjK40KXRsUmc/1ACfR6WQ=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392186`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tail-tray

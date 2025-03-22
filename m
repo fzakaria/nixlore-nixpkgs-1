@@ -1,209 +1,49 @@
-From: "arthsmn" <arthsmn@proton.me>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] azahar: init at 2120.1
-Date: Sat, 22 Mar 2025 19:42:12 +0000
-Message-ID: <392184.patch.fd2881f93fac@nixpkgs.nixlore.dev>
-In-Reply-To: <392184@nixpkgs.nixlore.dev>
-References: <392184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msieve: unbreak on GCC 14
+Date: Sat, 22 Mar 2025 19:43:11 +0000
+Message-ID: <392185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392184/commits/fd2881f93fac48b9e9561a49081e900b585e2c6b
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392185
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azahar/package.nix | 184 +++++++++++++++++++++++++++++
- 1 file changed, 184 insertions(+)
- create mode 100644 pkgs/by-name/az/azahar/package.nix
+Patch `gzFile *fp` to `gzFile fp` in order to fix pointer compatibility enforced since GCC 14.
 
-diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-new file mode 100644
-index 000000000000..cc5a4b05dbc2
---- /dev/null
-+++ b/pkgs/by-name/az/azahar/package.nix
-@@ -0,0 +1,184 @@
-+{
-+  alsa-lib,
-+  boost,
-+  catch2_3,
-+  cmake,
-+  cryptopp,
-+  cpp-jwt,
-+  doxygen,
-+  enet,
-+  fetchpatch,
-+  fetchzip,
-+  fmt,
-+  ffmpeg_6-headless,
-+  gamemode,
-+  httplib,
-+  inih,
-+  lib,
-+  libGL,
-+  libjack2,
-+  libpulseaudio,
-+  libunwind,
-+  libusb1,
-+  nlohmann_json,
-+  openal,
-+  openssl,
-+  pipewire,
-+  pkg-config,
-+  portaudio,
-+  sndio,
-+  spirv-tools,
-+  soundtouch,
-+  stdenv,
-+  vulkan-headers,
-+  vulkan-loader,
-+  xorg,
-+  zstd,
-+  enableSdl2Frontend ? true,
-+  SDL2,
-+  enableQt ? true,
-+  qt6,
-+  enableQtTranslations ? enableQt,
-+  enableCubeb ? true,
-+  cubeb,
-+  useDiscordRichPresence ? false,
-+  rapidjson,
-+}:
-+let
-+  inherit (lib)
-+    optional
-+    optionals
-+    cmakeBool
-+    optionalString
-+    getLib
-+    makeLibraryPath
-+    ;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "azahar";
-+  version = "2120.1";
-+
-+  src = fetchzip {
-+    # TODO: use this when https://github.com/azahar-emu/azahar/issues/779 is resolved
-+    # url = "https://github.com/azahar-emu/azahar/releases/download/${finalAttrs.version}/lime3ds-unified-source-${finalAttrs.version}.tar.xz";
-+    url = "https://github.com/azahar-emu/azahar/releases/download/${finalAttrs.version}/azahar-unified-source-20250322-6ecee96.tar.xz";
-+    hash = "sha256-d4JHp/BZEQTKErh476NZoizQjgAldR19Waq9GQg2Ebk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    doxygen
-+    pkg-config
-+  ] ++ lib.optionals enableQt [ qt6.wrapQtAppsHook ];
-+
-+  buildInputs =
-+    [
-+      alsa-lib
-+      boost
-+      catch2_3
-+      cryptopp
-+      cpp-jwt
-+      enet
-+      fmt
-+      ffmpeg_6-headless
-+      httplib
-+      inih
-+      libGL
-+      libjack2
-+      libpulseaudio
-+      libunwind
-+      libusb1
-+      nlohmann_json
-+      openal
-+      openssl
-+      pipewire
-+      portaudio
-+      soundtouch
-+      sndio
-+      spirv-tools
-+      vulkan-headers
-+      xorg.libX11
-+      xorg.libXext
-+      zstd
-+    ]
-+    ++ optionals enableQt (
-+      with qt6;
-+      [
-+        qtbase
-+        qtmultimedia
-+        qttools
-+        qtwayland
-+      ]
-+    )
-+    ++ optionals enableSdl2Frontend [ SDL2 ]
-+    ++ optionals enableQtTranslations [ qt6.qttools ]
-+    ++ optionals enableCubeb [ cubeb ]
-+    ++ optional useDiscordRichPresence rapidjson;
-+
-+  patches = [
-+    # Fix boost errors
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/Tatsh/tatsh-overlay/fa2f92b888f8c0aab70414ca560b823ffb33b122/games-emulation/lime3ds/files/lime3ds-0002-boost-fix.patch";
-+      hash = "sha256-XJogqvQE7I5lVHtvQja0woVlO40blhFOqnoYftIQwJs=";
-+    })
-+
-+    # Fix boost 1.87
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/Tatsh/tatsh-overlay/5c4497d9b67fa6f2fa327b2f2ce4cb5be8c9f2f7/games-emulation/lime3ds/files/lime3ds-0003-boost-1.87-fixes.patch";
-+      hash = "sha256-mwfI7fTx9aWF/EjMW3bxoz++A+6ONbNA70tT5nkhDUU=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    # Fix "file not found" bug when looking in var/empty instead of opt
-+    mkdir externals/dynarmic/src/dynarmic/ir/var
-+    ln -s ../opt externals/dynarmic/src/dynarmic/ir/var/empty
-+
-+    # We already know the submodules are present
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "check_submodules_present()" ""
-+
-+    # Add gamemode
-+    substituteInPlace externals/gamemode/include/gamemode_client.h \
-+      --replace-fail "libgamemode.so.0" "${getLib gamemode}/lib/libgamemode.so.0"
-+  '';
-+
-+  postInstall =
-+    let
-+      libs = makeLibraryPath [ vulkan-loader ];
-+    in
-+    optionalString enableSdl2Frontend ''
-+      for binfile in azahar azahar-room
-+      do
-+        wrapProgram "$out/bin/$binfile" \
-+          --prefix LD_LIBRARY_PATH : ${libs}
-+      done
-+    '';
-+
-+  cmakeFlags =
-+    [
-+      (cmakeBool "CITRA_USE_PRECOMPILED_HEADERS" false)
-+      (cmakeBool "USE_SYSTEM_LIBS" true)
-+      (cmakeBool "DISABLE_SYSTEM_DYNARMIC" true)
-+      (cmakeBool "DISABLE_SYSTEM_GLSLANG" true)
-+      (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
-+      (cmakeBool "DISABLE_SYSTEM_VMA" true)
-+      (cmakeBool "DISABLE_SYSTEM_XBYAK" true)
-+      (cmakeBool "ENABLE_QT" enableQt)
-+      (cmakeBool "ENABLE_SDL2_FRONTEND" enableSdl2Frontend)
-+      (cmakeBool "ENABLE_CUBEB" enableCubeb)
-+      (cmakeBool "USE_DISCORD_PRESENCE" useDiscordRichPresence)
-+    ]
-+    ++ optionals enableQt [
-+      (cmakeBool "ENABLE_QT_TRANSLATION" enableQtTranslations)
-+    ];
-+
-+  meta = {
-+    description = "An open-source 3DS emulator project based on Citra";
-+    homepage = "https://github.com/azahar-emu/azahar";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ arthsmn ];
-+    mainProgram = "azahar";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+- https://github.com/NixOS/nixpkgs/issues/388196
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392185
+base-commit: 53ab270b75cd33aeaf394fc6ad3db5d024a1ce08

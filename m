@@ -1,12 +1,12 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update reference to Hydra-built architectures
-Date: Sat, 22 Mar 2025 11:21:31 +0000
-Message-ID: <364826.rc2008751027@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 11:22:23 +0000
+Message-ID: <364826.rc2008751174@nixpkgs.nixlore.dev>
 In-Reply-To: <364826.rc1883480692@nixpkgs.nixlore.dev>
 References: <364826@nixpkgs.nixlore.dev> <364826.rc1883480692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364826#discussion_r2008751027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364826#discussion_r2008751174
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -`x86_64-linux`, `i686-linux` and `x86_64-darwin`.
 > +`x86_64-linux`, `i686-linux` and `aarch64-darwin`.
 
-Yeah, that makes a lot of sense. I'll change that.
+```suggestion
+`x86_64-linux`, `i686-linux`, `x86_64-darwin` and `aarch64-darwin`.
+```

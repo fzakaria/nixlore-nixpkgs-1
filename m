@@ -1,46 +1,86 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.sciform: init at 0.39.0
-Date: Sat, 22 Mar 2025 17:11:57 +0000
-Message-ID: <392157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.sciform: init at 0.39.0
+Date: Sat, 22 Mar 2025 17:11:58 +0000
+Message-ID: <392157.patch.4d4a78b9960c@nixpkgs.nixlore.dev>
+In-Reply-To: <392157@nixpkgs.nixlore.dev>
+References: <392157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392157/commits/4d4a78b9960c964417928cce0fdff0fabba7220c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sciform/default.nix        | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sciform/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392157
-base-commit: f9ec383a105dfa6ea11dc7527563aa6e929503bf
+diff --git a/pkgs/development/python-modules/sciform/default.nix b/pkgs/development/python-modules/sciform/default.nix
+new file mode 100644
+index 000000000000..1c46270df1a1
+--- /dev/null
++++ b/pkgs/development/python-modules/sciform/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "sciform";
++  version = "0.39.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jagerber48";
++    repo = "sciform";
++    tag = version;
++    hash = "sha256-5rgTnvckR9bGDgcVZEie+swpc5MEwKQuFHa7zvHiqr8=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "sciform"
++  ];
++
++  meta = {
++    description = "A package for formatting numbers into scientific formatted strings";
++    homepage = "https://sciform.readthedocs.io/en/stable/";
++    downloadPage = "https://github.com/jagerber48/sciform";
++    changelog = "https://github.com/jagerber48/sciform/blob/${src.tag}/CHANGELOG.rst";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 04261021c475..99598d1ebf95 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14865,6 +14865,8 @@ self: super: with self; {
+ 
+   scienceplots = callPackage ../development/python-modules/scienceplots { };
+ 
++  sciform = callPackage ../development/python-modules/sciform { };
++
+   scim2-client = callPackage ../development/python-modules/scim2-client { };
+ 
+   scim2-filter-parser = callPackage ../development/python-modules/scim2-filter-parser { };

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-about: 0.6.6 -> 0.7.1
-Date: Sat, 22 Mar 2025 17:48:13 +0000
-Message-ID: <392011.c2745384348@nixpkgs.nixlore.dev>
-In-Reply-To: <392011@nixpkgs.nixlore.dev>
-References: <392011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfsprogs: backport fix for 32-bit platforms
+Date: Sat, 22 Mar 2025 17:53:11 +0000
+Message-ID: <392052.c2745386190@nixpkgs.nixlore.dev>
+In-Reply-To: <392052@nixpkgs.nixlore.dev>
+References: <392052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392011#issuecomment-2745384348
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392052#issuecomment-2745386190
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+patch I mentioned was actually merged here #381400

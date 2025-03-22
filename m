@@ -1,48 +1,93 @@
-From: "alliumm" <alliumm@users.noreply.github.com>
+From: "hot burger" <33610620+hotburger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lms: 3.62.1 -> 3.64.0
-Date: Sat, 22 Mar 2025 23:54:07 +0000
-Message-ID: <392230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lms: 3.62.1 -> 3.64.0
+Date: Sat, 22 Mar 2025 23:54:08 +0000
+Message-ID: <392230.patch.eee5fd9ffa7d@nixpkgs.nixlore.dev>
+In-Reply-To: <392230@nixpkgs.nixlore.dev>
+References: <392230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392230/commits/eee5fd9ffa7d6f660775d24fd6174a3720445451
 X-GitHub-Login: alliumm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed wrappers as they are no longer needed. (lms uses static linking as of v3.63.0)
-cc @mksafavi
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lm/lms/package.nix | 32 +++-----------------------------
+ 1 file changed, 3 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392230
-base-commit: df66acc011756c82465b87190333fdb0993be2e3
+diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
+index 91a16490a424..2e0e90e499c4 100644
+--- a/pkgs/by-name/lm/lms/package.nix
++++ b/pkgs/by-name/lm/lms/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  makeWrapper,
+   cmake,
+   pkg-config,
+   gtest,
+@@ -22,20 +21,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lms";
+-  version = "3.62.1";
++  version = "3.64.0";
+ 
+   src = fetchFromGitHub {
+     owner = "epoupon";
+     repo = "lms";
+     rev = "v${version}";
+-    hash = "sha256-LzDEK17Gh/r3tXGRItQfOeTCD9yGcRzIYMBX77MuwAU=";
++    hash = "sha256-+DSMqe1TNFCjZrfuhLggymno9OjYONc5ZweREgMsh60=";
+   };
+ 
+   strictDeps = true;
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    makeWrapper
+   ];
+   buildInputs = [
+     gtest
+@@ -58,7 +56,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/bin/ffmpeg" "${ffmpeg}/bin/ffmpeg"
++    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/bin/ffmpeg" "${lib.getExe ffmpeg}"
+     substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/Wt/resources" "${wt}/share/Wt/resources"
+     substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/lms/docroot" "$out/share/lms/docroot"
+     substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/lms/approot" "$out/share/lms/approot"
+@@ -66,30 +64,6 @@ stdenv.mkDerivation rec {
+     install -Dm444 $out/share/lms/default.service -T $out/lib/systemd/system/lmsd.service
+   '';
+ 
+-  preFixup = ''
+-    wrapProgram $out/bin/lms \
+-      --prefix LD_LIBRARY_PATH : "${
+-        lib.strings.makeLibraryPath [
+-          libSM
+-          libICE
+-        ]
+-      }"
+-    wrapProgram $out/bin/lms-metadata \
+-      --prefix LD_LIBRARY_PATH : "${
+-        lib.strings.makeLibraryPath [
+-          libSM
+-          libICE
+-        ]
+-      }"
+-    wrapProgram $out/bin/lms-recommendation \
+-      --prefix LD_LIBRARY_PATH : "${
+-        lib.strings.makeLibraryPath [
+-          libSM
+-          libICE
+-        ]
+-      }"
+-  '';
+-
+   meta = {
+     homepage = "https://github.com/epoupon/lms";
+     changelog = "https://github.com/epoupon/lms/releases/tag/${src.rev}";

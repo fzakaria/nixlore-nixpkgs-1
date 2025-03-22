@@ -1,27 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages_12: 12.4 -> 12.8
-Date: Sat, 22 Mar 2025 11:44:36 +0000
-Message-ID: <390885.rc2008754699@nixpkgs.nixlore.dev>
-In-Reply-To: <390885.rc2008740364@nixpkgs.nixlore.dev>
-References: <390885@nixpkgs.nixlore.dev> <390885.rc2008740364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: init at 0.0.86, nixos/paretosecurity: init
+Date: Sat, 22 Mar 2025 13:36:06 +0000
+Message-ID: <390920.c2745270664@nixpkgs.nixlore.dev>
+In-Reply-To: <390920@nixpkgs.nixlore.dev>
+References: <390920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885#discussion_r2008754699
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390920#issuecomment-2745270664
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-> @@ -178,27 +178,27 @@ effectiveStdenv.mkDerivation rec {
-> [...]
-> -    "-DFETCHCONTENT_SOURCE_DIR_ONNX=${onnx}"
-> -    "-DFETCHCONTENT_SOURCE_DIR_RE2=${re2.src}"
-> -    "-DFETCHCONTENT_SOURCE_DIR_SAFEINT=${safeint}"
-> -    "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
-> +    (lib.cmakeBool "ABSL_ENABLE_INSTALL" true)
-> +    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
-> +    (lib.cmakeBool "FETCHCONTENT_QUIET" false)
-> +    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ABSEIL_CPP" "${abseil-cpp_202407.src}")
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Ok good to know.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-390920-to-release-24.11 origin/release-24.11
+cd .worktree/backport-390920-to-release-24.11
+git switch --create backport-390920-to-release-24.11
+git cherry-pick -x 75773b77be2c351a342003be002c6f0dc6401c48
+```

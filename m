@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dive: 0.12.0 -> 0.13.0
-Date: Sat, 22 Mar 2025 21:48:18 +0000
-Message-ID: <391981.rc2008953093@nixpkgs.nixlore.dev>
-In-Reply-To: <391981.patch.9141f46cc970@nixpkgs.nixlore.dev>
-References: <391981@nixpkgs.nixlore.dev> <391981.patch.9141f46cc970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: init at 1.14.2
+Date: Sat, 22 Mar 2025 21:59:31 +0000
+Message-ID: <391924.rc2008954906@nixpkgs.nixlore.dev>
+In-Reply-To: <391924.patch.201020854719@nixpkgs.nixlore.dev>
+References: <391924@nixpkgs.nixlore.dev> <391924.patch.201020854719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391981#discussion_r2008953093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391924#discussion_r2008954906
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dive/package.nix b/pkgs/by-name/di/dive/package.nix
-> @@ -31,26 +30,6 @@ buildGoModule rec {
->      lvm2
->    ];
->  
-> -  patches = [
-> -    # fix scrolling
-> -    # See https://github.com/wagoodman/dive/pull/447
-> -    (fetchpatch {
+> diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +      "-extldflags=-static"
+> +    ];
+> +
+> +  preCheck = ''
+> +    export DONT_USE_NETWORK=1
+> +  '';
+> +
 
-Please remove the unused fetchpatch from inputs.
+`versionCheckHook`?

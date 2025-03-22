@@ -1,45 +1,78 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guvcview: cleanup superfluous code
-Date: Sat, 22 Mar 2025 21:40:12 +0000
-Message-ID: <392207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guvcview: cleanup superfluous code
+Date: Sat, 22 Mar 2025 21:40:13 +0000
+Message-ID: <392207.patch.8c6769c73c34@nixpkgs.nixlore.dev>
+In-Reply-To: <392207@nixpkgs.nixlore.dev>
+References: <392207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392207/commits/8c6769c73c34d65c651bff2e1104f98f1d9a3138
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/guvcview/default.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392207
-base-commit: 0a124d5554224a4291a18274f96ad89f5aa6f113
+diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
+index 48282fee1183..0bf66462f9d6 100644
+--- a/pkgs/os-specific/linux/guvcview/default.nix
++++ b/pkgs/os-specific/linux/guvcview/default.nix
+@@ -16,18 +16,16 @@
+   libpng,
+   sfml_2,
+   pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
+-  libpulseaudio ? null,
++  libpulseaudio,
+   useQt ? false,
+   qtbase ? null,
+   wrapQtAppsHook ? null,
+   # can be turned off if used as a library
+   useGtk ? true,
+-  gtk3 ? null,
++  gtk3,
+   wrapGAppsHook3 ? null,
+ }:
+ 
+-assert pulseaudioSupport -> libpulseaudio != null;
+-
+ stdenv.mkDerivation (finalAttrs: {
+   version = "2.1.0";
+   pname = "guvcview";
+@@ -42,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
+       intltool
+       pkg-config
+     ]
+-    ++ lib.optionals (useGtk) [ wrapGAppsHook3 ]
+-    ++ lib.optionals (useQt) [ wrapQtAppsHook ];
++    ++ lib.optionals useGtk [ wrapGAppsHook3 ]
++    ++ lib.optionals useQt [ wrapQtAppsHook ];
+ 
+   buildInputs =
+     [
+@@ -58,17 +56,18 @@ stdenv.mkDerivation (finalAttrs: {
+       libpng
+       sfml_2
+     ]
+-    ++ lib.optionals (pulseaudioSupport) [ libpulseaudio ]
+-    ++ lib.optionals (useGtk) [ gtk3 ]
+-    ++ lib.optionals (useQt) [
++    ++ lib.optionals pulseaudioSupport [ libpulseaudio ]
++    ++ lib.optionals useGtk [ gtk3 ]
++    ++ lib.optionals useQt [
+       qtbase
+     ];
++
+   configureFlags =
+     [
+       "--enable-sfml"
+     ]
+-    ++ lib.optionals (useGtk) [ "--enable-gtk3" ]
+-    ++ lib.optionals (useQt) [ "--enable-qt5" ];
++    ++ lib.optionals useGtk [ "--enable-gtk3" ]
++    ++ lib.optionals useQt [ "--enable-qt5" ];
+ 
+   meta = {
+     description = "Simple interface for devices supported by the linux UVC driver";

@@ -1,93 +1,42 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii: 6.2.9 -> 6.2.10
-Date: Sat, 22 Mar 2025 14:01:17 +0000
-Message-ID: <392103.patch.3adc1f1b77c5@nixpkgs.nixlore.dev>
-In-Reply-To: <392103@nixpkgs.nixlore.dev>
-References: <392103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate.mate-sensors-applet: Backport crash fix for glib 2.83.2
+Date: Sat, 22 Mar 2025 14:12:45 +0000
+Message-ID: <392104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392103/commits/3adc1f1b77c5dfdf72ea2ba62c21fbb3fa0dacd7
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392104
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefly-iii/package.nix | 39 +++++++++----------------
- 1 file changed, 14 insertions(+), 25 deletions(-)
+https://bugzilla.redhat.com/show_bug.cgi?id=2326719#c17
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index b1a6318feb98..0e080d5510ea 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii";
--  version = "6.2.9";
-+  version = "6.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "firefly-iii";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CF/Q7kLpNJuFxCvFuHdrobApjgnr4Fh991kgZLK0I5w=";
-+    hash = "sha256-T3XXUhls4Oi/0PGuunMLk6Wvla18fvHHI78qKsweFTE=";
-   };
- 
-   buildInputs = [ php84 ];
-@@ -28,35 +28,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     nodejs
-     nodejs.python
-     buildPackages.npmHooks.npmConfigHook
--    php84.composerHooks.composerInstallHook
--    php84.packages.composer-local-repo-plugin
-+    php84.composerHooks2.composerInstallHook
-   ];
- 
--  composerNoDev = true;
--  composerNoPlugins = true;
--  composerNoScripts = true;
--  composerStrictValidation = true;
--  strictDeps = true;
--
--  vendorHash = "sha256-AMJ5Adyrks7Yk8X4ypwz0OdOlCWx+I2jfJQsX7SPvzk=";
--
--  npmDeps = fetchNpmDeps {
--    inherit (finalAttrs) src;
--    name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-XBJz2ILQOFHfW940A4kS7115gVsUTM1oA/vcjw3NZ2A=";
--  };
--
--  composerRepository = php84.mkComposerRepository {
--    inherit (finalAttrs)
--      pname
--      src
--      vendorHash
--      version
--      ;
-+  composerVendor = php84.mkComposerVendor {
-+    inherit (finalAttrs) pname src version;
-     composerNoDev = true;
-     composerNoPlugins = true;
-     composerNoScripts = true;
-     composerStrictValidation = true;
-+    strictDeps = true;
-+    vendorHash = "sha256-pYnBiuzuTPP+7KSHUOj9mt+TTzgH85KeavXUfMN1ctI=";
-+  };
-+
-+  npmDeps = fetchNpmDeps {
-+    inherit (finalAttrs) src;
-+    name = "${finalAttrs.pname}-npm-deps";
-+    hash = "sha256-BX8YYnewcnnOQa788DPSIID5Drqw7XhYGHcevPy0JrA=";
-   };
- 
-   preInstall = ''
-@@ -71,6 +59,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   };
- 
-   postInstall = ''
-+    chmod -R u+w $out/share
-     mv $out/share/php/firefly-iii/* $out/
-     rm -R $out/share $out/storage $out/bootstrap/cache $out/node_modules
-     ln -s ${dataDir}/storage $out/storage
+/cc #386514
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392104
+base-commit: 2bf61528f1d9360399dd19f79e582736b3124efa

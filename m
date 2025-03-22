@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefect: 3.2.7 -> 3.2.13
-Date: Sat, 22 Mar 2025 00:19:28 +0000
-Message-ID: <391369.merged.1742602768@nixpkgs.nixlore.dev>
-In-Reply-To: <391369@nixpkgs.nixlore.dev>
-References: <391369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add QF0xB to maintainers-list and adopt nwg-display
+Date: Sat, 22 Mar 2025 00:20:41 +0000
+Message-ID: <391280.c2744715497@nixpkgs.nixlore.dev>
+In-Reply-To: <391280@nixpkgs.nixlore.dev>
+References: <391280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391369
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391280#issuecomment-2744715497
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98fe0d47934da5c73d190c8735ef8f5ffaa6cac3.
+can you split it into two commits. sorry about that.
+
+`maintainers-list: add QF0xB`
+and
+`nwg-displays: adopt package`

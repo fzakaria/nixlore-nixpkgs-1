@@ -1,27 +1,29 @@
 From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] intel-compute-runtime: 24.52.32224.5 -> 25.09.32961.5
-Date: Sat, 22 Mar 2025 11:23:31 +0000
-Message-ID: <390376.rc2008751306@nixpkgs.nixlore.dev>
-In-Reply-To: <390376.rc1998826413@nixpkgs.nixlore.dev>
-References: <390376@nixpkgs.nixlore.dev> <390376.rc1998826413@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 11:28:09 +0000
+Message-ID: <390376.rc2008752066@nixpkgs.nixlore.dev>
+In-Reply-To: <390376.rc1998834334@nixpkgs.nixlore.dev>
+References: <390376@nixpkgs.nixlore.dev> <390376.rc1998834334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390376#discussion_r2008751306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390376#discussion_r2008752066
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
-> @@ -34,11 +35,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
+> @@ -48,10 +48,10 @@ let
 > [...]
-> -    "-DOCL_ICD_VENDORDIR=${placeholder "out"}/etc/OpenCL/vendors"
-> +    (lib.cmakeBool "SKIP_UNIT_TESTS" true)
-> +    (lib.cmakeFeature "IGC_DIR" (builtins.toString intel-graphics-compiler))
-> +    (lib.cmakeFeature "OCL_ICD_VENDORDIR" "${placeholder "out"}/etc/OpenCL/vendors")
->      # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
-> -    "-DCMAKE_INSTALL_LIBDIR=lib"
-> +    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-> +    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=deprecated-declarations")
+>        }
+>      else if llvmMajor == "14" then
+> -      {
+> -        version = "14.0.0+unstable-2024-07-15";
+> -        rev = "2823e7052b7999c10fff63bc8089e5aa205716f4";
+> -        hash = "sha256-8/4B74hYge6WiH7PzRGEgE3W7f9IkQ4VMmfkWKYA/l4=";
+> +      rec {
+> +        version = "14.0.10";
 
-I don't understand what you're asking me to do.
+The 14.0.10 release contains the tag that is references here: https://github.com/intel/intel-graphics-compiler/releases/tag/v2.8.3
+
+So the patches are all in.

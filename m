@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/anubis: init module
-Date: Sat, 22 Mar 2025 12:09:01 +0000
-Message-ID: <392018.r2708015110@nixpkgs.nixlore.dev>
-In-Reply-To: <392018@nixpkgs.nixlore.dev>
-References: <392018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.msmart-ng: 2025.2.2 -> 2025.3.1, home-assistant-custom-components.midea_ac: 2025.2.3 -> 2025.3.0
+Date: Sat, 22 Mar 2025 12:14:54 +0000
+Message-ID: <391882.merged.1742645694@nixpkgs.nixlore.dev>
+In-Reply-To: <391882@nixpkgs.nixlore.dev>
+References: <391882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392018#pullrequestreview-2708015110
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391882
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love to see this PR merged. Just a few comments from me though.
-
-I see a few uses of `builtins` but ideally we should use `lib` for those as they may improve backwards compatibility with older nix versions.
+Merged into master as ddc39cb0f9f8d09738e7fe8a0d86d5702f9c1676.

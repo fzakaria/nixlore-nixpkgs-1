@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tuxperger" <tuxperger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgbm: "undefined variable libgbm" after a nix flake update
-Date: Sat, 22 Mar 2025 09:57:24 +0000
-Message-ID: <392049.c2745187709@nixpkgs.nixlore.dev>
-In-Reply-To: <392049@nixpkgs.nixlore.dev>
-References: <392049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxh: 0.8.12 -> 0.8.14
+Date: Sat, 22 Mar 2025 10:01:05 +0000
+Message-ID: <392025.c2745190722@nixpkgs.nixlore.dev>
+In-Reply-To: <392025@nixpkgs.nixlore.dev>
+References: <392025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392049#issuecomment-2745187709
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392025#issuecomment-2745190722
+X-GitHub-Login: tuxperger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What error? Are you getting the exact same trace? If yes, one of your external flakes needs to be fixed to work on 24.11.
+Yeah, stupid thing I did, fixed it

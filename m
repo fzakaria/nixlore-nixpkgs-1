@@ -1,34 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.emojis: init at 0.7.0
-Date: Sat, 22 Mar 2025 22:53:15 +0000
-Message-ID: <390828.rc2008966823@nixpkgs.nixlore.dev>
-In-Reply-To: <390828.rc2001528585@nixpkgs.nixlore.dev>
-References: <390828@nixpkgs.nixlore.dev> <390828.rc2001528585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krane: 3.7.1 -> 3.7.2
+Date: Sat, 22 Mar 2025 22:58:20 +0000
+Message-ID: <390787.merged.1742684300@nixpkgs.nixlore.dev>
+In-Reply-To: <390787@nixpkgs.nixlore.dev>
+References: <390787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390828#discussion_r2008966823
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390787
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/emojis/default.nix b/pkgs/development/python-modules/emojis/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  build-system = [ setuptools ];
-> +
-> +  disabled = pythonOlder "3.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "alexandrevicenzi";
-> +    repo = "emojis";
-> +    tag = "v0.7.0";
-
-Hardcoding the version here is certainly unusual.
-
-```
-> rg ' (rev|tag) =.+' | rg -v 'version' | rg -v '"[0-9a-f]{40}"' | wc -l
-882
-> rg ' (rev|tag) =.+' | rg '(version)|("[0-9a-f]{40}")' | wc -l
-23865
-```
+Merged into master as d7af96b88c732dbfe3c01a837a62dca9ed548027.

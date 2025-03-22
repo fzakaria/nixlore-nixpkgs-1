@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: init at 1.0.2
-Date: Sat, 22 Mar 2025 22:24:52 +0000
-Message-ID: <392040.merged.1742682292@nixpkgs.nixlore.dev>
-In-Reply-To: <392040@nixpkgs.nixlore.dev>
-References: <392040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: init at 1.14.2
+Date: Sat, 22 Mar 2025 22:31:22 +0000
+Message-ID: <391924.rc2008959408@nixpkgs.nixlore.dev>
+In-Reply-To: <391924.rc2008954906@nixpkgs.nixlore.dev>
+References: <391924@nixpkgs.nixlore.dev> <391924.rc2008954906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392040
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391924#discussion_r2008959408
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29849c36c83bd616d3f75d98f268915a5c9d17c6.
+> diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +      "-extldflags=-static"
+> +    ];
+> +
+> +  preCheck = ''
+> +    export DONT_USE_NETWORK=1
+> +  '';
+> +
+
+iirc there is no `--version` flag

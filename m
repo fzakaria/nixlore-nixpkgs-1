@@ -1,53 +1,19 @@
-From: "apokryff" <megagugl530@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xxh 0.8.12 0.8.14
-Date: Sat, 22 Mar 2025 07:43:14 +0000
-Message-ID: <392025.patch.17d865b16366@nixpkgs.nixlore.dev>
-In-Reply-To: <392025@nixpkgs.nixlore.dev>
-References: <392025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-cloud: 0.1.14 -> 0.1.16
+Date: Sat, 22 Mar 2025 07:46:31 +0000
+Message-ID: <392003.r2707936019@nixpkgs.nixlore.dev>
+In-Reply-To: <392003@nixpkgs.nixlore.dev>
+References: <392003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392025/commits/17d865b1636662cb935a65909aafb8e6bdf9262f
-X-GitHub-Login: tuxperger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392003#pullrequestreview-2707936019
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xx/xxh/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/xx/xxh/package.nix b/pkgs/by-name/xx/xxh/package.nix
-index aefc852f97f4..1892af6abf80 100644
---- a/pkgs/by-name/xx/xxh/package.nix
-+++ b/pkgs/by-name/xx/xxh/package.nix
-@@ -5,22 +5,24 @@
-   openssh,
-   nixosTests,
- }:
--
- python3.pkgs.buildPythonApplication rec {
-   pname = "xxh";
--  version = "0.8.12";
--  format = "setuptools";
--
-+  version = "0.8.14";
-+  pyproject = true;
-   disabled = python3.pkgs.pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     tag = version;
--    hash = "sha256-3/AU2o72X7FE11NSXC6m9fFhmjzEDZ+OpTXg8yvv62A=";
-+    hash = "sha256-Y1yTn0lZemQgWsW9wlW+aNndyTXGo46PCbCl0TGYspQ=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    python3.pkgs.setuptools
-+  ];
-+
-+  dependencies = [
-     python3.pkgs.pexpect
-     python3.pkgs.pyyaml
-     openssh
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

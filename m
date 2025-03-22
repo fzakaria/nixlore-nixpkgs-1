@@ -1,15 +1,30 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stown: new package contribution
-Date: Sat, 22 Mar 2025 06:31:57 +0000
-Message-ID: <389975.c2745054172@nixpkgs.nixlore.dev>
-In-Reply-To: <389975@nixpkgs.nixlore.dev>
-References: <389975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.6.4 -> 2.7.0
+Date: Sat, 22 Mar 2025 06:54:08 +0000
+Message-ID: <390052.c2745098408@nixpkgs.nixlore.dev>
+In-Reply-To: <390052@nixpkgs.nixlore.dev>
+References: <390052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389975#issuecomment-2745054172
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390052#issuecomment-2745098408
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron Just to make sure that I understand the process correctly: At this point I don't need to take any further action on my end, unless specifically told to do so, correct? In other words, I just wait for this pull request to be merged eventually?
+Bisect says 102f4b0e09a3e4bd68046253ca058d2c229bb6ec `expat: 2.6.4 -> 2.7.0` broke `perlPackages.XMLParser` tests in `staging` on `x86_64-linux` as:
+
+```
+$ nix build --no-link -f. -L perlPackages.XMLParser
+...
+perl5.40.0-XML-Parser> Test Summary Report
+perl5.40.0-XML-Parser> -------------------
+perl5.40.0-XML-Parser> t/partial.t         (Wstat: 0 Tests: 3 Failed: 1)
+perl5.40.0-XML-Parser>   Failed test:  3
+perl5.40.0-XML-Parser> Files=15, Tests=140,  1 wallclock secs ( 0.04 usr  0.02 sys +  0.44 cusr  0.23 csys =  0.73 CPU)
+perl5.40.0-XML-Parser> Result: FAIL
+perl5.40.0-XML-Parser> Failed 1/15 test programs. 1/140 subtests failed.
+perl5.40.0-XML-Parser> make: *** [Makefile:981: test_dynamic] Error 255
+```
+
+https://github.com/cpan-authors/XML-Parser/issues/104

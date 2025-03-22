@@ -1,41 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python313Packages.zha: 0.0.52 -> 0.0.53
-Date: Sat, 22 Mar 2025 00:19:02 +0000
-Message-ID: <391980.patch.b56ca0ba583e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant: 2025.3.3 -> 2025.4.4
+Date: Sat, 22 Mar 2025 00:19:03 +0000
+Message-ID: <391980.patch.897b36300252@nixpkgs.nixlore.dev>
 In-Reply-To: <391980@nixpkgs.nixlore.dev>
 References: <391980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391980/commits/b56ca0ba583eab2fffc1c1cec5f925625a026f27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391980/commits/897b36300252607def579bd8f8bf4a10f4a1bf96
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha/releases/tag/0.0.53
+https://github.com/home-assistant/core/releases/tag/2025.3.4
 ---
- pkgs/development/python-modules/zha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index a9fa51c1a1d0..1d32f8f6d1d8 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index fc49fd60d8db..d65575ee75a8 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "zha";
--  version = "0.0.52";
-+  version = "0.0.53";
-   pyproject = true;
+ {
+-  version = "2025.3.3";
++  version = "2025.3.4";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 42c6db165bc8..78eff4e2231f 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -393,7 +393,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.12";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha";
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2025.3.3";
++  hassVersion = "2025.3.4";
+ 
+ in
+ python.pkgs.buildPythonApplication rec {
+@@ -414,13 +414,13 @@ python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
      tag = version;
--    hash = "sha256-tGVRlYUoXS3uEAis9NE3gYBjbY5KzMvx8+J67BgU3kI=";
-+    hash = "sha256-EszxMIdZKmw1q9WNyeTSMaGU9or/6oBe7VGOzXMkUzg=";
+-    hash = "sha256-uWNK7izeaK5XZMNfDgq/npJ1PrmC/HYHvHc5NU7Rff8=";
++    hash = "sha256-g1t9xAjrSSePyAloTQ2qwxAGEXJUTWX2zIZmAvlGGa8=";
    };
  
-   postPatch = ''
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-axmqJRiOt5T8gr/eh7qXOQBMLrcR9ZSqLS8SlmTgkE8=";
++    hash = "sha256-MIh8FMTKZVEZ/zC+Av8fykTpz9kkXgZZfnsuOZbgP0M=";
+   };
+ 
+   build-system = with python.pkgs; [

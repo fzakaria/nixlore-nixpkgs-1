@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renpy: 8.3.4.24120703 -> 8.3.7.25031702
-Date: Sat, 22 Mar 2025 22:15:32 +0000
-Message-ID: <388123.closed.1742681732@nixpkgs.nixlore.dev>
-In-Reply-To: <388123@nixpkgs.nixlore.dev>
-References: <388123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] zarf: 0.41.0 -> 0.50.0
+Date: Sat, 22 Mar 2025 22:27:39 +0000
+Message-ID: <388272.rc2008959053@nixpkgs.nixlore.dev>
+In-Reply-To: <388272.patch.66a95275fc00@nixpkgs.nixlore.dev>
+References: <388272@nixpkgs.nixlore.dev> <388272.patch.66a95275fc00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388123
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388272#discussion_r2008959053
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
+> @@ -4,40 +4,69 @@
+> [...]
+> +  git,
+>  }:
+>  
+> +let
+> +  # Convert UNIX timestamp to ISO 8601 format (Go's expected format)
+> +  buildDate = builtins.toString builtins.currentTime;
+> +
+> +in
+
+```suggestion
+```
+Dead code.

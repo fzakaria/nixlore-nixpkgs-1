@@ -1,50 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] home-assistant: 2025.3.3 -> 2025.3.4
-Date: Sat, 22 Mar 2025 00:18:59 +0000
-Message-ID: <391980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python313Packages.pylamarzocco: 1.4.7 -> 1.4.9
+Date: Sat, 22 Mar 2025 00:19:00 +0000
+Message-ID: <391980.patch.e14f01ddf1e9@nixpkgs.nixlore.dev>
+In-Reply-To: <391980@nixpkgs.nixlore.dev>
+References: <391980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391980/commits/e14f01ddf1e96ccf8457dd68b9f0faf5f40a433c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    https://github.com/home-assistant/core/releases/tag/2025.3.4
-    https://github.com/zigpy/zha/releases/tag/0.0.53
-    https://github.com/Lash-L/python-snoo/blob/v0.6.4/CHANGELOG.md
-    https://github.com/zweckj/pylamarzocco/releases/tag/v1.4.9
+Diff: https://github.com/zweckj/pylamarzocco/compare/refs/tags/v1.4.7...v1.4.9
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/zweckj/pylamarzocco/releases/tag/v1.4.9
 ---
+ pkgs/development/python-modules/pylamarzocco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/391980
-base-commit: ee713e84122c3a84f48cebcbe87b4ab7565e8081
+diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
+index 11d436be1ab9..12ea16c04f45 100644
+--- a/pkgs/development/python-modules/pylamarzocco/default.nix
++++ b/pkgs/development/python-modules/pylamarzocco/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylamarzocco";
+-  version = "1.4.7";
++  version = "1.4.9";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "zweckj";
+     repo = "pylamarzocco";
+     tag = "v${version}";
+-    hash = "sha256-H3TCuTD6T/KPUGndtYoWtFum1LTwrJe18iyKrsWFZnc=";
++    hash = "sha256-rEN1z+gkQjWjDkISdnn0KsxVzzPSKGPI/+VeYclIvkI=";
+   };
+ 
+   build-system = [ setuptools ];

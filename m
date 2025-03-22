@@ -1,22 +1,27 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pylamarzocco: 1.4.7 -> 1.4.9
-Date: Fri, 21 Mar 2025 23:58:58 +0000
-Message-ID: <391775.c2744699181@nixpkgs.nixlore.dev>
-In-Reply-To: <391775@nixpkgs.nixlore.dev>
-References: <391775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd: remove dependency on bash
+Date: Sat, 22 Mar 2025 00:00:15 +0000
+Message-ID: <391836.rc2008491811@nixpkgs.nixlore.dev>
+In-Reply-To: <391836.rc2007598774@nixpkgs.nixlore.dev>
+References: <391836@nixpkgs.nixlore.dev> <391836.rc2007598774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391775#issuecomment-2744699181
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836#discussion_r2008491811
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to home-assistant, but 3186 commits from the haskell-updates branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the haskell-updates branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to haskell-updates
-- If the changes should go to the home-assistant branch, rebase your PR onto the merge base with the home-assistant branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/home-assistant HEAD) $(git merge-base upstream/haskell-updates HEAD)
-  git rebase --onto f0401eb26c75ecf026b2d6944584885674fd0cc7 750fef2a6310c764911e49a04c88d7c3c6d88585
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
+> @@ -13,10 +13,18 @@
+> [...]
+> +  withCompression ? true,
+> +  # Allow disabling the obsolete unicode_start/unicode_stop utilities,
+> +  # which unfortunately pull in bash into the closure.
+> +  withObsolete ? true,
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+> +  strictDeps = true;
+
+They are picked up and then it still doesn't work. Now it's fixed.

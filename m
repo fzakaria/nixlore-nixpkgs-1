@@ -1,21 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] froide-govplan: init at 0-unstable-2025-01-27
-Date: Fri, 21 Mar 2025 12:36:37 +0000
-Message-ID: <349750.rc2007494635@nixpkgs.nixlore.dev>
-In-Reply-To: <349750.patch.14153b31a8f1@nixpkgs.nixlore.dev>
-References: <349750@nixpkgs.nixlore.dev> <349750.patch.14153b31a8f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] libtatsu: init, libimobiledevice-drvs: update all with minor rebuilds
+Date: Sat, 22 Mar 2025 03:36:05 +0000
+Message-ID: <349567.c2744949360@nixpkgs.nixlore.dev>
+In-Reply-To: <349567@nixpkgs.nixlore.dev>
+References: <349567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349750#discussion_r2007494635
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349567#issuecomment-2744949360
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
-> @@ -0,0 +1,130 @@
-> +{
-> +  lib,
-> +  python3,
+> what's the status with this PR?
 
-Use `python3Packages`.
+As far as I remember, this PR should've been completely fine, though I do see that there are some merge conflicts that have arisen since I was last available. I am willing to deal with those as necessary within the next few days, though I'm also more than happy to step back if anyone else would prefer to do them.

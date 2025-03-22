@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tail-tray: 0.2.17 -> 0.2.18
-Date: Sat, 22 Mar 2025 19:14:58 +0000
-Message-ID: <391510.c2745416455@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 19:30:43 +0000
+Message-ID: <391510.c2745421157@nixpkgs.nixlore.dev>
 In-Reply-To: <391510@nixpkgs.nixlore.dev>
 References: <391510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391510#issuecomment-2745416455
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391510#issuecomment-2745421157
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-391510-to-release-24.11 origin/release-24.11
+cd .worktree/backport-391510-to-release-24.11
+git switch --create backport-391510-to-release-24.11
+git cherry-pick -x 59612b8e0a09069087d47a77f49296380b0ac8bf
+```

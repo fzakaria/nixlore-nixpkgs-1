@@ -1,49 +1,43 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aewan: unbreak
-Date: Sat, 22 Mar 2025 09:04:17 +0000
-Message-ID: <392035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aewan: apply patches to fix build failures
+Date: Sat, 22 Mar 2025 09:04:18 +0000
+Message-ID: <392035.patch.fd313f019fb0@nixpkgs.nixlore.dev>
+In-Reply-To: <392035@nixpkgs.nixlore.dev>
+References: <392035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392035/commits/fd313f019fb0ab56dbab0bde29f7efe7877b2983
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build failures causes by stricter compiler in newer versions
 - https://sourceforge.net/p/aewan/bugs/14/
 - https://sourceforge.net/p/aewan/bugs/16/
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ae/aewan/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392035
-base-commit: 1140be83ce21f5958116592a46a305d372d293c3
+diff --git a/pkgs/by-name/ae/aewan/package.nix b/pkgs/by-name/ae/aewan/package.nix
+index 6a93cc9de774..9ebb2a4d1479 100644
+--- a/pkgs/by-name/ae/aewan/package.nix
++++ b/pkgs/by-name/ae/aewan/package.nix
+@@ -28,6 +28,18 @@ stdenv.mkDerivation rec {
+       # patch is in CVS diff format, add 'a/' prefix
+       extraPrefix = "";
+     })
++    # https://sourceforge.net/p/aewan/bugs/14/
++    (fetchpatch {
++      url = "https://sourceforge.net/p/aewan/bugs/14/attachment/aewan-1.0.01-fix-incompatible-function-pointer-types.patch";
++      sha256 = "sha256-NlnsOe/OCMXCrehBq20e0KOMcWt5rUv9fIvu9eoOMqw=";
++    })
++    # https://sourceforge.net/p/aewan/bugs/16/
++    (fetchpatch {
++      url = "https://sourceforge.net/p/aewan/bugs/16/attachment/implicit-function-declaration.patch";
++      sha256 = "sha256-RWFJRDaYoiQySkB2L09JHSX90zgIJ9q16IrPhg03Ruc=";
++      # patch is in CVS diff format, add 'a/' prefix
++      extraPrefix = "";
++    })
+   ];
+ 
+   buildInputs = [

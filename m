@@ -1,17 +1,30 @@
-From: "SpidFightFR" <SpidFightFR@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgbm: "undefined variable libgbm" after a nix flake update
-Date: Sat, 22 Mar 2025 10:08:59 +0000
-Message-ID: <392049.c2745194275@nixpkgs.nixlore.dev>
-In-Reply-To: <392049@nixpkgs.nixlore.dev>
-References: <392049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: init at 1.0.2
+Date: Sat, 22 Mar 2025 10:10:25 +0000
+Message-ID: <392040.rc2008739566@nixpkgs.nixlore.dev>
+In-Reply-To: <392040.patch.f7878586fecc@nixpkgs.nixlore.dev>
+References: <392040@nixpkgs.nixlore.dev> <392040.patch.f7878586fecc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392049#issuecomment-2745194275
-X-GitHub-Login: SpidFightFR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392040#discussion_r2008739566
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of now: problem is solved.
+> diff --git a/pkgs/development/python-modules/bump-my-version/default.nix b/pkgs/development/python-modules/bump-my-version/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    export GIT_AUTHOR_NAME=test \
+> +    GIT_COMMITTER_NAME=test \
+> +    GIT_AUTHOR_EMAIL=test@example.com \
+> +    GIT_COMMITTER_EMAIL=test@example.com
+> +  '';
+> +
+> +  nativeCheckInputs = [
+> +    git
 
-TL;DR: Zen-browser is linked to nixpkgs-unstable, and i was using nixpkgs (24.11).
+```suggestion
+    gitMinimal
+```
+This should be enough and will make the closure lighter.

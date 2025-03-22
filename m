@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tensorboard: 2.18.0 -> 2.19.0
-Date: Sat, 22 Mar 2025 00:57:47 +0000
-Message-ID: <389472.c2744740040@nixpkgs.nixlore.dev>
-In-Reply-To: <389472@nixpkgs.nixlore.dev>
-References: <389472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.qpsolvers: 4.4.0 -> 4.5.0
+Date: Sat, 22 Mar 2025 07:29:46 +0000
+Message-ID: <389112.r2707931287@nixpkgs.nixlore.dev>
+In-Reply-To: <389112@nixpkgs.nixlore.dev>
+References: <389112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389472#issuecomment-2744740040
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389112#pullrequestreview-2707931287
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for #391992
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

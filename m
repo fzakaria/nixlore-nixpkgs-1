@@ -1,13 +1,13 @@
-From: "remi-dupre" <remi-dupre@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dstask: 0.26 -> 0.27 & shell completion
-Date: Sat, 22 Mar 2025 13:27:03 +0000
-Message-ID: <388299.rc2008772399@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 13:38:37 +0000
+Message-ID: <388299.rc2008773998@nixpkgs.nixlore.dev>
 In-Reply-To: <388299.rc2008771689@nixpkgs.nixlore.dev>
 References: <388299@nixpkgs.nixlore.dev> <388299.rc2008771689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388299#discussion_r2008772399
-X-GitHub-Login: remi-dupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388299#discussion_r2008773998
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    installShellFiles
 > +    pkgs.git # system dependency, even for completion generation commands
 
-Adding pkgs is a bad practice beause it may create some circular dependancy?
+Not 100% sure but I would say that it makes `.override` possible.

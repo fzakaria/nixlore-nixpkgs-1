@@ -1,55 +1,47 @@
-From: "Chan Siu Man" <siuman.chan@gmail.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Refactor with `writableTmpDirAsHomeHook`
-Date: Sat, 22 Mar 2025 20:35:45 +0000
-Message-ID: <392193.patch.478e3d6656e0@nixpkgs.nixlore.dev>
-In-Reply-To: <392193@nixpkgs.nixlore.dev>
-References: <392193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.motmetrics: unbreak, 1.4.0-unstable-20240130 -> 1.4.0-unstable-2025-01-14
+Date: Sat, 22 Mar 2025 20:36:24 +0000
+Message-ID: <392194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392193/commits/478e3d6656e0d68b9d79b44ab52c7b42238ac58e
-X-GitHub-Login: Chan-Siu-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392194
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace ad-hoc `preBuild` and `postFixup` with `writableTmpDirAsHomeHook`.
----
- .../ibus-engines/ibus-table-chinese/default.nix        | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Updated to fix tests build as NumPy 2.0 removed `np.asfarray` in favor of `np.asarray`
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
-index b3fa027bec8a..ce6b3f39da03 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
-@@ -8,6 +8,7 @@
-   ibus-table,
-   python3,
-   cmake,
-+  writableTmpDirAsHomeHook,
- }:
- 
- let
-@@ -62,22 +63,15 @@ stdenv.mkDerivation {
-   # FileExistsError: [Errno 17] File exists: '/build/tmp.BfVAUM4llr/ibus-table-chinese/.local/share/ibus-table'
-   enableParallelBuilding = false;
- 
--  preBuild = ''
--    export HOME=$(mktemp -d)/ibus-table-chinese
--  '';
--
-   # Fix missing share/ibus-table, see https://github.com/NixOS/nixpkgs/issues/392191
-   postInstall = ''
-     cp -r /build/source/share/ibus-table $out/share
-   '';
- 
--  postFixup = ''
--    rm -rf $HOME
--  '';
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    writableTmpDirAsHomeHook
-   ];
- 
-   buildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392194
+base-commit: 14b181052ae039a4e15999810edf79acecf83bde

@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/syncthing: add missing `--fail` to `curl`
-Date: Sat, 22 Mar 2025 18:12:32 +0000
-Message-ID: <390742.c2745395848@nixpkgs.nixlore.dev>
-In-Reply-To: <390742@nixpkgs.nixlore.dev>
-References: <390742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edirect: init at 23.6.20250307
+Date: Sat, 22 Mar 2025 18:19:17 +0000
+Message-ID: <390723.rc2008831892@nixpkgs.nixlore.dev>
+In-Reply-To: <390723.rc1999388580@nixpkgs.nixlore.dev>
+References: <390723@nixpkgs.nixlore.dev> <390723.rc1999388580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390742#issuecomment-2745395848
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390723#discussion_r2008831892
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing the same in my local integration tests (repeated `curl: (22) The requested URL returned error: 404`, and eventually timeout). The NixOS tests don't have/see a problem though. I think we should revert until this is better understodd.
+> diff --git a/pkgs/by-name/ed/edirect/package.nix b/pkgs/by-name/ed/edirect/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +          cat > $out/bin/$tool <<EOF
+> +    #!/bin/sh
+> +    exec $out/edirect/$tool.$mainPlatform "\$@"
+> +    EOF
+> +          chmod +x $out/bin/$tool
+> +        done
+> +        for file in eaddress eblast econtact edirect efetch egquery einfo elink epost esearch espell etimelines esummary; do
+> +          if [ -f $file ]; then
+
+I moved them to passthru.tests.basic section

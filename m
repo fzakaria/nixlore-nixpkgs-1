@@ -1,15 +1,17 @@
-From: "tanya1866" <tanya1866@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copilot-language-server: fix dynamically linked error in copilot-language-server derivation
-Date: Sat, 22 Mar 2025 10:05:33 +0000
-Message-ID: <391748.c2745192559@nixpkgs.nixlore.dev>
-In-Reply-To: <391748@nixpkgs.nixlore.dev>
-References: <391748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vals: 0.39.2 -> 0.39.4
+Date: Sat, 22 Mar 2025 10:06:05 +0000
+Message-ID: <392043.r2707995503@nixpkgs.nixlore.dev>
+In-Reply-To: <392043@nixpkgs.nixlore.dev>
+References: <392043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391748#issuecomment-2745192559
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392043#pullrequestreview-2707995503
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure!
+Approved.
+
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

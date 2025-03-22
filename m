@@ -1,45 +1,218 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vlc: fix dependencies
-Date: Sat, 22 Mar 2025 13:45:50 +0000
-Message-ID: <392101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vlc: fix dependencies
+Date: Sat, 22 Mar 2025 13:45:51 +0000
+Message-ID: <392101.patch.453fba73eaa5@nixpkgs.nixlore.dev>
+In-Reply-To: <392101@nixpkgs.nixlore.dev>
+References: <392101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392101/commits/453fba73eaa50da0e83c74c4e86a39f9578cdf98
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Eliminate various problems with dependencies:
+* Add explicit dependencies on various libraries that are directly checked for,
+  and happened to work before because they leaked in.
+* Remove dependencies that were unused, either because VLC does not support
+  them (any more) or because they need to be paired with other dependencies
+  that were not present (and no one noticed).
+* Drop obsolete workarounds.
 ---
+ pkgs/by-name/vl/vlc/package.nix | 52 ++++++++++++++++-----------------
+ 1 file changed, 26 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392101
-base-commit: df75ed657f2b4fe80dd10566b70bc7b0e2e7963f
+diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
+index 38bb14b8b89c..f6052bcbfaa3 100644
+--- a/pkgs/by-name/vl/vlc/package.nix
++++ b/pkgs/by-name/vl/vlc/package.nix
+@@ -4,6 +4,7 @@
+   alsa-lib,
+   autoreconfHook,
+   avahi,
++  cairo,
+   curl,
+   dbus,
+   faad2,
+@@ -13,17 +14,18 @@
+   ffmpeg_6,
+   flac,
+   fluidsynth,
++  fontconfig,
+   freefont_ttf,
+   freetype,
+   fribidi,
+   genericUpdater,
+   gnutls,
++  harfbuzz,
++  libGL,
+   libSM,
+   libXext,
+   libXinerama,
+   libXpm,
+-  libXv,
+-  libXvMC,
+   libarchive,
+   libass,
+   libbluray,
+@@ -36,17 +38,19 @@
+   libgcrypt,
+   libgpg-error,
+   libjack2,
++  libjpeg,
+   libkate,
+   libmad,
+   libmatroska,
+   libmicrodns,
+   libmodplug,
++  libmpeg2,
+   libmtp,
+-  liboggz,
++  libogg,
+   libopus,
+   libplacebo_5,
++  libpng,
+   libpulseaudio,
+-  libraw1394,
+   librsvg,
+   libsForQt5,
+   libsamplerate,
+@@ -62,7 +66,6 @@
+   libxml2,
+   live555,
+   lua5,
+-  mpeg2dec,
+   ncurses,
+   perl,
+   pkg-config,
+@@ -74,7 +77,7 @@
+   speex,
+   srt,
+   stdenv,
+-  systemd,
++  systemdLibs,
+   taglib_1,
+   unzip,
+   wayland,
+@@ -109,6 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-JNu+HX367qCZTV3vC73iABdzRxNtv+Vz9bakzuJa+7A=";
+   };
+ 
++  depsBuildBuild = optionals waylandSupport [ pkg-config ];
++
+   nativeBuildInputs =
+     [
+       autoreconfHook
+@@ -133,17 +138,19 @@ stdenv.mkDerivation (finalAttrs: {
+       a52dec
+       alsa-lib
+       avahi
++      cairo
+       dbus
+       faad2
+       ffmpeg_6
+       flac
+       fluidsynth
++      fontconfig
++      freetype
+       fribidi
+       gnutls
++      harfbuzz
++      libGL
+       libSM
+-      libXpm
+-      libXv
+-      libXvMC
+       libarchive
+       libass
+       libbluray
+@@ -156,16 +163,18 @@ stdenv.mkDerivation (finalAttrs: {
+       libebml
+       libgcrypt
+       libgpg-error
++      libjpeg
+       libkate
+       libmad
+       libmatroska
+       libmodplug
++      libmpeg2
+       libmtp
+-      liboggz
++      libogg
+       libopus
+       libplacebo_5
++      libpng
+       libpulseaudio
+-      libraw1394
+       librsvg
+       libsamplerate
+       libspatialaudio
+@@ -179,26 +188,23 @@ stdenv.mkDerivation (finalAttrs: {
+       libvorbis
+       libxml2
+       lua5
+-      mpeg2dec
+       ncurses
+       samba
+       schroedinger
+       speex
+       srt
+-      systemd
++      systemdLibs
+       taglib_1
+       xcbutilkeysyms
+-      wayland-scanner # only required for configure script
+       zlib
+     ]
+-    ++ optionals (!stdenv.hostPlatform.isAarch && !onlyLibVLC) [ live555 ]
++    ++ optionals (!onlyLibVLC) [ live555 ]
+     ++ optionals jackSupport [ libjack2 ]
+     ++ optionals chromecastSupport [
+       libmicrodns
+       protobuf
+     ]
+     ++ optionals skins2Support [
+-      freetype
+       libXext
+       libXinerama
+       libXpm
+@@ -220,16 +226,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   env =
+     {
+-      # vlc depends on a c11-gcc wrapper script which we don't have so we need to
+-      # set the path to the compiler
++      # vlc searches for c11-gcc, c11, c99-gcc, c99, which don't exist and would be wrong for cross compilation anyway.
+       BUILDCC = "${pkgsBuildBuild.stdenv.cc}/bin/gcc";
+-      PKG_CONFIG_WAYLAND_SCANNER_WAYLAND_SCANNER = "wayland-scanner";
++      LIVE555_PREFIX = live555;
+     }
+     // lib.optionalAttrs stdenv.cc.isGNU {
+       NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+-    }
+-    // lib.optionalAttrs (!stdenv.hostPlatform.isAarch) {
+-      LIVE555_PREFIX = live555;
+     };
+ 
+   patches = [
+@@ -269,10 +271,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Most of the libraries are auto-detected so we don't need to set a bunch of
+   # "--enable-foo" flags here
+   configureFlags =
+-    [
+-      "--enable-srt" # Explicit enable srt to ensure the patch is applied.
+-      "--with-kde-solid=$out/share/apps/solid/actions"
+-    ]
++    [ "--with-kde-solid=$out/share/apps/solid/actions" ]
+     ++ optionals onlyLibVLC [ "--disable-vlc" ]
+     ++ optionals skins2Support [ "--enable-skins2" ]
+     ++ optionals waylandSupport [ "--enable-wayland" ]
+@@ -311,6 +310,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # should be the same as pkgsBuildBuild.qt5.qttranslations.
+   postFixup =
+     ''
++      patchelf --add-rpath ${libv4l}/lib "$out/lib/vlc/plugins/access/libv4l2_plugin.so"
+       find $out/lib/vlc/plugins -exec touch -d @1 '{}' ';'
+       ${
+         if stdenv.buildPlatform.canExecute stdenv.hostPlatform then "$out" else pkgsBuildBuild.libvlc

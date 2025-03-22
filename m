@@ -1,26 +1,15 @@
-From: "izelnakri" <izelnakri@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitbox-bridge: add systemd service and udev rule for linux distributions
-Date: Sat, 22 Mar 2025 14:22:44 +0000
-Message-ID: <391415.rc2008783362@nixpkgs.nixlore.dev>
-In-Reply-To: <391415.rc2008002154@nixpkgs.nixlore.dev>
-References: <391415@nixpkgs.nixlore.dev> <391415.rc2008002154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] orthanc-framework: init at 1.12.6, orthanc-plugin-dicomweb: init at 1.18
+Date: Sat, 22 Mar 2025 14:51:46 +0000
+Message-ID: <391361.merged.1742655106@nixpkgs.nixlore.dev>
+In-Reply-To: <391361@nixpkgs.nixlore.dev>
+References: <391361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391415#discussion_r2008783362
-X-GitHub-Login: izelnakri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391361
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
-> @@ -34,6 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      libudev-zero
->    ];
->  
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    mkdir -p $out/lib/systemd/user
-> +    substitute ${./bitbox-bridge.service} $out/lib/systemd/user/bitbox-bridge.service \
-> +      --subst-var-by bitbox-bridge $out/bin/bitbox-bridge
-> +    install -Dt $out/lib/udev/rules.d ${./rules.d}/*
-
-@JohnRTitor done, thanks for the reference!
+Merged into master as 588f479f49a913280620e6e6e71bd86aff5c093d.

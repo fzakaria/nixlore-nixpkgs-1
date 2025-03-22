@@ -1,47 +1,30 @@
-From: "schokotets" <schokotets@users.noreply.github.com>
+From: "schokotets" <schokotets@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] debootstrap: add mount to bin path
-Date: Sat, 22 Mar 2025 19:08:38 +0000
-Message-ID: <392180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] debootstrap: add mount to bin path
+Date: Sat, 22 Mar 2025 19:08:39 +0000
+Message-ID: <392180.patch.6a4c86d2b371@nixpkgs.nixlore.dev>
+In-Reply-To: <392180@nixpkgs.nixlore.dev>
+References: <392180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392180/commits/6a4c86d2b3711fcc4b205c5ed9688100356cb221
 X-GitHub-Login: schokotets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds the missing mount tool to the bin path.
-
-This fixes the `command mount not found` error caused by a call to `mount` in the `functions` script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/debootstrap/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392180
-base-commit: ed5d51c34f20b8c5d7563e8116a0647b79c5a905
+diff --git a/pkgs/by-name/de/debootstrap/package.nix b/pkgs/by-name/de/debootstrap/package.nix
+index ea3ec3fbb439..2249c20de5ff 100644
+--- a/pkgs/by-name/de/debootstrap/package.nix
++++ b/pkgs/by-name/de/debootstrap/package.nix
+@@ -37,6 +37,7 @@ let
+     gnused
+     gnutar
+     gzip
++    mount
+     perl
+     util-linux
+     wget

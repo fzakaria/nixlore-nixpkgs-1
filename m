@@ -1,95 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] sfml: 2.5.1 -> 3.0.0
-Date: Fri, 21 Mar 2025 20:40:31 +0000
-Message-ID: <387764.c2744406038@nixpkgs.nixlore.dev>
-In-Reply-To: <387764@nixpkgs.nixlore.dev>
-References: <387764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] webex: 44.10.2.31237 -> 45.2.0.31846
+Date: Sat, 22 Mar 2025 08:58:04 +0000
+Message-ID: <387923.r2707957615@nixpkgs.nixlore.dev>
+In-Reply-To: <387923@nixpkgs.nixlore.dev>
+References: <387923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764#issuecomment-2744406038
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387923#pullrequestreview-2707957615
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 387764`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/13998064642
-
----
-### `x86_64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- shadered
-- slade
-- sladeUnstable
-
-  :white_check_mark: 14 packages built:
-
-- antsimulator
-- dolphin-emu
-- dolphin-emu-primehack
-- empty-epsilon
-- libretro.dolphin
-- lutris
-- lutris-free
-- qstopmotion
-- retroarch-free
-- retroarch-full
-- sfml
-- sfml_2
-- simplenes
-- vbam
-
----
-### `aarch64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- shadered
-- slade
-- sladeUnstable
-
-  :white_check_mark: 12 packages built:
-
-- antsimulator
-- dolphin-emu
-- dolphin-emu-primehack
-- empty-epsilon
-- libretro.dolphin
-- qstopmotion
-- retroarch-free
-- retroarch-full
-- sfml
-- sfml_2
-- simplenes
-- vbam
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- dolphin-emu-primehack
-- shadered
-
-  :white_check_mark: 1 package built:
-
-- sfml
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- dolphin-emu-primehack
-- shadered
-
-  :white_check_mark: 1 package built:
-
-- sfml
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

@@ -1,39 +1,51 @@
 From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencl-clhpp: 2024.05.08 -> 2024.10.24
-Date: Sat, 22 Mar 2025 09:36:20 +0000
-Message-ID: <392046.patch.2d9586071aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clpeak: 1.1.0 -> 1.1.4
+Date: Sat, 22 Mar 2025 09:36:21 +0000
+Message-ID: <392046.patch.a4c3dd1f1219@nixpkgs.nixlore.dev>
 In-Reply-To: <392046@nixpkgs.nixlore.dev>
 References: <392046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392046/commits/2d9586071abab71ceedee8d2ad1acbf9a18ff8bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392046/commits/a4c3dd1f121912ef998d27a50844d8fcccf6553b
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest version as it is required by clpeak
+Updated version. Previous commit fixes the build, but as the library is
+updated, this build as a ton of warnings.
 ---
- pkgs/by-name/op/opencl-clhpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/clpeak/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencl-clhpp/package.nix b/pkgs/by-name/op/opencl-clhpp/package.nix
-index d9dbcd047b11..79c83c92ef7f 100644
---- a/pkgs/by-name/op/opencl-clhpp/package.nix
-+++ b/pkgs/by-name/op/opencl-clhpp/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/cl/clpeak/package.nix b/pkgs/by-name/cl/clpeak/package.nix
+index a9a0a5c4ee6b..ee022ea5e0f6 100644
+--- a/pkgs/by-name/cl/clpeak/package.nix
++++ b/pkgs/by-name/cl/clpeak/package.nix
+@@ -9,24 +9,16 @@
  
  stdenv.mkDerivation rec {
-   pname = "opencl-clhpp";
--  version = "2024.05.08";
-+  version = "2024.10.24";
+   pname = "clpeak";
+-  version = "1.1.0";
++  version = "1.1.4";
  
    src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCL-CLHPP";
-     tag = "v${version}";
--    sha256 = "sha256-bIm4tGqwWX0IPKH3BwLgkf0T7YFrkN6vemYvdPrqUpw=";
-+    hash = "sha256-b5f2qFJqLdGEMGnaUY8JmWj2vjZscwLua4FhgC4YP+k=";
+     owner = "krrishnarraj";
+     repo = "clpeak";
+     tag = version;
+     fetchSubmodules = true;
+-    sha256 = "1wkjpvn4r89c3y06rv7gfpwpqw6ljmqwz0w0mljl9y5hn1r4pkx2";
++    hash = "sha256-unQLZ5EExL9lU2XuYLJjASeFzDA74+TnU0CQTWyNYiQ=";
    };
  
-   nativeBuildInputs = [
+-  patches = [
+-    # The cl.hpp header was removed from opencl-clhpp. This patch
+-    # updates clpeak to use the new cp2.hpp header. The patch comes
+-    # from the following PR and was updated to apply against more
+-    # recent versions: https://github.com/krrishnarraj/clpeak/pull/46
+-    ./clpeak-clhpp2.diff
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [

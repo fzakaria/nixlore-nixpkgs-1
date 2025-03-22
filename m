@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliflux: init at 1.8.0
-Date: Sat, 22 Mar 2025 23:30:25 +0000
-Message-ID: <391697.rc2008971511@nixpkgs.nixlore.dev>
-In-Reply-To: <391697.rc2006714270@nixpkgs.nixlore.dev>
-References: <391697@nixpkgs.nixlore.dev> <391697.rc2006714270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-about: 0.6.6 -> 0.7.1
+Date: Sat, 22 Mar 2025 23:39:13 +0000
+Message-ID: <392011.c2745916614@nixpkgs.nixlore.dev>
+In-Reply-To: <392011@nixpkgs.nixlore.dev>
+References: <392011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391697#discussion_r2008971511
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392011#issuecomment-2745916614
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cliflux/package.nix b/pkgs/by-name/cl/cliflux/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  buildInputs =
-> +    [
-> +      openssl
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.Security
-> +      darwin.apple_sdk.frameworks.SystemConfiguration
+> I think this might've broken zed-editor
 
-I think the sdk is contained in the stdenv now, so you can just omit this and it should just work.
+Indeed:
+```
+Executing cargoBuildHook
+Installing cargo-about@^0.6...
+error: could not find `cargo-about` in registry `crates-io` with version `^0.6`
+```

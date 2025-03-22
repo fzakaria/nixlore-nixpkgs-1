@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mrpack-install: init at 0.16.10
-Date: Sat, 22 Mar 2025 22:13:35 +0000
-Message-ID: <381959.rc2008956930@nixpkgs.nixlore.dev>
-In-Reply-To: <381959.patch.a6f2e1f2f148@nixpkgs.nixlore.dev>
-References: <381959@nixpkgs.nixlore.dev> <381959.patch.a6f2e1f2f148@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 23:48:12 +0000
+Message-ID: <381959.rc2008974571@nixpkgs.nixlore.dev>
+In-Reply-To: <381959.rc2008956930@nixpkgs.nixlore.dev>
+References: <381959@nixpkgs.nixlore.dev> <381959.rc2008956930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381959#discussion_r2008956930
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381959#discussion_r2008974571
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,21 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-s"
 > +    "-w"
 
-```suggestion
-    "-w"
-    "-X github.com/nothub/mrpack-install/buildinfo.version=${version}"
-    "-X github.com/nothub/mrpack-install/buildinfo.date=1970-01-01T00:00:00Z"
-```
-
-Otherwise you get:
-```
-> mrpack-install version
-mrpack-install ?
-```
-
-To verify it works you can add
-```
-doInstallCheck = true;
-nativeInstallCheckInputs = [ versionCheckHook ];
-versionCheckProgramArg = [ "version" ];
-```
+Should `buildinfo.date` be set to the current date during buildtime? Or does it simply not matter?

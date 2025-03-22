@@ -1,41 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfoundry-cli: 8.10.2 -> 8.11.0
-Date: Sat, 22 Mar 2025 12:29:11 +0000
-Message-ID: <392080.patch.55d1a6db69ca@nixpkgs.nixlore.dev>
-In-Reply-To: <392080@nixpkgs.nixlore.dev>
-References: <392080@nixpkgs.nixlore.dev>
+Subject: Update Request: pkg/buffybox -> 56a9867e90ece88596e330774da64cf277069b59
+Date: Sat, 22 Mar 2025 12:41:47 +0000
+Message-ID: <392081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392080/commits/55d1a6db69ca85a13073a3295b990ef7c3df43ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392081
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudfoundry-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cl/cloudfoundry-cli/package.nix b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
-index fb6525acaa82..4e7815a6ad79 100644
---- a/pkgs/by-name/cl/cloudfoundry-cli/package.nix
-+++ b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "cloudfoundry-cli";
--  version = "8.10.2";
-+  version = "8.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-+1+EXcbGs2e1kqvHF5kK1yQGNPkw0ZA6djJeDFtMsDs=";
-+    sha256 = "sha256-1OJWkhXw/VYerQgaYFgX6mPIAtD3GKDhI+/a8TJS5Yg=";
-   };
--  vendorHash = "sha256-IyPTsVQSHXiMsF3N0b6udnV4EY5nTIyBx4zGM/2SL/c=";
-+  vendorHash = "sha256-c0RThHxnT/OU+sFZlACKoFYmFM1P3XItvF0XiGKBVZ8=";
- 
-   subPackages = [ "." ];
- 
+- Unstable (25.05)
+
+### Package name
+
+buffybox
+
+### Upstream version
+
+56a9867e90ece88596e330774da64cf277069b59
+
+### Nixpkgs version
+
+a84ebe20c6bc2ecbcfb000a50776219f48d134cc
+
+### Changelog
+
+Supposedly fixes https://github.com/NixOS/nixpkgs/issues/377004
+
+### Notify maintainers
+
+@uninsane 
+
+I know that I could do a PR straight away. However, Github doesn't let me create another fork (I have https://github.com/NixOS/nixpkgs/pull/391574 open and can't just delete the repo).
+
+This fixes a critical issue that's currently present on nixos-unstable.
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/392081

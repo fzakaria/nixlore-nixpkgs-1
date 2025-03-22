@@ -1,114 +1,45 @@
-From: "TilCreator" <TilCreator@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: octodns-providers.bind
-Date: Fri, 11 Dec 2026 17:54:49 +0000
-Message-ID: <600935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rio-stac: init at 0.10.1
+Date: Sat, 22 Mar 2025 10:21:57 +0000
+Message-ID: <392056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600935
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392056
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Stable (26.11)
-
-### Steps to reproduce
-
-`nix build nixpkgs/nixos-26.11#octodns-providers.bind`
-(`nix build nixpkgs/dd3cfcafd3168dacca0c76edcb40f60247041ade#octodns-providers.bind`)
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/356156342
-
-### Relevant log output
-```console
-...
-Running phase: pytestCheckPhase
-@nix {"action":"setPhase","phase":"pytestCheckPhase"}
-Executing pytestCheckPhase
-pytest flags: -m pytest -W ignore::DeprecationWarning
-============================= test session starts ==============================
-platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.7.0
-rootdir: /build/source
-configfile: pyproject.toml
-collected 0 items / 1 error                                                    
-
-==================================== ERRORS ====================================
-_____________ ERROR collecting tests/test_provider_octodns_bind.py _____________
-tests/test_provider_octodns_bind.py:47: in <module>
-    class TestAxfrSource(TestCase):
-tests/test_provider_octodns_bind.py:50: in TestAxfrSource
-    forward_zonefile = dns.zone.from_file(
-/nix/store/wdhw2lds36r7r0nssmalg143ss11lb58-python3.14-dnspython-2.9.2/lib/python3.14/site-packages/dns/zone.py:1471: in from_file
-    return _from_text(
-/nix/store/wdhw2lds36r7r0nssmalg143ss11lb58-python3.14-dnspython-2.9.2/lib/python3.14/site-packages/dns/zone.py:1317: in _from_text
-    reader.read()
-/nix/store/wdhw2lds36r7r0nssmalg143ss11lb58-python3.14-dnspython-2.9.2/lib/python3.14/site-packages/dns/zonefile.py:605: in read
-    raise ex.with_traceback(tb) from None
-/nix/store/wdhw2lds36r7r0nssmalg143ss11lb58-python3.14-dnspython-2.9.2/lib/python3.14/site-packages/dns/zonefile.py:598: in read
-    self._rr_line()
-/nix/store/wdhw2lds36r7r0nssmalg143ss11lb58-python3.14-dnspython-2.9.2/lib/python3.14/site-packages/dns/zonefile.py:338: in _rr_line
-    rd = dns.rdata.from_text(
-/nix/store/wdhw2lds36r7r0nssmalg143ss11lb58-python3.14-dnspython-2.9.2/lib/python3.14/site-packages/dns/rdata.py:903: in from_text
-    with dns.exception.ExceptionWrapper(dns.exception.SyntaxError):
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/wdhw2lds36r7r0nssmalg143ss11lb58-python3.14-dnspython-2.9.2/lib/python3.14/site-packages/dns/exception.py:165: in __exit__
-    raise self.exception_class(str(exc_val)) from exc_val
-E   dns.exception.SyntaxError: ./tests/zones/unit.tests.tst:61: certificate association data length inconsistent with matching type
-=========================== short test summary info ============================
-ERROR tests/test_provider_octodns_bind.py - dns.exception.SyntaxError: ./tests/zones/unit.tests.tst:61: certificate ass...
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 0.67s ===============================
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.65, NixOS, 26.05 (Yarara), 26.05.20261129.9aa1957`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.3
-System type: x86_64-linux
-Additional system types: aarch64-linux, i686-linux, riscv64-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/tilcreator/.config/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/6n4axnhcm8wdc3y2wxarz3i17lba530r-lix-2.94.3/share`
- - nixpkgs: `/nix/store/pdybkdjjp2p60myrw36ri5np3nfps30r-source`
-
-### Notify maintainers
-
-@anthonyroussel
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/600935
+GitHub: https://github.com/NixOS/nixpkgs/pull/392056
+base-commit: 8a8d92ffc5487fb2719479830af8b89dba169ced

@@ -1,15 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Sat, 22 Mar 2025 10:39:13 +0000
-Message-ID: <391520.c2745205411@nixpkgs.nixlore.dev>
-In-Reply-To: <391520@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsx: init at 4.19.3
+Date: Sat, 22 Mar 2025 11:30:54 +0000
+Message-ID: <391467.rc2008752425@nixpkgs.nixlore.dev>
+In-Reply-To: <391467.patch.2f0949c45d38@nixpkgs.nixlore.dev>
+References: <391467@nixpkgs.nixlore.dev> <391467.patch.2f0949c45d38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2745205411
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391467#discussion_r2008752425
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adfaure you need to follow the contributing guide about how to retarget an MR, to avoid mass-pinging people.
+> diff --git a/pkgs/by-name/ts/tsx/package.nix b/pkgs/by-name/ts/tsx/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    ln -s $out/lib/tsx/dist/cli.mjs $out/bin/tsx
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.tests = {
+> +    version = testers.testVersion {
+> +      package = tsx;
+
+Use versionCheckHook instead

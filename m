@@ -1,13 +1,13 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "arichtman" <arichtman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubectl-kcl: init at 0.9.0
-Date: Sat, 22 Mar 2025 22:20:54 +0000
-Message-ID: <391282.rc2008957980@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 23:01:03 +0000
+Message-ID: <391282.rc2008967778@nixpkgs.nixlore.dev>
 In-Reply-To: <391282.rc2008483920@nixpkgs.nixlore.dev>
 References: <391282@nixpkgs.nixlore.dev> <391282.rc2008483920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391282#discussion_r2008957980
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391282#discussion_r2008967778
+X-GitHub-Login: arichtman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildGoModule rec {
 
-heres an example https://github.com/NixOS/nixpkgs/blob/e75df401eee75e6d95d47c32167eb8ee589121a2/pkgs/by-name/gl/glance/package.nix#L9
+amended

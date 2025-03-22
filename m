@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jamesdsp
-Date: Sat, 22 Mar 2025 02:20:53 +0000
-Message-ID: <389609.closed.1742610053@nixpkgs.nixlore.dev>
-In-Reply-To: <389609@nixpkgs.nixlore.dev>
-References: <389609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix khelpcenter manpages
+Date: Sat, 22 Mar 2025 05:44:56 +0000
+Message-ID: <389602.rc2008673630@nixpkgs.nixlore.dev>
+In-Reply-To: <389602.patch.513de13f422f@nixpkgs.nixlore.dev>
+References: <389602@nixpkgs.nixlore.dev> <389602.patch.513de13f422f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389609
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r2008673630
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/kde/gear/khelpcenter/default.nix b/pkgs/kde/gear/khelpcenter/default.nix
+> @@ -1,14 +1,29 @@
+> [...]
+>  }:
+>  mkKdeDerivation {
+>    pname = "khelpcenter";
+>  
+>    extraBuildInputs = [
+>      qtwebengine
+>      xapian
+> +    python3
+
+Does it maybe also need `patchShebangs` to actually process the Python scripts?

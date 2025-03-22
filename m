@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: replace pg_config with custom script
-Date: Sat, 22 Mar 2025 16:46:57 +0000
-Message-ID: <388807.c2745352241@nixpkgs.nixlore.dev>
-In-Reply-To: <388807@nixpkgs.nixlore.dev>
-References: <388807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] git-dump: init at 1.0.8
+Date: Sat, 22 Mar 2025 16:48:47 +0000
+Message-ID: <388988.c2745353480@nixpkgs.nixlore.dev>
+In-Reply-To: <388988@nixpkgs.nixlore.dev>
+References: <388988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388807#issuecomment-2745352241
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388988#issuecomment-2745353480
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll make sure I'll leave a note when I want to review, but I'm short on time.
+## `nixpkgs-review` result
 
-Yes, please. I didn't want to ping you too often, not wanting to put pressure on you.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388988`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- git-dumper
+- git-dumper.dist

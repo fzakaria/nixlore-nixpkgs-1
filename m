@@ -1,29 +1,26 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofaxip: init at 1.4-2
-Date: Sat, 22 Mar 2025 16:10:39 +0000
-Message-ID: <391990.rc2008805501@nixpkgs.nixlore.dev>
-In-Reply-To: <391990.patch.ee98c16f27a6@nixpkgs.nixlore.dev>
-References: <391990@nixpkgs.nixlore.dev> <391990.patch.ee98c16f27a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miktex: init at 25.2
+Date: Sat, 22 Mar 2025 16:13:13 +0000
+Message-ID: <391729.c2745337659@nixpkgs.nixlore.dev>
+In-Reply-To: <391729@nixpkgs.nixlore.dev>
+References: <391729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391990#discussion_r2008805501
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391729#issuecomment-2745337659
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gofaxip/package.nix b/pkgs/by-name/go/gofaxip/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "gofaxip";
-> +  version = "1.4-2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gonicus";
-> +    repo = pname;
-> +    rev = "v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391729`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miktex

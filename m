@@ -1,32 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: 9.11 -> 9.12
-Date: Sat, 22 Mar 2025 13:04:40 +0000
-Message-ID: <391978.c2745259336@nixpkgs.nixlore.dev>
-In-Reply-To: <391978@nixpkgs.nixlore.dev>
-References: <391978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: init at 1.14.2
+Date: Sat, 22 Mar 2025 13:05:46 +0000
+Message-ID: <391924.rc2008768620@nixpkgs.nixlore.dev>
+In-Reply-To: <391924.patch.201020854719@nixpkgs.nixlore.dev>
+References: <391924@nixpkgs.nixlore.dev> <391924.patch.201020854719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391978#issuecomment-2745259336
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391924#discussion_r2008768620
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ldflags =
+> +    [
+> +      "-s"
+> +      "-w"
+> +      "-X=github.com/TecharoHQ/anubis.Version=v${finalAttrs.version}"
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +      "-extldflags=-static"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391978`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- openroad
-
-  :white_check_mark: 3 packages built:
-
-- or-tools
-- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
-- python313Packages.ortools (python313Packages.ortools.python)
+Is this really necessary? At least on x86_64-linux the build also succeeds without this flag and the exact same binary is produced.

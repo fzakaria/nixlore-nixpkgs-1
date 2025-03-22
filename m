@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miktex: init at 25.2
-Date: Sat, 22 Mar 2025 17:58:42 +0000
-Message-ID: <391729.merged.1742666322@nixpkgs.nixlore.dev>
-In-Reply-To: <391729@nixpkgs.nixlore.dev>
-References: <391729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.46.6_=E2=86=92_2.48.0?=
+Date: Sat, 22 Mar 2025 17:59:57 +0000
+Message-ID: <391948.merged.1742666397@nixpkgs.nixlore.dev>
+In-Reply-To: <391948@nixpkgs.nixlore.dev>
+References: <391948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391729
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391948
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 125648ac1cfab8a4ed9cf87111859b5bb51ad004.
+Merged into master as 6c57ac8b3090d7022bd5ac1a072f297bdbdd6311.

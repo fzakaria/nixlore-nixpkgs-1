@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.pylamarzocco: 1.4.7 -> 1.4.9
-Date: Sat, 22 Mar 2025 00:19:00 +0000
-Message-ID: <391980.patch.e14f01ddf1e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.python-snoo: 0.6.3 -> 0.6.4
+Date: Sat, 22 Mar 2025 00:19:01 +0000
+Message-ID: <391980.patch.6fc12971c082@nixpkgs.nixlore.dev>
 In-Reply-To: <391980@nixpkgs.nixlore.dev>
 References: <391980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391980/commits/e14f01ddf1e96ccf8457dd68b9f0faf5f40a433c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391980/commits/6fc12971c082cec6fc5691b507e5945e83298304
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zweckj/pylamarzocco/compare/refs/tags/v1.4.7...v1.4.9
-
-Changelog: https://github.com/zweckj/pylamarzocco/releases/tag/v1.4.9
+https://github.com/Lash-L/python-snoo/blob/v0.6.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/pylamarzocco/default.nix | 4 ++--
+ pkgs/development/python-modules/python-snoo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
-index 11d436be1ab9..12ea16c04f45 100644
---- a/pkgs/development/python-modules/pylamarzocco/default.nix
-+++ b/pkgs/development/python-modules/pylamarzocco/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/python-snoo/default.nix b/pkgs/development/python-modules/python-snoo/default.nix
+index 688d3f031d14..f50582fe90ec 100644
+--- a/pkgs/development/python-modules/python-snoo/default.nix
++++ b/pkgs/development/python-modules/python-snoo/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "pylamarzocco";
--  version = "1.4.7";
-+  version = "1.4.9";
+   pname = "python-snoo";
+-  version = "0.6.3";
++  version = "0.6.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "zweckj";
-     repo = "pylamarzocco";
+   src = fetchFromGitHub {
+     owner = "Lash-L";
+     repo = "python-snoo";
      tag = "v${version}";
--    hash = "sha256-H3TCuTD6T/KPUGndtYoWtFum1LTwrJe18iyKrsWFZnc=";
-+    hash = "sha256-rEN1z+gkQjWjDkISdnn0KsxVzzPSKGPI/+VeYclIvkI=";
+-    hash = "sha256-kY8LetiY5wMJ6BMeoWK8al1PDC00ODU8B4CXesxBZSU=";
++    hash = "sha256-Lzyh9DbU9opKxx/2eb2yDEmwHCHsDkbcU6Xhqj0qOaU=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

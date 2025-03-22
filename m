@@ -1,31 +1,19 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libserialport: enable on windows
-Date: Sat, 22 Mar 2025 16:29:51 +0000
-Message-ID: <392144.patch.db35edb2001b@nixpkgs.nixlore.dev>
-In-Reply-To: <392144@nixpkgs.nixlore.dev>
-References: <392144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.types-pytz: 2025.1.0.20250204 -> 2025.1.0.20250318
+Date: Sat, 22 Mar 2025 16:30:04 +0000
+Message-ID: <392105.r2708083390@nixpkgs.nixlore.dev>
+In-Reply-To: <392105@nixpkgs.nixlore.dev>
+References: <392105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392144/commits/db35edb2001b49d6bb080da731ea81136f8c390f
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392105#pullrequestreview-2708083390
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libserialport/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libserialport/package.nix b/pkgs/by-name/li/libserialport/package.nix
-index 77f9c1a4d8e6..084b9c812648 100644
---- a/pkgs/by-name/li/libserialport/package.nix
-+++ b/pkgs/by-name/li/libserialport/package.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Cross-platform shared library for serial port access";
-     homepage = "https://sigrok.org/";
-     license = lib.licenses.gpl3Plus;
--    platforms = with lib; platforms.linux ++ platforms.darwin;
-+    platforms = with lib; platforms.linux ++ platforms.darwin ++ platforms.windows;
-     maintainers = [ lib.maintainers.bjornfor ];
-   };
- })
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

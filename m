@@ -1,17 +1,15 @@
-From: "AlekSi" <AlekSi@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] FerretDB document defaults, PostgreSQL default URL, disable telemetry
-Date: Mon, 10 Feb 2025 09:17:34 +0000
-Message-ID: <288493.c2647388057@nixpkgs.nixlore.dev>
-In-Reply-To: <288493@nixpkgs.nixlore.dev>
-References: <288493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.customisation: add makeOverridableGeneric
+Date: Sat, 22 Mar 2025 00:39:40 +0000
+Message-ID: <288431.closed.1742603980@nixpkgs.nixlore.dev>
+In-Reply-To: <288431@nixpkgs.nixlore.dev>
+References: <288431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288493#issuecomment-2647388057
-X-GitHub-Login: AlekSi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288431
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @AlekSi hey! It's kind of an [unwritten rule](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+optout&type=code) inside of nixpkgs to disable telemetry by default. Some of our users expect it.
-
-It is ironic to see `mongosh` [being in a better position](https://github.com/NixOS/nixpkgs/issues/190573) than FerretDB.
+Closed without merging.

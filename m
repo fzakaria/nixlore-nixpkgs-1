@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plpgsql_check: 2.7.15 -> 2.8.1
-Date: Sat, 22 Mar 2025 15:49:28 +0000
-Message-ID: <391954.r2708076220@nixpkgs.nixlore.dev>
-In-Reply-To: <391954@nixpkgs.nixlore.dev>
-References: <391954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio-for-platform: stable 2023.2.1.20 -> 2024.2.2.13, canary 2023.3.2.1 -> 2024.3.1.9
+Date: Sat, 22 Mar 2025 15:53:06 +0000
+Message-ID: <391694.merged.1742658786@nixpkgs.nixlore.dev>
+In-Reply-To: <391694@nixpkgs.nixlore.dev>
+References: <391694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391954#pullrequestreview-2708076220
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391694
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No point in updating, yet, because the only change is removal for support for PostgreSQL 13, which we still support.
+Merged into master as f263f125062e214671335aee37d20d8a1c1f6ac0.

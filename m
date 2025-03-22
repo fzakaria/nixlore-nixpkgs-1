@@ -1,26 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scss-lint: update ffi dependency 1.17.2 -> 1.17.4
-Date: Sat, 22 Mar 2025 15:56:46 +0000
-Message-ID: <392132.c2745331290@nixpkgs.nixlore.dev>
-In-Reply-To: <392132@nixpkgs.nixlore.dev>
-References: <392132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email for drawbu
+Date: Sat, 22 Mar 2025 16:01:33 +0000
+Message-ID: <392130.r2708078456@nixpkgs.nixlore.dev>
+In-Reply-To: <392130@nixpkgs.nixlore.dev>
+References: <392130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392132#issuecomment-2745331290
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392130#pullrequestreview-2708078456
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392132`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scss-lint
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

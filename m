@@ -1,37 +1,527 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: init at 1.14.2
-Date: Sat, 22 Mar 2025 11:56:37 +0000
-Message-ID: <391924.r2708014057@nixpkgs.nixlore.dev>
-In-Reply-To: <391924@nixpkgs.nixlore.dev>
-References: <391924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.tensorflow: cleanup dependencies
+Date: Sat, 22 Mar 2025 12:02:53 +0000
+Message-ID: <391992.c2745237971@nixpkgs.nixlore.dev>
+In-Reply-To: <391992@nixpkgs.nixlore.dev>
+References: <391992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391924#pullrequestreview-2708014057
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391992#issuecomment-2745237971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391924`
+Command: `nixpkgs-review pr 391992`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 12 packages marked as broken and skipped:
 
-- anubis
+- piper-train
+- piper-train.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 166 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- exo
+- exo.dist
+- frigate
+- gemmi (python312Packages.gemmi)
+- gpt2tc
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.atomman
+- python312Packages.atomman.dist
+- python312Packages.atopile
+- python312Packages.atopile.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.boost-histogram
+- python312Packages.boost-histogram.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flaxlib
+- python312Packages.flaxlib.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.hist
+- python312Packages.hist.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.nanobind
+- python312Packages.nanobind.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.phonopy
+- python312Packages.phonopy.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.soxr
+- python312Packages.soxr.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.tensorflow (python312Packages.tensorflow-bin, python312Packages.tensorflowWithoutCuda)
+- python312Packages.tensorflow.dist (python312Packages.tensorflow-bin.dist, python312Packages.tensorflowWithoutCuda.dist)
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tensorflowWithCuda
+- python312Packages.tensorflowWithCuda.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- supergee
+- tts
+- tts.dist
+- voicevox
+- voicevox-engine
+- voicevox-engine.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- witnessme
+- witnessme.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 157 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- frigate
+- gemmi (python312Packages.gemmi)
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.atomman
+- python312Packages.atomman.dist
+- python312Packages.atopile
+- python312Packages.atopile.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.boost-histogram
+- python312Packages.boost-histogram.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flaxlib
+- python312Packages.flaxlib.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.hist
+- python312Packages.hist.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.nanobind
+- python312Packages.nanobind.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.phonopy
+- python312Packages.phonopy.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.soxr
+- python312Packages.soxr.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.tensorflow (python312Packages.tensorflow-bin, python312Packages.tensorflowWithoutCuda)
+- python312Packages.tensorflow.dist (python312Packages.tensorflow-bin.dist, python312Packages.tensorflowWithoutCuda.dist)
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- supergee
+- tts
+- tts.dist
+- voicevox
+- voicevox-engine
+- voicevox-engine.dist
+- witnessme
+- witnessme.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 10 packages marked as broken and skipped:
 
-- anubis
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.oryx
+- python312Packages.oryx.dist
+- python312Packages.treex
+- python312Packages.treex.dist
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+  :white_check_mark: 124 packages built:
+
+- beets (beetsPackages.beets, beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)
+- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
+- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
+- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
+- gemmi (python312Packages.gemmi)
+- pianotrans
+- pianotrans.dist
+- python312Packages.atomman
+- python312Packages.atomman.dist
+- python312Packages.atopile
+- python312Packages.atopile.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.boost-histogram
+- python312Packages.boost-histogram.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.ducc0
+- python312Packages.ducc0.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flaxlib
+- python312Packages.flaxlib.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.hist
+- python312Packages.hist.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.librosa
+- python312Packages.librosa.dist
+- python312Packages.manifold3d
+- python312Packages.manifold3d.dist
+- python312Packages.mhcflurry
+- python312Packages.mhcflurry.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.nanobind
+- python312Packages.nanobind.dist
+- python312Packages.nifty8
+- python312Packages.nifty8.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.phonopy
+- python312Packages.phonopy.dist
+- python312Packages.piano-transcription-inference
+- python312Packages.piano-transcription-inference.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pymanopt
+- python312Packages.pymanopt.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+- python312Packages.soxr
+- python312Packages.soxr.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.tensorflow (python312Packages.tensorflow-bin, python312Packages.tensorflowWithoutCuda)
+- python312Packages.tensorflow.dist (python312Packages.tensorflow-bin.dist, python312Packages.tensorflowWithoutCuda.dist)
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchlibrosa
+- python312Packages.torchlibrosa.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- tts
+- tts.dist
+- voicevox
+- voicevox-engine
+- voicevox-engine.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- witnessme
+- witnessme.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist

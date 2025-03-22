@@ -1,40 +1,58 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium,chromedriver: 134.0.6998.117 -> 134.0.6998.165
-Date: Sat, 22 Mar 2025 01:28:31 +0000
-Message-ID: <391997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium,chromedriver: 134.0.6998.117 -> 134.0.6998.165
+Date: Sat, 22 Mar 2025 01:28:32 +0000
+Message-ID: <391997.patch.2752f75d67fc@nixpkgs.nixlore.dev>
+In-Reply-To: <391997@nixpkgs.nixlore.dev>
+References: <391997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391997/commits/2752f75d67fc7f7021540b6b611871b522944000
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://chromereleases.googleblog.com/2025/03/stable-channel-update-for-desktop_21.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/391997
-base-commit: 0740f6f238767d4caf9afe774d3e88105766dfc6
+ .../networking/browsers/chromium/info.json         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index 833face57d65..5bc9fdf260dc 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -1,9 +1,9 @@
+ {
+   "chromium": {
+-    "version": "134.0.6998.117",
++    "version": "134.0.6998.165",
+     "chromedriver": {
+-      "hash_darwin": "sha256-/o95v3X6mot2yReOEazoCNvfhuDm6xy/O1ksb0blWzU=",
+-      "hash_darwin_aarch64": "sha256-9CFDVWt/UPg1mgP1lc7uVrzNV6Eiy8Ze/svoJNmT8Mw="
++      "hash_darwin": "sha256-yiURcjAoIksCZYJMTVygUtud+IQcKSDDDdGlXMHWtFY=",
++      "hash_darwin_aarch64": "sha256-pkZBqQL7UqT9BWRbrdnbVn+u3Obth1g+0B/PPnAJj40="
+     },
+     "deps": {
+       "depot_tools": {
+@@ -19,8 +19,8 @@
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "cbb247b860ca6b9b18dfa791157e274eab8cad6e",
+-        "hash": "sha256-StWP7bsmD5Byn9uLZz6mo/OTChUsW1Y0RhxuofsPLbY=",
++        "rev": "fd886e2cb29dd984c13deec032832dee68d8abe3",
++        "hash": "sha256-xD06hGSrccTGB6fUGw0b7RrGNBQjNmdGKPaRqhXVVOY=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -360,8 +360,8 @@
+       },
+       "src/third_party/icu": {
+         "url": "https://chromium.googlesource.com/chromium/deps/icu.git",
+-        "rev": "bbccc2f6efc1b825de5f2c903c48be685cd0cf22",
+-        "hash": "sha256-O9qrAt8lwNBg5LCVz+SfTe48uJx8onVYwn0LRXIhUvY="
++        "rev": "c9fb4b3a6fb54aa8c20a03bbcaa0a4a985ffd34b",
++        "hash": "sha256-Omv4sp9z44eINXtaE0+1TzIU1q2hWviANA79fmkF78U="
+       },
+       "src/third_party/jsoncpp/source": {
+         "url": "https://chromium.googlesource.com/external/github.com/open-source-parsers/jsoncpp.git",

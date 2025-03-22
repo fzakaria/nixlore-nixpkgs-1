@@ -1,63 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: 0.2.52 -> 0.2.53
-Date: Sat, 22 Mar 2025 12:26:08 +0000
-Message-ID: <392078.patch.51b2c5ff607f@nixpkgs.nixlore.dev>
-In-Reply-To: <392078@nixpkgs.nixlore.dev>
-References: <392078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cramfsprogs: 1.1 -> 2.1-unstable-2025-01-27
+Date: Sat, 22 Mar 2025 12:26:18 +0000
+Message-ID: <392079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392078/commits/51b2c5ff607fe6a4cb494fc0ab74119d85720f51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392079
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-code/package-lock.json | 8 ++++----
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+cramfsprogs 1.1 is not compiling anymore. Use the latest version recommended by the Linux kernel documentation: https://docs.kernel.org/filesystems/cramfs.html
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 7d6fd4f611e9..1cfca599fc7f 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -5,13 +5,13 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "@anthropic-ai/claude-code": "^0.2.52"
-+        "@anthropic-ai/claude-code": "^0.2.53"
-       }
-     },
-     "node_modules/@anthropic-ai/claude-code": {
--      "version": "0.2.52",
--      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-0.2.52.tgz",
--      "integrity": "sha512-r+t2xAEoimXNJCytZ2uPGx3sP7dG6sA7kGoV16QtnAYjghB/k8YHB4Fq5sIumekYfHUWEp75CcwZ73cmIlrjYg==",
-+      "version": "0.2.53",
-+      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-0.2.53.tgz",
-+      "integrity": "sha512-DKXGjSsu2+rc1GaAdOjRqD7fMLvyQgwi/sqf6lLHWQAarwYxR/ahbSheu7h1Ub0wm0htnuIqgNnmNZUM43w/3Q==",
-       "hasInstallScript": true,
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 93f6a754bec3..50b2b1fd24ac 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -6,14 +6,14 @@
- 
- buildNpmPackage rec {
-   pname = "claude-code";
--  version = "0.2.52";
-+  version = "0.2.53";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
--    hash = "sha256-Yhsmc95rzMEMB2e4Chs6E8r2cFZeOPAs6pH5fH5nC5E=";
-+    hash = "sha256-oWXtIGJwVe/LwAlIWfpA5Jn9zZWQtjw03DkyQ/Sg08c=";
-   };
- 
--  npmDepsHash = "sha256-L+aGG3qHdoO+pdgSq+BhbhDszmIWWssqbyviytokzuI=";
-+  npmDepsHash = "sha256-3igDt1N77LJu5Dq9uK3bd90sfYZkjBOt5ArvoRibFeo=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+It's a drop-in replacement and less abandoned than the original cramfsprogs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392079
+base-commit: d1c33372d10e7700fef57b986feec6d1051f5a8b

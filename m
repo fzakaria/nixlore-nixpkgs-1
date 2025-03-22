@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [24.11] immich: 1.127.0 -> 1.129.0
-Date: Sat, 22 Mar 2025 09:03:16 +0000
-Message-ID: <391089.merged.1742634196@nixpkgs.nixlore.dev>
-In-Reply-To: <391089@nixpkgs.nixlore.dev>
-References: <391089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gose: 0.9.0 -> 0.10.2
+Date: Sat, 22 Mar 2025 09:53:30 +0000
+Message-ID: <391264.r2707993657@nixpkgs.nixlore.dev>
+In-Reply-To: <391264@nixpkgs.nixlore.dev>
+References: <391264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391089
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391264#pullrequestreview-2707993657
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 57b62074a9902b3a31cc0768ad40dc8047d1e3f4.
+Approved.
+
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

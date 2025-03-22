@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shear: 1.1.9 -> 1.1.11
-Date: Sat, 22 Mar 2025 13:42:45 +0000
-Message-ID: <392042.merged.1742650965@nixpkgs.nixlore.dev>
-In-Reply-To: <392042@nixpkgs.nixlore.dev>
-References: <392042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: init at 1.0.2
+Date: Sat, 22 Mar 2025 13:42:58 +0000
+Message-ID: <392040.rc2008774819@nixpkgs.nixlore.dev>
+In-Reply-To: <392040.rc2008739956@nixpkgs.nixlore.dev>
+References: <392040@nixpkgs.nixlore.dev> <392040.rc2008739956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392042
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392040#discussion_r2008774819
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b97dab26cf039608fa6130caf3f00dc33b5d199e.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1183,6 +1183,8 @@ with pkgs;
+>  
+>    bump2version = with python3Packages; toPythonApplication bump2version;
+>  
+> +  bump-my-version = with python3Packages; toPythonApplication bump-my-version;
+> +
+
+Ok, then remove this and create `pkgs/by-name/bu/bump-my-version/package.nix` containing this single line:
+```nix
+{ python3Packages }: with python3Packages; toPythonApplication bump-my-version
+```

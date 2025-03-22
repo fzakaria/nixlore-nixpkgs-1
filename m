@@ -1,26 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: init at 1.0.2
-Date: Sat, 22 Mar 2025 13:42:58 +0000
-Message-ID: <392040.rc2008774819@nixpkgs.nixlore.dev>
-In-Reply-To: <392040.rc2008739956@nixpkgs.nixlore.dev>
-References: <392040@nixpkgs.nixlore.dev> <392040.rc2008739956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkactl: 5.5.1 -> 5.6.0
+Date: Sat, 22 Mar 2025 13:43:21 +0000
+Message-ID: <392041.r2708034222@nixpkgs.nixlore.dev>
+In-Reply-To: <392041@nixpkgs.nixlore.dev>
+References: <392041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392040#discussion_r2008774819
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392041#pullrequestreview-2708034222
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1183,6 +1183,8 @@ with pkgs;
->  
->    bump2version = with python3Packages; toPythonApplication bump2version;
->  
-> +  bump-my-version = with python3Packages; toPythonApplication bump-my-version;
-> +
+Approved.
 
-Ok, then remove this and create `pkgs/by-name/bu/bump-my-version/package.nix` containing this single line:
-```nix
-{ python3Packages }: with python3Packages; toPythonApplication bump-my-version
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

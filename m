@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.torch[-bin]: 2.5.1 -> 2.6.0
-Date: Sat, 22 Mar 2025 10:30:43 +0000
-Message-ID: <377785.c2745202312@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 11:10:06 +0000
+Message-ID: <377785.c2745214858@nixpkgs.nixlore.dev>
 In-Reply-To: <377785@nixpkgs.nixlore.dev>
 References: <377785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2745202312
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2745214858
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @prusnak! I will squash those to keep the commit history clean.
+> Ok for the XNNPACK fix. I guess we can apply the patch locally if needed.
 
-Ok for the XNNPACK fix. I guess we can apply the patch locally if needed.
+Ok, please apply the patch locally. It seems that just bumping the dependency to newer commit introduced more issues :-/
+
+Feel free to take over again.

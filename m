@@ -1,46 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: 2.11.0 -> 2.11.1
-Date: Sat, 22 Mar 2025 02:59:10 +0000
-Message-ID: <391957.r2707770284@nixpkgs.nixlore.dev>
-In-Reply-To: <391957@nixpkgs.nixlore.dev>
-References: <391957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.49.2 -> 0.49.6
+Date: Sat, 22 Mar 2025 03:19:55 +0000
+Message-ID: <391949.c2744940416@nixpkgs.nixlore.dev>
+In-Reply-To: <391949@nixpkgs.nixlore.dev>
+References: <391949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391957#pullrequestreview-2707770284
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391949#issuecomment-2744940416
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :+1:
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391957`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- komac
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- komac
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- komac
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

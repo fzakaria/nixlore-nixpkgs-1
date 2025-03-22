@@ -1,47 +1,53 @@
-From: "Alain Lehmann" <alain.lehmann@gmail.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eslint: avoid dev dependencies to reduce closure size
-Date: Sat, 22 Mar 2025 15:39:57 +0000
-Message-ID: <392126.patch.6ff9fa979905@nixpkgs.nixlore.dev>
-In-Reply-To: <392126@nixpkgs.nixlore.dev>
-References: <392126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/config/sysctl: set options from nested set, as they become available
+Date: Sat, 22 Mar 2025 15:42:21 +0000
+Message-ID: <392127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392126/commits/6ff9fa979905a7f120c3ac01465adf2820b46ae3
-X-GitHub-Login: ciderale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392127
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Omitting npm dev dependencies reduces eslint closure size significantly.
-This is helpful when using eslint in build pipelines. Following numbers
-from `nix path-info --size --closure-size --human-readable` on
-aarch64-darwin.
+This is an almost complete re‐write of the `config/sysctl` module with three significant changes:
 
-size of:    eslint    closure  remark:
-before:  438.3 MiB    2.7 GiB  (includes apple-sdk, compiler, etc.)
-after:    10.6 MiB  202.1 MiB  (npmInstallFlags --omit=dev)
+- Instead of setting the sysctl options once during system start‐up, they are set when the corresponding file in `/proc/sys` becomes available for the first time, through systemd path units. This allows setting of options that might only become available at a later time.
+- The `boot.kernel.sysctl` option now is a nested attribute set, which means that paths no longer require quoting. The old style is still supported for compatibility, but the module warns about its use.
+- Attribute names may contain glob patterns (`*`, `?` and `[…]`) to set multiple sysctls at once, these should however be used with caution as their use can lead to non‐deterministic behaviour when option paths overlap.
+
+In addition I added a bit of documentation for a number of common sysctls.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/es/eslint/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/es/eslint/package.nix b/pkgs/by-name/es/eslint/package.nix
-index efa2ae05cc2e..14267e6c1aaa 100644
---- a/pkgs/by-name/es/eslint/package.nix
-+++ b/pkgs/by-name/es/eslint/package.nix
-@@ -31,15 +31,11 @@ buildNpmPackage' rec {
-   '';
- 
-   npmDepsHash = "sha256-F3EUANBvniczR7QxNfo1LlksYPxXt16uqJDFzN6u64Y=";
-+  npmInstallFlags = [ "--omit=dev" ];
- 
-   dontNpmBuild = true;
-   dontNpmPrune = true;
- 
--  postFixup = ''
--    # Remove broken symlink
--    rm $out/lib/node_modules/eslint/node_modules/eslint-config-eslint
--  '';
--
-   meta = {
-     description = "Find and fix problems in your JavaScript code";
-     homepage = "https://eslint.org";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392127
+base-commit: 043b36ee35616fe27a9b056a15dd1bd284dba8e5

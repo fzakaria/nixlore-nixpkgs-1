@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tail-tray: 0.2.17 -> 0.2.18
-Date: Sat, 22 Mar 2025 19:30:43 +0000
-Message-ID: <391510.c2745421157@nixpkgs.nixlore.dev>
-In-Reply-To: <391510@nixpkgs.nixlore.dev>
-References: <391510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitbox-bridge: add systemd service and udev rule for linux distributions
+Date: Sat, 22 Mar 2025 20:02:53 +0000
+Message-ID: <391415.c2745514867@nixpkgs.nixlore.dev>
+In-Reply-To: <391415@nixpkgs.nixlore.dev>
+References: <391415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391510#issuecomment-2745421157
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391415#issuecomment-2745514867
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-391510-to-release-24.11 origin/release-24.11
-cd .worktree/backport-391510-to-release-24.11
-git switch --create backport-391510-to-release-24.11
-git cherry-pick -x 59612b8e0a09069087d47a77f49296380b0ac8bf
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391415`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitbox-bridge

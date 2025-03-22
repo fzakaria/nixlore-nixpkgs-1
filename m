@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: show system name in stateVersion warning
-Date: Sat, 22 Mar 2025 00:03:14 +0000
-Message-ID: <391388.c2744702692@nixpkgs.nixlore.dev>
-In-Reply-To: <391388@nixpkgs.nixlore.dev>
-References: <391388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add QF0xB to maintainers-list and adopt nwg-display
+Date: Sat, 22 Mar 2025 00:08:07 +0000
+Message-ID: <391280.c2744706938@nixpkgs.nixlore.dev>
+In-Reply-To: <391280@nixpkgs.nixlore.dev>
+References: <391280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391388#issuecomment-2744702692
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391280#issuecomment-2744706938
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-am-i-getting-system-stateversion-is-not-set/61923/17
+Done @isabelroses

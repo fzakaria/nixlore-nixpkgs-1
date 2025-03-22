@@ -1,30 +1,30 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] blackbox: add homepage
-Date: Sat, 22 Mar 2025 13:09:00 +0000
-Message-ID: <392090.patch.8d5548bba35e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] gle: add homepage
+Date: Sat, 22 Mar 2025 13:09:01 +0000
+Message-ID: <392090.patch.413ddcc18ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <392090@nixpkgs.nixlore.dev>
 References: <392090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392090/commits/8d5548bba35ec4023cab0f159a7575037ee19cdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392090/commits/413ddcc18ed55c1d2b3d8d081ef7d962888eb910
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/blackbox/default.nix | 1 +
+ pkgs/by-name/gl/gle/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/version-management/blackbox/default.nix b/pkgs/applications/version-management/blackbox/default.nix
-index 70c0bd6e3597..80f4858aa5f4 100644
---- a/pkgs/applications/version-management/blackbox/default.nix
-+++ b/pkgs/applications/version-management/blackbox/default.nix
-@@ -57,6 +57,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/gl/gle/package.nix b/pkgs/by-name/gl/gle/package.nix
+index b1b064fdb17c..b2aa72fb03ac 100644
+--- a/pkgs/by-name/gl/gle/package.nix
++++ b/pkgs/by-name/gl/gle/package.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
  
-   meta = with lib; {
-     description = "Safely store secrets in a VCS repo";
-+    homepage = "https://github.com/StackExchange/blackbox";
-     maintainers = with maintainers; [ ericsagnes ];
-     license = licenses.mit;
-     platforms = platforms.all;
+   meta = {
+     description = "Tubing and extrusion library";
++    homepage = "https://www.linas.org/gle/";
+     license = lib.licenses.gpl2;
+     maintainers = [ lib.maintainers.raskin ];
+     platforms = lib.platforms.linux;

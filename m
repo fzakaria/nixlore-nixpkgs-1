@@ -1,18 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace pythonImportCheck(s) with pythonImportsCheck
-Date: Sat, 22 Mar 2025 16:27:38 +0000
-Message-ID: <392140.c2745344108@nixpkgs.nixlore.dev>
-In-Reply-To: <392140@nixpkgs.nixlore.dev>
-References: <392140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.2.9 -> 6.2.10
+Date: Sat, 22 Mar 2025 16:28:16 +0000
+Message-ID: <392103.c2745344315@nixpkgs.nixlore.dev>
+In-Reply-To: <392103@nixpkgs.nixlore.dev>
+References: <392103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392140#issuecomment-2745344108
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392103#issuecomment-2745344315
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.mergecal
-@ofborg build python312Packages.curated-transformers
-@ofborg build python312Packages.spacy-curated-transformers
-CC @danieldk
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392103`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- firefly-iii

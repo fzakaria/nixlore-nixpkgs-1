@@ -1,19 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: show system name in stateVersion warning
-Date: Sat, 22 Mar 2025 08:18:28 +0000
-Message-ID: <391388.r2707944029@nixpkgs.nixlore.dev>
-In-Reply-To: <391388@nixpkgs.nixlore.dev>
-References: <391388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 137.0b6 -> 137.0b8
+Date: Sat, 22 Mar 2025 08:49:19 +0000
+Message-ID: <391439.r2707950399@nixpkgs.nixlore.dev>
+In-Reply-To: <391439@nixpkgs.nixlore.dev>
+References: <391439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391388#pullrequestreview-2707944029
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391439#pullrequestreview-2707950399
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-seems like a sensible change.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

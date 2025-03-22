@@ -1,27 +1,17 @@
-From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
-Date: Sat, 22 Mar 2025 16:45:44 +0000
-Message-ID: <388939.rc2008811583@nixpkgs.nixlore.dev>
-In-Reply-To: <388939.rc2007497323@nixpkgs.nixlore.dev>
-References: <388939@nixpkgs.nixlore.dev> <388939.rc2007497323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: replace pg_config with custom script
+Date: Sat, 22 Mar 2025 16:46:57 +0000
+Message-ID: <388807.c2745352241@nixpkgs.nixlore.dev>
+In-Reply-To: <388807@nixpkgs.nixlore.dev>
+References: <388807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r2008811583
-X-GitHub-Login: MatthieuBarthel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388807#issuecomment-2745352241
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postal.nix b/nixos/modules/services/mail/postal.nix
-> @@ -0,0 +1,530 @@
-> [...]
-> +            AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-> +            CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-> +          };
-> +        };
-> +
-> +        postal-web = serviceDefaults // {
-> +          serviceConfig = serviceConfigDefaults // {
-> +            ExecStart = "${pkgs.postal}/bin/postal web-server";
+> I'll make sure I'll leave a note when I want to review, but I'm short on time.
 
-I reverted `Type = "notify"`, I had a look at this but didn't understand well what's the goal, can you explain please?
+Yes, please. I didn't want to ping you too often, not wanting to put pressure on you.

@@ -1,15 +1,32 @@
-From: "DynamicGoose" <DynamicGoose@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cascadia Code (Variable)
-Date: Sat, 22 Mar 2025 10:14:17 +0000
-Message-ID: <391109.c2745196395@nixpkgs.nixlore.dev>
-In-Reply-To: <391109@nixpkgs.nixlore.dev>
-References: <391109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redlib: 0.35.1-unstable-2024-11-27 -> 0.36.0
+Date: Sat, 22 Mar 2025 10:36:05 +0000
+Message-ID: <391466.r2708000033@nixpkgs.nixlore.dev>
+In-Reply-To: <391466@nixpkgs.nixlore.dev>
+References: <391466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391109#issuecomment-2745196395
-X-GitHub-Login: DynamicGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391466#pullrequestreview-2708000033
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be closed, as the pr has been merged
+Approved.
+
+Looks reasonable enough, could please look into either backporting the version upgrades if there is no breaking changes or apply the security fix on stable?
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391466`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- redlib
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

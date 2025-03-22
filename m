@@ -1,22 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.torch[-bin]: 2.5.1 -> 2.6.0
-Date: Sat, 22 Mar 2025 14:51:51 +0000
-Message-ID: <377785.c2745306842@nixpkgs.nixlore.dev>
+Date: Sat, 22 Mar 2025 15:08:20 +0000
+Message-ID: <377785.c2745313288@nixpkgs.nixlore.dev>
 In-Reply-To: <377785@nixpkgs.nixlore.dev>
 References: <377785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2745306842
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2745313288
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Ok for the XNNPACK fix. I guess we can apply the patch locally if needed.
-> 
-> Ok, please apply the patch locally. It seems that just bumping the dependency to newer commit introduced more issues :-/
-> 
-> Feel free to take over again.
+> I went for a simple `sed` call, but I think that the ARM build is still failing.
 
-`fetchpatch` doesn't work out as there are many conflicts.
-I went for a simple `sed` call, but I think that the ARM build is still failing.
+The build still fails because your sed only replaces `vld1q_dup_f32` with `vdupq_n_f32 ` but the original patch does many more replacements:
+* `vld1_dup_u8` -> `vdup_n_u8`
+* `vld1q_dup_s32` -> `vdupq_n_s32`
+* `vld1q_dup_s16` -> `vdupq_n_s16`
+* `vld1q_dup_u8` -> `vdupq_n_u8`
+* `vld1q_dup_u16` -> `vdupq_n_u16`
+* `vld1_dup_f32` -> `vdup_n_f32`
+* `vld1_dup_s8` -> `vdup_n_s8`
+* `vld1q_dup_s8` -> `vdupq_n_s8`
+* `VLD1_DUP_X8` -> `VDUP_N_X8`
+* `VLD1Q_DUP_X8` -> `VDUPQ_N_X8`
+* `VLD1Q_DUP_X16` -> `VDUPQ_N_X16`
+
+and also does this replacement:
+
+``` patch
+-  const float16x4_t vscale = vreinterpret_f16_u16(vld1_dup_u16(&params->scalar.scale));
++  const float16x4_t vscale = vreinterpret_f16_u16(vdup_n_u16(*(const uint16_t*) &params->scalar.scale));
+```

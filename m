@@ -1,27 +1,39 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "ziguana" <git@ziguana.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lime3ds: remove; azahar: init at 2120.1
+Subject: [PATCH 1/1] rkdeveloptool: unstable-2021-04-04 -> unstable-2025-03-07
 Date: Sat, 22 Mar 2025 23:11:37 +0000
-Message-ID: <392184.rc2008969064@nixpkgs.nixlore.dev>
-In-Reply-To: <392184.rc2008963666@nixpkgs.nixlore.dev>
-References: <392184@nixpkgs.nixlore.dev> <392184.rc2008963666@nixpkgs.nixlore.dev>
+Message-ID: <392225.patch.a71561515407@nixpkgs.nixlore.dev>
+In-Reply-To: <392225@nixpkgs.nixlore.dev>
+References: <392225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392184#discussion_r2008969064
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392225/commits/a715615154070c1b5fca36a13b33a0ed7c5519d7
+X-GitHub-Login: Jingles52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-> @@ -0,0 +1,189 @@
-> [...]
-> +      hash = "sha256-mwfI7fTx9aWF/EjMW3bxoz++A+6ONbNA70tT5nkhDUU=";
-> +    })
-> +  ];
-> +
-> +  postPatch = ''
-> +    # Fix file not found when looking in var/empty instead of opt
-> +    mkdir externals/dynarmic/src/dynarmic/ir/var
-> +    ln -s ../opt externals/dynarmic/src/dynarmic/ir/var/empty
+---
+ pkgs/by-name/rk/rkdeveloptool/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-It's a bug in the compilation process that tries to access this strange path, it's been in the citra build previously and I couldn't resolve it. I edited the comment to make it clearer.
+diff --git a/pkgs/by-name/rk/rkdeveloptool/package.nix b/pkgs/by-name/rk/rkdeveloptool/package.nix
+index 6c06584d7968..9b319231ad05 100644
+--- a/pkgs/by-name/rk/rkdeveloptool/package.nix
++++ b/pkgs/by-name/rk/rkdeveloptool/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "rkdeveloptool";
+-  version = "unstable-2021-04-08";
++  version = "unstable-2025-03-07";
+ 
+   src = fetchFromGitHub {
+     owner = "rockchip-linux";
+     repo = "rkdeveloptool";
+-    rev = "46bb4c073624226c3f05b37b9ecc50bbcf543f5a";
+-    sha256 = "eIFzyoY6l3pdfCN0uS16hbVp0qzdG3MtcS1jnDX1Yk0=";
++    rev = "304f073752fd25c854e1bcf05d8e7f925b1f4e14";
++    sha256 = "sha256-GcSxkraJrDCz5ADO0XJk4xRrYTk0V5dAAim+D7ZiMJQ=";
+   };
+ 
+   nativeBuildInputs = [

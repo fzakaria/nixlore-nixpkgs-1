@@ -1,56 +1,47 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.systems: Add arm-embedded-nano
-Date: Sat, 22 Mar 2025 21:19:58 +0000
-Message-ID: <392204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.systems: Add arm-embedded-nano
+Date: Sat, 22 Mar 2025 21:19:59 +0000
+Message-ID: <392204.patch.57ec4f3128e3@nixpkgs.nixlore.dev>
+In-Reply-To: <392204@nixpkgs.nixlore.dev>
+References: <392204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392204/commits/57ec4f3128e381b500234a6b79e58c30ee27ccac
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Newlib-nano variant of the arm-embedded stdenv.
-
-Reasoning:
-
-#385908 was denied because of pkgsCross. But the problem is that the `arm-embedded` pkgsCross toolchain does not use newlib nano. It would be nice to fill the gap and have a toolchain that is cached that has newlib-nano for embedded developers (like me).
-
-I would prefer that it is a multilib, but it seems the multilib cross toolchains are broken, and an assert was added recently to ensure they aren't added in #380325.
-
-#51907
-#111321
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/systems/examples.nix         | 4 ++++
+ pkgs/top-level/release-cross.nix | 1 +
+ 2 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392204
-base-commit: 5ecb880a259ae7c8fb68926c23bdf767d9011eb2
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 223de50f67dd..1dd0f5950772 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -193,6 +193,10 @@ rec {
+     config = "arm-none-eabi";
+     libc = "newlib";
+   };
++  arm-embedded-nano = {
++    config = "arm-none-eabi";
++    libc = "newlib-nano";
++  };
+   armhf-embedded = {
+     config = "arm-none-eabihf";
+     libc = "newlib";
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index ded7924f146f..f4906de82f0a 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -248,6 +248,7 @@ in
+   or1k = mapTestOnCross systems.examples.or1k embedded;
+   avr = mapTestOnCross systems.examples.avr embedded;
+   arm-embedded = mapTestOnCross systems.examples.arm-embedded embedded;
++  arm-embedded-nano = mapTestOnCross systems.examples.arm-embedded-nano embedded;
+   armhf-embedded = mapTestOnCross systems.examples.armhf-embedded embedded;
+   aarch64-embedded = mapTestOnCross systems.examples.aarch64-embedded embedded;
+   aarch64be-embedded = mapTestOnCross systems.examples.aarch64be-embedded embedded;

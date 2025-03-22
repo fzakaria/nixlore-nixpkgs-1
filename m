@@ -1,25 +1,15 @@
-From: "izelnakri" <izelnakri@users.noreply.github.com>
+From: "alastortenebris" <alastortenebris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitbox-bridge: add systemd service and udev rule for linux distributions
-Date: Sat, 22 Mar 2025 17:56:45 +0000
-Message-ID: <391415.rc2008828354@nixpkgs.nixlore.dev>
-In-Reply-To: <391415.rc2008790529@nixpkgs.nixlore.dev>
-References: <391415@nixpkgs.nixlore.dev> <391415.rc2008790529@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cascadia Code (Variable)
+Date: Sat, 22 Mar 2025 17:58:35 +0000
+Message-ID: <391109.closed.1742666315@nixpkgs.nixlore.dev>
+In-Reply-To: <391109@nixpkgs.nixlore.dev>
+References: <391109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391415#discussion_r2008828354
-X-GitHub-Login: izelnakri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391109
+X-GitHub-Login: alastortenebris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitbox-bridge/package.nix b/pkgs/by-name/bi/bitbox-bridge/package.nix
-> @@ -34,6 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      libudev-zero
->    ];
->  
-> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    mkdir -p $out/lib/systemd/user
-> +    substitute ${src}/bitbox-bridge/release/linux/bitbox-bridge.service $out/lib/systemd/user/bitbox-bridge.service \
-> +      --replace /opt/bitbox-bridge/bin/bitbox-bridge $out/bin/bitbox-bridge
-
-Done ;)
+Closed.

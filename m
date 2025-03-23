@@ -1,21 +1,29 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarsnap: 1.0.40 -> 1.0.41
-Date: Sun, 23 Mar 2025 21:09:17 +0000
-Message-ID: <392095.r2708805946@nixpkgs.nixlore.dev>
-In-Reply-To: <392095@nixpkgs.nixlore.dev>
-References: <392095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alterware-launcher: init at 0.11.2
+Date: Sun, 23 Mar 2025 21:14:04 +0000
+Message-ID: <392449.rc2009258562@nixpkgs.nixlore.dev>
+In-Reply-To: <392449.r2708807078@nixpkgs.nixlore.dev>
+References: <392449@nixpkgs.nixlore.dev> <392449.r2708807078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392095#pullrequestreview-2708805946
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392449#discussion_r2009258562
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/al/alterware/package.nix b/pkgs/by-name/al/alterware/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Official launcher for AlterWare Call of Duty mods";
+> +    homepage = "https://github.com/mxve/alterware-launcher";
+> +    changelog = "https://github.com/mxve/alterware-launcher/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ andrewfield ];
+> +    mainProgram = "alterware";
 
-Oops, I ought to have looked here first.
-
-Clearly I approve, since I wrote an identical PR.
-
-Reviewed-by: roconnor <roconnor@users.noreply.github.com>
+```suggestion
+    mainProgram = "alterware-launcher";
+```

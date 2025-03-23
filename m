@@ -1,27 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pimsync: 0.3.0 -> 0.4.1
-Date: Sun, 23 Mar 2025 14:25:15 +0000
-Message-ID: <392402.rc2009131330@nixpkgs.nixlore.dev>
-In-Reply-To: <392402.patch.085a38324179@nixpkgs.nixlore.dev>
-References: <392402@nixpkgs.nixlore.dev> <392402.patch.085a38324179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-winrm: Update gems to fix rexml vulnerability
+Date: Sun, 23 Mar 2025 14:28:12 +0000
+Message-ID: <392400.c2746245928@nixpkgs.nixlore.dev>
+In-Reply-To: <392400@nixpkgs.nixlore.dev>
+References: <392400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392402#discussion_r2009131330
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392400#issuecomment-2746245928
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
-> @@ -12,17 +12,17 @@
-> [...]
-> +    hash = "sha256-EHDGiyDGNr6cPj2N2cTV0f7I9vmM/WIZTsPR1f+HFIE=";
->    };
->  
->    useFetchCargoVendor = true;
-> -  cargoHash = "sha256-QRbjv8k7JEktHjfwJGwVReu9lynB817edsyClOoAwoA=";
-> +  cargoHash = "sha256-/6YjyKB/xOCTNZlKewddEaZ1ZN2PC5dQoP0A5If67MA=";
->  
->    PIMSYNC_VERSION = version;
+## `nixpkgs-review` result
 
-this should be finalAttrs.version or somewhat. Is that even mandatory ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392400`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- evil-winrm

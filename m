@@ -1,32 +1,41 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openroad: pin Boost 1.86
-Date: Sun, 23 Mar 2025 12:09:55 +0000
-Message-ID: <392359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openroad: pin Boost 1.86
+Date: Sun, 23 Mar 2025 12:09:56 +0000
+Message-ID: <392359.patch.38dbba129969@nixpkgs.nixlore.dev>
+In-Reply-To: <392359@nixpkgs.nixlore.dev>
+References: <392359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392359/commits/38dbba1299693d3a6447820aad092d608ce3d1a6
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #392198
-
-Sort of reverts #370364
-
-ref. #369118
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/392359
-base-commit: 40609d6eb03742cd901d1f302fd212369f213221
+ pkgs/applications/science/electronics/openroad/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/openroad/default.nix b/pkgs/applications/science/electronics/openroad/default.nix
+index e6278d57f160..e525170c124e 100644
+--- a/pkgs/applications/science/electronics/openroad/default.nix
++++ b/pkgs/applications/science/electronics/openroad/default.nix
+@@ -9,7 +9,8 @@
+   git,
+   python3,
+   swig,
+-  boost,
++  # pin Boost 1.86 due to use of asio::io_service
++  boost186,
+   cbc, # for clp
+   cimg,
+   clp, # for or-tools
+@@ -70,7 +71,7 @@ mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    boost
++    boost186
+     cbc
+     cimg
+     clp

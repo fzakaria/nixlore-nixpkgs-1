@@ -1,15 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riemann_c_client: Update the license
-Date: Sun, 23 Mar 2025 14:21:40 +0000
-Message-ID: <392394.merged.1742739700@nixpkgs.nixlore.dev>
-In-Reply-To: <392394@nixpkgs.nixlore.dev>
-References: <392394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cosmic-session: fix dconf profile, 1.0.0-alpha.2 -> 1.0.0-alpha.6
+Date: Sun, 23 Mar 2025 14:22:44 +0000
+Message-ID: <392291.c2746243633@nixpkgs.nixlore.dev>
+In-Reply-To: <392291@nixpkgs.nixlore.dev>
+References: <392291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392394
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392291#issuecomment-2746243633
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c8df39b2ab5f3ebad61ad36bb6538f5f101a0d6.
+@nyabinary done :)

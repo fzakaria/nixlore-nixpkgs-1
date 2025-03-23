@@ -1,109 +1,45 @@
-From: "seth" <getchoo@tuta.io>
+From: "Matic Rupnik" <m@r.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] hunspell: modernize
+Subject: [PATCH 5/6] maintainer list
 Date: Sun, 23 Mar 2025 17:59:51 +0000
-Message-ID: <392466.patch.cb088a693c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <392466@nixpkgs.nixlore.dev>
-References: <392466@nixpkgs.nixlore.dev>
+Message-ID: <392467.patch.984badc237bc@nixpkgs.nixlore.dev>
+In-Reply-To: <392467@nixpkgs.nixlore.dev>
+References: <392467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/cb088a693c0b30acc7df752f485741f602eacc6f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392467/commits/984badc237bc0a7db5dac12ed83e3b8843586376
+X-GitHub-Login: mrupnikm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52468a79c83613c98c85cfde19ae991db5fa25eb)
 ---
- .../libraries/hunspell/default.nix            | 40 ++++++++++---------
- 1 file changed, 22 insertions(+), 18 deletions(-)
+ maintainers/maintainer-list.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/hunspell/default.nix b/pkgs/development/libraries/hunspell/default.nix
-index c85963a420dc..e7d4e26f0ab4 100644
---- a/pkgs/development/libraries/hunspell/default.nix
-+++ b/pkgs/development/libraries/hunspell/default.nix
-@@ -1,22 +1,15 @@
- {
-   lib,
-   stdenv,
-+  autoreconfHook,
-   fetchFromGitHub,
-   ncurses,
-   readline,
--  autoreconfHook,
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.7.2";
-   pname = "hunspell";
--
--  src = fetchFromGitHub {
--    owner = "hunspell";
--    repo = "hunspell";
--    rev = "v${version}";
--    sha256 = "sha256-x2FXxnVIqsf5/UEQcvchAndXBv/3mW8Z55djQAFgNA8=";
--  };
-+  version = "1.7.2";
- 
-   outputs = [
-     "bin"
-@@ -25,11 +18,12 @@ stdenv.mkDerivation rec {
-     "man"
-   ];
- 
--  buildInputs = [
--    ncurses
--    readline
--  ];
--  nativeBuildInputs = [ autoreconfHook ];
-+  src = fetchFromGitHub {
-+    owner = "hunspell";
-+    repo = "hunspell";
-+    tag = "v${version}";
-+    hash = "sha256-x2FXxnVIqsf5/UEQcvchAndXBv/3mW8Z55djQAFgNA8=";
-+  };
- 
-   patches = [ ./0001-Make-hunspell-look-in-XDG_DATA_DIRS-for-dictionaries.patch ];
- 
-@@ -37,6 +31,15 @@ stdenv.mkDerivation rec {
-     patchShebangs tests
-   '';
- 
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  buildInputs = [
-+    ncurses
-+    readline
-+  ];
-+
-   autoreconfFlags = [ "-vfi" ];
- 
-   configureFlags = [
-@@ -46,8 +49,7 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" ];
- 
--  meta = with lib; {
--    homepage = "https://hunspell.sourceforge.net";
-+  meta = {
-     description = "Spell checker";
-     longDescription = ''
-       Hunspell is the spell checker of LibreOffice, OpenOffice.org, Mozilla
-@@ -69,12 +71,14 @@ stdenv.mkDerivation rec {
-             ~/Library/Spelling or /Library/Spelling for spell checking),
-         * Delphi, Java (JNA, JNI), Perl, .NET, Python, Ruby ([1], [2]), UNO.
-     '';
--    platforms = platforms.all;
--    license = with licenses; [
-+    homepage = "https://hunspell.sourceforge.net";
-+    license = with lib.licenses; [
-       gpl2
-       lgpl21
-       mpl11
-     ];
-     maintainers = with lib.maintainers; [ getchoo ];
-+    mainProgram = "hunspell";
-+    platforms = lib.platforms.all;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b0962c0bc285..9c7f2bb50b72 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16193,17 +16193,17 @@
+     github = "MrTarantoga";
+     githubId = 53876219;
    };
- }
+-  mrupnikm = {
+-    github = "mrupnikm";
+-    githubId = 93078189;
+-    name = "Matic Rupnik";
+-  };
+   mrtnvgr = {
+     name = "Egor Martynov";
+     github = "mrtnvgr";
+     githubId = 48406064;
+     keys = [ { fingerprint = "6FAD DB43 D5A5 FE52 6835  0943 5B33 79E9 81EF 48B1"; } ];
+   };
++  mrupnikm = {
++    github = "mrupnikm";
++    githubId = 93078189;
++    name = "Matic Rupnik";
++  };
+   mrVanDalo = {
+     email = "contact@ingolf-wagner.de";
+     github = "mrVanDalo";

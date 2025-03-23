@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] homepage-dashboard: 0.10.9 -> 1.0.4
-Date: Sun, 23 Mar 2025 10:07:39 +0000
-Message-ID: <391235.merged.1742724459@nixpkgs.nixlore.dev>
-In-Reply-To: <391235@nixpkgs.nixlore.dev>
-References: <391235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
+Date: Sun, 23 Mar 2025 10:35:25 +0000
+Message-ID: <391514.c2746137519@nixpkgs.nixlore.dev>
+In-Reply-To: <391514@nixpkgs.nixlore.dev>
+References: <391514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391235
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2746137519
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c558fc01d0d479592041fc1636920c4dbb4d9159.
+So what do people think about merging this as-is?

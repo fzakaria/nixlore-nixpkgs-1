@@ -1,29 +1,17 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadered: unbreak
-Date: Sun, 23 Mar 2025 02:38:54 +0000
-Message-ID: <388448.rc2008995649@nixpkgs.nixlore.dev>
-In-Reply-To: <388448.patch.e0b77214333e@nixpkgs.nixlore.dev>
-References: <388448@nixpkgs.nixlore.dev> <388448.patch.e0b77214333e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] endless-sky: 0.10.10 -> 0.10.12
+Date: Sun, 23 Mar 2025 10:37:11 +0000
+Message-ID: <388189.c2746138163@nixpkgs.nixlore.dev>
+In-Reply-To: <388189@nixpkgs.nixlore.dev>
+References: <388189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388448#discussion_r2008995649
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388189#issuecomment-2746138163
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shadered/package.nix b/pkgs/by-name/sh/shadered/package.nix
-> @@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
->  
->    patches = [
->      ./install_path_fix.patch
-> +    ./0001-treewide-add-missing-includes.patch
+> I'm honestly not sure what the issue is here. Does Nix use a different SHA from all the other distributions?
 
-```suggestion
-    (fetchpatch2 {
-      url = "https://github.com/dfranx/SHADERed/commit/f9c44368e0fb6f5b6823e1347fcc1a1b680e00aa.patch?full_index=1";
-      name = "missing-includes.patch";
-      hash = "sha256-2SBU5AV3Gcm21jdHJLhgnHrLJfJ3KwF3Dsu/Zivhc3s=";
-    })
-```
-This patch is already in PRs upstream and it's not specific to nixpkgs so maybe it's better to just pull it instead of including in tree
+Nix uses a content hash here, and the hash is formatted as SRI hash. So yes, the upstream SHA is not directly applicable.

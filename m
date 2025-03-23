@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: 2024-20241027 -> 2024-final
-Date: Sun, 23 Mar 2025 12:01:59 +0000
-Message-ID: <390498.c2746172853@nixpkgs.nixlore.dev>
-In-Reply-To: <390498@nixpkgs.nixlore.dev>
-References: <390498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddm: 3.0.2 -> 4.0.0
+Date: Sun, 23 Mar 2025 12:40:45 +0000
+Message-ID: <390460.merged.1742733645@nixpkgs.nixlore.dev>
+In-Reply-To: <390460@nixpkgs.nixlore.dev>
+References: <390460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390498#issuecomment-2746172853
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390460
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.texlive
+Merged into master as 0cc95b585c5b20d852245d65846ff441ed336adc.

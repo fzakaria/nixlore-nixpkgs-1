@@ -1,30 +1,53 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apriltag: init at v3.4.3
-Date: Sun, 23 Mar 2025 10:39:17 +0000
-Message-ID: <392308.rc2009073452@nixpkgs.nixlore.dev>
-In-Reply-To: <392308.patch.502cf1e0ab24@nixpkgs.nixlore.dev>
-References: <392308@nixpkgs.nixlore.dev> <392308.patch.502cf1e0ab24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: fix cargo-about 0.7 compatibility
+Date: Sun, 23 Mar 2025 10:39:58 +0000
+Message-ID: <392319.c2746139074@nixpkgs.nixlore.dev>
+In-Reply-To: <392319@nixpkgs.nixlore.dev>
+References: <392319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392308#discussion_r2009073452
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392319#issuecomment-2746139074
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apriltag/package.nix b/pkgs/by-name/ap/apriltag/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +let
-> +  opencv4WithGtk = opencv4.override {
-> +    enableGtk2 = true; # For GTK2 support
-> +    enableGtk3 = true; # For GTK3 support
-> +  };
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "AprilTags";
+## `nixpkgs-review` result
 
-```suggestion
-  pname = "apriltags";
-```
-Please review the [package naming guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming); all `pname` attributes must be lowercase.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392319`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- zed-editor
+- zed-editor.remote_server
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- zed-editor
+- zed-editor.remote_server

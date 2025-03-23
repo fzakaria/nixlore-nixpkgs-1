@@ -1,49 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pyads: 3.4.2 -> 3.5.0
-Date: Sun, 23 Mar 2025 04:50:19 +0000
-Message-ID: <392279.patch.4fd54729f092@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pyads: update disabled
+Date: Sun, 23 Mar 2025 04:50:20 +0000
+Message-ID: <392279.patch.e4e81c46a681@nixpkgs.nixlore.dev>
 In-Reply-To: <392279@nixpkgs.nixlore.dev>
 References: <392279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392279/commits/4fd54729f0924ca8a114f1a2de2dd75c9d8d11fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392279/commits/e4e81c46a681330904b99b750d2bc270de0a766a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyads/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyads/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyads/default.nix b/pkgs/development/python-modules/pyads/default.nix
-index 0adfa7f6e61f..63f69b57ffe9 100644
+index 63f69b57ffe9..01ae88165ad8 100644
 --- a/pkgs/development/python-modules/pyads/default.nix
 +++ b/pkgs/development/python-modules/pyads/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyads";
--  version = "3.4.2";
-+  version = "3.5.0";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   version = "3.5.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "stlehmann";
-     repo = "pyads";
-     tag = version;
--    hash = "sha256-OvDh92fwHW+UzEO5iqVOY7d5H0Es6CJK/f/HCyLO9J4=";
-+    hash = "sha256-eQC2ozJ5bKuhyInZDq8ZZNa9OGIN3tRjSHEPoqIU/jc=";
-   };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   build-system = [ setuptools ];
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python wrapper for TwinCAT ADS library";
-     homepage = "https://github.com/MrLeeh/pyads";
--    changelog = "https://github.com/stlehmann/pyads/releases/tag/${version}";
-+    changelog = "https://github.com/stlehmann/pyads/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jamiemagee ];
-   };
+   src = fetchFromGitHub {
+     owner = "stlehmann";

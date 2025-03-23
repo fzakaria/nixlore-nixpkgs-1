@@ -1,22 +1,21 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pytestCheckHook: support inclusion and exclusion of path globs, test items, keywords, and markers
-Date: Sun, 23 Mar 2025 15:10:32 +0000
-Message-ID: <386513.rc2009141547@nixpkgs.nixlore.dev>
-In-Reply-To: <386513.rc1997557110@nixpkgs.nixlore.dev>
-References: <386513@nixpkgs.nixlore.dev> <386513.rc1997557110@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 15:29:45 +0000
+Message-ID: <386513.r2708619420@nixpkgs.nixlore.dev>
+In-Reply-To: <386513@nixpkgs.nixlore.dev>
+References: <386513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#discussion_r2009141547
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386513#pullrequestreview-2708619420
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -455,7 +455,7 @@ let
->          lib.mapAttrs
->            (
->              name: value:
-> -            lib.throwIf (finalAttrs.doInstallCheck && attrs.${name} == [ ])
+Approved.
 
-Addressed.
+Did not do any builds or tests, but code LGTM.
+
+(short of the current CI failure for nixfmt)
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

@@ -1,60 +1,59 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] petsc: add withZlib option
-Date: Sun, 23 Mar 2025 13:59:46 +0000
-Message-ID: <392392.patch.45b86ca411ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] petsc: reorder configure flags
+Date: Sun, 23 Mar 2025 13:59:47 +0000
+Message-ID: <392392.patch.0a50de12c97d@nixpkgs.nixlore.dev>
 In-Reply-To: <392392@nixpkgs.nixlore.dev>
 References: <392392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392392/commits/45b86ca411ab8768af40fb23b45d46e5d4d0a024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392392/commits/0a50de12c97d36f3aac685e0af4578a16c3e0e2e
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/petsc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/pe/petsc/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-index c58e18f00f92..6498635fd568 100644
+index 6498635fd568..4877768a1c07 100644
 --- a/pkgs/by-name/pe/petsc/package.nix
 +++ b/pkgs/by-name/pe/petsc/package.nix
-@@ -24,6 +24,7 @@
-   # External libraries options
-   withHdf5 ? withCommonDeps,
-   withMetis ? withCommonDeps,
-+  withZlib ? withP4est,
-   withScalapack ? withFullDeps,
-   withParmetis ? withFullDeps, # parmetis is unfree
-   withPtscotch ? withFullDeps,
-@@ -48,7 +49,7 @@
- assert withFullDeps -> withCommonDeps;
- 
- # This version of PETSc does not support a non-MPI p4est build
--assert withP4est -> (p4est.mpiSupport && mpiSupport);
-+assert withP4est -> (p4est.mpiSupport && mpiSupport && withZlib);
- 
- # Package parmetis depend on metis and mpi support
- assert withParmetis -> (withMetis && mpiSupport);
-@@ -86,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
-       lapack
+@@ -118,12 +118,19 @@ stdenv.mkDerivation (finalAttrs: {
+       "--with-precision=${petsc-precision}"
+       "--with-mpi=${if mpiSupport then "1" else "0"}"
      ]
-     ++ lib.optional withHdf5 hdf5-fortran-mpi
-+    ++ lib.optional withZlib zlib
-     ++ lib.optional withP4est p4est
-     ++ lib.optional withMetis metis
-     ++ lib.optional withParmetis parmetis
-@@ -127,10 +129,8 @@ stdenv.mkDerivation (finalAttrs: {
+-    ++ lib.optional pythonSupport "--with-petsc4py=1"
+     ++ lib.optionals mpiSupport [
+       "--CC=mpicc"
+       "--with-cxx=mpicxx"
+       "--with-fc=mpif90"
+     ]
++    ++ lib.optionals petsc-optimized [
++      "--with-debugging=0"
++      "COPTFLAGS=-O3"
++      "FOPTFLAGS=-O3"
++      "CXXOPTFLAGS=-O3"
++      "CXXFLAGS=-O3"
++    ]
++    ++ lib.optional pythonSupport "--with-petsc4py=1"
+     ++ lib.optional withMetis "--with-metis=1"
+     ++ lib.optional withParmetis "--with-parmetis=1"
      ++ lib.optional withPtscotch "--with-ptscotch=1"
-     ++ lib.optional withScalapack "--with-scalapack=1"
+@@ -131,14 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
      ++ lib.optional withMumps "--with-mumps=1"
--    ++ lib.optionals withP4est [
--      "--with-p4est=1"
--      "--with-zlib=1"
--    ]
-+    ++ lib.optional withP4est "--with-p4est=1"
-+    ++ lib.optional withZlib "--with-zlib=1"
-     ++ lib.optional withHdf5 "--with-hdf5=1"
-     ++ lib.optionals petsc-optimized [
-       "--with-debugging=0"
+     ++ lib.optional withP4est "--with-p4est=1"
+     ++ lib.optional withZlib "--with-zlib=1"
+-    ++ lib.optional withHdf5 "--with-hdf5=1"
+-    ++ lib.optionals petsc-optimized [
+-      "--with-debugging=0"
+-      "COPTFLAGS=-O3"
+-      "FOPTFLAGS=-O3"
+-      "CXXOPTFLAGS=-O3"
+-      "CXXFLAGS=-O3"
+-    ];
++    ++ lib.optional withHdf5 "--with-hdf5=1";
+ 
+   hardeningDisable = lib.optionals (!petsc-optimized) [
+     "fortify"

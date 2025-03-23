@@ -1,18 +1,17 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: valkey
-Date: Sun, 23 Mar 2025 13:30:35 +0000
-Message-ID: <387010.c2746214648@nixpkgs.nixlore.dev>
-In-Reply-To: <387010@nixpkgs.nixlore.dev>
-References: <387010@nixpkgs.nixlore.dev>
+Subject: Re: ruby-lsp: fails to run on x86_64-linux
+Date: Sun, 23 Mar 2025 14:11:03 +0000
+Message-ID: <386606.c2746238275@nixpkgs.nixlore.dev>
+In-Reply-To: <386606@nixpkgs.nixlore.dev>
+References: <386606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387010#issuecomment-2746214648
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386606#issuecomment-2746238275
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hey @Rucadi, you no longer seem to be active in nixpkgs.
-> Do you still plan on maintaining the valkey package?
+Maybe related with the update of prism in https://github.com/NixOS/nixpkgs/pull/370214 but current ruby-lsp only works with 'prism' (>= 0.22.0, < 0.25); we should maybe update all the things in `pkgs/top-level/ruby-packages.nix` to avoid those kind of issues?
 
-I was going to create a PR, I currently do not work with redis nor valkey, I no longer wish to be a maintainer of this package, feel free to remove me in any PR affecting this package
+Fix https://github.com/NixOS/nixpkgs/pull/392396

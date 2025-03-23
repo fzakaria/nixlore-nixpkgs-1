@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.ncclient: 0.6.16 -> 0.6.19
-Date: Sun, 23 Mar 2025 18:16:14 +0000
-Message-ID: <385488.merged.1742753774@nixpkgs.nixlore.dev>
-In-Reply-To: <385488@nixpkgs.nixlore.dev>
-References: <385488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datasette: Backport setuptools fix & disable broken test
+Date: Sun, 23 Mar 2025 20:22:42 +0000
+Message-ID: <385555.c2746404500@nixpkgs.nixlore.dev>
+In-Reply-To: <385555@nixpkgs.nixlore.dev>
+References: <385555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385488
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385555#issuecomment-2746404500
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa162247e211b1294f38d3b3e852262a4577fe19.
+Please do the following when manually backporting changes:
+- mention in the PR description which other PR you are backporting
+- cherry-pick with `-x`, which will put the commit reference in the new commit message and allow the "check cherry-picks" job to work.
+
+This is also documented: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes

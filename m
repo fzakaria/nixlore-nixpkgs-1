@@ -1,16 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.11 -> 0.3.14-3
-Date: Sun, 23 Mar 2025 09:53:08 +0000
-Message-ID: <386864.c2746120947@nixpkgs.nixlore.dev>
-In-Reply-To: <386864@nixpkgs.nixlore.dev>
-References: <386864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dumbpipe: fix `checkPhase` with `sandbox=relaxed` on Darwin
+Date: Sun, 23 Mar 2025 10:00:23 +0000
+Message-ID: <386900.c2746123620@nixpkgs.nixlore.dev>
+In-Reply-To: <386900@nixpkgs.nixlore.dev>
+References: <386900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386864#issuecomment-2746120947
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386900#issuecomment-2746123620
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The easiest solution for fast updates is adding an `updateScript`, so r-ryantm will automatically update. Then you can merge the update with the merge bot, if you are listed in `meta.maintainers`.
-Of course it would also be good if `meta.maintainers` contains only active maintainers.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386900`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- dumbpipe

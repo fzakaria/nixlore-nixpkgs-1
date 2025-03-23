@@ -1,26 +1,31 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.25.9 -> 0.26.2
-Date: Sun, 23 Mar 2025 18:25:48 +0000
-Message-ID: <392469.c2746353671@nixpkgs.nixlore.dev>
-In-Reply-To: <392469@nixpkgs.nixlore.dev>
-References: <392469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apriltag: init at v3.4.3
+Date: Sun, 23 Mar 2025 18:25:51 +0000
+Message-ID: <392308.rc2009191711@nixpkgs.nixlore.dev>
+In-Reply-To: <392308.patch.502cf1e0ab24@nixpkgs.nixlore.dev>
+References: <392308@nixpkgs.nixlore.dev> <392308.patch.502cf1e0ab24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392469#issuecomment-2746353671
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392308#discussion_r2009191711
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ap/apriltag/package.nix b/pkgs/by-name/ap/apriltag/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +  ];
+> +
+> +  buildInputs = [ opencv4WithGtk ];
+> +
+> +  cmakeFlags = [ "-DBUILD_EXAMPLES=ON" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392469`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pocketbase
+```suggestion
+  cmakeFlags = [
+    (lib.cmakeBool "BUILD_EXAMPLES" true)
+  ];
+```

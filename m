@@ -1,46 +1,53 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] petsc: add serial tests
-Date: Sun, 23 Mar 2025 13:59:50 +0000
-Message-ID: <392392.patch.9b40829f4da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] petsc: add mumps,scalapack,ptscotch to commonDeps in petsc
+Date: Sun, 23 Mar 2025 13:59:51 +0000
+Message-ID: <392392.patch.f75b5cfe460b@nixpkgs.nixlore.dev>
 In-Reply-To: <392392@nixpkgs.nixlore.dev>
 References: <392392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392392/commits/9b40829f4da205eafd7947e5dbe9450ca1861f59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392392/commits/f75b5cfe460b3a14d14b5e8677daa25f3e2da4c7
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/petsc/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/by-name/pe/petsc/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-index 85e0853d9bf0..712e56abba41 100644
+index 712e56abba41..f6e392282e02 100644
 --- a/pkgs/by-name/pe/petsc/package.nix
 +++ b/pkgs/by-name/pe/petsc/package.nix
-@@ -220,12 +220,18 @@ stdenv.mkDerivation (finalAttrs: {
-         petsc = finalAttrs.finalPackage;
-       }
-     );
--    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
--      fullDeps = petsc.override {
--        withFullDeps = true;
--        withParmetis = false;
-+    tests =
-+      {
-+        serial = petsc.override {
-+          mpiSupport = false;
-+        };
-+      }
-+      // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+        fullDeps = petsc.override {
-+          withFullDeps = true;
-+          withParmetis = false;
-+        };
-       };
--    };
-   };
+@@ -27,10 +27,10 @@
+   withHdf5 ? withCommonDeps,
+   withMetis ? withCommonDeps,
+   withZlib ? withP4est,
+-  withScalapack ? withFullDeps,
++  withScalapack ? withCommonDeps && mpiSupport,
+   withParmetis ? withFullDeps, # parmetis is unfree
+-  withPtscotch ? withFullDeps,
+-  withMumps ? withFullDeps,
++  withPtscotch ? withCommonDeps && mpiSupport,
++  withMumps ? withCommonDeps,
+   withP4est ? withFullDeps,
  
-   setupHook = ./setup-hook.sh;
+   # External libraries
+@@ -58,7 +58,7 @@ assert withParmetis -> (withMetis && mpiSupport);
+ 
+ assert withPtscotch -> mpiSupport;
+ assert withScalapack -> mpiSupport;
+-assert withMumps -> withScalapack;
++assert (withMumps && mpiSupport) -> withScalapack;
+ 
+ let
+   petscPackages = lib.makeScope newScope (self: {
+@@ -167,6 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional withPtscotch "--with-ptscotch=1"
+     ++ lib.optional withScalapack "--with-scalapack=1"
+     ++ lib.optional withMumps "--with-mumps=1"
++    ++ lib.optional (withMumps && !mpiSupport) "--with-mumps-serial=1"
+     ++ lib.optional withP4est "--with-p4est=1"
+     ++ lib.optional withZlib "--with-zlib=1"
+     ++ lib.optional withHdf5 "--with-hdf5=1";

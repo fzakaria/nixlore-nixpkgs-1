@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clorinde: 0.13.2 -> 0.14.0
-Date: Sun, 23 Mar 2025 08:55:50 +0000
-Message-ID: <392097.merged.1742720150@nixpkgs.nixlore.dev>
-In-Reply-To: <392097@nixpkgs.nixlore.dev>
-References: <392097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-securitycenter: 1.38.0 -> 1.38.1
+Date: Sun, 23 Mar 2025 08:59:43 +0000
+Message-ID: <392233.r2708500577@nixpkgs.nixlore.dev>
+In-Reply-To: <392233@nixpkgs.nixlore.dev>
+References: <392233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392097
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392233#pullrequestreview-2708500577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbe5f27fb4b24d4bfd50eaa7eecce04ab1e784e3.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

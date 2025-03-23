@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon: 0.2.0 -> 0.4.0
-Date: Sat, 22 Mar 2025 23:39:17 +0000
-Message-ID: <391905.c2745916629@nixpkgs.nixlore.dev>
-In-Reply-To: <391905@nixpkgs.nixlore.dev>
-References: <391905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aewan: unbreak
+Date: Sun, 23 Mar 2025 01:36:40 +0000
+Message-ID: <392035.r2708417444@nixpkgs.nixlore.dev>
+In-Reply-To: <392035@nixpkgs.nixlore.dev>
+References: <392035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391905#issuecomment-2745916629
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392035#pullrequestreview-2708417444
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5303
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

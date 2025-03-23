@@ -1,17 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] helm-sops: init at 20250205-1(dead)
-Date: Sun, 23 Mar 2025 19:52:41 +0000
-Message-ID: <392467.rc2009212291@nixpkgs.nixlore.dev>
-In-Reply-To: <392467.rc2009210794@nixpkgs.nixlore.dev>
-References: <392467@nixpkgs.nixlore.dev> <392467.rc2009210794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: set `meta.mainProgram`
+Date: Sun, 23 Mar 2025 19:53:04 +0000
+Message-ID: <392448.merged.1742759584@nixpkgs.nixlore.dev>
+In-Reply-To: <392448@nixpkgs.nixlore.dev>
+References: <392448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392467#discussion_r2009212291
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392448
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm-sops/default.nix b/pkgs/applications/networking/cluster/helm-sops/default.nix
-
-it should also be moved to `pkgs/by-name/he/helm-sops/package.nix`
+Merged into master as e067934d171a7d69737714fde41c9a9f87b4fa6e.

@@ -1,40 +1,17 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xrizer: link libGLX
-Date: Sun, 23 Mar 2025 21:00:53 +0000
-Message-ID: <392511.patch.9b37c18493d0@nixpkgs.nixlore.dev>
-In-Reply-To: <392511@nixpkgs.nixlore.dev>
-References: <392511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alterware-launcher: init at 0.11.2
+Date: Sun, 23 Mar 2025 21:01:48 +0000
+Message-ID: <392449.c2746465032@nixpkgs.nixlore.dev>
+In-Reply-To: <392449@nixpkgs.nixlore.dev>
+References: <392449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392511/commits/9b37c18493d00b561cc339a215911ccb4345a19c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392449#issuecomment-2746465032
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/xr/xrizer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> Could you move the commit adding you as a maintainer before the other commit because it depends on you being a maintainer. You just need to run `git rebase -i HEAD~2` and swap the two commits.
 
-diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
-index a943e85855c3..eed6a26fbf79 100644
---- a/pkgs/by-name/xr/xrizer/package.nix
-+++ b/pkgs/by-name/xr/xrizer/package.nix
-@@ -1,6 +1,7 @@
- {
-   fetchFromGitHub,
-   lib,
-+  libGL,
-   libxkbcommon,
-   nix-update-script,
-   openxr-loader,
-@@ -38,6 +39,8 @@ rustPlatform.buildRustPackage rec {
-   postPatch = ''
-     substituteInPlace Cargo.toml \
-       --replace-fail 'features = ["static"]' 'features = ["linked"]'
-+    substituteInPlace src/graphics_backends/gl.rs \
-+      --replace-fail 'libGLX.so.0' '${lib.getLib libGL}/lib/libGLX.so.0'
-   '';
- 
-   postInstall = ''
+Ah sorry, is this OK?

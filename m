@@ -1,78 +1,101 @@
 From: "e1mo" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ttkbootstrap: init at 1.10.1
-Date: Sun, 23 Mar 2025 19:43:16 +0000
-Message-ID: <392493.patch.cd731da800a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ausweiskopie: init at 0.1.4
+Date: Sun, 23 Mar 2025 19:43:17 +0000
+Message-ID: <392493.patch.ceb02541b6a0@nixpkgs.nixlore.dev>
 In-Reply-To: <392493@nixpkgs.nixlore.dev>
 References: <392493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392493/commits/cd731da800a49c369d3b546907183aada132023c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392493/commits/ceb02541b6a0de454df9a9e3e1a95d5cb5193069
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ttkbootstrap/default.nix   | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/ttkbootstrap/default.nix
+ pkgs/by-name/au/ausweiskopie/package.nix | 76 ++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/au/ausweiskopie/package.nix
 
-diff --git a/pkgs/development/python-modules/ttkbootstrap/default.nix b/pkgs/development/python-modules/ttkbootstrap/default.nix
+diff --git a/pkgs/by-name/au/ausweiskopie/package.nix b/pkgs/by-name/au/ausweiskopie/package.nix
 new file mode 100644
-index 000000000000..c1307c09d94c
+index 000000000000..2a33cdd80b6f
 --- /dev/null
-+++ b/pkgs/development/python-modules/ttkbootstrap/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/au/ausweiskopie/package.nix
+@@ -0,0 +1,76 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  buildPythonPackage,
-+  pillow,
-+  setuptools,
++  python3Packages,
++  makeDesktopItem,
++  copyDesktopItems,
++  desktopToDarwinBundle,
++  enableModern ? true,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "ttkbootstrap";
-+  version = "1.10.1";
++python3Packages.buildPythonApplication rec {
++  pname = "ausweiskopie";
++  version = "0.1.4";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "israel-dryer";
++    owner = "Varbin";
 +    repo = pname;
 +    tag = "v${version}";
-+    hash = "sha256-aUqr30Tgz3ZLjLbNIt9yi6bqhXj+31heZoOLOZHYUiU=";
++    hash = "sha256-axy/cI5n2uvMKZ2Fkb0seFMRBKv6rpU01kgKSiQ10jE=";
 +  };
 +
-+  build-system = [
++  nativeBuildInputs = [
++    copyDesktopItems
++  ] ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
++
++  build-system = with python3Packages; [
 +    setuptools
++    setuptools-scm
 +  ];
 +
-+  dependencies = [
-+    pillow
++  desktopItems = [
++    (makeDesktopItem {
++      name = "Meine Ausweiskopie";
++      exec = "ausweiskopie";
++      icon = "ausweiskopie";
++      desktopName = "Meine Ausweiskopie";
++      comment = "Create redacted copies of German identity cards";
++      categories = [
++        "Office"
++        "Viewer"
++      ];
++    })
 +  ];
 +
-+  # As far as I can tell, all tests require a display and are not normal-ish pytests
-+  # but appear to just be python scripts that run demos of components?
-+  doCheck = false;
++  dependencies =
++    with python3Packages;
++    (
++      [
++        pillow
++        tkinter
++        importlib-resources
++      ]
++      ++ lib.optionals enableModern optional-dependencies.modern
++      ++ lib.optionals stdenv.hostPlatform.isLinux [
++        dbus-next
++        pygobject3
++      ]
++    );
++
++  optional-dependencies.modern = [ python3Packages.ttkbootstrap ];
++
++  postInstall = ''
++    install -Dm644 ./src/ausweiskopie/resources/icon_colored.png $out/share/icons/hicolor/256x256/apps/ausweiskopie.png
++  '';
 +
 +  meta = {
-+    description = "Supercharged theme extension for tkinter inspired by Bootstrap";
-+    homepage = "https://github.com/israel-dryer/ttkbootstrap";
++    description = "Create privacy friendly and legal copies of your Ausweisdokument";
++    homepage = "https://github.com/Varbin/ausweiskopie";
++    license = lib.licenses.mpl20;
 +    maintainers = with lib.maintainers; [ e1mo ];
-+    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    mainProgram = "ausweiskopie";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 97068be9ca58..847c86b27126 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17476,6 +17476,8 @@ self: super: with self; {
- 
-   ttfautohint-py = callPackage ../development/python-modules/ttfautohint-py { };
- 
-+  ttkbootstrap = callPackage ../development/python-modules/ttkbootstrap { };
-+
-   ttls = callPackage ../development/python-modules/ttls { };
- 
-   ttn-client = callPackage ../development/python-modules/ttn-client { };

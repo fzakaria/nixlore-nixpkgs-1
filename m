@@ -1,15 +1,23 @@
-From: "ninjawarrior1337" <ninjawarrior1337@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rtslib: change format to pyproject
-Date: Sat, 22 Mar 2025 22:21:16 +0000
-Message-ID: <384347.closed.1742682076@nixpkgs.nixlore.dev>
-In-Reply-To: <384347@nixpkgs.nixlore.dev>
-References: <384347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasticity: fix build
+Date: Sun, 23 Mar 2025 08:28:16 +0000
+Message-ID: <384389.rc2009046744@nixpkgs.nixlore.dev>
+In-Reply-To: <384389.patch.d7d157aa7f84@nixpkgs.nixlore.dev>
+References: <384389@nixpkgs.nixlore.dev> <384389.patch.d7d157aa7f84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384347
-X-GitHub-Login: ninjawarrior1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384389#discussion_r2009046744
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/pl/plasticity/package.nix b/pkgs/by-name/pl/plasticity/package.nix
+> @@ -43,6 +43,9 @@ stdenv.mkDerivation rec {
+>  
+>    passthru.updateScript = ./update.sh;
+>  
+> +  # Workaround: otherwise the build fails with broken symlinks
+> +  dontCheckForBrokenSymlinks = true;
+
+I would add `rm -r $out/lib/.build-id` to the `installPhase` instead.

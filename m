@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ciscoconfparse2: 0.8.6 -> 0.8.7
-Date: Sun, 23 Mar 2025 12:45:03 +0000
-Message-ID: <392343.c2746191539@nixpkgs.nixlore.dev>
-In-Reply-To: <392343@nixpkgs.nixlore.dev>
-References: <392343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 6.2.2 -> 6.3.0
+Date: Sun, 23 Mar 2025 12:45:08 +0000
+Message-ID: <392124.merged.1742733908@nixpkgs.nixlore.dev>
+In-Reply-To: <392124@nixpkgs.nixlore.dev>
+References: <392124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392343#issuecomment-2746191539
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392124
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392343`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ciscoconfparse2
-- python312Packages.ciscoconfparse2.dist
-- python313Packages.ciscoconfparse2
-- python313Packages.ciscoconfparse2.dist
+Merged into master as 4ac595f42f0bb771b4a0e4699724f9dddd236c4f.

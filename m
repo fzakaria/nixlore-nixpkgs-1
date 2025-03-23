@@ -1,17 +1,69 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.strings: init splitStringBy
-Date: Sun, 23 Mar 2025 11:57:55 +0000
-Message-ID: <385643.c2746171083@nixpkgs.nixlore.dev>
-In-Reply-To: <385643@nixpkgs.nixlore.dev>
-References: <385643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pluthon: 1.0.0 -> 1.1.0
+Date: Sun, 23 Mar 2025 13:18:01 +0000
+Message-ID: <385828.c2746208880@nixpkgs.nixlore.dev>
+In-Reply-To: <385828@nixpkgs.nixlore.dev>
+References: <385828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385643#issuecomment-2746171083
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385828#issuecomment-2746208880
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the status of this PR?
+## `nixpkgs-review` result
 
-Still needs some work on the implementation, I've run into some issues and hadn't given my time to work on it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 385828`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14019339537
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- opshin
+- opshin.dist
+- python312Packages.pluthon
+- python312Packages.pluthon.dist
+- python313Packages.pluthon
+- python313Packages.pluthon.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- opshin
+- opshin.dist
+- python312Packages.pluthon
+- python312Packages.pluthon.dist
+- python313Packages.pluthon
+- python313Packages.pluthon.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- opshin
+- opshin.dist
+- python312Packages.pluthon
+- python312Packages.pluthon.dist
+- python313Packages.pluthon
+- python313Packages.pluthon.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- opshin
+- opshin.dist
+- python312Packages.pluthon
+- python312Packages.pluthon.dist
+- python313Packages.pluthon
+- python313Packages.pluthon.dist

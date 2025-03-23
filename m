@@ -1,29 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-admin-datta: 1.0.16 -> 1.0.17
-Date: Sun, 23 Mar 2025 14:01:10 +0000
-Message-ID: <392385.c2746233657@nixpkgs.nixlore.dev>
-In-Reply-To: <392385@nixpkgs.nixlore.dev>
-References: <392385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hcloud: 2.3.0 -> 2.4.0
+Date: Sun, 23 Mar 2025 14:01:54 +0000
+Message-ID: <392376.rc2009125682@nixpkgs.nixlore.dev>
+In-Reply-To: <392376.patch.b2f595244634@nixpkgs.nixlore.dev>
+References: <392376@nixpkgs.nixlore.dev> <392376.patch.b2f595244634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392385#issuecomment-2746233657
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392376#discussion_r2009125682
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
+> @@ -13,14 +13,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "hcloud";
+> -  version = "2.3.0";
+> +  version = "2.4.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.7";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392385`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.django-admin-datta
-- python312Packages.django-admin-datta.dist
-- python313Packages.django-admin-datta
-- python313Packages.django-admin-datta.dist
+```suggestion
+  disabled = pythonOlder "3.9";
+```

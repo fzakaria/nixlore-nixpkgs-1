@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-resource-manager: 1.14.1 -> 1.14.2
-Date: Sun, 23 Mar 2025 08:25:15 +0000
-Message-ID: <392252.merged.1742718315@nixpkgs.nixlore.dev>
-In-Reply-To: <392252@nixpkgs.nixlore.dev>
-References: <392252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-check: 2.0.3 -> 2.0.4
+Date: Sun, 23 Mar 2025 08:25:23 +0000
+Message-ID: <392293.c2746087828@nixpkgs.nixlore.dev>
+In-Reply-To: <392293@nixpkgs.nixlore.dev>
+References: <392293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392252
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392293#issuecomment-2746087828
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6b1b34267ca66eb1b82da1c2e39928a6751947e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392293`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hydra-check

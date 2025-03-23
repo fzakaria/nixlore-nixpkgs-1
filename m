@@ -1,17 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: generate static executables when isStatic
-Date: Sun, 23 Mar 2025 07:25:39 +0000
-Message-ID: <390021.c2746066886@nixpkgs.nixlore.dev>
-In-Reply-To: <390021@nixpkgs.nixlore.dev>
-References: <390021@nixpkgs.nixlore.dev>
+Subject: Re: wlock: must be installed as suid
+Date: Sun, 23 Mar 2025 07:38:34 +0000
+Message-ID: <389969.closed.1742715514@nixpkgs.nixlore.dev>
+In-Reply-To: <389969@nixpkgs.nixlore.dev>
+References: <389969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390021#issuecomment-2746066886
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389969
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix#L64
-
-This basically causes no shlibs to be built. The primary consequence of this is that libgcc_s.so is not built, so no shared libraries can be linked.
+Closed.

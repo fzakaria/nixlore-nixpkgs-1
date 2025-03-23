@@ -1,83 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.django-modeltranslation: refactor
+Subject: [PATCH 1/1] gtree: 1.10.14 -> 1.10.15
 Date: Sun, 23 Mar 2025 16:41:52 +0000
-Message-ID: <392437.patch.5cb6eeeb0a28@nixpkgs.nixlore.dev>
-In-Reply-To: <392437@nixpkgs.nixlore.dev>
-References: <392437@nixpkgs.nixlore.dev>
+Message-ID: <392438.patch.ff7ef81b8419@nixpkgs.nixlore.dev>
+In-Reply-To: <392438@nixpkgs.nixlore.dev>
+References: <392438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392437/commits/5cb6eeeb0a28b8aaf71312cb4c68b803ed3ac03b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392438/commits/ff7ef81b8419031d258549f028dadf3566df4f98
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-modeltranslation/default.nix       | 31 ++++++++++---------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ pkgs/by-name/gt/gtree/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-modeltranslation/default.nix b/pkgs/development/python-modules/django-modeltranslation/default.nix
-index 885fafc661cc..0d50673fd183 100644
---- a/pkgs/development/python-modules/django-modeltranslation/default.nix
-+++ b/pkgs/development/python-modules/django-modeltranslation/default.nix
-@@ -1,23 +1,23 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
--  pythonOlder,
--  django,
-   django-stubs,
--  pytestCheckHook,
-+  django,
-+  fetchFromGitHub,
-+  parameterized,
-   pytest-cov-stub,
-   pytest-django,
--  parameterized,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
- }:
--let
--  # 0.18.12 was yanked from PyPI, it refers to this issue:
--  # https://github.com/deschler/django-modeltranslation/issues/701
--  version = "0.19.13";
--in
--buildPythonPackage {
-+
-+buildPythonPackage rec {
-   pname = "django-modeltranslation";
--  inherit version;
-+  version = "0.19.13";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.11";
+diff --git a/pkgs/by-name/gt/gtree/package.nix b/pkgs/by-name/gt/gtree/package.nix
+index 1a0ea6020b85..adcc19175ba8 100644
+--- a/pkgs/by-name/gt/gtree/package.nix
++++ b/pkgs/by-name/gt/gtree/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "gtree";
+-  version = "1.10.14";
++  version = "1.10.15";
  
    src = fetchFromGitHub {
-     owner = "deschler";
-@@ -26,9 +26,9 @@ buildPythonPackage {
-     hash = "sha256-mn3dGSJbujULPT/PBAVvd1hlCukMItC4Z8dIZ+MWZ2w=";
+     owner = "ddddddO";
+     repo = "gtree";
+     rev = "v${version}";
+-    hash = "sha256-c9ocRHvcu8rSgJ0Hc7E9ObsMHZtN/qvif4APUzqpjro=";
++    hash = "sha256-6Zl8e4TmEtpC/thhisvOzPlsHksednTsmyBvq2Hk2rU=";
    };
  
--  disabled = pythonOlder "3.6";
-+  build-system = [ setuptools ];
+-  vendorHash = "sha256-jZlR29OUefVKx3vxigvHbsIWsZbMPNAIPEa+qoU2oo0=";
++  vendorHash = "sha256-jx+F8FfFMMU4I61O0ERXp5OLC9SdQculYoa+3CgVL2w=";
  
--  propagatedBuildInputs = [ django ];
-+  dependencies = [ django ];
- 
-   nativeCheckInputs = [
-     django-stubs
-@@ -38,9 +38,12 @@ buildPythonPackage {
-     parameterized
-   ];
- 
-+  pythonImportsCheck = [ "modeltranslation" ];
-+
-   meta = with lib; {
-     description = "Translates Django models using a registration approach";
-     homepage = "https://github.com/deschler/django-modeltranslation";
-+    changelog = "https://github.com/deschler/django-modeltranslation/blob/v${src.tag}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ augustebaum ];
-   };
+   subPackages = [
+     "cmd/gtree"

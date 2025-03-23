@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: 14.1.0 -> 14.2.0
-Date: Tue, 18 Mar 2025 18:05:39 +0000
-Message-ID: <376395.merged.1742321139@nixpkgs.nixlore.dev>
-In-Reply-To: <376395@nixpkgs.nixlore.dev>
-References: <376395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: pass check-related args whenever specified
+Date: Sun, 23 Mar 2025 14:56:45 +0000
+Message-ID: <376060.c2746257920@nixpkgs.nixlore.dev>
+In-Reply-To: <376060@nixpkgs.nixlore.dev>
+References: <376060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376395
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376060#issuecomment-2746257920
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a41eb9e4f1ccef997883faa04ae90b69f0f3aaa.
+> I guess they didn't think to guard the flags, because it was also a known hack to avoid circular imports.
+
+Performing checks separately avoids circular dependency for test cases, but how does it related to guarding the flags? The flags are mostly plain strings, and has no effect when `doCheck = false`.
+
+In addition, if the flags cause circular dependency, the evaluation would fail. If the evaluation work, it should be safe to merge this PR.

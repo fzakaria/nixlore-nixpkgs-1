@@ -1,45 +1,65 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] izrss: migrate to finalAttrs
-Date: Sun, 23 Mar 2025 21:22:58 +0000
-Message-ID: <392515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] izrss: migrate to finalAttrs
+Date: Sun, 23 Mar 2025 21:22:59 +0000
+Message-ID: <392515.patch.883f9fc6f635@nixpkgs.nixlore.dev>
+In-Reply-To: <392515@nixpkgs.nixlore.dev>
+References: <392515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392515/commits/883f9fc6f635c425d909dc6b70b15ad55508b5f4
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/iz/izrss/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392515
-base-commit: 41f2798e0965bb4b19bd4e74cb420a6a3063226f
+diff --git a/pkgs/by-name/iz/izrss/package.nix b/pkgs/by-name/iz/izrss/package.nix
+index a9f6c15fef12..2c96cd67cc06 100644
+--- a/pkgs/by-name/iz/izrss/package.nix
++++ b/pkgs/by-name/iz/izrss/package.nix
+@@ -4,31 +4,28 @@
+   fetchFromGitHub,
+   ...
+ }:
+-let
+-  version = "0.2.0";
+-in
+-buildGoModule {
++buildGoModule (finalAttrs: {
+   pname = "izrss";
+-  inherit version;
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "isabelroses";
+     repo = "izrss";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-t+RtdKrYI0MNGSR1ABvClKv+hUJ4Tpg7yKS2qbm7BKc=";
+   };
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.version=${version}"
++    "-X main.version=${finalAttrs.version}"
+   ];
+ 
+   vendorHash = "sha256-2L/EUoPbz6AZqv84XPhiZhImOL4wyBOzx6Od4+nTJeY=";
+ 
+   meta = {
+     description = "RSS feed reader for the terminal written in Go";
+-    changelog = "https://github.com/isabelroses/izrss/releases/v${version}";
++    changelog = "https://github.com/isabelroses/izrss/releases/v${finalAttrs.version}";
+     homepage = "https://github.com/isabelroses/izrss";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+@@ -37,4 +34,4 @@ buildGoModule {
+     ];
+     mainProgram = "izrss";
+   };
+-}
++})

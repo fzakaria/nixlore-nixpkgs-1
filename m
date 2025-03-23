@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging 24.11]: libical: 3.0.18 -> 3.0.20
-Date: Sun, 23 Mar 2025 14:46:08 +0000
-Message-ID: <389004.c2746253526@nixpkgs.nixlore.dev>
-In-Reply-To: <389004@nixpkgs.nixlore.dev>
-References: <389004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otf2: init at 3.0.3
+Date: Sun, 23 Mar 2025 15:47:01 +0000
+Message-ID: <388838.c2746281524@nixpkgs.nixlore.dev>
+In-Reply-To: <388838@nixpkgs.nixlore.dev>
+References: <388838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389004#issuecomment-2746253526
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388838#issuecomment-2746281524
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, but we first want the update to `staging` and after that pick it to `staging-24.11`, right?
+No new reviews in the last 2 weeks, merging.

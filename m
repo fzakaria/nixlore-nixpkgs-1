@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ProggerX" <ProggerX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.75.0 -> 0.75.2
-Date: Sun, 23 Mar 2025 15:58:56 +0000
-Message-ID: <392036.c2746286124@nixpkgs.nixlore.dev>
-In-Reply-To: <392036@nixpkgs.nixlore.dev>
-References: <392036@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tshock
+Date: Sun, 23 Mar 2025 16:05:51 +0000
+Message-ID: <391648.c2746289448@nixpkgs.nixlore.dev>
+In-Reply-To: <391648@nixpkgs.nixlore.dev>
+References: <391648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392036#issuecomment-2746286124
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391648#issuecomment-2746289448
+X-GitHub-Login: ProggerX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I'll check if I can build this with Nix
+
+UPD: It builds

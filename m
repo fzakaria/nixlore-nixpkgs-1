@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cli11: 2.4.2 -> 2.5.0
-Date: Sun, 23 Mar 2025 10:46:49 +0000
-Message-ID: <385557.merged.1742726809@nixpkgs.nixlore.dev>
-In-Reply-To: <385557@nixpkgs.nixlore.dev>
-References: <385557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] newt, python3Packages.snack: fix darwin linking
+Date: Sun, 23 Mar 2025 11:32:36 +0000
+Message-ID: <385725.c2746160932@nixpkgs.nixlore.dev>
+In-Reply-To: <385725@nixpkgs.nixlore.dev>
+References: <385725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385557
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385725#issuecomment-2746160932
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69c789dbac9bf004a1d03cf6a88d6e001a623a57.
+Thank you very much for the review!

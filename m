@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] perlPackages.CryptRandom: 1.54 -> 1.57
-Date: Sun, 23 Mar 2025 17:44:15 +0000
-Message-ID: <391049.merged.1742751855@nixpkgs.nixlore.dev>
-In-Reply-To: <391049@nixpkgs.nixlore.dev>
-References: <391049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix50: 5.0.41 -> 5.0.46, fix the build with GCC14
+Date: Sun, 23 Mar 2025 17:46:39 +0000
+Message-ID: <391050.merged.1742751999@nixpkgs.nixlore.dev>
+In-Reply-To: <391050@nixpkgs.nixlore.dev>
+References: <391050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391050
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f0946fa5f1fb876a9dc2e1850d9d3a4e3f914092.
+Merged into master as 277bfd309b43cfcfef893925e7bd1a7c8e919983.

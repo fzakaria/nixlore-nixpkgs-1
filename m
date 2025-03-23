@@ -1,47 +1,47 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] electron-chromedriver_33: 33.4.6 -> 33.4.8
-Date: Sun, 23 Mar 2025 17:53:16 +0000
-Message-ID: <392461.patch.b7e6e2700eb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] electron_34-bin: 34.3.4 -> 34.4.1
+Date: Sun, 23 Mar 2025 17:53:17 +0000
+Message-ID: <392461.patch.bf664fe5289e@nixpkgs.nixlore.dev>
 In-Reply-To: <392461@nixpkgs.nixlore.dev>
 References: <392461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392461/commits/b7e6e2700eb01381019c181fc5e100d40b1fa789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392461/commits/bf664fe5289e18450e8cded3e357f0287f5c02f1
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v33.4.8
-- Diff: https://github.com/electron/electron/compare/refs/tags/v33.4.6...v33.4.8
+- Changelog: https://github.com/electron/electron/releases/tag/v34.4.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v34.3.4...v34.4.1
 - Fixes CVE-2025-2783
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 209e2852d5dc..1178c9a4f220 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -12,14 +12,14 @@
-     },
-     "33": {
-         "hashes": {
--            "aarch64-darwin": "81c9cd7f694e51f0969fc6f265af2676f6ffa7f70cd83f1a774f857a39550fb8",
--            "aarch64-linux": "18aa9643499628a46288945ade422cb7b33b265ef190e805662ff030e1ac4f55",
--            "armv7l-linux": "dcd91ddd204b1f8b435b476b721757ac6db0b1d781cfcc26132a9e9d8fb6a5cf",
--            "headers": "0w86j77zm2fahd6a6p7kwwk6nw07cis7c5zchawpgxhnpc8x8ajb",
--            "x86_64-darwin": "6f1cb522426a4e9b2a9b27097296400bc623e4bc056eb3a4a3bb16cf106ad0de",
--            "x86_64-linux": "44831e32d223c131b8a2f7b88bc127946dc2d700f8f6b4c2252dc6429f68cf4e"
-+            "aarch64-darwin": "70fd7d0e788c76f750f50e09ac12956cb2393ae8160f412b48bd32da076d53c4",
-+            "aarch64-linux": "e3edec29ac7a4dff69957b7848de324816c68215ba413d5536f934ea3b41c362",
-+            "armv7l-linux": "67de15769a70713c7422bd6eb1390f4150e83218e5bdba7409eaaa429c640b1b",
-+            "headers": "1ji9mxjh2pigx1ldvp6m9ydlkcyvl6mrrpqsbvzvxd2spppzih0d",
-+            "x86_64-darwin": "476d91e836986d49518da86869a2b923417718d8be008ef50738ef5920a995ba",
-+            "x86_64-linux": "8109a11081311b94b2fbf38cb9e505857aaf5dbc952cc5d0c2fd6477603084f6"
-         },
--        "version": "33.4.6"
-+        "version": "33.4.8"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index fa5e573bc5f2..4897a32068d6 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -23,14 +23,14 @@
      },
      "34": {
+         "hashes": {
+-            "aarch64-darwin": "4ec82228e960df71a92a21a637b262c9e4686327f321a989f1f2399224fdf560",
+-            "aarch64-linux": "f67c92e78e42be738f769ee08b4f5f2c397d94eb1631e21025a96bb93d874d21",
+-            "armv7l-linux": "bdf5492b3c3fb86a719a9e10a3fc2537f5d1fa585e263fc168f932f267201bcc",
+-            "headers": "1jr209irda0d06w8jwq6lrkadkbbjdq21583s9xvcjafw26cf8dn",
+-            "x86_64-darwin": "6c41a7206ad90d703d8f832507bd037adde71c8a44cae2408d96315270b59648",
+-            "x86_64-linux": "c2fcfd338300de8c0f38931a7e956d7cea1dcde640ca60490f4a45b986ff368a"
++            "aarch64-darwin": "5a142772493b25ad22dda774a1d4da78887024adae8e83b0e74ad0ba64a7f55a",
++            "aarch64-linux": "d22f1778894393414d7da01aa3f85d6f11f2cb5a5c7623d9d8339bcd824df4cb",
++            "armv7l-linux": "29af72e24c74da70c85bfdce1ed6492b7efbe85f88cfb3da642844b51e5d7259",
++            "headers": "175n6wkz5gyj7plbjbcd6nkhbc108i2ng8ms2wvjya042mshzlqi",
++            "x86_64-darwin": "618156b4c923adcc2bf3d0a81d82dc874f27129893b7b3c349d0ca13651619e8",
++            "x86_64-linux": "18ebcf0d2b681e273eb003ea0d77bb4fb91ed891f39778ad9c22b41972ed1975"
+         },
+-        "version": "34.3.4"
++        "version": "34.4.1"
+     },
+     "35": {
          "hashes": {

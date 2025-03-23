@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad{,-unwrapped,-data}: move to by-name
-Date: Sun, 23 Mar 2025 16:45:25 +0000
-Message-ID: <392048.merged.1742748325@nixpkgs.nixlore.dev>
-In-Reply-To: <392048@nixpkgs.nixlore.dev>
-References: <392048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop{x86_64-linux; aarch64-linux; darwin}: 7.46.0 -> 7.47.0
+Date: Sun, 23 Mar 2025 16:55:34 +0000
+Message-ID: <391608.c2746310846@nixpkgs.nixlore.dev>
+In-Reply-To: <391608@nixpkgs.nixlore.dev>
+References: <391608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392048
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391608#issuecomment-2746310846
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2270eadf1f93526f62f05f9066274f7d50fb3ca5.
+Automatic backport depends on https://github.com/NixOS/nixpkgs/pull/392443

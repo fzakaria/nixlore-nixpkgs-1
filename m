@@ -1,23 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
-Date: Sun, 23 Mar 2025 12:39:08 +0000
-Message-ID: <392354.rc2009103746@nixpkgs.nixlore.dev>
-In-Reply-To: <392354.rc2009098279@nixpkgs.nixlore.dev>
-References: <392354@nixpkgs.nixlore.dev> <392354.rc2009098279@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 12:41:14 +0000
+Message-ID: <392354.rc2009104289@nixpkgs.nixlore.dev>
+In-Reply-To: <392354.rc2009099802@nixpkgs.nixlore.dev>
+References: <392354@nixpkgs.nixlore.dev> <392354.rc2009099802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#discussion_r2009103746
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#discussion_r2009104289
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix b/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix
-> @@ -292,6 +292,6 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4869,12 +4869,6 @@
+> [...]
+>      name = "B YI";
 >    };
->  
->    meta = {
-> -    maintainers = [ lib.maintainers.copumpkin ];
-> +    maintainers = [ ];
+> -  copumpkin = {
+> -    email = "pumpkingod@gmail.com";
+> -    github = "copumpkin";
+> -    githubId = 2623;
+> -    name = "Dan Peebles";
+> -  };
 
-Seems to be technically unrelated, but added :)
+Right, I apologize, I just forced pushed to test https://github.com/NixOS/nixpkgs/pull/392360.

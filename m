@@ -1,31 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mastodon: change users home out of nix store
-Date: Sun, 23 Mar 2025 17:01:46 +0000
-Message-ID: <392447.patch.a65556688f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <392447@nixpkgs.nixlore.dev>
-References: <392447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "treewide: drop copumpkin from maintainers"
+Date: Sun, 23 Mar 2025 17:02:28 +0000
+Message-ID: <392440.r2708647901@nixpkgs.nixlore.dev>
+In-Reply-To: <392440@nixpkgs.nixlore.dev>
+References: <392440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392447/commits/a65556688f7c5c8c597d7a3adf316ad1aca6403a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392440#pullrequestreview-2708647901
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mastodon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+While I did say that we should wait a while, I have little hope that a GitHub account abandoned 6 years ago, will be revived. 
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index f3faf7550d07..f33374f82c91 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -1122,7 +1122,7 @@ in
-           (lib.mkIf (cfg.user == "mastodon") {
-             mastodon = {
-               isSystemUser = true;
--              home = cfg.package;
-+              home = "/var/lib/mastodon/";
-               inherit (cfg) group;
-             };
-           })
+I am sure they got the notification in their email (if it is still alive). And they can still respond to ask for their commit perms back if they want. 
+
+We should have waited, that's for sure, but reverting now I think would be counter productive, in this particular case. 
+
+As for hasty merges and not reading the discussion, I hope @SuperSandro2000 will take himself accountable and change their ways, learning from this. 
+
+EDIT: this was merged while I was typing with a coffee on my desk :)

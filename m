@@ -1,28 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix cargo-about 0.7 compatibility
-Date: Sun, 23 Mar 2025 10:37:05 +0000
-Message-ID: <392319.c2746138148@nixpkgs.nixlore.dev>
-In-Reply-To: <392319@nixpkgs.nixlore.dev>
-References: <392319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: 5.0 -> 5.1
+Date: Sun, 23 Mar 2025 10:37:15 +0000
+Message-ID: <392295.merged.1742726235@nixpkgs.nixlore.dev>
+In-Reply-To: <392295@nixpkgs.nixlore.dev>
+References: <392295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392319#issuecomment-2746138148
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392295
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392319`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- zed-editor
-- zed-editor-fhs
-- zed-editor.remote_server
+Merged into master as 1cd4686dd7d887655169a75fd1233ea4d32e1320.

@@ -1,15 +1,26 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] afsctool: Migrate to by-name
-Date: Sun, 23 Mar 2025 23:57:18 +0000
-Message-ID: <392554.closed.1742774238@nixpkgs.nixlore.dev>
-In-Reply-To: <392554@nixpkgs.nixlore.dev>
-References: <392554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-track: init at 0.2.0
+Date: Sun, 23 Mar 2025 23:58:05 +0000
+Message-ID: <392522.c2746562434@nixpkgs.nixlore.dev>
+In-Reply-To: <392522@nixpkgs.nixlore.dev>
+References: <392522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392554
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392522#issuecomment-2746562434
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392522`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-track

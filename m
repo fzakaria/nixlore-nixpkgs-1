@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pytest-docker-tools: 3.1.3 -> 3.1.9
-Date: Sun, 23 Mar 2025 13:46:09 +0000
-Message-ID: <392386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pytest-docker-tools: 3.1.3 -> 3.1.9
+Date: Sun, 23 Mar 2025 13:46:10 +0000
+Message-ID: <392386.patch.a4b2908bc674@nixpkgs.nixlore.dev>
+In-Reply-To: <392386@nixpkgs.nixlore.dev>
+References: <392386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392386/commits/a4b2908bc6740fe978a4c6c1a09da215e6c4d4f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,55 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Jc2k/pytest-docker-tools/compare/refs/tags/v3.1.3...v3.1.9
 
 Changelog: https://github.com/Jc2k/pytest-docker-tools/releases/tag/3.1.9
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pytest-docker-tools/default.nix           | 22 +++++--------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392386
-base-commit: bd24fa9e75fd6e732dec5541f4d37d5eb6e2198c
+diff --git a/pkgs/development/python-modules/pytest-docker-tools/default.nix b/pkgs/development/python-modules/pytest-docker-tools/default.nix
+index 309db021c297..4462dde07535 100644
+--- a/pkgs/development/python-modules/pytest-docker-tools/default.nix
++++ b/pkgs/development/python-modules/pytest-docker-tools/default.nix
+@@ -3,37 +3,27 @@
+   buildPythonPackage,
+   docker,
+   fetchFromGitHub,
+-  fetchpatch,
+-  poetry-core,
+   pytest,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-docker-tools";
+-  version = "3.1.3";
++  version = "3.1.9";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "Jc2k";
+     repo = "pytest-docker-tools";
+-    tag = version;
+-    hash = "sha256-6F3aSUyDlBBYG1kwOQvey7rujDdK83uJ3Q1dr8Uo1pw=";
++    tag = "v${version}";
++    hash = "sha256-WYfgO7Ch1hCj9cE43jgI+2JEwDOzNvuMtkVV3PdMiBs=";
+   };
+ 
+-  patches = [
+-    # Switch to poetry-core, https://github.com/Jc2k/pytest-docker-tools/pull/48
+-    (fetchpatch {
+-      name = "switch-poetry-core.patch";
+-      url = "https://github.com/Jc2k/pytest-docker-tools/pull/48/commits/a655e4a32b075e06e89dd907b06bc4ad90703988.patch";
+-      hash = "sha256-CwCBld7p+bqBfxV9IyxcCvfxXfnUSzCLF2m0ZduIqkU=";
+-    })
+-  ];
+-
+-  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
+ 
+   buildInputs = [ pytest ];
+ 

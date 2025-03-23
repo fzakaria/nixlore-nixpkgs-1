@@ -1,23 +1,19 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kbd: remove dependency on bash
-Date: Sun, 23 Mar 2025 11:03:19 +0000
-Message-ID: <391836.rc2009079065@nixpkgs.nixlore.dev>
-In-Reply-To: <391836.rc2008402437@nixpkgs.nixlore.dev>
-References: <391836@nixpkgs.nixlore.dev> <391836.rc2008402437@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 11:05:06 +0000
+Message-ID: <391836.r2708533949@nixpkgs.nixlore.dev>
+In-Reply-To: <391836@nixpkgs.nixlore.dev>
+References: <391836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836#discussion_r2009079065
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836#pullrequestreview-2708533949
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
-> @@ -39,6 +47,8 @@ stdenv.mkDerivation rec {
->        "--enable-libkeymap"
->        "--disable-nls"
->      ]
-> +    # Compression support is autodetected because gzip et al. are in stdenv.
-> +    ++ lib.optional (!withCompression) "--disable-compress"
+Approved.
 
-Fixed!
+Diff LGTM - let's wait for a couple of days to have some other feedback.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

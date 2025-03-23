@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: don't log provisioned passwords via instrumentation
-Date: Sun, 23 Mar 2025 11:05:14 +0000
-Message-ID: <392031.c2746148658@nixpkgs.nixlore.dev>
-In-Reply-To: <392031@nixpkgs.nixlore.dev>
-References: <392031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxh: 0.8.12 -> 0.8.14
+Date: Sun, 23 Mar 2025 11:20:16 +0000
+Message-ID: <392025.merged.1742728816@nixpkgs.nixlore.dev>
+In-Reply-To: <392025@nixpkgs.nixlore.dev>
+References: <392025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392031#issuecomment-2746148658
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392025
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #392339
+Merged into master as 06902a7003c235d512edfe2e37836bbf700fc247.

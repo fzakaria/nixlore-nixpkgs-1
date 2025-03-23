@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python3Packages.bump-my-version: init at 1.0.2
-Date: Sun, 23 Mar 2025 10:36:33 +0000
-Message-ID: <392304.c2746137939@nixpkgs.nixlore.dev>
-In-Reply-To: <392304@nixpkgs.nixlore.dev>
-References: <392304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: fix cargo-about 0.7 compatibility
+Date: Sun, 23 Mar 2025 10:37:05 +0000
+Message-ID: <392319.c2746138148@nixpkgs.nixlore.dev>
+In-Reply-To: <392319@nixpkgs.nixlore.dev>
+References: <392319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392304#issuecomment-2746137939
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392319#issuecomment-2746138148
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392304`
+Command: `nixpkgs-review pr 392319`
 
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 3 packages built:
 
-- bump-my-version (python312Packages.bump-my-version)
-- bump-my-version.dist (python312Packages.bump-my-version.dist)
-- python311Packages.bump-my-version
-- python311Packages.bump-my-version.dist
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- bump-my-version (python312Packages.bump-my-version)
-- bump-my-version.dist (python312Packages.bump-my-version.dist)
-- python311Packages.bump-my-version
-- python311Packages.bump-my-version.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- bump-my-version (python312Packages.bump-my-version)
-- bump-my-version.dist (python312Packages.bump-my-version.dist)
-- python311Packages.bump-my-version
-- python311Packages.bump-my-version.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- bump-my-version (python312Packages.bump-my-version)
-- bump-my-version.dist (python312Packages.bump-my-version.dist)
-- python311Packages.bump-my-version
-- python311Packages.bump-my-version.dist
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server

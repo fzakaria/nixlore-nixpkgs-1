@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.hcloud: 2.3.0 -> 2.4.0
-Date: Sun, 23 Mar 2025 13:22:08 +0000
-Message-ID: <392376.patch.ea08288e98f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.hcloud: drop support for python <=3.8
+Date: Sun, 23 Mar 2025 13:22:09 +0000
+Message-ID: <392376.patch.b2f595244634@nixpkgs.nixlore.dev>
 In-Reply-To: <392376@nixpkgs.nixlore.dev>
 References: <392376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392376/commits/ea08288e98f0016061315e3f13cbe7a531de17fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392376/commits/b2f595244634f2ae67696482e7c702e53b408221
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
- pkgs/development/python-modules/hcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hcloud/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
-index eb9be89cd857..bfad63dd3e7b 100644
+index bfad63dd3e7b..f562760c44cf 100644
 --- a/pkgs/development/python-modules/hcloud/default.nix
 +++ b/pkgs/development/python-modules/hcloud/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "hcloud";
--  version = "2.3.0";
-+  version = "2.4.0";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   version = "2.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-6QHSmLES8dLUVo2DAPPOGd/ngr3vP/nEFwJqgeFu6VY=";
-+    hash = "sha256-1CUIjno2lN2DCmySL0GdYB0V0XQXBh1Iy59fupVo33Y=";
-   };
- 
-   build-system = [ setuptools ];

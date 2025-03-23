@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] tbb_2022_0: init at 2022.0.0
-Date: Sun, 23 Mar 2025 19:56:54 +0000
-Message-ID: <391413.c2746391167@nixpkgs.nixlore.dev>
-In-Reply-To: <391413@nixpkgs.nixlore.dev>
-References: <391413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix build
+Date: Sun, 23 Mar 2025 20:24:57 +0000
+Message-ID: <391331.c2746405587@nixpkgs.nixlore.dev>
+In-Reply-To: <391331@nixpkgs.nixlore.dev>
+References: <391331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391413#issuecomment-2746391167
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391331#issuecomment-2746405587
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do the following when manually backporting changes:
-- mention in the PR description which other PR you are backporting
-- cherry-pick with `-x`, which will put the commit reference in the new commit message and allow the "check cherry-picks" job to work.
+This isn’t the appropriate place to work around this issue. The existing instances of the pattern in Nixpkgs are basically all there to work around an issue with unreasonably low macOS limits and Hydra not using the daemon that was resolved at the NixOS infra level; see https://github.com/NixOS/nixpkgs/pull/351783 for what led to that investigation. (I should rebase that PR to drop the existing instances at some point.)
 
-This is also documented: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes
+Nix already raises the limit for the daemon in its shipped systemd service and launchd daemon definitions. This issue with single‐user mode should be addressed in Nix by having it raise the limit to match the one it ships for the daemon, to increase uniformity of the build environment. Failing that, I would recommend just adjusting your system configuration. If we do work around the Nix bug, it should be in `stdenv`, not individual packages.

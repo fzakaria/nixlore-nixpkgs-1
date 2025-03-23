@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.11] libblake3: 1.5.5 -> 1.7.0
-Date: Sun, 23 Mar 2025 19:56:32 +0000
-Message-ID: <391418.c2746391055@nixpkgs.nixlore.dev>
-In-Reply-To: <391418@nixpkgs.nixlore.dev>
-References: <391418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] tbb_2022_0: init at 2022.0.0
+Date: Sun, 23 Mar 2025 19:56:54 +0000
+Message-ID: <391413.c2746391167@nixpkgs.nixlore.dev>
+In-Reply-To: <391413@nixpkgs.nixlore.dev>
+References: <391413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391418#issuecomment-2746391055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391413#issuecomment-2746391167
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

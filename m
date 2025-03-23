@@ -1,30 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Kernald" <Kernald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proksi: init at 0.5.3
-Date: Sat, 22 Mar 2025 21:57:23 +0000
-Message-ID: <390012.rc2008954690@nixpkgs.nixlore.dev>
-In-Reply-To: <390012.patch.2cfb2f281f9e@nixpkgs.nixlore.dev>
-References: <390012@nixpkgs.nixlore.dev> <390012.patch.2cfb2f281f9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport of #389509 to release 24.11
+Date: Sun, 23 Mar 2025 02:28:58 +0000
+Message-ID: <389756.c2745976400@nixpkgs.nixlore.dev>
+In-Reply-To: <389756@nixpkgs.nixlore.dev>
+References: <389756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390012#discussion_r2008954690
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389756#issuecomment-2745976400
+X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proksi/package.nix b/pkgs/by-name/pr/proksi/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    owner = "luizfonseca";
-> +    repo = "proksi";
-> +    tag = "proksi-v${finalAttrs.version}";
-> +    hash = "sha256-zwLF6yL/EqyBtZ+hHXLJRe2UaZyhSzotEFYlpoLXKZ4=";
-> +  };
-> +
-> +  postPatch = ''
-> +    ${lib.getExe' yq "tomlq"} -ti 'del(.bench)' crates/proksi/Cargo.toml
+> @Kernald My apologies that this has caused such a massive headache, I'll go ahead and open a ticket so that we can get the update/addition logic separated, so we don't have to run into these kind of issues in the future.
+> 
+> @drupol Please do go ahead and revert this PR, again sorry for the hassle. :/
 
-```suggestion
-    tomlq -ti 'del(.bench)' crates/proksi/Cargo.toml
-```
-And add `tomlq` to `nativeBuildInputs`.
+No worries at all - I definitely appreciate that the situation with the script is currently not ideal. Thanks for the rollback!

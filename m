@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cosmic-workspaces-epoch: 1.0.0-alpha.5.1 -> 1.0.0-alpha.6
-Date: Sun, 23 Mar 2025 08:58:27 +0000
-Message-ID: <391943.merged.1742720307@nixpkgs.nixlore.dev>
-In-Reply-To: <391943@nixpkgs.nixlore.dev>
-References: <391943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly: 1.29.0 -> 1.34.0
+Date: Sun, 23 Mar 2025 09:04:50 +0000
+Message-ID: <391700.c2746101925@nixpkgs.nixlore.dev>
+In-Reply-To: <391700@nixpkgs.nixlore.dev>
+References: <391700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391943
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391700#issuecomment-2746101925
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f21ab35cec70a2408dbe8681a717b792cb0227f.
+> Thanks for the guidance. You can merge now?
+
+The issue with default env vars is still unresolved. Please change to something like:
+
+```
+process.env.REDOCLY_TELEMETRY = process.env.REDOCLY_TELEMETRY || "off";
+process.env.REDOCLY_SUPPRESS_UPDATE_NOTICE = process.env.REDOCLY_SUPPRESS_UPDATE_NOTICE || "true ";
+```

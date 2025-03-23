@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugin.victoriametrics-logs-datasource: 0.14.3 -> 0.16.3
-Date: Sun, 23 Mar 2025 18:31:01 +0000
-Message-ID: <388717.c2746355895@nixpkgs.nixlore.dev>
-In-Reply-To: <388717@nixpkgs.nixlore.dev>
-References: <388717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport 24.11] velocity: init at 3.4.0-unstable-2025-02-28
+Date: Sun, 23 Mar 2025 20:14:16 +0000
+Message-ID: <388744.merged.1742760856@nixpkgs.nixlore.dev>
+In-Reply-To: <388744@nixpkgs.nixlore.dev>
+References: <388744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388717#issuecomment-2746355895
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388744
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5306
+Merged into release-24.11 as 4099f34cd866997662efe80d3432f3eff6248d5b.

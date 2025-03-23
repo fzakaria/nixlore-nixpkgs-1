@@ -1,22 +1,17 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redocly: 1.29.0 -> 1.34.0
-Date: Sun, 23 Mar 2025 09:04:50 +0000
-Message-ID: <391700.c2746101925@nixpkgs.nixlore.dev>
-In-Reply-To: <391700@nixpkgs.nixlore.dev>
-References: <391700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-about: 0.6.6 -> 0.7.1
+Date: Sun, 23 Mar 2025 09:09:31 +0000
+Message-ID: <392011.c2746104066@nixpkgs.nixlore.dev>
+In-Reply-To: <392011@nixpkgs.nixlore.dev>
+References: <392011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391700#issuecomment-2746101925
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392011#issuecomment-2746104066
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the guidance. You can merge now?
+> I think this might've broken zed-editor
 
-The issue with default env vars is still unresolved. Please change to something like:
-
-```
-process.env.REDOCLY_TELEMETRY = process.env.REDOCLY_TELEMETRY || "off";
-process.env.REDOCLY_SUPPRESS_UPDATE_NOTICE = process.env.REDOCLY_SUPPRESS_UPDATE_NOTICE || "true ";
-```
+It even said so in the PR description so I'm not sure why @matthiasbeyer merged it right away. Also it would be helpful if r-ryantm pinged maintainers of affected packages. 🤔

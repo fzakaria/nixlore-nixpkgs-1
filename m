@@ -1,49 +1,55 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nibtools: 0-unstable-2024-02-22 -> 0-unstable-2024-11-30
-Date: Sun, 23 Mar 2025 15:17:16 +0000
-Message-ID: <392410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nibtools: 0-unstable-2024-02-22 -> 0-unstable-2024-11-30
+Date: Sun, 23 Mar 2025 15:17:17 +0000
+Message-ID: <392410.patch.a33c1d408b0d@nixpkgs.nixlore.dev>
+In-Reply-To: <392410@nixpkgs.nixlore.dev>
+References: <392410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392410/commits/a33c1d408b0d3944f57da9d97ac34e2f9d5eaa1b
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the newest commit to fix GCC 14 build errors.
-
-- https://github.com/NixOS/nixpkgs/issues/388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nibtools/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392410
-base-commit: 14d99bce4664d0089187d548e6ff16113346bb2b
+diff --git a/pkgs/by-name/ni/nibtools/package.nix b/pkgs/by-name/ni/nibtools/package.nix
+index 84b80b412a79..9671ba282b7a 100644
+--- a/pkgs/by-name/ni/nibtools/package.nix
++++ b/pkgs/by-name/ni/nibtools/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "nibtools";
+-  version = "0-unstable-2024-02-22";
++  version = "0-unstable-2024-11-30";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenCBM";
+     repo = "nibtools";
+-    rev = "1d69f64eec55031c346a2ce115227479f9579a8a";
+-    hash = "sha256-+hnkj0uevURkRboTH8WbSt82pZTdWL4ii2PKr6NO0Cg=";
++    rev = "91344e0ee357780a90ad7fe3a0a0721a2e11f265";
++    hash = "sha256-0skAavJe01b+4Z7LEfS2qIhqkwj8XhOwmflhYPEynw4=";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
+@@ -41,11 +41,11 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "disk transfer utility for imaging and converting commodore 64 disk images";
+     homepage = "https://github.com/OpenCBM/nibtools/";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ matthewcroughan ];
+-    platforms = platforms.all;
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ matthewcroughan ];
++    platforms = lib.platforms.all;
+   };
+ }

@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaylock: 1.8.1 -> 1.8.2
-Date: Sun, 23 Mar 2025 12:47:17 +0000
-Message-ID: <392333.c2746192522@nixpkgs.nixlore.dev>
-In-Reply-To: <392333@nixpkgs.nixlore.dev>
-References: <392333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiosonos: init at 0.1.9
+Date: Sun, 23 Mar 2025 12:48:40 +0000
+Message-ID: <392060.r2708569180@nixpkgs.nixlore.dev>
+In-Reply-To: <392060@nixpkgs.nixlore.dev>
+References: <392060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392333#issuecomment-2746192522
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392060#pullrequestreview-2708569180
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the offer. I'd prefer not to maintain `swaylock`. I'm just it's mere user and occasionally updating and testing is max I can do.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

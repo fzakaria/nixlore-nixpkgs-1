@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dash: 2.18.2 -> 3.0.0
-Date: Sun, 23 Mar 2025 18:20:53 +0000
-Message-ID: <392456.c2746351726@nixpkgs.nixlore.dev>
-In-Reply-To: <392456@nixpkgs.nixlore.dev>
-References: <392456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: remove rucadi from maintainers
+Date: Sun, 23 Mar 2025 18:22:35 +0000
+Message-ID: <392451.merged.1742754155@nixpkgs.nixlore.dev>
+In-Reply-To: <392451@nixpkgs.nixlore.dev>
+References: <392451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392456#issuecomment-2746351726
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392451
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-good call, fixed
+Merged into master as f6cd24f64610529c0015b7bdbfe548ed0dcfaca9.

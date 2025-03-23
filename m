@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hauk: init at 1.7.0
-Date: Sun, 23 Mar 2025 13:08:36 +0000
-Message-ID: <377050.r2708576914@nixpkgs.nixlore.dev>
-In-Reply-To: <377050@nixpkgs.nixlore.dev>
-References: <377050@nixpkgs.nixlore.dev>
+Subject: Re: unl0kr: too many attempts to activate: giving up on steam deck
+Date: Sun, 23 Mar 2025 20:32:42 +0000
+Message-ID: <377004.c2746410616@nixpkgs.nixlore.dev>
+In-Reply-To: <377004@nixpkgs.nixlore.dev>
+References: <377004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377050#pullrequestreview-2708576914
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377004#issuecomment-2746410616
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Version merged & tested on the Steam Deck. Everything now works as intended.

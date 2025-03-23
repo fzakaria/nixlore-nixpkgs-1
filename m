@@ -1,26 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lime3ds: remove; azahar: init at 2120.1
-Date: Sun, 23 Mar 2025 00:38:27 +0000
-Message-ID: <392184.c2745937194@nixpkgs.nixlore.dev>
-In-Reply-To: <392184@nixpkgs.nixlore.dev>
-References: <392184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaak: build from source
+Date: Sun, 23 Mar 2025 00:41:56 +0000
+Message-ID: <392141.c2745938425@nixpkgs.nixlore.dev>
+In-Reply-To: <392141@nixpkgs.nixlore.dev>
+References: <392141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392184#issuecomment-2745937194
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392141#issuecomment-2745938425
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[100%] Built target citra_meta
-Install the project...
--- Install configuration: "Release"
--- Installing: /nix/store/1r35s31m23nzlks3qpibdq4kh2z5fpma-azahar-2120.1/bin/azahar
--- Installing: /nix/store/1r35s31m23nzlks3qpibdq4kh2z5fpma-azahar-2120.1/bin/azahar-room
--- Installing: /nix/store/1r35s31m23nzlks3qpibdq4kh2z5fpma-azahar-2120.1/share/applications/azahar.desktop
--- Installing: /nix/store/1r35s31m23nzlks3qpibdq4kh2z5fpma-azahar-2120.1/share/icons/hicolor/scalable/apps/azahar.svg
--- Installing: /nix/store/1r35s31m23nzlks3qpibdq4kh2z5fpma-azahar-2120.1/share/icons/hicolor/512x512/apps/azahar.png
--- Installing: /nix/store/1r35s31m23nzlks3qpibdq4kh2z5fpma-azahar-2120.1/share/mime/packages/azahar.xml
-/nix/store/1r78mr4ghlswpbg6kidrcywdwdyr9np0-stdenv-linux/setup: eval: line 273: syntax error: unexpected end of file
-```
+
+
+
+
+> I don't quite understand your question. Are you asking if there's no title bar, or if the buttons aren't working properly? Can you try running it with Gnome or KDE? I'm using an AMD GPU, and it works fine for me.
+
+I meant the buttons (such as the HTTP methods) cannot be selected and there is no title bar on hyprland and awesomeWM (they work on the appimage version but not here for some reason), I also tried it on GNOME and it just shows me a blank screen.
+![image](https://github.com/user-attachments/assets/0dd61939-bd30-4641-bda0-58e78b126b36)

@@ -1,74 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages."reveal.js": drop
-Date: Sun, 23 Mar 2025 19:06:50 +0000
-Message-ID: <392484.patch.126ac27a8e71@nixpkgs.nixlore.dev>
-In-Reply-To: <392484@nixpkgs.nixlore.dev>
-References: <392484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.django-appconf: 1.0.6 -> 1.1.0
+Date: Sun, 23 Mar 2025 19:06:51 +0000
+Message-ID: <392485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392484/commits/126ac27a8e7180b24bc173253cbacb64ed1b2bd7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392485
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not come with any executables.
----
- pkgs/development/node-packages/aliases.nix     |  1 +
- .../node-packages/node-packages.json           |  1 -
- .../node-packages/node-packages.nix            | 18 ------------------
- 3 files changed, 1 insertion(+), 19 deletions(-)
+Diff: https://github.com/django-compressor/django-appconf/compare/refs/tags/v1.0.6...v1.1.0
 
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index c4cbb965fedc..9a5431d39fbd 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -179,6 +179,7 @@ mapAliases {
-   readability-cli = pkgs.readability-cli; # Added 2023-06-12
-   inherit (pkgs) redoc-cli; # added 2023-09-12
-   remod-cli = pkgs.remod; # added 2024-12-04
-+  "reveal.js" = throw "reveal.js was removed because it provides no executable"; # added 2025-03-23
-   reveal-md = pkgs.reveal-md; # added 2023-07-31
-   inherit (pkgs) rtlcss; # added 2023-08-29
-   s3http = throw "s3http was removed because it was abandoned upstream"; # added 2023-08-18
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index c9f4f3bb20a6..9d58bcb2bbce 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -141,7 +141,6 @@
- , "purescript-psa"
- , "purs-tidy"
- , "purty"
--, "reveal.js"
- , "rimraf"
- , "rollup"
- , "sass"
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 20466e602ec2..b877283768e3 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -62560,24 +62560,6 @@ in
-     bypassCache = true;
-     reconstructLock = true;
-   };
--  "reveal.js" = nodeEnv.buildNodePackage {
--    name = "reveal.js";
--    packageName = "reveal.js";
--    version = "5.1.0";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/reveal.js/-/reveal.js-5.1.0.tgz";
--      sha512 = "KDt7m0+xwKV6nAZt4CNPVFBf42sTKRQapg0bGGKB5PKO5XvChnMfwlZkybydHiQJ7p5+6LbHKRGrhXODdoNIaA==";
--    };
--    buildInputs = globalBuildInputs;
--    meta = {
--      description = "The HTML Presentation Framework";
--      homepage = "https://revealjs.com";
--      license = "MIT";
--    };
--    production = true;
--    bypassCache = true;
--    reconstructLock = true;
--  };
-   rimraf = nodeEnv.buildNodePackage {
-     name = "rimraf";
-     packageName = "rimraf";
+Changelog: https://github.com/django-compressor/django-appconf/blob/v1.1.0/docs/changelog.rst
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392485
+base-commit: fd858d3f7b56b8d2e3f39caf6c8541bd1015e5dc

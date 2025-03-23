@@ -1,55 +1,81 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] vimPlugins.Spacegray-vim: drop package
-Date: Sun, 23 Mar 2025 18:24:43 +0000
-Message-ID: <392471.patch.dc7b6a574ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] vimPlugins.VimCompletesMe: migrate to active repo
+Date: Sun, 23 Mar 2025 18:24:44 +0000
+Message-ID: <392471.patch.f11e01af917c@nixpkgs.nixlore.dev>
 In-Reply-To: <392471@nixpkgs.nixlore.dev>
 References: <392471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471/commits/dc7b6a574ce85aae87700303c03ffa0435007519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471/commits/f11e01af917cf1a5bb44bfd48866abbe1f85a060
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Old repo referenced was removed, referencing currently active repo.
 ---
- pkgs/applications/editors/vim/plugins/aliases.nix   |  1 +
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
  pkgs/applications/editors/vim/plugins/overrides.nix | 13 -------------
- 2 files changed, 1 insertion(+), 13 deletions(-)
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
-index 572ba29d2681..80d7196a1b51 100644
---- a/pkgs/applications/editors/vim/plugins/aliases.nix
-+++ b/pkgs/applications/editors/vim/plugins/aliases.nix
-@@ -116,6 +116,7 @@ mapAliases (
-     snipmate = vim-snipmate;
-     sourcemap = sourcemap-vim;
-     "sourcemap.vim" = sourcemap-vim;
-+    Spacegray-vim = throw "Spacegray-vim has been removed: abandoned by upstream"; # Added 2025-03-24
-     surround = vim-surround;
-     sleuth = vim-sleuth;
-     solidity = vim-solidity;
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 4928f5c7b88e..96ffd74e62be 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -458,6 +458,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  VimCompletesMe = buildVimPlugin {
++    pname = "VimCompletesMe";
++    version = "2015-04-20";
++    src = fetchFromGitHub {
++      owner = "vim-scripts";
++      repo = "VimCompletesMe";
++      rev = "b915ac2c081dd5aec69b561b04a8ac1778d2277c";
++      sha256 = "0mal1raflzzmahb4skc01dwp9vasvwcyh9mpw3r75gfrfzbyjrlk";
++    };
++    meta.homepage = "https://github.com/vim-scripts/VimCompletesMe/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   VimOrganizer = buildVimPlugin {
+     pname = "VimOrganizer";
+     version = "2020-12-15";
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 2e9996c6c1b4..20bc175bce8e 100644
+index 20bc175bce8e..e13a536e67ef 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2971,19 +2971,6 @@ in
+@@ -3454,19 +3454,6 @@ in
      ];
    };
  
 -  # The GitHub repository returns 404, which breaks the update script
--  Spacegray-vim = buildVimPlugin {
--    pname = "Spacegray.vim";
--    version = "2021-07-06";
+-  VimCompletesMe = buildVimPlugin {
+-    pname = "VimCompletesMe";
+-    version = "2022-02-18";
 -    src = fetchFromGitHub {
 -      owner = "ackyshake";
--      repo = "Spacegray.vim";
--      rev = "c699ca10ed421c462bd1c87a158faaa570dc8e28";
--      sha256 = "0ma8w6p5jh6llka49x5j5ql8fmhv0bx5hhsn5b2phak79yqg1k61";
+-      repo = "VimCompletesMe";
+-      rev = "9adf692d7ae6424038458a89d4a411f0a27d1388";
+-      sha256 = "1sndgb3291dyifaa8adri2mb8cgbinbar3nw1fnf67k9ahwycaz0";
 -    };
--    meta.homepage = "https://github.com/ackyshake/Spacegray.vim/";
+-    meta.homepage = "https://github.com/ackyshake/VimCompletesMe/";
 -  };
 -
-   spaceman-nvim = super.spaceman-nvim.overrideAttrs {
-     # Optional telescope integration
-     nvimSkipModule = "spaceman.adapters.telescope";
+   vimsence = super.vimsence.overrideAttrs {
+     meta = with lib; {
+       description = "Discord rich presence for Vim";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c8dcabe943a0..fd84e57e0d23 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -34,6 +34,7 @@ https://github.com/tmhedberg/SimpylFold/,,
+ https://github.com/vim-scripts/SmartCase/,,
+ https://github.com/jaredgorski/SpaceCamp/,,
+ https://github.com/chrisbra/SudoEdit.vim/,,
++https://github.com/vim-scripts/VimCompletesMe/,HEAD,
+ https://github.com/hsitz/VimOrganizer/,,
+ https://github.com/VundleVim/Vundle.vim/,,
+ https://github.com/esneider/YUNOcommit.vim/,,

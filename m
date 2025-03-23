@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chafa: support avif, jxl and svg image formats; add zsh completion; split outputs
-Date: Sat, 22 Mar 2025 21:47:08 +0000
-Message-ID: <369630.rc2008952165@nixpkgs.nixlore.dev>
-In-Reply-To: <369630.patch.d4cfe92add42@nixpkgs.nixlore.dev>
-References: <369630@nixpkgs.nixlore.dev> <369630.patch.d4cfe92add42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polymc-unwrapped: init at 7.0, polymc: init at 7.0
+Date: Sun, 23 Mar 2025 03:15:10 +0000
+Message-ID: <369915.rc2008999998@nixpkgs.nixlore.dev>
+In-Reply-To: <369915.patch.36a57b4eb836@nixpkgs.nixlore.dev>
+References: <369915@nixpkgs.nixlore.dev> <369915.patch.36a57b4eb836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369630#discussion_r2008952165
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915#discussion_r2008999998
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
-> @@ -27,22 +30,30 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/po/polymc-unwrapped/package.nix b/pkgs/by-name/po/polymc-unwrapped/package.nix
+> @@ -0,0 +1,103 @@
 > [...]
->      libtool
->      pkg-config
->      which
-> +    libavif
-> +    libjxl
-> +    librsvg
->      libxslt
->      libxml2
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "polymc-unwrapped";
+> +  version = "7.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PolyMC";
+> +    repo = "PolyMC";
+> +    rev = "refs/tags/${finalAttrs.version}";
 
-Are you sure the libs should be in natibeBuildInputs? Normally they go to buildInputs
+```suggestion
+    tag = finalAttrs.version;
+```

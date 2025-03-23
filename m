@@ -1,102 +1,86 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.geeknote: drop
-Date: Sun, 23 Mar 2025 00:45:14 +0000
-Message-ID: <392235.patch.6169a5e158d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.evernote: drop
+Date: Sun, 23 Mar 2025 00:45:15 +0000
+Message-ID: <392235.patch.9d77d960fd02@nixpkgs.nixlore.dev>
 In-Reply-To: <392235@nixpkgs.nixlore.dev>
 References: <392235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392235/commits/6169a5e158d0a919ec26a8a67ad5c10b3ec5903d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392235/commits/9d77d960fd02b565314d978efefa12d2ec2d3364
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on the Python2 library evernote, and is disabled for any Python
-version that is not Python27.
----
- .../python-modules/geeknote/default.nix       | 48 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 50 deletions(-)
- delete mode 100644 pkgs/development/python-modules/geeknote/default.nix
+Intended for use with Python 2X, and the GitHub repository for
+building the wheel has not seen an update in 7 years.
+The repository referenced in Pypi's project description references a
+Python3 compatible SDK, but the link 404s.
 
-diff --git a/pkgs/development/python-modules/geeknote/default.nix b/pkgs/development/python-modules/geeknote/default.nix
+Should the link become active, then this project can be readded.
+---
+ .../python-modules/evernote/default.nix       | 28 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/evernote/default.nix
+
+diff --git a/pkgs/development/python-modules/evernote/default.nix b/pkgs/development/python-modules/evernote/default.nix
 deleted file mode 100644
-index 1aeeabd92f29..000000000000
---- a/pkgs/development/python-modules/geeknote/default.nix
+index 9d9b9cc9ad02..000000000000
+--- a/pkgs/development/python-modules/evernote/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
+@@ -1,28 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
+-  fetchPypi,
 -  isPy27,
--  thrift,
--  beautifulsoup4,
--  markdown2,
--  sqlalchemy,
--  html2text,
--  evernote,
+-  oauth2,
 -}:
 -
--buildPythonPackage {
--  version = "2015-05-11";
+-buildPythonPackage rec {
+-  pname = "evernote";
+-  version = "1.25.3";
 -  format = "setuptools";
--  pname = "geeknote";
--  disabled = !isPy27;
+-  disabled = !isPy27; # some dependencies do not work with py3
 -
--  src = fetchFromGitHub {
--    owner = "VitaliyRodnenko";
--    repo = "geeknote";
--    rev = "8489a87d044e164edb321ba9acca8d4631de3dca";
--    sha256 = "0l16v4xnyqnsf84b1pma0jmdyxvmfwcv3sm8slrv3zv7zpmcm3lf";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "796847e0b7517e729041c5187fa1665c3f6fc0491cb4d71fb95a62c4f22e64eb";
 -  };
 -
--  /*
--    build with tests fails with "Can not create application dirictory :
--    /homeless-shelter/.geeknotebuilder".
--  */
--  doCheck = false;
--
--  propagatedBuildInputs = [
--    thrift
--    beautifulsoup4
--    markdown2
--    sqlalchemy
--    html2text
--    evernote
--  ];
+-  propagatedBuildInputs = [ oauth2 ];
 -
 -  meta = with lib; {
--    description = "Work with Evernote from command line";
--    homepage = "http://www.geeknote.me";
--    license = licenses.gpl1Only;
+-    description = "Evernote SDK for Python";
+-    homepage = "https://dev.evernote.com";
+-    license = licenses.asl20;
 -    maintainers = with maintainers; [ hbunke ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9b3bfa0d88b8..3a7c989cd7ae 100644
+index 3a7c989cd7ae..16fd0e297547 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -262,6 +262,7 @@ mapAliases ({
-   gbulb = throw "gbulb has been removed as it is unmaintained and no longer compatible with PyGObject 3.50."; # added 2024-10-14
-   gcs-oauth2-boto-plugin = throw "gcs-oauth2-boto-plugin was removed as it depends on the removed boto package"; # Added 2024-09-22
-   gdtoolkit = throw "gdtoolkit has been promoted to a top-level attribute name: `pkgs.gdtoolkit`"; # added 2023-02-15
-+  geeknote = throw "geeknote depends on the Python2-only library evernote"; # Added 2025-03-22
-   GeoIP = geoip; # added 2023-02-19
-   gigalixir = throw "gigalixir has been promoted to a top-level attribute name: `pkgs.gigalixir`"; # Added 2022-10-02
-   gitdb2 = throw "gitdb2 has been deprecated, use gitdb instead."; # added 2020-03-14
+@@ -208,6 +208,7 @@ mapAliases ({
+   et_xmlfile = et-xmlfile; # added 2023-10-16
+   etebase-server = throw "pkgs.python3.etebase-server has been removed, use pkgs.etebase-server"; # added 2024-07-16
+   ev3dev2 = python-ev3dev2; # added 2023-06-19
++  evernote = throw "evernote is intended for use with Python 2.X";
+   eyeD3 = eyed3; # added 2024-01-03
+   Fabric = fabric; # addedd 2023-02-19
+   face_recognition = face-recognition; # added 2022-10-15
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f49f6b5d1ca9..9a0d830ac66b 100644
+index 9a0d830ac66b..b0c49256ac2a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5236,8 +5236,6 @@ self: super: with self; {
-     python3 = python;
-   });
+@@ -4417,8 +4417,6 @@ self: super: with self; {
  
--  geeknote = callPackage ../development/python-modules/geeknote { };
+   events = callPackage ../development/python-modules/events { };
+ 
+-  evernote = callPackage ../development/python-modules/evernote { };
 -
-   gehomesdk = callPackage ../development/python-modules/gehomesdk { };
+   evohome-async = callPackage ../development/python-modules/evohome-async { };
  
-   gekitchen = callPackage ../development/python-modules/gekitchen { };
+   evolutionhttp = callPackage ../development/python-modules/evolutionhttp { };

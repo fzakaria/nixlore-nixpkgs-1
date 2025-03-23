@@ -1,33 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apriltag: init at v3.4.3
-Date: Sun, 23 Mar 2025 18:41:37 +0000
-Message-ID: <392308.rc2009195200@nixpkgs.nixlore.dev>
-In-Reply-To: <392308.patch.502cf1e0ab24@nixpkgs.nixlore.dev>
-References: <392308@nixpkgs.nixlore.dev> <392308.patch.502cf1e0ab24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-pyright.pyright: 1.1.396 -> 1.1.397
+Date: Sun, 23 Mar 2025 18:41:43 +0000
+Message-ID: <392100.merged.1742755303@nixpkgs.nixlore.dev>
+In-Reply-To: <392100@nixpkgs.nixlore.dev>
+References: <392100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392308#discussion_r2009195200
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392100
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apriltag/package.nix b/pkgs/by-name/ap/apriltag/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [ opencv4WithGtk ];
-> +
-> +  cmakeFlags = [ "-DBUILD_EXAMPLES=ON" ];
-> +
-> +  doCheck = true;
-> +
-
-```suggestion
-
-passthru = {
-  updateScript = nix-update-script { };
-};
-
-```
+Merged into master as 42534cf4358589641be2c787c198f43e752b8247.

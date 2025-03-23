@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-ef: 9.0.2 -> 9.0.3
-Date: Sun, 23 Mar 2025 18:03:11 +0000
-Message-ID: <389251.c2746342433@nixpkgs.nixlore.dev>
-In-Reply-To: <389251@nixpkgs.nixlore.dev>
-References: <389251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckbcomp: 1.234 -> 1.235
+Date: Sun, 23 Mar 2025 18:14:01 +0000
+Message-ID: <389473.merged.1742753641@nixpkgs.nixlore.dev>
+In-Reply-To: <389473@nixpkgs.nixlore.dev>
+References: <389473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389251#issuecomment-2746342433
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389473
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 35bb1f5102e41ff83c0ebd3b0d97a6c0e7c6be20.

@@ -1,17 +1,32 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxh: 0.8.12 -> 0.8.14
-Date: Sun, 23 Mar 2025 01:41:42 +0000
-Message-ID: <392025.r2708417996@nixpkgs.nixlore.dev>
-In-Reply-To: <392025@nixpkgs.nixlore.dev>
-References: <392025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozlz4: init -> 0.1.0
+Date: Sun, 23 Mar 2025 01:42:09 +0000
+Message-ID: <391951.rc2008989427@nixpkgs.nixlore.dev>
+In-Reply-To: <391951.patch.19b937b6fe2d@nixpkgs.nixlore.dev>
+References: <391951@nixpkgs.nixlore.dev> <391951.patch.19b937b6fe2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392025#pullrequestreview-2708417996
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391951#discussion_r2008989427
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/mozlz4/package.nix b/pkgs/by-name/mo/mozlz4/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  pname = "mozlz4";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jusw85";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-faoFvDvqCr0EPsqlQvHZpd74b5pzYhtkJ6gXebwEm/w=";
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+```suggestion
+    repo = "mozlz4";
+    tag = "v${version}";
+    hash = "sha256-faoFvDvqCr0EPsqlQvHZpd74b5pzYhtkJ6gXebwEm/w=";
+```
+Use of pname like this is an antipattern and bad practice as it breaks overrides.

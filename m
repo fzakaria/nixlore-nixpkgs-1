@@ -1,68 +1,67 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] dotnet-sdk_8: fix AOT on darwin
-Date: Sun, 23 Mar 2025 13:23:26 +0000
-Message-ID: <392378.patch.5fe09b442ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] dotnet: clear $HOME when calling --info or --version
+Date: Sun, 23 Mar 2025 13:23:27 +0000
+Message-ID: <392378.patch.65fb24d68ee6@nixpkgs.nixlore.dev>
 In-Reply-To: <392378@nixpkgs.nixlore.dev>
 References: <392378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392378/commits/5fe09b442ddf92ebf81c252c934c1d8f3c8ece44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392378/commits/65fb24d68ee68f08d348b8270e2c77f860ab482c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75bd758a777bdde2c2b6509dba1cfe60e0c7629c)
+https://github.com/dotnet/sdk/pull/46349
+(cherry picked from commit 5aa21e55bb6b7ba5d3a1e38236a2880cbaeaa7ff)
 ---
- pkgs/development/compilers/dotnet/vmr.nix | 30 +++++++++++------------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+ pkgs/development/compilers/dotnet/vmr.nix     |  3 ++-
+ pkgs/development/compilers/dotnet/wrapper.nix | 14 +++++---------
+ 2 files changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
-index 7e24f57cf67c..49146c292d35 100644
+index 49146c292d35..4603052eb58e 100644
 --- a/pkgs/development/compilers/dotnet/vmr.nix
 +++ b/pkgs/development/compilers/dotnet/vmr.nix
-@@ -313,7 +313,6 @@ stdenv.mkDerivation rec {
-           src/aspnetcore/Directory.Build.props
-       ''
-       + ''
--
-         # stop passing -sdk without a path
-         # stop using xcrun
-         # add -module-cache-path to fix swift errors, see sandboxProfile
-@@ -323,22 +322,21 @@ stdenv.mkDerivation rec {
-           src/runtime/src/native/libs/System.Security.Cryptography.Native.Apple/CMakeLists.txt \
-           --replace-fail ' -sdk ''${CMAKE_OSX_SYSROOT}' "" \
-           --replace-fail 'xcrun swiftc' 'swiftc -module-cache-path "$ENV{HOME}/.cache/module-cache"'
-+
-+        # fix: strip: error: unknown argument '-n'
-+        substituteInPlace \
-+          src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.targets \
-+      ''
-+      + lib.optionalString (lib.versionAtLeast version "9") "  src/runtime/src/native/managed/native-library.targets \\\n"
-+      + ''
-+          --replace-fail ' -no_code_signature_warning' ""
-+
-+        # ld: library not found for -ld_classic
-+        substituteInPlace \
-+          src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.Unix.targets \
-       ''
--      + lib.optionalString (lib.versionAtLeast version "9") (
--        ''
--          # fix: strip: error: unknown argument '-n'
--          substituteInPlace \
--            src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.targets \
--            src/runtime/src/native/managed/native-library.targets \
--            --replace-fail ' -no_code_signature_warning' ""
--
--          # ld: library not found for -ld_classic
--          substituteInPlace \
--            src/runtime/src/coreclr/nativeaot/BuildIntegration/Microsoft.NETCore.Native.Unix.targets \
--        ''
--        + lib.optionalString (lib.versionOlder version "10") "  src/runtime/src/coreclr/tools/aot/ILCompiler/ILCompiler.csproj \\\n"
--        + "  --replace-fail 'Include=\"-ld_classic\"' \"\"\n"
--      )
-+      + lib.optionalString (lib.versionOlder version "10") "  src/runtime/src/coreclr/tools/aot/ILCompiler/ILCompiler.csproj \\\n"
-+      + "  --replace-fail 'Include=\"-ld_classic\"' \"\"\n"
-       + lib.optionalString (lib.versionOlder version "9") ''
-         # [...]/build.proj(123,5): error : Did not find PDBs for the following SDK files:
-         # [...]/build.proj(123,5): error : sdk/8.0.102/System.Resources.Extensions.dll
+@@ -157,7 +157,8 @@ stdenv.mkDerivation rec {
+   postPatch =
+     ''
+       # set the sdk version in global.json to match the bootstrap sdk
+-      jq '(.tools.dotnet=$dotnet)' global.json --arg dotnet "$(${bootstrapSdk}/bin/dotnet --version)" > global.json~
++      sdk_version=$(HOME=$(mktemp -d) ${bootstrapSdk}/bin/dotnet --version)
++      jq '(.tools.dotnet=$dotnet)' global.json --arg dotnet "$sdk_version" > global.json~
+       mv global.json{~,}
+ 
+       patchShebangs $(find -name \*.sh -type f -executable)
+diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
+index d328dbf97b7e..a3d40d54445f 100644
+--- a/pkgs/development/compilers/dotnet/wrapper.nix
++++ b/pkgs/development/compilers/dotnet/wrapper.nix
+@@ -75,7 +75,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   installCheckPhase = ''
+     runHook preInstallCheck
+-    $out/bin/dotnet --info
++    HOME=$(mktemp -d) $out/bin/dotnet --info
+     runHook postInstallCheck
+   '';
+ 
+@@ -274,14 +274,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       in
+       unwrapped.passthru.tests or { }
+       // {
+-        version = testers.testVersion (
+-          {
+-            package = finalAttrs.finalPackage;
+-          }
+-          // lib.optionalAttrs (type != "sdk") {
+-            command = "dotnet --info";
+-          }
+-        );
++        version = testers.testVersion {
++          package = finalAttrs.finalPackage;
++          command = "HOME=$(mktemp -d) dotnet " + (if type == "sdk" then "--version" else "--info");
++        };
+       }
+       // lib.optionalAttrs (type == "sdk") ({
+         console = lib.recurseIntoAttrs {

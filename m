@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-two-factor-auth: 1.15.5 -> 1.17.0
-Date: Sun, 23 Mar 2025 13:42:36 +0000
-Message-ID: <392371.c2746219937@nixpkgs.nixlore.dev>
-In-Reply-To: <392371@nixpkgs.nixlore.dev>
-References: <392371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiogram: 3.18.0 -> 3.19.0
+Date: Sun, 23 Mar 2025 13:42:41 +0000
+Message-ID: <392372.c2746219975@nixpkgs.nixlore.dev>
+In-Reply-To: <392372@nixpkgs.nixlore.dev>
+References: <392372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392371#issuecomment-2746219937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392372#issuecomment-2746219975
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392371`
+Command: `nixpkgs-review pr 392372`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.django-two-factor-auth
-- python312Packages.django-two-factor-auth.dist
-- python313Packages.django-two-factor-auth
-- python313Packages.django-two-factor-auth.dist
+- python312Packages.aiogram
+- python312Packages.aiogram.dist
+- python313Packages.aiogram
+- python313Packages.aiogram.dist

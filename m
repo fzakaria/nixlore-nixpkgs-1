@@ -1,39 +1,27 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distribution: 3.0.0-rc.3 -> 3.0.0-rc.4
-Date: Sun, 23 Mar 2025 15:13:21 +0000
-Message-ID: <392409.patch.0e19ef796dd6@nixpkgs.nixlore.dev>
-In-Reply-To: <392409@nixpkgs.nixlore.dev>
-References: <392409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: refactor
+Date: Sun, 23 Mar 2025 15:15:30 +0000
+Message-ID: <392398.rc2009142566@nixpkgs.nixlore.dev>
+In-Reply-To: <392398.patch.5a396598ed9e@nixpkgs.nixlore.dev>
+References: <392398@nixpkgs.nixlore.dev> <392398.patch.5a396598ed9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392409/commits/0e19ef796dd6f88ffea6c76fcbdbbf1206135e70
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392398#discussion_r2009142566
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
----
- pkgs/by-name/di/distribution/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
+> @@ -110,9 +109,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        ]
+>      )
+> -    ++ optionals enableSdl2Frontend [ SDL2 ]
+> -    ++ optionals enableQtTranslations [ qt6.qttools ]
+> -    ++ optionals enableCubeb [ cubeb ]
+> +    ++ optional enableQtTranslations qt6.qttools
+> +    ++ optional enableSDL2 SDL2
+> +    ++ optional enableCubeb cubeb
 
-diff --git a/pkgs/by-name/di/distribution/package.nix b/pkgs/by-name/di/distribution/package.nix
-index 5ebcba6b3c2b..fdbc44c8a501 100644
---- a/pkgs/by-name/di/distribution/package.nix
-+++ b/pkgs/by-name/di/distribution/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "distribution";
--  version = "3.0.0-rc.3";
-+  version = "3.0.0-rc.4";
- 
-   src = fetchFromGitHub {
-     owner = "distribution";
-     repo = "distribution";
-     tag = "v${version}";
--    hash = "sha256-GcgEYYBljhRyKiEex6FL4FScg+v0k7Qe7Tq6IsgXVhM=";
-+    hash = "sha256-aDvcwsA1J1S7haNGvb2PikN51PpDqM93NJQKRH/acwM=";
-   };
- 
-   vendorHash = null;
+The use of `optionals` over `optional` is actually recommended. Please keep the original version.

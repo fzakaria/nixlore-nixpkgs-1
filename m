@@ -1,15 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix cargo-about 0.7 compatibility
-Date: Sun, 23 Mar 2025 09:56:27 +0000
-Message-ID: <392319.c2746122094@nixpkgs.nixlore.dev>
-In-Reply-To: <392319@nixpkgs.nixlore.dev>
-References: <392319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiosonos: init at 0.1.9
+Date: Sun, 23 Mar 2025 09:58:02 +0000
+Message-ID: <392060.rc2009065336@nixpkgs.nixlore.dev>
+In-Reply-To: <392060.rc2008989075@nixpkgs.nixlore.dev>
+References: <392060@nixpkgs.nixlore.dev> <392060.rc2008989075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392319#issuecomment-2746122094
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392060#discussion_r2009065336
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @P1n3appl3 for a potential upstream fix :)
+> diff --git a/pkgs/development/python-modules/aiosonos/default.nix b/pkgs/development/python-modules/aiosonos/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "aiosonos"
+> +    "aiosonos.api"
+> +  ];
+> +
+> +  meta = with lib; {
+
+Thanks, removed the `with lib;`.

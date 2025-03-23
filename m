@@ -1,117 +1,49 @@
-From: "K900" <me@0upti.me>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux_6_14: init at 6.14
-Date: Sun, 23 Mar 2025 00:53:48 +0000
-Message-ID: <392238.patch.a187f23b4fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <392238@nixpkgs.nixlore.dev>
-References: <392238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shticker-book-unwritten: 1.2.0 -> 1.3.0, shticker-book-unwritten-unwrapped: init at 1.3.0
+Date: Sun, 23 Mar 2025 00:57:23 +0000
+Message-ID: <392239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392238/commits/a187f23b4fd57f49b97827b2a3ed7eb751c2c960
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392239
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-- enable cgroup_dmem on 6.14+
-- enable devicetree explicitly (because whatever was pulling it in before doesn't now)
----
- pkgs/os-specific/linux/kernel/common-config.nix |  5 +++++
- pkgs/os-specific/linux/kernel/kernels-org.json  |  4 ++++
- pkgs/top-level/aliases.nix                      |  2 ++
- pkgs/top-level/linux-kernels.nix                | 11 ++++++++++-
- 4 files changed, 21 insertions(+), 1 deletion(-)
+Version bump. New version adds a (disabled by default) feature flag to allow users to save their login information in their keyring instead of a plaintext json file in previous versions, so I've split the unwrapped version into a separate package so that users can override or overlay it more easily.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index b66a2f6abaaa..5d290b3158b1 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -868,6 +868,7 @@ let
-       CGROUP_HUGETLB = yes;
-       CGROUP_PERF = yes;
-       CGROUP_RDMA = yes;
-+      CGROUP_DMEM = whenAtLeast "6.14" yes;
- 
-       MEMCG = yes;
-       MEMCG_SWAP = whenOlder "6.1" yes;
-@@ -1095,6 +1096,10 @@ let
- 
-         MD = yes; # Device mapper (RAID, LVM, etc.)
- 
-+        # enable support for device trees and overlays
-+        OF = option yes;
-+        OF_OVERLAY = option yes;
-+
-         # Enable initrd support.
-         BLK_DEV_INITRD = yes;
- 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 3cd2bfdc4f51..d73a2578522a 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,5 +30,9 @@
-     "6.13": {
-         "version": "6.13.8",
-         "hash": "sha256:1fqsfnam0ca2lyqgi9vh7x6xa24yjk6ym6z85bn6nrrxsxczm6i5"
-+    },
-+    "6.14": {
-+        "version": "6.14",
-+        "hash": "sha256:0w3nqh02vl8f2wsx3fmsvw1pdsnjs5zfqcmv2w2vnqdiwy1vd552"
-     }
- }
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 57a73f5c1860..e4062f94646f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -853,6 +853,7 @@ mapAliases {
-   linuxPackages_6_11 = linuxKernel.packages.linux_6_11;
-   linuxPackages_6_12 = linuxKernel.packages.linux_6_12;
-   linuxPackages_6_13 = linuxKernel.packages.linux_6_13;
-+  linuxPackages_6_14 = linuxKernel.packages.linux_6_14;
-   linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
-   linuxPackages_rpi02w = linuxKernel.packages.linux_rpi3;
-   linuxPackages_rpi1 = linuxKernel.packages.linux_rpi1;
-@@ -879,6 +880,7 @@ mapAliases {
-   linux_6_11 = linuxKernel.kernels.linux_6_11;
-   linux_6_12 = linuxKernel.kernels.linux_6_12;
-   linux_6_13 = linuxKernel.kernels.linux_6_13;
-+  linux_6_14 = linuxKernel.kernels.linux_6_14;
-   linux_rpi0 = linuxKernel.kernels.linux_rpi1;
-   linux_rpi02w = linuxKernel.kernels.linux_rpi3;
-   linux_rpi1 = linuxKernel.kernels.linux_rpi1;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index fa080a7bb21a..551ee973895e 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -213,6 +213,14 @@ in {
-       ];
-     };
- 
-+    linux_6_14 = callPackage ../os-specific/linux/kernel/mainline.nix {
-+      branch = "6.14";
-+      kernelPatches = [
-+        kernelPatches.bridge_stp_helper
-+        kernelPatches.request_key_helper
-+      ];
-+    };
-+
-     linux_testing = let
-       testing = callPackage ../os-specific/linux/kernel/mainline.nix {
-         # A special branch that tracks the kernel under the release process
-@@ -672,6 +680,7 @@ in {
-     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
-     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
-     linux_6_13 = recurseIntoAttrs (packagesFor kernels.linux_6_13);
-+    linux_6_14 = recurseIntoAttrs (packagesFor kernels.linux_6_14);
-   } // lib.optionalAttrs config.allowAliases {
-     linux_4_14 = throw "linux 4.14 was removed because it will reach its end of life within 23.11"; # Added 2023-10-11
-     linux_4_19 = throw "linux 4.19 was removed because it will reach its end of life within 24.11"; # Added 2024-09-21
-@@ -742,7 +751,7 @@ in {
-   packageAliases = {
-     linux_default = packages.linux_6_12;
-     # Update this when adding the newest kernel major version!
--    linux_latest = packages.linux_6_13;
-+    linux_latest = packages.linux_6_14;
-     linux_rt_default = packages.linux_rt_5_15;
-     linux_rt_latest = packages.linux_rt_6_6;
-   } // lib.optionalAttrs config.allowAliases {
+[Release Notes](https://github.com/JonathanHelianthicusDoe/shticker_book_unwritten/releases/tag/v1.3.0)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392239
+base-commit: ac435fe5f5fcb5e807f510ba6c56dbc7fc656407

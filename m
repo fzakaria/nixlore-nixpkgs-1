@@ -1,47 +1,102 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages: Remove Python2 packages
-Date: Sun, 23 Mar 2025 00:45:13 +0000
-Message-ID: <392235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.geeknote: drop
+Date: Sun, 23 Mar 2025 00:45:14 +0000
+Message-ID: <392235.patch.6169a5e158d0@nixpkgs.nixlore.dev>
+In-Reply-To: <392235@nixpkgs.nixlore.dev>
+References: <392235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392235/commits/6169a5e158d0a919ec26a8a67ad5c10b3ec5903d
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of the removed packages contained the marker `disabled = !isPy27`.
-As such, they could never have been used in anything.  I've marked them all for removal, each commit message contains a reason.
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Depends on the Python2 library evernote, and is disabled for any Python
+version that is not Python27.
 ---
+ .../python-modules/geeknote/default.nix       | 48 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 50 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/geeknote/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392235
-base-commit: fb37e557172307f197b7b3fbc0296a5f3ca5b43e
+diff --git a/pkgs/development/python-modules/geeknote/default.nix b/pkgs/development/python-modules/geeknote/default.nix
+deleted file mode 100644
+index 1aeeabd92f29..000000000000
+--- a/pkgs/development/python-modules/geeknote/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  isPy27,
+-  thrift,
+-  beautifulsoup4,
+-  markdown2,
+-  sqlalchemy,
+-  html2text,
+-  evernote,
+-}:
+-
+-buildPythonPackage {
+-  version = "2015-05-11";
+-  format = "setuptools";
+-  pname = "geeknote";
+-  disabled = !isPy27;
+-
+-  src = fetchFromGitHub {
+-    owner = "VitaliyRodnenko";
+-    repo = "geeknote";
+-    rev = "8489a87d044e164edb321ba9acca8d4631de3dca";
+-    sha256 = "0l16v4xnyqnsf84b1pma0jmdyxvmfwcv3sm8slrv3zv7zpmcm3lf";
+-  };
+-
+-  /*
+-    build with tests fails with "Can not create application dirictory :
+-    /homeless-shelter/.geeknotebuilder".
+-  */
+-  doCheck = false;
+-
+-  propagatedBuildInputs = [
+-    thrift
+-    beautifulsoup4
+-    markdown2
+-    sqlalchemy
+-    html2text
+-    evernote
+-  ];
+-
+-  meta = with lib; {
+-    description = "Work with Evernote from command line";
+-    homepage = "http://www.geeknote.me";
+-    license = licenses.gpl1Only;
+-    maintainers = with maintainers; [ hbunke ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 9b3bfa0d88b8..3a7c989cd7ae 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -262,6 +262,7 @@ mapAliases ({
+   gbulb = throw "gbulb has been removed as it is unmaintained and no longer compatible with PyGObject 3.50."; # added 2024-10-14
+   gcs-oauth2-boto-plugin = throw "gcs-oauth2-boto-plugin was removed as it depends on the removed boto package"; # Added 2024-09-22
+   gdtoolkit = throw "gdtoolkit has been promoted to a top-level attribute name: `pkgs.gdtoolkit`"; # added 2023-02-15
++  geeknote = throw "geeknote depends on the Python2-only library evernote"; # Added 2025-03-22
+   GeoIP = geoip; # added 2023-02-19
+   gigalixir = throw "gigalixir has been promoted to a top-level attribute name: `pkgs.gigalixir`"; # Added 2022-10-02
+   gitdb2 = throw "gitdb2 has been deprecated, use gitdb instead."; # added 2020-03-14
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f49f6b5d1ca9..9a0d830ac66b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5236,8 +5236,6 @@ self: super: with self; {
+     python3 = python;
+   });
+ 
+-  geeknote = callPackage ../development/python-modules/geeknote { };
+-
+   gehomesdk = callPackage ../development/python-modules/gehomesdk { };
+ 
+   gekitchen = callPackage ../development/python-modules/gekitchen { };

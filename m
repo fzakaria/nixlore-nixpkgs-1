@@ -1,123 +1,42 @@
-From: "nagyv" <nagyv@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jellyfin-media-player: qtwebengine-5.15.18 does not build on aarch64-darwin
-Date: Sun, 23 Mar 2025 06:53:40 +0000
-Message-ID: <392290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] cosmic-session: fix dconf profile, 1.0.0-alpha.2 -> 1.0.0-alpha.6
+Date: Sun, 23 Mar 2025 07:05:54 +0000
+Message-ID: <392291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392290
-X-GitHub-Login: nagyv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392291
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Unstable (25.05)
-
-### Describe the bug
-
-Adding `pkgs.jellyfin-media-player` to `environment.systemPackages` in nix-darwin fails the build.
-
-### Steps to reproduce
-
-1. Add `pkgs.jellyfin-media-player` to `environment.systemPackages` in nix-darwin
-2. Run `darwin-rebuild switch --flake .`
-
-### Expected behaviour
-
-The build succeeds
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-$ darwin-rebuild switch --flake .
-building the system configuration...
-evaluation warning: 'vam' attribute is deprecated. Use 'packages' instead in your vim configuration
-these 6 derivations will be built:
-  /nix/store/9xslzbb1fwm453rxhb04hyqcvllhp34k-darwin-version.json.drv
-  /nix/store/pxzlgylnis6prnz4czn5lc4ld2ykgcym-qtwebengine-5.15.18.drv
-  /nix/store/pasw3wq7rim2dmhbkgd479h4l9ypqyzh-jellyfin-media-player-1.11.1.drv
-  /nix/store/ck6xd4m8g9wwixc3licjw0h0h5fgwr1k-system-path.drv
-  /nix/store/qf3khmpxjnhv9qf6cf8fpy2w4cjb6l6p-system-applications.drv
-  /nix/store/233i3291bsjrjbk9p59z7gfmay9s1sj3-darwin-system-25.05.adf5c88.drv
-building '/nix/store/9xslzbb1fwm453rxhb04hyqcvllhp34k-darwin-version.json.drv'...
-building '/nix/store/pxzlgylnis6prnz4czn5lc4ld2ykgcym-qtwebengine-5.15.18.drv'...
-error: builder for '/nix/store/pxzlgylnis6prnz4czn5lc4ld2ykgcym-qtwebengine-5.15.18.drv' failed with exit code 2;
-       last 25 log lines:
-       >   185 | #  define OS_CODE 19
-       >       |           ^
-       > ../../3rdparty/chromium/third_party/zlib/zutil.h:156:11: note: previous definition is here
-       >   156 | #  define OS_CODE  7
-       >       |           ^
-       > 1 warning generated.
-       > [35/23645] CC obj/third_party/zlib/bundled_zlib/deflate.oend/cm:devtools_entrypoint-cm-copy(//build/toolchain/mac:clang_arm64)
-       > In file included from ../../3rdparty/chromium/third_party/zlib/deflate.c:52:
-       > In file included from ../../3rdparty/chromium/third_party/zlib/deflate.h:16:
-       > ../../3rdparty/chromium/third_party/zlib/zutil.h:185:11: warning: 'OS_CODE' macro redefined [-Wmacro-redefined]
-       >   185 | #  define OS_CODE 19
-       >       |           ^
-       > ../../3rdparty/chromium/third_party/zlib/zutil.h:156:11: note: previous definition is here
-       >   156 | #  define OS_CODE  7
-       >       |           ^
-       > 1 warning generated.
-       > [41/23645] CXX obj/third_party/protobuf/protobuf_full/any_lite.oerated:generated-typescript(//build/toolchain/mac:clang_arm64)rm64)
-       > ninja: build stopped: subcommand failed.
-       > make[3]: *** [Makefile.gn_run:386: run_ninja] Error 1
-       > make[3]: Leaving directory '/private/tmp/nix-build-qtwebengine-5.15.18.drv-0/source/src/core'
-       > make[2]: *** [Makefile:89: sub-gn_run-pro-make_first] Error 2
-       > make[2]: Leaving directory '/private/tmp/nix-build-qtwebengine-5.15.18.drv-0/source/src/core'
-       > make[1]: *** [Makefile:87: sub-core-make_first] Error 2
-       > make[1]: Leaving directory '/private/tmp/nix-build-qtwebengine-5.15.18.drv-0/source/src'
-       > make: *** [Makefile:56: sub-src-make_first] Error 2
-       For full logs, run 'nix log /nix/store/pxzlgylnis6prnz4czn5lc4ld2ykgcym-qtwebengine-5.15.18.drv'.
-error: 1 dependencies of derivation '/nix/store/pasw3wq7rim2dmhbkgd479h4l9ypqyzh-jellyfin-media-player-1.11.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/qf3khmpxjnhv9qf6cf8fpy2w4cjb6l6p-system-applications.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/233i3291bsjrjbk9p59z7gfmay9s1sj3-darwin-system-25.05.adf5c88.drv' failed to build
-```
-
-### Additional context
-
-To narrow the issue down to MacOs, I run `nix-shell -p jellyfin-media-player` in the nix docker container. It worked.
-
-### System metadata
-
-- system: `"aarch64-darwin"`
-- host os: `Darwin 24.3.0, macOS 15.3.2`
-- multi-user?: `yes`
-- sandbox: `no`
-- version: `nix-env (Nix) 2.24.12`
-- channels(root): `"nixpkgs"`
-- nixpkgs: `/nix/store/wiwcgq0wn3n1szp6i508kaidwzchxn2l-source`
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-@jojosch @Kranzes @paumr (thank you for maintaining this package!)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+cc: @nyabinary @a-kenji
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/392290
+GitHub: https://github.com/NixOS/nixpkgs/pull/392291
+base-commit: a64f0323b15495b2973e3861f6c4f2bfaaca6a8a

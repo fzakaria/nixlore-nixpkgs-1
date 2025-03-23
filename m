@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aio-pika: 9.5.4 -> 9.5.5
-Date: Sun, 23 Mar 2025 13:26:09 +0000
-Message-ID: <392366.c2746212634@nixpkgs.nixlore.dev>
-In-Reply-To: <392366@nixpkgs.nixlore.dev>
-References: <392366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.casbin: 1.38.0 -> 1.41.0
+Date: Sun, 23 Mar 2025 13:26:12 +0000
+Message-ID: <392367.c2746212752@nixpkgs.nixlore.dev>
+In-Reply-To: <392367@nixpkgs.nixlore.dev>
+References: <392367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392366#issuecomment-2746212634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392367#issuecomment-2746212752
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392366`
+Command: `nixpkgs-review pr 392367`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.aio-pika
-- python312Packages.aio-pika.dist
-- python313Packages.aio-pika
-- python313Packages.aio-pika.dist
+- python312Packages.casbin
+- python312Packages.casbin.dist
+- python313Packages.casbin
+- python313Packages.casbin.dist

@@ -1,19 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tootik: 0.15.4 -> 0.15.5
-Date: Sun, 23 Mar 2025 22:10:13 +0000
-Message-ID: <392472.c2746506850@nixpkgs.nixlore.dev>
-In-Reply-To: <392472@nixpkgs.nixlore.dev>
-References: <392472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.11.0 -> 2.12.0
+Date: Sun, 23 Mar 2025 22:10:34 +0000
+Message-ID: <392532.c2746507074@nixpkgs.nixlore.dev>
+In-Reply-To: <392532@nixpkgs.nixlore.dev>
+References: <392532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392472#issuecomment-2746506850
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392532#issuecomment-2746507074
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@sikmir merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-392532-to-release-24.11 origin/release-24.11
+cd .worktree/backport-392532-to-release-24.11
+git switch --create backport-392532-to-release-24.11
+git cherry-pick -x 74256487effba7f54fba6328c960c46091b96ad3
 ```

@@ -1,21 +1,26 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-about: 0.6.6 -> 0.7.1
-Date: Sun, 23 Mar 2025 09:44:16 +0000
-Message-ID: <392011.c2746117431@nixpkgs.nixlore.dev>
-In-Reply-To: <392011@nixpkgs.nixlore.dev>
-References: <392011@nixpkgs.nixlore.dev>
+Subject: Re: hplipWIthPlugin: curl for hplip-3.24.4-plugin.run returns error 403
+Date: Sun, 23 Mar 2025 09:44:33 +0000
+Message-ID: <391727.c2746117508@nixpkgs.nixlore.dev>
+In-Reply-To: <391727@nixpkgs.nixlore.dev>
+References: <391727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392011#issuecomment-2746117431
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391727#issuecomment-2746117508
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It even said so in the PR description so I'm not sure why @matthiasbeyer merged it right away. 
+Also used the ad-hoc solution via nix-repl:
 
-Because I totally missed that part. Sorry about that!
-
-> Also it would be helpful if r-ryantm pinged maintainers of affected packages. 🤔
-
-Yep, that would indeed be helpful, at least for packages that get broken!
+```nix
+pkgs.fetchurl {
+  url = "https://developers.hp.com/sites/default/files/hplip-3.24.4-plugin.run";
+  hash = "sha256-Hzxr3SVmGoouGBU2VdbwbwKMHZwwjWnI7P13Z6LQxao=";
+  curlOptsList = [
+    "-A"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.159 Safari/537.36"
+  ];
+}
+```

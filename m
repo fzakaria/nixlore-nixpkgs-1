@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.11.0 -> 2.12.0
-Date: Sun, 23 Mar 2025 22:10:01 +0000
-Message-ID: <392532.merged.1742767801@nixpkgs.nixlore.dev>
-In-Reply-To: <392532@nixpkgs.nixlore.dev>
-References: <392532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vim*: organize
+Date: Sun, 23 Mar 2025 22:10:04 +0000
+Message-ID: <392471.rc2009270195@nixpkgs.nixlore.dev>
+In-Reply-To: <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev> <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392532
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009270195
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3966f358f0eb9acefeec707e36b0d5457a39cf73.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3519,7 +3519,7 @@ in
+>    vim2nix = buildVimPlugin {
+>      pname = "vim2nix";
+>      version = "1.0";
+> -    src = ./vim2nix;
+> +    src = ./non-generated/vim2nix;
+>      dependencies = [ self.vim-addon-manager ];
+>    };
+
+Should package definitions that aren't "overriding" anything be move out of `overrides.nix` and into another file?
+
+I wonder if we could take a semi-automated approach, similar in principal to other by-name trees, where each directory in `non-generated` gets imported into `vimPlugins` via `callPackage`, using the directory name as the plugin attr name.

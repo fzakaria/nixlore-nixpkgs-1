@@ -1,32 +1,31 @@
-From: "guylamar2006" <guychronister@outlook.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update all-packages.nix
-Date: Sun, 23 Mar 2025 23:41:00 +0000
-Message-ID: <392554.patch.44aa59632995@nixpkgs.nixlore.dev>
-In-Reply-To: <392554@nixpkgs.nixlore.dev>
-References: <392554@nixpkgs.nixlore.dev>
+Subject: Tracking bug for code-cursor 0.45.14 -> current
+Date: Sun, 23 Mar 2025 23:43:26 +0000
+Message-ID: <392555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392554/commits/44aa59632995d4a42468b9883c32bd57ec06a1a3
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392555
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix eval error
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The cursor team revamped their build process onto a new platform. Since we were downloading directly from the old build platform, this broke our updates.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc26ed0420c1..f60f0d0cf9db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -947,7 +947,7 @@ with pkgs;
- 
-   libdislocator = callPackage ../tools/security/aflplusplus/libdislocator.nix { };
- 
--  afsctool = callPackage ../tools/filesystems/afsctool { };
-+  afsctool = callPackage ../by-name/af/afsctool/package.nix { };
- 
-   aioblescan = with python3Packages; toPythonApplication aioblescan;
- 
+With the help of @tmm1, we're getting ready to release a new update script and derivation using their update API and new build format.
+
+This bug tracks that progress.
+
+* [x] Investigate breakage with appdownloads.com
+* [x] Determine new update path (cursor API)
+* [x] Rework update script to use this API
+* [x] Test the Linux derivation (rework if needed)
+* [x] Test the Darwin derivation (rework if needed)
+* [x] Get the same builds for Linux and Darwin
+* [x] Submit PR
+
+Closes #386176
+PR: TBD
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/392555

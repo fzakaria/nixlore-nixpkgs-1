@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cosmic-applets: 1.0.0-alpha.1 -> 1.0.0-alpha.6
-Date: Sun, 23 Mar 2025 08:56:28 +0000
-Message-ID: <391521.merged.1742720188@nixpkgs.nixlore.dev>
-In-Reply-To: <391521@nixpkgs.nixlore.dev>
-References: <391521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] homepage-dashboard: 0.10.9 -> 1.0.4
+Date: Sun, 23 Mar 2025 09:40:39 +0000
+Message-ID: <391235.rc2009061781@nixpkgs.nixlore.dev>
+In-Reply-To: <391235.rc2009037207@nixpkgs.nixlore.dev>
+References: <391235@nixpkgs.nixlore.dev> <391235.rc2009037207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391521
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391235#discussion_r2009061781
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b26c29055ff9e634aed50eaea2192907639a6ce2.
+> diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
+> @@ -26,63 +27,68 @@ let
+> [...]
+> -    #
+> -    # This patch ensures that the cache implementation respects the env
+> -    # variable `NIXPKGS_HOMEPAGE_CACHE_DIR`, which is set by default in the
+> -    # wrapper below.
+> -    (cd "$out" && patch -p1 <${./prerender_cache_path.patch})
+> -
+> -    makeWrapper $out/share/homepage/server.js $out/bin/homepage \
+> +    makeBinaryWrapper "${lib.getExe nodejs}" $out/bin/homepage \
+
+Fixed

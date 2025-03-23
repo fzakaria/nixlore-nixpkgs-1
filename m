@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.craft-grammar: 2.0.2 -> 2.0.3
-Date: Sun, 23 Mar 2025 10:25:50 +0000
-Message-ID: <392334.patch.4d0c493d1c55@nixpkgs.nixlore.dev>
-In-Reply-To: <392334@nixpkgs.nixlore.dev>
-References: <392334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.svg-py: 1.5.0 -> 1.6.0
+Date: Sun, 23 Mar 2025 10:26:07 +0000
+Message-ID: <392307.merged.1742725567@nixpkgs.nixlore.dev>
+In-Reply-To: <392307@nixpkgs.nixlore.dev>
+References: <392307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392334/commits/4d0c493d1c55c66af692652e80e386c51978bc3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392307
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/craft-grammar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/craft-grammar/default.nix b/pkgs/development/python-modules/craft-grammar/default.nix
-index bb09622b2011..8fdaa2bea823 100644
---- a/pkgs/development/python-modules/craft-grammar/default.nix
-+++ b/pkgs/development/python-modules/craft-grammar/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "craft-grammar";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   pyproject = true;
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "canonical";
-     repo = "craft-grammar";
-     tag = version;
--    hash = "sha256-i6dy0YNCsYIW9Uw9RcnTrOXMY6Sgwftrg27WE3tskoA=";
-+    hash = "sha256-d7U4AAUikYcz26ZSXQwkTobSKN1PpaL20enfggHSKRM=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Merged into master as 05abadd161e632b859fb5466cf7be7927b142f9f.

@@ -1,12 +1,12 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openstack-rs: init at 0.10.0
-Date: Sun, 23 Mar 2025 04:02:24 +0000
-Message-ID: <391649.rc2009005587@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 04:02:35 +0000
+Message-ID: <391649.rc2009005614@nixpkgs.nixlore.dev>
 In-Reply-To: <391649.patch.3c6a660329bc@nixpkgs.nixlore.dev>
 References: <391649@nixpkgs.nixlore.dev> <391649.patch.3c6a660329bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391649#discussion_r2009005587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391649#discussion_r2009005614
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/op/openstack-rs/package.nix b/pkgs/by-name/op/openstack-rs/package.nix
 > @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  nix-update-script,
-> +  versionCheckHook,
+> [...]
 > +}:
 > +rustPlatform.buildRustPackage rec {
+> +  pname = "openstack-rs";
+> +  version = "0.10.0";
+> +  src = fetchFromGitHub {
+> +    owner = "gtema";
+> +    repo = "openstack";
+> +    tag = "v${version}";
 
 ```suggestion
-rustPlatform.buildRustPackage (finalAttrs: {
+    tag = "v${finalAttrs.version}";
 ```

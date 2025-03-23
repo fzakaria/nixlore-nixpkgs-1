@@ -1,24 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
-Date: Sun, 23 Mar 2025 15:43:31 +0000
-Message-ID: <392354.rc2009148923@nixpkgs.nixlore.dev>
-In-Reply-To: <392354.rc2009120279@nixpkgs.nixlore.dev>
-References: <392354@nixpkgs.nixlore.dev> <392354.rc2009120279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: fix session termination bug
+Date: Sun, 23 Mar 2025 15:44:33 +0000
+Message-ID: <392258.rc2009149103@nixpkgs.nixlore.dev>
+In-Reply-To: <392258.patch.1de35b7af080@nixpkgs.nixlore.dev>
+References: <392258@nixpkgs.nixlore.dev> <392258.patch.1de35b7af080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#discussion_r2009148923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392258#discussion_r2009149103
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-> @@ -447,8 +447,7 @@ let
->      mkdir -p $root
+> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+> @@ -28,6 +28,8 @@ buildGoModule rec {
+>      vendorHash
+>      ;
 >  
->      # Copy arbitrary other files into the image
-> -    # Semi-shamelessly copied from make-etc.sh. I (@copumpkin) shall factor this stuff out as part of
-> -    # https://github.com/NixOS/nixpkgs/issues/23052.
-> +    # Semi-shamelessly copied from make-etc.sh.
+> +  env.GOEXPERIMENT = "nosynchashtriemap";
 
-I just put it back :)
+This absolutely requires a comment with an upstream link

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lime3ds: remove; azahar: init at 2120.1
-Date: Sun, 23 Mar 2025 01:30:21 +0000
-Message-ID: <392184.rc2008988063@nixpkgs.nixlore.dev>
-In-Reply-To: <392184.patch.fd2881f93fac@nixpkgs.nixlore.dev>
-References: <392184@nixpkgs.nixlore.dev> <392184.patch.fd2881f93fac@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 01:32:44 +0000
+Message-ID: <392184.rc2008988380@nixpkgs.nixlore.dev>
+In-Reply-To: <392184.rc2008988063@nixpkgs.nixlore.dev>
+References: <392184@nixpkgs.nixlore.dev> <392184.rc2008988063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392184#discussion_r2008988063
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392184#discussion_r2008988380
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      for binfile in azahar azahar-room
 >        do
 
-Missing `done`.
+Thanks, I might have deleted while removing the old QT wrapper...

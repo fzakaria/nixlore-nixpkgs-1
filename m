@@ -1,29 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyads: 3.4.2 -> 3.5.0
-Date: Sun, 23 Mar 2025 09:01:26 +0000
-Message-ID: <392279.c2746100354@nixpkgs.nixlore.dev>
-In-Reply-To: <392279@nixpkgs.nixlore.dev>
-References: <392279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: fix session termination bug
+Date: Sun, 23 Mar 2025 09:01:28 +0000
+Message-ID: <392258.rc2009053202@nixpkgs.nixlore.dev>
+In-Reply-To: <392258.rc2009050498@nixpkgs.nixlore.dev>
+References: <392258@nixpkgs.nixlore.dev> <392258.rc2009050498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392279#issuecomment-2746100354
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392258#discussion_r2009053202
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+> @@ -22,6 +23,7 @@ let
+>  in
+>  buildGoModule rec {
+>    inherit
+> +    env
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392279`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pyads
-- python312Packages.pyads.dist
-- python313Packages.pyads
-- python313Packages.pyads.dist
+Totally agree! Have implemented this in https://github.com/NixOS/nixpkgs/pull/392258/commits/39b2c24124f0d2ba382326492c53b05fb675807c - thanks for the feedback

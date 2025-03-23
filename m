@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bat: fix settings type handling
-Date: Sun, 23 Mar 2025 20:00:05 +0000
-Message-ID: <392495.r2708721427@nixpkgs.nixlore.dev>
-In-Reply-To: <392495@nixpkgs.nixlore.dev>
-References: <392495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pimsync: 0.3.0 -> 0.4.1
+Date: Sun, 23 Mar 2025 20:03:19 +0000
+Message-ID: <392402.rc2009214687@nixpkgs.nixlore.dev>
+In-Reply-To: <392402.rc2009131330@nixpkgs.nixlore.dev>
+References: <392402@nixpkgs.nixlore.dev> <392402.rc2009131330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392495#pullrequestreview-2708721427
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392402#discussion_r2009214687
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems good to me! Just a small stylistic nit to fit the rest of the module.
+> diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
+> @@ -12,17 +12,17 @@
+> [...]
+> +    hash = "sha256-EHDGiyDGNr6cPj2N2cTV0f7I9vmM/WIZTsPR1f+HFIE=";
+>    };
+>  
+>    useFetchCargoVendor = true;
+> -  cargoHash = "sha256-QRbjv8k7JEktHjfwJGwVReu9lynB817edsyClOoAwoA=";
+> +  cargoHash = "sha256-/6YjyKB/xOCTNZlKewddEaZ1ZN2PC5dQoP0A5If67MA=";
+>  
+>    PIMSYNC_VERSION = version;
+
+finalAttrs is preferred, switching to it would be good

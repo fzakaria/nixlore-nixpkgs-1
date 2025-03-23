@@ -1,42 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] vim: 9.1.1111 -> 9.1.1122
-Date: Sun, 23 Mar 2025 17:59:02 +0000
-Message-ID: <392466.patch.e3ab63dd854d@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] Merge staging-next-24.11 into staging-24.11
+Date: Sun, 23 Mar 2025 17:59:03 +0000
+Message-ID: <392466.patch.e9ce0b044fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <392466@nixpkgs.nixlore.dev>
 References: <392466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/e3ab63dd854d181a0336eb85171c00cb0b8e4d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/e9ce0b044fc1109a685d9c40cdbbd674883cd5b8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-26603 / https://github.com/vim/vim/security/advisories/GHSA-63p5-mwg2-787v
-
-(cherry picked from commit 1e6c310bc4466679e7a51da1871551a3d02b07cd)
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index fd95b3348b17..438e72be6a77 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.1111";
-+  version = "9.1.1122";
- 
-   outputs = [
-     "out"
-@@ -11,7 +11,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-9U5JCilCGgqTBdrTrz7Ba28/ser9quzHYoly5/IKzZA=";
-+    hash = "sha256-Eaxia/FLRCnr8MVDvt+ZUFwIQD5Pqq7SsmWZeQdjuXs=";
-   };
- 
-   enableParallelBuilding = true;
+[nixlore: commit e9ce0b044fc1109a685d9c40cdbbd674883cd5b8 is a merge and has no patch of its own.]

@@ -1,16 +1,33 @@
-From: "arichtman" <arichtman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubectl-kcl: init at 0.9.0
-Date: Sat, 22 Mar 2025 23:47:13 +0000
-Message-ID: <391282.c2745919182@nixpkgs.nixlore.dev>
-In-Reply-To: <391282@nixpkgs.nixlore.dev>
-References: <391282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cosmic-applets: 1.0.0-alpha.1 -> 1.0.0-alpha.6
+Date: Sun, 23 Mar 2025 00:39:37 +0000
+Message-ID: <391521.c2745937627@nixpkgs.nixlore.dev>
+In-Reply-To: <391521@nixpkgs.nixlore.dev>
+References: <391521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391282#issuecomment-2745919182
-X-GitHub-Login: arichtman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391521#issuecomment-2745937627
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You got it, boss. Commits amended and name sorting checked
-![Unsaved Image 1](https://github.com/user-attachments/assets/288b0b6c-ef14-49d8-8c87-52dd0a938613)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391521`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-applets
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-applets

@@ -1,33 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cosmic-applets: 1.0.0-alpha.1 -> 1.0.0-alpha.6
-Date: Sun, 23 Mar 2025 00:39:37 +0000
-Message-ID: <391521.c2745937627@nixpkgs.nixlore.dev>
-In-Reply-To: <391521@nixpkgs.nixlore.dev>
-References: <391521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rabbitmq-java-client: drop
+Date: Sun, 23 Mar 2025 00:54:16 +0000
+Message-ID: <391100.c2745942348@nixpkgs.nixlore.dev>
+In-Reply-To: <391100@nixpkgs.nixlore.dev>
+References: <391100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391521#issuecomment-2745937627
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391100#issuecomment-2745942348
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391521`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-applets
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-applets
+Closes #169644

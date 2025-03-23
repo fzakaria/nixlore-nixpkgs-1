@@ -1,30 +1,15 @@
-From: "Thibault Gagnaux" <thibault.gagnaux@bit.admin.ch>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xorg.xf86videovmware: restore Mesa/XA dependency
-Date: Sun, 23 Mar 2025 19:17:09 +0000
-Message-ID: <392492.patch.6d11b756a43a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xf86videovmware: fix 3d support with mesa
+Date: Sun, 23 Mar 2025 19:18:43 +0000
+Message-ID: <392492.c2746376531@nixpkgs.nixlore.dev>
 In-Reply-To: <392492@nixpkgs.nixlore.dev>
 References: <392492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492/commits/6d11b756a43adb43bc4be31a42e6ab45d7bd7697
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492#issuecomment-2746376531
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index b52627533773..bfbf31f9193e 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -604,6 +604,7 @@ self: super:
-   });
- 
-   xf86videovmware = super.xf86videovmware.overrideAttrs (attrs: {
-+    buildInputs = attrs.buildInputs ++ [ mesa ];
-     env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=address" ]; # gcc12
-     meta = attrs.meta // {
-       platforms = ["i686-linux" "x86_64-linux"];
+No, this is very bad and we should not be shipping this. We should probably drop the DDX and just use `modesetting`.

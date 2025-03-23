@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-htmx: 1.21.0 -> 1.23.0
-Date: Sun, 23 Mar 2025 15:12:15 +0000
-Message-ID: <392391.c2746265137@nixpkgs.nixlore.dev>
-In-Reply-To: <392391@nixpkgs.nixlore.dev>
-References: <392391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: refactor
+Date: Sun, 23 Mar 2025 15:13:19 +0000
+Message-ID: <392398.c2746265560@nixpkgs.nixlore.dev>
+In-Reply-To: <392398@nixpkgs.nixlore.dev>
+References: <392398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392391#issuecomment-2746265137
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392398#issuecomment-2746265560
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,52 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392391`
+Command: `nixpkgs-review pr 392398`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 42 packages built:
+  :white_check_mark: 1 package built:
 
-- netbox (netbox_4_2)
-- netbox_4_1
-- python312Packages.django-htmx
-- python312Packages.django-htmx.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-contract
-- python312Packages.netbox-contract.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-floorplan-plugin
-- python312Packages.netbox-floorplan-plugin.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-napalm-plugin
-- python312Packages.netbox-napalm-plugin.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-routing
-- python312Packages.netbox-routing.dist
-- python312Packages.netbox-topology-views
-- python312Packages.netbox-topology-views.dist
-- python313Packages.django-htmx
-- python313Packages.django-htmx.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- python313Packages.netbox-routing
-- python313Packages.netbox-routing.dist
+- azahar

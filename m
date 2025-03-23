@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-asset: 3.29.1 -> 3.29.2
-Date: Sun, 23 Mar 2025 08:20:12 +0000
-Message-ID: <392270.merged.1742718012@nixpkgs.nixlore.dev>
-In-Reply-To: <392270@nixpkgs.nixlore.dev>
-References: <392270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-datacatalog: 3.25.1 -> 3.26.0
+Date: Sun, 23 Mar 2025 08:20:45 +0000
+Message-ID: <392269.r2708491797@nixpkgs.nixlore.dev>
+In-Reply-To: <392269@nixpkgs.nixlore.dev>
+References: <392269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392269#pullrequestreview-2708491797
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41e116315280e3b7f9b7fa1f8fcb31fe4e091686.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

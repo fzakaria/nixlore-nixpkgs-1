@@ -1,54 +1,17 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lttoolbox: use autoreconfHook and nativeCheckInputs
-Date: Sun, 23 Mar 2025 18:46:57 +0000
-Message-ID: <392475.patch.aec259338602@nixpkgs.nixlore.dev>
-In-Reply-To: <392475@nixpkgs.nixlore.dev>
-References: <392475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootik: 0.15.4 -> 0.15.5
+Date: Sun, 23 Mar 2025 18:47:57 +0000
+Message-ID: <392472.r2708687373@nixpkgs.nixlore.dev>
+In-Reply-To: <392472@nixpkgs.nixlore.dev>
+References: <392472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392475/commits/aec25933860268b294c010b76a418afcca72ca40
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392472#pullrequestreview-2708687373
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/lttoolbox/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lt/lttoolbox/package.nix b/pkgs/by-name/lt/lttoolbox/package.nix
-index af8547404769..48db7dcea516 100644
---- a/pkgs/by-name/lt/lttoolbox/package.nix
-+++ b/pkgs/by-name/lt/lttoolbox/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   fetchpatch,
-+  autoreconfHook,
-   autoconf,
-   automake,
-   pkg-config,
-@@ -25,6 +26,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
-+    autoreconfHook
-     autoconf
-     automake
-     pkg-config
-@@ -38,12 +40,11 @@ stdenv.mkDerivation rec {
-   buildFlags = [
-     "CPPFLAGS=-I${utf8cpp}/include/utf8cpp"
-   ];
--  configurePhase = ''
--    ./autogen.sh --prefix $out
--  '';
-+
-+  nativeCheckInputs = [ python3 ];
-   doCheck = true;
-   checkPhase = ''
--    ${python3}/bin/python3 tests/run_tests.py
-+    python3 tests/run_tests.py
-   '';
- 
-   meta = with lib; {
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

@@ -1,15 +1,29 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heynote: init at 2.1.3
-Date: Sun, 23 Mar 2025 04:17:05 +0000
-Message-ID: <391457.r2708438491@nixpkgs.nixlore.dev>
-In-Reply-To: <391457@nixpkgs.nixlore.dev>
-References: <391457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vpkedit: init at 4.4.2
+Date: Sun, 23 Mar 2025 04:17:57 +0000
+Message-ID: <391455.rc2009007323@nixpkgs.nixlore.dev>
+In-Reply-To: <391455.patch.7a8f7eaaef4b@nixpkgs.nixlore.dev>
+References: <391455@nixpkgs.nixlore.dev> <391455.patch.7a8f7eaaef4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391457#pullrequestreview-2708438491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#discussion_r2009007323
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/vp/vpkedit/package.nix b/pkgs/by-name/vp/vpkedit/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  xcb-util-cursor,
+> +  xcbutilkeysyms,
+> +  xcbutilwm,
+> +  gtkd,
+> +  openssl,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

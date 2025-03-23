@@ -1,65 +1,49 @@
 From: "Jost Alemann" <jost_alemann@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] readest: use finalAttrs
-Date: Sun, 23 Mar 2025 20:17:07 +0000
-Message-ID: <392500.patch.864a98382685@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] readest: 0.9.26 -> 0.9.27
+Date: Sun, 23 Mar 2025 20:17:08 +0000
+Message-ID: <392500.patch.a217d0f0158b@nixpkgs.nixlore.dev>
 In-Reply-To: <392500@nixpkgs.nixlore.dev>
 References: <392500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392500/commits/864a983826853662d645c7135d3b7418c20bbb5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392500/commits/a217d0f0158b691673fc0d88bce747b5d222b79f
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/readest/readest/releases/tag/v0.9.27
+Diff: https://github.com/readest/readest/compare/v0.9.26...v0.9.27
 ---
- pkgs/by-name/re/readest/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/re/readest/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index f0b3879c8e46..b95f722a18f3 100644
+index b95f722a18f3..ab4defc3c0b8 100644
 --- a/pkgs/by-name/re/readest/package.nix
 +++ b/pkgs/by-name/re/readest/package.nix
-@@ -17,14 +17,14 @@
-   jq,
- }:
+@@ -19,13 +19,13 @@
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "readest";
-   version = "0.9.26";
+-  version = "0.9.26";
++  version = "0.9.27";
  
    src = fetchFromGitHub {
      owner = "readest";
      repo = "readest";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-gNhuxbHnCT31VHVQfhep4oCyaLf5N9y4vQXIaZzvL8Y=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gNhuxbHnCT31VHVQfhep4oCyaLf5N9y4vQXIaZzvL8Y=";
++    hash = "sha256-p6aMIhvSQx81YtBHdp3YXkeEeJCTaIrePDizuKIGAxM=";
      fetchSubmodules = true;
    };
-@@ -34,10 +34,10 @@ rustPlatform.buildRustPackage rec {
-     chmod -R +w .
-   '';
  
--  sourceRoot = "${src.name}/apps/readest-app";
-+  sourceRoot = "${finalAttrs.src.name}/apps/readest-app";
+@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   pnpmDeps = pnpm_9.fetchDeps {
--    inherit pname version src;
-+    inherit (finalAttrs) pname version src;
-     hash = "sha256-VcPxhCpDrKaqKtGMsvPwXwniPy0rbJ/i03gbZ3i87aE=";
-   };
+   useFetchCargoVendor = true;
  
-@@ -95,10 +95,10 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Modern, feature-rich ebook reader";
-     homepage = "https://github.com/readest/readest";
--    changelog = "https://github.com/readest/readest/releases/tag/v${version}";
-+    changelog = "https://github.com/readest/readest/releases/tag/v${finalAttrs.version}";
-     mainProgram = "readest";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
+-  cargoHash = "sha256-0eyG9qmSuH2QCvl1L0+jgzRI136hDYLuq/2ZkQ/IofE=";
++  cargoHash = "sha256-guUe2liie2x87VXNo8UeJhVLgvfPViKJKQol1XWA3fw=";
+ 
+   cargoRoot = "../..";
+ 

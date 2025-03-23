@@ -1,33 +1,80 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.unity-test-parser: init at 0.1.1
-Date: Sun, 23 Mar 2025 21:21:01 +0000
-Message-ID: <392487.rc2009259983@nixpkgs.nixlore.dev>
-In-Reply-To: <392487.patch.6d9dabcebb11@nixpkgs.nixlore.dev>
-References: <392487@nixpkgs.nixlore.dev> <392487.patch.6d9dabcebb11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.yamllint: 1.35.1 -> 1.37.0
+Date: Sun, 23 Mar 2025 21:22:19 +0000
+Message-ID: <392503.c2746473476@nixpkgs.nixlore.dev>
+In-Reply-To: <392503@nixpkgs.nixlore.dev>
+References: <392503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392487#discussion_r2009259983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392503#issuecomment-2746473476
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unity-test-parser/default.nix b/pkgs/development/python-modules/unity-test-parser/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    approvaltests
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pytestFlagsArray = [
-> +    "--deselect=tests/test_junit.py::TestJUnitOutput::test_junit_from_unity_fixture"
-> +    "--deselect=tests/test_junit.py::TestJUnitOutput::test_junit_from_unity_normal"
-> +  ];
+## `nixpkgs-review` result
 
-```suggestion
-  disabledTests = [
-    # A comment why the tests are failing to help the next person...
-    "test_junit_from_unity_fixture"
-    "test_junit_from_unity_normal"
-  ];
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392503`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 55 packages built:
+
+- ansible (ansible_2_18, python312Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist
+- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
+- ansible_2_16
+- ansible_2_16.dist
+- ansible_2_17
+- ansible_2_17.dist
+- chart-testing
+- fdroidserver
+- fdroidserver.dist
+- molecule (python312Packages.molecule)
+- molecule.dist (python312Packages.molecule.dist)
+- napalm
+- napalm.dist
+- peering-manager
+- python312Packages.ansible
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.ansible-kernel
+- python312Packages.ansible-kernel.dist
+- python312Packages.ansible-runner
+- python312Packages.ansible-runner.dist
+- python312Packages.ansible-vault-rw
+- python312Packages.ansible-vault-rw.dist
+- python312Packages.ansible.dist
+- python312Packages.junos-eznc
+- python312Packages.junos-eznc.dist
+- python312Packages.napalm
+- python312Packages.napalm-hp-procurve
+- python312Packages.napalm-hp-procurve.dist
+- python312Packages.napalm-ros
+- python312Packages.napalm-ros.dist
+- python312Packages.napalm.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netmiko
+- python312Packages.netmiko.dist
+- python312Packages.ntc-templates
+- python312Packages.ntc-templates.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist
+- ttp (python312Packages.ttp)
+- ttp.dist (python312Packages.ttp.dist)
+- yamllint (python312Packages.yamllint)
+- yamllint.dist (python312Packages.yamllint.dist)
+- python313Packages.yamllint
+- python313Packages.yamllint.dist
+- scap-security-guide

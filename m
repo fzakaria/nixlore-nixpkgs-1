@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] workflows/build-nixos-manual: run on aarch64-linux too and upload the result
-Date: Sun, 23 Mar 2025 12:12:57 +0000
-Message-ID: <391928.rc2009097663@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 12:14:11 +0000
+Message-ID: <391928.rc2009097870@nixpkgs.nixlore.dev>
 In-Reply-To: <391928.rc2009093889@nixpkgs.nixlore.dev>
 References: <391928@nixpkgs.nixlore.dev> <391928.rc2009093889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391928#discussion_r2009097663
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391928#discussion_r2009097870
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      - name: Upload NixOS manual
 > +        uses: actions/upload-artifact@3850ca5b6c832f17a0f754f6293181ebbf4e161d # v3.2.5
 
-I have a PR ready in a few seconds.
+I was going to but sure :))

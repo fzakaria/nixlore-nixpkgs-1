@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dotnet-sdk_10: update and related fixes
-Date: Sun, 23 Mar 2025 13:23:23 +0000
-Message-ID: <391557.c2746211291@nixpkgs.nixlore.dev>
-In-Reply-To: <391557@nixpkgs.nixlore.dev>
-References: <391557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blender: 4.3.2 -> 4.4.0
+Date: Sun, 23 Mar 2025 13:49:14 +0000
+Message-ID: <391594.c2746227438@nixpkgs.nixlore.dev>
+In-Reply-To: <391594@nixpkgs.nixlore.dev>
+References: <391594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391557#issuecomment-2746211291
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391594#issuecomment-2746227438
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #392378
+At least the glitch with the brush thumbnails seems to be an issue in MESA 25.0.0 and should be fixed by https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/34091
+I guess the other glitch might be related as well, I am still opening an issue for that, just in case it actually is not.

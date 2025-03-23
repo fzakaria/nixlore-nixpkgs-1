@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xmedcon: 0.25.0 -> 0.25.1
-Date: Sun, 23 Mar 2025 15:48:48 +0000
-Message-ID: <392425.patch.f1cf0f321177@nixpkgs.nixlore.dev>
-In-Reply-To: <392425@nixpkgs.nixlore.dev>
-References: <392425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nibtools: 0-unstable-2024-02-22 -> 0-unstable-2024-11-30
+Date: Sun, 23 Mar 2025 15:49:01 +0000
+Message-ID: <392410.c2746282353@nixpkgs.nixlore.dev>
+In-Reply-To: <392410@nixpkgs.nixlore.dev>
+References: <392410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392425/commits/f1cf0f321177944eda90d4839426daa4d18269fd
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392410#issuecomment-2746282353
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70b2a5f15cfa7938b754cf6f5ac575b17299f36c)
----
- pkgs/by-name/xm/xmedcon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xm/xmedcon/package.nix b/pkgs/by-name/xm/xmedcon/package.nix
-index 2528a860e905..9add423324dc 100644
---- a/pkgs/by-name/xm/xmedcon/package.nix
-+++ b/pkgs/by-name/xm/xmedcon/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmedcon";
--  version = "0.25.0";
-+  version = "0.25.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-UKM68H2AGfe4+keW/0ZxQwPsF2tTAZQCEZT9var+MHs=";
-+    sha256 = "sha256-WKyX65LQe/UbaE6jQi36kTgi4IXjgY1ZkE1aPQ+o0Tk=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 392410`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14020541779
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nibtools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nibtools

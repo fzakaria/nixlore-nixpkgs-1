@@ -1,15 +1,49 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isrcsubmit: 2.1.0 -> 2.1.0-unstable-2023-08-10
-Date: Sun, 23 Mar 2025 15:53:40 +0000
-Message-ID: <390246.merged.1742745220@nixpkgs.nixlore.dev>
-In-Reply-To: <390246@nixpkgs.nixlore.dev>
-References: <390246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: 4.0.0 -> 4.0.2
+Date: Sun, 23 Mar 2025 16:13:18 +0000
+Message-ID: <390194.c2746292747@nixpkgs.nixlore.dev>
+In-Reply-To: <390194@nixpkgs.nixlore.dev>
+References: <390194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390246
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390194#issuecomment-2746292747
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1293dacda7ae622d6aa6047cfcf7a89b4191aa3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 390194`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/14020672006
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotube
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotube
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spotube
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spotube

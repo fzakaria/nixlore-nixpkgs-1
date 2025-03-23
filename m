@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.39.0 -> 5.46.0
-Date: Sun, 23 Mar 2025 11:29:49 +0000
-Message-ID: <388179.c2746159584@nixpkgs.nixlore.dev>
-In-Reply-To: <388179@nixpkgs.nixlore.dev>
-References: <388179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.43.1 -> 2.44
+Date: Sun, 23 Mar 2025 13:48:19 +0000
+Message-ID: <388157.c2746227053@nixpkgs.nixlore.dev>
+In-Reply-To: <388157@nixpkgs.nixlore.dev>
+References: <388157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388179#issuecomment-2746159584
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388157#issuecomment-2746227053
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2318
+Related:
+https://github.com/advisories/GHSA-c5qp-mx9f-m5c7
+https://nvd.nist.gov/vuln/detail/CVE-2025-0840
+Adding the security tag. Tldr: buffer overflow in objdump.

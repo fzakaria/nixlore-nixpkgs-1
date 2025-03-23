@@ -1,27 +1,26 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalplatform: init at 2.4.0-unstable-2025-03-23
-Date: Sun, 23 Mar 2025 21:40:02 +0000
-Message-ID: <392260.rc2009263756@nixpkgs.nixlore.dev>
-In-Reply-To: <392260.rc2009156501@nixpkgs.nixlore.dev>
-References: <392260@nixpkgs.nixlore.dev> <392260.rc2009156501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alterware-launcher: init at 0.11.2
+Date: Sun, 23 Mar 2025 21:41:23 +0000
+Message-ID: <392449.c2746480383@nixpkgs.nixlore.dev>
+In-Reply-To: <392449@nixpkgs.nixlore.dev>
+References: <392449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392260#discussion_r2009263756
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392449#issuecomment-2746480383
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/globalplatform/package.nix b/pkgs/by-name/gl/globalplatform/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      "--prefix DYLD_LIBRARY_PATH : ${placeholder "out"}/lib"
-> +    ];
-> +
-> +  preFixup = ''
-> +    wrapProgram $out/bin/gpshell $wrapperArgs
-> +  '';
+## `nixpkgs-review` result
 
-Yes I tried that, and it did now work because dlopen() seemed to not respect RPATH, but I will try again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392449`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alterware-launcher

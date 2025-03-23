@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-storage-file-share: 12.20.1 -> 12.21.0
-Date: Sun, 23 Mar 2025 08:37:17 +0000
-Message-ID: <392223.merged.1742719037@nixpkgs.nixlore.dev>
-In-Reply-To: <392223@nixpkgs.nixlore.dev>
-References: <392223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-org-policy: 1.13.0 -> 1.13.1
+Date: Sun, 23 Mar 2025 08:37:34 +0000
+Message-ID: <392285.r2708495391@nixpkgs.nixlore.dev>
+In-Reply-To: <392285@nixpkgs.nixlore.dev>
+References: <392285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392285#pullrequestreview-2708495391
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66b41609f8dcaab8e478eac2cd847a063bcd9653.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

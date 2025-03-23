@@ -1,49 +1,92 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zabbix64, zabbix50: remove due to EOL
-Date: Sun, 23 Mar 2025 18:10:30 +0000
-Message-ID: <392468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zabbix50: remove due to EOL
+Date: Sun, 23 Mar 2025 18:10:31 +0000
+Message-ID: <392468.patch.8fac07fbe54f@nixpkgs.nixlore.dev>
+In-Reply-To: <392468@nixpkgs.nixlore.dev>
+References: <392468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392468/commits/8fac07fbe54f60ea1735fd3f15b8eaeb8970b137
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both are either already EOL or will be before the end of the current release cycle.
+The EOL will be reached at the end of the current release cycle.
 
 https://www.zabbix.com/life_cycle_and_release_policy
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/zabbix/server.nix   | 4 ----
+ pkgs/servers/monitoring/zabbix/versions.nix | 6 ------
+ pkgs/servers/monitoring/zabbix/web.nix      | 2 +-
+ pkgs/top-level/aliases.nix                  | 1 +
+ pkgs/top-level/all-packages.nix             | 1 -
+ 5 files changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392468
-base-commit: 7234c1e76f63726d36e4a4e6d8bf7343950846ad
+diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
+index 03cfae182aa4..54968b0bd4ff 100644
+--- a/pkgs/servers/monitoring/zabbix/server.nix
++++ b/pkgs/servers/monitoring/zabbix/server.nix
+@@ -91,10 +91,6 @@ import ./versions.nix (
+       ++ optional postgresqlSupport "--with-postgresql"
+       ++ optional ipmiSupport "--with-openipmi=${openipmi.dev}";
+ 
+-    env.NIX_CFLAGS_COMPILE = lib.optionalString (
+-      lib.versions.major version <= "5"
+-    ) "-Wno-error=incompatible-pointer-types";
+-
+     prePatch = ''
+       find database -name data.sql -exec sed -i 's|/usr/bin/||g' {} +
+     '';
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index 64359e034b37..8b6a6bdc7c03 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -19,10 +19,4 @@ generic: {
+     hash = "sha256-Ne0OY6NGzTYOn3sDVd+5tfawBu5VBjxNRtlxasubGCk=";
+     vendorHash = null;
+   };
+-
+-  v50 = generic {
+-    version = "5.0.46";
+-    hash = "sha256-p6OZALpOQG6v70Y20cC2bdlzTINz3JBd9qGWZACfcl4=";
+-    vendorHash = "sha256-NgSi6usIbss3WEZCYht46WjxcrdOO3qv8KwwUZwtkk0=";
+-  };
+ }
+diff --git a/pkgs/servers/monitoring/zabbix/web.nix b/pkgs/servers/monitoring/zabbix/web.nix
+index 7cbefe782637..a447c6e6b74f 100644
+--- a/pkgs/servers/monitoring/zabbix/web.nix
++++ b/pkgs/servers/monitoring/zabbix/web.nix
+@@ -24,7 +24,7 @@ import ./versions.nix (
+ 
+     installPhase = ''
+       mkdir -p $out/share/zabbix/
+-      cp -a ${if lib.versionAtLeast version "5.0.0" then "ui/." else "frontends/php/."} $out/share/zabbix/
++      cp -a ui/. $out/share/zabbix/
+       cp ${phpConfig} $out/share/zabbix/conf/zabbix.conf.php
+     '';
+ 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4e22c6ac92e1..8fbe6fcfda83 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1928,6 +1928,7 @@ mapAliases {
+ 
+   ### Z ###
+ 
++  zabbix50 = throw "'zabbix50' has been removed, it would have reached its End of Life a few days after the release of NixOS 25.05. Consider upgrading to 'zabbix60' or 'zabbix70'.";
+   zeroadPackages = recurseIntoAttrs {
+     zeroad = lib.warnOnInstantiate "'zeroadPackages.zeroad' has been renamed to 'zeroad'" zeroad; # Added 2025-03-22
+     zeroad-data = lib.warnOnInstantiate "'zeroadPackages.zeroad-data' has been renamed to 'zeroad-data'" zeroad-data; # Added 2025-03-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15866dc68366..516952a47bb4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12578,7 +12578,6 @@ with pkgs;
+   zabbix70 = recurseIntoAttrs (zabbixFor "v70");
+   zabbix60 = recurseIntoAttrs (zabbixFor "v60");
+   zabbix64 = recurseIntoAttrs (zabbixFor "v64");
+-  zabbix50 = recurseIntoAttrs (zabbixFor "v50");
+ 
+   zabbix = zabbix60;
+ 

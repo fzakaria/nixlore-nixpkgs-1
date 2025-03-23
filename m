@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/bat: settings keys only accept string values, despite the format accepting bools and numbers as well
-Date: Sun, 23 Mar 2025 11:37:25 +0000
-Message-ID: <392323.c2746162744@nixpkgs.nixlore.dev>
-In-Reply-To: <392323@nixpkgs.nixlore.dev>
-References: <392323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] kanidm: don't log provisioned passwords via instrumentation
+Date: Sun, 23 Mar 2025 11:38:25 +0000
+Message-ID: <392339.merged.1742729905@nixpkgs.nixlore.dev>
+In-Reply-To: <392339@nixpkgs.nixlore.dev>
+References: <392339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392323#issuecomment-2746162744
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392339
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-probably a better idea to implement it as a recursive function, since `str` inside the `map` might not be a string.
+Merged into release-24.11 as 25a0fd832d7fec05959c0429d3b0f5b4476fe063.

@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.slack-bolt: 1.22.0 -> 1.23.0
-Date: Sun, 23 Mar 2025 11:40:42 +0000
-Message-ID: <392350.patch.17866c43e936@nixpkgs.nixlore.dev>
-In-Reply-To: <392350@nixpkgs.nixlore.dev>
-References: <392350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: fix cargo-about 0.7 compatibility
+Date: Sun, 23 Mar 2025 11:41:55 +0000
+Message-ID: <392319.c2746164388@nixpkgs.nixlore.dev>
+In-Reply-To: <392319@nixpkgs.nixlore.dev>
+References: <392319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392350/commits/17866c43e93683207601c1452aaf6bebf337e3e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392319#issuecomment-2746164388
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slack-bolt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Weird thing is that Ofborg seems to build it on aarch64-darwin fine?
 
-diff --git a/pkgs/development/python-modules/slack-bolt/default.nix b/pkgs/development/python-modules/slack-bolt/default.nix
-index 96751666f30f..0fd22c66f47b 100644
---- a/pkgs/development/python-modules/slack-bolt/default.nix
-+++ b/pkgs/development/python-modules/slack-bolt/default.nix
-@@ -40,14 +40,14 @@
- 
- buildPythonPackage rec {
-   pname = "slack-bolt";
--  version = "1.22.0";
-+  version = "1.23.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "bolt-python";
-     tag = "v${version}";
--    hash = "sha256-3+tp/R5ESdyvlvNS5W/Er7EgYalUjgVjsp3wO+Cwi/c=";
-+    hash = "sha256-Aq7vLkrTeBVsY+xVwQhFmSqq8ik0yHEmPANtKyJZKTw=";
-   };
- 
-   postPatch = ''
+https://github.com/NixOS/nixpkgs/pull/392319/checks?check_run_id=39247421715
+
+EDIT: Currently running on GHA as we speak: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14018621924

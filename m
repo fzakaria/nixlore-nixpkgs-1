@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brev-cli: 0.6.306 -> 0.6.307
-Date: Sun, 23 Mar 2025 11:41:56 +0000
-Message-ID: <392351.patch.d6ba57e96563@nixpkgs.nixlore.dev>
-In-Reply-To: <392351@nixpkgs.nixlore.dev>
-References: <392351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apriltag: init at v3.4.3
+Date: Sun, 23 Mar 2025 11:42:30 +0000
+Message-ID: <392308.rc2009088106@nixpkgs.nixlore.dev>
+In-Reply-To: <392308.rc2009071891@nixpkgs.nixlore.dev>
+References: <392308@nixpkgs.nixlore.dev> <392308.rc2009071891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392351/commits/d6ba57e9656307d1161150494bee734b4a260963
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392308#discussion_r2009088106
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brev-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ap/apriltag/package.nix b/pkgs/by-name/ap/apriltag/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ python3.pkgs.numpy ];
+> +
+> +  cmakeFlags = [ "-DBUILD_EXAMPLES=ON" ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/br/brev-cli/package.nix b/pkgs/by-name/br/brev-cli/package.nix
-index ba7099c14194..56b073b39a32 100644
---- a/pkgs/by-name/br/brev-cli/package.nix
-+++ b/pkgs/by-name/br/brev-cli/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "brev-cli";
--  version = "0.6.306";
-+  version = "0.6.307";
- 
-   src = fetchFromGitHub {
-     owner = "brevdev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-EzLEaLNbFyVaFMwjCvwyScdh62HG+3ZiCjVBnWzaLzk=";
-+    sha256 = "sha256-GGrhe+fdu6wiZCWo6tn6qdRgRGLnJmsuGmg9M6iFF5w=";
-   };
- 
-   vendorHash = "sha256-DMkBRya1Dxn8mcpuG/vtIt+v/9iVmb58iNe3fPY/xv4=";
+How do I access then the `maintainers`?
+
+```
+       error: syntax error, unexpected '['
+       at /home/pethod/nixpkgs/pkgs/by-name/ap/apriltag/package.nix:44:32:
+           43|     platforms = platforms.all;
+           44|     maintainers = maintainers; [ phodina ];
+             |                                ^
+           45|   };
+
+```

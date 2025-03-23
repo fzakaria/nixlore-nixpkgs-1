@@ -1,15 +1,30 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] [staging-24.11] go_1_23: 1.23.6 -> 1.23.7 (#387215)
-Date: Sun, 23 Mar 2025 17:59:24 +0000
-Message-ID: <392466.patch.8a65231c245f@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] nixos/doc/release-notes: mention xf86videointel has been fixed
+Date: Sun, 23 Mar 2025 17:59:25 +0000
+Message-ID: <392466.patch.1e306f31e316@nixpkgs.nixlore.dev>
 In-Reply-To: <392466@nixpkgs.nixlore.dev>
 References: <392466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/8a65231c245fb91fc70266ada06785aefe95c8cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/1e306f31e316ccadc513e81474c04ccca7fa2c79
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8a65231c245fb91fc70266ada06785aefe95c8cd is a merge and has no patch of its own.]
+---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index ee6dae616292..6d722fa98d25 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -233,6 +233,7 @@
+ 
+ - The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
+   All users are strongly encouraged to switch to the generic `modesetting` driver (the default one) whenever possible, for more information see the manual chapter on [Intel Graphics](#sec-x11--graphics-cards-intel) and issue [#342763](https://github.com/NixOS/nixpkgs/issues/342763).
++  Edit: the issue has been fixed in [#386450](https://github.com/NixOS/nixpkgs/pull/386450).
+ 
+ - The `(buildPythonPackage { ... }).override` and `(buildPythonPackage { ... }).overrideDerivation` attributes is now deprecated and removed in favour of `overridePythonAttrs` and `lib.overrideDerivation`.
+   This change does not affect the override interface of most Python packages, as [`<pkg>.override`](https://nixos.org/manual/nixpkgs/unstable/#sec-pkg-override) provided by `callPackage` shadows such a locally-defined `override` attribute.

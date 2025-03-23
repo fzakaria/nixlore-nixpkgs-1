@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisparr: 2.0.0.819 -> 2.0.0.891
-Date: Sun, 23 Mar 2025 09:48:31 +0000
-Message-ID: <392203.c2746119182@nixpkgs.nixlore.dev>
-In-Reply-To: <392203@nixpkgs.nixlore.dev>
-References: <392203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "cargo-about: 0.6.6 -> 0.7.1"
+Date: Sun, 23 Mar 2025 09:49:01 +0000
+Message-ID: <392316.c2746119377@nixpkgs.nixlore.dev>
+In-Reply-To: <392316@nixpkgs.nixlore.dev>
+References: <392316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392203#issuecomment-2746119182
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392316#issuecomment-2746119377
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I might have a patch ready in about 10 minutes, so this might not be needed :)

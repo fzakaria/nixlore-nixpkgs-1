@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysdig: fix build on macOS
-Date: Sat, 22 Mar 2025 22:46:19 +0000
-Message-ID: <389153.merged.1742683579@nixpkgs.nixlore.dev>
-In-Reply-To: <389153@nixpkgs.nixlore.dev>
-References: <389153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.typecode-libmagic: 21.4.4 -> 21.5.31
+Date: Sun, 23 Mar 2025 00:05:30 +0000
+Message-ID: <389488.merged.1742688330@nixpkgs.nixlore.dev>
+In-Reply-To: <389488@nixpkgs.nixlore.dev>
+References: <389488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389153
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389488
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b271b6653faec8cf1669416de4d1ebf7ef20ce6.
+Merged into master as 297e738724c17f27815eeb6395b06e3b8047c58c.

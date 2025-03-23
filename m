@@ -1,47 +1,47 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] electron-chromedriver_34: 34.3.3 -> 34.3.4
-Date: Sun, 23 Mar 2025 17:53:12 +0000
-Message-ID: <392461.patch.eb059ed15933@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] electron-source.electron_33: 33.4.5 -> 33.4.6
+Date: Sun, 23 Mar 2025 17:53:13 +0000
+Message-ID: <392461.patch.07701af1c599@nixpkgs.nixlore.dev>
 In-Reply-To: <392461@nixpkgs.nixlore.dev>
 References: <392461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392461/commits/eb059ed15933561d08ce9856fa3c85e2e3fa59bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392461/commits/07701af1c599b1834f65f1229b2ecb2dfcf6b09b
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v34.3.4
-- Diff: https://github.com/electron/electron/compare/refs/tags/v34.3.3...v34.3.4
+- Changelog: https://github.com/electron/electron/releases/tag/v33.4.6
+- Diff: https://github.com/electron/electron/compare/refs/tags/v33.4.5...v33.4.6
 - Fixes CVE-2025-1920
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 3ff92d911d36..209e2852d5dc 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 797c971c2333..6203882290f3 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -47,10 +47,10 @@
+             },
+             "src/electron": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-jumOmlCUiRRR0ubLuVRGl5E2lwbID5C0JYJ2+gJUrA8=",
++                "hash": "sha256-jql2U+pmXqwrCoVdLVhbRD/G49r6lH1IkyI8kYbGC5I=",
+                 "owner": "electron",
+                 "repo": "electron",
+-                "rev": "v33.4.5"
++                "rev": "v33.4.6"
+             },
+             "src/media/cdm/api": {
+                 "fetcher": "fetchFromGitiles",
+@@ -950,7 +950,7 @@
+         "electron_yarn_hash": "0bzsswcg62b39xinq5vikk7qz7d15276s2vc15v1gcb5wvh05ff8",
+         "modules": "130",
+         "node": "20.18.3",
+-        "version": "33.4.5"
++        "version": "33.4.6"
      },
      "34": {
-         "hashes": {
--            "aarch64-darwin": "aa80917205c7bf0c3fa01c4c9246415d1668836ba8244509e495d67fa197f383",
--            "aarch64-linux": "6c99a95b2c9fc98636678c44477f11c39e2603d93211f41e788442445a210020",
--            "armv7l-linux": "b1c0ebc724e8e833201b23348477f348086cfd102879d6c1cc8269f72e177d72",
--            "headers": "0a41rnr2fbhrqgxzhglvm3xxznhh01zhl92qmdz2r9kj352lm4bl",
--            "x86_64-darwin": "7ba6b42a5fba86391c3f496db885fd240b22e8fa80790747a11697dab80ef099",
--            "x86_64-linux": "999fb44c5877b34da0ee6e24eb0ce74e521ed47e84db107b6037488ec51d45f1"
-+            "aarch64-darwin": "c1c4fdd66e0a94f5f9b09704e7c95a80f99c8c37d252bf08b2ec52150c9dc2bb",
-+            "aarch64-linux": "5396d023255d3a79e807097b428c08a4325ef72be5ab5706dff66cfb996acb3c",
-+            "armv7l-linux": "b39bc8cedc2283f4590db715d7a7171fb8dde9bfd1ff95cb34bfa8134a4225da",
-+            "headers": "1jr209irda0d06w8jwq6lrkadkbbjdq21583s9xvcjafw26cf8dn",
-+            "x86_64-darwin": "64abfaa71689a4a1d6da708935a12f44376a487a0c261b770c176cf7c96d0424",
-+            "x86_64-linux": "4af0b47c198213375f822715bfcd09caba03842aba6674274f00c752a3d75a92"
-         },
--        "version": "34.3.3"
-+        "version": "34.3.4"
-     },
-     "35": {
-         "hashes": {
+         "chrome": "132.0.6834.210",

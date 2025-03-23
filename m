@@ -1,113 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] paratest: unbreak, many other PHP derivations updated
-Date: Sun, 23 Mar 2025 18:17:51 +0000
-Message-ID: <392446.c2746350570@nixpkgs.nixlore.dev>
-In-Reply-To: <392446@nixpkgs.nixlore.dev>
-References: <392446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nicegui: 2.12.1 -> 2.13.0
+Date: Sun, 23 Mar 2025 18:18:29 +0000
+Message-ID: <392445.c2746350840@nixpkgs.nixlore.dev>
+In-Reply-To: <392445@nixpkgs.nixlore.dev>
+References: <392445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392446#issuecomment-2746350570
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392445#issuecomment-2746350840
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392446`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/14021659234
+Command: `nixpkgs-review pr 392445`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 8 packages built:
 
-- php81Packages.psalm
-
-  :white_check_mark: 13 packages built:
-
-- paratest
-- phel
-- php81Packages.phing
-- php81Packages.phpstan
-- php82Packages.phing
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.phing
-- php83Packages.phpstan
-- php83Packages.psalm
-- php84Packages.phing
-- php84Packages.phpstan
-- php84Packages.psalm
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- php81Packages.psalm
-
-  :white_check_mark: 13 packages built:
-
-- paratest
-- phel
-- php81Packages.phing
-- php81Packages.phpstan
-- php82Packages.phing
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.phing
-- php83Packages.phpstan
-- php83Packages.psalm
-- php84Packages.phing
-- php84Packages.phpstan
-- php84Packages.psalm
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- php81Packages.psalm
-
-  :white_check_mark: 13 packages built:
-
-- paratest
-- phel
-- php81Packages.phing
-- php81Packages.phpstan
-- php82Packages.phing
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.phing
-- php83Packages.phpstan
-- php83Packages.psalm
-- php84Packages.phing
-- php84Packages.phpstan
-- php84Packages.psalm
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- php81Packages.psalm
-
-  :white_check_mark: 13 packages built:
-
-- paratest
-- phel
-- php81Packages.phing
-- php81Packages.phpstan
-- php82Packages.phing
-- php82Packages.phpstan
-- php82Packages.psalm
-- php83Packages.phing
-- php83Packages.phpstan
-- php83Packages.psalm
-- php84Packages.phing
-- php84Packages.phpstan
-- php84Packages.psalm
+- python312Packages.nicegui
+- python312Packages.nicegui-highcharts
+- python312Packages.nicegui-highcharts.dist
+- python312Packages.nicegui.dist
+- python313Packages.nicegui
+- python313Packages.nicegui-highcharts
+- python313Packages.nicegui-highcharts.dist
+- python313Packages.nicegui.dist

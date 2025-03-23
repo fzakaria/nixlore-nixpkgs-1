@@ -1,38 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus-knot-exporter: 3.4.4 -> 3.4.5
-Date: Sun, 23 Mar 2025 19:16:31 +0000
-Message-ID: <392491.patch.ebc3045b5e7e@nixpkgs.nixlore.dev>
-In-Reply-To: <392491@nixpkgs.nixlore.dev>
-References: <392491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: replace use of system touch binary
+Date: Sun, 23 Mar 2025 19:16:44 +0000
+Message-ID: <392266.rc2009204075@nixpkgs.nixlore.dev>
+In-Reply-To: <392266.rc2009053699@nixpkgs.nixlore.dev>
+References: <392266@nixpkgs.nixlore.dev> <392266.rc2009053699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392491/commits/ebc3045b5e7e6da051db75e0bcd3c7306ddc4fcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392266#discussion_r2009204075
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xc/xcbuild/package.nix b/pkgs/by-name/xc/xcbuild/package.nix
+> @@ -95,7 +95,11 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    postPatch =
+> -    lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+> +    ''
+> +      substituteInPlace Libraries/pbxbuild/Sources/Tool/TouchResolver.cpp \
+> +        --replace-fail "/usr/bin/touch" "touch"
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index 2aa8f43c6f3b..5d6dc3e0e57b 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -7,13 +7,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
--  version = "3.4.4";
-+  version = "3.4.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-AUTxaxEOjQL5DplaMvXiFcVUV4aioJ2kUY1douQheGg=";
-+    hash = "sha256-OD8Z2xdRydEp3TeXX9l0ASus+c3YziGF50tn7QOugUE=";
-   };
- 
-   nativeBuildInputs = [
+Yeah, I tried this in my initial attempt but it failed as `coreutils` isn't available:
+
+```
+error: output '/nix/store/nd93h04pbjshi2mnxkpw6i2r1vw04pcm-stdenv-darwin' is not allowed to refer to the following paths:
+         /nix/store/g6g4qcgmxyschxhmsprsscg9kiz8bnrl-gmp-with-cxx-6.3.0
+         /nix/store/jvadgs0cjn4zbinfn2y3rz8fd4ppramm-coreutils-9.6
+         /nix/store/v6wk45fap70cgcw88x4ilzkiwzhwq6r0-bootstrap-tools
+```

@@ -1,53 +1,22 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sratoolkit: 3.1.1 -> 3.2.0
-Date: Sun, 23 Mar 2025 13:18:03 +0000
-Message-ID: <385827.c2746208892@nixpkgs.nixlore.dev>
-In-Reply-To: <385827@nixpkgs.nixlore.dev>
-References: <385827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] postgresql: provide PL/Perl, PL/Python and PL/Tcl as packages
+Date: Sun, 23 Mar 2025 15:22:02 +0000
+Message-ID: <385859.rc2009144120@nixpkgs.nixlore.dev>
+In-Reply-To: <385859.rc2008707786@nixpkgs.nixlore.dev>
+References: <385859@nixpkgs.nixlore.dev> <385859.rc2008707786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385827#issuecomment-2746208892
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385859#discussion_r2009144120
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -25,6 +25,8 @@
+>    The `nixLog` function, which logs unconditionally, was also re-introduced and modified to prefix messages with the function name of the caller.
+>    For more information, [see this PR](https://github.com/NixOS/nixpkgs/pull/370742).
+>  
+> +- `postgresql`'s `pythonSupport` argument has been changed. It is now enabled by default, but to use PL/Python the extension needs to be added explicitly with `postgresql.withPackages`. If you were using `postgresql.override { pythonSupport = true; }` before, change it to `postgresql.withPackages (ps: [ ps.plpython3 ])`. The same applies to `perlSupport`/`plperl` and `tclSupport`/`pltcl` respectively.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 385827`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14019336715
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ncbi-vdb
-- sratoolkit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ncbi-vdb
-- sratoolkit
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- ncbi-vdb
-- sratoolkit
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- ncbi-vdb
-- sratoolkit
+Did so in #392399.

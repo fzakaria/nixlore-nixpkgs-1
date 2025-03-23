@@ -1,27 +1,23 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulnix: 1.10.2 -> 1.11.0
-Date: Sun, 23 Mar 2025 06:53:54 +0000
-Message-ID: <391784.rc2009028985@nixpkgs.nixlore.dev>
-In-Reply-To: <391784.rc2009004644@nixpkgs.nixlore.dev>
-References: <391784@nixpkgs.nixlore.dev> <391784.rc2009004644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd: remove dependency on bash
+Date: Sun, 23 Mar 2025 07:32:02 +0000
+Message-ID: <391836.rc2009035044@nixpkgs.nixlore.dev>
+In-Reply-To: <391836.rc2008402437@nixpkgs.nixlore.dev>
+References: <391836@nixpkgs.nixlore.dev> <391836.rc2008402437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391784#discussion_r2009028985
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836#discussion_r2009035044
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vulnix/package.nix b/pkgs/by-name/vu/vulnix/package.nix
-> @@ -8,20 +8,15 @@
-> [...]
-> +  version = "1.11.0";
->  
->    src = fetchFromGitHub {
->      owner = "nix-community";
->      repo = "vulnix";
-> -    rev = "9abfc80da0b4135e982332e448a3969f3b28785b";
-> -    hash = "sha256-gSgAGN7LlciW4uY3VS49CbZ9WuRUcduJ5V7JesA8OVo=";
-> +    rev = "e1b563d70baf813dd73c570b22f83f284982a16b";
+> diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
+> @@ -39,6 +47,8 @@ stdenv.mkDerivation rec {
+>        "--enable-libkeymap"
+>        "--disable-nls"
+>      ]
+> +    # Compression support is autodetected because gzip et al. are in stdenv.
+> +    ++ lib.optional (!withCompression) "--disable-compress"
 
-I simply followed the earlier convention used in the vulnix package.
+Can you update this too ?

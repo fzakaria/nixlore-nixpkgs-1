@@ -1,18 +1,51 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/bat: settings keys only accept string values, despite the format accepting bools and numbers as well
-Date: Sun, 23 Mar 2025 11:20:15 +0000
-Message-ID: <392323.c2746154624@nixpkgs.nixlore.dev>
-In-Reply-To: <392323@nixpkgs.nixlore.dev>
-References: <392323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.13.8 -> 0.13.10
+Date: Sun, 23 Mar 2025 11:21:15 +0000
+Message-ID: <392338.c2746154991@nixpkgs.nixlore.dev>
+In-Reply-To: <392338@nixpkgs.nixlore.dev>
+References: <392338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392323#issuecomment-2746154624
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392338#issuecomment-2746154991
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, we *could* do some quick refactor and make the generator accept non-string values.
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Or we can just set `type = attrsOf str;` and call it a day.
+Command: `nixpkgs-review pr 392338`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist

@@ -1,92 +1,108 @@
-From: "Kai" <k.clasen@fastmail.net>
+From: "lordofwizard" <lordofwizard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go: 0.22.1 -> 0.25.0
-Date: Sun, 23 Mar 2025 06:49:27 +0000
-Message-ID: <392288.patch.00a3a62a70f6@nixpkgs.nixlore.dev>
-In-Reply-To: <392288@nixpkgs.nixlore.dev>
-References: <392288@nixpkgs.nixlore.dev>
+Subject: 0ad Failed to launch, segmentation fault.
+Date: Sun, 23 Mar 2025 06:51:51 +0000
+Message-ID: <392289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392288/commits/00a3a62a70f6c2ca919befeda4b8a7319ce8be2b
-X-GitHub-Login: kai-tub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392289
+X-GitHub-Login: lordofwizard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/simulot/immich-go/compare/0.22.1...v0.25.0
+### Nixpkgs version
 
-Changelog: https://github.com/simulot/immich-go/releases/tag/v0.25.0
+- Stable (24.11)
+
+### Describe the bug
+
+Just did a clean install of this package via nix-shell. 
+
+It gives segmentation fault by default. 
+
+### Steps to reproduce
+
+```
+[lordofwizard@nixos:~]$ nix-shell -p zeroadPackages.zeroad-unwrapped
+
+
+```
+
+then just 
+```
+0ad
+```
+
+### Expected behaviour
+
+It should work without a segfault and launch the game. 
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/724f5b13-8ed0-47df-8d23-9999bd39109b)
+
+### Relevant log output
+
+```console
+Got the error
+
+[lordofwizard@nixos:~]$ nix-shell -p zeroadPackages.zeroad-unwrapped
+these 9 paths will be fetched (59.73 MiB download, 262.41 MiB unpacked):
+  /nix/store/4klzrr6d8c3bpnkzxs1pc4dhv4hp868j-0ad-0.0.26
+  /nix/store/mzjgmlsanazs0dyjx1ssjzy88cnj5azd-enet-1.3.18
+  /nix/store/rplq8hinpsbwcsr8xcbkcq50r6fvsjr4-fmt-9.1.0
+  /nix/store/8i5pr3k6k0djm878lv9n2sqdr3kaa8aw-gloox-1.0.28
+  /nix/store/ssrvc9c8zyfv7wgm1wpy2k364qldf148-icu4c-67.1
+  /nix/store/whqzqwxyz4c383simrfsnfywd8m7dn69-nvidia-texture-tools-2.1.2-unstable-2020-12-21-lib
+  /nix/store/1k1asl6g9l6sysjpigy432y1j9mr1fpz-spidermonkey-78.6.0
+  /nix/store/6z4z1wmky4mph0vk7cp43kd7baxzdpxc-webkitgtk-2.46.6+abi=4.0
+  /nix/store/sn9ngkccbk6k8kvlz2x935gqkg1gh2fm-wxwidgets-3.2.6
+copying path '/nix/store/rplq8hinpsbwcsr8xcbkcq50r6fvsjr4-fmt-9.1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/mzjgmlsanazs0dyjx1ssjzy88cnj5azd-enet-1.3.18' from 'https://cache.nixos.org'...
+copying path '/nix/store/8i5pr3k6k0djm878lv9n2sqdr3kaa8aw-gloox-1.0.28' from 'https://cache.nixos.org'...
+copying path '/nix/store/whqzqwxyz4c383simrfsnfywd8m7dn69-nvidia-texture-tools-2.1.2-unstable-2020-12-21-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/ssrvc9c8zyfv7wgm1wpy2k364qldf148-icu4c-67.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/6z4z1wmky4mph0vk7cp43kd7baxzdpxc-webkitgtk-2.46.6+abi=4.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/1k1asl6g9l6sysjpigy432y1j9mr1fpz-spidermonkey-78.6.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/sn9ngkccbk6k8kvlz2x935gqkg1gh2fm-wxwidgets-3.2.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/4klzrr6d8c3bpnkzxs1pc4dhv4hp868j-0ad-0.0.26' from 'https://cache.nixos.org'...
+
+[nix-shell:~]$ 0ad 
+Segmentation fault (core dumped)
+
+[nix-shell:~]$ 0ad --help
+Segmentation fault (core dumped)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.5, NixOS, 24.11 (Vicuna), 24.11.715908.7105ae395770`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+
+### Notify maintainers
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
 ---
- pkgs/by-name/im/immich-go/package.nix | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index 22337bcf166b..c5489541fc69 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -5,16 +5,17 @@
-   nix-update-script,
-   testers,
-   immich-go,
-+  writableTmpDirAsHomeHook,
- }:
- buildGoModule rec {
-   pname = "immich-go";
--  version = "0.22.1";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "simulot";
-     repo = "immich-go";
--    rev = "${version}";
--    hash = "sha256-6bLjHKkEghbY+UQFrgbfeHwOjtks1HjXbDXEr7DuJbU=";
-+    tag = "v${version}";
-+    hash = "sha256-C7QfuCJNraOan6N67k7k30hKwJUDzRCNvWpJM3N328s=";
- 
-     # Inspired by: https://github.com/NixOS/nixpkgs/blob/f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c/pkgs/applications/graphics/pdfcpu/default.nix#L20-L32
-     # The intention here is to write the information into files in the `src`'s
-@@ -31,27 +32,31 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-jED1K2zHv60zxMY4P7Z739uzf7PtlsnvZyStOSLKi4M=";
-+  vendorHash = "sha256-J8vqii0X6GGmOCJ6L9lILz9NQEPa7Idg/ULrdRqBS9U=";
- 
-   # options used by upstream:
--  # https://github.com/simulot/immich-go/blob/0.13.2/.goreleaser.yaml
-+  # https://github.com/simulot/immich-go/blob/v0.25.0/.goreleaser.yaml
-   ldflags = [
-     "-s"
-     "-w"
-     "-extldflags=-static"
--    "-X main.version=${version}"
-+    "-X github.com/simulot/immich-go/app.Version=${version}"
-   ];
- 
-   preBuild = ''
--    ldflags+=" -X main.commit=$(cat COMMIT)"
--    ldflags+=" -X main.date=$(cat SOURCE_DATE)"
-+    ldflags+=" -X github.com/simulot/immich-go/Commit=$(cat COMMIT)"
-+    ldflags+=" -X github.com/simulot/immich-go/Date=$(cat SOURCE_DATE)"
-   '';
- 
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
-+
-   passthru = {
-     updateScript = nix-update-script { };
-     tests.versionTest = testers.testVersion {
-       package = immich-go;
--      command = "immich-go -version";
-+      command = "immich-go --version";
-       version = version;
-     };
-   };
-@@ -66,6 +71,6 @@ buildGoModule rec {
-     mainProgram = "immich-go";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ kai-tub ];
--    changelog = "https://github.com/simulot/immich-go/releases/tag/${version}";
-+    changelog = "https://github.com/simulot/immich-go/releases/tag/${src.tag}";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/392289

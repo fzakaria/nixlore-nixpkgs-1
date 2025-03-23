@@ -1,15 +1,15 @@
-From: "ninjawarrior1337" <ninjawarrior1337@users.noreply.github.com>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.configshell: change format to pyproject
-Date: Sat, 22 Mar 2025 22:21:25 +0000
-Message-ID: <382932.closed.1742682085@nixpkgs.nixlore.dev>
-In-Reply-To: <382932@nixpkgs.nixlore.dev>
-References: <382932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.vadimcn.vscode-lldb: 1.10.0 -> 1.11.4
+Date: Sun, 23 Mar 2025 18:42:52 +0000
+Message-ID: <383013.c2746360680@nixpkgs.nixlore.dev>
+In-Reply-To: <383013@nixpkgs.nixlore.dev>
+References: <383013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382932
-X-GitHub-Login: ninjawarrior1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383013#issuecomment-2746360680
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Resolved conflict with d304789e99dfe172d4c9fdb2a621997e204af406.

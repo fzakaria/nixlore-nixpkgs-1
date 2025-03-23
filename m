@@ -1,41 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "soopyc" <soopyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/build-nixos-manual: run on aarch64-linux too and upload the result
-Date: Sun, 23 Mar 2025 12:24:31 +0000
-Message-ID: <391928.rc2009100478@nixpkgs.nixlore.dev>
-In-Reply-To: <391928.patch.0c2d6b0b38a9@nixpkgs.nixlore.dev>
-References: <391928@nixpkgs.nixlore.dev> <391928.patch.0c2d6b0b38a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: init module
+Date: Sun, 23 Mar 2025 12:25:56 +0000
+Message-ID: <392018.rc2009100808@nixpkgs.nixlore.dev>
+In-Reply-To: <392018.rc2009076777@nixpkgs.nixlore.dev>
+References: <392018@nixpkgs.nixlore.dev> <392018.rc2009076777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391928#discussion_r2009100478
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392018#discussion_r2009100808
+X-GitHub-Login: soopyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
-> @@ -34,7 +34,17 @@ jobs:
+> diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
+> @@ -0,0 +1,314 @@
 > [...]
-> +          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
->  
->        - name: Building NixOS manual
-> -        run: NIX_PATH=nixpkgs=$(pwd) nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux
-> +        run: |
-> +          export NIX_PATH=nixpkgs=$(pwd)
-> +          nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux -o result-x86_64-linux
-> +          nix-build --option restrict-eval true nixos/release.nix -A manual.aarch64-linux -o result-aarch64-linux
+> +          The address Anubis' metrics server should listen to, see Go's [`net.Listen`](https://pkg.go.dev/net#Listen)
+> +          for syntax.
+> +
+> +          Defaults to Unix domain sockets. To use TCP sockets, set this to a TCP address and BIND_NETWORK to `"tcp"`.
+> +        '';
+> +        example = "127.0.0.1:8081";
+> +        type = types.str;
+> +        # this can be disabled but flagenv ignores empty envs, so only possible by setting a flag.
 
-That still seems to be problematic:
-
-https://github.com/NixOS/nixpkgs/actions/runs/14018879798/job/39248127908?pr=392354
-
-```
-error: a 'aarch64-linux' with features {} is required to build '/nix/store/nf4b0xig2znb6bx1sgg22c5gjvz4fcrf-lazy-options.json.drv', but I am a 'x86_64-linux' with features {benchmark, big-parallel, kvm, nixos-test, uid-range}
-```
-
-That's odd, because it passed in my test:
-
-https://github.com/wolfgangwalther/nixpkgs/actions/runs/14018742162/job/39247809437?pr=632
-
-.. ah it only pulled from cache there.
-
-So do we really need to build the manual for aarch64 **on** aarch64? Seems like it.
+replaced the comment with a snippet in the description and hopefully made clear to the user.

@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlTestHook: shutdown on failure
-Date: Sun, 23 Mar 2025 13:02:40 +0000
-Message-ID: <389938.c2746201298@nixpkgs.nixlore.dev>
-In-Reply-To: <389938@nixpkgs.nixlore.dev>
-References: <389938@nixpkgs.nixlore.dev>
+Subject: Re: nixos/clevis: stage-1-init: /init: line 570: clevis: not found
+Date: Sun, 23 Mar 2025 13:39:48 +0000
+Message-ID: <389750.c2746218789@nixpkgs.nixlore.dev>
+In-Reply-To: <389750@nixpkgs.nixlore.dev>
+References: <389750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389938#issuecomment-2746201298
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389750#issuecomment-2746218789
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that this only triggered ~180 rebuilds, it won't be enough on its own to reduce the number of rebuilds for PostgreSQL to allow direct updates to master, yet. Putting this on draft, until:
-- #391950 is done, which should have a bigger impact for now
-- the haskell package set is using `libpq` instead of `postgresql` - I haven't come around to looking into that, yet.
+> Last updated in November 2024, so given that both your generations above are fairly recent that's probably not it, unless you've used a very old nixos-unstable (or nixos-24.11 release) to build generation 144. This also makes Juliens theory of a reorganized bin directory inside clevis less likely IMO. (according to nvd, there's also no clevis upgrade between 144 and 145)
+
+You are right, this was a wrong hypothesis based on the fact that I did not remember that we do not use the `clevis-luks-*` executables in initrd. I'm still investigating, but I do not have a good hypothesis right now.

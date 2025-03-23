@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-check: 2.0.3 -> 2.0.4
-Date: Sun, 23 Mar 2025 08:22:51 +0000
-Message-ID: <392293.r2708492210@nixpkgs.nixlore.dev>
-In-Reply-To: <392293@nixpkgs.nixlore.dev>
-References: <392293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-os-config: 1.20.0 -> 1.20.1
+Date: Sun, 23 Mar 2025 08:23:15 +0000
+Message-ID: <392263.merged.1742718195@nixpkgs.nixlore.dev>
+In-Reply-To: <392263@nixpkgs.nixlore.dev>
+References: <392263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392293#pullrequestreview-2708492210
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392263
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Merged into master as 356ecdc867c161100c0697a674b2a941a4a28010.

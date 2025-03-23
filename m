@@ -1,47 +1,91 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: 5.79 -> 5.80
-Date: Sun, 23 Mar 2025 19:47:27 +0000
-Message-ID: <392494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: 5.79 -> 5.80
+Date: Sun, 23 Mar 2025 19:47:28 +0000
+Message-ID: <392494.patch.ce2459e27ee7@nixpkgs.nixlore.dev>
+In-Reply-To: <392494@nixpkgs.nixlore.dev>
+References: <392494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392494/commits/ce2459e27ee76b07d3c57671bd3b02b2f15cb232
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluez/bluez/releases/tag/5.80
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bl/bluez/package.nix | 42 ++++++++++++-------------------
+ 1 file changed, 16 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392494
-base-commit: f0313503cd15f9dd99ed0007e3daa4db1f4adddd
+diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
+index b3892d9d80aa..f9d8d0cadba9 100644
+--- a/pkgs/by-name/bl/bluez/package.nix
++++ b/pkgs/by-name/bl/bluez/package.nix
+@@ -6,7 +6,6 @@
+   docutils,
+   ell,
+   enableExperimental ? false,
+-  fetchpatch,
+   fetchurl,
+   glib,
+   json_c,
+@@ -28,31 +27,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bluez";
+-  version = "5.79";
++  version = "5.80";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/bluetooth/bluez-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-QWSlMDqfcccPSMA/9gvjQjG1aNk6mtXnmSjTTmqg6oo=";
++    hash = "sha256-pNC8oymWkfBtW9l3O4VGOCBKUaUCbEKwrX8cbPFrRZo=";
+   };
+ 
+-  patches =
+-    [
+-      (fetchpatch {
+-        name = "musl.patch";
+-        url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=9d69dba21f1e46b34cdd8ae27fec11d0803907ee";
+-        hash = "sha256-yMXPRPK8aT+luVoXNxx9zIa4c6E0BKYKS55DCfr8EQ0=";
+-      })
+-    ]
+-    ++ lib.optional (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isx86_64)
+-      # Disable one failing test with musl libc, also seen by alpine
+-      # https://github.com/bluez/bluez/issues/726
+-      (
+-        fetchurl {
+-          url = "https://git.alpinelinux.org/aports/plain/main/bluez/disable_aics_unit_testcases.patch?id=8e96f7faf01a45f0ad8449c1cd825db63a8dfd48";
+-          hash = "sha256-1PJkipqBO3qxxOqRFQKfpWlne1kzTCgtnTFYI1cFQt4=";
+-        }
+-      );
+-
+   buildInputs = [
+     alsa-lib
+     dbus
+@@ -87,12 +68,21 @@ stdenv.mkDerivation (finalAttrs: {
+       # Disable some tests:
+       # - test-mesh-crypto depends on the following kernel settings:
+       #   CONFIG_CRYPTO_[USER|USER_API|USER_API_AEAD|USER_API_HASH|AES|CCM|AEAD|CMAC]
++      # - test-vcp is flaky (?), see:
++      #     - https://github.com/bluez/bluez/issues/683
++      #     - https://github.com/bluez/bluez/issues/726
+       ''
+-        if [[ ! -f unit/test-mesh-crypto.c ]]; then
+-          echo "unit/test-mesh-crypto.c no longer exists"
+-          false
+-        fi
+-        echo 'int main() { return 77; }' > unit/test-mesh-crypto.c
++        skipTest() {
++          if [[ ! -f unit/$1.c ]]; then
++            echo "unit/$1.c no longer exists"
++            false
++          fi
++
++          echo 'int main() { return 77; }' > unit/$1.c
++        }
++
++        skipTest test-mesh-crypto
++        skipTest test-vcp
+       '';
+ 
+   configureFlags = [

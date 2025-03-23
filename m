@@ -1,80 +1,91 @@
-From: "Charles Duffy" <charles@dyfis.net>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: Support mounting images with more than 16 layers
-Date: Sun, 23 Mar 2025 15:44:54 +0000
-Message-ID: <392422.patch.627bc0785735@nixpkgs.nixlore.dev>
-In-Reply-To: <392422@nixpkgs.nixlore.dev>
-References: <392422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-crx3: fix build on darwin
+Date: Sun, 23 Mar 2025 15:45:07 +0000
+Message-ID: <392419.c2746280641@nixpkgs.nixlore.dev>
+In-Reply-To: <392419@nixpkgs.nixlore.dev>
+References: <392419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392422/commits/627bc078573523ee08dbd04e9444d26b664448ac
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392419#issuecomment-2746280641
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #392421
----
- pkgs/build-support/docker/default.nix | 29 ++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 2e569c15885e..542dfd7757ce 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -297,7 +297,7 @@ rec {
-           fi
- 
-           # Unpack all of the parent layers into the image.
--          lowerdir=""
-+          lowerdirs=()
-           extractionID=0
-           for layerTar in $(cat layer-list); do
-             echo "Unpacking layer $layerTar"
-@@ -310,7 +310,7 @@ rec {
-             find image/$extractionID/layer -name ".wh.*" -exec bash -c 'name="$(basename {}|sed "s/^.wh.//")"; mknod "$(dirname {})/$name" c 0 0; rm {}' \;
- 
-             # Get the next lower directory and continue the loop.
--            lowerdir=image/$extractionID/layer''${lowerdir:+:}$lowerdir
-+            lowerdirs=( "image/$extractionID/layer"  "''${lowerdirs[@]}" )
-           done
- 
-           mkdir work
-@@ -323,11 +323,25 @@ rec {
-             ${preMount}
-           ''}
- 
--          if [ -n "$lowerdir" ]; then
--            mount -t overlay overlay -olowerdir=$lowerdir,workdir=work,upperdir=layer mnt
--          else
--            mount --bind layer mnt
--          fi
-+          mountDirs() {
-+            local IFS=:
-+            declare -g layerNum
-+            if [ "$#" -eq 0 ]; then
-+              mount --bind layer mnt
-+              return
-+            elif [ "$#" -lt 16 ]; then
-+              mount -t overlay overlay -olowerdir="$*",workdir=work,upperdir=layer mnt
-+              return
-+            fi
-+
-+            # tough case: we have too many layers to mount at once; recurse
-+            : layerNum=''${layerNum:=0}
-+            mkdir -p "work$layerNum" "layer$layerNum" "mnt$layerNum" || return
-+            mount -t overlay overlay -o "lowerdir=''${*:1:16},workdir=work$layerNum,upperdir=layer$layerNum" "mnt$layerNum" || return
-+            mountDirs "mnt$layerNum" "''${@:17}"
-+          }
-+
-+          mountDirs "''${lowerdirs[@]}"
- 
-           ${lib.optionalString (postMount != "") ''
-             # Execute post-mount steps
-@@ -352,6 +366,7 @@ rec {
- 
-       postMount = ''
-         echo "Packing raw image..."
-+        mkdir -p -- "$out"
-         tar -C mnt --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf $out/layer.tar .
-       '';
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 392419`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14020479765
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-392419-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/l5l5kw12yhiadphwr4msb94h35wnnpjq-go-crx3-1.5.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-392419-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/7mfrzinrnjynlr82w5vvamx7zrfllra6-go-crx3-1.5.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-392419-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/mdykpsdz1ny6j22jdhqn3i6yxr47bynh-go-crx3-1.5.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-392419-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/yjfkvhmf9kdykmysc11iwhplb3fvgyy6-go-crx3-1.5.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-crx3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-crx3
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- go-crx3
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- go-crx3

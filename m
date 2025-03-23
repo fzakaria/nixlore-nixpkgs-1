@@ -1,38 +1,25 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] petsc: refactor inputs, configureFlags; add tests, petscPackages scope
-Date: Sun, 23 Mar 2025 15:39:45 +0000
-Message-ID: <392392.c2746278561@nixpkgs.nixlore.dev>
-In-Reply-To: <392392@nixpkgs.nixlore.dev>
-References: <392392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
+Date: Sun, 23 Mar 2025 15:40:07 +0000
+Message-ID: <392354.rc2009148214@nixpkgs.nixlore.dev>
+In-Reply-To: <392354.patch.5d48f441192a@nixpkgs.nixlore.dev>
+References: <392354@nixpkgs.nixlore.dev> <392354.patch.5d48f441192a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392392#issuecomment-2746278561
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#discussion_r2009148214
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/xa/xar/package.nix b/pkgs/by-name/xa/xar/package.nix
+> @@ -183,9 +183,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://github.com/apple-oss-distributions/xar";
+>      description = "An easily extensible archive format";
+>      license = lib.licenses.bsd3;
+> -    maintainers =
+> -      lib.teams.darwin.members
+> -      ++ lib.attrValues { inherit (lib.maintainers) copumpkin tie; };
+> +    maintainers = lib.teams.darwin.members ++ lib.attrValues { inherit (lib.maintainers) tie; };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392392`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- getdp
-- petsc
-- pflotran
-- precice
-- python312Packages.petsc4py
-- python312Packages.pyprecice
-- python312Packages.pyprecice.dist
-- python312Packages.slepc4py
-- python313Packages.petsc4py
-- python313Packages.pyprecice
-- python313Packages.pyprecice.dist
-- python313Packages.slepc4py
-- slepc
+This is really ugly but we are not going to refactor it in this PR.

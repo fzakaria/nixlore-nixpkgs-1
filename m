@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroid: Remove mark as broken
-Date: Sun, 23 Mar 2025 16:47:18 +0000
-Message-ID: <392429.r2708642985@nixpkgs.nixlore.dev>
-In-Reply-To: <392429@nixpkgs.nixlore.dev>
-References: <392429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
+Date: Sun, 23 Mar 2025 16:47:26 +0000
+Message-ID: <392354.c2746307654@nixpkgs.nixlore.dev>
+In-Reply-To: <392354@nixpkgs.nixlore.dev>
+References: <392354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392429#pullrequestreview-2708642985
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#issuecomment-2746307654
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Revert up in https://github.com/NixOS/nixpkgs/pull/392440. It seems like these days we are back to how things were before Sandro’s commit bit was removed the first time.
 
-Built it locally.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+cc @Mic92 @NickCao @jtojnar

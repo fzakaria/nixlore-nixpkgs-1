@@ -1,78 +1,47 @@
-From: "seth" <getchoo@tuta.io>
+From: "Matic Rupnik" <m@r.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] hunspell: add pkg-config checks
+Subject: [PATCH 6/6] final
 Date: Sun, 23 Mar 2025 17:59:52 +0000
-Message-ID: <392466.patch.f2e207748033@nixpkgs.nixlore.dev>
-In-Reply-To: <392466@nixpkgs.nixlore.dev>
-References: <392466@nixpkgs.nixlore.dev>
+Message-ID: <392467.patch.3882ed1a9463@nixpkgs.nixlore.dev>
+In-Reply-To: <392467@nixpkgs.nixlore.dev>
+References: <392467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/f2e207748033e14b59e11f8ba459ca123abab5dd
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392467/commits/3882ed1a946357a52990dbf67bdf26ae0c446f0d
+X-GitHub-Login: mrupnikm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 19d87f28e7f16a4f024092bc072a6b65fc7738e9)
 ---
- .../libraries/hunspell/default.nix            | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ .../networking/cluster/helm-sops/default.nix       | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/hunspell/default.nix b/pkgs/development/libraries/hunspell/default.nix
-index e7d4e26f0ab4..b061cc85031b 100644
---- a/pkgs/development/libraries/hunspell/default.nix
-+++ b/pkgs/development/libraries/hunspell/default.nix
-@@ -5,9 +5,11 @@
-   fetchFromGitHub,
-   ncurses,
-   readline,
-+  testers,
-+  validatePkgConfig,
- }:
+diff --git a/pkgs/applications/networking/cluster/helm-sops/default.nix b/pkgs/applications/networking/cluster/helm-sops/default.nix
+index f5d2381c2619..f8e502ee3952 100644
+--- a/pkgs/applications/networking/cluster/helm-sops/default.nix
++++ b/pkgs/applications/networking/cluster/helm-sops/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, buildGoModule, fetchFromGitHub, helm, sops }:
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  helm,
++  sops,
++}:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "hunspell";
-   version = "1.7.2";
+ buildGoModule rec {
+   pname = "helm-sops";
+@@ -12,7 +19,10 @@ buildGoModule rec {
  
-@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "hunspell";
-     repo = "hunspell";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-x2FXxnVIqsf5/UEQcvchAndXBv/3mW8Z55djQAFgNA8=";
-   };
+   vendorHash = "sha256-jynNpi9XRaLLW1rbvFTgX5CHDoJxagFpx9nGK0F2H0Y=";
  
-@@ -33,7 +35,10 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
- 
--  nativeBuildInputs = [ autoreconfHook ];
+-  nativeBuildInputs = [ helm sops ];
 +  nativeBuildInputs = [
-+    autoreconfHook
-+    validatePkgConfig
++    helm
++    sops
 +  ];
  
-   buildInputs = [
-     ncurses
-@@ -49,6 +54,12 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" ];
- 
-+  passthru = {
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-+    };
-+  };
-+
-   meta = {
-     description = "Spell checker";
-     longDescription = ''
-@@ -80,5 +91,6 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ getchoo ];
-     mainProgram = "hunspell";
-     platforms = lib.platforms.all;
-+    pkgConfigModules = [ "hunspell" ];
-   };
--}
-+})
+   meta = with lib; {
+     description = "A Helm plugin to encrypt secrets with SOPS";

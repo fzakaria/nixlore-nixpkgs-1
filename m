@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] microsoft-edge: 134.0.3124.51 -> 134.0.3124.68
-Date: Sun, 23 Mar 2025 15:45:25 +0000
-Message-ID: <392423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: 134.0.3124.51 -> 134.0.3124.68
+Date: Sun, 23 Mar 2025 15:45:26 +0000
+Message-ID: <392423.patch.38c0d5b0e2f1@nixpkgs.nixlore.dev>
+In-Reply-To: <392423@nixpkgs.nixlore.dev>
+References: <392423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392423/commits/38c0d5b0e2f1419c1c155b2d34f3fafecb7502ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #390938.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 02e7c36deb91f7a7c4fe5d0e884bd743f9f0bcc3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/392423
-base-commit: 0ab4a35ea3f79f11018702be57548589170f93f6
+ pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index 47ce0e8e8e66..228c2fb0235d 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -174,11 +174,11 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "microsoft-edge";
+-  version = "134.0.3124.51";
++  version = "134.0.3124.68";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
+-    hash = "sha256-i7C6Q4uCBZnIyd2LA+Kws5/WxHZaoz/UxgN9AtZCtuo=";
++    hash = "sha256-zjN8ssVeR3yyw+e6tVzcrrYkLToo8Rmm4GjcG9iQMpk=";
+   };
+ 
+   # With strictDeps on, some shebangs were not being patched correctly

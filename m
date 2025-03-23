@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] SDL1: drop; update SDL_{image,mixer,net,ttf}
-Date: Sun, 23 Mar 2025 11:38:50 +0000
-Message-ID: <274836.c2746163308@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 18:03:18 +0000
+Message-ID: <274836.rc2009181453@nixpkgs.nixlore.dev>
 In-Reply-To: <274836@nixpkgs.nixlore.dev>
 References: <274836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274836#issuecomment-2746163308
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274836#discussion_r2009181453
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As `SDL_ttf` does not seem marked broken in the source (it is vulnerable to an issue irrelevant to some of the revdeps but maybe not all of them), it is probably `nixpkgs-review` collapsing all the «does not evaluate by default due to recorded problems» as «marked broken»
+> diff --git a/pkgs/by-name/po/powermanga/package.nix b/pkgs/by-name/po/powermanga/package.nix
+> @@ -21,6 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [
+>      autoconf
+>      automake
+> +    # needed as of https://github.com/libsdl-org/SDL-1.2/commit/fa041e14b5f69a820b0250ae7f450111af2fdbba
+> +    # which emits a PKG_CHECK_MODULES(SDL, ...) statement which sh cannot parse
+> +    pkg-config
+
+pkg-config is a relatively normal dependency to see. Commenting on it is fine, but probably wasn't necessary

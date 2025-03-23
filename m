@@ -1,19 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
-Date: Sun, 23 Mar 2025 16:45:05 +0000
-Message-ID: <392354.c2746306655@nixpkgs.nixlore.dev>
-In-Reply-To: <392354@nixpkgs.nixlore.dev>
-References: <392354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: 0.47.2 -> 0.48.0
+Date: Sun, 23 Mar 2025 16:45:41 +0000
+Message-ID: <392436.r2708642543@nixpkgs.nixlore.dev>
+In-Reply-To: <392436@nixpkgs.nixlore.dev>
+References: <392436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#issuecomment-2746306655
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392436#pullrequestreview-2708642543
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, merging this so quickly. Immediately after pushing non-consensual changes, to add insult to injury, just isn't okay.
+Approved.
 
-I'll leave it to others to decide whether this should be reverted for now to allow copumpkin to possibly respond. 
-
-I also think this warrants an apology, explaining what you'll learn from this mistake.
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

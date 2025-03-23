@@ -1,22 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vim*: organize
-Date: Sun, 23 Mar 2025 23:17:49 +0000
-Message-ID: <392471.c2746541773@nixpkgs.nixlore.dev>
-In-Reply-To: <392471@nixpkgs.nixlore.dev>
-References: <392471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hddfancontrol: 2.0.1->2.0.2
+Date: Sun, 23 Mar 2025 23:18:46 +0000
+Message-ID: <392550.c2746542205@nixpkgs.nixlore.dev>
+In-Reply-To: <392550@nixpkgs.nixlore.dev>
+References: <392550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#issuecomment-2746541773
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392550#issuecomment-2746542205
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I like the overall direction. What's needed to undraft this?
+## `nixpkgs-review` result
 
-I just wanted to double check on what we wanted to do with handling those overrides that might be unnecessary. Was going to either:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-1. Drop them completely and we try to fix nixvim asap
-2. Move them to the `luaPackagePlugins` file, until we know if they are safe to drop. 
+Command: `nixpkgs-review pr 392550`
 
-Got distracted with some home-manager stuff while I was working on this.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hddfancontrol

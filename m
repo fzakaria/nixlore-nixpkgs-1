@@ -1,50 +1,47 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miracle-wm: 0.4.1 -> 0.5.1
-Date: Sun, 23 Mar 2025 01:50:59 +0000
-Message-ID: <392251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miracle-wm: 0.4.1 -> 0.5.1
+Date: Sun, 23 Mar 2025 01:51:00 +0000
+Message-ID: <392251.patch.e1b123c3043d@nixpkgs.nixlore.dev>
+In-Reply-To: <392251@nixpkgs.nixlore.dev>
+References: <392251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392251/commits/e1b123c3043da984e1082233b6db005742599590
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/miracle-wm-org/miracle-wm/releases/tag/v0.5.0
-https://github.com/miracle-wm-org/miracle-wm/releases/tag/v0.5.1
-
-`-march=native` spams the log with messages about it getting ignored by our compiler, and `-flto` breaks linking with the default `stdenv`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/miracle-wm/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392251
-base-commit: eb43099948f2898210875b6a32c7cf530d1babec
+diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
+index 2a44b0bf8962..2ffbc30cc5f0 100644
+--- a/pkgs/by-name/mi/miracle-wm/package.nix
++++ b/pkgs/by-name/mi/miracle-wm/package.nix
+@@ -30,19 +30,21 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "miracle-wm";
+-  version = "0.4.1";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "miracle-wm-org";
+     repo = "miracle-wm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LPcVLpskpmHc8EzdNqMT6BnbY8Le/BVojpXPIqy6tGI=";
++    hash = "sha256-PCY6vAnDjyoIL66oREUGRypQFX90EKB1RlXTkQDyXMw=";
+   };
+ 
+   postPatch =
+     ''
+       substituteInPlace CMakeLists.txt \
+-        --replace-fail 'DESTINATION /usr/lib' 'DESTINATION ''${CMAKE_INSTALL_LIBDIR}'
++        --replace-fail 'DESTINATION /usr/lib' 'DESTINATION ''${CMAKE_INSTALL_LIBDIR}' \
++        --replace-fail '-march=native' '# -march=native' \
++        --replace-fail '-flto' '# -flto'
+     ''
+     + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
+       substituteInPlace CMakeLists.txt \

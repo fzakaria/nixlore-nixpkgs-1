@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "soopyc" <soopyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiken: 1.1.13 -> 1.1.14
-Date: Sun, 23 Mar 2025 02:43:55 +0000
-Message-ID: <392039.c2745980934@nixpkgs.nixlore.dev>
-In-Reply-To: <392039@nixpkgs.nixlore.dev>
-References: <392039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: init module
+Date: Sun, 23 Mar 2025 03:11:21 +0000
+Message-ID: <392018.c2745993249@nixpkgs.nixlore.dev>
+In-Reply-To: <392018@nixpkgs.nixlore.dev>
+References: <392018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392039#issuecomment-2745980934
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392018#issuecomment-2745993249
+X-GitHub-Login: soopyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+rebased to master so we can actually run tests
+@ofborg test anubis

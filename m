@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.yamllint: 1.35.1 -> 1.37.0
-Date: Sun, 23 Mar 2025 20:23:54 +0000
-Message-ID: <392503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.yamllint: 1.35.1 -> 1.37.0
+Date: Sun, 23 Mar 2025 20:23:55 +0000
+Message-ID: <392503.patch.87884c7df701@nixpkgs.nixlore.dev>
+In-Reply-To: <392503@nixpkgs.nixlore.dev>
+References: <392503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392503/commits/87884c7df7010b4e5170960e205f32578c132c78
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,62 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/adrienverge/yamllint/compare/refs/tags/v1.35.1...v1.37.0
 
 Changelog: https://github.com/adrienverge/yamllint/blob/v1.37.0/CHANGELOG.rst
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/yamllint/default.nix        | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392503
-base-commit: 299479801b909bb207f258d82c6e03d8498c53c2
+diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
+index f1d80867a9b2..203ad3fe7228 100644
+--- a/pkgs/development/python-modules/yamllint/default.nix
++++ b/pkgs/development/python-modules/yamllint/default.nix
+@@ -12,21 +12,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "yamllint";
+-  version = "1.35.1";
++  version = "1.37.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "adrienverge";
+     repo = "yamllint";
+     tag = "v${version}";
+-    hash = "sha256-+7Q2cPl4XElI2IfLAkteifFVTrGkj2IjZk7nPuc6eYM=";
++    hash = "sha256-874VqcJyHMVIvrR3qzL2H7/Hz7qRb7GDWI56SAdCz00=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     pyyaml
+     pathspec
+   ];
+@@ -37,6 +37,8 @@ buildPythonPackage rec {
+     [
+       # test failure reported upstream: https://github.com/adrienverge/yamllint/issues/373
+       "test_find_files_recursively"
++      # Issue wih fixture
++      "test_codec_built_in_equivalent"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # locale tests are broken on BSDs; see https://github.com/adrienverge/yamllint/issues/307
+@@ -49,12 +51,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Linter for YAML files";
+-    mainProgram = "yamllint";
+     homepage = "https://github.com/adrienverge/yamllint";
+     changelog = "https://github.com/adrienverge/yamllint/blob/v${version}/CHANGELOG.rst";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [
+-      mikefaille
+-    ];
++    maintainers = with maintainers; [ mikefaille ];
++    mainProgram = "yamllint";
+   };
+ }

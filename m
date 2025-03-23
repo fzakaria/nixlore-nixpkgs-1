@@ -1,15 +1,49 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.homeassistant-stubs: 2025.3.3 -> 2025.3.4
-Date: Sun, 23 Mar 2025 18:24:09 +0000
-Message-ID: <392012.merged.1742754249@nixpkgs.nixlore.dev>
-In-Reply-To: <392012@nixpkgs.nixlore.dev>
-References: <392012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appium-inspector: 2024.12.1 -> 2025.3.1
+Date: Sun, 23 Mar 2025 18:32:50 +0000
+Message-ID: <391819.c2746356677@nixpkgs.nixlore.dev>
+In-Reply-To: <391819@nixpkgs.nixlore.dev>
+References: <391819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392012
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391819#issuecomment-2746356677
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6489034b9ff29147dc436ccca5f904902b91fa98.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 391819`
+
+Logs: https://github.com/donovanglover/nixpkgs-review-gha/actions/runs/14021491265
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- appium-inspector
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- appium-inspector
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- appium-inspector
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- appium-inspector

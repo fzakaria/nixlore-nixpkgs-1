@@ -1,30 +1,33 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stdenv: add darwin team to darwin bootstrap-tools maintainers
-Date: Sun, 23 Mar 2025 19:09:13 +0000
-Message-ID: <392486.patch.9cc8fa0ca7a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] make-disk-image: Add note about re-factoring plans in #324817
+Date: Sun, 23 Mar 2025 19:09:14 +0000
+Message-ID: <392486.patch.c60ace300bac@nixpkgs.nixlore.dev>
 In-Reply-To: <392486@nixpkgs.nixlore.dev>
 References: <392486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392486/commits/9cc8fa0ca7a957a16ea84080e7e94db040cc3b0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392486/commits/c60ace300bac9bf155851adefa83e139abfc0693
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This replaces an older note by @copumpkin about the (stale) issue
+maintainer-list.
 ---
- pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix | 2 +-
+ nixos/lib/make-disk-image.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix b/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix
-index 75c2af510d54..c8bc46e56c62 100644
---- a/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix
-@@ -292,6 +292,6 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index 25d801a0ea1c..c814bc05f329 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -1,7 +1,7 @@
+ /*
+   Technical details
  
-   meta = {
--    maintainers = [ ];
-+    maintainers = lib.teams.darwin.members;
-   };
- })
+-  `make-disk-image` has a bit of magic to minimize the amount of work to do in a virtual machine.
++  `make-disk-image` has a bit of magic to minimize the amount of work to do in a virtual machine. It also might arguably have too much, or at least too specific magic, so please consider to work towards the effort of unifying our image builders, as outlined in https://github.com/NixOS/nixpkgs/issues/324817 before adding more.
+ 
+   It relies on the [LKL (Linux Kernel Library) project](https://github.com/lkl/linux) which provides Linux kernel as userspace library.
+ 

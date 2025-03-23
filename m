@@ -1,44 +1,39 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.nlopt: init
-Date: Sun, 23 Mar 2025 22:46:12 +0000
-Message-ID: <392544.patch.9d2808a3187d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nlopt: add passthru.updateScript
+Date: Sun, 23 Mar 2025 22:46:13 +0000
+Message-ID: <392544.patch.1d15d511ae79@nixpkgs.nixlore.dev>
 In-Reply-To: <392544@nixpkgs.nixlore.dev>
 References: <392544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392544/commits/9d2808a3187d503bce78d748ccab1ec3e6f1443a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392544/commits/1d15d511ae795718efdeb4c8ee8d2080c0b55d9a
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nlopt/default.nix | 5 +++++
- pkgs/top-level/python-packages.nix                | 2 ++
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/development/python-modules/nlopt/default.nix
+ pkgs/development/libraries/nlopt/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nlopt/default.nix b/pkgs/development/python-modules/nlopt/default.nix
-new file mode 100644
-index 000000000000..55bfc2d2884c
---- /dev/null
-+++ b/pkgs/development/python-modules/nlopt/default.nix
-@@ -0,0 +1,5 @@
-+{
-+  toPythonModule,
-+  pkgs,
-+}:
-+toPythonModule (pkgs.nlopt.override { withPython = true; })
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9abac7174fad..cce6ef086220 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10547,6 +10547,8 @@ self: super: with self; {
+diff --git a/pkgs/development/libraries/nlopt/default.nix b/pkgs/development/libraries/nlopt/default.nix
+index db7071ba429e..ec5effa6dae3 100644
+--- a/pkgs/development/libraries/nlopt/default.nix
++++ b/pkgs/development/libraries/nlopt/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
++  nix-update-script,
+   # Optionally build Python bindings
+   withPython ? false,
+   python3,
+@@ -65,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
+       'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/' 'INTERFACE_INCLUDE_DIRECTORIES "'
+   '';
  
-   nkdfu = callPackage ../development/python-modules/nkdfu { };
- 
-+  nlopt = callPackage ../development/python-modules/nlopt { };
++  passthru.updateScript = nix-update-script { };
 +
-   nlpcloud = callPackage ../development/python-modules/nlpcloud { };
- 
-   nlpo3 = callPackage ../development/python-modules/nlpo3 { };
+   meta = {
+     homepage = "https://nlopt.readthedocs.io/en/latest/";
+     changelog = "https://github.com/stevengj/nlopt/releases/tag/v${finalAttrs.version}";

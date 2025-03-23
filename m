@@ -1,31 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wastebin: 2.7.1 -> 3.0.0
-Date: Sun, 23 Mar 2025 13:40:06 +0000
-Message-ID: <392357.c2746218932@nixpkgs.nixlore.dev>
-In-Reply-To: <392357@nixpkgs.nixlore.dev>
-References: <392357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: fix session termination bug
+Date: Sun, 23 Mar 2025 13:40:37 +0000
+Message-ID: <392258.r2708587446@nixpkgs.nixlore.dev>
+In-Reply-To: <392258@nixpkgs.nixlore.dev>
+References: <392258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392357#issuecomment-2746218932
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392258#pullrequestreview-2708587446
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392357`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- wastebin
+Reviewed-by: nicomem <nicomem@users.noreply.github.com>

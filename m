@@ -1,46 +1,31 @@
-From: "Matic Rupnik" <m@r.si>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] order
-Date: Sun, 23 Mar 2025 17:59:49 +0000
-Message-ID: <392467.patch.040494cb9756@nixpkgs.nixlore.dev>
-In-Reply-To: <392467@nixpkgs.nixlore.dev>
-References: <392467@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] hunspell: add getchoo as maintainer
+Date: Sun, 23 Mar 2025 17:59:50 +0000
+Message-ID: <392466.patch.c351a7bc9044@nixpkgs.nixlore.dev>
+In-Reply-To: <392466@nixpkgs.nixlore.dev>
+References: <392466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392467/commits/040494cb97563c252ea012859e1c09df58e01a56
-X-GitHub-Login: mrupnikm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/c351a7bc9044d3f38d88bb72060840af8d428526
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 8c9bab362ad43e6f2006ec90e25d63ba72c27c9f)
 ---
- maintainers/maintainer-list.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/hunspell/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dc522652c6a3..ff31a32f0893 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13837,6 +13837,11 @@
-     github = "MrTarantoga";
-     githubId = 53876219;
+diff --git a/pkgs/development/libraries/hunspell/default.nix b/pkgs/development/libraries/hunspell/default.nix
+index f1cf30525653..c85963a420dc 100644
+--- a/pkgs/development/libraries/hunspell/default.nix
++++ b/pkgs/development/libraries/hunspell/default.nix
+@@ -75,6 +75,6 @@ stdenv.mkDerivation rec {
+       lgpl21
+       mpl11
+     ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ getchoo ];
    };
-+  mrupnikm = {
-+    github = "mrupnikm";
-+    githubId = 93078189;
-+    name = "Matic Rupnik";
-+  };
-   mrtnvgr = {
-     name = "Egor Martynov";
-     github = "mrtnvgr";
-@@ -13849,11 +13854,6 @@
-     githubId = 839693;
-     name = "Ingolf Wanger";
-   };
--  mrupnikm = {
--    github = "mrupnikm";
--    githubId = 93078189;
--    name = "Matic Rupnik";
--  };
-   msanft = {
-     email = "moritz.sanft@outlook.de";
-     matrix = "@msanft:matrix.org";
+ }

@@ -1,58 +1,46 @@
-From: "seth" <getchoo@tuta.io>
+From: "Matic Rupnik" <m@r.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] hunspell: format with nixfmt
+Subject: [PATCH 3/6] order
 Date: Sun, 23 Mar 2025 17:59:49 +0000
-Message-ID: <392466.patch.c8de2098dc48@nixpkgs.nixlore.dev>
-In-Reply-To: <392466@nixpkgs.nixlore.dev>
-References: <392466@nixpkgs.nixlore.dev>
+Message-ID: <392467.patch.040494cb9756@nixpkgs.nixlore.dev>
+In-Reply-To: <392467@nixpkgs.nixlore.dev>
+References: <392467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/c8de2098dc48751173294f75de41dbbcf78e170e
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392467/commits/040494cb97563c252ea012859e1c09df58e01a56
+X-GitHub-Login: mrupnikm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 954c3f9ad172aa675bbfef41df5d1c1df8e9dcd1)
 ---
- pkgs/development/libraries/hunspell/default.nix |  4 +---
- pkgs/development/libraries/hunspell/wrapper.nix | 10 ++++++++--
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ maintainers/maintainer-list.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/hunspell/default.nix b/pkgs/development/libraries/hunspell/default.nix
-index 0644c6b6e984..f1cf30525653 100644
---- a/pkgs/development/libraries/hunspell/default.nix
-+++ b/pkgs/development/libraries/hunspell/default.nix
-@@ -31,9 +31,7 @@ stdenv.mkDerivation rec {
-   ];
-   nativeBuildInputs = [ autoreconfHook ];
- 
--  patches = [
--    ./0001-Make-hunspell-look-in-XDG_DATA_DIRS-for-dictionaries.patch
--  ];
-+  patches = [ ./0001-Make-hunspell-look-in-XDG_DATA_DIRS-for-dictionaries.patch ];
- 
-   postPatch = ''
-     patchShebangs tests
-diff --git a/pkgs/development/libraries/hunspell/wrapper.nix b/pkgs/development/libraries/hunspell/wrapper.nix
-index 01987ab71858..47a5e88a03aa 100644
---- a/pkgs/development/libraries/hunspell/wrapper.nix
-+++ b/pkgs/development/libraries/hunspell/wrapper.nix
-@@ -1,4 +1,10 @@
--{ stdenv, lib, hunspell, makeWrapper, dicts ? [] }:
-+{
-+  stdenv,
-+  lib,
-+  hunspell,
-+  makeWrapper,
-+  dicts ? [ ],
-+}:
- let
-   searchPath = lib.makeSearchPath "share/hunspell" dicts;
- in
-@@ -8,5 +14,5 @@ stdenv.mkDerivation {
-   buildCommand = ''
-     makeWrapper ${hunspell.bin}/bin/hunspell $out/bin/hunspell --prefix DICPATH : ${lib.escapeShellArg searchPath}
-   '';
--  meta = removeAttrs hunspell.meta ["outputsToInstall"];
-+  meta = removeAttrs hunspell.meta [ "outputsToInstall" ];
- }
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dc522652c6a3..ff31a32f0893 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13837,6 +13837,11 @@
+     github = "MrTarantoga";
+     githubId = 53876219;
+   };
++  mrupnikm = {
++    github = "mrupnikm";
++    githubId = 93078189;
++    name = "Matic Rupnik";
++  };
+   mrtnvgr = {
+     name = "Egor Martynov";
+     github = "mrtnvgr";
+@@ -13849,11 +13854,6 @@
+     githubId = 839693;
+     name = "Ingolf Wanger";
+   };
+-  mrupnikm = {
+-    github = "mrupnikm";
+-    githubId = 93078189;
+-    name = "Matic Rupnik";
+-  };
+   msanft = {
+     email = "moritz.sanft@outlook.de";
+     matrix = "@msanft:matrix.org";

@@ -1,38 +1,42 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] phpPackages.phing: 3.0.0 -> 3.0.1
-Date: Sun, 23 Mar 2025 16:57:45 +0000
-Message-ID: <392446.patch.dcf92d186cb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] phpPackages.phpstan: 2.1.1 -> 2.1.8
+Date: Sun, 23 Mar 2025 16:57:46 +0000
+Message-ID: <392446.patch.86b1b6ebab8b@nixpkgs.nixlore.dev>
 In-Reply-To: <392446@nixpkgs.nixlore.dev>
 References: <392446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392446/commits/dcf92d186cb9131d689d377bafa45912c994499c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392446/commits/86b1b6ebab8b9e2baceee4a2e51c416a139835e2
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/phing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/phpstan/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/php-packages/phing/default.nix b/pkgs/development/php-packages/phing/default.nix
-index c1ded9e981be..0c921c3fdcd8 100644
---- a/pkgs/development/php-packages/phing/default.nix
-+++ b/pkgs/development/php-packages/phing/default.nix
-@@ -8,13 +8,13 @@
- (php.withExtensions ({ enabled, all }: enabled ++ (with all; [ xsl ]))).buildComposerProject2
-   (finalAttrs: {
-     pname = "phing";
--    version = "3.0.0";
-+    version = "3.0.1";
+diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
+index 349535b88b7b..edec3e46290b 100644
+--- a/pkgs/development/php-packages/phpstan/default.nix
++++ b/pkgs/development/php-packages/phpstan/default.nix
+@@ -6,16 +6,16 @@
  
-     # Upstream no longer provides the composer.lock in their release artifact
-     src = fetchgit {
-       url = "https://github.com/phingofficial/phing";
-       tag = finalAttrs.version;
--      hash = "sha256-PEJuEsVl6H4tdqOUvkuazVmyvsRvhBD5AA7EWkMHmFk=";
-+      hash = "sha256-eVDHwG8UPvQPrhD3KuO4ZONsnGGbclVs4kNVG+Ac1/E=";
-     };
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "phpstan";
+-  version = "2.1.1";
++  version = "2.1.8";
  
-     vendorHash = "sha256-os5ljzAAxpFfpfAlYNboIj0VX8/otI14JbjV8FSo0yg=";
+   src = fetchFromGitHub {
+     owner = "phpstan";
+     repo = "phpstan-src";
+     tag = finalAttrs.version;
+-    hash = "sha256-pc65TtMFsei338t73kjKO8agPhyvYfJrtKleQG7ZLlY=";
++    hash = "sha256-skJx4kFbVtHaCOhOWM2dds1ext7wuy6YvMaYAI9IxJM=";
+   };
+ 
+-  vendorHash = "sha256-HclF1hXWKwfq+r897FV8XMG1I31RyppyDz5LdFj2Sbg=";
++  vendorHash = "sha256-51CB2i4oD4BtXRqzB8U+H/9CwWTKFP2mM2hcUlqRuPw=";
+   composerStrictValidation = false;
+ 
+   meta = {

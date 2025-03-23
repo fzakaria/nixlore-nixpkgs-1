@@ -1,51 +1,82 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nux: drop
-Date: Sun, 23 Mar 2025 01:06:41 +0000
-Message-ID: <392242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nux: drop
+Date: Sun, 23 Mar 2025 01:06:42 +0000
+Message-ID: <392242.patch.ae27c4b27997@nixpkgs.nixlore.dev>
+In-Reply-To: <392242@nixpkgs.nixlore.dev>
+References: <392242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392242/commits/ae27c4b279978bea01e9012eff9102ab83e81c70
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nux is abandoned, the [last commit was 4 years ago](https://github.com/NuxPackage/nux/commits/main/). The README also says not to use it prod:
-
-> Please do not this in production. It may destroy your system. This is BETA
-> software. Feel free to test at your own risk. Contributions are welcome. Nux
-> only works on NixOS for now!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nu/nux/package.nix | 44 ---------------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ 2 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/nu/nux/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392242
-base-commit: bbd4c4b268f1c805b3b2653314ecd5582bfa9cf2
+diff --git a/pkgs/by-name/nu/nux/package.nix b/pkgs/by-name/nu/nux/package.nix
+deleted file mode 100644
+index b682cde9c6c2..000000000000
+--- a/pkgs/by-name/nu/nux/package.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  asciidoctor,
+-  installShellFiles,
+-}:
+-
+-let
+-  pname = "nux";
+-  version = "0.1.4";
+-in
+-rustPlatform.buildRustPackage {
+-  inherit pname version;
+-
+-  src = fetchFromGitHub {
+-    owner = "NuxPackage";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-k3HRaWN8/MTZRGWBxI8RRK0tcSYBbSLs3vHkUdLGTc8";
+-  };
+-
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-iemfLIiT2BOsf0Q4X8fmEHmgHMd0WQk1t2rmRUuF5pY=";
+-
+-  nativeBuildInputs = [
+-    asciidoctor
+-    installShellFiles
+-  ];
+-
+-  postInstall = ''
+-    installManPage $releaseDir/build/nux-*/out/nux.1
+-    installShellCompletion $releaseDir/build/nux-*/out/nux.{bash,fish}
+-    installShellCompletion $releaseDir/build/nux-*/out/_nux
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/NuxPackage/nux";
+-    description = "Wrapper over the nix cli";
+-    license = with lib.licenses; [ gpl3Plus ];
+-    maintainers = [ ];
+-    mainProgram = "nux";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d4b0ff8e5800..c2efcd2a737c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1118,6 +1118,7 @@ mapAliases {
+   noto-fonts-extra = noto-fonts; # Added 2023-04-08
+   NSPlist = nsplist; # Added 2024-01-05
+   nushellFull = lib.warnOnInstantiate "`nushellFull` has has been replaced by `nushell` as it's features no longer exist" nushell; # Added 2024-05-30
++  nux = throw "nux has been removed because it has been abandoned for 4 years"; # Added 2025-03-22
+   nvidia-podman = throw "podman should use the Container Device Interface (CDI) instead. See https://web.archive.org/web/20240729183805/https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-podman"; # Added 2024-08-02
+   nvidia-thrust = throw "nvidia-thrust has been removed because the project was deprecated; use cudaPackages.cuda_cccl";
+   nvtop = lib.warnOnInstantiate "nvtop has been renamed to nvtopPackages.full" nvtopPackages.full; # Added 2024-02-25

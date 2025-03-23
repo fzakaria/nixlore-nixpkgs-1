@@ -1,27 +1,27 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asdbctl: init at 1.0.0
-Date: Sun, 23 Mar 2025 15:38:46 +0000
-Message-ID: <392023.rc2009147897@nixpkgs.nixlore.dev>
-In-Reply-To: <392023.rc2008990695@nixpkgs.nixlore.dev>
-References: <392023@nixpkgs.nixlore.dev> <392023.rc2008990695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnix: 1.10.2 -> 1.11.0
+Date: Sun, 23 Mar 2025 15:45:51 +0000
+Message-ID: <391784.rc2009149589@nixpkgs.nixlore.dev>
+In-Reply-To: <391784.rc2009004644@nixpkgs.nixlore.dev>
+References: <391784@nixpkgs.nixlore.dev> <391784.rc2009004644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392023#discussion_r2009147897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391784#discussion_r2009149589
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asdbctl/package.nix b/pkgs/by-name/as/asdbctl/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/vu/vulnix/package.nix b/pkgs/by-name/vu/vulnix/package.nix
+> @@ -8,20 +8,15 @@
 > [...]
-> +  ];
-> +
-> +  postInstall = ''
-> +    install -Dm644 \
-> +      rules.d/20-asd-backlight.rules \
-> +      $out/lib/udev/rules.d/20-asd-backlight.rules
-> +  '';
-> +
+> +  version = "1.11.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "nix-community";
+>      repo = "vulnix";
+> -    rev = "9abfc80da0b4135e982332e448a3969f3b28785b";
+> -    hash = "sha256-gSgAGN7LlciW4uY3VS49CbZ9WuRUcduJ5V7JesA8OVo=";
+> +    rev = "e1b563d70baf813dd73c570b22f83f284982a16b";
 
-the version check will use `--help` by default which this program does have
+using the tag is preferred if one exists

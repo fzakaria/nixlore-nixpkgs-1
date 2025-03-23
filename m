@@ -1,19 +1,27 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msieve: unbreak on GCC 14
-Date: Sun, 23 Mar 2025 21:19:51 +0000
-Message-ID: <392185.r2708808577@nixpkgs.nixlore.dev>
-In-Reply-To: <392185@nixpkgs.nixlore.dev>
-References: <392185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.unity-test-parser: init at 0.1.1
+Date: Sun, 23 Mar 2025 21:20:02 +0000
+Message-ID: <392487.rc2009259775@nixpkgs.nixlore.dev>
+In-Reply-To: <392487.patch.6d9dabcebb11@nixpkgs.nixlore.dev>
+References: <392487@nixpkgs.nixlore.dev> <392487.patch.6d9dabcebb11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392185#pullrequestreview-2708808577
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392487#discussion_r2009259775
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/unity-test-parser/default.nix b/pkgs/development/python-modules/unity-test-parser/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    approvaltests
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pytestFlagsArray = [
+> +    "--deselect=tests/test_junit.py::TestJUnitOutput::test_junit_from_unity_fixture"
+> +    "--deselect=tests/test_junit.py::TestJUnitOutput::test_junit_from_unity_normal"
 
-I didn't test it, but the patch looks reasonable.  `gzFile` is an alias for `void *`.
-
-Reviewed-by: roconnor <roconnor@users.noreply.github.com>
+use `disabledTests` and add a comment with the reason for disabling them

@@ -1,39 +1,59 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2025-03-22 -> 2025-03-23
-Date: Sun, 23 Mar 2025 10:45:59 +0000
-Message-ID: <392335.patch.a5822648657f@nixpkgs.nixlore.dev>
-In-Reply-To: <392335@nixpkgs.nixlore.dev>
-References: <392335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python3Packages.bump-my-version: init at 1.0.2
+Date: Sun, 23 Mar 2025 10:48:30 +0000
+Message-ID: <392304.c2746142141@nixpkgs.nixlore.dev>
+In-Reply-To: <392304@nixpkgs.nixlore.dev>
+References: <392304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392335/commits/a5822648657fc0896f419e8b1c0deeeade7b44cf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392304#issuecomment-2746142141
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2025-03-22...2025-03-23
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index 71abdde081f4..20c3cd6617b6 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2025-03-22";
-+  version = "2025-03-23";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Ce7mKyJbf0T620wQCX2IVmgdqT7QXq/y2t1HwpSAhF4=";
-+    hash = "sha256-ga1dRfOPZr6bQmI9nEfrN6bfCBQ9+fMIF4bnMTMM2J4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392304`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- bump-my-version (python312Packages.bump-my-version)
+- bump-my-version.dist (python312Packages.bump-my-version.dist)
+- python311Packages.bump-my-version
+- python311Packages.bump-my-version.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- bump-my-version (python312Packages.bump-my-version)
+- bump-my-version.dist (python312Packages.bump-my-version.dist)
+- python311Packages.bump-my-version
+- python311Packages.bump-my-version.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- bump-my-version (python312Packages.bump-my-version)
+- bump-my-version.dist (python312Packages.bump-my-version.dist)
+- python311Packages.bump-my-version
+- python311Packages.bump-my-version.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- bump-my-version (python312Packages.bump-my-version)
+- bump-my-version.dist (python312Packages.bump-my-version.dist)
+- python311Packages.bump-my-version
+- python311Packages.bump-my-version.dist

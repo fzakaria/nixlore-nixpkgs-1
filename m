@@ -1,230 +1,240 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] vimPlugins.markdown-preview-nvim: move supporting files to patches
-Date: Sun, 23 Mar 2025 18:24:40 +0000
-Message-ID: <392471.patch.944f6a9e57ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] vimPlugins: automate non-generated plugin calls
+Date: Sun, 23 Mar 2025 18:24:41 +0000
+Message-ID: <392471.patch.eec836cd7d1e@nixpkgs.nixlore.dev>
 In-Reply-To: <392471@nixpkgs.nixlore.dev>
 References: <392471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471/commits/944f6a9e57ac3258a22928b619ba06bc2da6ef68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471/commits/eec836cd7d1e6c44de63f569ecc5efd5591d491c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Move the non-generated plugins to using a function call that iterates
+over the folders in the non-generated directory so we don't need them in
+overrides.nix
 ---
- .../fix-node-paths.patch                      | 31 ------------
- .../markdown-preview-nvim/package.json        | 48 -------------------
- .../editors/vim/plugins/overrides.nix         |  4 +-
- .../fix-node-paths.patch                      | 31 ++++++++++++
- .../markdown-preview-nvim/package.json        | 48 +++++++++++++++++++
- 5 files changed, 81 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/applications/editors/vim/plugins/markdown-preview-nvim/fix-node-paths.patch
- delete mode 100644 pkgs/applications/editors/vim/plugins/markdown-preview-nvim/package.json
- create mode 100644 pkgs/applications/editors/vim/plugins/patches/markdown-preview-nvim/fix-node-paths.patch
- create mode 100644 pkgs/applications/editors/vim/plugins/patches/markdown-preview-nvim/package.json
+ .../editors/vim/plugins/default.nix           |  7 ++++
+ .../editors/vim/plugins/overrides.nix         | 42 -------------------
+ 2 files changed, 7 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/fix-node-paths.patch b/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/fix-node-paths.patch
-deleted file mode 100644
-index ec2408d6f4a8..000000000000
---- a/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/fix-node-paths.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--diff --git a/autoload/health/mkdp.vim b/autoload/health/mkdp.vim
--index 323b57b..8053ea8 100644
----- a/autoload/health/mkdp.vim
--+++ b/autoload/health/mkdp.vim
--@@ -8,8 +8,8 @@ function! health#mkdp#check() abort
--     lua vim.health.info('Pre build: ' .. vim.api.nvim_eval('l:mkdp_server_script'))
--     lua vim.health.info('Pre build version: ' .. vim.fn['mkdp#util#pre_build_version']())
--     lua vim.health.ok('Using pre build')
---  elseif executable('node')
---    lua vim.health.info('Node version: ' .. string.gsub(vim.fn.system('node --version'), '^%s*(.-)%s*$', '%1'))
--+  else
--+    lua vim.health.info('Node version: ' .. string.gsub(vim.fn.system('@node@ --version'), '^%s*(.-)%s*$', '%1'))
--     let l:mkdp_server_script = s:mkdp_root_dir .. '/app/server.js'
--     lua vim.health.info('Script: ' .. vim.api.nvim_eval('l:mkdp_server_script'))
--     lua vim.health.info('Script exists: ' .. vim.fn.filereadable(vim.api.nvim_eval('l:mkdp_server_script')))
--diff --git a/autoload/mkdp/rpc.vim b/autoload/mkdp/rpc.vim
--index b257571..57f04e7 100644
----- a/autoload/mkdp/rpc.vim
--+++ b/autoload/mkdp/rpc.vim
--@@ -41,9 +41,9 @@ function! mkdp#rpc#start_server() abort
--   let l:mkdp_server_script = s:mkdp_root_dir . '/app/bin/markdown-preview-' . mkdp#util#get_platform()
--   if executable(l:mkdp_server_script)
--     let l:cmd = [l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
---  elseif executable('node')
--+  else
--     let l:mkdp_server_script = s:mkdp_root_dir . '/app/index.js'
---    let l:cmd = ['node', l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
--+    let l:cmd = ['@node@', l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
--   endif
--   if exists('l:cmd')
--     if s:is_vim
-diff --git a/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/package.json b/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/package.json
-deleted file mode 100644
-index 4dba5c951f6f..000000000000
---- a/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/package.json
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{
--  "name": "markdown-preview",
--  "version": "0.0.10",
--  "description": "markdown preview plugin for (neo)vim",
--  "bin": "./app/server.js",
--  "repository": "https://github.com/iamcco/markdown-preview.nvim.git",
--  "author": "年糕小豆汤 <ooiss@qq.com>",
--  "license": "MIT",
--  "private": true,
--  "scripts": {
--    "watch": "tsc -w -p ./",
--    "build-app": "cd app && rm -rf ./.next && next build && next export",
--    "build-lib": "tsc -p ./",
--    "build": "tsc -p ./ && cd app && rm -rf ./.next && next build && next export && yarn && pkg --targets node16-linux-x64,node16-macos-x64,node16-win-x64 --out-path ./bin . && rm -rf ./node_modules ./.next"
--  },
--  "dependencies": {
--    "@chemzqm/neovim": "^5.7.9",
--    "chart.js": "^2.7.3",
--    "highlight.js": "^10.4.1",
--    "log4js": "^6.4.0",
--    "markdown-it": "^12.3.2",
--    "markdown-it-anchor": "^5.2.4",
--    "markdown-it-deflist": "^2.0.3",
--    "markdown-it-emoji": "^1.4.0",
--    "markdown-it-footnote": "^3.0.1",
--    "markdown-it-task-lists": "^2.1.1",
--    "markdown-it-toc-done-right": "^4.0.1",
--    "md-it-meta": "^0.0.2",
--    "msgpack-lite": "^0.1.26",
--    "next": "^7.0.2",
--    "next-routes": "^1.4.2",
--    "plantuml-encoder": "^1.4.0",
--    "react": "^16.5.2",
--    "react-dom": "^16.5.2",
--    "socket.io": "^2.1.1",
--    "socket.io-client": "^2.1.1"
--  },
--  "devDependencies": {
--    "@types/node": "16",
--    "pkg": "^5.6.0",
--    "prettier": "^2.6.2",
--    "tslint": "^6.1.3",
--    "tslint-config-prettier": "^1.18.0",
--    "tslint-plugin-prettier": "^2.3.0",
--    "typescript": "^4.6.4",
--    "yuuko-tsconfig": "^1.0.0"
--  }
--}
+diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
+index b699c66b47c8..d04632599e22 100644
+--- a/pkgs/applications/editors/vim/plugins/default.nix
++++ b/pkgs/applications/editors/vim/plugins/default.nix
+@@ -27,6 +27,12 @@ let
+     inherit buildVimPlugin;
+   };
+ 
++  nonGeneratedPlugins =
++    self: super:
++    lib.mapAttrs (name: _: callPackage (./non-generated + "/${name}") { }) (
++      lib.filterAttrs (name: type: type == "directory") (builtins.readDir ./non-generated)
++    );
++
+   plugins = callPackage ./generated.nix {
+     inherit buildVimPlugin;
+     inherit (neovimUtils) buildNeovimPlugin;
+@@ -49,6 +55,7 @@ lib.pipe initialPackages [
+   (extends plugins)
+   (extends luaPackagePlugins)
+   (extends nodePackagePlugins)
++  (extends nonGeneratedPlugins)
+   (extends overrides)
+   (extends aliases)
+   lib.makeExtensible
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 4254136fef87..2f1eeab649f0 100644
+index 2f1eeab649f0..752e56823a81 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1757,7 +1757,7 @@ in
-       # We only need its dependencies `node-modules`.
-       nodeDep = mkYarnModules rec {
-         inherit (super.markdown-preview-nvim) pname version;
--        packageJSON = ./markdown-preview-nvim/package.json;
-+        packageJSON = ./patches/markdown-preview-nvim/package.json;
-         yarnLock = "${super.markdown-preview-nvim.src}/yarn.lock";
-         offlineCache = fetchYarnDeps {
-           inherit yarnLock;
-@@ -1767,7 +1767,7 @@ in
-     in
-     super.markdown-preview-nvim.overrideAttrs {
-       patches = [
--        (replaceVars ./markdown-preview-nvim/fix-node-paths.patch {
-+        (replaceVars ./patches/markdown-preview-nvim/fix-node-paths.patch {
-           node = "${nodejs}/bin/node";
-         })
-       ];
-diff --git a/pkgs/applications/editors/vim/plugins/patches/markdown-preview-nvim/fix-node-paths.patch b/pkgs/applications/editors/vim/plugins/patches/markdown-preview-nvim/fix-node-paths.patch
-new file mode 100644
-index 000000000000..ec2408d6f4a8
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/patches/markdown-preview-nvim/fix-node-paths.patch
-@@ -0,0 +1,31 @@
-+diff --git a/autoload/health/mkdp.vim b/autoload/health/mkdp.vim
-+index 323b57b..8053ea8 100644
-+--- a/autoload/health/mkdp.vim
-++++ b/autoload/health/mkdp.vim
-+@@ -8,8 +8,8 @@ function! health#mkdp#check() abort
-+     lua vim.health.info('Pre build: ' .. vim.api.nvim_eval('l:mkdp_server_script'))
-+     lua vim.health.info('Pre build version: ' .. vim.fn['mkdp#util#pre_build_version']())
-+     lua vim.health.ok('Using pre build')
-+-  elseif executable('node')
-+-    lua vim.health.info('Node version: ' .. string.gsub(vim.fn.system('node --version'), '^%s*(.-)%s*$', '%1'))
-++  else
-++    lua vim.health.info('Node version: ' .. string.gsub(vim.fn.system('@node@ --version'), '^%s*(.-)%s*$', '%1'))
-+     let l:mkdp_server_script = s:mkdp_root_dir .. '/app/server.js'
-+     lua vim.health.info('Script: ' .. vim.api.nvim_eval('l:mkdp_server_script'))
-+     lua vim.health.info('Script exists: ' .. vim.fn.filereadable(vim.api.nvim_eval('l:mkdp_server_script')))
-+diff --git a/autoload/mkdp/rpc.vim b/autoload/mkdp/rpc.vim
-+index b257571..57f04e7 100644
-+--- a/autoload/mkdp/rpc.vim
-++++ b/autoload/mkdp/rpc.vim
-+@@ -41,9 +41,9 @@ function! mkdp#rpc#start_server() abort
-+   let l:mkdp_server_script = s:mkdp_root_dir . '/app/bin/markdown-preview-' . mkdp#util#get_platform()
-+   if executable(l:mkdp_server_script)
-+     let l:cmd = [l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
-+-  elseif executable('node')
-++  else
-+     let l:mkdp_server_script = s:mkdp_root_dir . '/app/index.js'
-+-    let l:cmd = ['node', l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
-++    let l:cmd = ['@node@', l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
-+   endif
-+   if exists('l:cmd')
-+     if s:is_vim
-diff --git a/pkgs/applications/editors/vim/plugins/patches/markdown-preview-nvim/package.json b/pkgs/applications/editors/vim/plugins/patches/markdown-preview-nvim/package.json
-new file mode 100644
-index 000000000000..4dba5c951f6f
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/patches/markdown-preview-nvim/package.json
-@@ -0,0 +1,48 @@
-+{
-+  "name": "markdown-preview",
-+  "version": "0.0.10",
-+  "description": "markdown preview plugin for (neo)vim",
-+  "bin": "./app/server.js",
-+  "repository": "https://github.com/iamcco/markdown-preview.nvim.git",
-+  "author": "年糕小豆汤 <ooiss@qq.com>",
-+  "license": "MIT",
-+  "private": true,
-+  "scripts": {
-+    "watch": "tsc -w -p ./",
-+    "build-app": "cd app && rm -rf ./.next && next build && next export",
-+    "build-lib": "tsc -p ./",
-+    "build": "tsc -p ./ && cd app && rm -rf ./.next && next build && next export && yarn && pkg --targets node16-linux-x64,node16-macos-x64,node16-win-x64 --out-path ./bin . && rm -rf ./node_modules ./.next"
-+  },
-+  "dependencies": {
-+    "@chemzqm/neovim": "^5.7.9",
-+    "chart.js": "^2.7.3",
-+    "highlight.js": "^10.4.1",
-+    "log4js": "^6.4.0",
-+    "markdown-it": "^12.3.2",
-+    "markdown-it-anchor": "^5.2.4",
-+    "markdown-it-deflist": "^2.0.3",
-+    "markdown-it-emoji": "^1.4.0",
-+    "markdown-it-footnote": "^3.0.1",
-+    "markdown-it-task-lists": "^2.1.1",
-+    "markdown-it-toc-done-right": "^4.0.1",
-+    "md-it-meta": "^0.0.2",
-+    "msgpack-lite": "^0.1.26",
-+    "next": "^7.0.2",
-+    "next-routes": "^1.4.2",
-+    "plantuml-encoder": "^1.4.0",
-+    "react": "^16.5.2",
-+    "react-dom": "^16.5.2",
-+    "socket.io": "^2.1.1",
-+    "socket.io-client": "^2.1.1"
-+  },
-+  "devDependencies": {
-+    "@types/node": "16",
-+    "pkg": "^5.6.0",
-+    "prettier": "^2.6.2",
-+    "tslint": "^6.1.3",
-+    "tslint-config-prettier": "^1.18.0",
-+    "tslint-plugin-prettier": "^2.3.0",
-+    "typescript": "^4.6.4",
-+    "yuuko-tsconfig": "^1.0.0"
-+  }
-+}
+@@ -229,8 +229,6 @@ in
+     ];
+   };
+ 
+-  avante-nvim = callPackage ./non-generated/avante-nvim { };
+-
+   aw-watcher-vim = super.aw-watcher-vim.overrideAttrs {
+     patches = [
+       (replaceVars ./patches/aw-watcher-vim/program_paths.patch {
+@@ -298,8 +296,6 @@ in
+     meta.homepage = "https://github.com/sblumentritt/bitbake.vim/";
+   };
+ 
+-  blink-cmp = callPackage ./non-generated/blink-cmp { };
+-
+   blink-cmp-copilot = super.blink-cmp-copilot.overrideAttrs {
+     dependencies = [ self.copilot-lua ];
+   };
+@@ -320,8 +316,6 @@ in
+     dependencies = [ self.blink-cmp ];
+   };
+ 
+-  blink-pairs = callPackage ./non-generated/blink-pairs { };
+-
+   bluloco-nvim = super.bluloco-nvim.overrideAttrs {
+     dependencies = [ self.lush-nvim ];
+   };
+@@ -378,8 +372,6 @@ in
+     ];
+   };
+ 
+-  clangd_extensions-nvim = callPackage ./non-generated/clangd_extensions-nvim { };
+-
+   clang_complete = super.clang_complete.overrideAttrs {
+     # In addition to the arguments you pass to your compiler, you also need to
+     # specify the path of the C++ std header (if you are using C++).
+@@ -431,8 +423,6 @@ in
+     ];
+   };
+ 
+-  cmp-async-path = callPackage ./non-generated/cmp-async-path { };
+-
+   cmp-beancount = super.cmp-beancount.overrideAttrs {
+     checkInputs = [ self.nvim-cmp ];
+   };
+@@ -753,8 +743,6 @@ in
+       '';
+     };
+ 
+-  codesnap-nvim = callPackage ./non-generated/codesnap-nvim { };
+-
+   codewindow-nvim = super.codewindow-nvim.overrideAttrs {
+     dependencies = [ self.nvim-treesitter ];
+   };
+@@ -880,8 +868,6 @@ in
+     ];
+   };
+ 
+-  cord-nvim = callPackage ./non-generated/cord-nvim { };
+-
+   cornelis = super.cornelis.overrideAttrs {
+     dependencies = [ self.vim-textobj-user ];
+     opt = [ self.vim-which-key ];
+@@ -1289,8 +1275,6 @@ in
+     configurePhase = "cd plugins/nvim";
+   };
+ 
+-  gitlab-vim = callPackage ./non-generated/gitlab-vim { };
+-
+   gitlinker-nvim = super.gitlinker-nvim.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+@@ -1373,8 +1357,6 @@ in
+     ];
+   };
+ 
+-  hare-vim = callPackage ./non-generated/hare-vim { };
+-
+   harpoon = super.harpoon.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+@@ -1521,8 +1503,6 @@ in
+     '';
+   };
+ 
+-  LanguageClient-neovim = callPackage ./non-generated/LanguageClient-neovim { };
+-
+   LazyVim = super.LazyVim.overrideAttrs {
+     # Any other dependency is optional
+     dependencies = [ self.lazy-nvim ];
+@@ -1708,8 +1688,6 @@ in
+     dependencies = [ self.plenary-nvim ];
+   };
+ 
+-  lsp_lines-nvim = callPackage ./non-generated/lsp_lines-nvim { };
+-
+   ltex_extra-nvim = super.ltex_extra-nvim.overrideAttrs {
+     # Other modules require setup call first
+     nvimRequireCheck = "ltex_extra";
+@@ -1899,8 +1877,6 @@ in
+     ];
+   };
+ 
+-  moveline-nvim = callPackage ./non-generated/moveline-nvim { };
+-
+   multicursors-nvim = super.multicursors-nvim.overrideAttrs {
+     dependencies = with self; [
+       nvim-treesitter
+@@ -2360,8 +2336,6 @@ in
+     dependencies = [ self.nvim-dap ];
+   };
+ 
+-  nvim-dbee = callPackage ./non-generated/nvim-dbee { };
+-
+   nvim-FeMaco-lua = super.nvim-FeMaco-lua.overrideAttrs {
+     dependencies = [ self.nvim-treesitter ];
+   };
+@@ -2426,8 +2400,6 @@ in
+     dependencies = [ self.nvim-java-core ];
+   };
+ 
+-  nvim-julia-autotest = callPackage ./non-generated/nvim-julia-autotest { };
+-
+   nvim-lsp-file-operations = super.nvim-lsp-file-operations.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+@@ -2502,8 +2474,6 @@ in
+     nvimSkipModule = "snippets.utils.cmp";
+   };
+ 
+-  nvim-spectre = callPackage ./non-generated/nvim-spectre { };
+-
+   nvim-surround = super.nvim-surround.overrideAttrs {
+     # Optional treesitter integration
+     nvimSkipModule = "nvim-surround.queries";
+@@ -2824,8 +2794,6 @@ in
+   quicker-nvim = super.quicker-nvim.overrideAttrs {
+   };
+ 
+-  rainbow-delimiters-nvim = callPackage ./non-generated/rainbow-delimiters-nvim { };
+-
+   range-highlight-nvim = super.range-highlight-nvim.overrideAttrs {
+     dependencies = [ self.cmd-parser-nvim ];
+   };
+@@ -2927,8 +2895,6 @@ in
+     dependencies = [ self.nui-nvim ];
+   };
+ 
+-  sg-nvim = callPackage ./non-generated/sg-nvim { };
+-
+   skim = buildVimPlugin {
+     pname = "skim";
+     inherit (skim) version;
+@@ -3005,8 +2971,6 @@ in
+     ];
+   };
+ 
+-  sniprun = callPackage ./non-generated/sniprun { };
+-
+   # The GitHub repository returns 404, which breaks the update script
+   Spacegray-vim = buildVimPlugin {
+     pname = "Spacegray.vim";
+@@ -3639,8 +3603,6 @@ in
+     passthru.python3Dependencies = ps: with ps; [ beancount ];
+   };
+ 
+-  vim-clap = callPackage ./non-generated/vim-clap { };
+-
+   vim-codefmt = super.vim-codefmt.overrideAttrs {
+     dependencies = [ self.vim-maktaba ];
+   };
+@@ -3771,8 +3733,6 @@ in
+     '';
+   };
+ 
+-  vim-markdown-composer = callPackage ./non-generated/vim-markdown-composer { };
+-
+   vim-matchup = super.vim-matchup.overrideAttrs {
+     # Optional treesitter integration
+     nvimSkipModule = "treesitter-matchup.third-party.query";
+@@ -3818,8 +3778,6 @@ in
+     dependencies = [ self.vim-repeat ];
+   };
+ 
+-  vim-stationeers-ic10-syntax = callPackage ./non-generated/vim-stationeers-ic10-syntax { };
+-
+   vim-stylish-haskell = super.vim-stylish-haskell.overrideAttrs (old: {
+     postPatch =
+       old.postPatch or ""

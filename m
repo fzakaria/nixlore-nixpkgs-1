@@ -1,18 +1,16 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "TheGiraffe3" <TheGiraffe3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: 2.43.1 -> 2.44
-Date: Sun, 23 Mar 2025 13:48:19 +0000
-Message-ID: <388157.c2746227053@nixpkgs.nixlore.dev>
-In-Reply-To: <388157@nixpkgs.nixlore.dev>
-References: <388157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] endless-sky: 0.10.10 -> 0.10.12
+Date: Sun, 23 Mar 2025 14:04:31 +0000
+Message-ID: <388189.c2746235255@nixpkgs.nixlore.dev>
+In-Reply-To: <388189@nixpkgs.nixlore.dev>
+References: <388189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388157#issuecomment-2746227053
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388189#issuecomment-2746235255
+X-GitHub-Login: TheGiraffe3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related:
-https://github.com/advisories/GHSA-c5qp-mx9f-m5c7
-https://nvd.nist.gov/vuln/detail/CVE-2025-0840
-Adding the security tag. Tldr: buffer overflow in objdump.
+I'm not sure what you mean?
+The patch file seems to remove those lines, so I updated the patch with the new changes; does that resolve your comment?

@@ -1,47 +1,31 @@
-From: "FantasqueX" <FantasqueX@users.noreply.github.com>
+From: "Letu Ren" <fantasquex@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc: Update Cmake setup hook docs about NIXPKGS_CMAKE_PREFIX_PATH
-Date: Sun, 23 Mar 2025 14:04:37 +0000
-Message-ID: <392395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc: Update Cmake setup hook docs about NIXPKGS_CMAKE_PREFIX_PATH
+Date: Sun, 23 Mar 2025 14:04:38 +0000
+Message-ID: <392395.patch.a0cbd45fbe44@nixpkgs.nixlore.dev>
+In-Reply-To: <392395@nixpkgs.nixlore.dev>
+References: <392395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392395/commits/a0cbd45fbe440918d46b376d86d8fa314d957ba8
 X-GitHub-Login: FantasqueX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates CMake doc, so that people won't rely on `CMAKE_PREFIX_PATH` when creating derivations.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/hooks/cmake.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392395
-base-commit: d06e8fa5d9d3a50606cbdfd930bd09f88e41b30e
+diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
+index 4aecc8440c64..c5aecd7576b9 100644
+--- a/doc/hooks/cmake.section.md
++++ b/doc/hooks/cmake.section.md
+@@ -5,7 +5,7 @@ Overrides the default configure phase to run the CMake command.
+ By default, we use the Make generator of CMake.
+ But when Ninja is also available as a `nativeBuildInput`, this setup hook will detect that and use the ninja generator.
+ 
+-Dependencies are added automatically to `CMAKE_PREFIX_PATH` so that packages are correctly detected by CMake.
++Nix patches CMake to make CMake accept an environment variable `NIXPKGS_CMAKE_PREFIX_PATH` which is similar to `CMAKE_PREFIX_PATH`. Dependencies are added automatically to `NIXPKGS_CMAKE_PREFIX_PATH` so that packages are correctly detected by CMake.
+ Some additional flags are passed in to give similar behavior to configure-based packages.
+ 
+ By default, parallel building is enabled as CMake supports parallel building almost everywhere.

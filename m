@@ -1,27 +1,15 @@
-From: "arichtman" <arichtman@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubectl-kcl: init at 0.9.0
-Date: Sun, 23 Mar 2025 11:05:11 +0000
-Message-ID: <391282.rc2009079423@nixpkgs.nixlore.dev>
-In-Reply-To: <391282.rc2009078906@nixpkgs.nixlore.dev>
-References: <391282@nixpkgs.nixlore.dev> <391282.rc2009078906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
+Date: Sun, 23 Mar 2025 11:23:43 +0000
+Message-ID: <391514.c2746155907@nixpkgs.nixlore.dev>
+In-Reply-To: <391514@nixpkgs.nixlore.dev>
+References: <391514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391282#discussion_r2009079423
-X-GitHub-Login: arichtman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2746155907
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubectl-kcl/package.nix b/pkgs/by-name/ku/kubectl-kcl/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  versionCheckProgramArg = [ "version" ];
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  doInstallCheck = true;
-> +
-> +  meta = {
-> +    description = "Kubectl KCL Plugin";
-
-amended, thanks!
+I still believe some form of acknowledgment that you don't **actually** install default redis is important, but your decision in the end

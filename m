@@ -1,15 +1,28 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 8.16.11 -> 8.16.19
-Date: Sun, 23 Mar 2025 10:30:38 +0000
-Message-ID: <392300.c2746135791@nixpkgs.nixlore.dev>
-In-Reply-To: <392300@nixpkgs.nixlore.dev>
-References: <392300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock: 1.8.1 -> 1.8.2
+Date: Sun, 23 Mar 2025 10:31:23 +0000
+Message-ID: <392333.c2746136078@nixpkgs.nixlore.dev>
+In-Reply-To: <392333@nixpkgs.nixlore.dev>
+References: <392333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392300#issuecomment-2746135791
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392333#issuecomment-2746136078
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392333`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nwg-launchers
+- swaylock
+- swaylock-fancy

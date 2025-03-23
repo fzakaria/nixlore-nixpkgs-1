@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu77: init at 77.1
-Date: Sat, 22 Mar 2025 22:17:52 +0000
-Message-ID: <384638.merged.1742681872@nixpkgs.nixlore.dev>
-In-Reply-To: <384638@nixpkgs.nixlore.dev>
-References: <384638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: enable tests
+Date: Sun, 23 Mar 2025 08:21:56 +0000
+Message-ID: <384838.c2746086720@nixpkgs.nixlore.dev>
+In-Reply-To: <384838@nixpkgs.nixlore.dev>
+References: <384838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384638
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#issuecomment-2746086720
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9de662f22b6d9f5db4574d9f4af69839c353de00.
+Hm, seems to have passed for the second try. I'm leaning towards keeping the test case enabled (and disable if it fails in Hydra too), but I could also disable it now if needed.

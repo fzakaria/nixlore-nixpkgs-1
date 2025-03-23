@@ -1,30 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/alist: init
-Date: Sun, 23 Mar 2025 20:54:13 +0000
-Message-ID: <355716.rc2009249962@nixpkgs.nixlore.dev>
-In-Reply-To: <355716.patch.662685a42111@nixpkgs.nixlore.dev>
-References: <355716@nixpkgs.nixlore.dev> <355716.patch.662685a42111@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 20:54:44 +0000
+Message-ID: <355716.rc2009250434@nixpkgs.nixlore.dev>
+In-Reply-To: <355716.patch.bf5eb535c367@nixpkgs.nixlore.dev>
+References: <355716@nixpkgs.nixlore.dev> <355716.patch.bf5eb535c367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#discussion_r2009249962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#discussion_r2009250434
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/alist.nix b/nixos/modules/services/web-apps/alist.nix
-> @@ -0,0 +1,302 @@
+> diff --git a/nixos/tests/alist.nix b/nixos/tests/alist.nix
+> @@ -0,0 +1,128 @@
 > [...]
-> +                cfg.stateDir
-> +              ]
-> +              ++ lib.optional cfg.debug "--debug"
-> +              ++ cfg.extraFlags
-> +            );
-> +          Type = "simple";
-> +          User = if cfg.user == null then "alist" else cfg.user;
-> +          Group = if cfg.group == null then "alist" else cfg.group;
+> +    openssl req \
+> +      -x509 -newkey rsa:4096 -sha256 -days 365 \
+> +      -nodes -out cert.pem -keyout key.pem \
+> +      -subj '/CN=alist.test'
+> +
+> +    mkdir -p $out
+> +    cp key.pem cert.pem $out
+> +  '';
 
-```suggestion
-          User = cfg.user;
-          Group = cfg.group;
-```
+Use the snake oil certs, search for `./common/acme/server/snakeoil-certs.nix`  to find examples

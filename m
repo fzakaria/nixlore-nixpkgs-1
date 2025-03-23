@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.xf86videovmware: fix 3d support with mesa
-Date: Sun, 23 Mar 2025 19:44:51 +0000
-Message-ID: <392492.c2746386519@nixpkgs.nixlore.dev>
-In-Reply-To: <392492@nixpkgs.nixlore.dev>
-References: <392492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] helm-sops: init at 20250205-1(dead)
+Date: Sun, 23 Mar 2025 19:45:31 +0000
+Message-ID: <392467.rc2009210794@nixpkgs.nixlore.dev>
+In-Reply-To: <392467.patch.3882ed1a9463@nixpkgs.nixlore.dev>
+References: <392467@nixpkgs.nixlore.dev> <392467.patch.3882ed1a9463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492#issuecomment-2746386519
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392467#discussion_r2009210794
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-XA is an old, [basically unmaintained](https://gitlab.freedesktop.org/mesa/mesa/-/commits/main/src/gallium/frontends/xa?ref_type=heads), vmware-only code path. This DDX is the _only_ driver that even uses it. Also, as far as I can tell, open-vm-tools should propagate resolution settings to the kernel: https://github.com/vmware/open-vm-tools/blob/739c5a2f4bfd4cdda491e6a6f6869d88c0bd6972/open-vm-tools/services/plugins/resolutionKMS/resolutionKMS.c and
+> diff --git a/pkgs/applications/networking/cluster/helm-sops/default.nix b/pkgs/applications/networking/cluster/helm-sops/default.nix
+
+this file should be formatted using `nixfmt-rfc-style`

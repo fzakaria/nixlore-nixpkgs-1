@@ -1,29 +1,29 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_47_=E2=86=92_48?=
-Date: Sun, 23 Mar 2025 20:06:33 +0000
-Message-ID: <386514.rc2009215210@nixpkgs.nixlore.dev>
-In-Reply-To: <386514.patch.58d1ecc5c362@nixpkgs.nixlore.dev>
-References: <386514@nixpkgs.nixlore.dev> <386514.patch.58d1ecc5c362@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 20:50:08 +0000
+Message-ID: <386514.rc2009246544@nixpkgs.nixlore.dev>
+In-Reply-To: <386514@nixpkgs.nixlore.dev>
+References: <386514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514#discussion_r2009215210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514#discussion_r2009246544
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-keyring/package.nix b/pkgs/by-name/gn/gnome-keyring/package.nix
-> @@ -61,32 +66,37 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
+> @@ -191,13 +191,21 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    "-Dssh-agent=true"
-> +    # TODO: enable socket activation
-> +    "-Dsystemd=disabled"
-> +    "--cross-file=${writeText "crossfile.ini" ''
-> +      [binaries]
-> +      ssh-add = '${lib.getExe' openssh "ssh-add"}'
-> +      ssh-agent = '${lib.getExe' openssh "ssh-agent"}'
-> +    ''}"
+> +    name = "gst-plugins-rs-${finalAttrs.version}";
+> +    hash = "sha256-ErQ5Um0e7bWhzDErEN9vmSsKTpTAm4MA5PZ7lworVKU=";
+> +  };
+> +
+> +  patches = [
+> +    # Disable uriplaylistbin test that requires network access.
+> +    # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/676
+> +    ./ignore-network-tests.patch
 
-Would it be better to use `(formats.ini {}).generate` or `lib.generators.toINI` to do this in a structured way?
+Can't this be disabled via `disabledTests`, `mesonCheckFlags` or a similar attr, instead of via a patch?
 
-I'm guessing it doesn't really apply in this case, but hypothetically it would break if the path values contained `'` literals.
+Idk what the meson check hook supports, but most check phase hooks support some kinda `disabledTests` style attribute.

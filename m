@@ -1,19 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.ipython-pygments-lexers: init at 1.1.1
-Date: Sun, 23 Mar 2025 01:33:46 +0000
-Message-ID: <392216.r2708417135@nixpkgs.nixlore.dev>
-In-Reply-To: <392216@nixpkgs.nixlore.dev>
-References: <392216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux kernel updates 2025-03-23
+Date: Sun, 23 Mar 2025 01:33:48 +0000
+Message-ID: <392238.r2708417138@nixpkgs.nixlore.dev>
+In-Reply-To: <392238@nixpkgs.nixlore.dev>
+References: <392238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392216#pullrequestreview-2708417135
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392238#pullrequestreview-2708417138
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.
+Diff lgtm, didn't build
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

@@ -1,32 +1,43 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] workflows/manual-nixos-v2: fix upload action
-Date: Sun, 23 Mar 2025 11:55:55 +0000
-Message-ID: <392358.patch.1c3d46b41f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] workflows/manual-nixos-v2: split platforms into separate artifacts
+Date: Sun, 23 Mar 2025 11:55:56 +0000
+Message-ID: <392358.patch.91379b07ff34@nixpkgs.nixlore.dev>
 In-Reply-To: <392358@nixpkgs.nixlore.dev>
 References: <392358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392358/commits/1c3d46b41f580737582279c435e49ff27d4f5e4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392358/commits/91379b07ff3425e989205500416b248eb36c07c3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bcd2438f2e0782b40c0416403ef0ecd615017b36)
+(cherry picked from commit 395137abb201062f030f92d1efaeb540b561696d)
 ---
- .github/workflows/manual-nixos-v2.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .github/workflows/manual-nixos-v2.yml | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/.github/workflows/manual-nixos-v2.yml b/.github/workflows/manual-nixos-v2.yml
-index 2681ee4ac488..fcd70d1b594f 100644
+index fcd70d1b594f..e7d3057f656f 100644
 --- a/.github/workflows/manual-nixos-v2.yml
 +++ b/.github/workflows/manual-nixos-v2.yml
-@@ -43,7 +43,7 @@ jobs:
+@@ -42,9 +42,16 @@ jobs:
+           nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux -o result-x86_64-linux
            nix-build --option restrict-eval true nixos/release.nix -A manual.aarch64-linux -o result-aarch64-linux
  
-       - name: Upload NixOS manual
--        uses: actions/upload-artifact@3850ca5b6c832f17a0f754f6293181ebbf4e161d # v3.2.5
-+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+-      - name: Upload NixOS manual
++      - name: Upload NixOS manual for x86_64
+         uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
          with:
-           name: nixos-manual-result
-           path: result-**
+-          name: nixos-manual-result
+-          path: result-**
++          name: nixos-manual-x86_64-linux
++          path: result-x86_64-linux
++          if-no-files-found: error
++
++      - name: Upload NixOS manual for aarch64
++        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
++        with:
++          name: nixos-manual-aarch64-linux
++          path: result-aarch64-linux
+           if-no-files-found: error

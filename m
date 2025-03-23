@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop{x86_64-linux; aarch64-linux; darwin}: 7.46.0 -> 7.47.0
-Date: Sun, 23 Mar 2025 16:55:34 +0000
-Message-ID: <391608.c2746310846@nixpkgs.nixlore.dev>
-In-Reply-To: <391608@nixpkgs.nixlore.dev>
-References: <391608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] alterware: init at 0.10.2
+Date: Sun, 23 Mar 2025 16:56:03 +0000
+Message-ID: <391588.c2746311041@nixpkgs.nixlore.dev>
+In-Reply-To: <391588@nixpkgs.nixlore.dev>
+References: <391588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391608#issuecomment-2746310846
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391588#issuecomment-2746311041
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic backport depends on https://github.com/NixOS/nixpkgs/pull/392443
+Indeed, sorry I didn't see you wrote another comment before I clicked review.
+
+Well, somehow I have messed this up. I'm going to make another pull request, sorry.

@@ -1,26 +1,27 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hddfancontrol: 2.0.1->2.0.2
-Date: Sun, 23 Mar 2025 23:18:46 +0000
-Message-ID: <392550.c2746542205@nixpkgs.nixlore.dev>
-In-Reply-To: <392550@nixpkgs.nixlore.dev>
-References: <392550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vim*: organize
+Date: Sun, 23 Mar 2025 23:19:12 +0000
+Message-ID: <392471.rc2009289752@nixpkgs.nixlore.dev>
+In-Reply-To: <392471.rc2009270195@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev> <392471.rc2009270195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392550#issuecomment-2746542205
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009289752
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3519,7 +3519,7 @@ in
+>    vim2nix = buildVimPlugin {
+>      pname = "vim2nix";
+>      version = "1.0";
+> -    src = ./vim2nix;
+> +    src = ./non-generated/vim2nix;
+>      dependencies = [ self.vim-addon-manager ];
+>    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yeah, I think we should basically have a non-generated.nix or something that houses them instead of being inside overrides. 
 
-Command: `nixpkgs-review pr 392550`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hddfancontrol
+EDIT: But, the second idea you had was better.

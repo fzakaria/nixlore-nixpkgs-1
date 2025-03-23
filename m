@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.discordpy: 2.4.0 -> 2.5.2
-Date: Sun, 23 Mar 2025 13:15:41 +0000
-Message-ID: <392368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.discordpy: 2.4.0 -> 2.5.2
+Date: Sun, 23 Mar 2025 13:15:42 +0000
+Message-ID: <392368.patch.7c3c04344ddc@nixpkgs.nixlore.dev>
+In-Reply-To: <392368@nixpkgs.nixlore.dev>
+References: <392368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392368/commits/7c3c04344ddc366581e1b48824606d2d5d694ffa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,52 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Rapptz/discord.py/compare/refs/tags/v2.4.0...v2.5.2
 
 Changelog: https://github.com/Rapptz/discord.py/blob/v2.5.2/docs/whats_new.rst
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/discordpy/default.nix           | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392368
-base-commit: 6ad06e146b0f15f08fd9c9780ac4484461fa1137
+diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+index 6c79141e65f6..922d2535013d 100644
+--- a/pkgs/development/python-modules/discordpy/default.nix
++++ b/pkgs/development/python-modules/discordpy/default.nix
+@@ -2,18 +2,19 @@
+   lib,
+   stdenv,
+   aiohttp,
++  audioop-lts,
+   buildPythonPackage,
+   fetchFromGitHub,
++  ffmpeg,
+   libopus,
+   pynacl,
+-  withVoice ? true,
+-  ffmpeg,
+   setuptools,
++  withVoice ? true,
+ }:
+ 
+ let
+   pname = "discord.py";
+-  version = "2.4.0";
++  version = "2.5.2";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -23,12 +24,15 @@ buildPythonPackage {
+     owner = "Rapptz";
+     repo = "discord.py";
+     tag = "v${version}";
+-    hash = "sha256-GIwXx7bRCH2+G3zlilJ/Tb8el50SDbxGGX2/1bqL3+U=";
++    hash = "sha256-xaZeOkfOhm1CL5ceu9g/Vlas4jpYoQDlGMEtACFY7PE=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies = [ aiohttp ] ++ lib.optionals withVoice [ pynacl ];
++  dependencies = [
++    aiohttp
++    audioop-lts
++  ] ++ lib.optionals withVoice [ pynacl ];
+ 
+   patchPhase = lib.optionalString withVoice ''
+     substituteInPlace "discord/opus.py" \

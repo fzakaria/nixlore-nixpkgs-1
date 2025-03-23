@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.strings: init splitStringBy
-Date: Sun, 23 Mar 2025 18:10:04 +0000
-Message-ID: <385643.c2746347503@nixpkgs.nixlore.dev>
-In-Reply-To: <385643@nixpkgs.nixlore.dev>
-References: <385643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: 0.46.3 -> 0.46.4
+Date: Sun, 23 Mar 2025 18:36:18 +0000
+Message-ID: <385794.c2746358122@nixpkgs.nixlore.dev>
+In-Reply-To: <385794@nixpkgs.nixlore.dev>
+References: <385794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385643#issuecomment-2746347503
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385794#issuecomment-2746358122
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, then moving the PR to draft, feel free to remove the draft flag when it's done.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385794`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- publii

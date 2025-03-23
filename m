@@ -1,40 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.generic: 1.1.3 -> 1.1.4
-Date: Sun, 23 Mar 2025 13:15:51 +0000
-Message-ID: <392369.patch.7acf585179a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.generic: refactor
+Date: Sun, 23 Mar 2025 13:15:52 +0000
+Message-ID: <392369.patch.792bcda76332@nixpkgs.nixlore.dev>
 In-Reply-To: <392369@nixpkgs.nixlore.dev>
 References: <392369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392369/commits/7acf585179a75d8ef6661690d0d53f71269b218e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392369/commits/792bcda76332fc0ff8a56a4c06bb1cb55d34c4fa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gaphor/generic/releases/tag/1.1.4
 ---
- pkgs/development/python-modules/generic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/generic/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
-index c9bd2b520c3b..e894bb91bb54 100644
+index e894bb91bb54..439a9b5cb63b 100644
 --- a/pkgs/development/python-modules/generic/default.nix
 +++ b/pkgs/development/python-modules/generic/default.nix
-@@ -9,14 +9,14 @@
+@@ -1,35 +1,35 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+-  fetchPypi,
+   exceptiongroup,
++  fetchPypi,
+   poetry-core,
++  pythonOlder,
+ }:
  
  buildPythonPackage rec {
    pname = "generic";
--  version = "1.1.3";
-+  version = "1.1.4";
-   disabled = pythonOlder "3.7";
+   version = "1.1.4";
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
  
-   format = "pyproject";
+-  format = "pyproject";
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-d4+CRv1uecIdS4t23cAI34s/PdIFYNQXfABuRWjzCUQ=";
-+    hash = "sha256-3QcFbbWgCJcL37MwiK1Sv7LG6N60zsw93CupD4Xzp/w=";
+     hash = "sha256-3QcFbbWgCJcL37MwiK1Sv7LG6N60zsw93CupD4Xzp/w=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [ exceptiongroup ];
++  dependencies = [ exceptiongroup ];
+ 
+   pythonImportsCheck = [ "generic" ];
+ 
+   meta = with lib; {
+     description = "Generic programming (Multiple dispatch) library for Python";
+-    maintainers = [ ];
+     homepage = "https://github.com/gaphor/generic";
+     changelog = "https://github.com/gaphor/generic/releases/tag/${version}";
+     license = licenses.bsd3;
++    maintainers = [ ];
+   };
+ }

@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] extension-manager: remove
-Date: Sun, 23 Mar 2025 00:01:11 +0000
-Message-ID: <392229.r2708401770@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 00:01:46 +0000
+Message-ID: <392229.c2745923482@nixpkgs.nixlore.dev>
 In-Reply-To: <392229@nixpkgs.nixlore.dev>
 References: <392229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392229#pullrequestreview-2708401770
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392229#issuecomment-2745923482
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+I guess that we don't need an alias then.

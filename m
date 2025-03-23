@@ -1,42 +1,33 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiosonos: init at 0.1.9
-Date: Sun, 23 Mar 2025 02:30:57 +0000
-Message-ID: <392060.rc2008994864@nixpkgs.nixlore.dev>
-In-Reply-To: <392060.rc2008989075@nixpkgs.nixlore.dev>
-References: <392060@nixpkgs.nixlore.dev> <392060.rc2008989075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rio-stac: init at 0.10.1
+Date: Sun, 23 Mar 2025 02:38:13 +0000
+Message-ID: <392056.rc2008995563@nixpkgs.nixlore.dev>
+In-Reply-To: <392056.rc2008989168@nixpkgs.nixlore.dev>
+References: <392056@nixpkgs.nixlore.dev> <392056.rc2008989168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392060#discussion_r2008994864
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392056#discussion_r2008995563
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiosonos/default.nix b/pkgs/development/python-modules/aiosonos/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/python-modules/rio-stac/default.nix b/pkgs/development/python-modules/rio-stac/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
 > +  ];
 > +
-> +  pythonImportsCheck = [
-> +    "aiosonos"
-> +    "aiosonos.api"
+> +  nativeCheckInputs = [
+> +    jsonschema
+> +    pytestCheckHook
 > +  ];
 > +
-> +  meta = with lib; {
+> +  versionCheckProgramArg = [ "--version" ];
 
-For reference:
-```
-nixpkgs on  master ❯ time nix eval .#win2xcur.meta.homepage
-"https://github.com/quantum5/win2xcur"
+Thanks @ethancedwards8 !
 
-real	0m4.625s
-user	0m1.271s
-sys	0m1.641s
-nixpkgs on  master ❯ time nix eval .#difftastic.meta.homepage
-"https://github.com/Wilfred/difftastic"
+I think I missed to add a `mainProgram`. Technically this can also be used as a cli. [c.f](https://github.com/developmentseed/rio-stac/blob/db233e697d1bbb80ae44edb6ceb4d23d883e7909/pyproject.toml#L50), [c.f](https://developmentseed.org/rio-stac/intro/) 
 
-real	0m3.720s
-user	0m1.314s
-sys	0m1.504s
-```
-`difftastic` does not use `with lib;` while `win2xcur` does. This is not a large difference on my 5 year old macbook, but it is significantly larger on my raspberry pi.
+However it seems like when I build it, it doesn't generate any file inside bin folder.  Ideally [this](https://github.com/developmentseed/rio-stac/blob/main/rio_stac/scripts/cli.py) should be there.
+
+Anyways I will remove it.

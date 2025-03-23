@@ -1,23 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] paratest: unbreak, many other PHP derivations updated
-Date: Sun, 23 Mar 2025 17:11:48 +0000
-Message-ID: <392446.rc2009169165@nixpkgs.nixlore.dev>
-In-Reply-To: <392446.patch.f541d2225a73@nixpkgs.nixlore.dev>
-References: <392446@nixpkgs.nixlore.dev> <392446.patch.f541d2225a73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apriltag: init at v3.4.3
+Date: Sun, 23 Mar 2025 17:12:46 +0000
+Message-ID: <392308.c2746317972@nixpkgs.nixlore.dev>
+In-Reply-To: <392308@nixpkgs.nixlore.dev>
+References: <392308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392446#discussion_r2009169165
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392308#issuecomment-2746317972
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phel/package.nix b/pkgs/by-name/ph/phel/package.nix
-> @@ -5,15 +5,15 @@
->    versionCheckHook,
->  }:
->  
-> -php.buildComposerProject (finalAttrs: {
-> +php.buildComposerProject2 (finalAttrs: {
-
-Good catch. I thought I moved all of them.
+Removed the additional commits that were picked in rebase.

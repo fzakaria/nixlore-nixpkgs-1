@@ -1,30 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
-Date: Sun, 23 Mar 2025 12:34:46 +0000
-Message-ID: <392354.rc2009102799@nixpkgs.nixlore.dev>
-In-Reply-To: <392354.rc2009099802@nixpkgs.nixlore.dev>
-References: <392354@nixpkgs.nixlore.dev> <392354.rc2009099802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xpilot-ng, bloodspilot-client, boodspilot-server: fix
+Date: Sun, 23 Mar 2025 12:37:37 +0000
+Message-ID: <392353.merged.1742733457@nixpkgs.nixlore.dev>
+In-Reply-To: <392353@nixpkgs.nixlore.dev>
+References: <392353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#discussion_r2009102799
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392353
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4869,12 +4869,6 @@
-> [...]
->      name = "B YI";
->    };
-> -  copumpkin = {
-> -    email = "pumpkingod@gmail.com";
-> -    github = "copumpkin";
-> -    githubId = 2623;
-> -    name = "Dan Peebles";
-> -  };
-
-Why wouldn't we? You can still find them in git history if you need their contact details.
-We also did so in the last few commits that dropped maintainers.
-
-It's on me for leaving the checkmark there, but I'd still appreciate If you gave a short summary and rationale when force-pushing to branches i opened :)
+Merged into master as e0c78f4208d5fbdcc9f45beb41f6b938f7c5a2c8.

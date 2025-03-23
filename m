@@ -1,30 +1,17 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] dotnetCorePackages.dotnet_10.sdk: fix fallback packages evaluation
-Date: Sun, 23 Mar 2025 13:23:30 +0000
-Message-ID: <392378.patch.81d44c100a46@nixpkgs.nixlore.dev>
-In-Reply-To: <392378@nixpkgs.nixlore.dev>
-References: <392378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.14.10 -> 1.14.11
+Date: Sun, 23 Mar 2025 13:23:52 +0000
+Message-ID: <392085.r2708582497@nixpkgs.nixlore.dev>
+In-Reply-To: <392085@nixpkgs.nixlore.dev>
+References: <392085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392378/commits/81d44c100a46c2bca16ee79c57c9aad9fd410eee
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392085#pullrequestreview-2708582497
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The -bin packages haven't been backported to 24.11.
----
- pkgs/development/compilers/dotnet/10/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/dotnet/10/default.nix b/pkgs/development/compilers/dotnet/10/default.nix
-index 4ddfa0489237..cce5cb599b4b 100644
---- a/pkgs/development/compilers/dotnet/10/default.nix
-+++ b/pkgs/development/compilers/dotnet/10/default.nix
-@@ -8,5 +8,5 @@ callPackage ../dotnet.nix {
-   bootstrapSdkFile = ./bootstrap-sdk.nix;
-   allowPrerelease = true;
-   depsFile = ./deps.json;
--  fallbackTargetPackages = dotnetCorePackages.sdk_10_0-bin.targetPackages;
-+  fallbackTargetPackages = dotnetCorePackages.sdk_10_0.targetPackages;
- }
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

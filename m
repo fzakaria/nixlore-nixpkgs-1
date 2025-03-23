@@ -1,27 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] louvre: 2.14.1-1 -> 2.16.0-1
-Date: Sun, 23 Mar 2025 11:24:29 +0000
-Message-ID: <386601.c2746156210@nixpkgs.nixlore.dev>
-In-Reply-To: <386601@nixpkgs.nixlore.dev>
-References: <386601@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: valkey
+Date: Sun, 23 Mar 2025 11:31:21 +0000
+Message-ID: <387010.c2746160408@nixpkgs.nixlore.dev>
+In-Reply-To: <387010@nixpkgs.nixlore.dev>
+References: <387010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386601#issuecomment-2746156210
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387010#issuecomment-2746160408
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 386601`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- louvre
-- louvre.dev
+hey @Rucadi, you no longer seem to be active in nixpkgs.
+Do you still plan on maintaining the valkey package?

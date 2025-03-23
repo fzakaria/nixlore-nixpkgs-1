@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bwrap: Unexpected capabilities but not setuid, old file caps config? when run in bspwm
-Date: Thu, 27 Feb 2025 00:57:30 +0000
-Message-ID: <312195.closed.1740617850@nixpkgs.nixlore.dev>
-In-Reply-To: <312195@nixpkgs.nixlore.dev>
-References: <312195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] sfml: 2.5.1 -> 2.6.1; csfml: 2.5.2 -> 2.6.1
+Date: Sun, 23 Mar 2025 15:05:52 +0000
+Message-ID: <312161.closed.1742742352@nixpkgs.nixlore.dev>
+In-Reply-To: <312161@nixpkgs.nixlore.dev>
+References: <312161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312161
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

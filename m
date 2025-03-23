@@ -1,43 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-appconf: 1.0.6 -> 1.1.0
-Date: Sun, 23 Mar 2025 19:06:52 +0000
-Message-ID: <392485.patch.c4c4165803d6@nixpkgs.nixlore.dev>
-In-Reply-To: <392485@nixpkgs.nixlore.dev>
-References: <392485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] treewide: drop copumpkin from maintainers
+Date: Sun, 23 Mar 2025 19:09:11 +0000
+Message-ID: <392486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392485/commits/c4c4165803d6bbc718bfa9b8eebe6dc032c575d6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392486
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/django-compressor/django-appconf/compare/refs/tags/v1.0.6...v1.1.0
+second iteration of https://github.com/NixOS/nixpkgs/pull/392354 after that one was merged a bit too early. Drafted in order to avoid merging this too quickly for a second time. Good to merge after two weeks or so, I'd say.
 
-Changelog: https://github.com/django-compressor/django-appconf/blob/v1.1.0/docs/changelog.rst
 ---
- pkgs/development/python-modules/django-appconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-appconf/default.nix b/pkgs/development/python-modules/django-appconf/default.nix
-index 702ada6cdc1b..fe81b6122f3c 100644
---- a/pkgs/development/python-modules/django-appconf/default.nix
-+++ b/pkgs/development/python-modules/django-appconf/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-appconf";
--  version = "1.0.6";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "django-compressor";
-     repo = "django-appconf";
-     tag = "v${version}";
--    hash = "sha256-H9MwX5LtHkYN6TshP7rRKlX/iOJZHbQVsZeki95yks4=";
-+    hash = "sha256-raK3Q+6cDSOiK5vrgZG65qDUiFOrRhDKxsPOQv/lz8w=";
-   };
- 
-   build-system = [ setuptools ];
+@copumpkin's last commit is from March 28th 2019, about 6 years ago.
+
+This PR is in no way intended to diminish Daniels's accomplishments, and they're welcome to just say so if they'd prefer this PR not to be merged. Also, even if it's merged, of course they're always welcome to return to activity and be added back. The intent of this PR is to give more realistic expectations around the maintainership of these packages, and to invite others to step up for maintainership if they rely on those packages.
+
+If this is merged, they should probably also be removed from the list of committers for the time being.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392486
+base-commit: edb4dd58f602275c259a2b136a94078ee0d61521

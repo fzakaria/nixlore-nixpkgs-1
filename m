@@ -1,39 +1,42 @@
-From: "Manuel Mendez" <github@i.m.mmlb.dev>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] exiftool: 13.00 -> 13.25
-Date: Sun, 23 Mar 2025 22:35:53 +0000
-Message-ID: <392540.patch.acc8a468c37e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.img2pdf: fix test with exiftool 13.25
+Date: Sun, 23 Mar 2025 22:35:54 +0000
+Message-ID: <392540.patch.2a299827f83f@nixpkgs.nixlore.dev>
 In-Reply-To: <392540@nixpkgs.nixlore.dev>
 References: <392540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392540/commits/acc8a468c37e94926cf46625a253d192d1f37fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392540/commits/2a299827f83f25bbcbee324f2f560e98d541a5c2
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed an intermediate "production release" (13.10), see changelog for
-list of changes:
-https://github.com/exiftool/exiftool/blob/13.25/Changes#L7-L347
 ---
- pkgs/development/perl-modules/ImageExifTool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/img2pdf/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
-index 23ec41875319..073cb0423682 100644
---- a/pkgs/development/perl-modules/ImageExifTool/default.nix
-+++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPerlPackage rec {
-   pname = "Image-ExifTool";
--  version = "13.00";
-+  version = "13.25";
- 
-   src = fetchurl {
-     url = "https://exiftool.org/Image-ExifTool-${version}.tar.gz";
--    hash = "sha256-SJV4jzT4NHZfhr5KWtWjJDP1ctdXFg7Ne2Eur17TfoQ=";
-+    hash = "sha256-HNVVFEhGooKYeDvr86tFIjUnPHg1hBCBPj1Ok8ZTsfo=";
+diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
+index f2a30d00d3e8..b161d18f8956 100644
+--- a/pkgs/development/python-modules/img2pdf/default.nix
++++ b/pkgs/development/python-modules/img2pdf/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitea,
++  fetchpatch,
+   replaceVars,
+   colord,
+   setuptools,
+@@ -34,6 +35,11 @@ buildPythonPackage rec {
    };
  
-   nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin shortenPerlShebang;
+   patches = [
++    (fetchpatch {
++      name = "exiftool-13.23-compat.patch";
++      url = "https://gitlab.mister-muffin.de/josch/img2pdf/commit/59132f20f8a40f6ed4e5cd2a3719bf55473ba4d7.patch";
++      hash = "sha256-A36YSZ6kBFzEa2lSKIVHRg9r6Oi8FGkOnmt2YxlkwWw=";
++    })
+     (replaceVars ./default-icc-profile.patch {
+       srgbProfile =
+         if stdenv.hostPlatform.isDarwin then

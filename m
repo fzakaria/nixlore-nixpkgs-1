@@ -1,31 +1,43 @@
 From: "Pablo Ovelleiro Corral" <github@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add release notes
-Date: Sun, 23 Mar 2025 11:52:55 +0000
-Message-ID: <392357.patch.796556ce8df4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wastebin: 2.7.1 -> 3.0.0
+Date: Sun, 23 Mar 2025 11:52:56 +0000
+Message-ID: <392357.patch.97eb8e60bc4b@nixpkgs.nixlore.dev>
 In-Reply-To: <392357@nixpkgs.nixlore.dev>
 References: <392357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392357/commits/796556ce8df48691cd4036ff7ffe4173d15f8012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392357/commits/97eb8e60bc4b9efc6efc2a90cd3f16f40fa51c7d
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/wa/wastebin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 3e66926833d7..f654e8ae0ca3 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -218,6 +218,8 @@
+diff --git a/pkgs/by-name/wa/wastebin/package.nix b/pkgs/by-name/wa/wastebin/package.nix
+index eb0da83a3907..3b8e300d2696 100644
+--- a/pkgs/by-name/wa/wastebin/package.nix
++++ b/pkgs/by-name/wa/wastebin/package.nix
+@@ -12,17 +12,17 @@
  
- - `python3Packages.beancount` was updated to 3.1.0. Previous major version remains available as `python3Packages.beancount_2`.
+ rustPlatform.buildRustPackage rec {
+   pname = "wastebin";
+-  version = "2.7.1";
++  version = "3.0.0";
  
-+- `wastebin` has been updated to 3.0.0. See the [Changelog](https://github.com/matze/wastebin/blob/master/CHANGELOG.md#300) for breaking changes to the configuration.
-+
- - `binwalk` was updated to 3.1.0, which has been rewritten in rust. The python module is no longer available.
-   See the release notes of [3.1.0](https://github.com/ReFirmLabs/binwalk/releases/tag/v3.1.0) for more information.
+   src = fetchFromGitHub {
+     owner = "matze";
+     repo = "wastebin";
+     rev = version;
+-    hash = "sha256-O0nWjRiQBDclfbeulGjCZANXwQypV8uHHR5syuki5xE=";
++    hash = "sha256-DuIT4jIxk+L7c+rWIzrNjNEs2Lv5mYqLeCAaBMsBCBg=";
+   };
  
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-WMofTTkJCcx+6vicrYfxJWTo1YCzheeGOE7LC5JQ8mM=";
++  cargoHash = "sha256-Ui4Bns5A25VrNer6wpD0agYJQwxuIYWSOO26u1K8Vmc=";
+ 
+   nativeBuildInputs = [
+     pkg-config

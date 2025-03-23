@@ -1,38 +1,390 @@
-From: "midchildan" <git@midchildan.org>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.fzf-lua: fix flaky test
-Date: Sun, 23 Mar 2025 00:09:18 +0000
-Message-ID: <392232.patch.d6c5cc578549@nixpkgs.nixlore.dev>
-In-Reply-To: <392232@nixpkgs.nixlore.dev>
-References: <392232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcevcdec: 3.2.1 -> 3.3.5
+Date: Sun, 23 Mar 2025 00:11:51 +0000
+Message-ID: <392115.c2745927494@nixpkgs.nixlore.dev>
+In-Reply-To: <392115@nixpkgs.nixlore.dev>
+References: <392115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392232/commits/d6c5cc5785490a49036c3049e5efe4e805bceb63
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392115#issuecomment-2745927494
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/overrides.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 68ca4ed97f85..b6c122ad5793 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -159,6 +159,15 @@ in
-   });
- 
-   fzf-lua = prev.fzf-lua.overrideAttrs {
-+    patches = [
-+      # https://github.com/ibhagwan/fzf-lua/pull/1914
-+      (fetchpatch {
-+        name = "fix-flaky-test.patch"; # Not a fix for Darwin
-+        url = "https://github.com/midchildan/fzf-lua/commit/97328ccb7674ec3031b33c1fee616c93f4d1cd08.patch";
-+        hash = "sha256-4mCub9k1LeSvJUL94uaFW/pbYSZTFQQrFpvEwIFlRAs=";
-+      })
-+    ];
-+
-     # FIXME: Darwin flaky tests
-     # address already in use on second test run
-     # Previewer transient failure
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392115`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- mailnagWithPlugins
+- mailnagWithPlugins.dist
+- python312Packages.shazamio
+- python312Packages.shazamio.dist
+- python313Packages.shazamio
+- python313Packages.shazamio.dist
+- shaq
+- shaq.dist
+- wipefreespace
+- xmonad_log_applet
+
+  :x: 7 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- plasticity
+- private-gpt
+- private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+  :white_check_mark: 342 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.corestuff
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- aider-chat (python312Packages.aider-chat)
+- aider-chat.dist (python312Packages.aider-chat.dist)
+- airlift
+- airlift.dist
+- almanah
+- astal.mpris
+- audiobookshelf
+- ayatana-indicator-datetime
+- blivet-gui
+- blivet-gui.dist
+- bubblemail
+- bubblemail.dist
+- budgie-control-center
+- budgie-control-center.debug
+- calls
+- calls.devdoc
+- cantata
+- ceph
+- ceph-client
+- ceph-csi
+- ceph.dev
+- ceph.doc
+- libceph (ceph.lib, libceph.dev, libceph.doc, libceph.lib, libceph.man)
+- ceph.man
+- charliecloud
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- deepin.dde-device-formatter
+- deepin.dde-file-manager
+- deepin.dde-gsettings-schemas
+- deepin.deepin-anything
+- deepin.deepin-compressor
+- deepin.udisks2-qt5
+- deepin.util-dfm
+- devcontainer
+- docker
+- docker-gc
+- docker-sbom
+- docker-vackup
+- docker_25
+- docker_26
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- escrotum
+- escrotum.dist
+- escrotum.man
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- exaile
+- ffcast
+- ffmpeg-full
+- ffmpeg-full.bin
+- ffmpeg-full.data
+- ffmpeg-full.dev
+- ffmpeg-full.doc
+- ffmpeg-full.lib
+- ffmpeg-full.man
+- ffsubsync
+- ffsubsync.dist
+- fn-cli
+- folks
+- folks.dev
+- folks.devdoc
+- geary
+- gfbgraph
+- gfbgraph.dev
+- gfbgraph.devdoc
+- git-sim
+- git-sim.dist
+- gitg
+- glusterfs
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-multi-writer
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-recipes
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- grilo-plugins
+- gruut (python312Packages.gruut)
+- gruut.dist (python312Packages.gruut.dist)
+- gvfs
+- gvfs.debug
+- handbrake
+- hot-resize
+- imagination
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.kdenlive.devtools
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- lacus
+- lacus.dist
+- lcevcdec
+- lcevcdec.dev
+- lcevcdec.lib
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- libsForQt5.kdenlive
+- libsForQt5.partitionmanager
+- libsForQt5.soundkonverter
+- libxfs (libxfs.bin, libxfs.dev, libxfs.doc, xfsprogs.dev)
+- libzapojit
+- libzapojit.dev
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.mediascanner2
+- lomiri.mediascanner2.dev
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- mate.mate-control-center
+- mate.mate-panel-with-applets
+- mate.mate-settings-daemon-wrapped
+- mate.mate-utils
+- matrix-gtk-theme
+- mediawriter
+- midivisualizer
+- mojave-gtk-theme
+- monitor
+- mpvScripts.autosubsync-mpv
+- nemo
+- nemo-fileroller
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nemo.dev
+- nfs-ganesha
+- nfs-ganesha.man
+- nfs-ganesha.tools
+- ns-usbloader
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- peek
+- phosh
+- phosh-mobile-settings
+- pipework
+- planify
+- printrun
+- printrun.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.auditok
+- python312Packages.auditok.dist
+- python312Packages.blivet
+- python312Packages.blivet.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+- python312Packages.pydub
+- python312Packages.pydub.dist
+- python312Packages.pyglet
+- python312Packages.pyglet.dist
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python313Packages.aigpy
+- python313Packages.aigpy.dist
+- python313Packages.auditok
+- python313Packages.auditok.dist
+- python313Packages.blivet
+- python313Packages.blivet.dist
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python313Packages.gradio.dist
+- python313Packages.gruut
+- python313Packages.gruut.dist
+- python313Packages.jupyter-repo2docker
+- python313Packages.jupyter-repo2docker.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.manim
+- python313Packages.manim-slides
+- python313Packages.manim-slides.dist
+- python313Packages.manim.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.moderngl-window
+- python313Packages.moderngl-window.dist
+- python313Packages.pydub
+- python313Packages.pydub.dist
+- python313Packages.pyglet
+- python313Packages.pyglet.dist
+- python313Packages.pyrender
+- python313Packages.pyrender.dist
+- python313Packages.pytmx
+- python313Packages.pytmx.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- restream
+- rofi-screenshot
+- samba4Full
+- samba4Full.dev
+- samba4Full.man
+- spaceFM
+- stratisd
+- stratisd.initrd
+- swaynotificationcenter
+- themechanger
+- tidal-dl
+- tidal-dl.dist
+- tokyonight-gtk-theme
+- tone
+- totem
+- tparted
+- tts
+- tts.dist
+- udiskie
+- udiskie.dist
+- udisks
+- udisks.dev
+- udisks.devdoc
+- udisks.man
+- usbimager
+- usermount
+- valent
+- ventoy-full
+- ventoy-full-gtk
+- ventoy-full-qt
+- vifm-full
+- vimPlugins.aider-nvim
+- vimix-gtk-themes
+- vokoscreen
+- wlr-layout-ui
+- wlr-layout-ui.dist
+- xfsdump
+- xfsprogs
+- xfsprogs.bin
+- xfsprogs.doc
+- xfstests

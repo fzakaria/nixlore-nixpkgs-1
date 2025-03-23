@@ -1,47 +1,137 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azahar: refactor
-Date: Sun, 23 Mar 2025 14:09:16 +0000
-Message-ID: <392398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azahar: refactor
+Date: Sun, 23 Mar 2025 14:09:17 +0000
+Message-ID: <392398.patch.5a396598ed9e@nixpkgs.nixlore.dev>
+In-Reply-To: <392398@nixpkgs.nixlore.dev>
+References: <392398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392398/commits/5a396598ed9e28c9fbeb9b6b4019d14685b056bb
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactoring the azahar package to simplify the file and build process, as well as bring the compilation closer to what upstream is doing and better defaults.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/az/azahar/package.nix | 58 ++++++++++--------------------
+ 1 file changed, 19 insertions(+), 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392398
-base-commit: 14d99bce4664d0089187d548e6ff16113346bb2b
+diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
+index cc5a4b05dbc2..0c4a9e76d424 100644
+--- a/pkgs/by-name/az/azahar/package.nix
++++ b/pkgs/by-name/az/azahar/package.nix
+@@ -12,6 +12,7 @@
+   fmt,
+   ffmpeg_6-headless,
+   gamemode,
++  glslang,
+   httplib,
+   inih,
+   lib,
+@@ -31,27 +32,23 @@
+   soundtouch,
+   stdenv,
+   vulkan-headers,
+-  vulkan-loader,
+   xorg,
+   zstd,
+-  enableSdl2Frontend ? true,
++  enableSDL2 ? true,
+   SDL2,
+   enableQt ? true,
+-  qt6,
+   enableQtTranslations ? enableQt,
++  qt6,
+   enableCubeb ? true,
+   cubeb,
+-  useDiscordRichPresence ? false,
++  useDiscordRichPresence ? true,
+   rapidjson,
+ }:
+ let
+   inherit (lib)
+-    optional
+     optionals
+     cmakeBool
+-    optionalString
+     getLib
+-    makeLibraryPath
+     ;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -81,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+       enet
+       fmt
+       ffmpeg_6-headless
++      glslang
+       httplib
+       inih
+       libGL
+@@ -110,10 +108,10 @@ stdenv.mkDerivation (finalAttrs: {
+         qtwayland
+       ]
+     )
+-    ++ optionals enableSdl2Frontend [ SDL2 ]
+     ++ optionals enableQtTranslations [ qt6.qttools ]
++    ++ optionals enableSDL2 [ SDL2 ]
+     ++ optionals enableCubeb [ cubeb ]
+-    ++ optional useDiscordRichPresence rapidjson;
++    ++ optionals useDiscordRichPresence [ rapidjson ];
+ 
+   patches = [
+     # Fix boost errors
+@@ -143,35 +141,18 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "libgamemode.so.0" "${getLib gamemode}/lib/libgamemode.so.0"
+   '';
+ 
+-  postInstall =
+-    let
+-      libs = makeLibraryPath [ vulkan-loader ];
+-    in
+-    optionalString enableSdl2Frontend ''
+-      for binfile in azahar azahar-room
+-      do
+-        wrapProgram "$out/bin/$binfile" \
+-          --prefix LD_LIBRARY_PATH : ${libs}
+-      done
+-    '';
+-
+-  cmakeFlags =
+-    [
+-      (cmakeBool "CITRA_USE_PRECOMPILED_HEADERS" false)
+-      (cmakeBool "USE_SYSTEM_LIBS" true)
+-      (cmakeBool "DISABLE_SYSTEM_DYNARMIC" true)
+-      (cmakeBool "DISABLE_SYSTEM_GLSLANG" true)
+-      (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
+-      (cmakeBool "DISABLE_SYSTEM_VMA" true)
+-      (cmakeBool "DISABLE_SYSTEM_XBYAK" true)
+-      (cmakeBool "ENABLE_QT" enableQt)
+-      (cmakeBool "ENABLE_SDL2_FRONTEND" enableSdl2Frontend)
+-      (cmakeBool "ENABLE_CUBEB" enableCubeb)
+-      (cmakeBool "USE_DISCORD_PRESENCE" useDiscordRichPresence)
+-    ]
+-    ++ optionals enableQt [
+-      (cmakeBool "ENABLE_QT_TRANSLATION" enableQtTranslations)
+-    ];
++  cmakeFlags = [
++    (cmakeBool "USE_SYSTEM_LIBS" true)
++    (cmakeBool "DISABLE_SYSTEM_DYNARMIC" true)
++    (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
++    (cmakeBool "DISABLE_SYSTEM_VMA" true)
++    (cmakeBool "DISABLE_SYSTEM_XBYAK" true)
++    (cmakeBool "ENABLE_QT" enableQt)
++    (cmakeBool "ENABLE_QT_TRANSLATION" enableQtTranslations)
++    (cmakeBool "ENABLE_SDL2" enableSDL2)
++    (cmakeBool "ENABLE_CUBEB" enableCubeb)
++    (cmakeBool "USE_DISCORD_PRESENCE" useDiscordRichPresence)
++  ];
+ 
+   meta = {
+     description = "An open-source 3DS emulator project based on Citra";
+@@ -179,6 +160,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [ arthsmn ];
+     mainProgram = "azahar";
+-    platforms = lib.platforms.linux;
+   };
+ })

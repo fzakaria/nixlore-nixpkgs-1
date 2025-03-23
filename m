@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.nethsm: 1.2.1 -> 1.3.0
-Date: Sun, 23 Mar 2025 09:22:00 +0000
-Message-ID: <392245.merged.1742721720@nixpkgs.nixlore.dev>
-In-Reply-To: <392245@nixpkgs.nixlore.dev>
-References: <392245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-go: 0.22.1 -> 0.25.0
+Date: Sun, 23 Mar 2025 09:23:07 +0000
+Message-ID: <392288.c2746109287@nixpkgs.nixlore.dev>
+In-Reply-To: <392288@nixpkgs.nixlore.dev>
+References: <392288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392245
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392288#issuecomment-2746109287
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4680c92bc8607a4e14cb80287e9cfc536c6396fe.
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 392288`
+> ### `aarch64-darwin`
+> ❌ 1 package failed to build:
+> 
+>     * immich-go
+
+FWIW the fail was caused during the checks phase, on `TestCall/happy_path` which was attempting to use a network port - I'd assume this fails within sandboxed settings always?

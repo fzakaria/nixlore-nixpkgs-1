@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.approvaltests: 14.3.0 -> 14.3.1
-Date: Sun, 23 Mar 2025 13:42:47 +0000
-Message-ID: <392374.c2746220015@nixpkgs.nixlore.dev>
-In-Reply-To: <392374@nixpkgs.nixlore.dev>
-References: <392374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiosql: 13.2 -> 13.3
+Date: Sun, 23 Mar 2025 13:42:52 +0000
+Message-ID: <392375.c2746220044@nixpkgs.nixlore.dev>
+In-Reply-To: <392375@nixpkgs.nixlore.dev>
+References: <392375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392374#issuecomment-2746220015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392375#issuecomment-2746220044
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392374`
+Command: `nixpkgs-review pr 392375`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 8 packages built:
 
-- python312Packages.approval-utilities
-- python312Packages.approval-utilities.dist
-- python312Packages.approvaltests
-- python312Packages.approvaltests.dist
-- python312Packages.robotframework-pythonlibcore
-- python312Packages.robotframework-pythonlibcore.dist
-- python312Packages.robotframework-selenium2library
-- python312Packages.robotframework-selenium2library.dist
-- python312Packages.robotframework-seleniumlibrary
-- python312Packages.robotframework-seleniumlibrary.dist
-- python313Packages.approval-utilities
-- python313Packages.approval-utilities.dist
-- python313Packages.approvaltests
-- python313Packages.approvaltests.dist
-- python313Packages.robotframework-pythonlibcore
-- python313Packages.robotframework-pythonlibcore.dist
-- python313Packages.robotframework-selenium2library
-- python313Packages.robotframework-selenium2library.dist
-- python313Packages.robotframework-seleniumlibrary
-- python313Packages.robotframework-seleniumlibrary.dist
+- oterm
+- oterm.dist
+- python312Packages.aiosql
+- python312Packages.aiosql.dist
+- python312Packages.aiosql.doc
+- python313Packages.aiosql
+- python313Packages.aiosql.dist
+- python313Packages.aiosql.doc

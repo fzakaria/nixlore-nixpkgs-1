@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hxtools: 20231224 -> 20250309
-Date: Sun, 23 Mar 2025 18:03:53 +0000
-Message-ID: <388969.merged.1742753033@nixpkgs.nixlore.dev>
-In-Reply-To: <388969@nixpkgs.nixlore.dev>
-References: <388969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] victoriametrics: 1.112.0 -> 1.113.0
+Date: Sun, 23 Mar 2025 18:31:00 +0000
+Message-ID: <388714.c2746355890@nixpkgs.nixlore.dev>
+In-Reply-To: <388714@nixpkgs.nixlore.dev>
+References: <388714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388969
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388714#issuecomment-2746355890
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e365012c4fbff3810bb082e7230b3defd42669fe.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5306

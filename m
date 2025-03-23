@@ -1,27 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] creek: init at 0.4.2
-Date: Sun, 23 Mar 2025 11:24:35 +0000
-Message-ID: <392212.rc2009083863@nixpkgs.nixlore.dev>
-In-Reply-To: <392212.rc2009083177@nixpkgs.nixlore.dev>
-References: <392212@nixpkgs.nixlore.dev> <392212.rc2009083177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: use breakpointHook to debug tests with pdb & ssh; add `dump()` function
+Date: Sun, 23 Mar 2025 11:27:18 +0000
+Message-ID: <392117.rc2009084631@nixpkgs.nixlore.dev>
+In-Reply-To: <392117.patch.22ec464bc501@nixpkgs.nixlore.dev>
+References: <392117@nixpkgs.nixlore.dev> <392117.patch.22ec464bc501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392212#discussion_r2009083863
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392117#discussion_r2009084631
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/creek/build.zig.zon.nix b/pkgs/by-name/cr/creek/build.zig.zon.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +  fetchurl,
-> +  fetchgit,
-> +  runCommandLocal,
-> +  zig,
-> +  name ? "zig-packages",
-> +}:
-> +with builtins;
-> +with lib;
+> diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
+> @@ -48,6 +48,10 @@ def error(self, *args, **kwargs) -> None:  # type: ignore
+>      def log_test_error(self, *args, **kwargs) -> None:  # type:ignore
+>          pass
+>  
+> +    @abstractmethod
+> +    def dump(self, *args, **kwargs) -> None:  # type:ignore
 
-I realize the file is generated. The generator must be updated to not generate `with` statements.
+I'm not convinced by this new `dump` function, the `print` function is basically universal to print something out and I don't see the point of having it not have the 'provenance' prefix by default 🤔
+
+I believe the _default_ behavior should be to have the prefix.
+And for special cases we could expose the non-prefix print as `raw_print`/`direct_print`/`original_print` ?

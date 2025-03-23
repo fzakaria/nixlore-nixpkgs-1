@@ -1,15 +1,15 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport 386424 to release 24.11
-Date: Sun, 23 Mar 2025 21:52:55 +0000
-Message-ID: <388329.closed.1742766775@nixpkgs.nixlore.dev>
-In-Reply-To: <388329@nixpkgs.nixlore.dev>
-References: <388329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vowpal-wabbit: 9.6.0 -> 9.10.0
+Date: Sun, 23 Mar 2025 22:36:37 +0000
+Message-ID: <388553.merged.1742769397@nixpkgs.nixlore.dev>
+In-Reply-To: <388553@nixpkgs.nixlore.dev>
+References: <388553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388329
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388553
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9812a1137a318babdf419372999fb0ad51058920.

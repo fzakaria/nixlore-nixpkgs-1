@@ -1,240 +1,724 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] vimPlugins: automate non-generated plugin calls
-Date: Sun, 23 Mar 2025 18:24:41 +0000
-Message-ID: <392471.patch.eec836cd7d1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] vimPlugins.vim2nix: move to non-generated
+Date: Sun, 23 Mar 2025 18:24:42 +0000
+Message-ID: <392471.patch.baa373b98506@nixpkgs.nixlore.dev>
 In-Reply-To: <392471@nixpkgs.nixlore.dev>
 References: <392471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471/commits/eec836cd7d1e6c44de63f569ecc5efd5591d491c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471/commits/baa373b985069a77d4fb0c043eb5743bc800f773
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move the non-generated plugins to using a function call that iterates
-over the folders in the non-generated directory so we don't need them in
-overrides.nix
 ---
- .../editors/vim/plugins/default.nix           |  7 ++++
- .../editors/vim/plugins/overrides.nix         | 42 -------------------
- 2 files changed, 7 insertions(+), 42 deletions(-)
+ .../plugins/non-generated/vim2nix/default.nix |  10 +
+ .../non-generated/vim2nix/src/README.txt      |   3 +
+ .../non-generated/vim2nix/src/addon-info.json |   1 +
+ .../vim2nix/src/autoload/nix.vim              | 307 ++++++++++++++++++
+ .../editors/vim/plugins/overrides.nix         |   7 -
+ .../editors/vim/plugins/vim2nix/README.txt    |   3 -
+ .../vim/plugins/vim2nix/addon-info.json       |   1 -
+ .../vim/plugins/vim2nix/autoload/nix.vim      | 307 ------------------
+ 8 files changed, 321 insertions(+), 318 deletions(-)
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vim2nix/default.nix
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/README.txt
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/addon-info.json
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/autoload/nix.vim
+ delete mode 100644 pkgs/applications/editors/vim/plugins/vim2nix/README.txt
+ delete mode 100644 pkgs/applications/editors/vim/plugins/vim2nix/addon-info.json
+ delete mode 100644 pkgs/applications/editors/vim/plugins/vim2nix/autoload/nix.vim
 
-diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
-index b699c66b47c8..d04632599e22 100644
---- a/pkgs/applications/editors/vim/plugins/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/default.nix
-@@ -27,6 +27,12 @@ let
-     inherit buildVimPlugin;
-   };
- 
-+  nonGeneratedPlugins =
-+    self: super:
-+    lib.mapAttrs (name: _: callPackage (./non-generated + "/${name}") { }) (
-+      lib.filterAttrs (name: type: type == "directory") (builtins.readDir ./non-generated)
-+    );
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/default.nix
+new file mode 100644
+index 000000000000..bd7c55a15d6a
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/default.nix
+@@ -0,0 +1,10 @@
++{
++  vimPlugins,
++  vimUtils,
++}:
++vimUtils.buildVimPlugin {
++  pname = "vim2nix";
++  version = "1.0";
++  src = ./src;
++  dependencies = [ vimPlugins.vim-addon-manager ];
++}
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/README.txt b/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/README.txt
+new file mode 100644
+index 000000000000..4263481461f1
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/README.txt
+@@ -0,0 +1,3 @@
++Usage see vim-utils.nix in nixpkgs
 +
-   plugins = callPackage ./generated.nix {
-     inherit buildVimPlugin;
-     inherit (neovimUtils) buildNeovimPlugin;
-@@ -49,6 +55,7 @@ lib.pipe initialPackages [
-   (extends plugins)
-   (extends luaPackagePlugins)
-   (extends nodePackagePlugins)
-+  (extends nonGeneratedPlugins)
-   (extends overrides)
-   (extends aliases)
-   lib.makeExtensible
++This code depends on vim-addon-manager
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/addon-info.json b/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/addon-info.json
+new file mode 100644
+index 000000000000..93ca9bc129b5
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/addon-info.json
+@@ -0,0 +1 @@
++{'dependencies': {'vim-addon-manager': {}}}
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/autoload/nix.vim b/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/autoload/nix.vim
+new file mode 100644
+index 000000000000..f6160795c5c8
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/non-generated/vim2nix/src/autoload/nix.vim
+@@ -0,0 +1,307 @@
++" usage example:
++"
++" call nix#ExportPluginsForNix({'path_to_nixpkgs': '/etc/nixos/nixpkgs', 'names': ["vim-addon-manager", "vim-addon-nix"], 'cache_file': 'cache'})
++let s:plugin_root = expand('<sfile>:h:h')
++
++fun! nix#ToNixAttrName(s) abort
++    return nix#ToNixName(a:s)
++endf
++
++fun! nix#ToNixName(s) abort
++  return substitute(substitute(a:s, '[:/.]', '-', 'g'), 'github-', '', 'g')
++endf
++
++fun! s:System(...)
++  let args = a:000
++  let r = call('vam#utils#System', args)
++  if r is 0
++    throw "command ".join(args, '').' failed'
++  else
++    return r
++  endif
++endf
++
++fun! nix#DependenciesFromCheckout(opts, name, repository, dir)
++  " check for dependencies
++  " vam#PluginDirFromName(a:name)
++  let info = vam#ReadAddonInfo(vam#AddonInfoFile(a:dir, a:name))
++  return keys(get(info, 'dependencies', {}))
++endf
++
++
++" without deps
++fun! nix#NixDerivation(opts, name, repository) abort
++  let n_a_name = nix#ToNixAttrName(a:name)
++  let n_n_name = nix#ToNixName(a:name)
++  let type = get(a:repository, 'type', '')
++  let created_notice = " # created by nix#NixDerivation"
++
++  let ancf = s:plugin_root.'/additional-nix-code/'.a:name
++  let additional_nix_code = file_readable(ancf) ? join(readfile(ancf), "\n") : ""
++
++  if type == 'git'
++    " should be using shell abstraction ..
++    echo 'fetching '. a:repository.url
++    let s = s:System('$ --fetch-submodules $ 2>&1',a:opts.nix_prefetch_git, a:repository.url)
++    let rev = matchstr(s, 'git revision is \zs[^\n\r]\+\ze')
++    let sha256 = matchstr(s, 'hash is \zs[^\n\r]\+\ze')
++    let dir = matchstr(s, 'path is \zs[^\n\r]\+\ze')
++    let date = matchstr(s, 'Commit date is \zs[0-9-]\+\ze')
++
++    let dependencies = nix#DependenciesFromCheckout(a:opts, a:name, a:repository, dir)
++    return {'n_a_name': n_a_name, 'n_n_name': n_n_name, 'dependencies': dependencies, 'derivation': join([
++          \ '  '.n_a_name.' = buildVimPlugin {'.created_notice,
++          \ '    name = "'.n_n_name.'-'.date.'";',
++          \ '    src = fetchgit {',
++          \ '      url = "'. a:repository.url .'";',
++          \ '      rev = "'.rev.'";',
++          \ '      sha256 = "'.sha256.'";',
++          \ '    };',
++          \ '    dependencies = ['.join(map(copy(dependencies), "'\"'.nix#ToNixAttrName(v:val).'\"'")).'];',
++          \ additional_nix_code,
++          \ '  };',
++          \ '',
++          \ '',
++          \ ], "\n")}
++
++  elseif type == 'hg'
++    " should be using shell abstraction ..
++    echo 'fetching '. a:repository.url
++    let s = s:System('$ $ 2>&1',a:opts.nix_prefetch_hg, a:repository.url)
++    let rev = matchstr(s, 'hg revision is \zs[^\n\r]\+\ze')
++    let sha256 = matchstr(s, 'hash is \zs[^\n\r]\+\ze')
++    let dir = matchstr(s, 'path is \zs[^\n\r]\+\ze')
++
++    let dependencies = nix#DependenciesFromCheckout(a:opts, a:name, a:repository, dir)
++    return {'n_a_name': n_a_name, 'n_n_name': n_n_name, 'dependencies': dependencies, 'derivation':  join([
++          \ '  '.n_a_name.' = buildVimPlugin {'.created_notice,
++          \ '    name = "'.n_n_name.'";',
++          \ '    src = fetchhg {',
++          \ '      url = "'. a:repository.url .'";',
++          \ '      rev = "'.rev.'";',
++          \ '      sha256 = "'.sha256.'";',
++          \ '    };',
++          \ '    dependencies = ['.join(map(copy(dependencies), "'\"'.nix#ToNixAttrName(v:val).'\"'")).'];',
++          \ additional_nix_code,
++          \ '  };',
++          \ '',
++          \ '',
++          \ ], "\n")}
++
++  elseif type == 'archive'
++    let sha256 = split(s:System('nix-prefetch-url $ 2>/dev/null', a:repository.url), "\n")[0]
++    " we should unpack the sources, look for the addon-info.json file ..
++    " however most packages who have the addon-info.json file also are on
++    " github thus will be of type "git" instead. The dependency information
++    " from vim-pi is encoded in the reposiotry. Thus this is likely to do the
++    " right thing most of the time.
++    let addon_info = get(a:repository, 'addon-info', {})
++    let dependencies = keys(get(addon_info, 'dependencies', {}))
++
++    return {'n_a_name': n_a_name, 'n_n_name': n_n_name, 'dependencies': dependencies, 'derivation':  join([
++          \ '  '.n_a_name.' = buildVimPlugin {'.created_notice,
++          \ '    name = "'.n_n_name.'";',
++          \ '    src = fetchurl {',
++          \ '      url = "'. a:repository.url .'";',
++          \ '      name = "'. a:repository.archive_name .'";',
++          \ '      sha256 = "'.sha256.'";',
++          \ '    };',
++          \ '    buildInputs = [ unzip ];',
++          \ '    dependencies = ['.join(map(copy(dependencies), "'\"'.nix#ToNixAttrName(v:val).'\"'")).'];',
++          \ '    meta = {',
++          \ '       homepage = "http://www.vim.org/scripts/script.php?script_id='.a:repository.vim_script_nr.'";',
++          \ '    };',
++          \ addon_info == {} ? '' : ('    addon_info = '.nix#ToNix(string(addon_info), [], "").';'),
++          \ additional_nix_code,
++          \ '  };',
++          \ '',
++          \ '',
++          \ ], "\n")}
++  else
++    throw a:name.' TODO: implement source '.string(a:repository)
++  endif
++endf
++
++" also tries to handle dependencies
++fun! nix#AddNixDerivation(opts, cache, name, ...) abort
++  if has_key(a:cache, a:name) | return | endif
++  let repository = a:0 > 0 ? a:1 : {}
++  let name = a:name
++
++  if repository == {}
++    call vam#install#LoadPool()
++    let list = matchlist(a:name, 'github:\([^/]*\)\%(\/\(.*\)\)\?$')
++    if len(list) > 0
++      if '' != list[2]
++        let name = list[2]
++        let repository = { 'type': 'git', 'owner': list[1], 'repo': list[2], 'url': 'https://github.com/'.list[1].'/'.list[2] }
++      else
++        let name = list[1]
++        let repository = { 'type': 'git', 'owner': list[1], 'repo': 'vim-addon-'.list[1], 'url': 'https://github.com/'.list[1].'/vim-addon-'.list[1] }
++      endif
++    else
++      let repository = get(g:vim_addon_manager.plugin_sources, a:name, {})
++      if repository == {}
++        throw "repository ".a:name." unkown!"
++      else
++          if repository.url =~ 'github'
++            let owner = matchstr(repository.url, 'github.com/\zs.\+\ze/')
++            let repo = matchstr(repository.url, '\/\zs[^\/]\+\ze$')
++            let url = repository.url
++            let repository = { 'type': 'git', 'owner': owner, 'repo': repo, 'url': url }
++          endif
++      endif
++    endif
++  endif
++
++  let a:cache[a:name] = nix#NixDerivation(a:opts, name, repository)
++
++  " take known dependencies into account:
++  let deps = get(a:cache[a:name], 'dependencies', [])
++  call extend(a:opts.names_to_process, deps)
++  call extend(a:opts.names_to_export,  deps)
++endfun
++
++fun! nix#TopNixOptsByParent(parents)
++  if (a:parents == [])
++    return {'ind': '  ', 'next_ind': '    ', 'sep': "\n"}
++  else
++    return {'ind': '', 'next_ind': '', 'sep': ' '}
++  endif
++endf
++
++fun! nix#ToNix(x, parents, opts_fun) abort
++  let opts = a:opts_fun == "" ? "" : call(a:opts_fun, [a:parents])
++  let next_parents = [a:x] + a:parents
++  let seps = a:0 > 1 ? a:2 : []
++
++  let ind = get(opts, 'ind', '')
++  let next_ind = get(opts, 'next_ind', ind.'  ')
++  let sep = get(opts, 'sep', ind.'  ')
++
++  if type(a:x) == type("")
++    return "''". substitute(a:x, '[$]', '$$', 'g')."''"
++  elseif type(a:x) == type({})
++    let s = ind."{".sep
++    for [k,v] in items(a:x)
++      let s .= '"'.k.'" = '.nix#ToNix(v, next_parents, a:opts_fun).";".sep
++      unlet k v
++    endfor
++    return  s.ind."}"
++
++    " let s = ind."{\n"
++    " for [k,v] in items(a:x)
++    "   let s .= next_ind . nix#ToNix(k).' = '.nix#ToNix(v, next_ind)."\n"
++    "   unlet k v
++    " endfor
++    " return  s.ind."}\n"
++  elseif type(a:x) == type([])
++    let s = ind."[".sep
++    for v in a:x
++      let s .= next_ind . nix#ToNix(v, next_parents, a:opts_fun)."".sep
++      unlet v
++    endfor
++    return s.ind."]"
++  endif
++endf
++
++
++" with dependencies
++" opts.cache_file (caches the checkout and dependency information
++" opts.path_to_nixpkgs or  opts.nix_prefetch_{git,hg}
++" opts.plugin_dictionaries: list of any
++"     - string
++"     - dictionary having key name or names
++" This is so that plugin script files can be loaded/ merged
++fun! nix#ExportPluginsForNix(opts) abort
++  let cache_file = get(a:opts, 'cache_file', '')
++
++  let opts = a:opts
++
++  " set nix_prefetch_* scripts
++  for scm in ['git', 'hg']
++    if !has_key(opts, 'nix_prefetch_'.scm)
++      let opts['nix_prefetch_'.scm] = a:opts.path_to_nixpkgs.'/pkgs/build-support/fetch'.scm.'/nix-prefetch-'.scm
++    endif
++  endfor
++
++  " create list of names from dictionaries
++  let a:opts.names_to_process = []
++  for x in a:opts.plugin_dictionaries
++    if type(x) == type('')
++      call add(opts.names_to_process, x)
++    elseif type(x) == type({}) && has_key(x, 'name')
++      call add(opts.names_to_process, x.name)
++    elseif type(x) == type({}) && has_key(x, 'names')
++      call extend(opts.names_to_process, x.names)
++    else
++      throw "unexpected"
++    endif
++    unlet x
++  endfor
++  let a:opts.names_to_export = a:opts.names_to_process
++
++  let cache = (cache_file == '' || !filereadable(cache_file)) ? {} : eval(readfile(cache_file)[0])
++  let failed = {}
++  while len(opts.names_to_process) > 0
++    let name = opts.names_to_process[0]
++    if get(opts, 'try_catch', 1)
++      try
++        call nix#AddNixDerivation(opts, cache, name)
++      catch /.*/
++        echom 'failed : '.name.' '.v:exception
++        let failed[name] = v:exception
++      endtry
++    else
++      call nix#AddNixDerivation(opts, cache, name)
++    endif
++    let opts.names_to_process = opts.names_to_process[1:]
++  endwhile
++  echom join(keys(failed), ", ")
++  echom string(failed)
++
++  if cache_file != ''
++    call writefile([string(cache)], cache_file)
++  endif
++
++  enew
++
++  let uniq = {}
++  for x in a:opts.names_to_export
++    let uniq[x] = 1
++  endfor
++
++  for k in sort(keys(uniq))
++    call append('$', split(cache[k].derivation,"\n"))
++  endfor
++
++  " for VAM users output vam.pluginDictionaries which can be fed to
++  " vim_customizable.customize.vimrc.vam.pluginDictionaries
++  call append('$', ["", "", "", '# vam.pluginDictionaries'])
++
++  let ns = []
++  for x in a:opts.plugin_dictionaries
++    if type(x) == type("")
++      call add(ns, nix#ToNixAttrName(x))
++    elseif type(x) == type({})
++      if has_key(x, 'name')
++        call add(ns, extend({'name': nix#ToNixAttrName(x.name)}, x, "keep"))
++      elseif has_key(x, 'names')
++        call add(ns, extend({'names': map(copy(x.names), 'nix#ToNixAttrName(v:val)')}, x, "keep"))
++      else
++        throw "unexpected"
++      endif
++    else
++      throw "unexpected"
++    endif
++    unlet x
++  endfor
++
++  call append('$', split(nix#ToNix(ns, [], 'nix#TopNixOptsByParent'), "\n"))
++
++  " failures:
++  for [k,v] in items(failed)
++    call append('$', ['# '.k.', failure: '.v])
++    unlet k v
++  endfor
++endf
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 2f1eeab649f0..752e56823a81 100644
+index 752e56823a81..2e9996c6c1b4 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -229,8 +229,6 @@ in
-     ];
+@@ -3480,13 +3480,6 @@ in
+     meta.homepage = "https://github.com/ackyshake/VimCompletesMe/";
    };
  
--  avante-nvim = callPackage ./non-generated/avante-nvim { };
+-  vim2nix = buildVimPlugin {
+-    pname = "vim2nix";
+-    version = "1.0";
+-    src = ./vim2nix;
+-    dependencies = [ self.vim-addon-manager ];
+-  };
 -
-   aw-watcher-vim = super.aw-watcher-vim.overrideAttrs {
-     patches = [
-       (replaceVars ./patches/aw-watcher-vim/program_paths.patch {
-@@ -298,8 +296,6 @@ in
-     meta.homepage = "https://github.com/sblumentritt/bitbake.vim/";
-   };
- 
--  blink-cmp = callPackage ./non-generated/blink-cmp { };
+   vimsence = super.vimsence.overrideAttrs {
+     meta = with lib; {
+       description = "Discord rich presence for Vim";
+diff --git a/pkgs/applications/editors/vim/plugins/vim2nix/README.txt b/pkgs/applications/editors/vim/plugins/vim2nix/README.txt
+deleted file mode 100644
+index 4263481461f1..000000000000
+--- a/pkgs/applications/editors/vim/plugins/vim2nix/README.txt
++++ /dev/null
+@@ -1,3 +0,0 @@
+-Usage see vim-utils.nix in nixpkgs
 -
-   blink-cmp-copilot = super.blink-cmp-copilot.overrideAttrs {
-     dependencies = [ self.copilot-lua ];
-   };
-@@ -320,8 +316,6 @@ in
-     dependencies = [ self.blink-cmp ];
-   };
- 
--  blink-pairs = callPackage ./non-generated/blink-pairs { };
+-This code depends on vim-addon-manager
+diff --git a/pkgs/applications/editors/vim/plugins/vim2nix/addon-info.json b/pkgs/applications/editors/vim/plugins/vim2nix/addon-info.json
+deleted file mode 100644
+index 93ca9bc129b5..000000000000
+--- a/pkgs/applications/editors/vim/plugins/vim2nix/addon-info.json
++++ /dev/null
+@@ -1 +0,0 @@
+-{'dependencies': {'vim-addon-manager': {}}}
+diff --git a/pkgs/applications/editors/vim/plugins/vim2nix/autoload/nix.vim b/pkgs/applications/editors/vim/plugins/vim2nix/autoload/nix.vim
+deleted file mode 100644
+index f6160795c5c8..000000000000
+--- a/pkgs/applications/editors/vim/plugins/vim2nix/autoload/nix.vim
++++ /dev/null
+@@ -1,307 +0,0 @@
+-" usage example:
+-"
+-" call nix#ExportPluginsForNix({'path_to_nixpkgs': '/etc/nixos/nixpkgs', 'names': ["vim-addon-manager", "vim-addon-nix"], 'cache_file': 'cache'})
+-let s:plugin_root = expand('<sfile>:h:h')
 -
-   bluloco-nvim = super.bluloco-nvim.overrideAttrs {
-     dependencies = [ self.lush-nvim ];
-   };
-@@ -378,8 +372,6 @@ in
-     ];
-   };
- 
--  clangd_extensions-nvim = callPackage ./non-generated/clangd_extensions-nvim { };
+-fun! nix#ToNixAttrName(s) abort
+-    return nix#ToNixName(a:s)
+-endf
 -
-   clang_complete = super.clang_complete.overrideAttrs {
-     # In addition to the arguments you pass to your compiler, you also need to
-     # specify the path of the C++ std header (if you are using C++).
-@@ -431,8 +423,6 @@ in
-     ];
-   };
- 
--  cmp-async-path = callPackage ./non-generated/cmp-async-path { };
+-fun! nix#ToNixName(s) abort
+-  return substitute(substitute(a:s, '[:/.]', '-', 'g'), 'github-', '', 'g')
+-endf
 -
-   cmp-beancount = super.cmp-beancount.overrideAttrs {
-     checkInputs = [ self.nvim-cmp ];
-   };
-@@ -753,8 +743,6 @@ in
-       '';
-     };
- 
--  codesnap-nvim = callPackage ./non-generated/codesnap-nvim { };
+-fun! s:System(...)
+-  let args = a:000
+-  let r = call('vam#utils#System', args)
+-  if r is 0
+-    throw "command ".join(args, '').' failed'
+-  else
+-    return r
+-  endif
+-endf
 -
-   codewindow-nvim = super.codewindow-nvim.overrideAttrs {
-     dependencies = [ self.nvim-treesitter ];
-   };
-@@ -880,8 +868,6 @@ in
-     ];
-   };
- 
--  cord-nvim = callPackage ./non-generated/cord-nvim { };
+-fun! nix#DependenciesFromCheckout(opts, name, repository, dir)
+-  " check for dependencies
+-  " vam#PluginDirFromName(a:name)
+-  let info = vam#ReadAddonInfo(vam#AddonInfoFile(a:dir, a:name))
+-  return keys(get(info, 'dependencies', {}))
+-endf
 -
-   cornelis = super.cornelis.overrideAttrs {
-     dependencies = [ self.vim-textobj-user ];
-     opt = [ self.vim-which-key ];
-@@ -1289,8 +1275,6 @@ in
-     configurePhase = "cd plugins/nvim";
-   };
- 
--  gitlab-vim = callPackage ./non-generated/gitlab-vim { };
 -
-   gitlinker-nvim = super.gitlinker-nvim.overrideAttrs {
-     dependencies = [ self.plenary-nvim ];
-   };
-@@ -1373,8 +1357,6 @@ in
-     ];
-   };
- 
--  hare-vim = callPackage ./non-generated/hare-vim { };
+-" without deps
+-fun! nix#NixDerivation(opts, name, repository) abort
+-  let n_a_name = nix#ToNixAttrName(a:name)
+-  let n_n_name = nix#ToNixName(a:name)
+-  let type = get(a:repository, 'type', '')
+-  let created_notice = " # created by nix#NixDerivation"
 -
-   harpoon = super.harpoon.overrideAttrs {
-     dependencies = [ self.plenary-nvim ];
-   };
-@@ -1521,8 +1503,6 @@ in
-     '';
-   };
- 
--  LanguageClient-neovim = callPackage ./non-generated/LanguageClient-neovim { };
+-  let ancf = s:plugin_root.'/additional-nix-code/'.a:name
+-  let additional_nix_code = file_readable(ancf) ? join(readfile(ancf), "\n") : ""
 -
-   LazyVim = super.LazyVim.overrideAttrs {
-     # Any other dependency is optional
-     dependencies = [ self.lazy-nvim ];
-@@ -1708,8 +1688,6 @@ in
-     dependencies = [ self.plenary-nvim ];
-   };
- 
--  lsp_lines-nvim = callPackage ./non-generated/lsp_lines-nvim { };
+-  if type == 'git'
+-    " should be using shell abstraction ..
+-    echo 'fetching '. a:repository.url
+-    let s = s:System('$ --fetch-submodules $ 2>&1',a:opts.nix_prefetch_git, a:repository.url)
+-    let rev = matchstr(s, 'git revision is \zs[^\n\r]\+\ze')
+-    let sha256 = matchstr(s, 'hash is \zs[^\n\r]\+\ze')
+-    let dir = matchstr(s, 'path is \zs[^\n\r]\+\ze')
+-    let date = matchstr(s, 'Commit date is \zs[0-9-]\+\ze')
 -
-   ltex_extra-nvim = super.ltex_extra-nvim.overrideAttrs {
-     # Other modules require setup call first
-     nvimRequireCheck = "ltex_extra";
-@@ -1899,8 +1877,6 @@ in
-     ];
-   };
- 
--  moveline-nvim = callPackage ./non-generated/moveline-nvim { };
+-    let dependencies = nix#DependenciesFromCheckout(a:opts, a:name, a:repository, dir)
+-    return {'n_a_name': n_a_name, 'n_n_name': n_n_name, 'dependencies': dependencies, 'derivation': join([
+-          \ '  '.n_a_name.' = buildVimPlugin {'.created_notice,
+-          \ '    name = "'.n_n_name.'-'.date.'";',
+-          \ '    src = fetchgit {',
+-          \ '      url = "'. a:repository.url .'";',
+-          \ '      rev = "'.rev.'";',
+-          \ '      sha256 = "'.sha256.'";',
+-          \ '    };',
+-          \ '    dependencies = ['.join(map(copy(dependencies), "'\"'.nix#ToNixAttrName(v:val).'\"'")).'];',
+-          \ additional_nix_code,
+-          \ '  };',
+-          \ '',
+-          \ '',
+-          \ ], "\n")}
 -
-   multicursors-nvim = super.multicursors-nvim.overrideAttrs {
-     dependencies = with self; [
-       nvim-treesitter
-@@ -2360,8 +2336,6 @@ in
-     dependencies = [ self.nvim-dap ];
-   };
- 
--  nvim-dbee = callPackage ./non-generated/nvim-dbee { };
+-  elseif type == 'hg'
+-    " should be using shell abstraction ..
+-    echo 'fetching '. a:repository.url
+-    let s = s:System('$ $ 2>&1',a:opts.nix_prefetch_hg, a:repository.url)
+-    let rev = matchstr(s, 'hg revision is \zs[^\n\r]\+\ze')
+-    let sha256 = matchstr(s, 'hash is \zs[^\n\r]\+\ze')
+-    let dir = matchstr(s, 'path is \zs[^\n\r]\+\ze')
 -
-   nvim-FeMaco-lua = super.nvim-FeMaco-lua.overrideAttrs {
-     dependencies = [ self.nvim-treesitter ];
-   };
-@@ -2426,8 +2400,6 @@ in
-     dependencies = [ self.nvim-java-core ];
-   };
- 
--  nvim-julia-autotest = callPackage ./non-generated/nvim-julia-autotest { };
+-    let dependencies = nix#DependenciesFromCheckout(a:opts, a:name, a:repository, dir)
+-    return {'n_a_name': n_a_name, 'n_n_name': n_n_name, 'dependencies': dependencies, 'derivation':  join([
+-          \ '  '.n_a_name.' = buildVimPlugin {'.created_notice,
+-          \ '    name = "'.n_n_name.'";',
+-          \ '    src = fetchhg {',
+-          \ '      url = "'. a:repository.url .'";',
+-          \ '      rev = "'.rev.'";',
+-          \ '      sha256 = "'.sha256.'";',
+-          \ '    };',
+-          \ '    dependencies = ['.join(map(copy(dependencies), "'\"'.nix#ToNixAttrName(v:val).'\"'")).'];',
+-          \ additional_nix_code,
+-          \ '  };',
+-          \ '',
+-          \ '',
+-          \ ], "\n")}
 -
-   nvim-lsp-file-operations = super.nvim-lsp-file-operations.overrideAttrs {
-     dependencies = [ self.plenary-nvim ];
-   };
-@@ -2502,8 +2474,6 @@ in
-     nvimSkipModule = "snippets.utils.cmp";
-   };
- 
--  nvim-spectre = callPackage ./non-generated/nvim-spectre { };
+-  elseif type == 'archive'
+-    let sha256 = split(s:System('nix-prefetch-url $ 2>/dev/null', a:repository.url), "\n")[0]
+-    " we should unpack the sources, look for the addon-info.json file ..
+-    " however most packages who have the addon-info.json file also are on
+-    " github thus will be of type "git" instead. The dependency information
+-    " from vim-pi is encoded in the reposiotry. Thus this is likely to do the
+-    " right thing most of the time.
+-    let addon_info = get(a:repository, 'addon-info', {})
+-    let dependencies = keys(get(addon_info, 'dependencies', {}))
 -
-   nvim-surround = super.nvim-surround.overrideAttrs {
-     # Optional treesitter integration
-     nvimSkipModule = "nvim-surround.queries";
-@@ -2824,8 +2794,6 @@ in
-   quicker-nvim = super.quicker-nvim.overrideAttrs {
-   };
- 
--  rainbow-delimiters-nvim = callPackage ./non-generated/rainbow-delimiters-nvim { };
+-    return {'n_a_name': n_a_name, 'n_n_name': n_n_name, 'dependencies': dependencies, 'derivation':  join([
+-          \ '  '.n_a_name.' = buildVimPlugin {'.created_notice,
+-          \ '    name = "'.n_n_name.'";',
+-          \ '    src = fetchurl {',
+-          \ '      url = "'. a:repository.url .'";',
+-          \ '      name = "'. a:repository.archive_name .'";',
+-          \ '      sha256 = "'.sha256.'";',
+-          \ '    };',
+-          \ '    buildInputs = [ unzip ];',
+-          \ '    dependencies = ['.join(map(copy(dependencies), "'\"'.nix#ToNixAttrName(v:val).'\"'")).'];',
+-          \ '    meta = {',
+-          \ '       homepage = "http://www.vim.org/scripts/script.php?script_id='.a:repository.vim_script_nr.'";',
+-          \ '    };',
+-          \ addon_info == {} ? '' : ('    addon_info = '.nix#ToNix(string(addon_info), [], "").';'),
+-          \ additional_nix_code,
+-          \ '  };',
+-          \ '',
+-          \ '',
+-          \ ], "\n")}
+-  else
+-    throw a:name.' TODO: implement source '.string(a:repository)
+-  endif
+-endf
 -
-   range-highlight-nvim = super.range-highlight-nvim.overrideAttrs {
-     dependencies = [ self.cmd-parser-nvim ];
-   };
-@@ -2927,8 +2895,6 @@ in
-     dependencies = [ self.nui-nvim ];
-   };
- 
--  sg-nvim = callPackage ./non-generated/sg-nvim { };
+-" also tries to handle dependencies
+-fun! nix#AddNixDerivation(opts, cache, name, ...) abort
+-  if has_key(a:cache, a:name) | return | endif
+-  let repository = a:0 > 0 ? a:1 : {}
+-  let name = a:name
 -
-   skim = buildVimPlugin {
-     pname = "skim";
-     inherit (skim) version;
-@@ -3005,8 +2971,6 @@ in
-     ];
-   };
- 
--  sniprun = callPackage ./non-generated/sniprun { };
+-  if repository == {}
+-    call vam#install#LoadPool()
+-    let list = matchlist(a:name, 'github:\([^/]*\)\%(\/\(.*\)\)\?$')
+-    if len(list) > 0
+-      if '' != list[2]
+-        let name = list[2]
+-        let repository = { 'type': 'git', 'owner': list[1], 'repo': list[2], 'url': 'https://github.com/'.list[1].'/'.list[2] }
+-      else
+-        let name = list[1]
+-        let repository = { 'type': 'git', 'owner': list[1], 'repo': 'vim-addon-'.list[1], 'url': 'https://github.com/'.list[1].'/vim-addon-'.list[1] }
+-      endif
+-    else
+-      let repository = get(g:vim_addon_manager.plugin_sources, a:name, {})
+-      if repository == {}
+-        throw "repository ".a:name." unkown!"
+-      else
+-          if repository.url =~ 'github'
+-            let owner = matchstr(repository.url, 'github.com/\zs.\+\ze/')
+-            let repo = matchstr(repository.url, '\/\zs[^\/]\+\ze$')
+-            let url = repository.url
+-            let repository = { 'type': 'git', 'owner': owner, 'repo': repo, 'url': url }
+-          endif
+-      endif
+-    endif
+-  endif
 -
-   # The GitHub repository returns 404, which breaks the update script
-   Spacegray-vim = buildVimPlugin {
-     pname = "Spacegray.vim";
-@@ -3639,8 +3603,6 @@ in
-     passthru.python3Dependencies = ps: with ps; [ beancount ];
-   };
- 
--  vim-clap = callPackage ./non-generated/vim-clap { };
+-  let a:cache[a:name] = nix#NixDerivation(a:opts, name, repository)
 -
-   vim-codefmt = super.vim-codefmt.overrideAttrs {
-     dependencies = [ self.vim-maktaba ];
-   };
-@@ -3771,8 +3733,6 @@ in
-     '';
-   };
- 
--  vim-markdown-composer = callPackage ./non-generated/vim-markdown-composer { };
+-  " take known dependencies into account:
+-  let deps = get(a:cache[a:name], 'dependencies', [])
+-  call extend(a:opts.names_to_process, deps)
+-  call extend(a:opts.names_to_export,  deps)
+-endfun
 -
-   vim-matchup = super.vim-matchup.overrideAttrs {
-     # Optional treesitter integration
-     nvimSkipModule = "treesitter-matchup.third-party.query";
-@@ -3818,8 +3778,6 @@ in
-     dependencies = [ self.vim-repeat ];
-   };
- 
--  vim-stationeers-ic10-syntax = callPackage ./non-generated/vim-stationeers-ic10-syntax { };
+-fun! nix#TopNixOptsByParent(parents)
+-  if (a:parents == [])
+-    return {'ind': '  ', 'next_ind': '    ', 'sep': "\n"}
+-  else
+-    return {'ind': '', 'next_ind': '', 'sep': ' '}
+-  endif
+-endf
 -
-   vim-stylish-haskell = super.vim-stylish-haskell.overrideAttrs (old: {
-     postPatch =
-       old.postPatch or ""
+-fun! nix#ToNix(x, parents, opts_fun) abort
+-  let opts = a:opts_fun == "" ? "" : call(a:opts_fun, [a:parents])
+-  let next_parents = [a:x] + a:parents
+-  let seps = a:0 > 1 ? a:2 : []
+-
+-  let ind = get(opts, 'ind', '')
+-  let next_ind = get(opts, 'next_ind', ind.'  ')
+-  let sep = get(opts, 'sep', ind.'  ')
+-
+-  if type(a:x) == type("")
+-    return "''". substitute(a:x, '[$]', '$$', 'g')."''"
+-  elseif type(a:x) == type({})
+-    let s = ind."{".sep
+-    for [k,v] in items(a:x)
+-      let s .= '"'.k.'" = '.nix#ToNix(v, next_parents, a:opts_fun).";".sep
+-      unlet k v
+-    endfor
+-    return  s.ind."}"
+-
+-    " let s = ind."{\n"
+-    " for [k,v] in items(a:x)
+-    "   let s .= next_ind . nix#ToNix(k).' = '.nix#ToNix(v, next_ind)."\n"
+-    "   unlet k v
+-    " endfor
+-    " return  s.ind."}\n"
+-  elseif type(a:x) == type([])
+-    let s = ind."[".sep
+-    for v in a:x
+-      let s .= next_ind . nix#ToNix(v, next_parents, a:opts_fun)."".sep
+-      unlet v
+-    endfor
+-    return s.ind."]"
+-  endif
+-endf
+-
+-
+-" with dependencies
+-" opts.cache_file (caches the checkout and dependency information
+-" opts.path_to_nixpkgs or  opts.nix_prefetch_{git,hg}
+-" opts.plugin_dictionaries: list of any
+-"     - string
+-"     - dictionary having key name or names
+-" This is so that plugin script files can be loaded/ merged
+-fun! nix#ExportPluginsForNix(opts) abort
+-  let cache_file = get(a:opts, 'cache_file', '')
+-
+-  let opts = a:opts
+-
+-  " set nix_prefetch_* scripts
+-  for scm in ['git', 'hg']
+-    if !has_key(opts, 'nix_prefetch_'.scm)
+-      let opts['nix_prefetch_'.scm] = a:opts.path_to_nixpkgs.'/pkgs/build-support/fetch'.scm.'/nix-prefetch-'.scm
+-    endif
+-  endfor
+-
+-  " create list of names from dictionaries
+-  let a:opts.names_to_process = []
+-  for x in a:opts.plugin_dictionaries
+-    if type(x) == type('')
+-      call add(opts.names_to_process, x)
+-    elseif type(x) == type({}) && has_key(x, 'name')
+-      call add(opts.names_to_process, x.name)
+-    elseif type(x) == type({}) && has_key(x, 'names')
+-      call extend(opts.names_to_process, x.names)
+-    else
+-      throw "unexpected"
+-    endif
+-    unlet x
+-  endfor
+-  let a:opts.names_to_export = a:opts.names_to_process
+-
+-  let cache = (cache_file == '' || !filereadable(cache_file)) ? {} : eval(readfile(cache_file)[0])
+-  let failed = {}
+-  while len(opts.names_to_process) > 0
+-    let name = opts.names_to_process[0]
+-    if get(opts, 'try_catch', 1)
+-      try
+-        call nix#AddNixDerivation(opts, cache, name)
+-      catch /.*/
+-        echom 'failed : '.name.' '.v:exception
+-        let failed[name] = v:exception
+-      endtry
+-    else
+-      call nix#AddNixDerivation(opts, cache, name)
+-    endif
+-    let opts.names_to_process = opts.names_to_process[1:]
+-  endwhile
+-  echom join(keys(failed), ", ")
+-  echom string(failed)
+-
+-  if cache_file != ''
+-    call writefile([string(cache)], cache_file)
+-  endif
+-
+-  enew
+-
+-  let uniq = {}
+-  for x in a:opts.names_to_export
+-    let uniq[x] = 1
+-  endfor
+-
+-  for k in sort(keys(uniq))
+-    call append('$', split(cache[k].derivation,"\n"))
+-  endfor
+-
+-  " for VAM users output vam.pluginDictionaries which can be fed to
+-  " vim_customizable.customize.vimrc.vam.pluginDictionaries
+-  call append('$', ["", "", "", '# vam.pluginDictionaries'])
+-
+-  let ns = []
+-  for x in a:opts.plugin_dictionaries
+-    if type(x) == type("")
+-      call add(ns, nix#ToNixAttrName(x))
+-    elseif type(x) == type({})
+-      if has_key(x, 'name')
+-        call add(ns, extend({'name': nix#ToNixAttrName(x.name)}, x, "keep"))
+-      elseif has_key(x, 'names')
+-        call add(ns, extend({'names': map(copy(x.names), 'nix#ToNixAttrName(v:val)')}, x, "keep"))
+-      else
+-        throw "unexpected"
+-      endif
+-    else
+-      throw "unexpected"
+-    endif
+-    unlet x
+-  endfor
+-
+-  call append('$', split(nix#ToNix(ns, [], 'nix#TopNixOptsByParent'), "\n"))
+-
+-  " failures:
+-  for [k,v] in items(failed)
+-    call append('$', ['# '.k.', failure: '.v])
+-    unlet k v
+-  endfor
+-endf

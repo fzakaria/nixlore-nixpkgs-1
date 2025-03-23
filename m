@@ -1,15 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wastebin: 2.7.1 -> 3.0.0
-Date: Sun, 23 Mar 2025 11:54:03 +0000
-Message-ID: <387581.closed.1742730843@nixpkgs.nixlore.dev>
-In-Reply-To: <387581@nixpkgs.nixlore.dev>
-References: <387581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules.njs: Fix build, 0.8.7 -> 0.8.9
+Date: Sun, 23 Mar 2025 12:18:15 +0000
+Message-ID: <387639.c2746180407@nixpkgs.nixlore.dev>
+In-Reply-To: <387639@nixpkgs.nixlore.dev>
+References: <387639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387581
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387639#issuecomment-2746180407
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000 could you review simple nginx module build fix? Thanks.

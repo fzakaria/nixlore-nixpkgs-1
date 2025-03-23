@@ -1,283 +1,47 @@
-From: "Junior" <cjuniorfox@gmail.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add wsdd2 NixOS service module
-Date: Sun, 23 Mar 2025 21:44:35 +0000
-Message-ID: <392523.patch.7259c939de16@nixpkgs.nixlore.dev>
-In-Reply-To: <392523@nixpkgs.nixlore.dev>
-References: <392523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rainfrog: 0.2.15 -> 0.2.16
+Date: Sun, 23 Mar 2025 21:44:40 +0000
+Message-ID: <392524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392523/commits/7259c939de16e5ade2885a085dab7ed9ab41b5a2
-X-GitHub-Login: cjuniorfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392524
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |   1 +
- .../network-filesystems/samba-wsdd2.nix       | 167 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/samba-wsdd2.nix                   |  23 +++
- pkgs/by-name/ws/wsdd2/package.nix             |  26 +++
- 5 files changed, 218 insertions(+)
- create mode 100644 nixos/modules/services/network-filesystems/samba-wsdd2.nix
- create mode 100644 nixos/tests/samba-wsdd2.nix
- create mode 100644 pkgs/by-name/ws/wsdd2/package.nix
+release notes: https://github.com/achristmascarl/rainfrog/releases/tag/v0.2.16
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 133ca8ef8d98..c5fa1f72a23e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1026,6 +1026,7 @@
-   ./services/network-filesystems/orangefs/server.nix
-   ./services/network-filesystems/rsyncd.nix
-   ./services/network-filesystems/samba-wsdd.nix
-+  ./services/network-filesystems/samba-wsdd2.nix
-   ./services/network-filesystems/samba.nix
-   ./services/network-filesystems/saunafs.nix
-   ./services/network-filesystems/tahoe.nix
-diff --git a/nixos/modules/services/network-filesystems/samba-wsdd2.nix b/nixos/modules/services/network-filesystems/samba-wsdd2.nix
-new file mode 100644
-index 000000000000..2bf86b5f3cb2
---- /dev/null
-+++ b/nixos/modules/services/network-filesystems/samba-wsdd2.nix
-@@ -0,0 +1,167 @@
-+{ config, lib, pkgs, ... }:
-+let
-+  cfg = config.services.samba-wsdd2;
-+  repeatFlag = flag: level:
-+    lib.concatStrings (builtins.genList (_: flag) level);
-+  args = lib.concatStringsSep " " ([
-+    (lib.optionalString cfg.ipv4Only "-4")
-+    (lib.optionalString cfg.ipv6Only "-6")
-+    (lib.optionalString cfg.udpOnly "-u")
-+    (lib.optionalString cfg.tcpOnly "-t")
-+    (lib.optionalString cfg.llmnrOnly "-l")
-+    (lib.optionalString cfg.wsddOnly "-w")
-+    (repeatFlag "-L" cfg.llmnrDebugLevel)
-+    (repeatFlag "-W" cfg.wsddDebugLevel)
-+    (lib.optionalString (cfg.interface != null) "-i ${cfg.interface}")
-+    (lib.optionalString (cfg.hostname != null) "-H ${cfg.hostname}")
-+    (lib.optionalString (cfg.aliases != null)
-+      ''-A "${lib.concatStringsSep "," cfg.aliases}"'')
-+    (lib.optionalString (cfg.netbiosName != null) "-N ${cfg.netbiosName}")
-+    (lib.optionalString (cfg.netbiosAliases != null)
-+      ''-B "${lib.concatStringsSep "," cfg.netbiosAliases}"'')
-+    (lib.optionalString (cfg.workgroup != null) "-G ${cfg.workgroup}")
-+    (lib.optionalString (cfg.bootParameters != null)
-+      ''-b "${cfg.bootParameters}"'')
-+  ]);
-+in {
-+  options.services.samba-wsdd2 = {
-+    enable = lib.mkEnableOption "Web Services Dynamic Discovery Daemon (wsdd2)";
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Open required firewall ports for WSDD2.";
-+    };
-+    ipv4Only = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Run wsdd2 as a daemon.";
-+    };
-+    ipv6Only = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable IPv6-only mode.";
-+    };
-+    udpOnly = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Use UDP-only mode.";
-+    };
-+    tcpOnly = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Use TCP-only mode.";
-+    };
-+    llmnrOnly = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable LLMNR-only mode.";
-+    };
-+    wsddOnly = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Enable WSDD-only mode.";
-+    };
-+    llmnrDebugLevel = lib.mkOption {
-+      type = lib.types.int;
-+      default = 0;
-+      description = "Set LLMNR debug level (e.g., 1 = -L, 2 = -LL, etc.).";
-+    };
-+    wsddDebugLevel = lib.mkOption {
-+      type = lib.types.int;
-+      default = 0;
-+      description = "Set WSDD debug level (e.g., 1 = -W, 2 = -WW, etc.).";
-+    };
-+    interface = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = null;
-+      description = "Network interface to bind to (e.g., br0).";
-+    };
-+    hostname = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = null;
-+      description = "Set host name for WSDD.";
-+    };
-+    aliases = lib.mkOption {
-+      type = lib.types.nullOr (lib.types.listOf lib.types.str);
-+      default = null;
-+      description = "Set host aliases.";
-+    };
-+    netbiosName = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = null;
-+      description = "NetBIOS name to advertise.";
-+    };
-+    netbiosAliases = lib.mkOption {
-+      type = lib.types.nullOr (lib.types.listOf lib.types.str);
-+      default = null;
-+      description = "NetBIOS aliases.";
-+    };
-+    workgroup = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = null;
-+      example = "HOME";
-+      description = "Set workgroup name.";
-+    };
-+    bootParameters = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = null;
-+      description = "Boot parameters in the format key1:val1,key2:val2,...";
-+    };
-+  };
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.samba-wsdd2 = {
-+      description = "Web Services Dynamic Discovery Daemon (wsdd2)";
-+      after = [ "network.target" ];
-+      wants = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        ExecStart = "${pkgs.wsdd2}/bin/wsdd2 ${args}";
-+        Restart = "always";
-+        RestartSec = "5s";
-+        # Security Hardening Options
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateMounts = true;
-+        PrivateTmp = true;
-+        PrivateUsers = false;
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectSystem = "strict";
-+        RestrictAddressFamilies =
-+          [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        RuntimeDirectoryMode = "0750";
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "~@cpu-emulation"
-+          "~@debug"
-+          "~@mount"
-+          "~@obsolete"
-+          "~@privileged"
-+          "~@resources"
-+        ];
-+        UMask = "0027";
-+      };
-+    };
-+    environment.systemPackages = [ pkgs.wsdd2 ];
-+
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedUDPPorts = [ 3702 5355 ]; # WS-Discovery + LLMNR multicast UDP
-+      allowedTCPPorts = [ 5355 ]; # LLMNR unicast TCP
-+      extraCommands = ''
-+        ip6tables -A INPUT -p udp -m udp --dport 3702 -d ff02::c -j ACCEPT
-+        ip6tables -A INPUT -p udp -m udp --dport 5355 -d ff02::1:3 -j ACCEPT
-+      '';
-+    };
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d1d13a452708..2512b6ce436d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1046,6 +1046,7 @@ in {
-   sabnzbd = handleTest ./sabnzbd.nix {};
-   samba = handleTest ./samba.nix {};
-   samba-wsdd = handleTest ./samba-wsdd.nix {};
-+  samba-wsdd2 = handleTest ./samba-wsdd2.nix {};
-   sane = handleTest ./sane.nix {};
-   sanoid = handleTest ./sanoid.nix {};
-   saunafs = handleTest ./saunafs.nix {};
-diff --git a/nixos/tests/samba-wsdd2.nix b/nixos/tests/samba-wsdd2.nix
-new file mode 100644
-index 000000000000..1a37831501b7
---- /dev/null
-+++ b/nixos/tests/samba-wsdd2.nix
-@@ -0,0 +1,23 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+
-+  {
-+    name = "samba-wsdd2";
-+    meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
-+
-+    nodes = {
-+      server_wsdd2 = { ... }: {
-+        services.samba-wsdd2 = {
-+          enable = true;
-+          openFirewall = true;
-+          interface = "eth1";
-+          workgroup = "WORKGROUP";
-+          hostname = "SERVER-WSDD";
-+        };
-+      };
-+    };
-+
-+    testScript = ''
-+      server_wsdd2.start()
-+      server_wsdd2.wait_for_unit("samba-wsdd2")
-+    '';
-+  })
-diff --git a/pkgs/by-name/ws/wsdd2/package.nix b/pkgs/by-name/ws/wsdd2/package.nix
-new file mode 100644
-index 000000000000..2c3253696b87
---- /dev/null
-+++ b/pkgs/by-name/ws/wsdd2/package.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, makeWrapper, lib }:
-+stdenv.mkDerivation rec {
-+  pname = "wsdd2";
-+  version = "1.8.7";
-+  src = fetchFromGitHub {
-+    owner = "Netgear";
-+    repo = "wsdd2";
-+    rev = "${version}";
-+    hash = "sha256-K0pGqcWzTgJGdQOIvrkXUPosgaOSL1lm81MEevK8YXk=";
-+  };
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ ];
-+  buildPhase = ''
-+    make
-+  '';
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    install -m755 wsdd2 $out/bin/wsdd2
-+  '';
-+  meta = with lib; {
-+    description = "WSD/LLMNR Discovery/Name Service Daemon";
-+    homepage = "https://github.com/Netgear/wsdd2";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392524
+base-commit: d496b54189b78d91941d3705939dd15f4724cbb4

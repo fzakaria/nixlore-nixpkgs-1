@@ -1,47 +1,31 @@
-From: "Matic Rupnik" <m@r.si>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] final
-Date: Sun, 23 Mar 2025 17:59:52 +0000
-Message-ID: <392467.patch.3882ed1a9463@nixpkgs.nixlore.dev>
-In-Reply-To: <392467@nixpkgs.nixlore.dev>
-References: <392467@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] hunspell: add version test
+Date: Sun, 23 Mar 2025 17:59:53 +0000
+Message-ID: <392466.patch.634aa190adfa@nixpkgs.nixlore.dev>
+In-Reply-To: <392466@nixpkgs.nixlore.dev>
+References: <392466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392467/commits/3882ed1a946357a52990dbf67bdf26ae0c446f0d
-X-GitHub-Login: mrupnikm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392466/commits/634aa190adfac70070ea719be52924f48a2360d7
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 26700cbc70fcc98eb90265da83850cb7ba153d11)
 ---
- .../networking/cluster/helm-sops/default.nix       | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/hunspell/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/cluster/helm-sops/default.nix b/pkgs/applications/networking/cluster/helm-sops/default.nix
-index f5d2381c2619..f8e502ee3952 100644
---- a/pkgs/applications/networking/cluster/helm-sops/default.nix
-+++ b/pkgs/applications/networking/cluster/helm-sops/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, buildGoModule, fetchFromGitHub, helm, sops }:
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  helm,
-+  sops,
-+}:
+diff --git a/pkgs/development/libraries/hunspell/default.nix b/pkgs/development/libraries/hunspell/default.nix
+index b061cc85031b..004db544daa4 100644
+--- a/pkgs/development/libraries/hunspell/default.nix
++++ b/pkgs/development/libraries/hunspell/default.nix
+@@ -57,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     tests = {
+       pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
++      version = testers.testVersion { package = finalAttrs.finalPackage; };
+     };
+   };
  
- buildGoModule rec {
-   pname = "helm-sops";
-@@ -12,7 +19,10 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-jynNpi9XRaLLW1rbvFTgX5CHDoJxagFpx9nGK0F2H0Y=";
- 
--  nativeBuildInputs = [ helm sops ];
-+  nativeBuildInputs = [
-+    helm
-+    sops
-+  ];
- 
-   meta = with lib; {
-     description = "A Helm plugin to encrypt secrets with SOPS";

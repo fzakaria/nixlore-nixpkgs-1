@@ -1,43 +1,21 @@
-From: "Pablo Ovelleiro Corral" <github@pablo.tools>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wastebin: 2.7.1 -> 3.0.0
-Date: Sun, 23 Mar 2025 11:52:56 +0000
-Message-ID: <392357.patch.97eb8e60bc4b@nixpkgs.nixlore.dev>
-In-Reply-To: <392357@nixpkgs.nixlore.dev>
-References: <392357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock: 1.8.1 -> 1.8.2
+Date: Sun, 23 Mar 2025 11:53:10 +0000
+Message-ID: <392333.r2708547777@nixpkgs.nixlore.dev>
+In-Reply-To: <392333@nixpkgs.nixlore.dev>
+References: <392333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392357/commits/97eb8e60bc4b9efc6efc2a90cd3f16f40fa51c7d
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392333#pullrequestreview-2708547777
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wastebin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wa/wastebin/package.nix b/pkgs/by-name/wa/wastebin/package.nix
-index eb0da83a3907..3b8e300d2696 100644
---- a/pkgs/by-name/wa/wastebin/package.nix
-+++ b/pkgs/by-name/wa/wastebin/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wastebin";
--  version = "2.7.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "matze";
-     repo = "wastebin";
-     rev = version;
--    hash = "sha256-O0nWjRiQBDclfbeulGjCZANXwQypV8uHHR5syuki5xE=";
-+    hash = "sha256-DuIT4jIxk+L7c+rWIzrNjNEs2Lv5mYqLeCAaBMsBCBg=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-WMofTTkJCcx+6vicrYfxJWTo1YCzheeGOE7LC5JQ8mM=";
-+  cargoHash = "sha256-Ui4Bns5A25VrNer6wpD0agYJQwxuIYWSOO26u1K8Vmc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+LGTM, merging.
+
+As for `swaylock`, primeos hasn't been around on GitHub for a while, perhaps it would be best to take over maintainership/add yourself to this package? If you are okay with this, that is.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

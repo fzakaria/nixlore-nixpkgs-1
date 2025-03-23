@@ -1,66 +1,49 @@
-From: "phucisstupid" <phucisstupid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug Report: Error in `maple-mono` Package in Nixpkgs
-Date: Sun, 23 Mar 2025 13:15:22 +0000
-Message-ID: <392297.c2746207563@nixpkgs.nixlore.dev>
-In-Reply-To: <392297@nixpkgs.nixlore.dev>
-References: <392297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.discordpy: 2.4.0 -> 2.5.2
+Date: Sun, 23 Mar 2025 13:15:41 +0000
+Message-ID: <392368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392297#issuecomment-2746207563
-X-GitHub-Login: phucisstupid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > nix-repl> pkgs.maple-mono.
-> > pkgs.maple-mono.CN
-> > pkgs.maple-mono.CN-unhinted
-> > pkgs.maple-mono.NF
-> > pkgs.maple-mono.NF-CN
-> > pkgs.maple-mono.NF-CN-unhinted
-> > pkgs.maple-mono.NF-unhinted
-> > pkgs.maple-mono.NL-CN
-> > pkgs.maple-mono.NL-CN-unhinted
-> > pkgs.maple-mono.NL-NF
-> > pkgs.maple-mono.NL-NF-CN
-> > pkgs.maple-mono.NL-NF-CN-unhinted
-> > pkgs.maple-mono.NL-NF-unhinted
-> > pkgs.maple-mono.NL-OTF
-> > pkgs.maple-mono.NL-TTF
-> > pkgs.maple-mono.NL-TTF-AutoHint
-> > pkgs.maple-mono.NL-Variable
-> > pkgs.maple-mono.NL-Woff2
-> > pkgs.maple-mono.Normal-CN
-> > pkgs.maple-mono.Normal-CN-unhinted
-> > pkgs.maple-mono.Normal-NF
-> > pkgs.maple-mono.Normal-NF-CN
-> > pkgs.maple-mono.Normal-NF-CN-unhinted
-> > pkgs.maple-mono.Normal-NF-unhinted
-> > pkgs.maple-mono.Normal-OTF
-> > pkgs.maple-mono.Normal-TTF
-> > pkgs.maple-mono.Normal-TTF-AutoHint
-> > pkgs.maple-mono.Normal-Variable
-> > pkgs.maple-mono.Normal-Woff2
-> > pkgs.maple-mono.NormalNL-CN
-> > pkgs.maple-mono.NormalNL-CN-unhinted
-> > pkgs.maple-mono.NormalNL-NF
-> > pkgs.maple-mono.NormalNL-NF-CN
-> > pkgs.maple-mono.NormalNL-NF-CN-unhinted
-> > pkgs.maple-mono.NormalNL-NF-unhinted
-> > pkgs.maple-mono.NormalNL-OTF
-> > pkgs.maple-mono.NormalNL-TTF
-> > pkgs.maple-mono.NormalNL-TTF-AutoHint
-> > pkgs.maple-mono.NormalNL-Variable
-> > pkgs.maple-mono.NormalNL-Woff2
-> > pkgs.maple-mono.opentype
-> > pkgs.maple-mono.override
-> > pkgs.maple-mono.overrideDerivation
-> > pkgs.maple-mono.recurseForDerivations
-> > pkgs.maple-mono.truetype
-> > pkgs.maple-mono.truetype-autohint
-> > pkgs.maple-mono.variable
-> > pkgs.maple-mono.woff2
-> 
-> ~`maple-mono`~-> `maple-mono.variable`
+Diff: https://github.com/Rapptz/discord.py/compare/refs/tags/v2.4.0...v2.5.2
 
-I see, It's like `nerd-fonts.hack`
+Changelog: https://github.com/Rapptz/discord.py/blob/v2.5.2/docs/whats_new.rst
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392368
+base-commit: 6ad06e146b0f15f08fd9c9780ac4484461fa1137

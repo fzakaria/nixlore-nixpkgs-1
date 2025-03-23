@@ -1,17 +1,17 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copilot-language-server: fix dynamically linked error in copilot-language-server derivation
-Date: Sun, 23 Mar 2025 16:28:31 +0000
-Message-ID: <391748.c2746299435@nixpkgs.nixlore.dev>
-In-Reply-To: <391748@nixpkgs.nixlore.dev>
-References: <391748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop{x86_64-linux; aarch64-linux; darwin}: 7.46.0 -> 7.47.0
+Date: Sun, 23 Mar 2025 16:29:59 +0000
+Message-ID: <391608.r2708637417@nixpkgs.nixlore.dev>
+In-Reply-To: <391608@nixpkgs.nixlore.dev>
+References: <391608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391748#issuecomment-2746299435
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391608#pullrequestreview-2708637417
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For commit messages visit the following two links:
-- https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
-- https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

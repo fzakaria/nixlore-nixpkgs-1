@@ -1,17 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] helm-sops: init at 20250205-1(dead)
-Date: Sun, 23 Mar 2025 19:49:33 +0000
-Message-ID: <392467.r2708715290@nixpkgs.nixlore.dev>
-In-Reply-To: <392467@nixpkgs.nixlore.dev>
-References: <392467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3packages.mlxtend: 0.23.3->0.23.4, python3packages.mlxtend: fix scikit-learn >=1.6.0 compat
+Date: Sun, 23 Mar 2025 19:50:20 +0000
+Message-ID: <392453.r2708718162@nixpkgs.nixlore.dev>
+In-Reply-To: <392453@nixpkgs.nixlore.dev>
+References: <392453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392467#pullrequestreview-2708715290
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392453#pullrequestreview-2708718162
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This pr should be titled `helm-sops: init at 20250205-1`. Please also make your commits match the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

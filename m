@@ -1,22 +1,53 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "thomie" <thomie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaak: build from source
-Date: Sun, 23 Mar 2025 00:41:56 +0000
-Message-ID: <392141.c2745938425@nixpkgs.nixlore.dev>
-In-Reply-To: <392141@nixpkgs.nixlore.dev>
-References: <392141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgs.tests.haskell.shellFor: fix test
+Date: Sun, 23 Mar 2025 00:44:33 +0000
+Message-ID: <392234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392141#issuecomment-2745938425
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392234
+X-GitHub-Login: thomie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Currently the test doesn't do anything. Fix it.
 
+In #296645, `envFunc` (and thus `shellFor`) was changed from `mkDerivation {phases=[..]}` to `runCommand ..`.
 
+So since then, the derivation of `shellFor` contains a `buildCommand` (`"echo $nativeBuildInputs $buildInputs > $out"` to be specific), and as a result the custom phases defined in `shellFor`'s test were ignored.
 
+Also add documentation to the `extraDependencies` parameter of `shellFor`.
 
-> I don't quite understand your question. Are you asking if there's no title bar, or if the buttons aren't working properly? Can you try running it with Gnome or KDE? I'm using an AMD GPU, and it works fine for me.
+## Things done
 
-I meant the buttons (such as the HTTP methods) cannot be selected and there is no title bar on hyprland and awesomeWM (they work on the appimage version but not here for some reason), I also tried it on GNOME and it just shows me a blank screen.
-![image](https://github.com/user-attachments/assets/0dd61939-bd30-4641-bda0-58e78b126b36)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392234
+base-commit: aaf7d6d1c565b06bd6d785bd8b1362d2527d961e

@@ -1,49 +1,109 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "reedrw" <mrnitsuj1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shticker-book-unwritten: 1.2.0 -> 1.3.0, shticker-book-unwritten-unwrapped: init at 1.3.0
-Date: Sun, 23 Mar 2025 00:57:23 +0000
-Message-ID: <392239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shticker-book-unwritten-unwrapped: init at 1.2.0
+Date: Sun, 23 Mar 2025 00:57:24 +0000
+Message-ID: <392239.patch.dfc1d5dbbf0b@nixpkgs.nixlore.dev>
+In-Reply-To: <392239@nixpkgs.nixlore.dev>
+References: <392239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392239/commits/dfc1d5dbbf0b5458d399459af8fa7d2be891a718
 X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump. New version adds a (disabled by default) feature flag to allow users to save their login information in their keyring instead of a plaintext json file in previous versions, so I've split the unwrapped version into a separate package so that users can override or overlay it more easily.
-
-[Release Notes](https://github.com/JonathanHelianthicusDoe/shticker_book_unwritten/releases/tag/v1.3.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../package.nix                               | 33 +++++++++++++++++++
+ .../sh/shticker-book-unwritten/package.nix    |  6 +---
+ .../sh/shticker-book-unwritten/unwrapped.nix  | 23 -------------
+ 3 files changed, 34 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/by-name/sh/shticker-book-unwritten-unwrapped/package.nix
+ delete mode 100644 pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392239
-base-commit: ac435fe5f5fcb5e807f510ba6c56dbc7fc656407
+diff --git a/pkgs/by-name/sh/shticker-book-unwritten-unwrapped/package.nix b/pkgs/by-name/sh/shticker-book-unwritten-unwrapped/package.nix
+new file mode 100644
+index 000000000000..83b103a2cb3a
+--- /dev/null
++++ b/pkgs/by-name/sh/shticker-book-unwritten-unwrapped/package.nix
+@@ -0,0 +1,33 @@
++{
++  rustPlatform,
++  fetchCrate,
++  pkg-config,
++  openssl,
++  lib,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "shticker-book-unwritten";
++  version = "1.2.0";
++
++  src = fetchCrate {
++    inherit (finalAttrs) version;
++    crateName = "shticker_book_unwritten";
++    hash = "sha256-jI2uL8tMUmjZ5jPkCV2jb98qtKwi9Ti4NVCPfuO3iB4=";
++  };
++
++  cargoHash = "sha256-0eumZoAL8/nkeFS+sReCAYKHiXiqZHfdC/9Ao5U6/SQ=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  meta = with lib; {
++    description = "Minimal CLI launcher for the Toontown Rewritten MMORPG";
++    mainProgram = "shticker_book_unwritten";
++    homepage = "https://github.com/JonathanHelianthicusDoe/shticker_book_unwritten";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.reedrw ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/sh/shticker-book-unwritten/package.nix b/pkgs/by-name/sh/shticker-book-unwritten/package.nix
+index 426b4e93cf37..4913ecb3ed43 100644
+--- a/pkgs/by-name/sh/shticker-book-unwritten/package.nix
++++ b/pkgs/by-name/sh/shticker-book-unwritten/package.nix
+@@ -1,13 +1,9 @@
+ {
+   buildFHSEnv,
+-  callPackage,
++  shticker-book-unwritten-unwrapped,
+   lib,
+ }:
+-let
+ 
+-  shticker-book-unwritten-unwrapped = callPackage ./unwrapped.nix { };
+-
+-in
+ buildFHSEnv {
+   pname = "shticker_book_unwritten";
+   inherit (shticker-book-unwritten-unwrapped) version;
+diff --git a/pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix b/pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix
+deleted file mode 100644
+index 856dcacee0d3..000000000000
+--- a/pkgs/by-name/sh/shticker-book-unwritten/unwrapped.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  rustPlatform,
+-  fetchCrate,
+-  pkg-config,
+-  openssl,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "shticker-book-unwritten";
+-  version = "1.2.0";
+-
+-  src = fetchCrate {
+-    inherit version;
+-    crateName = "shticker_book_unwritten";
+-    hash = "sha256-jI2uL8tMUmjZ5jPkCV2jb98qtKwi9Ti4NVCPfuO3iB4=";
+-  };
+-
+-  cargoHash = "sha256-0eumZoAL8/nkeFS+sReCAYKHiXiqZHfdC/9Ao5U6/SQ=";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [ openssl ];
+-}

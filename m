@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phpstan: 2.1.8 -> 2.1.10
-Date: Sun, 23 Mar 2025 21:52:52 +0000
-Message-ID: <392528.patch.de0fba103c22@nixpkgs.nixlore.dev>
-In-Reply-To: <392528@nixpkgs.nixlore.dev>
-References: <392528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.php-codesniffer: 3.11.3 -> 3.12.0
+Date: Sun, 23 Mar 2025 21:53:06 +0000
+Message-ID: <392526.c2746484485@nixpkgs.nixlore.dev>
+In-Reply-To: <392526@nixpkgs.nixlore.dev>
+References: <392526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392528/commits/de0fba103c228ddbd42dff9ef8b653c7c4db675a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392526#issuecomment-2746484485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phpstan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
-index edec3e46290b..b1b76bb2034d 100644
---- a/pkgs/development/php-packages/phpstan/default.nix
-+++ b/pkgs/development/php-packages/phpstan/default.nix
-@@ -6,16 +6,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpstan";
--  version = "2.1.8";
-+  version = "2.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "phpstan";
-     repo = "phpstan-src";
-     tag = finalAttrs.version;
--    hash = "sha256-skJx4kFbVtHaCOhOWM2dds1ext7wuy6YvMaYAI9IxJM=";
-+    hash = "sha256-CeIRc/37HnKQIzcGxiuy5nXopS+PopNSnLSJiA3Mx5I=";
-   };
- 
--  vendorHash = "sha256-51CB2i4oD4BtXRqzB8U+H/9CwWTKFP2mM2hcUlqRuPw=";
-+  vendorHash = "sha256-QwZoEGE7oAm1Ha1EB/E1quMMSSTmsayOpO3JgGISQjE=";
-   composerStrictValidation = false;
- 
-   meta = {
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-392526-to-release-24.11 origin/release-24.11
+cd .worktree/backport-392526-to-release-24.11
+git switch --create backport-392526-to-release-24.11
+git cherry-pick -x 996686c09b30f145c8380e3b665daf96f38b863b
+```

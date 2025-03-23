@@ -1,29 +1,39 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_16: 16.4.17 -> 16.4.18; teleport_17: 17.3.3 -> 17.4.0
-Date: Sun, 23 Mar 2025 11:46:16 +0000
-Message-ID: <392197.c2746166071@nixpkgs.nixlore.dev>
-In-Reply-To: <392197@nixpkgs.nixlore.dev>
-References: <392197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock: 1.8.1 -> 1.8.2
+Date: Sun, 23 Mar 2025 11:47:38 +0000
+Message-ID: <392333.c2746166618@nixpkgs.nixlore.dev>
+In-Reply-To: <392333@nixpkgs.nixlore.dev>
+References: <392333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392197#issuecomment-2746166071
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392333#issuecomment-2746166618
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 392197`
+Command: `nixpkgs-review pr 392333`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14018569206
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 3 packages built:
 
-- teleport (teleport_16)
-- teleport.client (teleport_16.client)
-- teleport_17
-- teleport_17.client
+- nwg-launchers
+- swaylock
+- swaylock-fancy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nwg-launchers
+- swaylock
+- swaylock-fancy

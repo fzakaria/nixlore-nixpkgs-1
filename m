@@ -1,27 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-table-chinese: Fix missing share/ibus-table
-Date: Sun, 23 Mar 2025 13:42:34 +0000
-Message-ID: <392193.rc2009120558@nixpkgs.nixlore.dev>
-In-Reply-To: <392193.patch.478e3d6656e0@nixpkgs.nixlore.dev>
-References: <392193@nixpkgs.nixlore.dev> <392193.patch.478e3d6656e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django-two-factor-auth: 1.15.5 -> 1.17.0
+Date: Sun, 23 Mar 2025 13:42:36 +0000
+Message-ID: <392371.c2746219937@nixpkgs.nixlore.dev>
+In-Reply-To: <392371@nixpkgs.nixlore.dev>
+References: <392371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392193#discussion_r2009120558
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392371#issuecomment-2746219937
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
-> @@ -66,6 +66,11 @@ stdenv.mkDerivation {
-> [...]
-> +  # Fix missing share/ibus-table, see https://github.com/NixOS/nixpkgs/issues/392191
-> +  postInstall = ''
-> +    cp -r /build/source/share/ibus-table $out/share
-> +  '';
-> +
->    postFixup = ''
->      rm -rf $HOME
->    '';
+## `nixpkgs-review` result
 
-This and `preBuild` can be replaced with `writableTmpDirAsHomeHook`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392371`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.django-two-factor-auth
+- python312Packages.django-two-factor-auth.dist
+- python313Packages.django-two-factor-auth
+- python313Packages.django-two-factor-auth.dist

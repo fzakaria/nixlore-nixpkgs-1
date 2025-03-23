@@ -1,31 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apriltag: init at v3.4.3
-Date: Sun, 23 Mar 2025 18:25:51 +0000
-Message-ID: <392308.rc2009191711@nixpkgs.nixlore.dev>
-In-Reply-To: <392308.patch.502cf1e0ab24@nixpkgs.nixlore.dev>
-References: <392308@nixpkgs.nixlore.dev> <392308.patch.502cf1e0ab24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatito: Update all ruby gems
+Date: Sun, 23 Mar 2025 18:29:24 +0000
+Message-ID: <392412.r2708681950@nixpkgs.nixlore.dev>
+In-Reply-To: <392412@nixpkgs.nixlore.dev>
+References: <392412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392308#discussion_r2009191711
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392412#pullrequestreview-2708681950
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apriltag/package.nix b/pkgs/by-name/ap/apriltag/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  buildInputs = [ opencv4WithGtk ];
-> +
-> +  cmakeFlags = [ "-DBUILD_EXAMPLES=ON" ];
+Approved.
 
-```suggestion
-  cmakeFlags = [
-    (lib.cmakeBool "BUILD_EXAMPLES" true)
-  ];
-```
+Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>

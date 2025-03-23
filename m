@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.grumphp: 2.11.0 -> 2.12.0
-Date: Sun, 23 Mar 2025 22:02:44 +0000
-Message-ID: <392532.patch.74256487effb@nixpkgs.nixlore.dev>
-In-Reply-To: <392532@nixpkgs.nixlore.dev>
-References: <392532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vim*: organize
+Date: Sun, 23 Mar 2025 22:04:24 +0000
+Message-ID: <392471.rc2009268926@nixpkgs.nixlore.dev>
+In-Reply-To: <392471.patch.f9af047fc043@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev> <392471.patch.f9af047fc043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392532/commits/74256487effba7f54fba6328c960c46091b96ad3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009268926
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/grumphp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix b/pkgs/applications/editors/vim/plugins/luaPackagePlugins.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      "telescope-manix"
+> +      "telescope-nvim"
+> +    ];
+> +    toVimPackage =
+> +      name:
+> +      buildNeovimPlugin {
+> +        luaAttr = luaPackages.${name};
+> +      };
 
-diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-index 5266ca622e20..0c190e47578d 100644
---- a/pkgs/development/php-packages/grumphp/default.nix
-+++ b/pkgs/development/php-packages/grumphp/default.nix
-@@ -6,16 +6,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "grumphp";
--  version = "2.11.0";
-+  version = "2.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "phpro";
-     repo = "grumphp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JRLx9laFdtHSwyUmnAQY4Rcaac6buhbA2vfBCIAzk04=";
-+    hash = "sha256-uA+s3ZOZIlgO2yD5jsjJUKPy3u66K/8kazDL3TUVyF8=";
-   };
- 
--  vendorHash = "sha256-ptRWX0W0UylsaDjpjdaYq+KBx9aAxYzKGeI44lby+OY=";
-+  vendorHash = "sha256-F+9/Avu+36pN0U9meUJppo4YqyCKEblQx2rCJ7uD8PU=";
- 
-   meta = {
-     changelog = "https://github.com/phpro/grumphp/releases/tag/v${finalAttrs.version}";
+At this point, we could probably just inline this into the `genAttrs` expression? I don't think having a `toVimPackage` binding adds any readability anymore.
+
+```nix
+lib.genAttrs luarocksPackageNames (
+  name:
+  buildNeovimPlugin {
+    luaAttr = luaPackages.${name};
+  }
+)
+```

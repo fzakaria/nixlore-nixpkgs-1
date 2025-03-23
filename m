@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix cargo-about 0.7 compatibility
-Date: Sun, 23 Mar 2025 15:05:17 +0000
-Message-ID: <392319.merged.1742742317@nixpkgs.nixlore.dev>
-In-Reply-To: <392319@nixpkgs.nixlore.dev>
-References: <392319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yabai: 7.1.11 -> 7.1.12
+Date: Sun, 23 Mar 2025 15:05:21 +0000
+Message-ID: <392120.merged.1742742321@nixpkgs.nixlore.dev>
+In-Reply-To: <392120@nixpkgs.nixlore.dev>
+References: <392120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392319
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392120
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0450a76a1cf46b8e918a36791c1d993b690bd3f1.
+Merged into master as 14d99bce4664d0089187d548e6ff16113346bb2b.

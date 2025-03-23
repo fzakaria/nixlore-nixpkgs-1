@@ -1,27 +1,25 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pimsync: 0.3.0 -> 0.4.1
-Date: Sun, 23 Mar 2025 20:03:19 +0000
-Message-ID: <392402.rc2009214687@nixpkgs.nixlore.dev>
-In-Reply-To: <392402.rc2009131330@nixpkgs.nixlore.dev>
-References: <392402@nixpkgs.nixlore.dev> <392402.rc2009131330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bat: fix settings type handling
+Date: Sun, 23 Mar 2025 20:04:21 +0000
+Message-ID: <392495.rc2009214861@nixpkgs.nixlore.dev>
+In-Reply-To: <392495.rc2009213920@nixpkgs.nixlore.dev>
+References: <392495@nixpkgs.nixlore.dev> <392495.rc2009213920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392402#discussion_r2009214687
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392495#discussion_r2009214861
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
-> @@ -12,17 +12,17 @@
-> [...]
-> +    hash = "sha256-EHDGiyDGNr6cPj2N2cTV0f7I9vmM/WIZTsPR1f+HFIE=";
->    };
+> diff --git a/nixos/modules/programs/bat.nix b/nixos/modules/programs/bat.nix
+> @@ -26,6 +26,14 @@ let
+>    settingsFormat = pkgs.formats.keyValue { listsAsDuplicateKeys = true; };
+>    inherit (settingsFormat) generate type;
 >  
->    useFetchCargoVendor = true;
-> -  cargoHash = "sha256-QRbjv8k7JEktHjfwJGwVReu9lynB817edsyClOoAwoA=";
-> +  cargoHash = "sha256-/6YjyKB/xOCTNZlKewddEaZ1ZN2PC5dQoP0A5If67MA=";
->  
->    PIMSYNC_VERSION = version;
+> +  recursiveToString = value:
+> +    if isList value then
+> +      map recursiveToString value
+> +    else if builtins.isBool value then
 
-finalAttrs is preferred, switching to it would be good
+sure

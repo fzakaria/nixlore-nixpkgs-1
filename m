@@ -1,31 +1,70 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unigine-superposition: fix exec case in desktopItem
-Date: Sun, 23 Mar 2025 19:59:58 +0000
-Message-ID: <392496.patch.eca595646780@nixpkgs.nixlore.dev>
-In-Reply-To: <392496@nixpkgs.nixlore.dev>
-References: <392496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-appconf: 1.0.6 -> 1.1.0
+Date: Sun, 23 Mar 2025 20:00:05 +0000
+Message-ID: <392485.c2746392314@nixpkgs.nixlore.dev>
+In-Reply-To: <392485@nixpkgs.nixlore.dev>
+References: <392485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392496/commits/eca595646780484b33eec5c8e881a6c2c242f999
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392485#issuecomment-2746392314
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/unigine-superposition/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/graphics/unigine-superposition/default.nix b/pkgs/applications/graphics/unigine-superposition/default.nix
-index 37b7418c843f..3398b7eee553 100644
---- a/pkgs/applications/graphics/unigine-superposition/default.nix
-+++ b/pkgs/applications/graphics/unigine-superposition/default.nix
-@@ -87,7 +87,7 @@ let
- 
-   desktopItem = makeDesktopItem {
-     name = "Superposition";
--    exec = "Superposition";
-+    exec = "superposition";
-     genericName = "A GPU Stress test tool from the UNIGINE";
-     icon = "Superposition";
-     desktopName = "Superposition Benchmark";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392485`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 7 packages marked as broken and skipped:
+
+- baserow
+- baserow.dist
+- froide
+- froide.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+- seahub
+
+  :white_check_mark: 35 packages built:
+
+- healthchecks
+- mailman-web
+- mailman-web.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python312Packages.django-appconf
+- python312Packages.django-appconf.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-compressor
+- python312Packages.django-compressor.dist
+- python312Packages.django-cryptography
+- python312Packages.django-cryptography.dist
+- python312Packages.django-libsass
+- python312Packages.django-libsass.dist
+- python312Packages.django-statici18n
+- python312Packages.django-statici18n.dist
+- python313Packages.django-appconf
+- python313Packages.django-appconf.dist
+- python313Packages.django-celery-email
+- python313Packages.django-celery-email.dist
+- python313Packages.django-compressor
+- python313Packages.django-compressor.dist
+- python313Packages.django-cryptography
+- python313Packages.django-cryptography.dist
+- python313Packages.django-libsass
+- python313Packages.django-libsass.dist
+- python313Packages.django-statici18n
+- python313Packages.django-statici18n.dist
+- weblate
+- weblate.dist
+- weblate.static

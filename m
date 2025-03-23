@@ -1,15 +1,15 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/gnome/gcr-ssh-agent: init
-Date: Sun, 23 Mar 2025 16:37:48 +0000
-Message-ID: <379731.c2746303771@nixpkgs.nixlore.dev>
-In-Reply-To: <379731@nixpkgs.nixlore.dev>
-References: <379731@nixpkgs.nixlore.dev>
+Subject: Re: [nixos/unl0kr]: Regression with current kernels if DRM backend is not enabled
+Date: Sun, 23 Mar 2025 20:33:45 +0000
+Message-ID: <379813.c2746411435@nixpkgs.nixlore.dev>
+In-Reply-To: <379813@nixpkgs.nixlore.dev>
+References: <379813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379731#issuecomment-2746303771
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379813#issuecomment-2746411435
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies, I was trying to scroll this project on mobile and GitHub decided to move this issue around. I've put it back to where I believe it should be.
+It's suspected that systemd's config on initrd is the culprit. Haven't gotten to dissect it though

@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-collabora: 24.04.5-4 -> 24.04.13-2
-Date: Sun, 23 Mar 2025 08:40:10 +0000
-Message-ID: <392176.c2746092990@nixpkgs.nixlore.dev>
-In-Reply-To: <392176@nixpkgs.nixlore.dev>
-References: <392176@nixpkgs.nixlore.dev>
+Subject: Re: authelia: session retrieval failure
+Date: Sun, 23 Mar 2025 08:44:18 +0000
+Message-ID: <392231.c2746094421@nixpkgs.nixlore.dev>
+In-Reply-To: <392231@nixpkgs.nixlore.dev>
+References: <392231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392176#issuecomment-2746092990
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392231#issuecomment-2746094421
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+Good catch! I did not see this modification in the upstream build process, but it should indeed be done in ours too

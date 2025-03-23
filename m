@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmg-wayland: 0.7.6 -> 0.7.7
-Date: Sun, 23 Mar 2025 19:36:16 +0000
-Message-ID: <389857.merged.1742758576@nixpkgs.nixlore.dev>
-In-Reply-To: <389857@nixpkgs.nixlore.dev>
-References: <389857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: 2.16.0 -> 2.16.1
+Date: Sun, 23 Mar 2025 20:07:21 +0000
+Message-ID: <389707.c2746395115@nixpkgs.nixlore.dev>
+In-Reply-To: <389707@nixpkgs.nixlore.dev>
+References: <389707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389857
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389707#issuecomment-2746395115
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3cc198b359b8f37b1b8d1b4b8a75fe852c852a2.
+> Not quite sure what that cherry-pick job is telling me - but it says it's not a hard fail. LMK if it's something I should address.
+
+It's essentially just telling us about the merge conflict you had to solve - and did well.

@@ -1,64 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug Report: Error in `maple-mono` Package in Nixpkgs
-Date: Sun, 23 Mar 2025 10:40:44 +0000
-Message-ID: <392297.c2746139334@nixpkgs.nixlore.dev>
-In-Reply-To: <392297@nixpkgs.nixlore.dev>
-References: <392297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apriltag: init at v3.4.3
+Date: Sun, 23 Mar 2025 10:40:48 +0000
+Message-ID: <392308.r2708522628@nixpkgs.nixlore.dev>
+In-Reply-To: <392308@nixpkgs.nixlore.dev>
+References: <392308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392297#issuecomment-2746139334
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392308#pullrequestreview-2708522628
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix-repl> pkgs.maple-mono.
-pkgs.maple-mono.CN
-pkgs.maple-mono.CN-unhinted
-pkgs.maple-mono.NF
-pkgs.maple-mono.NF-CN
-pkgs.maple-mono.NF-CN-unhinted
-pkgs.maple-mono.NF-unhinted
-pkgs.maple-mono.NL-CN
-pkgs.maple-mono.NL-CN-unhinted
-pkgs.maple-mono.NL-NF
-pkgs.maple-mono.NL-NF-CN
-pkgs.maple-mono.NL-NF-CN-unhinted
-pkgs.maple-mono.NL-NF-unhinted
-pkgs.maple-mono.NL-OTF
-pkgs.maple-mono.NL-TTF
-pkgs.maple-mono.NL-TTF-AutoHint
-pkgs.maple-mono.NL-Variable
-pkgs.maple-mono.NL-Woff2
-pkgs.maple-mono.Normal-CN
-pkgs.maple-mono.Normal-CN-unhinted
-pkgs.maple-mono.Normal-NF
-pkgs.maple-mono.Normal-NF-CN
-pkgs.maple-mono.Normal-NF-CN-unhinted
-pkgs.maple-mono.Normal-NF-unhinted
-pkgs.maple-mono.Normal-OTF
-pkgs.maple-mono.Normal-TTF
-pkgs.maple-mono.Normal-TTF-AutoHint
-pkgs.maple-mono.Normal-Variable
-pkgs.maple-mono.Normal-Woff2
-pkgs.maple-mono.NormalNL-CN
-pkgs.maple-mono.NormalNL-CN-unhinted
-pkgs.maple-mono.NormalNL-NF
-pkgs.maple-mono.NormalNL-NF-CN
-pkgs.maple-mono.NormalNL-NF-CN-unhinted
-pkgs.maple-mono.NormalNL-NF-unhinted
-pkgs.maple-mono.NormalNL-OTF
-pkgs.maple-mono.NormalNL-TTF
-pkgs.maple-mono.NormalNL-TTF-AutoHint
-pkgs.maple-mono.NormalNL-Variable
-pkgs.maple-mono.NormalNL-Woff2
-pkgs.maple-mono.opentype
-pkgs.maple-mono.override
-pkgs.maple-mono.overrideDerivation
-pkgs.maple-mono.recurseForDerivations
-pkgs.maple-mono.truetype
-pkgs.maple-mono.truetype-autohint
-pkgs.maple-mono.variable
-pkgs.maple-mono.woff2
-
-~~`maple-mono`~~-> `maple-mono.variable`
+Thanks for packaging `apriltag`. I've left some review comments.

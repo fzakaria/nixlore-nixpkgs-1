@@ -1,33 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reflex: unbreak
-Date: Sun, 23 Mar 2025 23:32:22 +0000
-Message-ID: <392551.patch.c789f4fff4fe@nixpkgs.nixlore.dev>
-In-Reply-To: <392551@nixpkgs.nixlore.dev>
-References: <392551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiosonos: init at 0.1.9
+Date: Sun, 23 Mar 2025 23:33:07 +0000
+Message-ID: <392060.rc2009293455@nixpkgs.nixlore.dev>
+In-Reply-To: <392060.rc2009271323@nixpkgs.nixlore.dev>
+References: <392060@nixpkgs.nixlore.dev> <392060.rc2009271323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392551/commits/c789f4fff4fe8a6d81e13a0cb5ad57fdf67c8448
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392060#discussion_r2009293455
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happened due to the psutil bump to 7.0.0, [only breakage](https://github.com/giampaolo/psutil/blob/master/HISTORY.rst#700) is removal of `memory_info_ex` which reflex does not use.
+> diff --git a/pkgs/development/python-modules/aiosonos/default.nix b/pkgs/development/python-modules/aiosonos/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    tag = version;
+> +    hash = "sha256-15zGeYspuWR5w1yGHXfXhmUeV4p+/jhXrnkZ98XW/LI=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
+> +      --replace-fail "--cov" ""
 
-fixes https://hydra.nixos.org/build/293071057
----
- pkgs/development/python-modules/reflex/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index a99f1968f775..5ecdfec51993 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -62,6 +62,7 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [
-     "fastapi"
-     "gunicorn"
-+    "psutil" # not affected by removed deprecated method
-   ];
- 
-   pythonRemoveDeps = [
+Removed, the `--cov`, that's a leftover from `aiohue` which I used as a base. We still want the correct version right?

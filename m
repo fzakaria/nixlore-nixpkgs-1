@@ -1,26 +1,20 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplipWIthPlugin: curl for hplip-3.24.4-plugin.run returns error 403
-Date: Sun, 23 Mar 2025 09:44:33 +0000
-Message-ID: <391727.c2746117508@nixpkgs.nixlore.dev>
-In-Reply-To: <391727@nixpkgs.nixlore.dev>
-References: <391727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ticktick: add arm package
+Date: Sun, 23 Mar 2025 09:45:41 +0000
+Message-ID: <391709.r2708512385@nixpkgs.nixlore.dev>
+In-Reply-To: <391709@nixpkgs.nixlore.dev>
+References: <391709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391727#issuecomment-2746117508
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391709#pullrequestreview-2708512385
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also used the ad-hoc solution via nix-repl:
+Please make sure this PR contains exactly two commits
 
-```nix
-pkgs.fetchurl {
-  url = "https://developers.hp.com/sites/default/files/hplip-3.24.4-plugin.run";
-  hash = "sha256-Hzxr3SVmGoouGBU2VdbwbwKMHZwwjWnI7P13Z6LQxao=";
-  curlOptsList = [
-    "-A"
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.159 Safari/537.36"
-  ];
-}
-```
+- `maintainers: add jonocodes`
+- `ticktick: add aarch64 binary`
+
+LGTM otherwise.

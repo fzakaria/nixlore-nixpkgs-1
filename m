@@ -1,53 +1,36 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Revert "treewide: drop copumpkin from maintainers"
-Date: Sun, 23 Mar 2025 16:46:15 +0000
-Message-ID: <392440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "Undo todo removal"
+Date: Sun, 23 Mar 2025 16:46:16 +0000
+Message-ID: <392440.patch.644f1d2b7931@nixpkgs.nixlore.dev>
+In-Reply-To: <392440@nixpkgs.nixlore.dev>
+References: <392440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392440/commits/644f1d2b7931459bba107a4ecbdde7c12b7e5cf3
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unjustified premature merge that goes against our guidelines and the decision of another committer.
+Unjustified premature merge that goes against our guidelines and the
+decision of another committer.
 
-Reverts https://github.com/NixOS/nixpkgs/pull/392354.
-
-@SuperSandro2000: if you are going to nitpick everyone else’s PRs to death then please be less sloppy with your own commit privileges. I am sick of this double standard.
-
-@phaer: no prejudice against your PR, feel free to reopen after this.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This revert commit 7ef7b9244402d49d6b6985b2ac279db6b8ba0b4b.
 ---
+ nixos/lib/make-disk-image.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392440
-base-commit: 2270eadf1f93526f62f05f9066274f7d50fb3ca5
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index cc9a667ccccd..25d801a0ea1c 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -447,8 +447,7 @@ let
+     mkdir -p $root
+ 
+     # Copy arbitrary other files into the image
+-    # Semi-shamelessly copied from make-etc.sh. I (@copumpkin) shall factor this stuff out as part of
+-    # https://github.com/NixOS/nixpkgs/issues/23052.
++    # Semi-shamelessly copied from make-etc.sh.
+     set -f
+     sources_=(${lib.concatStringsSep " " sources})
+     targets_=(${lib.concatStringsSep " " targets})

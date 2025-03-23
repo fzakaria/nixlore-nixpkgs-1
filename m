@@ -1,17 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] templ: 0.3.833 -> 0.3.850
+Subject: [PATCH 2/8] dotnet: disable prerelease updates for dotnet 9
 Date: Sun, 23 Mar 2025 13:23:24 +0000
-Message-ID: <392092.r2708582378@nixpkgs.nixlore.dev>
-In-Reply-To: <392092@nixpkgs.nixlore.dev>
-References: <392092@nixpkgs.nixlore.dev>
+Message-ID: <392378.patch.2b678b496ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <392378@nixpkgs.nixlore.dev>
+References: <392378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392092#pullrequestreview-2708582378
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392378/commits/2b678b496ac76319af8ab53bad2ede2f64de11b4
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commit 617376fbb167e5a99a05a145dc3ede0b6b950fb0)
+---
+ pkgs/development/compilers/dotnet/9/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+diff --git a/pkgs/development/compilers/dotnet/9/default.nix b/pkgs/development/compilers/dotnet/9/default.nix
+index 21d73761cc58..179ca4c080c8 100644
+--- a/pkgs/development/compilers/dotnet/9/default.nix
++++ b/pkgs/development/compilers/dotnet/9/default.nix
+@@ -4,7 +4,6 @@
+   releaseManifestFile = ./release.json;
+   releaseInfoFile = ./release-info.json;
+   bootstrapSdkFile = ./bootstrap-sdk.nix;
+-  allowPrerelease = true;
+   depsFile = ./deps.json;
+   fallbackTargetPackages = dotnetCorePackages.sdk_9_0.targetPackages;
+ }

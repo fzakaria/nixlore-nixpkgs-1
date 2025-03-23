@@ -1,27 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
-Date: Sun, 23 Mar 2025 13:39:56 +0000
-Message-ID: <392354.rc2009119805@nixpkgs.nixlore.dev>
-In-Reply-To: <392354.rc2009099802@nixpkgs.nixlore.dev>
-References: <392354@nixpkgs.nixlore.dev> <392354.rc2009099802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wastebin: 2.7.1 -> 3.0.0
+Date: Sun, 23 Mar 2025 13:40:06 +0000
+Message-ID: <392357.c2746218932@nixpkgs.nixlore.dev>
+In-Reply-To: <392357@nixpkgs.nixlore.dev>
+References: <392357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#discussion_r2009119805
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392357#issuecomment-2746218932
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4869,12 +4869,6 @@
-> [...]
->      name = "B YI";
->    };
-> -  copumpkin = {
-> -    email = "pumpkingod@gmail.com";
-> -    github = "copumpkin";
-> -    githubId = 2623;
-> -    name = "Dan Peebles";
-> -  };
+## `nixpkgs-review` result
 
-We do not keep maintainer list entries for people without maintained packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392357`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- wastebin

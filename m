@@ -1,42 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/factorio: disable builting mods introduced with Factorio Space Age
-Date: Sun, 23 Mar 2025 20:35:40 +0000
-Message-ID: <392183.c2746412691@nixpkgs.nixlore.dev>
-In-Reply-To: <392183@nixpkgs.nixlore.dev>
-References: <392183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-crx3: fix build on darwin
+Date: Sun, 23 Mar 2025 20:38:55 +0000
+Message-ID: <392419.r2708765658@nixpkgs.nixlore.dev>
+In-Reply-To: <392419@nixpkgs.nixlore.dev>
+References: <392419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392183#issuecomment-2746412691
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392419#pullrequestreview-2708765658
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might just be a config issue. 
+Approved.
 
-Try adding this to factorio.json:
-```
-    "mods": 
-    [
-      
-      {
-        "name": "base",
-        "enabled": true
-      },
-      
-      {
-        "name": "elevated-rails",
-        "enabled": false
-      },
-      
-      {
-        "name": "quality",
-        "enabled": false
-      },
-      
-      {
-        "name": "space-age",
-        "enabled": false
-      }
-    ]
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

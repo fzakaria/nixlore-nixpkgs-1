@@ -1,15 +1,17 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tectonic-unwrapped
-Date: Sun, 23 Mar 2025 23:52:01 +0000
-Message-ID: <392552.c2746559687@nixpkgs.nixlore.dev>
-In-Reply-To: <392552@nixpkgs.nixlore.dev>
-References: <392552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Move 86box to by-name
+Date: Sun, 23 Mar 2025 23:52:55 +0000
+Message-ID: <392543.r2708870065@nixpkgs.nixlore.dev>
+In-Reply-To: <392543@nixpkgs.nixlore.dev>
+References: <392543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392552#issuecomment-2746559687
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392543#pullrequestreview-2708870065
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, this is probably related to #384706, as it appears that it's not using clang anymore for some reason.
+Changes requested.
+
+A `package.nix` file in the respective by-name folder automatically creates the package, an entry in `all-packages.nix` is no longer needed then. Since you named the folder `_86box` (with a small case b) this would end up creating a new package with that name. I believe you could instead rename the folder to `_86Box` and remove the line you changed in `all-packages.nix`.

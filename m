@@ -1,15 +1,23 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: don't log provisioned passwords via instrumentation
-Date: Sun, 23 Mar 2025 11:02:38 +0000
-Message-ID: <392031.merged.1742727758@nixpkgs.nixlore.dev>
-In-Reply-To: <392031@nixpkgs.nixlore.dev>
-References: <392031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd: remove dependency on bash
+Date: Sun, 23 Mar 2025 11:03:19 +0000
+Message-ID: <391836.rc2009079065@nixpkgs.nixlore.dev>
+In-Reply-To: <391836.rc2008402437@nixpkgs.nixlore.dev>
+References: <391836@nixpkgs.nixlore.dev> <391836.rc2008402437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392031
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391836#discussion_r2009079065
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7af9798638ab642cd377bdef3c96f3e1600fd33f.
+> diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
+> @@ -39,6 +47,8 @@ stdenv.mkDerivation rec {
+>        "--enable-libkeymap"
+>        "--disable-nls"
+>      ]
+> +    # Compression support is autodetected because gzip et al. are in stdenv.
+> +    ++ lib.optional (!withCompression) "--disable-compress"
+
+Fixed!

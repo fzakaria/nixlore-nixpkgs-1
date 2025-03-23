@@ -1,31 +1,25 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nuitka: unbreak, adopt, 2.2.3 -> 2.6.8
-Date: Sun, 23 Mar 2025 12:14:20 +0000
-Message-ID: <392341.c2746178689@nixpkgs.nixlore.dev>
-In-Reply-To: <392341@nixpkgs.nixlore.dev>
-References: <392341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
+Date: Sun, 23 Mar 2025 12:15:57 +0000
+Message-ID: <392354.rc2009098279@nixpkgs.nixlore.dev>
+In-Reply-To: <392354.patch.02b79838afe1@nixpkgs.nixlore.dev>
+References: <392354@nixpkgs.nixlore.dev> <392354.patch.02b79838afe1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392341#issuecomment-2746178689
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392354#discussion_r2009098279
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix b/pkgs/stdenv/darwin/stdenv-bootstrap-tools.nix
+> @@ -292,6 +292,6 @@ stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    meta = {
+> -    maintainers = [ lib.maintainers.copumpkin ];
+> +    maintainers = [ ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392341`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- exo
-- exo.dist
-- python312Packages.nuitka
-- python312Packages.nuitka.dist
-- python313Packages.nuitka
-- python313Packages.nuitka.dist
+```suggestion
+    maintainers = lib.teams.darwin.members;
+```

@@ -1,27 +1,15 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asdbctl: init at 1.0.0
-Date: Sun, 23 Mar 2025 01:46:31 +0000
-Message-ID: <392023.rc2008989751@nixpkgs.nixlore.dev>
-In-Reply-To: <392023.patch.deebf9d077c4@nixpkgs.nixlore.dev>
-References: <392023@nixpkgs.nixlore.dev> <392023.patch.deebf9d077c4@nixpkgs.nixlore.dev>
+Date: Sun, 23 Mar 2025 01:46:39 +0000
+Message-ID: <392023.r2708418237@nixpkgs.nixlore.dev>
+In-Reply-To: <392023@nixpkgs.nixlore.dev>
+References: <392023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392023#discussion_r2008989751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392023#pullrequestreview-2708418237
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asdbctl/package.nix b/pkgs/by-name/as/asdbctl/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-> +    udev
-> +  ];
-> +
-> +  postInstall = ''
-> +    install -Dm644 \
-
-Does this need to have write permissions? Could it just be `444`?
+Changes requested.

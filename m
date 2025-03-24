@@ -1,23 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 02:13:19 +0000
-Message-ID: <392471.c2746702407@nixpkgs.nixlore.dev>
-In-Reply-To: <392471@nixpkgs.nixlore.dev>
-References: <392471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sequoia-sq: 1.1.0 -> 1.3.0
+Date: Mon, 24 Mar 2025 02:13:21 +0000
+Message-ID: <392424.rc2009363466@nixpkgs.nixlore.dev>
+In-Reply-To: <392424.rc2009176018@nixpkgs.nixlore.dev>
+References: <392424@nixpkgs.nixlore.dev> <392424.rc2009176018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#issuecomment-2746702407
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392424#discussion_r2009363466
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just wanted to double check on what we wanted to do with handling those overrides that might be unnecessary. Was going to either:
-> 
-> 1. Drop them completely and we try to fix nixvim asap
-> 
-> 2. Move them to the `luaPackagePlugins` file, until we know if they are safe to drop.
+> diff --git a/pkgs/by-name/se/sequoia-sq/package.nix b/pkgs/by-name/se/sequoia-sq/package.nix
+> @@ -10,22 +10,23 @@
+> [...]
+> +  version = "1.3.0";
+>  
+>    src = fetchFromGitLab {
+>      owner = "sequoia-pgp";
+>      repo = "sequoia-sq";
+> -    rev = "v${version}";
+> -    hash = "sha256-m6uUqTXswzdtIabNgijdU54VGQSk0SkSqdh+7m1Q7RU=";
+> +    tag = "v${version}";
 
-I'm hoping https://github.com/nix-community/nixvim/pull/3099 will fix the nixvim issue. I've tested it against e8d0b02af0958823c955aaab3c82b03f54411d91 and it _seems_ to be working.
-
-EDIT: more thorough testing revealed it is _not_ working
+I put the change in revised commit https://github.com/NixOS/nixpkgs/commit/097ad426efb6a3f6cd197fc9d5e03239cf6741b8 🙏

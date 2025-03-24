@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosdepth: loosen compiler pointer checks
-Date: Mon, 24 Mar 2025 22:19:37 +0000
-Message-ID: <391543.merged.1742854777@nixpkgs.nixlore.dev>
-In-Reply-To: <391543@nixpkgs.nixlore.dev>
-References: <391543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi-bin: 3.156.0 -> 3.157.0
+Date: Mon, 24 Mar 2025 22:25:45 +0000
+Message-ID: <391215.merged.1742855145@nixpkgs.nixlore.dev>
+In-Reply-To: <391215@nixpkgs.nixlore.dev>
+References: <391215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391543
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391215
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 076b4d95bf6efe1100cf81dc96ba8c7dd8010f9d.
+Merged into master as 9b94ad2d977537a15f8bbdc43b517cd038c16642.

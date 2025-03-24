@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reflex: unbreak
-Date: Mon, 24 Mar 2025 22:08:55 +0000
-Message-ID: <392551.closed.1742854135@nixpkgs.nixlore.dev>
-In-Reply-To: <392551@nixpkgs.nixlore.dev>
-References: <392551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vim*: organize
+Date: Mon, 24 Mar 2025 22:15:55 +0000
+Message-ID: <392471.rc2010996894@nixpkgs.nixlore.dev>
+In-Reply-To: <392471.rc2010959824@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev> <392471.rc2010959824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392551
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010996894
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim-pony/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vim-pony/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +vimUtils.buildVimPlugin {
+> +  pname = "vim-pony";
+> +  version = "2018-07-27";
+> +  src = fetchFromGitHub {
+> +    owner = "jakwings";
+> +    repo = "vim-pony";
+> +    rev = "b26f01a869000b73b80dceabd725d91bfe175b75";
+> +    sha256 = "0if8g94m3xmpda80byfxs649w2is9ah1k8v3028nblan73zlc8x8";
+
+I dont know what vim-pony did but if they are the same why not.

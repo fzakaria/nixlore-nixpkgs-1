@@ -1,15 +1,19 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mirrord: 3.134.2 -> 3.136.0
-Date: Mon, 24 Mar 2025 10:18:18 +0000
-Message-ID: <392454.c2747595901@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 10:18:27 +0000
+Message-ID: <392454.c2747596343@nixpkgs.nixlore.dev>
 In-Reply-To: <392454@nixpkgs.nixlore.dev>
 References: <392454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392454#issuecomment-2747595901
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392454#issuecomment-2747596343
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+GitHub API error (#371492):
+@aaronjheng merge failed:
+```
+403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
+```

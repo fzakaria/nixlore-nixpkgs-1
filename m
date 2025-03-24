@@ -1,27 +1,22 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.llvm: refactor
-Date: Mon, 24 Mar 2025 14:00:26 +0000
-Message-ID: <389873.rc2010244843@nixpkgs.nixlore.dev>
-In-Reply-To: <389873.rc2007272192@nixpkgs.nixlore.dev>
-References: <389873@nixpkgs.nixlore.dev> <389873.rc2007272192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xpad-noone: init
+Date: Mon, 24 Mar 2025 16:24:37 +0000
+Message-ID: <389752.rc2010518748@nixpkgs.nixlore.dev>
+In-Reply-To: <389752.rc1996712897@nixpkgs.nixlore.dev>
+References: <389752@nixpkgs.nixlore.dev> <389752.rc1996712897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389873#discussion_r2010244843
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389752#discussion_r2010518748
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -69,34 +85,15 @@ let
-> [...]
-> -    '' + ''
-> -      cp -r ${monorepoSrc}/${pname} "$out"
-> -    '' + lib.optionalString (lib.versionAtLeast release_version "14") ''
-> -      cp -r ${monorepoSrc}/third-party "$out"
-> -    '' + lib.optionalString enablePolly ''
-> -      chmod u+w "$out/${pname}/tools"
-> -      cp -r ${monorepoSrc}/polly "$out/${pname}/tools"
-> -    '') else src;
+> diff --git a/nixos/modules/hardware/xone.nix b/nixos/modules/hardware/xone.nix
+> @@ -21,6 +21,7 @@ in
+>        extraModulePackages = with config.boot.kernelPackages; [ xone ];
+>      };
+>      hardware.firmware = [ pkgs.xow_dongle-firmware ];
+> +    hardware.xpad-noone.enable = lib.mkDefault true;
 
-Done
+I think this change deserves its own PR with a release notes entry

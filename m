@@ -1,71 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.docling-ibm-models: relax jsonlines dependency
+Subject: [PATCH 1/1] python312Packages.peft: 0.14.0 -> 0.15.0
 Date: Mon, 24 Mar 2025 22:21:13 +0000
-Message-ID: <392882.c2749529727@nixpkgs.nixlore.dev>
-In-Reply-To: <392882@nixpkgs.nixlore.dev>
-References: <392882@nixpkgs.nixlore.dev>
+Message-ID: <392893.patch.fb8d13434be9@nixpkgs.nixlore.dev>
+In-Reply-To: <392893@nixpkgs.nixlore.dev>
+References: <392893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392882#issuecomment-2749529727
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392893/commits/fb8d13434be9601e51244ebe821a1c78d2383537
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392882`
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/peft/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 8 packages built:
-
-- docling (python312Packages.docling)
-- docling.dist (python312Packages.docling.dist)
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python313Packages.docling
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- docling (python312Packages.docling)
-- docling.dist (python312Packages.docling.dist)
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python313Packages.docling
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- docling (python312Packages.docling)
-- docling.dist (python312Packages.docling.dist)
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python313Packages.docling
-- python313Packages.docling-ibm-models
-- python313Packages.docling-ibm-models.dist
-- python313Packages.docling.dist
+diff --git a/pkgs/development/python-modules/peft/default.nix b/pkgs/development/python-modules/peft/default.nix
+index 72fa440e924a..d838adef058c 100644
+--- a/pkgs/development/python-modules/peft/default.nix
++++ b/pkgs/development/python-modules/peft/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "peft";
+-  version = "0.14.0";
++  version = "0.15.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "huggingface";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-Bo8nqhxL6st/Nk9wSqly7FH+RNkT0baB+1bbTIolUis=";
++    hash = "sha256-vR0FoBDsSMQiSGgqMegPqPvDgq00fqF7d+jKvqgeCAg=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     homepage = "https://github.com/huggingface/peft";
+     description = "State-of-the art parameter-efficient fine tuning";
+-    changelog = "https://github.com/huggingface/peft/releases/tag/v${version}";
++    changelog = "https://github.com/huggingface/peft/releases/tag/${src.tag}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ bcdarwin ];
+   };

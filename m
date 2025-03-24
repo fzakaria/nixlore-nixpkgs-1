@@ -1,39 +1,17 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "EarthGman" <EarthGman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dosage-tracker: 1.9.4 -> 1.9.9
-Date: Mon, 24 Mar 2025 01:45:09 +0000
-Message-ID: <392581.patch.1c97f7a9162b@nixpkgs.nixlore.dev>
-In-Reply-To: <392581@nixpkgs.nixlore.dev>
-References: <392581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add EarthGman
+Date: Mon, 24 Mar 2025 01:45:47 +0000
+Message-ID: <392582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392581/commits/1c97f7a9162b63677aeb6334ab3be501fad32aea
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392582
+X-GitHub-Login: EarthGman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/diegopvlk/Dosage/compare/v1.9.4...v1.9.9
----
- pkgs/by-name/do/dosage-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add myself as a maintainer.
 
-diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
-index 150b1574f17d..f31b2603c289 100644
---- a/pkgs/by-name/do/dosage-tracker/package.nix
-+++ b/pkgs/by-name/do/dosage-tracker/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dosage";
--  version = "1.9.4";
-+  version = "1.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "diegopvlk";
-     repo = "Dosage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EFcfkj0NOmQrWgLJpWHdIX7iitqfZwgTmkMvueJPS/c=";
-+    hash = "sha256-UVcbZgPk35VsYvyzIJrR79vAhSByJjn8kh+y0KQcwpM=";
-   };
- 
-   # https://github.com/NixOS/nixpkgs/issues/318830
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392582
+base-commit: 12db604e9ce641e130c5e6e4e7b39c868d73b802

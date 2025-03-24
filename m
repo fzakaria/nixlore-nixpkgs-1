@@ -1,39 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] dosage-tracker: 1.9.3 -> 1.9.4
-Date: Mon, 24 Mar 2025 14:25:58 +0000
-Message-ID: <392722.patch.38b57e280a57@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] showtime: 47.0 -> 48.0
+Date: Mon, 24 Mar 2025 14:25:59 +0000
+Message-ID: <392722.patch.91154a95646c@nixpkgs.nixlore.dev>
 In-Reply-To: <392722@nixpkgs.nixlore.dev>
 References: <392722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/38b57e280a570546d7bba9a2e20dc4886ecd9dc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/91154a95646c550ed3c87b8e21ba2ef28b39d872
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f38c9e3d39ffe8bb65cbd9cf4615b45eaf68fc19)
+(cherry picked from commit 9860873d3497f39587b4b99c7d9a4b1ea7cc9064)
 ---
- pkgs/by-name/do/dosage-tracker/package.nix | 4 ++--
+ pkgs/by-name/sh/showtime/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/do/dosage-tracker/package.nix b/pkgs/by-name/do/dosage-tracker/package.nix
-index 7650e3ed41f4..150b1574f17d 100644
---- a/pkgs/by-name/do/dosage-tracker/package.nix
-+++ b/pkgs/by-name/do/dosage-tracker/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/sh/showtime/package.nix b/pkgs/by-name/sh/showtime/package.nix
+index 64613e6b3ac0..8e800045389c 100644
+--- a/pkgs/by-name/sh/showtime/package.nix
++++ b/pkgs/by-name/sh/showtime/package.nix
+@@ -19,7 +19,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dosage";
--  version = "1.9.3";
-+  version = "1.9.4";
+ python3Packages.buildPythonApplication rec {
+   pname = "showtime";
+-  version = "47.0";
++  version = "48.0";
+   pyproject = false;
  
-   src = fetchFromGitHub {
-     owner = "diegopvlk";
-     repo = "Dosage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-euGyTaufL8Ifsy1RT4jcqlz8XZfCN7GfvFFvo85f/3c=";
-+    hash = "sha256-EFcfkj0NOmQrWgLJpWHdIX7iitqfZwgTmkMvueJPS/c=";
+   src = fetchFromGitLab {
+@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "Incubator";
+     repo = "showtime";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Bnz+LFyvwSjkrbePmoVZZqy2pNLqiyJTsZsSuUyDy+E=";
++    hash = "sha256-w6ERJNBw+YgPHfm24KKYFS6T4EKEguHOeron0ofLxIg=";
    };
  
-   # https://github.com/NixOS/nixpkgs/issues/318830
+   strictDeps = true;

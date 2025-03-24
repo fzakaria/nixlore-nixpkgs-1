@@ -1,22 +1,22 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 02:42:23 +0000
-Message-ID: <392471.rc2009381789@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 02:42:53 +0000
+Message-ID: <392471.rc2009382060@nixpkgs.nixlore.dev>
 In-Reply-To: <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
 References: <392471@nixpkgs.nixlore.dev> <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009381789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009382060
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -283,19 +283,6 @@ in
+> @@ -2958,19 +2958,6 @@ in
 >      ];
 >    };
 >  
 > -  # The GitHub repository returns 404, which breaks the update script
 
-Unless it's no longer accurate, this comment should be kept in the new file
+Same

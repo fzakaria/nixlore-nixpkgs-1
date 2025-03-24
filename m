@@ -1,36 +1,33 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] phpPackages.psysh: fix `versionCheckHook` syntax
-Date: Mon, 24 Mar 2025 18:39:51 +0000
-Message-ID: <392813.patch.f8a5b6393a6c@nixpkgs.nixlore.dev>
-In-Reply-To: <392813@nixpkgs.nixlore.dev>
-References: <392813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioautomower: 2025.1.1 -> 2025.3.2
+Date: Mon, 24 Mar 2025 18:40:26 +0000
+Message-ID: <392781.c2749083036@nixpkgs.nixlore.dev>
+In-Reply-To: <392781@nixpkgs.nixlore.dev>
+References: <392781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392813/commits/f8a5b6393a6cb0673fe4a4cfeb163a5128f7ea6d
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392781#issuecomment-2749083036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/psysh/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
-index b3c27be1d7ce..7101e01c5c09 100644
---- a/pkgs/development/php-packages/psysh/default.nix
-+++ b/pkgs/development/php-packages/psysh/default.nix
-@@ -48,11 +48,9 @@ php.buildComposerProject2 (finalAttrs: {
-     vendorHash = "sha256-8l5bQ+VnLOtPUspMN1f+iXo7LldPTuYqyrAeW2aVoH8=";
-   };
- 
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
--  versionCheckProgramArg = [ "--version" ];
-   doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
- 
-   meta = {
-     changelog = "https://github.com/bobthecow/psysh/releases/tag/v${finalAttrs.version}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392781`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.husqvarna_automower
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aioautomower
+- python312Packages.aioautomower.dist
+- python313Packages.aioautomower
+- python313Packages.aioautomower.dist

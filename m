@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "c31io" <c31io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chatbox: init at 1.11.3
-Date: Tue, 18 Mar 2025 18:17:53 +0000
-Message-ID: <360718.rc2001714179@nixpkgs.nixlore.dev>
-In-Reply-To: <360718.patch.971b5999fa13@nixpkgs.nixlore.dev>
-References: <360718@nixpkgs.nixlore.dev> <360718.patch.971b5999fa13@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 02:49:06 +0000
+Message-ID: <360718.rc2009385968@nixpkgs.nixlore.dev>
+In-Reply-To: <360718.rc2001714179@nixpkgs.nixlore.dev>
+References: <360718@nixpkgs.nixlore.dev> <360718.rc2001714179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360718#discussion_r2001714179
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360718#discussion_r2009385968
+X-GitHub-Login: c31io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  extraInstallCommands = ''
 
-Do not use pname here. #277994
+`pname` is required in `appimageTools.wrapType2`. Did you mean `${pname}` should not appear in strings?

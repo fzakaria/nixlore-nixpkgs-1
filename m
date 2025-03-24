@@ -1,40 +1,61 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Kiara Grouwstra" <kiara.grouwstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wallust: 3.2.0 -> 3.3.0
-Date: Mon, 24 Mar 2025 18:23:43 +0000
-Message-ID: <392808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wallust: 3.2.0 -> 3.3.0
+Date: Mon, 24 Mar 2025 18:23:44 +0000
+Message-ID: <392808.patch.dc3389e897b2@nixpkgs.nixlore.dev>
+In-Reply-To: <392808@nixpkgs.nixlore.dev>
+References: <392808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392808/commits/dc3389e897b2e8a2ec32edae61a107a2eeeabd22
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[release notes](https://codeberg.org/explosion-mental/wallust/releases/tag/3.3.0)
-
-## Things done
-
-- Built on platform(s)
-  - [1] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/392808
-base-commit: 3ddf642adf0583864d969db49e45744ac84430e1
+ pkgs/by-name/wa/wallust/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wallust/package.nix b/pkgs/by-name/wa/wallust/package.nix
+index 85145de6f34d..422ea2141da4 100644
+--- a/pkgs/by-name/wa/wallust/package.nix
++++ b/pkgs/by-name/wa/wallust/package.nix
+@@ -7,23 +7,20 @@
+   makeWrapper,
+   installShellFiles,
+ }:
+-let
+-  version = "3.2.0";
+-in
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wallust";
+-  inherit version;
++  version = "3.3.0";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "explosion-mental";
+     repo = "wallust";
+-    rev = version;
+-    hash = "sha256-71vLHuzLcNTvwE7j6iIQZJWD18IQnA0OwF/cOAZCLL8=";
++    rev = finalAttrs.version;
++    hash = "sha256-n3FXPlm8nructXh+Wc7BgJvxas6OFHEPbTe2QWjEpsg=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-TxlGzfupx9661T8nGvSxurz9cxc9C3udOnoU3PXVCdQ=";
++  cargoHash = "sha256-LIHSnRPrx4gHZkpKEEZ1Um609i3vv0JGXLpbiSD08P4=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -53,7 +50,7 @@ rustPlatform.buildRustPackage {
+       onemoresuza
+       iynaix
+     ];
+-    downloadPage = "https://codeberg.org/explosion-mental/wallust/releases/tag/${version}";
++    downloadPage = "https://codeberg.org/explosion-mental/wallust/releases/tag/${finalAttrs.version}";
+     mainProgram = "wallust";
+   };
+-}
++})

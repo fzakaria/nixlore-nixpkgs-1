@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] cargo-tauri: 2.3.1 -> 2.4.0
-Date: Mon, 24 Mar 2025 21:11:45 +0000
-Message-ID: <392669.merged.1742850705@nixpkgs.nixlore.dev>
-In-Reply-To: <392669@nixpkgs.nixlore.dev>
-References: <392669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cdcs: 0.2.3 -> 0.2.5
+Date: Mon, 24 Mar 2025 21:12:13 +0000
+Message-ID: <392694.r2711692127@nixpkgs.nixlore.dev>
+In-Reply-To: <392694@nixpkgs.nixlore.dev>
+References: <392694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392669
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392694#pullrequestreview-2711692127
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 75665d0cac1fbe6553a96c26595aee747d865806.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stegsolve: 1.3 -> 1.3.1
-Date: Mon, 24 Mar 2025 22:40:15 +0000
-Message-ID: <385223.c2749557240@nixpkgs.nixlore.dev>
-In-Reply-To: <385223@nixpkgs.nixlore.dev>
-References: <385223@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages: disable the @r-ryantm bot for ROCm
+Date: Mon, 24 Mar 2025 22:57:06 +0000
+Message-ID: <385294.c2749579528@nixpkgs.nixlore.dev>
+In-Reply-To: <385294@nixpkgs.nixlore.dev>
+References: <385294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385223#issuecomment-2749557240
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385294#issuecomment-2749579528
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how to interpret the :eyes: reaction @emilytrau, is there any input or testing you want to do?
+I made a PR for this now, so maybe we can avoid the bot opening another wave of PRs for individual packages.

@@ -1,15 +1,16 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apacheKafka: init at 4.0.0
-Date: Mon, 24 Mar 2025 06:06:47 +0000
-Message-ID: <392450.c2746988929@nixpkgs.nixlore.dev>
-In-Reply-To: <392450@nixpkgs.nixlore.dev>
-References: <392450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bat: fix settings type handling
+Date: Mon, 24 Mar 2025 06:07:40 +0000
+Message-ID: <392495.c2746990443@nixpkgs.nixlore.dev>
+In-Reply-To: <392495@nixpkgs.nixlore.dev>
+References: <392495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392450#issuecomment-2746988929
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392495#issuecomment-2746990443
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great, but should we maybe add a release note now that the the default `apacheKafka` version only supports KRaft? I assume people will have to migrate manually before upgrading, and I'm unsure what the failure mode looks like.
+okay i have changed it
+and the quote removal was intentional - pkgs.formats.keyValue automatically adds quotes when needed (for values with spaces)

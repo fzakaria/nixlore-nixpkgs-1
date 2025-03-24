@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.4.4 -> 4.8.5.0
-Date: Mon, 24 Mar 2025 08:01:17 +0000
-Message-ID: <392588.merged.1742803277@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 08:01:18 +0000
+Message-ID: <392588.c2747220845@nixpkgs.nixlore.dev>
 In-Reply-To: <392588@nixpkgs.nixlore.dev>
 References: <392588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392588#issuecomment-2747220845
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e99af8a9dac78430026908f3d99680fb7f121a35.
+Merge completed (#306934)

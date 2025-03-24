@@ -1,12 +1,12 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.11.2 -> 0.11.4
-Date: Mon, 24 Mar 2025 07:52:33 +0000
-Message-ID: <392632.r2709447707@nixpkgs.nixlore.dev>
-In-Reply-To: <392632@nixpkgs.nixlore.dev>
-References: <392632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 23.3 -> 23.4
+Date: Mon, 24 Mar 2025 07:54:25 +0000
+Message-ID: <392631.r2709455039@nixpkgs.nixlore.dev>
+In-Reply-To: <392631@nixpkgs.nixlore.dev>
+References: <392631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392632#pullrequestreview-2709447707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392631#pullrequestreview-2709455039
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

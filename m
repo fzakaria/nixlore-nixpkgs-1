@@ -1,27 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 21:42:25 +0000
-Message-ID: <392471.rc2010965889@nixpkgs.nixlore.dev>
-In-Reply-To: <392471.rc2010959824@nixpkgs.nixlore.dev>
-References: <392471@nixpkgs.nixlore.dev> <392471.rc2010959824@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 21:43:33 +0000
+Message-ID: <392471.c2749469465@nixpkgs.nixlore.dev>
+In-Reply-To: <392471@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010965889
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#issuecomment-2749469465
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim-pony/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vim-pony/default.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +vimUtils.buildVimPlugin {
-> +  pname = "vim-pony";
-> +  version = "2018-07-27";
-> +  src = fetchFromGitHub {
-> +    owner = "jakwings";
-> +    repo = "vim-pony";
-> +    rev = "b26f01a869000b73b80dceabd725d91bfe175b75";
-> +    sha256 = "0if8g94m3xmpda80byfxs649w2is9ah1k8v3028nblan73zlc8x8";
+There seems to be unnecessary renaming like the `vim2nix` folder or the `markdown-preview.nvim` (the renaming is worse imo). the moving of the hooks or vim-utils.nix.
 
-map to https://github.com/jmcomets/vim-pony/ ?
+nixpkgs is used by many people, let's not rename for the sake of renaming. It can break PRs, forks etc. I know it will break mine, the nixpkgs updater.
+
+I also dont like the negative in `non-generated` path. Some of them can be "generated" via nix-update or not. 
+
+I kinda liked having all overrides in one file, I found it made it easier to contribute because you knew you just had to look in one place. I fear this makes contributing harder but I can understand why you would want coc packages and lua-based packages in their own files. So maybe to help contributors, reference this cahnge in the doc or at the top of the overrides.nix ?

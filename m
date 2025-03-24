@@ -1,57 +1,38 @@
 From: "n" <twohexed@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/boot.kernelPatches: description update
-Date: Mon, 24 Mar 2025 06:51:53 +0000
-Message-ID: <392641.patch.3c7ae482df37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kernelPatches description update
+Date: Mon, 24 Mar 2025 06:51:54 +0000
+Message-ID: <392641.patch.c35a0d969020@nixpkgs.nixlore.dev>
 In-Reply-To: <392641@nixpkgs.nixlore.dev>
 References: <392641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392641/commits/3c7ae482df3742daa9676b4df329b88b41cf3214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392641/commits/c35a0d9690204152081c18952090d49fec1fdb80
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we remove the big chunk of example as isn't [formatted correctly](https://search.nixos.org/options?channel=24.11&show=boot.kernelPatches&from=0&size=50&sort=relevance&type=packages&query=kernel+parameters) on the search page and we already show it as an example
+added possible options as well as their description in the "description" section
 ---
- nixos/modules/system/boot/kernel.nix | 27 +--------------------------
- 1 file changed, 1 insertion(+), 26 deletions(-)
+ nixos/modules/system/boot/kernel.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index d25a6e98497e..7960b8e2fb37 100644
+index 7960b8e2fb37..fc678e4d758a 100644
 --- a/nixos/modules/system/boot/kernel.nix
 +++ b/nixos/modules/system/boot/kernel.nix
-@@ -91,32 +91,7 @@ in
+@@ -91,7 +91,13 @@ in
          ]
        '';
        description = ''
--        A list of additional patches to apply to the kernel.
--
--        Every item should be an attribute set with the following attributes:
--
--        ```nix
--        {
--          name = "foo";                 # descriptive name, required
--
--          patch = ./foo.patch;          # path or derivation that contains the patch source
--                                        # (required, but can be null if only config changes
--                                        # are needed)
--
--          extraStructuredConfig = {     # attrset of extra configuration parameters without the CONFIG_ prefix
--            FOO = lib.kernel.yes;       # (optional)
--          };                            # values should generally be lib.kernel.yes,
--                                        # lib.kernel.no or lib.kernel.module
--
--          features = {                  # attrset of extra "features" the kernel is considered to have
--            foo = true;                 # (may be checked by other NixOS modules, optional)
--          };
--
--          extraConfig = "FOO y";        # extra configuration options in string form without the CONFIG_ prefix
--                                        # (optional, multiple lines allowed to specify multiple options)
--                                        # (deprecated, use extraStructuredConfig instead)
--        }
--        ```
-+        A list of additional patches to apply to the kernel. Every item should be an attribute set as shown in the example below.
+-        A list of additional patches to apply to the kernel. Every item should be an attribute set as shown in the example below.
++        A list of additional patches to apply to the kernel. Every item should be an attribute set as shown below.
++
++        * **`name`**: (Required) Descriptive name (e.g., `"foo"`).
++        * **`patch`**: (Required, or `null`) Path to patch source (e.g., `./foo.patch`).
++        * **`extraStructuredConfig`**: (Optional) Configuration options (e.g., `{ FOO = lib.kernel.yes; }`).
++        * **`features`**: (Optional) Kernel "features" (e.g., `{ foo = true; }`).
++        * **`extraConfig`**: (Optional, deprecated) String config options (e.g., `"FOO y"`).
  
          There's a small set of existing kernel patches in Nixpkgs, available as `pkgs.kernelPatches`,
          that follow this format and can be used directly.

@@ -1,42 +1,37 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] phpPackages.composer: add `versionCheckHook`
-Date: Mon, 24 Mar 2025 21:37:38 +0000
-Message-ID: <392877.patch.98a950326c21@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] phpPackages.psalm: fix `versionCheckHook` syntax
+Date: Mon, 24 Mar 2025 21:37:39 +0000
+Message-ID: <392877.patch.aacdcb01b561@nixpkgs.nixlore.dev>
 In-Reply-To: <392877@nixpkgs.nixlore.dev>
 References: <392877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392877/commits/98a950326c21906a81533142a55a382d0ed322d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392877/commits/aacdcb01b561d7f0be606c5cc9378884d5f8687e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 711d454a1e072478111100281e2599ce2bdbe11a)
+(cherry picked from commit 0f1b0ebc775d4144f6c5c7e6b3903b31dfb8cb2c)
 ---
- pkgs/development/php-packages/composer/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/php-packages/psalm/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 4997be05f740..61993d4625b4 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -12,6 +12,7 @@
-   curl,
-   cacert,
-   makeBinaryWrapper,
-+  versionCheckHook,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -111,6 +112,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
+index dc6fd8ed6ef7..6d55d1cc98b3 100644
+--- a/pkgs/development/php-packages/psalm/default.nix
++++ b/pkgs/development/php-packages/psalm/default.nix
+@@ -33,11 +33,9 @@ php.buildComposerProject2 (finalAttrs: {
    '';
+   vendorHash = "sha256-QObqXzazypumDnFtfNiFSZdpZ7PbsBZZBUsS3fseZok=";
  
-+  doInstallCheck = true;
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-  versionCheckProgramArg = "--version";
+   doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  versionCheckProgramArg = "--version";
-+
+ 
    meta = {
-     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
-     description = "Dependency Manager for PHP";
+     broken = lib.versionOlder php.version "8.2";

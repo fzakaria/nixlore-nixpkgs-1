@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-session: install the cosmic dconf profile file
-Date: Mon, 24 Mar 2025 15:07:28 +0000
-Message-ID: <392654.c2748456679@nixpkgs.nixlore.dev>
-In-Reply-To: <392654@nixpkgs.nixlore.dev>
-References: <392654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrtool: 0.11.7 -> 0.11.8
+Date: Mon, 24 Mar 2025 15:08:24 +0000
+Message-ID: <392662.merged.1742828904@nixpkgs.nixlore.dev>
+In-Reply-To: <392662@nixpkgs.nixlore.dev>
+References: <392662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392654#issuecomment-2748456679
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392662
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can anyone merge this? I'm waiting on this for the final DE+greeter modules.
+Merged into master as af130e28414564469fd56a54c4be27d1ea401e0d.

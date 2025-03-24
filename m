@@ -1,47 +1,107 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.spglib: cleanup
-Date: Mon, 24 Mar 2025 10:55:16 +0000
-Message-ID: <392679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.spglib: cleanup
+Date: Mon, 24 Mar 2025 10:55:17 +0000
+Message-ID: <392679.patch.38e761add340@nixpkgs.nixlore.dev>
+In-Reply-To: <392679@nixpkgs.nixlore.dev>
+References: <392679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392679/commits/38e761add3405726ef39c922c5835aba9850092e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @PsyanticY
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/spglib/default.nix         | 43 ++++++++++---------
+ 1 file changed, 22 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392679
-base-commit: 940b51954450ad966f4c1af1ec1c7c560e1ce290
+diff --git a/pkgs/development/python-modules/spglib/default.nix b/pkgs/development/python-modules/spglib/default.nix
+index 46ec8597a9ef..bcd6e8fa02e7 100644
+--- a/pkgs/development/python-modules/spglib/default.nix
++++ b/pkgs/development/python-modules/spglib/default.nix
+@@ -1,18 +1,18 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  pythonOlder,
+ 
+   # build-system
+   scikit-build-core,
++  numpy,
+   cmake,
+-  pathspec,
+   ninja,
+-  pyproject-metadata,
+   setuptools-scm,
+ 
+   # dependencies
+-  numpy,
++  typing-extensions,
+ 
+   # tests
+   pytestCheckHook,
+@@ -22,31 +22,32 @@
+ buildPythonPackage rec {
+   pname = "spglib";
+   version = "2.6.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-1m7aK6AKHhT9luycO02/irD7PxJGQ+NXhcce5FW0COs=";
++  src = fetchFromGitHub {
++    owner = "spglib";
++    repo = "spglib";
++    tag = "v${version}";
++    hash = "sha256-rmQYFFfpyUhT9pfQZk1fN5tZWTg40wwtszhPhiZpXs4=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     scikit-build-core
++    numpy
+     cmake
+-    pathspec
+     ninja
+-    pyproject-metadata
+     setuptools-scm
+   ];
+ 
+   dontUseCmakeConfigure = true;
+ 
+-  postPatch = ''
+-    # relax v2 constrain in [build-system] intended for binary backward compat
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "numpy~=2.0" "numpy"
+-  '';
+-
+-  propagatedBuildInputs = [ numpy ];
++  dependencies =
++    [
++      numpy
++    ]
++    ++ lib.optionals (pythonOlder "3.13") [
++      typing-extensions
++    ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -55,11 +56,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "spglib" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python bindings for C library for finding and handling crystal symmetries";
+     homepage = "https://spglib.github.io/spglib/";
+     changelog = "https://github.com/spglib/spglib/raw/v${version}/ChangeLog";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ psyanticy ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ psyanticy ];
+   };
+ }

@@ -1,36 +1,74 @@
-From: "K900" <me@0upti.me>
+From: "alexyao2015" <alexyao2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.plasma-wayland-protocols: 1.16.0 -> 1.17.0
-Date: Mon, 24 Mar 2025 11:23:24 +0000
-Message-ID: <392684.patch.58b0e74ab828@nixpkgs.nixlore.dev>
-In-Reply-To: <392684@nixpkgs.nixlore.dev>
-References: <392684@nixpkgs.nixlore.dev>
+Subject: appflowy: kde windows not appearing
+Date: Mon, 24 Mar 2025 11:23:25 +0000
+Message-ID: <392685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392684/commits/58b0e74ab8282a973b444802d390d7c30c4abd81
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392685
+X-GitHub-Login: alexyao2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/plasma-wayland-protocols/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/plasma-wayland-protocols/default.nix b/pkgs/development/libraries/plasma-wayland-protocols/default.nix
-index e558161385a6..3d13c959eff2 100644
---- a/pkgs/development/libraries/plasma-wayland-protocols/default.nix
-+++ b/pkgs/development/libraries/plasma-wayland-protocols/default.nix
-@@ -8,11 +8,11 @@
- 
- mkDerivation rec {
-   pname = "plasma-wayland-protocols";
--  version = "1.16.0";
-+  version = "1.17.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-2j+74/pWA/ncmqvpSKb8jDtFHt0ZWBOGKOlsg2ScHxY=";
-+    hash = "sha256-y9RLRA5rfMdrZQ2pOocIl+WpSt94grGf34/iItT3Sk8=";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules ];
+- Unstable (25.05)
+
+### Describe the bug
+
+Any actions in the app that require opening an external windows to the window manager do not work. Some actions that do this and do not work include export to HTML/MD and uploading images.
+
+I am running kde as my desktop environment. Not sure if this occurs with another desktop environment or not.
+
+### Steps to reproduce
+
+1. Open a page
+2. Click share -> export
+3. Fail to see the save window popup when exporting a page
+
+### Expected behaviour
+
+Windows appear
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Will update when at pc
+
+### Notify maintainers
+
+@DarkOnion0 @speed2exe 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/392685

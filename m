@@ -1,49 +1,79 @@
-From: "markusscherer" <markusscherer@users.noreply.github.com>
+From: "Markus Scherer" <markus.f.scherer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] souffle: 2.4.1 -> 2.5
-Date: Mon, 24 Mar 2025 15:45:08 +0000
-Message-ID: <392748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] souffle: 2.4.1 -> 2.5
+Date: Mon, 24 Mar 2025 15:45:09 +0000
+Message-ID: <392748.patch.6e78716a8c48@nixpkgs.nixlore.dev>
+In-Reply-To: <392748@nixpkgs.nixlore.dev>
+References: <392748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392748/commits/6e78716a8c4885dbc73bdff7826d40f6f47142df
 X-GitHub-Login: markusscherer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/souffle-lang/souffle/releases/tag/2.5
-
-The only changes needed where updating the version/hash and slightly changing one of the patches.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+additionally anticipate patch to fix build on darwin
 ---
+ pkgs/by-name/so/souffle/includes.patch |  6 +++---
+ pkgs/by-name/so/souffle/package.nix    | 10 ++++++++--
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392748
-base-commit: 61ac9bb9fdbeaf8e4ac827ef99a9fc06173c697c
+diff --git a/pkgs/by-name/so/souffle/includes.patch b/pkgs/by-name/so/souffle/includes.patch
+index 3e37641a6cab..edc5f07432fe 100644
+--- a/pkgs/by-name/so/souffle/includes.patch
++++ b/pkgs/by-name/so/souffle/includes.patch
+@@ -1,13 +1,13 @@
+ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+-index 946a1f8..bc60339 100644
++index c2ce37bf2..ee15e47f7 100644
+ --- a/src/CMakeLists.txt
+ +++ b/src/CMakeLists.txt
+-@@ -428,7 +428,7 @@ set(SOUFFLE_COMPILED_RELEASE_CXX_FLAGS ${CMAKE_CXX_FLAGS_RELEASE})
++@@ -448,7 +448,7 @@ set(SOUFFLE_COMPILED_RELEASE_CXX_FLAGS ${CMAKE_CXX_FLAGS_RELEASE})
+  set(SOUFFLE_COMPILED_DEBUG_CXX_FLAGS ${CMAKE_CXX_FLAGS_DEBUG})
+  get_target_property(SOUFFLE_COMPILED_DEFS compiled COMPILE_DEFINITIONS)
+  get_target_property(SOUFFLE_COMPILED_OPTS compiled COMPILE_OPTIONS)
+ -get_target_property(SOUFFLE_COMPILED_INCS compiled INCLUDE_DIRECTORIES)
+ +set(SOUFFLE_COMPILED_INCS PLACEHOLDER_FOR_INCLUDES_THAT_ARE_SET_BY_NIXPKGS)
++ get_property(SOUFFLE_COMPILED_LINK_OPTS TARGET compiled PROPERTY LINK_OPTIONS)
+  
+  set(SOUFFLE_COMPILED_LIBS "")
+- set(SOUFFLE_COMPILED_RPATHS "")
+diff --git a/pkgs/by-name/so/souffle/package.nix b/pkgs/by-name/so/souffle/package.nix
+index 8f359360ebf4..7e15221d6856 100644
+--- a/pkgs/by-name/so/souffle/package.nix
++++ b/pkgs/by-name/so/souffle/package.nix
+@@ -17,6 +17,7 @@
+   makeWrapper,
+   python3,
+   callPackage,
++  fetchpatch,
+ }:
+ 
+ let
+@@ -27,18 +28,23 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "souffle";
+-  version = "2.4.1";
++  version = "2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "souffle-lang";
+     repo = "souffle";
+     rev = version;
+-    sha256 = "sha256-U3/1iNOLFzuXiBsVDAc5AXnK4F982Uifp18jjFNUv2o=";
++    sha256 = "sha256-Umfeb1pGAeK5K3QDRD/labC6IJLsPPJ73ycsAV4yPNM=";
+   };
+ 
+   patches = [
+     ./threads.patch
+     ./includes.patch
++    (fetchpatch {
++      name = "replace-copy-assignment.patch";
++      url = "https://github.com/souffle-lang/souffle/commit/73ebe789ec21772a0c5558639606354bfc3bcbd1.patch";
++      hash = "sha256-L9SK3Dh2cRwxKfEckUSiGGTDsWIZ5B8hoYYcslJpZl4=";
++    })
+   ];
+ 
+   hardeningDisable = lib.optionals stdenv.hostPlatform.isDarwin [ "strictoverflow" ];

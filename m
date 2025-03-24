@@ -1,51 +1,100 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pcodec: init at 0.4.2
-Date: Mon, 24 Mar 2025 23:50:10 +0000
-Message-ID: <392913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pcodec: init at 0.4.2
+Date: Mon, 24 Mar 2025 23:50:11 +0000
+Message-ID: <392913.patch.3730c68cd496@nixpkgs.nixlore.dev>
+In-Reply-To: <392913@nixpkgs.nixlore.dev>
+References: <392913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392913/commits/3730c68cd49632a42d1e3fad4d43abfff29f967b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Pcodec](https://github.com/pcodec/pcodec) (or Pco) losslessly compresses and decompresses numerical sequences with high compression ratio and moderately fast speed.
+Pcodec (or Pco) losslessly compresses and decompresses numerical
+sequences with high compression ratio and moderately fast speed.
 
-This adds the Python package to nixpkgs. I successfully ran the example from https://github.com/pcodec/pcodec/blob/main/pco_python/README.md.
-
-I initially also tried to package the CLI, but it seems the build processes are not too nicely separated, and it failed about not finding a python interpreter in `$PATH`. Which is why this one now only provides the Python Library.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This adds the Python package.
 ---
+ .../python-modules/pcodec/default.nix         | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pcodec/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392913
-base-commit: b8bdc18c7499e467ebff467068c8617396e264a1
+diff --git a/pkgs/development/python-modules/pcodec/default.nix b/pkgs/development/python-modules/pcodec/default.nix
+new file mode 100644
+index 000000000000..88f6c37cf308
+--- /dev/null
++++ b/pkgs/development/python-modules/pcodec/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  pytestCheckHook,
++
++  numpy,
++}:
++
++buildPythonPackage rec {
++  pname = "pcodec";
++  version = "0.4.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pcodec";
++    repo = "pcodec";
++    tag = "v${version}";
++    hash = "sha256-xWGtTtjMz62LnZDpBtp3HWPW9JgDovObUVSxWM3t1Ng=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-91p0eoVRzc9S8pHRhAlRey4k4jW9IMttiH+9Joh91IQ=";
++  };
++
++  buildAndTestSubdir = "pco_python";
++
++  dependencies = [ numpy ];
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pcodec" ];
++
++  meta = {
++    description = "Lossless codec for numerical data";
++    homepage = "https://github.com/pcodec/pcodec";
++    changelog = "https://github.com/pcodec/pcodec/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      flokli
++    ];
++    badPlatforms = [
++      # Illegal instruction: 4
++      "x86_64-darwin"
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9abac7174fad..d42500f8352e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11428,6 +11428,8 @@ self: super: with self; {
+ 
+   pcffont = callPackage ../development/python-modules/pcffont { };
+ 
++  pcodec = callPackage ../development/python-modules/pcodec { };
++
+   pcodedmp = callPackage ../development/python-modules/pcodedmp { };
+ 
+   pcpp = callPackage ../development/python-modules/pcpp { };

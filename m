@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid: 1.4.3 -> 1.5.0
-Date: Mon, 24 Mar 2025 12:24:04 +0000
-Message-ID: <390034.c2747952603@nixpkgs.nixlore.dev>
-In-Reply-To: <390034@nixpkgs.nixlore.dev>
-References: <390034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
+Date: Mon, 24 Mar 2025 12:25:35 +0000
+Message-ID: <390039.c2747956550@nixpkgs.nixlore.dev>
+In-Reply-To: <390039@nixpkgs.nixlore.dev>
+References: <390039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390034#issuecomment-2747952603
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#issuecomment-2747956550
+X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, include a link to the changelog and diff both in the PR description and in the commit message.
+Is there anything that I need to do to get this PR approved?

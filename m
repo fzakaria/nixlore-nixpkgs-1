@@ -1,88 +1,49 @@
-From: "Axel Karjalainen" <axel@axka.fi>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.godirect: init at 1.1.4
-Date: Mon, 24 Mar 2025 17:45:22 +0000
-Message-ID: <392793.patch.68da8fcc700c@nixpkgs.nixlore.dev>
-In-Reply-To: <392793@nixpkgs.nixlore.dev>
-References: <392793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.python-telegram-bot: 21.11.1 -> 22.0
+Date: Mon, 24 Mar 2025 17:45:35 +0000
+Message-ID: <392794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392793/commits/68da8fcc700c645c4d5ad4bf1f0b017d1f5e3bed
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392794
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/godirect/default.nix       | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/godirect/default.nix
+Diff: https://github.com/python-telegram-bot/python-telegram-bot/compare/refs/tags/v21.11.1...v22.0
 
-diff --git a/pkgs/development/python-modules/godirect/default.nix b/pkgs/development/python-modules/godirect/default.nix
-new file mode 100644
-index 000000000000..80f6153f9a75
---- /dev/null
-+++ b/pkgs/development/python-modules/godirect/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  hidapi,
-+  bleak,
-+}:
-+
-+# IMPORTANT: You need permissions to access the usb devices.
-+# Add services.udev.packages = [ pkgs.python3Packages.godirect ] to your configuration.nix
-+
-+buildPythonPackage {
-+  pname = "godirect";
-+  version = "1.1.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "VernierST";
-+    repo = "godirect-py";
-+    # https://github.com/VernierST/godirect-py/issues/34
-+    rev = "e1ce7c512974587840d9081c5ee03dcd246fd2b3";
-+    hash = "sha256-YIi3U/txlocBTSfxQpvkN1BIc+bLPWoH1FRe85EEMuU=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    hidapi
-+    bleak
-+  ];
-+
-+  # has no tests
-+  doCheck = false;
-+
-+  postInstall = ''
-+    mkdir -p $out/etc/udev/rules.d
-+    echo 'SUBSYSTEMS=="usb", ATTRS{idVendor}=="08f7", MODE="0660", TAG+="uaccess"' > $out/etc/udev/rules.d/70-vernier-godirect.rules
-+  '';
-+
-+  meta = {
-+    description = "Library to interface with GoDirect devices via USB and BLE";
-+    homepage = "https://github.com/vernierst/godirect-py";
-+    license = [ lib.licenses.gpl3Only ];
-+    maintainers = [ lib.maintainers.axka ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 337c903a6e4b..2279ef105741 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5920,6 +5920,8 @@ self: super: with self; {
- 
-   gocardless-pro = callPackage ../development/python-modules/gocardless-pro { };
- 
-+  godirect = callPackage ../development/python-modules/godirect { };
-+
-   goocalendar = callPackage ../development/python-modules/goocalendar { };
- 
-   goodwe = callPackage ../development/python-modules/goodwe { };
+Changelog: https://github.com/python-telegram-bot/python-telegram-bot/blob/v22.0/CHANGES.rst
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392794
+base-commit: 995d7da02d6d3c46773ee549c919e6d53169000e

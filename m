@@ -1,17 +1,18 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsky-cli: migrate to finalAttrs
-Date: Mon, 24 Mar 2025 00:24:44 +0000
-Message-ID: <392517.r2708884083@nixpkgs.nixlore.dev>
-In-Reply-To: <392517@nixpkgs.nixlore.dev>
-References: <392517@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: auto-cpufreq
+Date: Mon, 24 Mar 2025 00:33:31 +0000
+Message-ID: <392278.c2746590300@nixpkgs.nixlore.dev>
+In-Reply-To: <392278@nixpkgs.nixlore.dev>
+References: <392278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392517#pullrequestreview-2708884083
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392278#issuecomment-2746590300
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> https://github.com/AdnanHodzic/auto-cpufreq/pull/821
+> 
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+can we backport that?

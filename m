@@ -1,25 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 02:56:06 +0000
-Message-ID: <392471.rc2009390099@nixpkgs.nixlore.dev>
-In-Reply-To: <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
-References: <392471@nixpkgs.nixlore.dev> <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
+Subject: Re: KiCad: Segmentation fault
+Date: Mon, 24 Mar 2025 02:56:43 +0000
+Message-ID: <392387.c2746755218@nixpkgs.nixlore.dev>
+In-Reply-To: <392387@nixpkgs.nixlore.dev>
+References: <392387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009390099
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392387#issuecomment-2746755218
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1232,11 +1232,6 @@ in
->      dependencies = [ self.plenary-nvim ];
->    };
->  
-> -  # NOTE: this overrides a luaPackages-based plugin
-> -  gitsigns-nvim = super.gitsigns-nvim.overrideAttrs {
-> -    dependencies = [ self.plenary-nvim ];
-> -  };
+No repro here with `nix run nixpkgs/nixos-24.11#kicad`
 
-Before merging we should cross-reference each lua package, checking it declares the right dependencies
+Posting your core dump would probably be easier for us

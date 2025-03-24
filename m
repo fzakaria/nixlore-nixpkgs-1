@@ -1,29 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
-Date: Mon, 24 Mar 2025 15:49:19 +0000
-Message-ID: <392710.rc2010452374@nixpkgs.nixlore.dev>
-In-Reply-To: <392710@nixpkgs.nixlore.dev>
-References: <392710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-24.11] electron-{bin,source,chromedriver}_35: init at 35.0.3
+Date: Mon, 24 Mar 2025 15:49:45 +0000
+Message-ID: <392749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2010452374
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392749
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql/vectorchord.nix b/nixos/tests/postgresql/vectorchord.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +          services.postgresql = {
-> +            inherit package;
-> +            enable = true;
-> +            enableJIT = lib.hasInfix "-jit-" package.name;
-> +            extensions =
-> +              ps: with ps; [
-> +                pgvector
-> +                vectorchord
+Bot-based backport to `release-24.11`, triggered by a label in #387294.
 
-Is `pgvector` a dependency here or is this a left-over?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-If it's a hard dependency for vectorchord, maybe we can somehow propagate this automatically, when including vectorchord? (we might not have the infrastructure for it, yet, just thinking out loud here...)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392749
+base-commit: f7e08e59e383f6ebf6e921b9191b4b7c32706206

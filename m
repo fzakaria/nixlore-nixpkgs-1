@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supercollider: 3.13.0 -> 3.13.1
-Date: Mon, 24 Mar 2025 15:33:26 +0000
-Message-ID: <392742.patch.f4511fd7e480@nixpkgs.nixlore.dev>
-In-Reply-To: <392742@nixpkgs.nixlore.dev>
-References: <392742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] format and sort top-level/python-packages.nix
+Date: Mon, 24 Mar 2025 15:33:30 +0000
+Message-ID: <392723.c2748545776@nixpkgs.nixlore.dev>
+In-Reply-To: <392723@nixpkgs.nixlore.dev>
+References: <392723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392742/commits/f4511fd7e480ee9faaed8b0f32fd8e303fef1860
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392723#issuecomment-2748545776
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/supercollider/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Do we add the git-blame-ignores on release, too?
 
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index eeca83414a6c..f30f5b9e6964 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -8,11 +8,11 @@
- 
- mkDerivation rec {
-   pname = "supercollider";
--  version = "3.13.0";
-+  version = "3.13.1";
- 
-   src = fetchurl {
-     url = "https://github.com/supercollider/supercollider/releases/download/Version-${version}/SuperCollider-${version}-Source.tar.bz2";
--    sha256 = "sha256-D8Xbpbrq43+Qaa0oiFqkBcaiUwnjiGy+ERvTt8BVMc4=";
-+    sha256 = "sha256-aXnAFdqs/bVZMovoDV1P4mv2PtdFD2QuXHjnsnEyMSs=";
-   };
- 
-   patches = [
+I'm not sure what the convention here is. It's unlikely to cause conflicts, because those are always added in separate commits and never make sense to backport 1:1. So we could as well add them. But it would probably not give us much if that's not done for other commits like that, too.
+
+@infinisil WDYT?

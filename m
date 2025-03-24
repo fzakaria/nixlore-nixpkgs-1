@@ -1,17 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoclue2: set default location service to beaconDB
-Date: Mon, 24 Mar 2025 14:04:13 +0000
-Message-ID: <391845.r2710513181@nixpkgs.nixlore.dev>
-In-Reply-To: <391845@nixpkgs.nixlore.dev>
-References: <391845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asdbctl: init at 1.0.0
+Date: Mon, 24 Mar 2025 14:36:29 +0000
+Message-ID: <392023.c2748348906@nixpkgs.nixlore.dev>
+In-Reply-To: <392023@nixpkgs.nixlore.dev>
+References: <392023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391845#pullrequestreview-2710513181
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392023#issuecomment-2748348906
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2319

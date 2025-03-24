@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klayout: 0.29.12 -> 0.30.0
-Date: Mon, 24 Mar 2025 09:03:18 +0000
-Message-ID: <392660.patch.0817c203ba05@nixpkgs.nixlore.dev>
-In-Reply-To: <392660@nixpkgs.nixlore.dev>
-References: <392660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chmlib: Fix build on darwin
+Date: Mon, 24 Mar 2025 09:07:16 +0000
+Message-ID: <392652.c2747381946@nixpkgs.nixlore.dev>
+In-Reply-To: <392652@nixpkgs.nixlore.dev>
+References: <392652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392660/commits/0817c203ba05ec82adbb4f07275b6defc39ef353
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392652#issuecomment-2747381946
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/klayout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
-index 8c045da4e3fd..ffc49aa6d4da 100644
---- a/pkgs/applications/misc/klayout/default.nix
-+++ b/pkgs/applications/misc/klayout/default.nix
-@@ -5,13 +5,13 @@
- 
- mkDerivation rec {
-   pname = "klayout";
--  version = "0.29.12";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "KLayout";
-     repo = "klayout";
-     rev = "v${version}";
--    hash = "sha256-TLLAIlZYKGeQENtzfc9ilWwl4yu2ln7yBy+VW7Zwexc=";
-+    hash = "sha256-i7MQqkVf+NZkmcf589BpLofwqc5KGxRNqdr1Go84M9A=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392652`
+
+---
+### `aarch64-darwin`
+
+  :x: 3 packages failed to build:
+
+- recoll (python312Packages.recoll)
+- python313Packages.recoll
+- recoll-nox
+
+  :white_check_mark: 6 packages built:
+
+- chmlib
+- python312Packages.pychm
+- python312Packages.pychm.dist
+- python313Packages.pychm
+- python313Packages.pychm.dist
+- uchmviewer
+
+---
+### `x86_64-darwin`
+
+  :x: 3 packages failed to build:
+
+- recoll (python312Packages.recoll)
+- python313Packages.recoll
+- recoll-nox
+
+  :white_check_mark: 6 packages built:
+
+- chmlib
+- python312Packages.pychm
+- python312Packages.pychm.dist
+- python313Packages.pychm
+- python313Packages.pychm.dist
+- uchmviewer

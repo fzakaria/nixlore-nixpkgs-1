@@ -1,47 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozillavpn: 2.25.0 -> 2.26.0
-Date: Mon, 24 Mar 2025 18:33:30 +0000
-Message-ID: <392812.patch.b66bbd147e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <392812@nixpkgs.nixlore.dev>
-References: <392812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallust: 3.2.0 -> 3.3.0
+Date: Mon, 24 Mar 2025 18:33:49 +0000
+Message-ID: <392808.rc2010730960@nixpkgs.nixlore.dev>
+In-Reply-To: <392808.patch.dc3389e897b2@nixpkgs.nixlore.dev>
+References: <392808@nixpkgs.nixlore.dev> <392808.patch.dc3389e897b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392812/commits/b66bbd147e0c6193af3cdd715ce8c3cfb02fc963
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392808#discussion_r2010730960
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mozillavpn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/wa/wallust/package.nix b/pkgs/by-name/wa/wallust/package.nix
+> @@ -8,7 +8,7 @@
+>    installShellFiles,
+>  }:
+>  let
+> -  version = "3.2.0";
+> +  version = "3.3.0";
 
-diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
-index fee0f352c735..e9890e4fcbdd 100644
---- a/pkgs/by-name/mo/mozillavpn/package.nix
-+++ b/pkgs/by-name/mo/mozillavpn/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mozillavpn";
--  version = "2.25.0";
-+  version = "2.26.0";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-XunvADSdLA6jFVjXTAtmYvC1i5ZE7WYaCTvlAd8C1ko=";
-+    hash = "sha256-BKD8X4nPLyTtY0x06nCSRRK36XKucpnhvjJN8aZssUs=";
-   };
-   patches = [ ];
- 
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src patches;
--    hash = "sha256-HaOqhjDodn9z0XQMsxJAMKrs1s7l2cJCIzHECjwnA5A=";
-+    hash = "sha256-tVTXlGO969qPR9/TbOJbDdOiwOI1PT11MvNYdLqgDlo=";
-   };
- 
-   buildInputs = [
+Could you move this out of let binding and use finalAttrs?

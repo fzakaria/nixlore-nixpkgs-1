@@ -1,19 +1,35 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pict-rs_0_3: remove leftover files
-Date: Mon, 24 Mar 2025 16:39:12 +0000
-Message-ID: <392772.r2711037737@nixpkgs.nixlore.dev>
-In-Reply-To: <392772@nixpkgs.nixlore.dev>
-References: <392772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.stable-baselines3: 2.5.0 -> 2.6.0
+Date: Mon, 24 Mar 2025 16:39:40 +0000
+Message-ID: <392762.c2748755347@nixpkgs.nixlore.dev>
+In-Reply-To: <392762@nixpkgs.nixlore.dev>
+References: <392762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392772#pullrequestreview-2711037737
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392762#issuecomment-2748755347
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Whoops thanks. I hope the `throw` takes precedence…
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+Command: `nixpkgs-review pr 392762`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist

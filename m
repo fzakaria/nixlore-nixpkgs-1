@@ -1,15 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] nextcloud31: init at 31.0.2
-Date: Mon, 24 Mar 2025 18:56:27 +0000
-Message-ID: <392066.merged.1742842587@nixpkgs.nixlore.dev>
-In-Reply-To: <392066@nixpkgs.nixlore.dev>
-References: <392066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: Support mounting images with more than 16 layers (backport to 24.11)
+Date: Mon, 24 Mar 2025 19:17:19 +0000
+Message-ID: <392435.c2749167428@nixpkgs.nixlore.dev>
+In-Reply-To: <392435@nixpkgs.nixlore.dev>
+References: <392435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392435#issuecomment-2749167428
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 148d7064825b36f9821177400ceba07270833328.
+At first glance the changes in here look exactly the same as in the PR to master. We don't need two manually created PRs: We can merge the one to master, and then automatically backport via label.
+
+Alternatively, you'll need to manually cherry-pick the commit once the PR is merged to master with the `-x` option.

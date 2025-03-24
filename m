@@ -1,41 +1,36 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] phpPackages.composer: add `versionCheckHook`
-Date: Mon, 24 Mar 2025 18:39:43 +0000
-Message-ID: <392813.patch.711d454a1e07@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] phpPackages.psalm: fix `versionCheckHook` syntax
+Date: Mon, 24 Mar 2025 18:39:44 +0000
+Message-ID: <392813.patch.0f1b0ebc775d@nixpkgs.nixlore.dev>
 In-Reply-To: <392813@nixpkgs.nixlore.dev>
 References: <392813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392813/commits/711d454a1e072478111100281e2599ce2bdbe11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392813/commits/0f1b0ebc775d4144f6c5c7e6b3903b31dfb8cb2c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/composer/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/php-packages/psalm/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index fdd82a08d75d..2b3b3fd651ef 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -11,6 +11,7 @@
-   curl,
-   cacert,
-   makeBinaryWrapper,
-+  versionCheckHook,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -110,6 +111,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
+index 63f12fbad519..6d55d1cc98b3 100644
+--- a/pkgs/development/php-packages/psalm/default.nix
++++ b/pkgs/development/php-packages/psalm/default.nix
+@@ -33,11 +33,9 @@ php.buildComposerProject2 (finalAttrs: {
    '';
+   vendorHash = "sha256-QObqXzazypumDnFtfNiFSZdpZ7PbsBZZBUsS3fseZok=";
  
-+  doInstallCheck = true;
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-  versionCheckProgramArg = [ "--version" ];
+   doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  versionCheckProgramArg = "--version";
-+
+ 
    meta = {
-     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
-     description = "Dependency Manager for PHP";
+     broken = lib.versionOlder php.version "8.2";

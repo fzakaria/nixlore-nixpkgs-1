@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 134.0.6998.88 -> 134.0.6998.165
-Date: Mon, 24 Mar 2025 18:36:37 +0000
-Message-ID: <392809.c2749074385@nixpkgs.nixlore.dev>
-In-Reply-To: <392809@nixpkgs.nixlore.dev>
-References: <392809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcevcdec: fix pkg-config version data
+Date: Mon, 24 Mar 2025 18:37:33 +0000
+Message-ID: <392810.c2749076571@nixpkgs.nixlore.dev>
+In-Reply-To: <392810@nixpkgs.nixlore.dev>
+References: <392810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392809#issuecomment-2749074385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392810#issuecomment-2749076571
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-392809-to-release-24.11 origin/release-24.11
-cd .worktree/backport-392809-to-release-24.11
-git switch --create backport-392809-to-release-24.11
-git cherry-pick -x c63de0f864537437b9ae7b03188a98dc8f682cd7
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392810`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- ffmpeg-full
+- ffmpeg-full.bin (ffmpeg-full.bin.bin ,ffmpeg-full.bin.data ,ffmpeg-full.bin.dev ,ffmpeg-full.bin.doc ,ffmpeg-full.bin.lib ,ffmpeg-full.bin.man)
+- ffmpeg-full.data (ffmpeg-full.data.bin ,ffmpeg-full.data.data ,ffmpeg-full.data.dev ,ffmpeg-full.data.doc ,ffmpeg-full.data.lib ,ffmpeg-full.data.man)
+- ffmpeg-full.dev (ffmpeg-full.dev.bin ,ffmpeg-full.dev.data ,ffmpeg-full.dev.dev ,ffmpeg-full.dev.doc ,ffmpeg-full.dev.lib ,ffmpeg-full.dev.man)
+- ffmpeg-full.doc (ffmpeg-full.doc.bin ,ffmpeg-full.doc.data ,ffmpeg-full.doc.dev ,ffmpeg-full.doc.doc ,ffmpeg-full.doc.lib ,ffmpeg-full.doc.man)
+- ffmpeg-full.lib (ffmpeg-full.lib.bin ,ffmpeg-full.lib.data ,ffmpeg-full.lib.dev ,ffmpeg-full.lib.doc ,ffmpeg-full.lib.lib ,ffmpeg-full.lib.man)
+- ffmpeg-full.man (ffmpeg-full.man.bin ,ffmpeg-full.man.data ,ffmpeg-full.man.dev ,ffmpeg-full.man.doc ,ffmpeg-full.man.lib ,ffmpeg-full.man.man)
+- lcevcdec
+- lcevcdec.dev (lcevcdec.dev.dev ,lcevcdec.dev.lib)
+- lcevcdec.lib (lcevcdec.lib.dev ,lcevcdec.lib.lib)
+
+No regressions expected, as explained above.

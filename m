@@ -1,42 +1,122 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python313Packages.reflex: 0.7.4 -> 0.7.5
-Date: Mon, 24 Mar 2025 22:10:21 +0000
-Message-ID: <392890.patch.8f1d307f9116@nixpkgs.nixlore.dev>
-In-Reply-To: <392890@nixpkgs.nixlore.dev>
-References: <392890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.chromadb: unbreak build by disabling a test
+Date: Mon, 24 Mar 2025 22:14:25 +0000
+Message-ID: <392768.c2749520101@nixpkgs.nixlore.dev>
+In-Reply-To: <392768@nixpkgs.nixlore.dev>
+References: <392768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392890/commits/8f1d307f91161dab45f8063a86dc4a08a9b433ff
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392768#issuecomment-2749520101
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/reflex-dev/reflex/compare/refs/tags/v0.7.4...v0.7.5
+## `nixpkgs-review` result
 
-Changelog: https://github.com/reflex-dev/reflex/releases/tag/v0.7.5
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392768`
+
 ---
- pkgs/development/python-modules/reflex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index 9b5a31324fdd..07ed325d19ec 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -50,14 +50,14 @@
- 
- buildPythonPackage rec {
-   pname = "reflex";
--  version = "0.7.4";
-+  version = "0.7.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "reflex-dev";
-     repo = "reflex";
-     tag = "v${version}";
--    hash = "sha256-Ra7XFa86sZ18xXjfJ4COiIl7MDqz87MPLRws+kGEfKk=";
-+    hash = "sha256-uHlLItjONHGnuE4t2UOcVRYxcDDbRldUwHd8mPn7JfY=";
-   };
- 
-   pythonRelaxDeps = [
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 16 packages built:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- seagoat
+- seagoat.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 16 packages marked as broken and skipped:
+
+- private-gpt
+- private-gpt.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- seagoat
+- seagoat.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- seagoat
+- seagoat.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- seagoat
+- seagoat.dist

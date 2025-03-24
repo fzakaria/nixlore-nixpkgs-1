@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irust: 1.71.30 -> 1.72.0
-Date: Mon, 24 Mar 2025 04:26:19 +0000
-Message-ID: <390691.c2746849284@nixpkgs.nixlore.dev>
-In-Reply-To: <390691@nixpkgs.nixlore.dev>
-References: <390691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.68.0 -> 1.69.0
+Date: Mon, 24 Mar 2025 06:10:36 +0000
+Message-ID: <391018.r2709213616@nixpkgs.nixlore.dev>
+In-Reply-To: <391018@nixpkgs.nixlore.dev>
+References: <391018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390691#issuecomment-2746849284
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391018#pullrequestreview-2709213616
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>

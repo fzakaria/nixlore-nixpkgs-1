@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sequoia-sq: 1.1.0 -> 1.3.0
-Date: Mon, 24 Mar 2025 09:29:18 +0000
-Message-ID: <392424.merged.1742808558@nixpkgs.nixlore.dev>
-In-Reply-To: <392424@nixpkgs.nixlore.dev>
-References: <392424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weston: switch to freerdp3
+Date: Mon, 24 Mar 2025 09:33:10 +0000
+Message-ID: <392525.merged.1742808790@nixpkgs.nixlore.dev>
+In-Reply-To: <392525@nixpkgs.nixlore.dev>
+References: <392525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392424
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392525
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df4d9b673f4dab64d75ceaa81682506c27aa1020.
+Merged into master as 02cbb4cc2e4f89b1c57615b6b1026e9586b54f74.

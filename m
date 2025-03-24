@@ -1,27 +1,41 @@
 From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] python3Packages.cppyy: init at 3.5.0
-Date: Mon, 24 Mar 2025 01:46:15 +0000
-Message-ID: <377524.rc2009347886@nixpkgs.nixlore.dev>
-In-Reply-To: <377524.rc1997737287@nixpkgs.nixlore.dev>
-References: <377524@nixpkgs.nixlore.dev> <377524.rc1997737287@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 02:57:41 +0000
+Message-ID: <377524.c2746756342@nixpkgs.nixlore.dev>
+In-Reply-To: <377524@nixpkgs.nixlore.dev>
+References: <377524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524#discussion_r2009347886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377524#issuecomment-2746756342
 X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cppyy-cling/default.nix b/pkgs/development/python-modules/cppyy-cling/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  stdenv,
-> +  rootVersion ? "6.32.08",
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "cppyy-cling";
-> +  version = "6.32.8";
-> +
-> +  sourceRoot = ".";
+## `nixpkgs-review` result
 
-Without the line, it does break since there are srcs instead of a single src.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377524`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.CPyCppyy
+- python312Packages.CPyCppyy.dist
+- python312Packages.cppyy
+- python312Packages.cppyy-backend
+- python312Packages.cppyy-backend.dist
+- python312Packages.cppyy-cling
+- python312Packages.cppyy-cling.dist
+- python312Packages.cppyy.dist
+- python313Packages.CPyCppyy
+- python313Packages.CPyCppyy.dist
+- python313Packages.cppyy
+- python313Packages.cppyy-backend
+- python313Packages.cppyy-backend.dist
+- python313Packages.cppyy-cling
+- python313Packages.cppyy-cling.dist
+- python313Packages.cppyy.dist

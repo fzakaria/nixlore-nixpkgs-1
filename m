@@ -1,49 +1,72 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cdcs: 0.2.3 -> 0.2.5
-Date: Mon, 24 Mar 2025 12:06:46 +0000
-Message-ID: <392694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cdcs: 0.2.3 -> 0.2.5
+Date: Mon, 24 Mar 2025 12:06:47 +0000
+Message-ID: <392694.patch.71291bedb976@nixpkgs.nixlore.dev>
+In-Reply-To: <392694@nixpkgs.nixlore.dev>
+References: <392694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392694/commits/71291bedb9764cb2f67745d3bc4b9c6a6b39f1b6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/usnistgov/pycdcs/compare/refs/tags/v0.2.3...v0.2.5
 
 Changelog: https://github.com/usnistgov/pycdcs/releases/tag/v0.2.5
-
-cc @fab
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cdcs/default.nix            | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392694
-base-commit: 1b082c3d03f3c1d0ed55701aeb530b3f409fce91
+diff --git a/pkgs/development/python-modules/cdcs/default.nix b/pkgs/development/python-modules/cdcs/default.nix
+index e2e420553e02..d5cada9d7e29 100644
+--- a/pkgs/development/python-modules/cdcs/default.nix
++++ b/pkgs/development/python-modules/cdcs/default.nix
+@@ -6,7 +6,6 @@
+   numpy,
+   pandas,
+   pytestCheckHook,
+-  pythonOlder,
+   requests,
+   responses,
+   setuptools,
+@@ -15,16 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "cdcs";
+-  version = "0.2.3";
++  version = "0.2.5";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "usnistgov";
+     repo = "pycdcs";
+     tag = "v${version}";
+-    hash = "sha256-HhAzULVWkKOWDJ6IZyBy0MYc/YGAFkSTLIgpdyvw1eI=";
++    hash = "sha256-u3txoe8ZfofMqhDB1ZhNF0mq9fYgwotRguVUezhDvwk=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -44,16 +41,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "cdcs" ];
+ 
+-  disabledTests = [
+-    # Test is out-dated
+-    "test_head"
+-  ];
+-
+-  meta = with lib; {
++  meta = {
+     description = "Python client for performing REST calls to configurable data curation system (CDCS) databases";
+     homepage = "https://github.com/usnistgov/pycdcs";
+     changelog = "https://github.com/usnistgov/pycdcs/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }

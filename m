@@ -1,19 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "RohanHart" <RohanHart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lavalink: init at 4.0.8; nixos/lavalink: init
-Date: Fri, 14 Mar 2025 06:01:43 +0000
-Message-ID: <344687.r2684390123@nixpkgs.nixlore.dev>
-In-Reply-To: <344687@nixpkgs.nixlore.dev>
-References: <344687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 4.7.0.4312 -> 2024.8.5191
+Date: Mon, 24 Mar 2025 17:17:47 +0000
+Message-ID: <344875.c2748864058@nixpkgs.nixlore.dev>
+In-Reply-To: <344875@nixpkgs.nixlore.dev>
+References: <344875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344687#pullrequestreview-2684390123
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344875#issuecomment-2748864058
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jaredcrean I've taken your branch and removed the additional layer of wrapping by configuring the gapps wrapper directly. That seems to have sorted the EGL and schema issues. There's still issues with the dcvclient which I'm working on now.
 
-Just as a suggestion if you want to take, I would squash `nixos: add test` and `nixos: added release notes` to `nixos: init` since it could be a cleaning git history. Which I have been told when there is a commit for example `fix: test`, it should be squashed but it's not needed if you don't want to do it since it could be classified as "meaningful commits". But everything else is LGTM.
+Branch is https://github.com/RohanHart/nixpkgs/tree/aws-workspace-2024.8.5191
 
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Note that this is currently based off 24.11 as I think some EGL issues may be related to differences between the libraries used for the build and the ones in NixOS. I'll rebase on master once it's in a better state.

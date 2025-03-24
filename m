@@ -1,59 +1,104 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] anki: 24.11 -> 25.02.5
-Date: Mon, 24 Mar 2025 15:20:34 +0000
-Message-ID: <392737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] anki: minorly simplify build
+Date: Mon, 24 Mar 2025 15:20:35 +0000
+Message-ID: <392737.patch.1e2df291f14c@nixpkgs.nixlore.dev>
+In-Reply-To: <392737@nixpkgs.nixlore.dev>
+References: <392737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392737/commits/1e2df291f14c433663d5755b48f891c98724f26e
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #395496
-
-Upstream release: https://github.com/ankitects/anki/releases/tag/25.02.5
-
-This update is a bit more involved than previous ones because the `yarn.lock` updated to a new yarn-berry format.
-
-On my machine, this does give graphics errors until I `echo software > ~/.local/share/Anki2/gldriver6`.
-
-I'm fairly confident that isn't actually an anki issue, but rather a qt and/or graphics driver issue on my machine, so I think it's probably okay to continue on regardless?
-
-It's common enough upstream even has docs for it: https://docs.ankiweb.net/platform/linux/display-issues.html
-
-```
-[78397:78459:0428/000959.383654:ERROR:angle_platform_impl.cc(44)] ImageEGL.cpp:112 (operator()): eglCreateImage failed with 0x00003003
-ERR: ImageEGL.cpp:112 (operator()): eglCreateImage failed with 0x00003003
-[78397:78459:0428/000959.383668:ERROR:scoped_egl_image.cc(23)] Failed to create EGLImage: EGL_SUCCESS
-[78397:78459:0428/000959.383673:ERROR:native_pixmap_egl_binding.cc(118)] Unable to initialize binding from pixmap
-[78397:78459:0428/000959.383684:ERROR:ozone_image_backing.cc(309)] OzoneImageBacking::ProduceSkiaGanesh failed to create GL representation
-[78397:78459:0428/000959.383688:ERROR:shared_image_manager.cc(255)] SharedImageManager::ProduceSkia: Trying to produce a Skia representation from an incompatible backing: OzoneImageBacking
-[78397:78459:0428/000959.383692:ERROR:native_skia_output_device.cpp(261)] ProduceSkia() failed.
-....
-[78397:78459:0428/000959.398132:ERROR:skia_output_surface_impl_on_gpu.cc(2264)] Failed to make current.
-Received signal 11 SEGV_MAPERR 0007f35d4029
-```
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream makes it easier to build offline now, simplify the yarn part a
+little
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/392737
-base-commit: 69428d2c6f534dee8623c53c53aee52f8789dee0
+ pkgs/games/anki/default.nix | 38 ++++---------------------------------
+ 1 file changed, 4 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index 8e1d69a26acf..c5b0df865df8 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -19,7 +19,6 @@
+   qt6,
+   rsync,
+   rustPlatform,
+-  writeShellScriptBin,
+   yarn,
+ 
+   swift,
+@@ -52,38 +51,10 @@ let
+ 
+   anki-build-python = python3.withPackages (ps: with ps; [ mypy-protobuf ]);
+ 
+-  # anki shells out to git to check its revision, and also to update submodules
+-  # We don't actually need the submodules, so we stub that out
+-  fakeGit = writeShellScriptBin "git" ''
+-    case "$*" in
+-      "rev-parse --short=8 HEAD")
+-        echo ${builtins.substring 0 8 rev}
+-      ;;
+-      *"submodule update "*)
+-        exit 0
+-      ;;
+-      *)
+-        echo "Unrecognized git: $@"
+-        exit 1
+-      ;;
+-    esac
+-  '';
+-
+-  # We don't want to run pip-sync, it does network-io
+-  fakePipSync = writeShellScriptBin "pip-sync" ''
+-    exit 0
+-  '';
+-
+-  offlineYarn = writeShellScriptBin "yarn" ''
+-    [[ "$1" == "install" ]] && exit 0
+-    exec ${yarn}/bin/yarn --offline "$@"
+-  '';
+-
+   pyEnv = buildEnv {
+     name = "anki-pyenv-${version}";
+     paths = with python3.pkgs; [
+       pip
+-      fakePipSync
+       anki-build-python
+     ];
+     pathsToLink = [ "/bin" ];
+@@ -134,8 +105,7 @@ python3.pkgs.buildPythonApplication {
+   inherit cargoDeps yarnOfflineCache;
+ 
+   nativeBuildInputs = [
+-    fakeGit
+-    offlineYarn
++    yarn
+     fixup-yarn-lock
+ 
+     cargo
+@@ -227,10 +197,12 @@ python3.pkgs.buildPythonApplication {
+     # Activate optimizations
+     RELEASE = true;
+ 
++    # https://github.com/ankitects/anki/blob/24.11/docs/linux.md#packaging-considerations
++    OFFLINE_BUILD = "1";
+     NODE_BINARY = lib.getExe nodejs;
+     PROTOC_BINARY = lib.getExe protobuf;
+     PYTHON_BINARY = lib.getExe python3;
+-    YARN_BINARY = lib.getExe offlineYarn;
++    YARN_BINARY = lib.getExe yarn;
+   };
+ 
+   buildPhase = ''
+@@ -240,8 +212,6 @@ python3.pkgs.buildPythonApplication {
+     mkdir -p out/pylib/anki .git
+ 
+     echo ${builtins.substring 0 8 rev} > out/buildhash
+-    touch out/env
+-    touch .git/HEAD
+ 
+     ln -vsf ${pyEnv} ./out/pyenv
+     rsync --chmod +w -avP ${anki-nodemodules}/ out/node_modules/

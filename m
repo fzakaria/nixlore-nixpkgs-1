@@ -1,26 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-go: 0.22.1 -> 0.25.0
-Date: Mon, 24 Mar 2025 22:18:00 +0000
-Message-ID: <392288.rc2010998597@nixpkgs.nixlore.dev>
-In-Reply-To: <392288.patch.00a3a62a70f6@nixpkgs.nixlore.dev>
-References: <392288@nixpkgs.nixlore.dev> <392288.patch.00a3a62a70f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vim*: organize
+Date: Mon, 24 Mar 2025 22:18:40 +0000
+Message-ID: <392471.rc2010999169@nixpkgs.nixlore.dev>
+In-Reply-To: <392471.rc2010959468@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev> <392471.rc2010959468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392288#discussion_r2010998597
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010999169
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-> @@ -31,20 +31,25 @@ buildGoModule rec {
->      '';
->    };
->  
-> -  vendorHash = "sha256-jED1K2zHv60zxMY4P7Z739uzf7PtlsnvZyStOSLKi4M=";
-> +  vendorHash = "sha256-tWpWeqKyXT7bZPE3kpBE15iVQB4zZOsaWEKZ6H8Cwug=";
->  
->    # options used by upstream:
->    # https://github.com/simulot/immich-go/blob/0.13.2/.goreleaser.yaml
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/bitbake-vim/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "sblumentritt";
+> +    repo = "bitbake.vim";
+> +    rev = "faddca1e8768b10c80ee85221fb51a560df5ba45";
+> +    sha256 = "1hfly2vxhhvjdiwgfz58hr3523kf9z71i78vk168n3kdqp5vkwrp";
+> +  };
+> +
+> +  meta.homepage = "https://github.com/sblumentritt/bitbake.vim/";
 
-link should be updated
+I think bitbake users should use https://github.com/openembedded/bitbake/tree/master/contrib/vim instead. If you feel motivated, you could change the src by that url instead

@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pymilvus: 2.5.5 -> 2.5.6
-Date: Mon, 24 Mar 2025 18:59:53 +0000
-Message-ID: <392821.patch.9bd49a13c2a3@nixpkgs.nixlore.dev>
-In-Reply-To: <392821@nixpkgs.nixlore.dev>
-References: <392821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] mailcatcher: 0.9.0 -> 0.10.0
+Date: Mon, 24 Mar 2025 19:04:46 +0000
+Message-ID: <392567.c2749139828@nixpkgs.nixlore.dev>
+In-Reply-To: <392567@nixpkgs.nixlore.dev>
+References: <392567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392821/commits/9bd49a13c2a33802743aa229a0fab8c4ea66d204
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392567#issuecomment-2749139828
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymilvus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pymilvus/default.nix b/pkgs/development/python-modules/pymilvus/default.nix
-index 8b8b557e8795..e5a5d4faf1ec 100644
---- a/pkgs/development/python-modules/pymilvus/default.nix
-+++ b/pkgs/development/python-modules/pymilvus/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymilvus";
--  version = "2.5.5";
-+  version = "2.5.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "milvus-io";
-     repo = "pymilvus";
-     tag = "v${version}";
--    hash = "sha256-b1ABYyjZ0nsNckJwrN94idLIsl77QxQ2812vn6Vu908=";
-+    hash = "sha256-ejbzsiFd0kZKV3PEDDxDpl2wI0cwWEJjRcUmtvk59Jo=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392567`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mailcatcher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mailcatcher
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mailcatcher
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mailcatcher

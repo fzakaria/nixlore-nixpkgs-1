@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grav: clean up PHP extensions
-Date: Mon, 24 Mar 2025 09:09:27 +0000
-Message-ID: <392347.merged.1742807367@nixpkgs.nixlore.dev>
-In-Reply-To: <392347@nixpkgs.nixlore.dev>
-References: <392347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sequoia-sq: 1.1.0 -> 1.3.0
+Date: Mon, 24 Mar 2025 09:29:06 +0000
+Message-ID: <392424.r2709708040@nixpkgs.nixlore.dev>
+In-Reply-To: <392424@nixpkgs.nixlore.dev>
+References: <392424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392347
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392424#pullrequestreview-2709708040
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee04cf23b64ad00864a1229325d52d17be49d7e5.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

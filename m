@@ -1,16 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_atopile_0.2.69_=E2=86=92_0.3.16+?=
-Date: Mon, 24 Mar 2025 03:04:12 +0000
-Message-ID: <392603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xpra: html5 + systemd support
+Date: Mon, 24 Mar 2025 03:17:24 +0000
+Message-ID: <392598.c2746777697@nixpkgs.nixlore.dev>
+In-Reply-To: <392598@nixpkgs.nixlore.dev>
+References: <392598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392603
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392598#issuecomment-2746777697
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the dependency (`nanobind` -> `tensorflow-bin`) of `atopile` 0.3.x currently block the package update, since it requires
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392598`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/392603
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- xpra
+- xpra-html5
+- xpra.dist
+- xpraWithNvenc
+- xpraWithNvenc.dist

@@ -1,24 +1,26 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.11.1_=E2=86=92_5.12.0?=
-Date: Mon, 24 Mar 2025 15:54:55 +0000
-Message-ID: <390714.rc2010464862@nixpkgs.nixlore.dev>
-In-Reply-To: <390714.rc1999727707@nixpkgs.nixlore.dev>
-References: <390714@nixpkgs.nixlore.dev> <390714.rc1999727707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] bign-handheld-thumbnailer: 1.1.1 -> 1.1.2
+Date: Mon, 24 Mar 2025 18:31:20 +0000
+Message-ID: <390800.c2749062319@nixpkgs.nixlore.dev>
+In-Reply-To: <390800@nixpkgs.nixlore.dev>
+References: <390800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390714#discussion_r2010464862
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390800#issuecomment-2749062319
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zu/zulip/package.nix b/pkgs/by-name/zu/zulip/package.nix
-> @@ -1,24 +1,25 @@
->  { lib
->  , fetchFromGitHub
->  , buildNpmPackage
-> -, electron_32
-> +, python3
-> +, electron
+## `nixpkgs-review` result
 
-The `electron_35` PR is now merged into `master`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390800`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bign-handheld-thumbnailer

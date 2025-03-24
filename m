@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.django-admin-datta: 1.0.16 -> 1.0.17
-Date: Mon, 24 Mar 2025 07:55:44 +0000
-Message-ID: <392385.merged.1742802944@nixpkgs.nixlore.dev>
-In-Reply-To: <392385@nixpkgs.nixlore.dev>
-References: <392385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mailsuite: 1.9.18 -> 1.9.20
+Date: Mon, 24 Mar 2025 07:55:54 +0000
+Message-ID: <392381.merged.1742802954@nixpkgs.nixlore.dev>
+In-Reply-To: <392381@nixpkgs.nixlore.dev>
+References: <392381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392381
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c640fae156b0f08af0af95795aea93c8017dfba6.
+Merged into master as 5cc22537cca9eed1a430a757dc2ce513f72bd921.

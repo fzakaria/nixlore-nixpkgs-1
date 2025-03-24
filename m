@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jetbrains Rider 2024.3 can not resolve the dotnet sdk
-Date: Mon, 17 Mar 2025 20:05:47 +0000
-Message-ID: <358171.closed.1742241947@nixpkgs.nixlore.dev>
-In-Reply-To: <358171@nixpkgs.nixlore.dev>
-References: <358171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.hip-common: 6.0.2 -> 6.3.3
+Date: Mon, 24 Mar 2025 20:14:40 +0000
+Message-ID: <358391.c2749287665@nixpkgs.nixlore.dev>
+In-Reply-To: <358391@nixpkgs.nixlore.dev>
+References: <358391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358171
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358391#issuecomment-2749287665
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+superseded by https://github.com/NixOS/nixpkgs/pull/367695

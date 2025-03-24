@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 22:00:25 +0000
-Message-ID: <392471.rc2010983160@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 22:05:58 +0000
+Message-ID: <392471.rc2010988244@nixpkgs.nixlore.dev>
 In-Reply-To: <392471.rc2009381789@nixpkgs.nixlore.dev>
 References: <392471@nixpkgs.nixlore.dev> <392471.rc2009381789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010983160
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010988244
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  # The GitHub repository returns 404, which breaks the update script
 
-Was this reverted intentionally because a new repo has been found?
+Sorry, thought I added them to new definitions.. but might be dropping the plugins if we don't point to the new repos I found.

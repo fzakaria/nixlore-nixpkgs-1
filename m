@@ -1,29 +1,17 @@
 From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python312Packages.dask: 2025.2.0 -> 2025.3.0
-Date: Mon, 24 Mar 2025 11:45:57 +0000
-Message-ID: <391973.rc2010017161@nixpkgs.nixlore.dev>
-In-Reply-To: <391973.patch.fc89becbc694@nixpkgs.nixlore.dev>
-References: <391973@nixpkgs.nixlore.dev> <391973.patch.fc89becbc694@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 11:46:10 +0000
+Message-ID: <391973.r2710093030@nixpkgs.nixlore.dev>
+In-Reply-To: <391973@nixpkgs.nixlore.dev>
+References: <391973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391973#discussion_r2010017161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391973#pullrequestreview-2710093030
 X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/odc-stac/default.nix b/pkgs/development/python-modules/odc-stac/default.nix
-> @@ -39,6 +39,15 @@ buildPythonPackage rec {
-> [...]
-> +  # https://github.com/dask/dask/issues/11843
-> +  postPatch = ''
-> +    substituteInPlace odc/loader/_builder.py \
-> +      --replace-fail \
-> +        "from dask.base import quote, tokenize" \
-> +        "from dask.base import tokenize; from dask.core import quote"
-> +  '';
-> +
+Approved.
 
-Thanks @GaetanLepage for the fix !
-
-I'll add a PR upstream to fix this.
+Reviewed-by: daspk04 <daspk04@users.noreply.github.com>

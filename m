@@ -1,48 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "3ulalia" <3ulalia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozillavpn: 2.25.0 -> 2.26.0
-Date: Mon, 24 Mar 2025 19:07:37 +0000
-Message-ID: <392825.patch.b284ea5784b6@nixpkgs.nixlore.dev>
-In-Reply-To: <392825@nixpkgs.nixlore.dev>
-References: <392825@nixpkgs.nixlore.dev>
+Subject: Package request: way-edges
+Date: Mon, 24 Mar 2025 19:07:38 +0000
+Message-ID: <392826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392825/commits/b284ea5784b6b65ff07e1a8279dfb251f0033d58
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392826
+X-GitHub-Login: 3ulalia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b66bbd147e0c6193af3cdd715ce8c3cfb02fc963)
----
- pkgs/by-name/mo/mozillavpn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
-index fee0f352c735..e9890e4fcbdd 100644
---- a/pkgs/by-name/mo/mozillavpn/package.nix
-+++ b/pkgs/by-name/mo/mozillavpn/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mozillavpn";
--  version = "2.25.0";
-+  version = "2.26.0";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-XunvADSdLA6jFVjXTAtmYvC1i5ZE7WYaCTvlAd8C1ko=";
-+    hash = "sha256-BKD8X4nPLyTtY0x06nCSRRK36XKucpnhvjJN8aZssUs=";
-   };
-   patches = [ ];
- 
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src patches;
--    hash = "sha256-HaOqhjDodn9z0XQMsxJAMKrs1s7l2cJCIzHECjwnA5A=";
-+    hash = "sha256-tVTXlGO969qPR9/TbOJbDdOiwOI1PT11MvNYdLqgDlo=";
-   };
- 
-   buildInputs = [
+Way-Edges is a lightweight application written in Rust for Wayland users, providing off-screen widgets hidden along the edges of the screen.
+
+### Upstream homepage
+
+https://way-edges.github.io/
+
+### Source URL
+
+https://github.com/way-edges/way-edges
+
+### License
+
+MIT License
+
+### Platforms
+
+x86_64-linux, aarch64-linux
+
+### Additional context
+
+Since `way-edges` is written in rust, it can in theory be cross-compiled to any platform that can run Wayland.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/392826

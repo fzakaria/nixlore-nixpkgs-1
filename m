@@ -1,56 +1,53 @@
-From: "oggaboogadoogidydo" <oggaboogadoogidydo@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Condution
-Date: Mon, 24 Mar 2025 03:45:44 +0000
-Message-ID: <392614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imapdedup: 1.1 -> 1.2
+Date: Mon, 24 Mar 2025 03:47:20 +0000
+Message-ID: <392609.c2746808508@nixpkgs.nixlore.dev>
+In-Reply-To: <392609@nixpkgs.nixlore.dev>
+References: <392609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392614
-X-GitHub-Login: oggaboogadoogidydo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392609#issuecomment-2746808508
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+## `nixpkgs-review` result
 
-Condution is a todo list and task manager that allows for cloud syncing between Windows, MacOS, Linux, Android and IOS devices. It is open source, has support for multiple projects, advanced sorting, and workflows. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Upstream homepage
+Command: `nixpkgs-review pr 392609`
 
-https://www.condution.com/
-
-### Source URL
-
-https://github.com/Shabang-Systems/Condution
-
-### License
-
-GPL-3.0 license
-
-### Platforms
-
-x86_64-linux, x86_64-darwin
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/14026728314
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 2 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- imapdedup
+- imapdedup.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/392614
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- imapdedup
+- imapdedup.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- imapdedup
+- imapdedup.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- imapdedup
+- imapdedup.dist

@@ -1,15 +1,16 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3: 3.2.6 -> 3.2.8
-Date: Mon, 24 Mar 2025 05:32:28 +0000
-Message-ID: <387641.merged.1742794348@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 05:32:59 +0000
+Message-ID: <387641.c2746939004@nixpkgs.nixlore.dev>
 In-Reply-To: <387641@nixpkgs.nixlore.dev>
 References: <387641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387641
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387641#issuecomment-2746939004
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c06d29049f7b9304df7d8d57d8a2baa73e8a5700.
+Successfully created backport PR for `release-24.11`:
+- #392630

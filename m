@@ -1,61 +1,45 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] lib.packagesFromDirectoryRecursive: Add example use of `recurseIntoDirectory`
-Date: Mon, 24 Mar 2025 18:03:55 +0000
-Message-ID: <392800.patch.be6ce5f40d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] lib.packagesFromDirectoryRecursive: document that symlinks are ignored
+Date: Mon, 24 Mar 2025 18:03:56 +0000
+Message-ID: <392800.patch.151b6e431ac9@nixpkgs.nixlore.dev>
 In-Reply-To: <392800@nixpkgs.nixlore.dev>
 References: <392800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392800/commits/be6ce5f40d85ee9620150ab5687d2c82869e11a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392800/commits/151b6e431ac9183203e6e45cbfb917ee880752c9
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was implicit in the previous “other files are ignored.”
 ---
- lib/filesystem.nix | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ lib/filesystem.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index 4218c3fa4749..d242320188b0 100644
+index d242320188b0..e60cb4c0ba96 100644
 --- a/lib/filesystem.nix
 +++ b/lib/filesystem.nix
-@@ -394,6 +394,38 @@ in
-     `a.nix` cannot directly take as inputs packages defined in a child directory, such as `b1`.
-     :::
-     ::::
-+
-+    :::{.example}
-+    ## Mark with `recurseIntoAttrs` when recursing into a directory
-+    ```nix
-+    packagesFromDirectoryRecursive {
-+      inherit (pkgs) callPackage;
-+      directory = ./my-packages;
-+
-+      recurseIntoDirectory = processDir: args: lib.recurseIntoAttrs (processDir args);
-+    }
-+    ```
-+    :::
-+
-+    :::{.example}
-+    ## Express custom recursion behaviour with `recurseIntoDirectory`
-+    For instance, only mark attrsets produced by `packagesFromDirectoryRecursive` with `recurseForDerivations`
-+    if they (transitively) contain derivations.
-+
-+    ```nix
-+    packagesFromDirectoryRecursive {
-+      inherit (pkgs) callPackage;
-+      directory = ./my-packages;
-+
-+      recurseIntoDirectory = processDir: args: let
-+        result = processDir args;
-+      in result // {
-+        recurseForDerivations =
-+          lib.any (child: lib.isDerivation child || child.recurseForDerivations or false) result;
-+      };
-+    }
-+    ```
-+    :::
-   */
-   packagesFromDirectoryRecursive =
-     let
+@@ -290,11 +290,10 @@ in
+       `callPackage <directory>/package.nix { }` is returned.
+     - Otherwise, the input directory's contents are listed and transformed into
+       an attribute set.
+-      - If a file name has the `.nix` extension, it is turned into attribute
++      - If a regular file's name has the `.nix` extension, it is turned into attribute
+         where:
+         - The attribute name is the file name without the `.nix` extension
+         - The attribute value is `callPackage <file path> { }`
+-      - Other files are ignored.
+       - Directories are turned into an attribute where:
+         - The attribute name is the name of the directory
+         - The attribute value is the result of calling
+@@ -302,6 +301,8 @@ in
+ 
+         As a result, directories with no `.nix` files (including empty
+         directories) will be transformed into empty attribute sets.
++      - Other files are ignored, including symbolic links to directories and to regular `.nix`
++        files; this is because nixlang code cannot distinguish the type of a link's target.
+ 
+     # Type
+ 

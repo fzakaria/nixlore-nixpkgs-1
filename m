@@ -1,95 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markusscherer" <markusscherer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump actions/create-github-app-token from 1.11.6 to 1.11.7
-Date: Mon, 24 Mar 2025 15:44:34 +0000
-Message-ID: <392747.patch.f3d4feda5a8a@nixpkgs.nixlore.dev>
-In-Reply-To: <392747@nixpkgs.nixlore.dev>
-References: <392747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] souffle: 2.4.1 -> 2.5
+Date: Mon, 24 Mar 2025 15:45:08 +0000
+Message-ID: <392748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392747/commits/f3d4feda5a8a1d9efffa209d2f454fd451cebbac
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392748
+X-GitHub-Login: markusscherer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 1.11.6 to 1.11.7.
-- [Release notes](https://github.com/actions/create-github-app-token/releases)
-- [Commits](https://github.com/actions/create-github-app-token/compare/21cfef2b496dd8ef5b904c159339626a10ad380e...af35edadc00be37caa72ed9f3e6d5f7801bfdf09)
+Changelog: https://github.com/souffle-lang/souffle/releases/tag/2.5
+
+The only changes needed where updating the version/hash and slightly changing one of the patches.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-updated-dependencies:
-- dependency-name: actions/create-github-app-token
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
-(cherry picked from commit 56de6fd33daec7d8334c0e8ade12a82a338609ea)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- .github/workflows/backport.yml       | 2 +-
- .github/workflows/codeowners-v2.yml  | 4 ++--
- .github/workflows/eval.yml           | 2 +-
- .github/workflows/periodic-merge.yml | 2 +-
- 4 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index 8dbce1c43b8c..d27bec04f26f 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -19,7 +19,7 @@ jobs:
-     steps:
-       # Use a GitHub App to create the PR so that CI gets triggered
-       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
--      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
-+      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
-         id: app-token
-         with:
-           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
-diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
-index a1e78609f8c8..7b613939160b 100644
---- a/.github/workflows/codeowners-v2.yml
-+++ b/.github/workflows/codeowners-v2.yml
-@@ -63,7 +63,7 @@ jobs:
-       - name: Build codeowners validator
-         run: nix-build base/ci -A codeownersValidator
- 
--      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
-+      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
-         id: app-token
-         with:
-           app-id: ${{ vars.OWNER_RO_APP_ID }}
-@@ -96,7 +96,7 @@ jobs:
-       # This is intentional, because we need to request the review of owners as declared in the base branch.
-       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
- 
--      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
-+      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
-         id: app-token
-         with:
-           app-id: ${{ vars.OWNER_APP_ID }}
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 99a0ec40dedf..f26f999ac0fd 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -241,7 +241,7 @@ jobs:
-     steps:
-       # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
-       # Can't use the token received from permissions above, because it can't get enough permissions
--      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
-+      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
-         id: app-token
-         with:
-           app-id: ${{ vars.OWNER_APP_ID }}
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 7ce6036b6808..358f8b23ac4d 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -19,7 +19,7 @@ jobs:
-     steps:
-       # Use a GitHub App to create the PR so that CI gets triggered
-       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
--      - uses: actions/create-github-app-token@21cfef2b496dd8ef5b904c159339626a10ad380e # v1.11.6
-+      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
-         id: app-token
-         with:
-           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+GitHub: https://github.com/NixOS/nixpkgs/pull/392748
+base-commit: 61ac9bb9fdbeaf8e4ac827ef99a9fc06173c697c

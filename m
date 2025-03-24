@@ -1,25 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "yeoldegrove" <yeoldegrove@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 00:16:52 +0000
-Message-ID: <392471.rc2009309790@nixpkgs.nixlore.dev>
-In-Reply-To: <392471.rc2009270195@nixpkgs.nixlore.dev>
-References: <392471@nixpkgs.nixlore.dev> <392471.rc2009270195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kleiner-brauhelfer-2: init at 2.6.2-unstable-2024-12-08
+Date: Mon, 24 Mar 2025 00:20:34 +0000
+Message-ID: <392432.rc2009311678@nixpkgs.nixlore.dev>
+In-Reply-To: <392432.rc2009207624@nixpkgs.nixlore.dev>
+References: <392432@nixpkgs.nixlore.dev> <392432.rc2009207624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009309790
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392432#discussion_r2009311678
+X-GitHub-Login: yeoldegrove
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -3519,7 +3519,7 @@ in
->    vim2nix = buildVimPlugin {
->      pname = "vim2nix";
->      version = "1.0";
-> -    src = ./vim2nix;
-> +    src = ./non-generated/vim2nix;
->      dependencies = [ self.vim-addon-manager ];
->    };
+> diff --git a/pkgs/by-name/kl/kleiner-brauhelfer-2/package.nix b/pkgs/by-name/kl/kleiner-brauhelfer-2/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +        x86_64-linux = {
+> +          url = "https://github.com/kleiner-brauhelfer/kleiner-brauhelfer-2/releases/download/v${version}/kleiner-brauhelfer-2-x86_64.AppImage";
+> +          hash = "sha256-PsIN7pg5vCrLlMD7Bm1HTmHK+RGyP10ifx842Kzy4H8=";
+> +        };
+> +      }
+> +      .${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+> +
+> +  meta = with lib; {
 
-Started implementing it. Didn't realize how many we had in there that were new plugin definitions in overrides.nix
+removed the `with lib`

@@ -1,15 +1,25 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hickory-dns: combine Hint and Forward zone types into one
-Date: Mon, 24 Mar 2025 02:32:52 +0000
-Message-ID: <388980.merged.1742783572@nixpkgs.nixlore.dev>
-In-Reply-To: <388980@nixpkgs.nixlore.dev>
-References: <388980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gdm: add xorg option
+Date: Mon, 24 Mar 2025 06:05:35 +0000
+Message-ID: <388902.rc2009512929@nixpkgs.nixlore.dev>
+In-Reply-To: <388902.rc2009344806@nixpkgs.nixlore.dev>
+References: <388902@nixpkgs.nixlore.dev> <388902.rc2009344806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388980
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388902#discussion_r2009512929
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0b334dde53eb1fadfdf69476d8681e8b834b9fc.
+> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+> @@ -179,12 +186,18 @@ in
+>              pkgs.hicolor-icon-theme # empty icon theme as a base
+>            ];
+>          }
+> -        // lib.optionalAttrs (xSessionWrapper != null) {
+> +
+> +        (lib.mkIf cfg.gdm.xorg {
+> +          GDM_X_SERVER_EXTRA_ARGS = toString (lib.filter (arg: arg != "-terminate") cfg.xserverArgs);
+
+This is not introduced by this PR

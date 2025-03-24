@@ -1,58 +1,108 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Mon, 24 Mar 2025 19:52:08 +0000
-Message-ID: <392837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/modules: cosmic-greeter: init
+Date: Mon, 24 Mar 2025 19:52:09 +0000
+Message-ID: <392837.patch.307b5c72d7f5@nixpkgs.nixlore.dev>
+In-Reply-To: <392837@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837/commits/307b5c72d7f579a00e1fa74fb050e3754aea1179
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initialize the cosmic modules so the state of broken-ness (or not) of any packages in nixpkgs can be tested.
-
-This will help test the packages and bring out bugs like following:
-```
-Mar 25 01:18:22 matsya cosmic-session[1923]: thread 'main' panicked at 'failed to start cosmic-idle': src/main.rs:560
-[---snip---]
-Mar 25 01:18:23 matsya .cosmic-comp-wrapped[2045]: Unable to parse your locale: ParserError(InvalidLanguage)
-Mar 25 01:18:23 matsya .cosmic-comp-wrapped[2045]: Failed to read config 'workspaces'
-[---snip---]
-Mar 25 01:18:23 matsya .cosmic-comp-wrapped[2045]: shortcuts custom config error: GetKey("custom", Os { code: 2, kind: NotFound, message: "No such file or directory" })
-```
-Closes https://github.com/NixOS/nixpkgs/pull/369113.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix                 |  1 +
+ .../display-managers/cosmic-greeter.nix       | 70 +++++++++++++++++++
+ 2 files changed, 71 insertions(+)
+ create mode 100644 nixos/modules/services/display-managers/cosmic-greeter.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392837
-base-commit: 96ccf0ddd6a42df0b76d3a0e8aeec682ec66c623
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 133ca8ef8d98..851efe10b943 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -577,6 +577,7 @@
+   ./services/development/vsmartcard-vpcd.nix
+   ./services/development/zammad.nix
+   ./services/display-managers/default.nix
++  ./services/display-managers/cosmic-greeter.nix
+   ./services/display-managers/greetd.nix
+   ./services/display-managers/sddm.nix
+   ./services/display-managers/ly.nix
+diff --git a/nixos/modules/services/display-managers/cosmic-greeter.nix b/nixos/modules/services/display-managers/cosmic-greeter.nix
+new file mode 100644
+index 000000000000..64cd8667b365
+--- /dev/null
++++ b/nixos/modules/services/display-managers/cosmic-greeter.nix
+@@ -0,0 +1,70 @@
++# SPDX-License-Identifier: MIT
++# SPDX-FileCopyrightText: Lily Foster <lily@lily.flowers>
++# Portions of this code are adapted from nixos-cosmic
++# https://github.com/lilyinstarlight/nixos-cosmic
++
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.displayManager.cosmic-greeter;
++in
++
++{
++  meta.maintainers = with lib.maintainers; [
++    thefossguy
++    HeitorAugustoLN
++    nyabinary
++    ahoneybun
++  ];
++
++  options.services.displayManager.cosmic-greeter = {
++    enable = lib.mkEnableOption "COSMIC greeter";
++    package = lib.mkPackageOption pkgs "cosmic-greeter" { };
++  };
++
++  config = lib.mkIf cfg.enable {
++    services.greetd = {
++      enable = true;
++      settings = {
++        default_session = {
++          user = "cosmic-greeter";
++          command = ''${lib.getExe' pkgs.coreutils "env"} XCURSOR_THEME="''${XCURSOR_THEME:-Pop}" systemd-cat -t cosmic-greeter ${lib.getExe pkgs.cosmic-comp} ${lib.getExe cfg.package}'';
++        };
++      };
++    };
++
++    # Daemon for querying background state and such
++    systemd.services.cosmic-greeter-daemon = {
++      wantedBy = [ "multi-user.target" ];
++      before = [ "greetd.service" ];
++      serviceConfig = {
++        Type = "dbus";
++        BusName = "com.system76.CosmicGreeter";
++        ExecStart = lib.getExe' cfg.package "cosmic-greeter-daemon";
++        Restart = "on-failure";
++      };
++    };
++
++    # The greeter user is hardcoded in `cosmic-greeter`
++    users.groups.cosmic-greeter = { };
++    users.users.cosmic-greeter = {
++      description = "COSMIC login greeter user";
++      isSystemUser = true;
++      home = "/var/lib/cosmic-greeter";
++      createHome = true;
++      group = "cosmic-greeter";
++    };
++    # Setup PAM authentication for the `cosmic-greeter` user
++    security.pam.services.cosmic-greeter = { };
++
++    hardware.graphics.enable = true;
++    services.accounts-daemon.enable = true;
++    services.dbus.packages = [ cfg.package ];
++    services.libinput.enable = true;
++  };
++}

@@ -1,10 +1,12 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lcevcdec: fix pkg-config version data
-Date: Mon, 24 Mar 2025 18:28:46 +0000
-Message-ID: <392810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lcevcdec: fix pkg-config version data
+Date: Mon, 24 Mar 2025 18:28:47 +0000
+Message-ID: <392810.patch.2987a2c4c39c@nixpkgs.nixlore.dev>
+In-Reply-To: <392810@nixpkgs.nixlore.dev>
+References: <392810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392810/commits/2987a2c4c39c742228108ef6f627dcdb74a1e45b
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,70 @@ Content-Transfer-Encoding: 8bit
 
 Upstream now installs their own .pc file, which
 we must patch to specify the correct version.
-
-Fixes #392771
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lc/lcevcdec/package.nix | 28 ++--------------------------
+ 1 file changed, 2 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392810
-base-commit: c63de0f864537437b9ae7b03188a98dc8f682cd7
+diff --git a/pkgs/by-name/lc/lcevcdec/package.nix b/pkgs/by-name/lc/lcevcdec/package.nix
+index 174c2557a506..170ac7a22274 100644
+--- a/pkgs/by-name/lc/lcevcdec/package.nix
++++ b/pkgs/by-name/lc/lcevcdec/package.nix
+@@ -1,13 +1,11 @@
+ {
+   cmake,
+-  copyPkgconfigItems,
+   fetchFromGitHub,
+   fmt,
+   git,
+   gitUpdater,
+   gtest,
+   lib,
+-  makePkgconfigItem,
+   pkg-config,
+   python3,
+   range-v3,
+@@ -39,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+         --replace-fail "args.git_version" '"${finalAttrs.version}"' \
+         --replace-fail "args.git_hash" '"${finalAttrs.src.rev}"' \
+         --replace-fail "args.git_date" '"1970-01-01"'
++      substituteInPlace cmake/templates/lcevc_dec.pc.in \
++        --replace-fail "@GIT_SHORT_VERSION@" "${finalAttrs.version}"
+ 
+     ''
+     + lib.optionalString (!stdenv.hostPlatform.avxSupport) ''
+@@ -55,35 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
+     NIX_CFLAGS_COMPILE = "-Wno-error=unused-variable";
+   };
+ 
+-  pkgconfigItems = [
+-    (makePkgconfigItem rec {
+-      name = "lcevc_dec";
+-      inherit (finalAttrs) version;
+-      libs = [
+-        "-L${variables.libdir}"
+-        "-llcevc_dec_api"
+-      ];
+-      libsPrivate = [
+-        "-lpthread"
+-        "-llcevc_dec_core"
+-      ];
+-      cflags = [
+-        "-I${variables.includedir}"
+-      ];
+-      variables = {
+-        prefix = "@dev@";
+-        includedir = "@includedir@";
+-        libdir = "@libdir@";
+-      };
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     python3
+     git
+     pkg-config
+-    copyPkgconfigItems
+   ];
+ 
+   buildInputs = [

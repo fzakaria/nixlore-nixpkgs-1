@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asdbctl: init at 1.0.0
-Date: Mon, 24 Mar 2025 14:36:29 +0000
-Message-ID: <392023.c2748348906@nixpkgs.nixlore.dev>
-In-Reply-To: <392023@nixpkgs.nixlore.dev>
-References: <392023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mum: init at 0.5.1
+Date: Mon, 24 Mar 2025 15:14:52 +0000
+Message-ID: <391666.rc2010387231@nixpkgs.nixlore.dev>
+In-Reply-To: <391666.rc2008990055@nixpkgs.nixlore.dev>
+References: <391666@nixpkgs.nixlore.dev> <391666.rc2008990055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392023#issuecomment-2748348906
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391666#discussion_r2010387231
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/mu/mum/package.nix b/pkgs/by-name/mu/mum/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "mum";
+> +  version = "0.5.1";
+> +  src = fetchFromGitHub {
+> +    owner = "mum-rs";
+> +    repo = pname;
+> +    rev = "v${version}";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2319
+thanks, applied

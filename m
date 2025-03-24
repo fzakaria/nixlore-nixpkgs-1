@@ -1,27 +1,15 @@
-From: "concatime" <concatime@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.unity-test-parser: init at 0.1.1
-Date: Mon, 24 Mar 2025 11:41:45 +0000
-Message-ID: <392487.rc2010011527@nixpkgs.nixlore.dev>
-In-Reply-To: <392487.rc2009259775@nixpkgs.nixlore.dev>
-References: <392487@nixpkgs.nixlore.dev> <392487.rc2009259775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.134.2 -> 3.136.0
+Date: Mon, 24 Mar 2025 11:46:23 +0000
+Message-ID: <392454.c2747846578@nixpkgs.nixlore.dev>
+In-Reply-To: <392454@nixpkgs.nixlore.dev>
+References: <392454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392487#discussion_r2010011527
-X-GitHub-Login: concatime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392454#issuecomment-2747846578
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unity-test-parser/default.nix b/pkgs/development/python-modules/unity-test-parser/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    approvaltests
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pytestFlagsArray = [
-> +    "--deselect=tests/test_junit.py::TestJUnitOutput::test_junit_from_unity_fixture"
-> +    "--deselect=tests/test_junit.py::TestJUnitOutput::test_junit_from_unity_normal"
-
-Done. Regarding to add a comment, I hope the link to the GitHub issue is enough.
+@NixOS/nixpkgs-merge-bot merge

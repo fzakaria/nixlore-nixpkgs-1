@@ -1,19 +1,27 @@
-From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sopwith: 2.7.0 -> 2.8.0
-Date: Mon, 24 Mar 2025 21:30:27 +0000
-Message-ID: <392057.r2711724506@nixpkgs.nixlore.dev>
-In-Reply-To: <392057@nixpkgs.nixlore.dev>
-References: <392057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vim*: organize
+Date: Mon, 24 Mar 2025 21:33:30 +0000
+Message-ID: <392471.rc2010956324@nixpkgs.nixlore.dev>
+In-Reply-To: <392471@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392057#pullrequestreview-2711724506
-X-GitHub-Login: evilbulgarian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010956324
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/Spacegray-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/Spacegray-vim/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  vimUtils,
+> +}:
+> +# The GitHub repository returns 404, which breaks the update script
+> +vimUtils.buildVimPlugin {
+> +  pname = "Spacegray.vim";
+> +  version = "2021-07-06";
+> +  src = fetchFromGitHub {
+> +    owner = "ackyshake";
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: evilbulgarian <evilbulgarian@users.noreply.github.com>
+https://github.com/alek3y/spacegray.vim seems archived

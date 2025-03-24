@@ -1,20 +1,105 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] Frida-tools update + frida-python update
-Date: Mon, 24 Mar 2025 12:38:18 +0000
-Message-ID: <392705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.frida-python: 16.0.19 -> 16.5.7
+Date: Mon, 24 Mar 2025 12:38:19 +0000
+Message-ID: <392705.patch.67731aa5dfb8@nixpkgs.nixlore.dev>
+In-Reply-To: <392705@nixpkgs.nixlore.dev>
+References: <392705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392705/commits/67731aa5dfb869fe201824e4353ab06d1654f469
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #362462.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 12a146bfde5b92401a5ecab2a51bc83aa8ed3114)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/392705
-base-commit: 27cc9ff7ddd91ad569b289094daa32d633c01b2d
+ .../python-modules/frida-python/default.nix   | 59 +++++--------------
+ 1 file changed, 14 insertions(+), 45 deletions(-)
+
+diff --git a/pkgs/development/python-modules/frida-python/default.nix b/pkgs/development/python-modules/frida-python/default.nix
+index 8bef789110cf..bd7b493af68f 100644
+--- a/pkgs/development/python-modules/frida-python/default.nix
++++ b/pkgs/development/python-modules/frida-python/default.nix
+@@ -1,67 +1,36 @@
+ {
+   lib,
+-  stdenv,
+-  fetchurl,
+   fetchPypi,
+   buildPythonPackage,
+-  typing-extensions,
+-  darwin,
+ }:
+-let
+-  version = "16.0.19";
+-  format = "setuptools";
+ 
+-  devkit = {
+-    aarch64-darwin = fetchurl {
+-      url = "https://github.com/frida/frida/releases/download/${version}/frida-core-devkit-${version}-macos-arm64.tar.xz";
+-      hash = "sha256-5VAZnpHQ5wjl7IM96GhIKOfFYHFDKKOoSjN1STna2UA=";
+-    };
+-
+-    x86_64-linux = fetchurl {
+-      url = "https://github.com/frida/frida/releases/download/${version}/frida-core-devkit-${version}-linux-x86_64.tar.xz";
+-      hash = "sha256-yNXNqv8eCbpdQKFShpAh6rUCEuItrOSNNLOjESimPdk=";
+-    };
+-  }.${stdenv.hostPlatform.system}
+-    or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+-
+-in
+ buildPythonPackage rec {
+   pname = "frida-python";
+-  inherit version;
++  version = "16.5.7";
++  format = "wheel";
+ 
+   src = fetchPypi {
+     pname = "frida";
+-    inherit version;
+-    hash = "sha256-rikIjjn9wA8VL/St/2JJTcueimn+q/URbt9lw/+nalY=";
++    inherit version format;
++    hash = "sha256-+2P+Be7xDWBHesqcGupt6gGdUmda0zIp8HkyJqzGgio=";
++    platform = "manylinux1_x86_64";
++    abi = "abi3";
++    python = "cp37";
++    dist = "cp37";
+   };
+ 
+-  postPatch = ''
+-    mkdir assets
+-    pushd assets
+-    tar xvf ${devkit}
+-    export FRIDA_CORE_DEVKIT=$PWD
+-    popd
+-  '';
+-
+-  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-framework AppKit";
+-
+-  propagatedBuildInputs = [ typing-extensions ];
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.AppKit
++  pythonImportsCheck = [
++    "frida"
++    "frida._frida"
+   ];
+ 
+-  pythonImportsCheck = [ "frida" ];
+-
+-  passthru = {
+-    inherit devkit;
+-  };
+-
+   meta = {
+     description = "Dynamic instrumentation toolkit for developers, reverse-engineers, and security researchers (Python bindings)";
+     homepage = "https://www.frida.re";
+     license = lib.licenses.wxWindows;
+     maintainers = with lib.maintainers; [ s1341 ];
+-    platforms = [ "aarch64-darwin" "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++    ];
+   };
+ }

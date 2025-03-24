@@ -1,27 +1,25 @@
-From: "concatime" <concatime@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.unity-test-parser: init at 0.1.1
-Date: Mon, 24 Mar 2025 13:04:05 +0000
-Message-ID: <392487.rc2010142194@nixpkgs.nixlore.dev>
-In-Reply-To: <392487.rc2009259775@nixpkgs.nixlore.dev>
-References: <392487@nixpkgs.nixlore.dev> <392487.rc2009259775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xdragon: rename -> dragon-drop (new pkg maintainer)
+Date: Mon, 24 Mar 2025 13:10:03 +0000
+Message-ID: <392171.rc2010152345@nixpkgs.nixlore.dev>
+In-Reply-To: <392171.patch.3fd97beff121@nixpkgs.nixlore.dev>
+References: <392171@nixpkgs.nixlore.dev> <392171.patch.3fd97beff121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392487#discussion_r2010142194
-X-GitHub-Login: concatime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392171#discussion_r2010152345
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unity-test-parser/default.nix b/pkgs/development/python-modules/unity-test-parser/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    approvaltests
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pytestFlagsArray = [
-> +    "--deselect=tests/test_junit.py::TestJUnitOutput::test_junit_from_unity_fixture"
-> +    "--deselect=tests/test_junit.py::TestJUnitOutput::test_junit_from_unity_normal"
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -21,6 +21,10 @@
+>  - [testers.shellcheck](https://nixos.org/manual/nixpkgs/unstable/#tester-shellcheck) now warns when `name` is not provided.
+>    The `name` argument will become mandatory in a future release.
+>  
+> +- `xdragon`-package has been renamed to `dragon-drop`.
 
-Nevermind, I removed `disabledTests`, and added patches to fix the errors and warnings.
+```suggestion
+- `xdragon` package has been renamed to `dragon-drop`.
+```
+`-package` below (https://github.com/NixOS/nixpkgs/pull/387406) was likely a mistake based on ``rg "`-package"``

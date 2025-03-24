@@ -1,15 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] prowlarr: 1.30.2.4939 -> 1.31.2.4975
-Date: Mon, 24 Mar 2025 18:50:18 +0000
-Message-ID: <392656.merged.1742842218@nixpkgs.nixlore.dev>
-In-Reply-To: <392656@nixpkgs.nixlore.dev>
-References: <392656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oo7: 0.4.0 -> 0.4.3
+Date: Mon, 24 Mar 2025 18:50:24 +0000
+Message-ID: <392615.c2749106417@nixpkgs.nixlore.dev>
+In-Reply-To: <392615@nixpkgs.nixlore.dev>
+References: <392615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392656
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392615#issuecomment-2749106417
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b6cbadfb447b3e3d308cfaa7a5c6ffd7b0a7b6b2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392615`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- oo7
+- oo7-portal
+- oo7-server

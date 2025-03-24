@@ -1,212 +1,62 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] buildNpmPackage: nixfmt
-Date: Mon, 24 Mar 2025 14:25:23 +0000
-Message-ID: <392722.patch.c34801c665ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] immich: 1.127.0 -> 1.128.0
+Date: Mon, 24 Mar 2025 14:25:24 +0000
+Message-ID: <392722.patch.743f40ffc4e5@nixpkgs.nixlore.dev>
 In-Reply-To: <392722@nixpkgs.nixlore.dev>
 References: <392722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/c34801c665cead25670abe2fa3f30814e50b9655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/743f40ffc4e5163917aaa96745a5ed57d7ae3e8f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6ca2b65cae19e23191213efc04b6341d61947f6)
+(cherry picked from commit 3d368ed050ba9915c7ccda13175f5deab3638374)
 ---
- .../node/build-npm-package/default.nix        | 178 +++++++++---------
- 1 file changed, 89 insertions(+), 89 deletions(-)
+ pkgs/by-name/im/immich/sources.json | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 6e31d2536e15..747043e3d12a 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -12,99 +12,99 @@ lib.extendMkDerivation {
- 
-   extendDrvArgs =
-     finalAttrs:
--{
--  name ? "${args.pname}-${args.version}",
--  src ? null,
--  srcs ? null,
--  sourceRoot ? null,
--  prePatch ? "",
--  patches ? [ ],
--  postPatch ? "",
--  patchFlags ? [ ],
--  nativeBuildInputs ? [ ],
--  buildInputs ? [ ],
--  # The output hash of the dependencies for this project.
--  # Can be calculated in advance with prefetch-npm-deps.
--  npmDepsHash ? "",
--  # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
--  # Use with care.
--  forceGitDeps ? false,
--  # Whether to force allow an empty dependency cache.
--  # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
--  forceEmptyCache ? false,
--  # Whether to make the cache writable prior to installing dependencies.
--  # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
--  makeCacheWritable ? false,
--  # The script to run to build the project.
--  npmBuildScript ? "build",
--  # Flags to pass to all npm commands.
--  npmFlags ? [ ],
--  # Flags to pass to `npm ci`.
--  npmInstallFlags ? [ ],
--  # Flags to pass to `npm rebuild`.
--  npmRebuildFlags ? [ ],
--  # Flags to pass to `npm run ${npmBuildScript}`.
--  npmBuildFlags ? [ ],
--  # Flags to pass to `npm pack`.
--  npmPackFlags ? [ ],
--  # Flags to pass to `npm prune`.
--  npmPruneFlags ? npmInstallFlags,
--  # Value for npm `--workspace` flag and directory in which the files to be installed are found.
--  npmWorkspace ? null,
--  nodejs ? topLevelArgs.nodejs,
--  npmDeps ? fetchNpmDeps {
--    inherit
--      forceGitDeps
--      forceEmptyCache
--      src
--      srcs
--      sourceRoot
--      prePatch
--      patches
--      postPatch
--      patchFlags
--      ;
--    name = "${name}-npm-deps";
--    hash = npmDepsHash;
--  },
--  # Custom npmConfigHook
--  npmConfigHook ? null,
--  # Custom npmBuildHook
--  npmBuildHook ? null,
--  # Custom npmInstallHook
--  npmInstallHook ? null,
--  ...
--}@args:
-+    {
-+      name ? "${args.pname}-${args.version}",
-+      src ? null,
-+      srcs ? null,
-+      sourceRoot ? null,
-+      prePatch ? "",
-+      patches ? [ ],
-+      postPatch ? "",
-+      patchFlags ? [ ],
-+      nativeBuildInputs ? [ ],
-+      buildInputs ? [ ],
-+      # The output hash of the dependencies for this project.
-+      # Can be calculated in advance with prefetch-npm-deps.
-+      npmDepsHash ? "",
-+      # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
-+      # Use with care.
-+      forceGitDeps ? false,
-+      # Whether to force allow an empty dependency cache.
-+      # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
-+      forceEmptyCache ? false,
-+      # Whether to make the cache writable prior to installing dependencies.
-+      # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
-+      makeCacheWritable ? false,
-+      # The script to run to build the project.
-+      npmBuildScript ? "build",
-+      # Flags to pass to all npm commands.
-+      npmFlags ? [ ],
-+      # Flags to pass to `npm ci`.
-+      npmInstallFlags ? [ ],
-+      # Flags to pass to `npm rebuild`.
-+      npmRebuildFlags ? [ ],
-+      # Flags to pass to `npm run ${npmBuildScript}`.
-+      npmBuildFlags ? [ ],
-+      # Flags to pass to `npm pack`.
-+      npmPackFlags ? [ ],
-+      # Flags to pass to `npm prune`.
-+      npmPruneFlags ? npmInstallFlags,
-+      # Value for npm `--workspace` flag and directory in which the files to be installed are found.
-+      npmWorkspace ? null,
-+      nodejs ? topLevelArgs.nodejs,
-+      npmDeps ? fetchNpmDeps {
-+        inherit
-+          forceGitDeps
-+          forceEmptyCache
-+          src
-+          srcs
-+          sourceRoot
-+          prePatch
-+          patches
-+          postPatch
-+          patchFlags
-+          ;
-+        name = "${name}-npm-deps";
-+        hash = npmDepsHash;
-+      },
-+      # Custom npmConfigHook
-+      npmConfigHook ? null,
-+      # Custom npmBuildHook
-+      npmBuildHook ? null,
-+      # Custom npmInstallHook
-+      npmInstallHook ? null,
-+      ...
-+    }@args:
- 
--let
--  # .override {} negates splicing, so we need to use buildPackages explicitly
--  npmHooks = buildPackages.npmHooks.override {
--    inherit nodejs;
--  };
--in
--{
--    inherit npmDeps npmBuildScript;
-+    let
-+      # .override {} negates splicing, so we need to use buildPackages explicitly
-+      npmHooks = buildPackages.npmHooks.override {
-+        inherit nodejs;
-+      };
-+    in
-+    {
-+      inherit npmDeps npmBuildScript;
- 
--    nativeBuildInputs =
--      nativeBuildInputs
--      ++ [
--        nodejs
--        # Prefer passed hooks
--        (if npmConfigHook != null then npmConfigHook else npmHooks.npmConfigHook)
--        (if npmBuildHook != null then npmBuildHook else npmHooks.npmBuildHook)
--        (if npmInstallHook != null then npmInstallHook else npmHooks.npmInstallHook)
--        nodejs.python
--      ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
--    buildInputs = buildInputs ++ [ nodejs ];
-+      nativeBuildInputs =
-+        nativeBuildInputs
-+        ++ [
-+          nodejs
-+          # Prefer passed hooks
-+          (if npmConfigHook != null then npmConfigHook else npmHooks.npmConfigHook)
-+          (if npmBuildHook != null then npmBuildHook else npmHooks.npmBuildHook)
-+          (if npmInstallHook != null then npmInstallHook else npmHooks.npmInstallHook)
-+          nodejs.python
-+        ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
-+      buildInputs = buildInputs ++ [ nodejs ];
- 
--    strictDeps = true;
-+      strictDeps = true;
- 
--    # Stripping takes way too long with the amount of files required by a typical Node.js project.
--    dontStrip = args.dontStrip or true;
-+      # Stripping takes way too long with the amount of files required by a typical Node.js project.
-+      dontStrip = args.dontStrip or true;
- 
--    meta = (args.meta or { }) // {
--      platforms = args.meta.platforms or nodejs.meta.platforms;
-+      meta = (args.meta or { }) // {
-+        platforms = args.meta.platforms or nodejs.meta.platforms;
-+      };
-     };
--  };
+diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
+index fe812ff8b2b0..031cb33bd394 100644
+--- a/pkgs/by-name/im/immich/sources.json
++++ b/pkgs/by-name/im/immich/sources.json
+@@ -1,26 +1,26 @@
+ {
+-  "version": "1.127.0",
+-  "hash": "sha256-9lCMVQxMNNZgu9KTxNJfE4woZ+xLhS8JvfurtC/nf8c=",
++  "version": "1.128.0",
++  "hash": "sha256-g/lDI8/ap+CfoXH6dZKKt6xQJ79YqvWD44qW/HpOwFg=",
+   "components": {
+     "cli": {
+-      "npmDepsHash": "sha256-iKKENhyGgAfpetYt4SPxvJZrxYWevMID0jjCou9t8X8=",
+-      "version": "2.2.51"
++      "npmDepsHash": "sha256-hQlCvMkUJNUJ2QkXuQ6w7U/P3EjgYdd+qG40cKKeSzw=",
++      "version": "2.2.52"
+     },
+     "server": {
+-      "npmDepsHash": "sha256-ZWRiQlXHXofUiyxNY74RL4IMIpv5XhNrR6g/GUcyaDA=",
+-      "version": "1.127.0"
++      "npmDepsHash": "sha256-s5T/IAcpW3u7Gb37dCuIY8PR9CbR/gjye9PbQ+eLQeo=",
++      "version": "1.128.0"
+     },
+     "web": {
+-      "npmDepsHash": "sha256-A7bhxO/l0x5UoFCSy48BbUZX4mOXsXQwSS3EQHnAsFE=",
+-      "version": "1.127.0"
++      "npmDepsHash": "sha256-/CCemxeHiitcRF2r4RWSkHHZ5BU54SjShnv4AE0l7sM=",
++      "version": "1.128.0"
+     },
+     "open-api/typescript-sdk": {
+-      "npmDepsHash": "sha256-14bcRhQi0VoodQl+GoK+uXFSqqDou7C2Rh50UoW71J8=",
+-      "version": "1.127.0"
++      "npmDepsHash": "sha256-tLj6Wd8i1NGC5Udbd/Or4FK1IXHDMVXY6QZkkg1Ixys=",
++      "version": "1.128.0"
+     },
+     "geonames": {
+-      "timestamp": "20250129185843",
+-      "hash": "sha256-poOvoBprzlEe4WDOdcO0TnIcwUp5xuKScumHMJ8YgO8="
++      "timestamp": "20250228235146",
++      "hash": "sha256-ljkYXqotHYkJOWRYIGHUhEWN0hVb2ELBAsZnTxLm2tU="
+     }
+   }
  }

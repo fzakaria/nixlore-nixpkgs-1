@@ -1,19 +1,16 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: source k3s version.sh in update script to get component versions
-Date: Mon, 24 Mar 2025 13:38:09 +0000
-Message-ID: <392397.r2710422218@nixpkgs.nixlore.dev>
-In-Reply-To: <392397@nixpkgs.nixlore.dev>
-References: <392397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: disable test_black due to Black version conflict
+Date: Mon, 24 Mar 2025 13:38:21 +0000
+Message-ID: <392516.c2748167235@nixpkgs.nixlore.dev>
+In-Reply-To: <392516@nixpkgs.nixlore.dev>
+References: <392516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392397#pullrequestreview-2710422218
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392516#issuecomment-2748167235
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm!
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #392712

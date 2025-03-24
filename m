@@ -1,41 +1,75 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.gradio-client: 1.7.2 -> 1.8.0
-Date: Mon, 24 Mar 2025 00:09:55 +0000
-Message-ID: <392559.patch.30873459e2f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.gradio: 5.20.0 -> 5.22.0
+Date: Mon, 24 Mar 2025 00:09:56 +0000
+Message-ID: <392559.patch.8b18b14f2c63@nixpkgs.nixlore.dev>
 In-Reply-To: <392559@nixpkgs.nixlore.dev>
 References: <392559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392559/commits/30873459e2f3df6f6f8ecc3fd23ca06ef4e6fef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392559/commits/8b18b14f2c634e3a1865b31814d6a462baab74de
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gradio-app/gradio/releases/tag/gradio_client@1.8.0
+Changelog: https://github.com/gradio-app/gradio/releases/tag/gradio@5.22.0
 ---
- pkgs/development/python-modules/gradio/client.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/gradio/default.nix            | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
-index ae0f5f94e01f..66de63888b23 100644
---- a/pkgs/development/python-modules/gradio/client.nix
-+++ b/pkgs/development/python-modules/gradio/client.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index 0184f539e946..4cbd8d065a49 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   writeShellScriptBin,
+   gradio,
++  nix-update-script,
+ 
+   # build-system
+   hatchling,
+@@ -71,19 +72,19 @@
  
  buildPythonPackage rec {
-   pname = "gradio-client";
--  version = "1.7.2";
-+  version = "1.8.0";
+   pname = "gradio";
+-  version = "5.20.0";
++  version = "5.22.0";
    pyproject = true;
  
-   # no tests on pypi
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     # not to be confused with @gradio/client@${version}
-     tag = "gradio_client@${version}";
-     sparseCheckout = [ "client/python" ];
--    hash = "sha256-9hEls6f3aBNg7W2RGhu68mJSGlUScpNqMGsdHxTGyRY=";
-+    hash = "sha256-Z/+oY2fURVE+KpQtXrpdOGlq9tmiovFqzYm7dq/QFCI=";
+   src = fetchFromGitHub {
+     owner = "gradio-app";
+     repo = "gradio";
+     tag = "gradio@${version}";
+-    hash = "sha256-gAAyhsnc1LUcAvlUC5hftsWN1kSiRWqcQ4iKGpSIL+U=";
++    hash = "sha256-pHmeS9wnhS8lAQ2lnzGXLVGKZwzHkKA0tAF2t/nDmt8=";
    };
  
-   sourceRoot = "${src.name}/client/python";
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit pname version src;
+-    hash = "sha256-y0Bdupn19gEtwatc6Q3KD7aekXDk0xrq04LaG7gxMFI=";
++    hash = "sha256-HjJxd2dzBGEE9dxWIi9dI28J7rOA6iidJmoAGDYM/Zw=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -348,11 +349,20 @@ buildPythonPackage rec {
+         dontCheckRuntimeDeps = true;
+       });
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^gradio@(.*)"
++    ];
++  };
++
+   meta = {
+     homepage = "https://www.gradio.app/";
+     changelog = "https://github.com/gradio-app/gradio/releases/tag/gradio@${version}";
+     description = "Python library for easily interacting with trained machine learning models";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ pbsds ];
++    # unexplained timeout during preBuild
++    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
+   };
+ }

@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gdm: add xorg option
-Date: Mon, 24 Mar 2025 01:59:06 +0000
-Message-ID: <388902.r2708932023@nixpkgs.nixlore.dev>
-In-Reply-To: <388902@nixpkgs.nixlore.dev>
-References: <388902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hickory-dns: combine Hint and Forward zone types into one
+Date: Mon, 24 Mar 2025 02:32:52 +0000
+Message-ID: <388980.merged.1742783572@nixpkgs.nixlore.dev>
+In-Reply-To: <388980@nixpkgs.nixlore.dev>
+References: <388980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388902#pullrequestreview-2708932023
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388980
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really familiar with the gdm side of things, but just reviewing the nix code:
+Merged into master as f0b334dde53eb1fadfdf69476d8681e8b834b9fc.

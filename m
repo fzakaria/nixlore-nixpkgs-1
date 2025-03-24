@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pglast: 7.3 -> 7.5
-Date: Mon, 24 Mar 2025 19:39:16 +0000
-Message-ID: <392420.merged.1742845156@nixpkgs.nixlore.dev>
-In-Reply-To: <392420@nixpkgs.nixlore.dev>
-References: <392420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bat: fix settings type handling
+Date: Mon, 24 Mar 2025 19:43:43 +0000
+Message-ID: <392495.c2749221906@nixpkgs.nixlore.dev>
+In-Reply-To: <392495@nixpkgs.nixlore.dev>
+References: <392495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392420
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392495#issuecomment-2749221906
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bf998f25bfce4aeaa76a630862a21f002b52564.
+I'll look into adding tests ~eventually. Shouldn't be much different from other CLI tool tests.

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-chrome: 134.0.6998.88 -> 134.0.6998.165
-Date: Mon, 24 Mar 2025 18:36:29 +0000
-Message-ID: <392809.c2749074058@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 18:36:37 +0000
+Message-ID: <392809.c2749074385@nixpkgs.nixlore.dev>
 In-Reply-To: <392809@nixpkgs.nixlore.dev>
 References: <392809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392809#issuecomment-2749074058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392809#issuecomment-2749074385
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

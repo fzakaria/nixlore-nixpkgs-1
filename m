@@ -1,15 +1,22 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plotext: 5.2.8 -> 5.3.2
-Date: Mon, 24 Mar 2025 06:45:21 +0000
-Message-ID: <391896.c2747051849@nixpkgs.nixlore.dev>
-In-Reply-To: <391896@nixpkgs.nixlore.dev>
-References: <391896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.177.11 -> 0.178.5
+Date: Mon, 24 Mar 2025 07:05:10 +0000
+Message-ID: <391630.c2747085402@nixpkgs.nixlore.dev>
+In-Reply-To: <391630@nixpkgs.nixlore.dev>
+References: <391630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391896#issuecomment-2747051849
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391630#issuecomment-2747085402
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela did you notice my question?
+> The new version fails to build on my system with
+> 
+> ```
+> error: could not find `cargo-about` in registry `crates-io` with version `^0.6`
+> ```
+
+Yes, sorry for this mishap. It has been fixed since then (https://github.com/NixOS/nixpkgs/pull/392319).
+Please, wait for the fix to propagate in the unstable channels.

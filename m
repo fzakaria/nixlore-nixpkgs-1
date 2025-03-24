@@ -1,15 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio, factorio-experimental: update to 2.0.42
-Date: Mon, 24 Mar 2025 18:09:56 +0000
-Message-ID: <391988.c2749010527@nixpkgs.nixlore.dev>
-In-Reply-To: <391988@nixpkgs.nixlore.dev>
-References: <391988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: init module
+Date: Mon, 24 Mar 2025 18:13:05 +0000
+Message-ID: <392018.r2711310732@nixpkgs.nixlore.dev>
+In-Reply-To: <392018@nixpkgs.nixlore.dev>
+References: <392018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391988#issuecomment-2749010527
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392018#pullrequestreview-2711310732
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will conflict https://github.com/NixOS/nixpkgs/pull/392769
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

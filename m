@@ -1,47 +1,91 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jazz2: cleanup
-Date: Mon, 24 Mar 2025 16:45:15 +0000
-Message-ID: <392776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jazz2: cleanup
+Date: Mon, 24 Mar 2025 16:45:16 +0000
+Message-ID: <392776.patch.c7ffb4ba0621@nixpkgs.nixlore.dev>
+In-Reply-To: <392776@nixpkgs.nixlore.dev>
+References: <392776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392776/commits/c7ffb4ba0621bdd6b3d88a3c0b6abf5c9ce3159c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @surfaceflinger
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ja/jazz2/package.nix | 35 +++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392776
-base-commit: 5f45b7d96eb47714b03ff103964b5cc465957d39
+diff --git a/pkgs/by-name/ja/jazz2/package.nix b/pkgs/by-name/ja/jazz2/package.nix
+index d986ff7195a9..20cd5b2a058d 100644
+--- a/pkgs/by-name/ja/jazz2/package.nix
++++ b/pkgs/by-name/ja/jazz2/package.nix
+@@ -1,16 +1,16 @@
+ {
+-  cmake,
++  lib,
++  stdenv,
+   fetchFromGitHub,
+-  gitUpdater,
++  cmake,
+   jazz2-content,
+-  lib,
+   libopenmpt,
+   libvorbis,
+   openal,
+   SDL2,
+-  stdenv,
+-  testers,
+   zlib,
++  versionCheckHook,
++  gitUpdater,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "deathkiller";
+     repo = "jazz2-native";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-9Fsm4hiNIEi5OVZLOLccSUkFmHnQ+ZUoBor+DZ9edVo=";
+   };
+ 
+@@ -36,24 +36,27 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DLIBOPENMPT_INCLUDE_DIR=${lib.getDev libopenmpt}/include/libopenmpt"
+-    "-DNCINE_DOWNLOAD_DEPENDENCIES=OFF"
+-    "-DNCINE_OVERRIDE_CONTENT_PATH=${jazz2-content}"
++    (lib.cmakeFeature "LIBOPENMPT_INCLUDE_DIR" "${lib.getDev libopenmpt}/include/libopenmpt")
++    (lib.cmakeBool "NCINE_DOWNLOAD_DEPENDENCIES" false)
++    (lib.cmakeFeature "NCINE_OVERRIDE_CONTENT_PATH" "${jazz2-content}")
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
+   ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
+ 
+   passthru = {
+     updateScript = gitUpdater { };
+-    tests.version = testers.testVersion {
+-      package = finalAttrs.finalPackage;
+-    };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open-source Jazz Jackrabbit 2 reimplementation";
+     homepage = "https://github.com/deathkiller/jazz2-native";
+-    license = licenses.gpl3Only;
++    license = lib.licenses.gpl3Only;
+     mainProgram = "jazz2";
+-    maintainers = with maintainers; [ surfaceflinger ];
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ surfaceflinger ];
++    platforms = lib.platforms.linux;
+   };
+ })

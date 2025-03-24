@@ -1,47 +1,75 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "redyf" <mateusalvespereira7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nyaa: init at 0.9.1
-Date: Mon, 24 Mar 2025 01:10:32 +0000
-Message-ID: <392566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nyaa: init at 0.9.1
+Date: Mon, 24 Mar 2025 01:10:33 +0000
+Message-ID: <392566.patch.2e803153e69d@nixpkgs.nixlore.dev>
+In-Reply-To: <392566@nixpkgs.nixlore.dev>
+References: <392566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392566/commits/2e803153e69d9b97e780dba78efd0988548ae609
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [nyaa](https://github.com/Beastwick18/nyaa) to nixpkgs
+Adds github.com/Beastwick18/nyaa to nixpkgs
 
-## Things done
+refactor: Update license
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
 
+refactor: Update Package description
+
+Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
+
+refactor: Switch from rev to tag
+
+Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
 ---
+ pkgs/by-name/ny/nyaa/package.nix | 37 ++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ny/nyaa/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392566
-base-commit: 33319c30139450939f8bfae8c4a5dca7ae3a6221
+diff --git a/pkgs/by-name/ny/nyaa/package.nix b/pkgs/by-name/ny/nyaa/package.nix
+new file mode 100644
+index 000000000000..df6340fb8505
+--- /dev/null
++++ b/pkgs/by-name/ny/nyaa/package.nix
+@@ -0,0 +1,37 @@
++{
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  rustPlatform,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nyaa";
++  version = "0.9.1";
++
++  src = fetchFromGitHub {
++    owner = "Beastwick18";
++    repo = "nyaa";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WxOGtNMqQoEgztLaitwpE4MusGaLuKMmqi9L4prfOBY=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-oCe0Yn0DuwF7rG+MGBGQ0Fsgt3c4Wju7uFkp3+IiP0I=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/Beastwick18/nyaa/releases/tag/v${finalAttrs.version}";
++    description = "Tui tool for browsing and downloading torrents";
++    homepage = "https://github.com/Beastwick18/nyaa";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "nyaa";
++    maintainers = with lib.maintainers; [ redyf ];
++    platforms = lib.platforms.unix;
++  };
++})

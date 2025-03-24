@@ -1,40 +1,47 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "bobrippling" <bobrippling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ebusd: update to 24.1 and add new log facility option ("device")
-Date: Mon, 24 Mar 2025 18:43:08 +0000
-Message-ID: <391842.c2749088869@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 19:22:54 +0000
+Message-ID: <391842.c2749179254@nixpkgs.nixlore.dev>
 In-Reply-To: <391842@nixpkgs.nixlore.dev>
 References: <391842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391842#issuecomment-2749088869
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391842#issuecomment-2749179254
+X-GitHub-Login: bobrippling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch should be:
-```
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -179,16 +179,11 @@
- add_subdirectory(src/lib/knx)
- add_subdirectory(src/tools)
- 
--if(EXISTS "${ROOT}/etc/debian_version")
--  install(FILES ${CMAKE_SOURCE_DIR}/contrib/debian/default/ebusd DESTINATION /etc/default/)
--  install(FILES ${CMAKE_SOURCE_DIR}/contrib/debian/init.d/ebusd DESTINATION /etc/init.d/)
--  install(FILES ${CMAKE_SOURCE_DIR}/contrib/debian/systemd/ebusd.service DESTINATION /lib/systemd/system/)
--endif()
- if(HAVE_MQTT)
-   FILE(GLOB MQTT_CFG_FILES "${CMAKE_SOURCE_DIR}/contrib/etc/ebusd/mqtt-*.cfg")
--  install(FILES ${MQTT_CFG_FILES} DESTINATION /etc/ebusd/)
-+  install(FILES ${MQTT_CFG_FILES} DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/ebusd/)
- endif(HAVE_MQTT)
- if(HAVE_KNX)
-   FILE(GLOB KNX_CFG_FILES "${CMAKE_SOURCE_DIR}/contrib/etc/ebusd/knx*.cfg")
--  install(FILES ${KNX_CFG_FILES} DESTINATION /etc/ebusd/)
-+  install(FILES ${KNX_CFG_FILES} DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/ebusd/)
- endif(HAVE_KNX)
-```
+Sweet - so with that patch (same as the [existing one](https://github.com/NixOS/nixpkgs/blob/91f58b6bb0a235331afd831e10f34e9e9fc542a5/pkgs/by-name/eb/ebusd/patches/ebusd-cmake.patch), this PR just drops the gcc patch), then I think we're ok.
 
-Then it builds and ebusd works for me
+---------
+
+I haven't been able to build ebusd on my nix machine to test it - is this what you execute?
+```sh
+nix-shell -E '
+let
+  pkgs = import <nixpkgs> {};
+  lib = pkgs.lib;
+  stdenv = pkgs.stdenv;
+
+
+  fetchFromGitHub = pkgs.fetchFromGitHub;
+  fetchpatch = pkgs.fetchpatch;
+  argparse = pkgs.python3Packages.argparse;
+  mosquitto = pkgs.mosquitto;
+  cmake = pkgs.cmake;
+  autoconf = pkgs.autoconf;
+  automake = pkgs.automake;
+  libtool = pkgs.libtool;
+  pkg-config = pkgs.pkg-config;
+  openssl = pkgs.openssl;
+
+
+  ebusd = import ./ebusd.nix {
+    inherit lib stdenv pkgs fetchFromGitHub fetchpatch argparse mosquitto cmake autoconf automake libtool pkg-config openssl;
+  };
+in
+  ebusd
+'
+```
+as I receive an error about argparse (`error: attribute 'argparse' missing`)

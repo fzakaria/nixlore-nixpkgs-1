@@ -1,31 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xdragon: rename -> dragon-drop (new pkg maintainer)
-Date: Mon, 24 Mar 2025 13:18:48 +0000
-Message-ID: <392171.rc2010166989@nixpkgs.nixlore.dev>
-In-Reply-To: <392171.patch.97275788212e@nixpkgs.nixlore.dev>
-References: <392171@nixpkgs.nixlore.dev> <392171.patch.97275788212e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: source k3s version.sh in update script to get component versions
+Date: Mon, 24 Mar 2025 13:37:30 +0000
+Message-ID: <392397.c2748165002@nixpkgs.nixlore.dev>
+In-Reply-To: <392397@nixpkgs.nixlore.dev>
+References: <392397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392171#discussion_r2010166989
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392397#issuecomment-2748165002
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dragon-drop/package.nix b/pkgs/by-name/dr/dragon-drop/package.nix
-> @@ -20,16 +20,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    meta = with lib; {
->      description = "Simple drag-and-drop source/sink for X or Wayland (called dragon in upstream)";
->      homepage = "https://github.com/mwh/dragon";
-> -    license = licenses.gpl3;
-> -    maintainers = with maintainers; [ das_j ];
-> -    mainProgram = "xdragon";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [
+## `nixpkgs-review` result
 
-```suggestion
-    license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [
-```
-We can remove `with lib;` at the same time. See https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392397`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- k3s (k3s_1_32)
+- k3s_1_31

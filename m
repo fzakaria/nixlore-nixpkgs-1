@@ -1,34 +1,49 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
-Date: Mon, 24 Mar 2025 23:16:17 +0000
-Message-ID: <392710.rc2011048038@nixpkgs.nixlore.dev>
-In-Reply-To: <392710.rc2010452374@nixpkgs.nixlore.dev>
-References: <392710@nixpkgs.nixlore.dev> <392710.rc2010452374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "24.11 beta release"
+Date: Mon, 24 Mar 2025 23:17:51 +0000
+Message-ID: <392904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2011048038
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392904
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql/vectorchord.nix b/nixos/tests/postgresql/vectorchord.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +          services.postgresql = {
-> +            inherit package;
-> +            enable = true;
-> +            enableJIT = lib.hasInfix "-jit-" package.name;
-> +            extensions =
-> +              ps: with ps; [
-> +                pgvector
-> +                vectorchord
+This reverts commit f49e820fbc9450736bb6ba982a2ff0a8d014ad1e.
 
-I took a look at the postgres derivation and there does not seem to exist a way to achieve this at the moment. We would likely need to change the [`postgresqlWithPackages` function](https://github.com/NixOS/nixpkgs/blob/47e680955e6e54d59f723d291f7342fe8df05997/pkgs/servers/sql/postgresql/generic.nix#L490) to read some `propagatedExtensions` attribute from the derivations.
+This should have only been on release-24.11, not master
 
-However, consider the following:
-- it would make it harder to override the versions of the dependencies (e.g., have pgvector from nixpkgs stable, but vectorchord from unstable), and could be confusing what propagates what;
-- the user already has to execute `CREATE EXTENSION vector;`, so they are aware of the dependency;
-- in this particular case, the main use case of this extension is Immich, which already has a NixOS module and will therefore handle this transparently anyway (as per the last point).
+## Things done
 
-I'm not *opposed* to automatically propagate the dependency, but I don't see the need to. With that said, if you feel like it'd be better to propagate it, let me know and we'll figure something out infrastructure-wise.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392904
+base-commit: d33a10545d6606f4b395081a4174cce3318f659b

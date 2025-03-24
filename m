@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pydantic-argparse-extensible: init at 1.3.6
-Date: Mon, 24 Mar 2025 17:28:14 +0000
-Message-ID: <391938.c2748891059@nixpkgs.nixlore.dev>
-In-Reply-To: <391938@nixpkgs.nixlore.dev>
-References: <391938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.dask: 2025.2.0 -> 2025.3.0
+Date: Mon, 24 Mar 2025 17:44:46 +0000
+Message-ID: <391973.rc2010661910@nixpkgs.nixlore.dev>
+In-Reply-To: <391973.rc2010017161@nixpkgs.nixlore.dev>
+References: <391973@nixpkgs.nixlore.dev> <391973.rc2010017161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391938#issuecomment-2748891059
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391973#discussion_r2010661910
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/odc-stac/default.nix b/pkgs/development/python-modules/odc-stac/default.nix
+> @@ -39,6 +39,15 @@ buildPythonPackage rec {
+> [...]
+> +  # https://github.com/dask/dask/issues/11843
+> +  postPatch = ''
+> +    substituteInPlace odc/loader/_builder.py \
+> +      --replace-fail \
+> +        "from dask.base import quote, tokenize" \
+> +        "from dask.base import tokenize; from dask.core import quote"
+> +  '';
+> +
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-391938-to-release-24.11 origin/release-24.11
-cd .worktree/backport-391938-to-release-24.11
-git switch --create backport-391938-to-release-24.11
-git cherry-pick -x 63e421982cd938db79f73b9882bc6500190bdad5
-```
+Thanks, feel free to ping me there (or when you will have made a release).

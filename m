@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tanya" <tanyaarora1866@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] duplicity: disable test_black due to Black version conflict
-Date: Mon, 24 Mar 2025 13:38:20 +0000
-Message-ID: <392712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duplicity: disable test_black due to Black version conflict
+Date: Mon, 24 Mar 2025 13:38:21 +0000
+Message-ID: <392712.patch.c8c06a2c149e@nixpkgs.nixlore.dev>
+In-Reply-To: <392712@nixpkgs.nixlore.dev>
+References: <392712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392712/commits/c8c06a2c149ee9b0baf232f4a73542609d04f65c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #392516.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f2bb565322a98276440d43e10193f1f86290aff2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/392712
-base-commit: ca986d93405bca7353ad74a893fc907cea87cee5
+ pkgs/by-name/du/duplicity/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/du/duplicity/package.nix b/pkgs/by-name/du/duplicity/package.nix
+index 23940a0d7462..393770c28c98 100644
+--- a/pkgs/by-name/du/duplicity/package.nix
++++ b/pkgs/by-name/du/duplicity/package.nix
+@@ -56,6 +56,7 @@ let
+       # ************* Module duplicity.backends.swiftbackend
+       # duplicity/backends/swiftbackend.py:176: [E0401(import-error), SwiftBackend._put] Unable to import 'swiftclient.service'
+       "test_pylint"
++      "test_black"
+     ];
+ 
+     nativeBuildInputs = [
+@@ -65,7 +66,6 @@ let
+       wrapGAppsNoGuiHook
+       python3.pkgs.setuptools-scm
+       python3.pkgs.pycodestyle
+-      python3.pkgs.black
+       python3.pkgs.pylint
+     ];
+ 

@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazz2: cleanup
-Date: Mon, 24 Mar 2025 18:19:13 +0000
-Message-ID: <392776.merged.1742840353@nixpkgs.nixlore.dev>
-In-Reply-To: <392776@nixpkgs.nixlore.dev>
-References: <392776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] build(deps): bump actions/upload-artifact from 4.6.1 to 4.6.2
+Date: Mon, 24 Mar 2025 18:19:38 +0000
+Message-ID: <392805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392776
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392805
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb65bbfb1d7cb509a998239f8bd31fc07fae9a3e.
+Bot-based backport to `release-24.11`, triggered by a label in #392700.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392805
+base-commit: 839a41f5a5a1e9768d7cf66c2d6085265899206e

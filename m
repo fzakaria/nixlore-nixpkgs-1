@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "lopter" <lopter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] sfml: 2.5.1 -> 3.0.0
-Date: Mon, 24 Mar 2025 21:26:13 +0000
-Message-ID: <387764.merged.1742851573@nixpkgs.nixlore.dev>
-In-Reply-To: <387764@nixpkgs.nixlore.dev>
-References: <387764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errbot: missing setuptools dependency for pkg_resources
+Date: Mon, 24 Mar 2025 23:20:15 +0000
+Message-ID: <387562.c2749609772@nixpkgs.nixlore.dev>
+In-Reply-To: <387562@nixpkgs.nixlore.dev>
+References: <387562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387562#issuecomment-2749609772
+X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daf84d2d57c43c2a57d94e1d06635445b7cdcaac.
+Fwiw, this looks good to me.

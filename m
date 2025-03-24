@@ -1,15 +1,58 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixelfed: 0.12.4 -> 0.12.5
-Date: Mon, 24 Mar 2025 16:01:42 +0000
-Message-ID: <392752.c2748637212@nixpkgs.nixlore.dev>
-In-Reply-To: <392752@nixpkgs.nixlore.dev>
-References: <392752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyaa: init at 0.9.1
+Date: Mon, 24 Mar 2025 16:01:48 +0000
+Message-ID: <392566.c2748637531@nixpkgs.nixlore.dev>
+In-Reply-To: <392566@nixpkgs.nixlore.dev>
+References: <392566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392752#issuecomment-2748637212
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392566#issuecomment-2748637531
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding seucrity label per https://mystical.garden/@fionafokus/114218239404552812
+Small updates to your package:
+```nix
+{
+  fetchFromGitHub,
+  lib,
+  nix-update-script,
+  rustPlatform,
+  versionCheckHook,
+}:
+
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "nyaa";
+  version = "0.9.1";
+
+  src = fetchFromGitHub {
+    owner = "Beastwick18";
+    repo = "nyaa";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-WxOGtNMqQoEgztLaitwpE4MusGaLuKMmqi9L4prfOBY=";
+  };
+
+  useFetchCargoVendor = true;
+  cargoHash = "sha256-oCe0Yn0DuwF7rG+MGBGQ0Fsgt3c4Wju7uFkp3+IiP0I=";
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "--version";
+
+  passthru.updateScript = nix-update-script { };
+
+  meta = {
+    changelog = "https://github.com/Beastwick18/nyaa/releases/tag/v${finalAttrs.version}";
+    description = "A tui tool for browsing and downloading torrents";
+    homepage = "https://github.com/Beastwick18/nyaa";
+    license = lib.licenses.gpl3Only;
+    mainProgram = "nyaa";
+    maintainers = with lib.maintainers; [ redyf ];
+    platforms = lib.platform.unix;
+  };
+})
+```
+
+darwin.apple_sdk.frameworks is not needed since https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295
+And then you can test the PR with: https://github.com/Defelo/nixpkgs-review-gha

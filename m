@@ -1,10 +1,12 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "24.11 beta release"
-Date: Mon, 24 Mar 2025 23:17:51 +0000
-Message-ID: <392904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "24.11 beta release"
+Date: Mon, 24 Mar 2025 23:17:52 +0000
+Message-ID: <392904.patch.eefd9323ae72@nixpkgs.nixlore.dev>
+In-Reply-To: <392904@nixpkgs.nixlore.dev>
+References: <392904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392904/commits/eefd9323ae72b2984726636cf29eadbed9b29ca0
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,42 @@ Content-Transfer-Encoding: 8bit
 This reverts commit f49e820fbc9450736bb6ba982a2ff0a8d014ad1e.
 
 This should have only been on release-24.11, not master
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/nix-channel.nix | 2 +-
+ nixos/release.nix                    | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392904
-base-commit: d33a10545d6606f4b395081a4174cce3318f659b
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+index de2c9407498e..2703a60f858f 100644
+--- a/nixos/modules/config/nix-channel.nix
++++ b/nixos/modules/config/nix-channel.nix
+@@ -70,7 +70,7 @@ in
+       defaultChannel = mkOption {
+         internal = true;
+         type = types.str;
+-        default = "https://nixos.org/channels/nixos-24.11";
++        default = "https://nixos.org/channels/nixos-unstable";
+         description = "Default NixOS channel to which the root user is subscribed.";
+       };
+     };
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 2f916e0ee995..31681c2e31f5 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -1,6 +1,6 @@
+ with import ../lib;
+ 
+-{ nixpkgs ? { outPath = cleanSource ./..; revCount = 708350; shortRev = "1d95cb5"; }
++{ nixpkgs ? { outPath = cleanSource ./..; revCount = 708350; shortRev = "gfedcba"; }
+ , stableBranch ? false
+ , supportedSystems ? [ "x86_64-linux" "aarch64-linux" ]
+ , configuration ? {}
+@@ -12,7 +12,7 @@ let
+ 
+   version = fileContents ../.version;
+   versionSuffix =
+-    (if stableBranch then "." else "beta") + "${toString nixpkgs.revCount}.${nixpkgs.shortRev}";
++    (if stableBranch then "." else "pre") + "${toString nixpkgs.revCount}.${nixpkgs.shortRev}";
+ 
+   # Run the tests for each platform.  You can run a test by doing
+   # e.g. ‘nix-build release.nix -A tests.login.x86_64-linux’,

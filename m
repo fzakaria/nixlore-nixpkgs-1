@@ -1,19 +1,15 @@
-From: "rmgpinto" <rmgpinto@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenv: 4.3.0 -> 4.4.0
-Date: Mon, 24 Mar 2025 07:06:13 +0000
-Message-ID: <392585.r2709306350@nixpkgs.nixlore.dev>
-In-Reply-To: <392585@nixpkgs.nixlore.dev>
-References: <392585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/pkgs-config: remove zeroadPackages
+Date: Mon, 24 Mar 2025 07:07:41 +0000
+Message-ID: <392576.merged.1742800061@nixpkgs.nixlore.dev>
+In-Reply-To: <392576@nixpkgs.nixlore.dev>
+References: <392576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392585#pullrequestreview-2709306350
-X-GitHub-Login: rmgpinto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392576
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: rmgpinto <rmgpinto@users.noreply.github.com>
+Merged into master as 1750f3c1c89488e2ffdd47cab9d05454dddfb734.

@@ -1,17 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell.nix: include gh in the default shell
-Date: Mon, 24 Mar 2025 19:23:53 +0000
-Message-ID: <392828.c2749181663@nixpkgs.nixlore.dev>
-In-Reply-To: <392828@nixpkgs.nixlore.dev>
-References: <392828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-source-version: update cargo hash if exists
+Date: Mon, 24 Mar 2025 19:25:24 +0000
+Message-ID: <392827.c2749185115@nixpkgs.nixlore.dev>
+In-Reply-To: <392827@nixpkgs.nixlore.dev>
+References: <392827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392828#issuecomment-2749181663
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392827#issuecomment-2749185115
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant bit: https://github.com/Mic92/nixpkgs-review/blob/df034b59d756e80d30532d0756809d4536307098/nixpkgs_review/cli/pr.py#L48-L56
+Thanks.
 
-Technically, should still be usable... should just fallback to the old behavior of always evaluating locally. But, is a better experience (much better) with using the results from CI.
+Personally, I think I would prefer to keep the tool simple and with as little magic as possible.
+
+Alternative would be using update script combinators, see e.g. [`librsvg`](https://github.com/NixOS/nixpkgs/blob/3ddf642adf0583864d969db49e45744ac84430e1/pkgs/development/libraries/librsvg/default.nix#L214-L243). Currently, it is a bit unwieldy but we could create a function that would hide this complexity and could be used something like `passthru.updateScript = _experimental-update-script-combinators.cargoDepsUpdateCombinator (gitUpdater {…})`
+
+And if one is not allergic to heuristics-oriented tools, there is also [nix-update](https://github.com/Mic92/nix-update)-based `nixUpdateScript`.

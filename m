@@ -1,34 +1,36 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] phpPackages.box: fix `versionCheckHook` syntax
-Date: Mon, 24 Mar 2025 18:39:47 +0000
-Message-ID: <392813.patch.b10c0679ef60@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] phel: fix `versionCheckHook` syntax
+Date: Mon, 24 Mar 2025 18:39:48 +0000
+Message-ID: <392813.patch.720d9347d8c3@nixpkgs.nixlore.dev>
 In-Reply-To: <392813@nixpkgs.nixlore.dev>
 References: <392813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392813/commits/b10c0679ef60993464d53ea81bdc155c09ee0859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392813/commits/720d9347d8c3f9c978a44d257d6bcf9d66c02d69
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/box/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ph/phel/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/php-packages/box/default.nix b/pkgs/development/php-packages/box/default.nix
-index 734702b756cf..06146ee77609 100644
---- a/pkgs/development/php-packages/box/default.nix
-+++ b/pkgs/development/php-packages/box/default.nix
-@@ -18,9 +18,9 @@ php82.buildComposerProject2 (finalAttrs: {
+diff --git a/pkgs/by-name/ph/phel/package.nix b/pkgs/by-name/ph/phel/package.nix
+index f2dc78691537..1cf285f3eeee 100644
+--- a/pkgs/by-name/ph/phel/package.nix
++++ b/pkgs/by-name/ph/phel/package.nix
+@@ -18,11 +18,9 @@ php.buildComposerProject2 (finalAttrs: {
  
-   vendorHash = "sha256-7oZtuQ7PhB7q9vNO2TLI46kg2q9BgdLjGUduGXAHc0E=";
+   vendorHash = "sha256-SDLpl2gBvtVjREfcy1WDFqsGRK1fKr2wKPuBkPhApNI=";
  
--  nativeInstallCheckInputs = [ versionCheckHook ];
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
 -  versionCheckProgramArg = [ "--version" ];
    doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  versionCheckProgramArg = "--version";
  
    meta = {
-     changelog = "https://github.com/box-project/box/releases/tag/${finalAttrs.version}";
+     changelog = "https://github.com/phel-lang/phel-lang/releases/tag/v${finalAttrs.version}";

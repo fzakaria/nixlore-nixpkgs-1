@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oo7: 0.4.0 -> 0.4.3
-Date: Mon, 24 Mar 2025 03:48:58 +0000
-Message-ID: <392615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oo7: 0.4.0 -> 0.4.3
+Date: Mon, 24 Mar 2025 03:48:59 +0000
+Message-ID: <392615.patch.9d70afb79893@nixpkgs.nixlore.dev>
+In-Reply-To: <392615@nixpkgs.nixlore.dev>
+References: <392615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392615/commits/9d70afb7989303180e9b8f8851b3888785f270c5
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bilelmoussaoui/oo7/compare/0.4.0...0.4.3
 
 Changelog: https://github.com/bilelmoussaoui/oo7/releases/tag/0.4.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/oo/oo7/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392615
-base-commit: c57e66f9fba5ae4ce697e6b0a864951bc600d504
+diff --git a/pkgs/by-name/oo/oo7/package.nix b/pkgs/by-name/oo/oo7/package.nix
+index dfceda909efa..a8423aafa988 100644
+--- a/pkgs/by-name/oo/oo7/package.nix
++++ b/pkgs/by-name/oo/oo7/package.nix
+@@ -10,13 +10,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "oo7";
+-  version = "0.4.0";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "bilelmoussaoui";
+     repo = "oo7";
+     rev = version;
+-    hash = "sha256-4QEFlQJt2qMf1SxP4OUP2rkmx6OjvNJ/tibuwZLRwus=";
++    hash = "sha256-P20hxwTT/O4o+Z1LnXJJkeEHv1IILfj4/pPMNde55mY=";
+   };
+ 
+   # TODO: this won't cover tests from the client crate
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
+   buildAndTestSubdir = "cli";
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-WqEHYywkFcHyoT55IuTFt5tfeeEtVhNc7VhuEc0nFfk=";
++  cargoHash = "sha256-VNgbdvX5ttW+/V2Zzkd3rGIjVe1ENRE6WLg7M48ij7o=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

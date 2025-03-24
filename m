@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 21:33:30 +0000
-Message-ID: <392471.rc2010956324@nixpkgs.nixlore.dev>
-In-Reply-To: <392471@nixpkgs.nixlore.dev>
-References: <392471@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 21:34:01 +0000
+Message-ID: <392471.rc2010956847@nixpkgs.nixlore.dev>
+In-Reply-To: <392471.rc2010956324@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev> <392471.rc2010956324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010956324
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010956847
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromGitHub {
 > +    owner = "ackyshake";
 
-https://github.com/alek3y/spacegray.vim seems archived
+Thanks for spotting that, will move it to aliases

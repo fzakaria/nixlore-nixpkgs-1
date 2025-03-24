@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.tl: add mainProgram
-Date: Mon, 24 Mar 2025 22:27:42 +0000
-Message-ID: <391542.merged.1742855262@nixpkgs.nixlore.dev>
-In-Reply-To: <391542@nixpkgs.nixlore.dev>
-References: <391542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt: 2.9.31 -> 2.9.33
+Date: Mon, 24 Mar 2025 23:14:35 +0000
+Message-ID: <391253.merged.1742858075@nixpkgs.nixlore.dev>
+In-Reply-To: <391253@nixpkgs.nixlore.dev>
+References: <391253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391542
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391253
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d253cb68f0940cb13889674787274967d71fbb15.
+Merged into master as 029f88b26bc79e3225038d92f5b0b2654e11dee3.

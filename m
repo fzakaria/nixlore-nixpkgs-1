@@ -1,48 +1,55 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresqlPackages.pgvecto-rs: use useFetchCargoVendor
-Date: Mon, 24 Mar 2025 15:16:40 +0000
-Message-ID: <392734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pgvecto-rs: update links in comments to new website
+Date: Mon, 24 Mar 2025 15:16:41 +0000
+Message-ID: <392734.patch.f875b09f1e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <392734@nixpkgs.nixlore.dev>
+References: <392734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392734/commits/f875b09f1e3fe7404def0941bc964bb917e3efa9
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `useFetchCargoVendor`.
-Additionally, update links to new website.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The pgvecto.rs domain is no longer registered.
 ---
+ nixos/tests/postgresql/pgvecto-rs.nix                  | 2 +-
+ pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392734
-base-commit: d196099d3d9f24ead8e31b5c53ee3e19959da6ab
+diff --git a/nixos/tests/postgresql/pgvecto-rs.nix b/nixos/tests/postgresql/pgvecto-rs.nix
+index 300449617e9b..506ef921acb7 100644
+--- a/nixos/tests/postgresql/pgvecto-rs.nix
++++ b/nixos/tests/postgresql/pgvecto-rs.nix
+@@ -7,7 +7,7 @@
+ let
+   inherit (pkgs) lib;
+ 
+-  # Test cases from https://docs.pgvecto.rs/use-cases/hybrid-search.html
++  # Test cases from https://docs.vectorchord.ai/use-case/hybrid-search.html
+   test-sql = pkgs.writeText "postgresql-test" ''
+     CREATE EXTENSION vectors;
+ 
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix
+index 800a0b1fa279..186afb088284 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix
+@@ -17,7 +17,7 @@
+ let
+   # Upstream only works with clang 16, so we're pinning it here to
+   # avoid future incompatibility.
+-  # See https://docs.pgvecto.rs/developers/development.html#environment, step 4
++  # See https://docs.vectorchord.ai/developers/development.html#set-up-development-environment, step 2
+   clang = clang_16;
+   rustPlatform' = rustPlatform // {
+     bindgenHook = rustPlatform.bindgenHook.override { inherit clang; };
+@@ -27,7 +27,7 @@ in
+ (buildPgrxExtension.override {
+   # Upstream only works with a fixed version of cargo-pgrx for each release,
+   # so we're pinning it here to avoid future incompatibility.
+-  # See https://docs.pgvecto.rs/developers/development.html#environment, step 6
++  # See https://docs.vectorchord.ai/developers/development.html#set-up-development-environment, step 5
+   cargo-pgrx = cargo-pgrx_0_12_0_alpha_1;
+   rustPlatform = rustPlatform';
+ })

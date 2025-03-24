@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tail-tray: 0.2.17 -> 0.2.18
-Date: Mon, 24 Mar 2025 20:02:23 +0000
-Message-ID: <391510.c2749260183@nixpkgs.nixlore.dev>
-In-Reply-To: <391510@nixpkgs.nixlore.dev>
-References: <391510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [24.11] libblake3: 1.5.5 -> 1.7.0
+Date: Mon, 24 Mar 2025 20:25:28 +0000
+Message-ID: <391418.c2749311830@nixpkgs.nixlore.dev>
+In-Reply-To: <391418@nixpkgs.nixlore.dev>
+References: <391418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391510#issuecomment-2749260183
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391418#issuecomment-2749311830
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-391510-to-release-24.11 origin/release-24.11
-cd .worktree/backport-391510-to-release-24.11
-git switch --create backport-391510-to-release-24.11
-git cherry-pick -x 59612b8e0a09069087d47a77f49296380b0ac8bf
-```
+Thanks for looking into it. Your analysis was 100% spot on, your solution was close. Instead of another SDK version, I had to use the `darwinMinVersionHook` to make it build. See #392846.

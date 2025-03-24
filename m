@@ -1,27 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetch-yarn-deps: Use proxy for http downloads if available
-Date: Mon, 24 Mar 2025 20:57:20 +0000
-Message-ID: <383256.rc2010915832@nixpkgs.nixlore.dev>
-In-Reply-To: <383256.patch.de10845dd37b@nixpkgs.nixlore.dev>
-References: <383256@nixpkgs.nixlore.dev> <383256.patch.de10845dd37b@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 20:59:46 +0000
+Message-ID: <383256.r2711648269@nixpkgs.nixlore.dev>
+In-Reply-To: <383256@nixpkgs.nixlore.dev>
+References: <383256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383256#discussion_r2010915832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383256#pullrequestreview-2711648269
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
-> @@ -37,15 +54,81 @@ const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
-> [...]
-> +				return;
->  			})
-> -			res.on('error', e => reject(e))
-> -		})
-> -		get(url)
-> +			res.on('error', e => {
-> +				reject(e)
-> +			})
-
-Same here.
+I'm sorry but I'm not fluent in JavaScript, I just added a small change to this script for `file://` URLs. I still would like to help as much as I can, and the main thing that bothers me is the coupling of the semantic and small changes which may or may not be justified (I don't know this particularities well enough to judge), to the changes that actually contribute the functionality you desire.

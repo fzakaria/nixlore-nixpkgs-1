@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
-Date: Mon, 24 Mar 2025 16:17:11 +0000
-Message-ID: <392710.rc2010506108@nixpkgs.nixlore.dev>
-In-Reply-To: <392710.rc2010403546@nixpkgs.nixlore.dev>
-References: <392710@nixpkgs.nixlore.dev> <392710.rc2010403546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnf5: 5.2.11.0 -> 5.2.12.0
+Date: Mon, 24 Mar 2025 16:17:52 +0000
+Message-ID: <392745.r2710967129@nixpkgs.nixlore.dev>
+In-Reply-To: <392745@nixpkgs.nixlore.dev>
+References: <392745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2010506108
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392745#pullrequestreview-2710967129
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +      updateScript = nix-update-script { };
-> +      tests = nixosTests.postgresql.vectorchord.passthru.override postgresql;
-> +    };
-> +
-> +    meta = {
-> +      description = "Scalable, fast, and disk-friendly vector search in Postgres, the successor of pgvecto.rs. ";
-> +      homepage = "https://github.com/tensorchord/vectorchord";
-> +      license = lib.licenses.agpl3Only; # dual licensed with ELv2
+Approved.
 
-Never mind then
+Reviewed-by: malt3 <malt3@users.noreply.github.com>

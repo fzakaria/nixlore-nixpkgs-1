@@ -1,17 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-gamble: 2.9.0 -> 2.10.0
-Date: Mon, 24 Mar 2025 15:28:25 +0000
-Message-ID: <391370.c2748529980@nixpkgs.nixlore.dev>
-In-Reply-To: <391370@nixpkgs.nixlore.dev>
-References: <391370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nimble: 0.16.0 -> 0.18.0
+Date: Mon, 24 Mar 2025 16:50:21 +0000
+Message-ID: <391348.c2748784783@nixpkgs.nixlore.dev>
+In-Reply-To: <391348@nixpkgs.nixlore.dev>
+References: <391348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391370#issuecomment-2748529980
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391348#issuecomment-2748784783
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i don't know how to push on this PR
+## `nixpkgs-review` result
 
-You could create a new PR that has the change and in the description note that it closes this one.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391348`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nimble

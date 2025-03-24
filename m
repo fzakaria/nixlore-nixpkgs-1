@@ -1,40 +1,44 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixd: 2.6.0 -> 2.6.1
-Date: Mon, 24 Mar 2025 14:24:55 +0000
-Message-ID: <392722.patch.921fb1ecc8f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] radarr: 5.18.4.9674 -> 5.19.3.9730
+Date: Mon, 24 Mar 2025 14:24:56 +0000
+Message-ID: <392722.patch.d514f62af5fe@nixpkgs.nixlore.dev>
 In-Reply-To: <392722@nixpkgs.nixlore.dev>
 References: <392722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/921fb1ecc8f4b60dc08ba33518754e0a036b2aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/d514f62af5fea22c1aa26f8d1da43bf9c730ccad
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4f4624cc81f094782c9ab645462d8a01d96ae87)
+(cherry picked from commit 831546c90ada37881361f246add50e7bb056e113)
 ---
- pkgs/development/tools/language-servers/nixd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/radarr/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index ad6aa33bf4a7..730acae29865 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/servers/radarr/default.nix b/pkgs/servers/radarr/default.nix
+index 8862a3fc43a9..b1763f9c27fe 100644
+--- a/pkgs/servers/radarr/default.nix
++++ b/pkgs/servers/radarr/default.nix
+@@ -10,15 +10,15 @@ let
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
- let
-   common = rec {
--    version = "2.6.0";
-+    version = "2.6.1";
+   hash = {
+-    x64-linux_hash = "sha256-D0Np9Jz7E4/1dnWkFdHQIGthklCVc6yav2AAE9pFcu0=";
+-    arm64-linux_hash = "sha256-cWQOddtAQqMvvWR8uFOs/w0iVnCSg8/nNtYuoUcEqAc=";
+-    x64-osx_hash = "sha256-8ReX8PrP6ZL1orhx8sMDMQ4WHx1WH9cyyrx2yQKFnmc=";
+-    arm64-osx_hash = "sha256-kH6gZ7PWIqrFnlRkqCO2KUvHX0L+xYIcR+NFuflBkFk=";
++    x64-linux_hash = "sha256-/NVosPx55kmbiUrEwqlCTFR9fyB5cbKaFZApafPDQL4=";
++    arm64-linux_hash = "sha256-4JgtHmNoJv9zURdFzRQaO0og07HpbVVOkBf+jViuM7E=";
++    x64-osx_hash = "sha256-wfTGi8227Ggf0h2JyrdvM3yHG8lp5EktuHO37MprgZ4=";
++    arm64-osx_hash = "sha256-VQ6o1XwT5MMS95e0AW6bgba+8iWvt1jKkxfIfkKiMlM=";
+   }."${arch}-${os}_hash";
  
-     src = fetchFromGitHub {
-       owner = "nix-community";
-       repo = "nixd";
--      rev = version;
--      hash = "sha256-gYC7nbZsTDOA1cJIw9JRjwjgkvSzrlQonGTT21EZeWM=";
-+      tag = version;
-+      hash = "sha256-HbHqog4Ct8qWJegAHcEcIVNbSyzrmrFspdOk+SVUaHI=";
-     };
+ in stdenv.mkDerivation rec {
+   pname = "radarr";
+-  version = "5.18.4.9674";
++  version = "5.19.3.9730";
  
-     nativeBuildInputs = [
+   src = fetchurl {
+     url = "https://github.com/Radarr/Radarr/releases/download/v${version}/Radarr.master.${version}.${os}-core-${arch}.tar.gz";

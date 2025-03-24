@@ -1,28 +1,26 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-24.11] electron-{bin,source,chromedriver}_35: init at 35.0.3
-Date: Mon, 24 Mar 2025 21:41:10 +0000
-Message-ID: <392749.c2749465587@nixpkgs.nixlore.dev>
-In-Reply-To: <392749@nixpkgs.nixlore.dev>
-References: <392749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {llvm,triton-llvm}: fix nondeterministic hang
+Date: Mon, 24 Mar 2025 21:42:55 +0000
+Message-ID: <392651.rc2010966394@nixpkgs.nixlore.dev>
+In-Reply-To: <392651.rc2009810524@nixpkgs.nixlore.dev>
+References: <392651@nixpkgs.nixlore.dev> <392651.rc2009810524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392749#issuecomment-2749465587
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392651#discussion_r2010966394
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
+> @@ -125,8 +125,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      ncurses
+>    ];
+> 
+> +  # https://github.com/llvm/llvm-project/issues/56336
+>    preConfigure = ''
+>      cd llvm
+> +    cmakeFlagsArray+=(
+> +      -DLLVM_LIT_ARGS="-svj$((NIX_BUILD_CORES < 4 ? $((NIX_BUILD_CORES > 0 ? NIX_BUILD_CORES : 4)) : 4)) --no-progress-bar"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392749`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- electron-chromedriver_35
-- electron_35
-- electron_35-bin
+Yup, thanks!

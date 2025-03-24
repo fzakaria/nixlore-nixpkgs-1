@@ -1,59 +1,56 @@
 From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] oprofile: fix build with gcc14
-Date: Mon, 24 Mar 2025 22:37:11 +0000
-Message-ID: <392898.patch.aa1a1e0fb707@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oprofile: cleanup
+Date: Mon, 24 Mar 2025 22:37:12 +0000
+Message-ID: <392898.patch.04f56476ae3b@nixpkgs.nixlore.dev>
 In-Reply-To: <392898@nixpkgs.nixlore.dev>
 References: <392898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392898/commits/aa1a1e0fb707422b909aa539238d804c371cd3ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392898/commits/04f56476ae3bfde2ad2e2bf91db71148187354f5
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add patch similar to upstream commit
-https://sourceforge.net/p/oprofile/oprofile/ci/b0acf9f0c0aac93bf6f3e196d7a52c9632ff4475
-patch from commit does not work as is because tarball used for build
-has `configure` inside and changes to `configure.ac` do not affect it
+- replace `--replace` with `--replace-fail`
+- replace `rec` with `finalAttrs`
 ---
- .../development/tools/profiling/oprofile/default.nix |  6 ++++++
- .../fix-autoconf-detection-of-perf_events.patch      | 12 ++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/tools/profiling/oprofile/fix-autoconf-detection-of-perf_events.patch
+ pkgs/development/tools/profiling/oprofile/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/tools/profiling/oprofile/default.nix b/pkgs/development/tools/profiling/oprofile/default.nix
-index b49f7a68420e..1c5f2080c70a 100644
+index 1c5f2080c70a..80646702e551 100644
 --- a/pkgs/development/tools/profiling/oprofile/default.nix
 +++ b/pkgs/development/tools/profiling/oprofile/default.nix
-@@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
+@@ -11,12 +11,12 @@
+   libiberty_static,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "oprofile";
+   version = "1.4.0";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/oprofile/${pname}-${version}.tar.gz";
++    url = "mirror://sourceforge/oprofile/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
      sha256 = "04m46ni0ryk4sqmzd6mahwzp7iwhwqzfbmfi42fki261sycnz83v";
    };
  
-+  patches = [
-+    # fix configurePhase with gcc14:
-+    # https://sourceforge.net/p/oprofile/oprofile/ci/b0acf9f0c0aac93bf6f3e196d7a52c9632ff4475/
-+    ./fix-autoconf-detection-of-perf_events.patch
-+  ];
-+
+@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+ 
    postPatch = ''
      substituteInPlace opjitconv/opjitconv.c \
-       --replace "/bin/rm" "${buildPackages.coreutils}/bin/rm" \
-diff --git a/pkgs/development/tools/profiling/oprofile/fix-autoconf-detection-of-perf_events.patch b/pkgs/development/tools/profiling/oprofile/fix-autoconf-detection-of-perf_events.patch
-new file mode 100644
-index 000000000000..21cf540d0826
---- /dev/null
-+++ b/pkgs/development/tools/profiling/oprofile/fix-autoconf-detection-of-perf_events.patch
-@@ -0,0 +1,12 @@
-+diff --git a/configure b/configure
-+index cf36d5ea43..bb59613ef6 100755
-+--- a/configure
-++++ b/configure
-+@@ -17215,6 +17215,7 @@
-+ 		cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-+ /* end confdefs.h.  */
-+ #include <linux/perf_event.h>
-++				#include <unistd.h>
-+ 				#include <asm/unistd.h>
-+ 				#include <sys/types.h>
-+ 				#include <string.h>
+-      --replace "/bin/rm" "${buildPackages.coreutils}/bin/rm" \
+-      --replace "/bin/cp" "${buildPackages.coreutils}/bin/cp"
++      --replace-fail "/bin/rm" "${buildPackages.coreutils}/bin/rm" \
++      --replace-fail "/bin/cp" "${buildPackages.coreutils}/bin/cp"
+   '';
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -66,4 +66,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     maintainers = [ ];
+   };
+-}
++})

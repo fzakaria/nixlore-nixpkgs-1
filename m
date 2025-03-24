@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wait4x: 3.1.0 -> 3.2.0
-Date: Mon, 24 Mar 2025 21:20:25 +0000
-Message-ID: <392873.patch.caa152cfd6b7@nixpkgs.nixlore.dev>
-In-Reply-To: <392873@nixpkgs.nixlore.dev>
-References: <392873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytaglib: 3.0.0 -> 3.0.1
+Date: Mon, 24 Mar 2025 21:22:06 +0000
+Message-ID: <392725.r2711710784@nixpkgs.nixlore.dev>
+In-Reply-To: <392725@nixpkgs.nixlore.dev>
+References: <392725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392873/commits/caa152cfd6b7b622d581b1dbb93ead63124092be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392725#pullrequestreview-2711710784
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wait4x/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wa/wait4x/package.nix b/pkgs/by-name/wa/wait4x/package.nix
-index dc404a82ffaf..dfcecd106095 100644
---- a/pkgs/by-name/wa/wait4x/package.nix
-+++ b/pkgs/by-name/wa/wait4x/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "wait4x";
--  version = "3.1.0";
-+  version = "3.2.0";
- in
- buildGoModule {
-   inherit pname version;
-@@ -14,10 +14,10 @@ buildGoModule {
-     owner = "atkrad";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8FSWW2S+bUckjgGhaf/GBH40jnjl4+tPO8KD1qu+Uw0=";
-+    hash = "sha256-UVs8tCOgPU/IwM3Z3/ehFnAbHTSOHGAO9VpcB/NItGM=";
-   };
- 
--  vendorHash = "sha256-ZHrhnIHRIkM0QLVXbaQAK8FzVTXz7BPegWNiTBQgAWo=";
-+  vendorHash = "sha256-lwNRRWpo2Fkpoc42URrqSLFKSGN7IfuD4759KB0uEgM=";
- 
-   # Tests make network access
-   doCheck = false;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

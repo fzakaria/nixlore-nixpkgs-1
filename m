@@ -1,17 +1,35 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpv-playlistmanager: 0-unstable-2025-02-23 -> 0-unstable-2025-03-16
-Date: Mon, 24 Mar 2025 16:44:14 +0000
-Message-ID: <392773.r2711051925@nixpkgs.nixlore.dev>
-In-Reply-To: <392773@nixpkgs.nixlore.dev>
-References: <392773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] below: replace vendored Cargo.lock patch with an upstream commit
+Date: Mon, 24 Mar 2025 16:44:36 +0000
+Message-ID: <392767.c2748769054@nixpkgs.nixlore.dev>
+In-Reply-To: <392767@nixpkgs.nixlore.dev>
+References: <392767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392773#pullrequestreview-2711051925
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392767#issuecomment-2748769054
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: lunik1 <lunik1@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 392767`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14040615114
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- below
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- below

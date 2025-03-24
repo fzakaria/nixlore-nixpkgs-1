@@ -1,30 +1,30 @@
 From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] sycl-info: remove davidtwco as maintainer
-Date: Mon, 24 Mar 2025 14:36:03 +0000
-Message-ID: <392726.patch.8dec7636d740@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] wootility: remove davidtwco as maintainer
+Date: Mon, 24 Mar 2025 14:36:04 +0000
+Message-ID: <392726.patch.739786829e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <392726@nixpkgs.nixlore.dev>
 References: <392726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392726/commits/8dec7636d7407008f797d1bfd5a9cf3d192d5a9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392726/commits/739786829e5f6d65440387bccd2f7899eb456c06
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/sycl-info/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/wo/wootility/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/sy/sycl-info/package.nix b/pkgs/by-name/sy/sycl-info/package.nix
-index 2de3aa080de3..d9256c7c9991 100644
---- a/pkgs/by-name/sy/sycl-info/package.nix
-+++ b/pkgs/by-name/sy/sycl-info/package.nix
-@@ -53,6 +53,6 @@ stdenv.mkDerivation {
-     mainProgram = "sycl-info";
-     platforms = platforms.linux;
-     license = licenses.asl20;
--    maintainers = with maintainers; [ davidtwco ];
-+    maintainers = [ ];
-   };
- }
+diff --git a/pkgs/by-name/wo/wootility/package.nix b/pkgs/by-name/wo/wootility/package.nix
+index 3ac31215ce8b..120627d4b6f8 100644
+--- a/pkgs/by-name/wo/wootility/package.nix
++++ b/pkgs/by-name/wo/wootility/package.nix
+@@ -48,7 +48,6 @@ appimageTools.wrapType2 {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [
+-      davidtwco
+       sodiboo
+       returntoreality
+     ];

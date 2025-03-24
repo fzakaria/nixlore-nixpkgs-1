@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.68.0 -> 1.69.0
-Date: Mon, 24 Mar 2025 06:10:45 +0000
-Message-ID: <391018.merged.1742796645@nixpkgs.nixlore.dev>
-In-Reply-To: <391018@nixpkgs.nixlore.dev>
-References: <391018@nixpkgs.nixlore.dev>
+Subject: Re: chromium: illegal instruction crash when trying to screen share on wayland+pipewire system
+Date: Mon, 24 Mar 2025 06:36:15 +0000
+Message-ID: <390975.c2747037305@nixpkgs.nixlore.dev>
+In-Reply-To: <390975@nixpkgs.nixlore.dev>
+References: <390975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391018
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390975#issuecomment-2747037305
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96d61c289c16c83b3d4701a42f0ed8257b6ff505.
+
+> hyprland and river, since my laptop and my PC have different WMs; and yes - same problem
+
+UPD:
+sway, swayfx, wayfire - same

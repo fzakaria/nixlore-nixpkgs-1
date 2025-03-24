@@ -1,31 +1,49 @@
 From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chmlib: Fix build on darwin
-Date: Mon, 24 Mar 2025 11:32:43 +0000
-Message-ID: <392687.patch.493bda5ef0f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] recoll: Workaround build problem by pining ninja to 1.11
+Date: Mon, 24 Mar 2025 11:32:44 +0000
+Message-ID: <392687.patch.28aef8f70f04@nixpkgs.nixlore.dev>
 In-Reply-To: <392687@nixpkgs.nixlore.dev>
 References: <392687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392687/commits/493bda5ef0f93cfa9596c3c88b9887788b056e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392687/commits/28aef8f70f047c4994cedd6d61dc1510b78d707f
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chmlib/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/search/recoll/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chmlib/package.nix b/pkgs/by-name/ch/chmlib/package.nix
-index 0fe9b47aea64..6af88b2a2c3a 100644
---- a/pkgs/by-name/ch/chmlib/package.nix
-+++ b/pkgs/by-name/ch/chmlib/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index bad287cc9153..3891cd3e52be 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -24,7 +24,7 @@
+   lyx,
+   makeWrapper,
+   meson,
+-  ninja,
++  ninja_1_11,
+   perl,
+   perlPackages,
+   pkg-config,
+@@ -122,7 +122,7 @@ mkDerivation rec {
+     [
+       makeWrapper
+       meson
+-      ninja
++      ninja_1_11
+       pkg-config
+       which
+     ]
+@@ -202,7 +202,7 @@ mkDerivation rec {
+     ln -s ../Applications/recoll.app/Contents/MacOS/recoll $out/bin/recoll
+   '';
  
-   nativeBuildInputs = [ autoreconfHook ];
+-  enableParallelBuilding = false; # XXX: -j44 tried linking befoire librecoll had been created
++  enableParallelBuilding = true;
  
--  env = lib.optionalAttrs stdenv.cc.isGNU {
-+  env = {
-     NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-   };
- 
+   meta = with lib; {
+     description = "Full-text search tool";

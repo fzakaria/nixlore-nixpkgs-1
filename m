@@ -1,49 +1,67 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bear: 3.1.5 -> 3.1.6
-Date: Mon, 24 Mar 2025 16:37:34 +0000
-Message-ID: <392770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bear: 3.1.5 -> 3.1.6
+Date: Mon, 24 Mar 2025 16:37:35 +0000
+Message-ID: <392770.patch.e6c5f1f5f4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <392770@nixpkgs.nixlore.dev>
+References: <392770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392770/commits/e6c5f1f5f4cf405ecfc95ada31e8fc9c929687b9
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/rizsotto/Bear/releases/tag/3.1.6
-
-Also updated the patch for 3.1.6.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/be/bear/0001-exclude-tests-from-all.patch | 10 ++++------
+ pkgs/by-name/be/bear/package.nix                       |  4 ++--
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392770
-base-commit: 787a995b1733bb693445f589613a9066c848b9e4
+diff --git a/pkgs/by-name/be/bear/0001-exclude-tests-from-all.patch b/pkgs/by-name/be/bear/0001-exclude-tests-from-all.patch
+index 041ab7246eed..4a72bb41bbed 100644
+--- a/pkgs/by-name/be/bear/0001-exclude-tests-from-all.patch
++++ b/pkgs/by-name/be/bear/0001-exclude-tests-from-all.patch
+@@ -1,11 +1,9 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index f1ecfe0..9056f9d 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -83,8 +83,9 @@ ExternalProject_Add(BearSource
+-             -DCMAKE_MODULE_LINKER_FLAGS:STRING=${CMAKE_MODULE_LINKER_FLAGS}
+-             -DROOT_INSTALL_PREFIX:PATH=${CMAKE_INSTALL_PREFIX}
++@@ -85,8 +85,9 @@
+              ${CMAKE_CACHE_ARGS_EXTRA}
++         BUILD_ALWAYS
++             1
+ -        TEST_BEFORE_INSTALL
+ +        TEST_EXCLUDE_FROM_MAIN
+              1
+@@ -13,7 +11,7 @@ index f1ecfe0..9056f9d 100644
+          TEST_COMMAND
+              ctest # or `ctest -T memcheck`
+          )
+-@@ -100,7 +101,8 @@ if (ENABLE_FUNC_TESTS)
++@@ -102,7 +103,8 @@
+                  -DCMAKE_INSTALL_LIBDIR:PATH=${CMAKE_INSTALL_LIBDIR}
+                  -DCMAKE_INSTALL_BINDIR:PATH=${CMAKE_INSTALL_BINDIR}
+                  -DSTAGED_INSTALL_PREFIX:PATH=${STAGED_INSTALL_PREFIX}
+diff --git a/pkgs/by-name/be/bear/package.nix b/pkgs/by-name/be/bear/package.nix
+index d12fa91e31fe..5ace2224e728 100644
+--- a/pkgs/by-name/be/bear/package.nix
++++ b/pkgs/by-name/be/bear/package.nix
+@@ -22,13 +22,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bear";
+-  version = "3.1.5";
++  version = "3.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "rizsotto";
+     repo = "bear";
+     rev = finalAttrs.version;
+-    hash = "sha256-pwdjytP+kmTwozRl1Gd0jUqRs3wfvcYPqiQvVwa6s9c=";
++    hash = "sha256-fWNMjqF5PCjGfFGReKIUiJ5lv8z6j7HeBn5hvbnV2V4=";
+   };
+ 
+   strictDeps = true;

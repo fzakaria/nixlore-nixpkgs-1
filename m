@@ -1,21 +1,24 @@
-From: "robert-spurrier" <robert-spurrier@users.noreply.github.com>
+From: "themg95" <themg95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: protonvpn-gui: timeout
-Date: Mon, 24 Mar 2025 00:26:34 +0000
-Message-ID: <307462.c2746583405@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 09:28:08 +0000
+Message-ID: <307462.c2747447868@nixpkgs.nixlore.dev>
 In-Reply-To: <307462@nixpkgs.nixlore.dev>
 References: <307462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2746583405
-X-GitHub-Login: robert-spurrier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2747447868
+X-GitHub-Login: themg95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I wasn't able to resolve that issue but switching to WireGuard with [#343204](https://github.com/NixOS/nixpkgs/pull/343204) did it and it works now.
+> > > I wasn't able to resolve that issue but switching to WireGuard with [#343204](https://github.com/NixOS/nixpkgs/pull/343204) did it and it works now.
+> > 
+> > 
+> > I'm also able to connect with wireguard _but_ I can't access anything, even though there seem to be no exceptions in the logs.
 > 
-> I'm also able to connect with wireguard _but_ I can't access anything, even though there seem to be no exceptions in the logs.
+> Just chiming in that I had this same issue (with a nixconfig I had copy pasted), and it turns out I needed to disable a couple things.
+> 
+> setting `networking.firewall.enable=false` and `networking.useDHCP = false` finally allowed traffic to go through.
 
-Just chiming in that I had this same issue (with a nixconfig I had copy pasted), and it turns out I needed to disable a couple things.
-
- setting `networking.firewall.enable=false` and `networking.useDHCP = false` finally allowed traffic to go through.
+that worked! thank you so much!

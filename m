@@ -1,152 +1,118 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] granian: move to python3Packages
-Date: Mon, 24 Mar 2025 22:10:17 +0000
-Message-ID: <392890.patch.d6a369fe3b07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python313Packages.granian: enable checks, add pbsds as maintainer
+Date: Mon, 24 Mar 2025 22:10:18 +0000
+Message-ID: <392890.patch.df481d6d9499@nixpkgs.nixlore.dev>
 In-Reply-To: <392890@nixpkgs.nixlore.dev>
 References: <392890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392890/commits/d6a369fe3b072189aa7103432b60e2959b54e9a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392890/commits/df481d6d949987041cf4382aa599bf46dec2dd08
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/granian/package.nix           | 50 +----------------
- .../python-modules/granian/default.nix        | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 57 insertions(+), 49 deletions(-)
- create mode 100644 pkgs/development/python-modules/granian/default.nix
+ .../python-modules/granian/default.nix        | 57 +++++++++++++++----
+ 1 file changed, 47 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/gr/granian/package.nix b/pkgs/by-name/gr/granian/package.nix
-index 4b6ba09179f1..b7ae540a4696 100644
---- a/pkgs/by-name/gr/granian/package.nix
-+++ b/pkgs/by-name/gr/granian/package.nix
-@@ -1,52 +1,4 @@
- {
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
-   python3Packages,
+diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
+index 6435bd19b6e2..5a2953607dde 100644
+--- a/pkgs/development/python-modules/granian/default.nix
++++ b/pkgs/development/python-modules/granian/default.nix
+@@ -2,10 +2,18 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  cacert,
+   buildPythonPackage,
+   uvloop,
+   click,
 -  libiconv,
--  nix-update-script,
++  setproctitle,
++  watchfiles,
++  versionCheckHook,
++  pytestCheckHook,
++  pytest-asyncio,
++  websockets,
++  httpx,
++  sniffio,
+   nix-update-script,
  }:
--
--python3Packages.buildPythonApplication rec {
--  pname = "granian";
--  version = "2.2.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "emmett-framework";
--    repo = "granian";
+ 
+@@ -17,13 +25,12 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "emmett-framework";
+     repo = "granian";
 -    rev = "v${version}";
--    hash = "sha256-YQ9+PcKXtSc+wdvhgDfSAfcv/y53oqcrPCEI9dDKFa0=";
--  };
--
--  cargoDeps = rustPlatform.fetchCargoVendor {
++    tag = "v${version}";
+     hash = "sha256-YQ9+PcKXtSc+wdvhgDfSAfcv/y53oqcrPCEI9dDKFa0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
 -    inherit src;
 -    name = "${pname}-${version}";
--    hash = "sha256-XJ61+u5aGQis6YkfASD+WJHEKDBL+2ImqCAuQmm3A/g=";
--  };
--
--  nativeBuildInputs = with rustPlatform; [
--    cargoSetupHook
--    maturinBuildHook
--  ];
--
++    inherit pname version src;
+     hash = "sha256-XJ61+u5aGQis6YkfASD+WJHEKDBL+2ImqCAuQmm3A/g=";
+   };
+ 
+@@ -32,15 +39,42 @@ buildPythonPackage rec {
+     maturinBuildHook
+   ];
+ 
 -  buildInputs = [
 -    libiconv
 -  ];
 -
--  dependencies = [
--    python3Packages.uvloop
--    python3Packages.click
--  ];
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "Rust HTTP server for Python ASGI/WSGI/RSGI applications";
--    homepage = "https://github.com/emmett-framework/granian";
--    license = lib.licenses.bsd3;
--    mainProgram = "granian";
+   dependencies = [
+-    uvloop
+     click
+   ];
+ 
++  optional-dependencies = {
++    pname = [ setproctitle ];
++    reload = [ watchfiles ];
++    # rloop = [ rloop ]; # not packaged
++    uvloop = [ uvloop ];
++  };
++
++  nativeCheckInputs = [
++    versionCheckHook
++    pytestCheckHook
++    pytest-asyncio
++    websockets
++    httpx
++    sniffio
++  ];
++
++  preCheck = ''
++    # collides with the one installed in $out
++    rm -rf granian/
++  '';
++
++  # needed for checks
++  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++  __darwinAllowLocalNetworking = true;
++
++  pytestFlagsArray = [ "tests/" ];
++
++  pythonImportCheck = [ "granian" ];
++
++  versionCheckProgramArg = "--version";
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+@@ -48,7 +82,10 @@ buildPythonPackage rec {
+     homepage = "https://github.com/emmett-framework/granian";
+     license = lib.licenses.bsd3;
+     mainProgram = "granian";
 -    maintainers = with lib.maintainers; [ lucastso10 ];
--    platforms = lib.platforms.unix;
--  };
--}
-+python3Packages.toPythonApplication python3Packages.granian
-diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-new file mode 100644
-index 000000000000..6435bd19b6e2
---- /dev/null
-+++ b/pkgs/development/python-modules/granian/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  buildPythonPackage,
-+  uvloop,
-+  click,
-+  libiconv,
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "granian";
-+  version = "2.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "emmett-framework";
-+    repo = "granian";
-+    rev = "v${version}";
-+    hash = "sha256-YQ9+PcKXtSc+wdvhgDfSAfcv/y53oqcrPCEI9dDKFa0=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-XJ61+u5aGQis6YkfASD+WJHEKDBL+2ImqCAuQmm3A/g=";
-+  };
-+
-+  nativeBuildInputs = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+  ];
-+
-+  buildInputs = [
-+    libiconv
-+  ];
-+
-+  dependencies = [
-+    uvloop
-+    click
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Rust HTTP server for Python ASGI/WSGI/RSGI applications";
-+    homepage = "https://github.com/emmett-framework/granian";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "granian";
-+    maintainers = with lib.maintainers; [ lucastso10 ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 84089eace07f..c7d1850c63ae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5860,6 +5860,8 @@ self: super: with self; {
- 
-   grandalf = callPackage ../development/python-modules/grandalf { };
- 
-+  granian = callPackage ../development/python-modules/granian { };
-+
-   graph-tool = callPackage ../development/python-modules/graph-tool { inherit (pkgs) cgal; };
- 
-   grapheme = callPackage ../development/python-modules/grapheme { };
++    maintainers = with lib.maintainers; [
++      lucastso10
++      pbsds
++    ];
+     platforms = lib.platforms.unix;
+   };
+ }

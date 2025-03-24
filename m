@@ -1,72 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: applgrid/apfelgrid: package seems umaintained
-Date: Mon, 24 Mar 2025 17:50:49 +0000
-Message-ID: <392798@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ffmpeg-full
+Date: Mon, 24 Mar 2025 17:51:17 +0000
+Message-ID: <392771.c2748964488@nixpkgs.nixlore.dev>
+In-Reply-To: <392771@nixpkgs.nixlore.dev>
+References: <392771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392798
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392771#issuecomment-2748964488
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-
-### Describe the bug
-
-applgrid in nixpkgs currently stuck on a version from 2015 and [apfelgrid](https://github.com/nhartland/APFELgrid) is stuck on a version from 2016.
-Both depend on a rather big dependencies called root, which we have to also build in version 5 just for these packages.
-Are those packages still maintained and used by you? @veprbl 
-
-### Steps to reproduce
-
-no relevant
-
-### Expected behaviour
-
--
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
+The build error message specifies that the version of `lcevc_dec` not greater-than-or-equal to `2.0.0`.
 
 ```
+ffmpeg-full> ERROR: lcevc_dec >= 2.0.0 not found using pkg-config
+ffmpeg-full>
+ffmpeg-full> If you think configure made a mistake, make sure you are using the latest
+ffmpeg-full> version from Git.  If the latest version fails, report the problem to the
+ffmpeg-full> ffmpeg-user@ffmpeg.org mailing list or IRC #ffmpeg on irc.libera.chat.
+ffmpeg-full> Include the log file "ffbuild/config.log" produced by configure as this will help
+ffmpeg-full> solve the problem.
+```
 
-### Additional context
-
-_No response_
-
-### System metadata
-
-no relevant
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/392798
+At the time of writing this, nixpkgs `master` is at `995d7da02d6d3c46773ee549c919e6d53169000e`. But package `lcevcdec` is at [version `3.3.5`](https://github.com/NixOS/nixpkgs/blob/995d7da02d6d3c46773ee549c919e6d53169000e/pkgs/by-name/lc/lcevcdec/package.nix#L21).

@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking issue] remove all `src = ./.` entries that unintentionally include their own `.nix` files
-Date: Mon, 10 Mar 2025 13:59:45 +0000
-Message-ID: <301014.closed.1741615185@nixpkgs.nixlore.dev>
-In-Reply-To: <301014@nixpkgs.nixlore.dev>
-References: <301014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocmlir-rock: 6.0.2 -> 6.3.2
+Date: Mon, 24 Mar 2025 20:19:35 +0000
+Message-ID: <300799.c2749299329@nixpkgs.nixlore.dev>
+In-Reply-To: <300799@nixpkgs.nixlore.dev>
+References: <300799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301014
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300799#issuecomment-2749299329
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+superseded by https://github.com/NixOS/nixpkgs/pull/367695

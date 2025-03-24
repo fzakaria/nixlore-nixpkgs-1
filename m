@@ -1,42 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenlayer: 0.11.2 -> 0.13.1
-Date: Mon, 24 Mar 2025 23:51:28 +0000
-Message-ID: <392914.patch.48ad36a650a4@nixpkgs.nixlore.dev>
-In-Reply-To: <392914@nixpkgs.nixlore.dev>
-References: <392914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.click-option-group: 0.5.6 -> 0.5.7
+Date: Mon, 24 Mar 2025 23:52:50 +0000
+Message-ID: <392911.c2749662072@nixpkgs.nixlore.dev>
+In-Reply-To: <392911@nixpkgs.nixlore.dev>
+References: <392911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392914/commits/48ad36a650a4d39fc7ac2e14e16b86eb0fa551b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392911#issuecomment-2749662072
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eigenlayer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ei/eigenlayer/package.nix b/pkgs/by-name/ei/eigenlayer/package.nix
-index 31582364cbeb..5edd5610fc28 100644
---- a/pkgs/by-name/ei/eigenlayer/package.nix
-+++ b/pkgs/by-name/ei/eigenlayer/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "eigenlayer";
--  version = "0.11.2";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "Layr-Labs";
-     repo = "eigenlayer-cli";
-     rev = "v${version}";
--    hash = "sha256-5JOI1JBHiM9gPuBQv/7lWtfpAEdPLueVaSDnN8G4llA=";
-+    hash = "sha256-sRVeHL5Qjse0HFnbURk+mN3V2awbcu7Gir6Buxotx5E=";
-   };
- 
--  vendorHash = "sha256-VUYYgGsFcrSlt2YXmPk5mBJlWWKl48upF7i/xYZApiM=";
-+  vendorHash = "sha256-gFWUxC2pTMx3QVbIkqpCrsA2ZTQpal89pEJv11uCMJ8=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392911`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :x: 4 packages failed to build:
+
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+
+  :white_check_mark: 35 packages built:
+
+- checkov
+- checkov.dist
+- makejinja
+- makejinja.dist
+- mpvScripts.autosub
+- python312Packages.click-option-group
+- python312Packages.click-option-group.dist
+- python312Packages.cloudsplaining
+- python312Packages.cloudsplaining.dist
+- semgrep (python312Packages.semgrep)
+- semgrep.dist (python312Packages.semgrep.dist)
+- python312Packages.subliminal
+- python312Packages.subliminal.dist
+- python312Packages.typed-settings
+- python312Packages.typed-settings.dist
+- whispers (python312Packages.whispers)
+- whispers.dist (python312Packages.whispers.dist)
+- python313Packages.click-option-group
+- python313Packages.click-option-group.dist
+- python313Packages.cloudsplaining
+- python313Packages.cloudsplaining.dist
+- python313Packages.semgrep
+- python313Packages.semgrep.dist
+- python313Packages.subliminal
+- python313Packages.subliminal.dist
+- python313Packages.typed-settings
+- python313Packages.typed-settings.dist
+- python313Packages.whispers
+- python313Packages.whispers.dist
+- route-detect
+- route-detect.dist
+- swaggerhole
+- swaggerhole.dist
+- synadm
+- synadm.dist

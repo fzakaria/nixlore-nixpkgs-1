@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rspamd: 3.11.0 -> 3.11.1
-Date: Mon, 24 Mar 2025 06:38:11 +0000
-Message-ID: <391135.r2709251169@nixpkgs.nixlore.dev>
-In-Reply-To: <391135@nixpkgs.nixlore.dev>
-References: <391135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: default to Valkey
+Date: Mon, 24 Mar 2025 07:11:00 +0000
+Message-ID: <391514.c2747096379@nixpkgs.nixlore.dev>
+In-Reply-To: <391514@nixpkgs.nixlore.dev>
+References: <391514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391135#pullrequestreview-2709251169
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391514#issuecomment-2747096379
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, lgtm.
+https://github.com/NixOS/nixpkgs/pull/315557 seems like a better starting point.

@@ -1,15 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2025.3.2025031001 -> 2024.15.2024091301
-Date: Mon, 24 Mar 2025 18:45:53 +0000
-Message-ID: <392786.merged.1742841953@nixpkgs.nixlore.dev>
-In-Reply-To: <392786@nixpkgs.nixlore.dev>
-References: <392786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] sdl3: 3.2.6 -> 3.2.8
+Date: Mon, 24 Mar 2025 18:47:02 +0000
+Message-ID: <392630.c2749097943@nixpkgs.nixlore.dev>
+In-Reply-To: <392630@nixpkgs.nixlore.dev>
+References: <392630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392786
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392630#issuecomment-2749097943
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b763e93a9510c2d511e0f1c2550907a3fa985607.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392630`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- sdl3
+- sdl3.dev
+- sdl3.lib

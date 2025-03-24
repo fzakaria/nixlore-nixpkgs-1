@@ -1,24 +1,56 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "henrispriet" <henrispriet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler: 0.14.7 -> 0.14.13
-Date: Mon, 24 Mar 2025 11:06:46 +0000
-Message-ID: <392628.c2747747300@nixpkgs.nixlore.dev>
-In-Reply-To: <392628@nixpkgs.nixlore.dev>
-References: <392628@nixpkgs.nixlore.dev>
+Subject: Package request: dataclass-csv
+Date: Mon, 24 Mar 2025 11:15:12 +0000
+Message-ID: <392682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392628#issuecomment-2747747300
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392682
+X-GitHub-Login: henrispriet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Codeowners CI failure seems to be spurious:
-```
-   (InternalException Network.Socket.recvBuf: resource vanished (Connection reset by peer)))
-  
-  /home/runner/work/_actions/cachix/cachix-action/0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad/node_modules/.pnpm/@actions+exec@1.1.1/node_modules/@actions/exec/lib/toolrunner.js:592
-                  error = new Error(`The process '${this.toolPath}' failed with exit code ${this.processExitCode}`);
-  ^
-  Error: The process '/home/runner/.nix-profile/bin/cachix' failed with exit code 1
-```
-(https://github.com/NixOS/nixpkgs/actions/runs/14027900389/job/39269723312?pr=392628)
+### Describe the package
+
+Dataclass CSV makes working with CSV files easier and much better than working with Dicts. It uses Python's Dataclasses to store data of every row on the CSV file and also uses type annotations which enables proper type checking and validation.
+
+### Upstream homepage
+
+https://github.com/dfurtado/dataclass-csv
+
+### Source URL
+
+https://github.com/dfurtado/dataclass-csv
+
+### License
+
+BSD, not sure which one
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/392682

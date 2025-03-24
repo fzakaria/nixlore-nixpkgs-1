@@ -1,21 +1,19 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: package failing with GCC 14
-Date: Mon, 24 Mar 2025 09:45:11 +0000
-Message-ID: <388196.c2747497320@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 09:58:01 +0000
+Message-ID: <388196.c2747532871@nixpkgs.nixlore.dev>
 In-Reply-To: <388196@nixpkgs.nixlore.dev>
 References: <388196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196#issuecomment-2747497320
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196#issuecomment-2747532871
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey. I've tried to contribute with the effort, and while I managed to fix some packages by simply updating it, or by submitting a patch upstream, with some it may not be possible/hard to do. 
+Thanks for your effort @drawbu.
 
-I do think that for some **outdated** packages we should pin the compiler version, or at least explicitly remove some warnings.
+For packages that might be too complex to patch, it might indeed be better to explicitly remove the warnings causing the compilation to fail.
 
-This is just two example, but I'm sure by looking more deeply, a lot of the list fall under this:
-- `dlx` (hard to fix, no repository)
-- `alan_2` : definitely won't be updated, as it is an old version (we have `alan_2` for v2.x.x, and `alan` for v3.x.x)
+I believe we shouldn't pin GCC version unless it is absolutely necessary, since it will only make maintaining the package harder later on. It is also a good time to consider removing packages no longer maintained. Remaining entries have been failing for a bit of time, some without any notice

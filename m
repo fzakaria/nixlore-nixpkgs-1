@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixVersions.latest: 2.25 -> 2.26
-Date: Mon, 24 Mar 2025 17:02:25 +0000
-Message-ID: <388965.c2748821563@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 17:14:50 +0000
+Message-ID: <388965.c2748856095@nixpkgs.nixlore.dev>
 In-Reply-To: <388965@nixpkgs.nixlore.dev>
 References: <388965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965#issuecomment-2748821563
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388965#issuecomment-2748856095
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsStatic.nixVersions.latest` (or any other cross) throws at eval time with `error: attribute should be found` now because of some bug in the 2.26 derivation’s splicing code.
+Cross-compilation tracked in https://github.com/NixOS/nixpkgs/issues/392783

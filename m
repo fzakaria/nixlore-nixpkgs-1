@@ -1,74 +1,58 @@
-From: "eilvelia" <hi@eilvelia.cat>
+From: "Corbin Wunderlich" <corbin.wunderlich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] benzene: init at 0-unstable-2022-12-18
-Date: Mon, 24 Mar 2025 14:25:41 +0000
-Message-ID: <392722.patch.7fc6da2600da@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] [24.11] xpra 6.1.3 -> xpra 6.2.5
+Date: Mon, 24 Mar 2025 14:25:42 +0000
+Message-ID: <392722.patch.b914fa7a9a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <392722@nixpkgs.nixlore.dev>
 References: <392722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/7fc6da2600da4464ca35c7a2c293b69cfaf8829d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/b914fa7a9a2a2b00a2c5c43b7b6a5f49bbb1fdd0
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a60eddf7211d15aff5ace9a87686ad6ad6eafccd)
+Backported from 6325e32
 ---
- pkgs/by-name/be/benzene/package.nix | 48 +++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/be/benzene/package.nix
+ pkgs/tools/X11/xpra/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/be/benzene/package.nix b/pkgs/by-name/be/benzene/package.nix
-new file mode 100644
-index 000000000000..db669662e2d0
---- /dev/null
-+++ b/pkgs/by-name/be/benzene/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  boost,
-+  cmake,
-+  db,
-+}:
-+stdenv.mkDerivation {
-+  pname = "benzene";
-+  version = "0-unstable-2022-12-18";
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index d5820048b0f0..4e483188f8fa 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -24,6 +24,7 @@
+   lz4,
+   nv-codec-headers-10,
+   nvidia_x11 ? null,
++  cudaPackages,
+   pam,
+   pandoc,
+   pango,
+@@ -40,7 +41,7 @@
+   xorgserver,
+   xxHash,
+   clang,
+-}:
++}@args:
+ 
+ let
+   inherit (python3.pkgs) cython buildPythonApplication;
+@@ -76,13 +77,15 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "xpra";
+-  version = "6.1.3";
++  version = "6.2.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "cgao3";
-+    repo = "benzene-vanilla-cmake";
-+    rev = "95614769bafc9850a3cc54974660bb1795db6086";
-+    hash = "sha256-3DX/OVjKXyeOmO6P6iz1FTkNQ0n7vUFkKQ5Ac+7t3l4=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
-+    boost
-+    db
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail '-DABS_TOP_SRCDIR="''${top_srcdir}"' '-DABS_TOP_SRCDIR="$ENV{out}"' \
-+      --replace-fail '-DDATADIR="''${pkgdatadir}"' '-DDATADIR="$ENV{out}/share"'
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp src/mohex/mohex $out/bin/mohex
-+    cp src/wolve/wolve $out/bin/wolve
-+    cp -r ../share $out/share/
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Software for playing and solving the game of Hex";
-+    homepage = "https://github.com/cgao3/benzene-vanilla-cmake";
-+    license = lib.licenses.lgpl3;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ eilvelia ];
-+  };
-+}
++  stdenv = if withNvenc then cudaPackages.backendStdenv else args.stdenv;
+ 
+   src = fetchFromGitHub {
+     owner = "Xpra-org";
+     repo = "xpra";
+     rev = "v${version}";
+-    hash = "sha256-b21kSHaveRzJhFvdNaFdoQpC9B3Hu0X79EOIjkbvxWk=";
++    hash = "sha256-XY8NZhWCRLjpgq0dOClzftvMR7g/X64b+OYyjOGC/lM=";
+   };
+ 
+   patches = [

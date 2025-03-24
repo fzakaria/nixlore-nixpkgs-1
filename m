@@ -1,29 +1,23 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicity: disable test_black due to Black version conflict
-Date: Mon, 24 Mar 2025 12:42:13 +0000
-Message-ID: <392516.c2748000371@nixpkgs.nixlore.dev>
-In-Reply-To: <392516@nixpkgs.nixlore.dev>
-References: <392516@nixpkgs.nixlore.dev>
+Subject: Re: golangci-lint: Version is not compatible with go version 1.24.1
+Date: Mon, 24 Mar 2025 12:55:44 +0000
+Message-ID: <392149.c2748043100@nixpkgs.nixlore.dev>
+In-Reply-To: <392149@nixpkgs.nixlore.dev>
+References: <392149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392516#issuecomment-2748000371
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392149#issuecomment-2748043100
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Currently as per the version that nixos is using I see that it is in 1.62.x whereas the latest version is 1.64.x. Requesting the team to update it as soon as possible so that it can be used.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Newer versions contain updated and changed linters which would be a breaking change, hence they are not backported.
 
-Command: `nixpkgs-review pr 392516`
+> all the commands in golangci-lint should work
 
----
-### `x86_64-linux`
+Well, yes but no. Upstream has lengthy issues about this and this is mainly an upstream problem. Golangci-lint can only work on go versions equal or lower to the version it was build with. Upstream highly discourages just updating to any newer go version without also updating golangci-lint where we are back to the above problem with breaking changes.
 
-  :white_check_mark: 4 packages built:
-
-- deja-dup
-- duplicity
-- duplicity.dist
-- duply
+I would recommend that if you require the latest and newest golangci-lint version to get it from nixos-unstable where it is already build with go 1.24 as of https://github.com/NixOS/nixpkgs/commit/6d108f2e07514adb5c7326ec31b57f323beb0109

@@ -1,49 +1,62 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "hustlerone" <nine-ball@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio: allow the use of a token file
-Date: Mon, 24 Mar 2025 16:32:38 +0000
-Message-ID: <392769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/factorio: allow for external token file as a substitute for token string
+Date: Mon, 24 Mar 2025 16:32:39 +0000
+Message-ID: <392769.patch.3deb95c34560@nixpkgs.nixlore.dev>
+In-Reply-To: <392769@nixpkgs.nixlore.dev>
+References: <392769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769/commits/3deb95c34560ce0bcdf11e4fb003a8f1fdcf5a5e
 X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added an input called `tokenFile`. This is tailored to flakes users who are too lazy to prefetch but also don't want their token on the store *most of the time*. GC is required to remove the token off the store.
-
-Also updated versions.json.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/factorio/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392769
-base-commit: 567f1e2d2a89ede51145ef7c2af25bda3bd0147c
+diff --git a/pkgs/by-name/fa/factorio/package.nix b/pkgs/by-name/fa/factorio/package.nix
+index 917c7a2bfb3a..69a7a8801db2 100644
+--- a/pkgs/by-name/fa/factorio/package.nix
++++ b/pkgs/by-name/fa/factorio/package.nix
+@@ -24,6 +24,7 @@
+   versionsJson ? ./versions.json,
+   username ? "",
+   token ? "", # get/reset token at https://factorio.com/profile
++  tokenFile ? null, # Only use this over the one above it if you use flakes, don't want your token in the store (most of the time) AND the file isn't part of your configuration. Afterwards, GC to remove your token off the store.
+   experimental ? false, # true means to always use the latest branch
+   ...
+ }@args:
+@@ -34,6 +35,8 @@ assert
+   || releaseType == "demo"
+   || releaseType == "expansion";
+ 
++assert lib.typeOf tokenFile == "path" || tokenFile == null;
++
+ let
+ 
+   inherit (lib) importJSON;
+@@ -65,6 +68,8 @@ let
+         };
+       }
+ 
++      *The correct username associated to the token is also required*
++
+       Alternatively, instead of providing the username+token, you may manually
+       download the release through https://factorio.com/download , then add it to
+       the store using e.g.:
+@@ -142,7 +147,12 @@ let
+             (_: {
+               # This preHook hides the credentials from /proc
+               preHook =
+-                if username != "" && token != "" then
++                if username != "" && tokenFile != null then
++                  ''
++                    echo -n "${username}"   >username
++                    echo -n "${(lib.removeSuffix "\n" (lib.readFile tokenFile))}"  >token
++                  ''
++                else if username != "" && token != "" then
+                   ''
+                     echo -n "${username}" >username
+                     echo -n "${token}"    >token

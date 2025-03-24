@@ -1,15 +1,27 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coqPackages.vscoq-language-server: exists in 24.11 but not in unstable?
-Date: Mon, 24 Mar 2025 21:53:08 +0000
-Message-ID: <391410.c2749486292@nixpkgs.nixlore.dev>
-In-Reply-To: <391410@nixpkgs.nixlore.dev>
-References: <391410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heynote: init at 2.1.3
+Date: Mon, 24 Mar 2025 22:15:09 +0000
+Message-ID: <391457.rc2010996211@nixpkgs.nixlore.dev>
+In-Reply-To: <391457.rc2009085891@nixpkgs.nixlore.dev>
+References: <391457@nixpkgs.nixlore.dev> <391457.rc2009085891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391410#issuecomment-2749486292
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391457#discussion_r2010996211
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! A renaming of software is in progress from coq to rocq. It's possible that some packages literally got lost in translation. We will investigate (cc @proux01 @Zimmi48 )
+> diff --git a/pkgs/by-name/he/heynote/package.nix b/pkgs/by-name/he/heynote/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  extraInstallCommands = ''
+> +    mkdir -p $out/share/pixmaps $out/share/licenses/heynote
+> +    cp ${appimageContents}/heynote.png $out/share/pixmaps/
+> +    cp ${appimageContents}/heynote.desktop $out
+> +    cp ${appimageContents}/LICENSE.heynote.txt $out/share/licenses/heynote/LICENSE
+> +    mv $out/bin/${pname} $out/bin/heynote-temp
+> +    mv $out/bin/heynote-temp $out/bin/heynote
+
+Not related to this change, but to the line above.

@@ -1,118 +1,73 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python313Packages.granian: enable checks, add pbsds as maintainer
-Date: Mon, 24 Mar 2025 22:10:18 +0000
-Message-ID: <392890.patch.df481d6d9499@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python313Packages.reflex: 0.7.4a0 -> 0.7.4
+Date: Mon, 24 Mar 2025 22:10:19 +0000
+Message-ID: <392890.patch.7e8dc8809112@nixpkgs.nixlore.dev>
 In-Reply-To: <392890@nixpkgs.nixlore.dev>
 References: <392890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392890/commits/df481d6d949987041cf4382aa599bf46dec2dd08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392890/commits/7e8dc8809112b505ad1983dae863703e481964d5
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/reflex-dev/reflex/releases/tag/v0.7.4
 ---
- .../python-modules/granian/default.nix        | 57 +++++++++++++++----
- 1 file changed, 47 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/reflex/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-index 6435bd19b6e2..5a2953607dde 100644
---- a/pkgs/development/python-modules/granian/default.nix
-+++ b/pkgs/development/python-modules/granian/default.nix
-@@ -2,10 +2,18 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  cacert,
-   buildPythonPackage,
-   uvloop,
-   click,
--  libiconv,
-+  setproctitle,
-+  watchfiles,
-+  versionCheckHook,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  websockets,
-+  httpx,
-+  sniffio,
-   nix-update-script,
- }:
+diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
+index be714a1d1df0..9b5a31324fdd 100644
+--- a/pkgs/development/python-modules/reflex/default.nix
++++ b/pkgs/development/python-modules/reflex/default.nix
+@@ -9,6 +9,7 @@
+   dill,
+   distro,
+   fastapi,
++  granian,
+   gunicorn,
+   hatchling,
+   httpx,
+@@ -25,6 +26,7 @@
+   pydantic,
+   pytest-asyncio,
+   pytest-mock,
++  python-dotenv,
+   pytestCheckHook,
+   python-engineio,
+   python-multipart,
+@@ -48,14 +50,14 @@
  
-@@ -17,13 +25,12 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "reflex";
+-  version = "0.7.4a0";
++  version = "0.7.4";
+   pyproject = true;
+ 
    src = fetchFromGitHub {
-     owner = "emmett-framework";
-     repo = "granian";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-YQ9+PcKXtSc+wdvhgDfSAfcv/y53oqcrPCEI9dDKFa0=";
+     owner = "reflex-dev";
+     repo = "reflex";
+     tag = "v${version}";
+-    hash = "sha256-KFNcdPoZc+Zps8OV3aLIkk9rlbfy6rx0I9JrYFt2b5E=";
++    hash = "sha256-Ra7XFa86sZ18xXjfJ4COiIl7MDqz87MPLRws+kGEfKk=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit src;
--    name = "${pname}-${version}";
-+    inherit pname version src;
-     hash = "sha256-XJ61+u5aGQis6YkfASD+WJHEKDBL+2ImqCAuQmm3A/g=";
-   };
- 
-@@ -32,15 +39,42 @@ buildPythonPackage rec {
-     maturinBuildHook
-   ];
- 
--  buildInputs = [
--    libiconv
--  ];
--
-   dependencies = [
--    uvloop
-     click
-   ];
- 
-+  optional-dependencies = {
-+    pname = [ setproctitle ];
-+    reload = [ watchfiles ];
-+    # rloop = [ rloop ]; # not packaged
-+    uvloop = [ uvloop ];
-+  };
-+
-+  nativeCheckInputs = [
-+    versionCheckHook
-+    pytestCheckHook
-+    pytest-asyncio
-+    websockets
-+    httpx
-+    sniffio
-+  ];
-+
-+  preCheck = ''
-+    # collides with the one installed in $out
-+    rm -rf granian/
-+  '';
-+
-+  # needed for checks
-+  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  pytestFlagsArray = [ "tests/" ];
-+
-+  pythonImportCheck = [ "granian" ];
-+
-+  versionCheckProgramArg = "--version";
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-@@ -48,7 +82,10 @@ buildPythonPackage rec {
-     homepage = "https://github.com/emmett-framework/granian";
-     license = lib.licenses.bsd3;
-     mainProgram = "granian";
--    maintainers = with lib.maintainers; [ lucastso10 ];
-+    maintainers = with lib.maintainers; [
-+      lucastso10
-+      pbsds
-+    ];
-     platforms = lib.platforms.unix;
-   };
- }
+   pythonRelaxDeps = [
+@@ -77,6 +79,8 @@ buildPythonPackage rec {
+     dill
+     distro
+     fastapi
++    granian
++    granian.optional-dependencies.reload
+     gunicorn
+     httpx
+     jinja2
+@@ -106,6 +110,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pytest-asyncio
+     pytest-mock
++    python-dotenv
+     playwright
+     attrs
+     numpy

@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorem: 1.4 -> 1.5
-Date: Mon, 24 Mar 2025 07:59:57 +0000
-Message-ID: <392612.r2709471300@nixpkgs.nixlore.dev>
-In-Reply-To: <392612@nixpkgs.nixlore.dev>
-References: <392612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.4.4 -> 4.8.5.0
+Date: Mon, 24 Mar 2025 08:00:31 +0000
+Message-ID: <392588.r2709472408@nixpkgs.nixlore.dev>
+In-Reply-To: <392588@nixpkgs.nixlore.dev>
+References: <392588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392612#pullrequestreview-2709471300
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392588#pullrequestreview-2709472408
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>

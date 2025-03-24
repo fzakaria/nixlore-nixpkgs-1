@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] zfs_{2_3,unstable}: 2.3.0 -> 2.3.1
-Date: Mon, 24 Mar 2025 18:49:20 +0000
-Message-ID: <389010.merged.1742842160@nixpkgs.nixlore.dev>
-In-Reply-To: <389010@nixpkgs.nixlore.dev>
-References: <389010@nixpkgs.nixlore.dev>
+Subject: Re: emacs, (emacs30-nox): emacsPackages no longer visible(?) to emacs
+Date: Mon, 24 Mar 2025 19:43:23 +0000
+Message-ID: <388829.c2749221237@nixpkgs.nixlore.dev>
+In-Reply-To: <388829@nixpkgs.nixlore.dev>
+References: <388829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389010
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2749221237
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ae67b0731752dda71c65468d7ea37fe0000b53b7.
+For me it's `flx-ido` not finding `flx`.

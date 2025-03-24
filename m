@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemstash: Update gems to latest version.
-Date: Mon, 24 Mar 2025 01:10:58 +0000
-Message-ID: <391572.merged.1742778658@nixpkgs.nixlore.dev>
-In-Reply-To: <391572@nixpkgs.nixlore.dev>
-References: <391572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcatcher: 0.9.0 -> 0.10.0
+Date: Mon, 24 Mar 2025 01:11:19 +0000
+Message-ID: <391614.merged.1742778679@nixpkgs.nixlore.dev>
+In-Reply-To: <391614@nixpkgs.nixlore.dev>
+References: <391614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391614
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a4a79618bbcf05eb529369e28afcbb90903103a.
+Merged into master as 19fe0ddf5c442cdb3f3dd179d74cf2327646077c.

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-24.11] pixelfed: 0.12.4 -> 0.12.5
-Date: Mon, 24 Mar 2025 17:07:41 +0000
-Message-ID: <392778.merged.1742836061@nixpkgs.nixlore.dev>
-In-Reply-To: <392778@nixpkgs.nixlore.dev>
-References: <392778@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_{opensycl,opensycleWIthRocm}:_use_lib.warnOnIns?= =?utf-8?q?tantiate_instead_of_li=E2=80=A6?=
+Date: Mon, 24 Mar 2025 17:08:34 +0000
+Message-ID: <392739.merged.1742836114@nixpkgs.nixlore.dev>
+In-Reply-To: <392739@nixpkgs.nixlore.dev>
+References: <392739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392778
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392739
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 047a0c236abc3ede0d1500e80c02e16aa9ac81a4.
+Merged into master as 48f057c705397c044ef0c623f4195295ffb46d66.

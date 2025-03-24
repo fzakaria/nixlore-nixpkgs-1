@@ -1,27 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
-Date: Mon, 24 Mar 2025 15:41:12 +0000
-Message-ID: <392710.rc2010436552@nixpkgs.nixlore.dev>
-In-Reply-To: <392710@nixpkgs.nixlore.dev>
-References: <392710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-session: install the cosmic dconf profile file
+Date: Mon, 24 Mar 2025 15:41:25 +0000
+Message-ID: <392654.c2748570790@nixpkgs.nixlore.dev>
+In-Reply-To: <392654@nixpkgs.nixlore.dev>
+References: <392654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2010436552
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392654#issuecomment-2748570790
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql/vectorchord.nix b/nixos/tests/postgresql/vectorchord.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    INSERT INTO items (embedding) SELECT ARRAY[random(), random(), random()]::real[] FROM generate_series(1, 1000);
-> +
-> +    CREATE INDEX ON items USING vchordrq (embedding vector_l2_ops) WITH (options = $$
-> +    residual_quantization = true
-> +    [build.internal]
-> +    lists = [4096]
-> +    spherical_centroids = false
-> +    $$);
-
-Can we do this kind of stuff as a passthru test via `postgresqlTestExtension`? I don't think we need a full nixos VM test for it.
+Could you also do lilyinstarlight/nixos-cosmic#727 and add me as maintainer in this PR?

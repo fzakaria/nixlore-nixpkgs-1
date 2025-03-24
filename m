@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.tideways: 5.19.0 -> 5.20.0
-Date: Mon, 24 Mar 2025 02:39:44 +0000
-Message-ID: <392542.merged.1742783984@nixpkgs.nixlore.dev>
-In-Reply-To: <392542@nixpkgs.nixlore.dev>
-References: <392542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vim*: organize
+Date: Mon, 24 Mar 2025 02:42:23 +0000
+Message-ID: <392471.rc2009381789@nixpkgs.nixlore.dev>
+In-Reply-To: <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev> <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392542
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009381789
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5f1eb59a087295149eb6b28a09d4720d14c67e1.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -283,19 +283,6 @@ in
+>      ];
+>    };
+>  
+> -  # The GitHub repository returns 404, which breaks the update script
+
+Unless it's no longer accurate, this comment should be kept in the new file

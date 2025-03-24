@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plotext: 5.2.8 -> 5.3.2
-Date: Mon, 24 Mar 2025 03:31:27 +0000
-Message-ID: <391896.merged.1742787087@nixpkgs.nixlore.dev>
-In-Reply-To: <391896@nixpkgs.nixlore.dev>
-References: <391896@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_coqPackages.interval:_4.11.0_=E2=86=92_4.11.1;_?= =?utf-8?q?coqPackages.gappalib:_1.6.0_=E2=86=92_1.7.0?=
+Date: Mon, 24 Mar 2025 03:37:45 +0000
+Message-ID: <391945.c2746798738@nixpkgs.nixlore.dev>
+In-Reply-To: <391945@nixpkgs.nixlore.dev>
+References: <391945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391896
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391945#issuecomment-2746798738
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57e66f9fba5ae4ce697e6b0a864951bc600d504.
+@ofborg build coqPackages_8_20.interval coqPackages_8_20.gappalib

@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: 0.8.2 -> 0.8.3
-Date: Mon, 24 Mar 2025 16:42:16 +0000
-Message-ID: <392764.c2748762590@nixpkgs.nixlore.dev>
-In-Reply-To: <392764@nixpkgs.nixlore.dev>
-References: <392764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] below: replace vendored Cargo.lock patch with an upstream commit
+Date: Mon, 24 Mar 2025 16:42:19 +0000
+Message-ID: <392767.c2748762757@nixpkgs.nixlore.dev>
+In-Reply-To: <392767@nixpkgs.nixlore.dev>
+References: <392767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392764#issuecomment-2748762590
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392767#issuecomment-2748762757
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392764`
+Command: `nixpkgs-review pr 392767`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package blacklisted:
+  :white_check_mark: 1 package built:
 
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
-- nixpkgs-manual
+- below

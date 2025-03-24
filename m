@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.netbox-dns: 1.2.5 -> 1.2.6
-Date: Mon, 24 Mar 2025 22:21:24 +0000
-Message-ID: <392315.merged.1742854884@nixpkgs.nixlore.dev>
-In-Reply-To: <392315@nixpkgs.nixlore.dev>
-References: <392315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.segno: 1.6.1 -> 1.6.6
+Date: Mon, 24 Mar 2025 22:25:30 +0000
+Message-ID: <392068.merged.1742855130@nixpkgs.nixlore.dev>
+In-Reply-To: <392068@nixpkgs.nixlore.dev>
+References: <392068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392068
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf29060739eebe8f35ec6807820f25a2a04c5a06.
+Merged into master as 453d2bfb7006f92a460da49b647bdcdd92b0f910.

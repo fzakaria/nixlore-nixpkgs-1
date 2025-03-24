@@ -1,37 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] phpPackages.psysh: fix `versionCheckHook` syntax
-Date: Mon, 24 Mar 2025 21:37:46 +0000
-Message-ID: <392877.patch.2c95cb23559b@nixpkgs.nixlore.dev>
-In-Reply-To: <392877@nixpkgs.nixlore.dev>
-References: <392877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.64.8 -> 2.0.0
+Date: Mon, 24 Mar 2025 21:37:59 +0000
+Message-ID: <392713.c2749459165@nixpkgs.nixlore.dev>
+In-Reply-To: <392713@nixpkgs.nixlore.dev>
+References: <392713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392877/commits/2c95cb23559ba8a86fe8de532069af924bcfc719
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392713#issuecomment-2749459165
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8a5b6393a6cb0673fe4a4cfeb163a5128f7ea6d)
----
- pkgs/development/php-packages/psysh/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
-index b3c27be1d7ce..7101e01c5c09 100644
---- a/pkgs/development/php-packages/psysh/default.nix
-+++ b/pkgs/development/php-packages/psysh/default.nix
-@@ -48,11 +48,9 @@ php.buildComposerProject2 (finalAttrs: {
-     vendorHash = "sha256-8l5bQ+VnLOtPUspMN1f+iXo7LldPTuYqyrAeW2aVoH8=";
-   };
- 
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
--  versionCheckProgramArg = [ "--version" ];
-   doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
- 
-   meta = {
-     changelog = "https://github.com/bobthecow/psysh/releases/tag/v${finalAttrs.version}";
+this breaks `golangci-lint-langserver`, filed issue upstream https://github.com/nametake/golangci-lint-langserver/issues/51

@@ -1,12 +1,12 @@
 From: "Lite5h4dow" <Lite5h4dow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Ytermusic: return cargo.lock to git version
-Date: Mon, 24 Mar 2025 16:15:00 +0000
-Message-ID: <390235.rc2010502524@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 16:18:37 +0000
+Message-ID: <390235.rc2010508638@nixpkgs.nixlore.dev>
 In-Reply-To: <390235.rc2010500681@nixpkgs.nixlore.dev>
 References: <390235@nixpkgs.nixlore.dev> <390235.rc2010500681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#discussion_r2010502524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#discussion_r2010508638
 X-GitHub-Login: Lite5h4dow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoHash = "sha256-5rHJ/ilARC/+9QieaLNHO4maXh/z0BDwTX7p7SBTDCc=";
 
-thanks, the hash must have changed, ill update that now!
+resolved now, thanks for the catch @bengsparks ! didnt even think to rebuild. just assumed the hash hadnt changed.

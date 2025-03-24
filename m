@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pyside6-qtads: init at 4.3.1.1
-Date: Sat, 22 Mar 2025 20:35:03 +0000
-Message-ID: <370105.merged.1742675703@nixpkgs.nixlore.dev>
-In-Reply-To: <370105@nixpkgs.nixlore.dev>
-References: <370105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-ga: fix missing 'passwd' executable
+Date: Mon, 24 Mar 2025 09:42:59 +0000
+Message-ID: <370546.c2747491429@nixpkgs.nixlore.dev>
+In-Reply-To: <370546@nixpkgs.nixlore.dev>
+References: <370546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370105
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370546#issuecomment-2747491429
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1c33372d10e7700fef57b986feec6d1051f5a8b.
+Please handle this the same way as other utilities needed by qemu-ga.  Fixing it in just the NixOS module means it won't be fixed when used outside of the NixOS module.

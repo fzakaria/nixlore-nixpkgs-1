@@ -1,47 +1,80 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mistral-rs: 0.4.0 -> 0.5.0
-Date: Mon, 24 Mar 2025 06:58:24 +0000
-Message-ID: <392645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mistral-rs: 0.4.0 -> 0.5.0
+Date: Mon, 24 Mar 2025 06:58:25 +0000
+Message-ID: <392645.patch.e769a44cf493@nixpkgs.nixlore.dev>
+In-Reply-To: <392645@nixpkgs.nixlore.dev>
+References: <392645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392645/commits/e769a44cf4936c99f45617897d618620b47323d1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/EricLBuehler/mistral.rs/compare/refs/tags/v0.4.0...v0.5.0
 
 Changelog: https://github.com/EricLBuehler/mistral.rs/releases/tag/v0.5.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/mistral-rs/package.nix | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392645
-base-commit: e80982ecb28b4c70db24df8e13813e0853d76ef1
+diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
+index 9d643eb54e65..d7c5031b397d 100644
+--- a/pkgs/by-name/mi/mistral-rs/package.nix
++++ b/pkgs/by-name/mi/mistral-rs/package.nix
+@@ -68,25 +68,19 @@ let
+     || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && (acceleration == null));
+ 
+ in
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mistral-rs";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "EricLBuehler";
+     repo = "mistral.rs";
+-    tag = "v${version}";
+-    hash = "sha256-dsqW0XpZN2FGZlmNKgAEYGcdY5iGvRwNUko2OuU87Gw=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mkxgssJUBtM1DYOhFfj8YKlW61/gd0cgPtMze7YZ9L8=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Fp/5xQ1ib2TTBSayxR5EDKkk7G+5c1QdnVW+kzcE5Jo=";
+-
+-  # Otherwise, fails with
+-  # failed to get `anyhow` as a dependency of package
+-  postPatch = ''
+-    rm "$cargoDepsCopy"/llguidance-*/build.rs
+-  '';
++  cargoHash = "sha256-YGGtS8gJJQKIgXxMWjO05ikSVdfVNs+cORbJ+Wf88y4=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -165,7 +159,7 @@ rustPlatform.buildRustPackage rec {
+     versionCheckHook
+   ];
+   versionCheckProgram = "${placeholder "out"}/bin/mistralrs-server";
+-  versionCheckProgramArg = [ "--version" ];
++  versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
+   passthru = {
+@@ -188,7 +182,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Blazingly fast LLM inference";
+     homepage = "https://github.com/EricLBuehler/mistral.rs";
+-    changelog = "https://github.com/EricLBuehler/mistral.rs/releases/tag/v${version}";
++    changelog = "https://github.com/EricLBuehler/mistral.rs/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+     mainProgram = "mistralrs-server";
+@@ -203,4 +197,4 @@ rustPlatform.buildRustPackage rec {
+         lib.platforms.unix;
+     broken = mklSupport;
+   };
+-}
++})

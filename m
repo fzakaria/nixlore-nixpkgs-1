@@ -1,54 +1,45 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jansson: 2.14 -> 2.14.1
-Date: Mon, 24 Mar 2025 03:31:24 +0000
-Message-ID: <392606.patch.a2c093eb6140@nixpkgs.nixlore.dev>
-In-Reply-To: <392606@nixpkgs.nixlore.dev>
-References: <392606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] compiledb: 0.10.1 -> 0.10.7
+Date: Mon, 24 Mar 2025 03:31:35 +0000
+Message-ID: <392607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392606/commits/a2c093eb6140ad4b5f3a60638a2182b445fcba92
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392607
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/akheron/jansson/compare/v2.14...v2.14.1
+## Things done
 
-Changelog: https://github.com/akheron/jansson/releases/tag/v2.14.1
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ja/jansson/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ja/jansson/package.nix b/pkgs/by-name/ja/jansson/package.nix
-index bb0035b97669..d992b124c39f 100644
---- a/pkgs/by-name/ja/jansson/package.nix
-+++ b/pkgs/by-name/ja/jansson/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jansson";
--  version = "2.14";
-+  version = "2.14.1";
- 
-   outputs = [
-     "dev"
-@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "akheron";
-     repo = "jansson";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-FQgy2+g3AyRVJeniqPQj0KNeHgPdza2pmEIXqSyYry4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ct/EzRDrHkZrCcm98XGCbjbOM2h3AAMldPoTWA5+dAE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "C library for encoding, decoding and manipulating JSON data";
-     homepage = "https://github.com/akheron/jansson";
--    changelog = "https://github.com/akheron/jansson/raw/${finalAttrs.src.rev}/CHANGES";
-+    changelog = "https://github.com/akheron/jansson/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ getchoo ];
-     platforms = lib.platforms.all;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392607
+base-commit: 3e78aad351b2b63c85642955aef3a6584a8dbd34

@@ -1,27 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: source k3s version.sh in update script to get component versions
-Date: Mon, 24 Mar 2025 13:37:30 +0000
-Message-ID: <392397.c2748165002@nixpkgs.nixlore.dev>
-In-Reply-To: <392397@nixpkgs.nixlore.dev>
-References: <392397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: disable test_black due to Black version conflict
+Date: Mon, 24 Mar 2025 13:37:46 +0000
+Message-ID: <392516.merged.1742823466@nixpkgs.nixlore.dev>
+In-Reply-To: <392516@nixpkgs.nixlore.dev>
+References: <392516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392397#issuecomment-2748165002
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392516
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392397`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- k3s (k3s_1_32)
-- k3s_1_31
+Merged into master as ed6819f0f29c376c6aa2c24cc39bd6c97a54e78f.

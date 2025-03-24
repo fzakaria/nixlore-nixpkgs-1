@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box86: Migrate to by-name
-Date: Mon, 24 Mar 2025 20:27:14 +0000
-Message-ID: <392595.closed.1742848034@nixpkgs.nixlore.dev>
-In-Reply-To: <392595@nixpkgs.nixlore.dev>
-References: <392595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Mon, 24 Mar 2025 20:27:39 +0000
+Message-ID: <392837.c2749316819@nixpkgs.nixlore.dev>
+In-Reply-To: <392837@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392595
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#issuecomment-2749316819
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If you're copying @lilyinstarlight's work verbatim, at least have the dignity of adding a `Co-authored-by`

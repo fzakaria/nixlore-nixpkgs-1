@@ -1,18 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ticktick: add arm package
-Date: Mon, 24 Mar 2025 08:33:08 +0000
-Message-ID: <391709.c2747294507@nixpkgs.nixlore.dev>
-In-Reply-To: <391709@nixpkgs.nixlore.dev>
-References: <391709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-of-theseus: init at 0-unstable-2023-02-13
+Date: Mon, 24 Mar 2025 08:39:42 +0000
+Message-ID: <391587.r2709566320@nixpkgs.nixlore.dev>
+In-Reply-To: <391587@nixpkgs.nixlore.dev>
+References: <391587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391709#issuecomment-2747294507
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#pullrequestreview-2709566320
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The merge bot will only work under two conditions:
+Approved.
 
-1. PR must be made by r-ryantm or a committer
-2. PR must only change files in pkgs/by-name
+Reviewed-by: toastal <toastal@users.noreply.github.com>

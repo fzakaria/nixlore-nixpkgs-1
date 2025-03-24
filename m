@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fflores97" <fflores97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.11] libblake3: 1.5.5 -> 1.7.0
-Date: Mon, 24 Mar 2025 20:25:28 +0000
-Message-ID: <391418.c2749311830@nixpkgs.nixlore.dev>
-In-Reply-To: <391418@nixpkgs.nixlore.dev>
-References: <391418@nixpkgs.nixlore.dev>
+Subject: Re: os-prober: Segmentation fault during nixos-rebuild switch
+Date: Mon, 24 Mar 2025 20:32:03 +0000
+Message-ID: <391308.c2749325751@nixpkgs.nixlore.dev>
+In-Reply-To: <391308@nixpkgs.nixlore.dev>
+References: <391308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391418#issuecomment-2749311830
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391308#issuecomment-2749325751
+X-GitHub-Login: fflores97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into it. Your analysis was 100% spot on, your solution was close. Instead of another SDK version, I had to use the `darwinMinVersionHook` to make it build. See #392846.
+Hi! Been having this issue as well, just tried out #392480 as an overlay and can confirm the segfault is gone. Have to love NixOS for this kind of reliability!

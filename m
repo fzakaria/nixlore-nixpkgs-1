@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixelfed: 0.12.4 -> 0.12.5
-Date: Mon, 24 Mar 2025 16:52:14 +0000
-Message-ID: <392752.c2748789863@nixpkgs.nixlore.dev>
-In-Reply-To: <392752@nixpkgs.nixlore.dev>
-References: <392752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jazz2: cleanup
+Date: Mon, 24 Mar 2025 16:53:04 +0000
+Message-ID: <392776.c2748792654@nixpkgs.nixlore.dev>
+In-Reply-To: <392776@nixpkgs.nixlore.dev>
+References: <392776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392752#issuecomment-2748789863
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392776#issuecomment-2748792654
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-392752-to-release-24.11 origin/release-24.11
-cd .worktree/backport-392752-to-release-24.11
-git switch --create backport-392752-to-release-24.11
-git cherry-pick -x 29e71711d319860080f75abf0c4e949f62ac06ff 21e5db955858e4b58ef85e1cdfe33b2522ee1528
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392776`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jazz2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jazz2

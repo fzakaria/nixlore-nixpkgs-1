@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: build modernize and gofix binaries
-Date: Mon, 24 Mar 2025 14:19:22 +0000
-Message-ID: <388985.c2748295492@nixpkgs.nixlore.dev>
-In-Reply-To: <388985@nixpkgs.nixlore.dev>
-References: <388985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Mon, 24 Mar 2025 15:00:04 +0000
+Message-ID: <388735.rc2010358458@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.rc2006208366@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.rc2006208366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388985#issuecomment-2748295492
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2010358458
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I am confused 😂 
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  fetchFromGitHub,
+> +  pytestCheckHook,
+> +  stdenv,
+> +  setuptools,
+> +  setuptools-scm,
+> +  torch,
+> +  triton,
+> +  transformers ? null,
 
-I totally missed that those tools are in https://github.com/golang/tools/tree/master/gopls/internal I thought they where in https://github.com/golang/tools/tree/master/internal . You are totally right 😂 Sorry for creating the confusion and bouncing this. Should be good to go.
+Thanks! Changed with this commit (may be squashed): 2cd798d2bdf6a06830b17e61c59108cc6050cd48

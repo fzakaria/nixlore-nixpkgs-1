@@ -1,28 +1,27 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Mon, 24 Mar 2025 07:53:01 +0000
-Message-ID: <388735.rc2009648443@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.rc2006205219@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.rc2006205219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
+Date: Mon, 24 Mar 2025 08:36:18 +0000
+Message-ID: <388939.rc2009707588@nixpkgs.nixlore.dev>
+In-Reply-To: <388939.rc2007497323@nixpkgs.nixlore.dev>
+References: <388939@nixpkgs.nixlore.dev> <388939.rc2007497323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2009648443
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r2009707588
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/nixos/modules/services/mail/postal.nix b/nixos/modules/services/mail/postal.nix
+> @@ -0,0 +1,530 @@
 > [...]
-> +  pythonImportsCheck = [
-> +    "cut_cross_entropy"
-> +  ];
+> +            AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+> +            CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+> +          };
+> +        };
 > +
-> +  meta = with lib; {
-> +    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
-> +    homepage = "https://github.com/apple/ml-cross-entropy";
-> +    license = lib.licenses.asl20;
+> +        postal-web = serviceDefaults // {
+> +          serviceConfig = serviceConfigDefaults // {
+> +            ExecStart = "${pkgs.postal}/bin/postal web-server";
 
-Any recommendation on the best way to follow up on this ? 
-Shall I register a new lincense in `lib/licenses.nix` ?
+This is a systemd feature that allow the service to notify systemd when the service is ready not just when it's started. Puma support this

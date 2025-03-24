@@ -1,27 +1,17 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mum: init at 0.5.1
-Date: Mon, 24 Mar 2025 15:15:31 +0000
-Message-ID: <391666.rc2010388406@nixpkgs.nixlore.dev>
-In-Reply-To: <391666.rc2008990094@nixpkgs.nixlore.dev>
-References: <391666@nixpkgs.nixlore.dev> <391666.rc2008990094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jazz2: 3.1.0 -> 3.2.0; add updateScript
+Date: Mon, 24 Mar 2025 16:17:47 +0000
+Message-ID: <391892.r2710966924@nixpkgs.nixlore.dev>
+In-Reply-To: <391892@nixpkgs.nixlore.dev>
+References: <391892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391666#discussion_r2010388406
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391892#pullrequestreview-2710966924
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mum/package.nix b/pkgs/by-name/mu/mum/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    openssl
-> +  ];
-> +
-> +  postInstall = ''
-> +    install -Dm 755 documentation/mumctl.1 $out/share/man/man1/mumctl.1
-> +    install -Dm 755 documentation/mumd.1 $out/share/man/man1/mumd.1
-> +    install -Dm 755 documentation/mumdrc.5 $out/share/man/man5/mumdrc.5
-> +  '';
+Approved.
 
-Like this?
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

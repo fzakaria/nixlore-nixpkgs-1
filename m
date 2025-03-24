@@ -1,17 +1,41 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ghostty: 1.1.2 -> 1.1.3
-Date: Mon, 24 Mar 2025 22:46:16 +0000
-Message-ID: <392897.r2711845860@nixpkgs.nixlore.dev>
-In-Reply-To: <392897@nixpkgs.nixlore.dev>
-References: <392897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.colbert-ai: fix import, mark as broken on darwin
+Date: Mon, 24 Mar 2025 22:47:45 +0000
+Message-ID: <392891.c2749567171@nixpkgs.nixlore.dev>
+In-Reply-To: <392891@nixpkgs.nixlore.dev>
+References: <392891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392897#pullrequestreview-2711845860
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392891#issuecomment-2749567171
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jcollie <jcollie@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python313Packages.colbert-ai
+- python313Packages.colbert-ai.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python313Packages.colbert-ai
+- python313Packages.colbert-ai.dist

@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heynote: init at 2.1.3
-Date: Mon, 24 Mar 2025 22:15:09 +0000
-Message-ID: <391457.rc2010996211@nixpkgs.nixlore.dev>
-In-Reply-To: <391457.rc2009085891@nixpkgs.nixlore.dev>
-References: <391457@nixpkgs.nixlore.dev> <391457.rc2009085891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosdepth: loosen compiler pointer checks
+Date: Mon, 24 Mar 2025 22:19:07 +0000
+Message-ID: <391543.r2711800123@nixpkgs.nixlore.dev>
+In-Reply-To: <391543@nixpkgs.nixlore.dev>
+References: <391543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391457#discussion_r2010996211
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391543#pullrequestreview-2711800123
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heynote/package.nix b/pkgs/by-name/he/heynote/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  extraInstallCommands = ''
-> +    mkdir -p $out/share/pixmaps $out/share/licenses/heynote
-> +    cp ${appimageContents}/heynote.png $out/share/pixmaps/
-> +    cp ${appimageContents}/heynote.desktop $out
-> +    cp ${appimageContents}/LICENSE.heynote.txt $out/share/licenses/heynote/LICENSE
-> +    mv $out/bin/${pname} $out/bin/heynote-temp
-> +    mv $out/bin/heynote-temp $out/bin/heynote
+Approved.
 
-Not related to this change, but to the line above.
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

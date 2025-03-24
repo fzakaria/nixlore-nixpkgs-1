@@ -1,24 +1,26 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python-packages: sort with keep-sorted
-Date: Mon, 24 Mar 2025 14:26:59 +0000
-Message-ID: <392723.patch.6c12376b22b5@nixpkgs.nixlore.dev>
-In-Reply-To: <392723@nixpkgs.nixlore.dev>
-References: <392723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsboat: 2.38 -> 2.39
+Date: Mon, 24 Mar 2025 14:28:20 +0000
+Message-ID: <392714.c2748324033@nixpkgs.nixlore.dev>
+In-Reply-To: <392714@nixpkgs.nixlore.dev>
+References: <392714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392723/commits/6c12376b22b5d2edfe37ead67b910dadc2975a85
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392714#issuecomment-2748324033
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392714`
+
 ---
- pkgs/top-level/python-packages.nix | 14918 ++++++++++++++-------------
- 1 file changed, 7474 insertions(+), 7444 deletions(-)
+### `aarch64-linux`
 
-[nixlore: this patch is 895598 bytes, so its hunks are left out. The file headers below are complete.]
+  :white_check_mark: 1 package built:
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6c12376b22b5d2edfe37ead67b910dadc2975a85.patch
+- newsboat

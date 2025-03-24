@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cartridges: 2.11.1 -> 2.12.1
-Date: Mon, 24 Mar 2025 21:06:24 +0000
-Message-ID: <392569.merged.1742850384@nixpkgs.nixlore.dev>
-In-Reply-To: <392569@nixpkgs.nixlore.dev>
-References: <392569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] sydbox: 3.32.3 -> 3.32.6
+Date: Mon, 24 Mar 2025 21:06:27 +0000
+Message-ID: <392863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392569
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9675af6646e8a924b27973adf279e71017b55a7d.
+Bot-based backport to `release-24.11`, triggered by a label in #392634.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392863
+base-commit: 84cdb8df3cd1f498e64ed4d33cc0a6f4d61a8ed9

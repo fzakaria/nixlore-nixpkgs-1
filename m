@@ -1,15 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.11.2 -> 0.11.4
-Date: Mon, 24 Mar 2025 21:07:17 +0000
-Message-ID: <392632.merged.1742850437@nixpkgs.nixlore.dev>
-In-Reply-To: <392632@nixpkgs.nixlore.dev>
-References: <392632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gitbutler: 0.14.7 -> 0.14.13
+Date: Mon, 24 Mar 2025 21:07:18 +0000
+Message-ID: <392865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392632
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17065f916d957f33560977535882ba42f87e7b51.
+Bot-based backport to `release-24.11`, triggered by a label in #392628.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392865
+base-commit: 84cdb8df3cd1f498e64ed4d33cc0a6f4d61a8ed9

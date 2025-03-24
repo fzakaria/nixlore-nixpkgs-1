@@ -1,17 +1,25 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.11.6 -> 1.11.7
-Date: Mon, 24 Mar 2025 00:07:40 +0000
-Message-ID: <392536.r2708875534@nixpkgs.nixlore.dev>
-In-Reply-To: <392536@nixpkgs.nixlore.dev>
-References: <392536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vim*: organize
+Date: Mon, 24 Mar 2025 00:16:52 +0000
+Message-ID: <392471.rc2009309790@nixpkgs.nixlore.dev>
+In-Reply-To: <392471.rc2009270195@nixpkgs.nixlore.dev>
+References: <392471@nixpkgs.nixlore.dev> <392471.rc2009270195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392536#pullrequestreview-2708875534
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009309790
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3519,7 +3519,7 @@ in
+>    vim2nix = buildVimPlugin {
+>      pname = "vim2nix";
+>      version = "1.0";
+> -    src = ./vim2nix;
+> +    src = ./non-generated/vim2nix;
+>      dependencies = [ self.vim-addon-manager ];
+>    };
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Started implementing it. Didn't realize how many we had in there that were new plugin definitions in overrides.nix

@@ -1,49 +1,64 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] theforceengine: 1.15.000 -> 1.22.200
-Date: Mon, 24 Mar 2025 01:19:46 +0000
-Message-ID: <392571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] theforceengine: 1.15.000 -> 1.22.200
+Date: Mon, 24 Mar 2025 01:19:47 +0000
+Message-ID: <392571.patch.7745700a00df@nixpkgs.nixlore.dev>
+In-Reply-To: <392571@nixpkgs.nixlore.dev>
+References: <392571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392571/commits/7745700a00dff4cd481810e312afeb1bce0cb034
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/luciusDXL/TheForceEngine/compare/v1.15.000...v1.22.200
-- add overridable flag to control editor inclusion
-- support `platforms.linux`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/th/theforceengine/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392571
-base-commit: 2e6d6f5be901a4e04fd2487bc9112630d70eea4d
+diff --git a/pkgs/by-name/th/theforceengine/package.nix b/pkgs/by-name/th/theforceengine/package.nix
+index 5135dda20a5e..6ba0bf344b68 100644
+--- a/pkgs/by-name/th/theforceengine/package.nix
++++ b/pkgs/by-name/th/theforceengine/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   SDL2,
+   SDL2_image,
+   rtaudio,
+@@ -22,23 +21,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "theforceengine";
+-  version = "1.15.000";
++  version = "1.22.200";
+ 
+   src = fetchFromGitHub {
+     owner = "luciusDXL";
+     repo = "TheForceEngine";
+     rev = "v${version}";
+-    hash = "sha256-pcPR2KCGbyL1JABF30yJrlcLPGU2h0//Ghf7e7zYO0s=";
++    hash = "sha256-Mvp9VrPk36wNTUwNQT83JPOEO72Xhqmhkn3/KfZhQX4=";
+   };
+ 
+-  patches = [
+-    # https://github.com/luciusDXL/TheForceEngine/pull/493 -- fixes finding data files outside program directory
+-    (fetchpatch {
+-      url = "https://github.com/luciusDXL/TheForceEngine/commit/476a5277666bfdffb33ed10bdd1177bfe8ec3a70.diff";
+-      hash = "sha256-ZcfKIXQMcWMmnM4xfQRd/Ozl09vkQr3jUxZ5e4Mw5CU=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -58,7 +49,6 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "ENABLE_EDITOR" true)
+-    (lib.cmakeBool "ENABLE_FORCE_SCRIPT" true)
+   ];
+ 
+   prePatch = ''

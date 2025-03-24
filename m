@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 22:19:48 +0000
-Message-ID: <392471.c2749527887@nixpkgs.nixlore.dev>
-In-Reply-To: <392471@nixpkgs.nixlore.dev>
-References: <392471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-topology-views: 4.2.0 -> 4.2.1
+Date: Mon, 24 Mar 2025 22:20:15 +0000
+Message-ID: <392317.merged.1742854815@nixpkgs.nixlore.dev>
+In-Reply-To: <392317@nixpkgs.nixlore.dev>
+References: <392317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#issuecomment-2749527887
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392317
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, that's fair.. but, they weren't really overrides in the same sense as the others in that file. They were just plugin definitions that weren't part of an update script generating them and are built from existing derivations. I can put a note in docs when we solidify naming / locations.
-
-Right in that case, it's a better to have them in separate files since they were not overrides. Thanks for the cleanup.
+Merged into master as 670c9d2b5a0e608337a5c1983ec5d1e999e6038d.

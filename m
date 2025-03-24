@@ -1,27 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 21:40:43 +0000
-Message-ID: <392471.rc2010964352@nixpkgs.nixlore.dev>
-In-Reply-To: <392471.rc2010961823@nixpkgs.nixlore.dev>
-References: <392471@nixpkgs.nixlore.dev> <392471.rc2010961823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: 2.7.16 -> 2.7.17
+Date: Mon, 24 Mar 2025 21:41:36 +0000
+Message-ID: <392237.merged.1742852496@nixpkgs.nixlore.dev>
+In-Reply-To: <392237@nixpkgs.nixlore.dev>
+References: <392237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2010964352
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392237
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
-> @@ -19,12 +19,27 @@ let
-> [...]
->    initialPackages = self: { };
->  
-> -  plugins = callPackage ./generated.nix {
-> +  cocPlugins = callPackage ./cocPlugins.nix {
->      inherit buildVimPlugin;
-> +  };
-> +
-> +  luaPackagePugins = callPackage ./luaPackagePlugins.nix {
-
-Doh.. lol
+Merged into master as 914cc52c1f8cc7252a51c52b4bff00dae6d3ca91.

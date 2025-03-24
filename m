@@ -1,91 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] sfml: 2.5.1 -> 3.0.0
-Date: Mon, 24 Mar 2025 08:25:44 +0000
-Message-ID: <387764.c2747276658@nixpkgs.nixlore.dev>
-In-Reply-To: <387764@nixpkgs.nixlore.dev>
-References: <387764@nixpkgs.nixlore.dev>
+Subject: Re: Package request: determinate-nix
+Date: Mon, 24 Mar 2025 12:56:14 +0000
+Message-ID: <387988.c2748044480@nixpkgs.nixlore.dev>
+In-Reply-To: <387988@nixpkgs.nixlore.dev>
+References: <387988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387764#issuecomment-2747276658
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387988#issuecomment-2748044480
+X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Does the current NixOS Board/Foundation officially consider determinate nix a "hostile fork"? I don't remember any such official statements being made.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I know that some people don't like DetSys (and arguably for good reasons), but it still feels kind of wrong to forbid packaging DetNix based on personal preference / ideological grounds. AFAIK, they didn't do anything illegal and DetNix is definitely "in scope" for nixpkgs.
 
-Command: `nixpkgs-review pr 387764`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- shadered
-- slade
-- sladeUnstable
-
-  :white_check_mark: 13 packages built:
-
-- antsimulator
-- dolphin-emu
-- dolphin-emu-primehack
-- empty-epsilon
-- libretro.dolphin
-- lutris
-- lutris-free
-- qstopmotion
-- retroarch-free
-- retroarch-full
-- sfml
-- sfml_2
-- vbam
-
----
-### `aarch64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- shadered
-- slade
-- sladeUnstable
-
-  :white_check_mark: 11 packages built:
-
-- antsimulator
-- dolphin-emu
-- dolphin-emu-primehack
-- empty-epsilon
-- libretro.dolphin
-- qstopmotion
-- retroarch-free
-- retroarch-full
-- sfml
-- sfml_2
-- vbam
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- dolphin-emu-primehack
-- shadered
-
-  :white_check_mark: 1 package built:
-
-- sfml
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- dolphin-emu-primehack
-- shadered
-
-  :white_check_mark: 1 package built:
-
-- sfml
+This is Nixpkgs, not GUIX. We even accept unfree/proprietary packages. Not accepting "hostile forks" sets a questionable precedent, IMHO. Unless DetSys did something outright illegal while forking Nix, I don't think that we should forbid packaging it.

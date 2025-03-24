@@ -1,26 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dioxionary: init at 1.1.4
-Date: Mon, 24 Mar 2025 02:13:01 +0000
-Message-ID: <390260.c2746701126@nixpkgs.nixlore.dev>
-In-Reply-To: <390260@nixpkgs.nixlore.dev>
-References: <390260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-intro-and-ref: 0.0-unstable-2024-08-31 -> 0-unstable-2025-03-09
+Date: Mon, 24 Mar 2025 02:36:56 +0000
+Message-ID: <390453.c2746733783@nixpkgs.nixlore.dev>
+In-Reply-To: <390453@nixpkgs.nixlore.dev>
+References: <390453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390260#issuecomment-2746701126
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390453#issuecomment-2746733783
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390260`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dioxionary
+@NixOS/nixpkgs-merge-bot merge

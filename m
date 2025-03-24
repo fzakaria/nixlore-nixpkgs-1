@@ -1,13 +1,13 @@
-From: "themg95" <themg95@users.noreply.github.com>
+From: "Tenshou170" <Tenshou170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: protonvpn-gui: timeout
-Date: Mon, 24 Mar 2025 09:28:08 +0000
-Message-ID: <307462.c2747447868@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 09:48:35 +0000
+Message-ID: <307462.c2747506784@nixpkgs.nixlore.dev>
 In-Reply-To: <307462@nixpkgs.nixlore.dev>
 References: <307462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2747447868
-X-GitHub-Login: themg95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2747506784
+X-GitHub-Login: Tenshou170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,18 @@ Content-Transfer-Encoding: 8bit
 > 
 > setting `networking.firewall.enable=false` and `networking.useDHCP = false` finally allowed traffic to go through.
 
-that worked! thank you so much!
+Can you share your networking config? Mine's look like this:
+
+```
+# Networking
+  networking = {
+    hostName = "X1-Yoga-2nd";
+    firewall.enable = false;
+    useDHCP = false;
+    networkmanager = {
+      enable = true;
+    };
+    resolvconf.enable = false;
+  };
+  services.resolved.enable = true;
+```

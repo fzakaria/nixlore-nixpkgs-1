@@ -1,44 +1,31 @@
 From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] jirafeau: remove davidtwco as maintainer
-Date: Mon, 24 Mar 2025 14:35:58 +0000
-Message-ID: <392726.patch.c6fb4f6e63c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] computecpp-unwrapped: remove davidtwco as maintainer
+Date: Mon, 24 Mar 2025 14:35:59 +0000
+Message-ID: <392726.patch.65909ae879a2@nixpkgs.nixlore.dev>
 In-Reply-To: <392726@nixpkgs.nixlore.dev>
 References: <392726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392726/commits/c6fb4f6e63c9785f8722d5aebade14ed40b2fbeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392726/commits/65909ae879a27a69321b3983af4063072bbc446b
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/jirafeau.nix             | 2 +-
- pkgs/by-name/ji/jirafeau/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/computecpp-unwrapped/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/jirafeau.nix b/nixos/tests/jirafeau.nix
-index ba15b837d10f..6cace65ed6f3 100644
---- a/nixos/tests/jirafeau.nix
-+++ b/nixos/tests/jirafeau.nix
-@@ -3,7 +3,7 @@ import ./make-test-python.nix (
- 
-   {
-     name = "jirafeau";
--    meta.maintainers = with lib.maintainers; [ davidtwco ];
-+    meta.maintainers = [ ];
- 
-     nodes.machine =
-       { pkgs, ... }:
-diff --git a/pkgs/by-name/ji/jirafeau/package.nix b/pkgs/by-name/ji/jirafeau/package.nix
-index 8b38fb606189..33cc8d383e59 100644
---- a/pkgs/by-name/ji/jirafeau/package.nix
-+++ b/pkgs/by-name/ji/jirafeau/package.nix
-@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
-     license = licenses.agpl3Plus;
-     homepage = "https://gitlab.com/mojo42/Jirafeau";
-     platforms = platforms.all;
+diff --git a/pkgs/by-name/co/computecpp-unwrapped/package.nix b/pkgs/by-name/co/computecpp-unwrapped/package.nix
+index 8ee55d6dde87..0ce9d28d5c56 100644
+--- a/pkgs/by-name/co/computecpp-unwrapped/package.nix
++++ b/pkgs/by-name/co/computecpp-unwrapped/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     description = "Accelerate Complex C++ Applications on Heterogeneous Compute Systems using Open Standards";
+     homepage = "https://www.codeplay.com/products/computesuite/computecpp";
+     license = licenses.unfree;
 -    maintainers = with maintainers; [ davidtwco ];
 +    maintainers = [ ];
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
    };
- }

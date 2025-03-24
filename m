@@ -1,15 +1,18 @@
-From: "sd234678" <sd234678@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-bootstrap: init at 2.0.1.2
-Date: Mon, 24 Mar 2025 08:16:16 +0000
-Message-ID: <391803.c2747255325@nixpkgs.nixlore.dev>
-In-Reply-To: <391803@nixpkgs.nixlore.dev>
-References: <391803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ticktick: add arm package
+Date: Mon, 24 Mar 2025 08:33:08 +0000
+Message-ID: <391709.c2747294507@nixpkgs.nixlore.dev>
+In-Reply-To: <391709@nixpkgs.nixlore.dev>
+References: <391709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391803#issuecomment-2747255325
-X-GitHub-Login: sd234678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391709#issuecomment-2747294507
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out callCabal2Nix itself implies IFD, so I'm going to close this instead for now.
+The merge bot will only work under two conditions:
+
+1. PR must be made by r-ryantm or a committer
+2. PR must only change files in pkgs/by-name

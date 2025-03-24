@@ -1,15 +1,17 @@
-From: "Brisingr05" <Brisingr05@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/xdg: fails to lauch portals on niri wm
-Date: Mon, 24 Mar 2025 17:32:28 +0000
-Message-ID: <391489.c2748903074@nixpkgs.nixlore.dev>
-In-Reply-To: <391489@nixpkgs.nixlore.dev>
-References: <391489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] tbb_2022_0: init at 2022.0.0
+Date: Mon, 24 Mar 2025 17:39:43 +0000
+Message-ID: <391413.c2748932082@nixpkgs.nixlore.dev>
+In-Reply-To: <391413@nixpkgs.nixlore.dev>
+References: <391413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391489#issuecomment-2748903074
-X-GitHub-Login: Brisingr05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391413#issuecomment-2748932082
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you starting niri using `niri-session`?
+@wolfgangwalther Thanks, I've tried to make the changes suggested from the documentation.
+
+I've also opted not to fix lints (formatting, style) that would result in additional modifications to the original commits. I didn't see anything in the documentation about that.

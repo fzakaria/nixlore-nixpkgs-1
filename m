@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lidarr: 2.9.6.4552 -> 2.10.3.4602
-Date: Mon, 24 Mar 2025 04:33:17 +0000
-Message-ID: <392623.patch.551247ead505@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lidarr: add aarch64-darwin support
+Date: Mon, 24 Mar 2025 04:33:18 +0000
+Message-ID: <392623.patch.94778672f7f2@nixpkgs.nixlore.dev>
 In-Reply-To: <392623@nixpkgs.nixlore.dev>
 References: <392623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392623/commits/551247ead5058669f7007f21f6e57cdf0ee30ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392623/commits/94778672f7f272b57c6e0e9ec1edd869b9773e5f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/lidarr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/lidarr/default.nix | 3 +++
+ pkgs/servers/lidarr/update.sh   | 1 +
+ 2 files changed, 4 insertions(+)
 
 diff --git a/pkgs/servers/lidarr/default.nix b/pkgs/servers/lidarr/default.nix
-index 0cd87d208c20..09f2fd414c53 100644
+index 09f2fd414c53..9d2ca1603f78 100644
 --- a/pkgs/servers/lidarr/default.nix
 +++ b/pkgs/servers/lidarr/default.nix
-@@ -26,15 +26,15 @@ let
+@@ -22,6 +22,7 @@ let
+       x86_64-linux = "x64";
+       aarch64-linux = "arm64";
+       x86_64-darwin = "x64";
++      aarch64-darwin = "arm64";
+     }
      ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
    hash =
-     {
--      x64-linux_hash = "sha256-fgOe0xZMepec+DDi/6Kq1j5EVuw45Igvrvucdnklj1w=";
--      arm64-linux_hash = "sha256-Jhjwpwgo1vRluWTzpn0gd17uII3rw6OPV/+SW8TMolQ=";
--      x64-osx_hash = "sha256-htSMl+Y22YE2SnUOsx+2ZfRvWCeF4K9b+wVfDoxK4+M=";
-+      x64-linux_hash = "sha256-PwHIUbXxk9VOKd+I7EcrTEYlikfw2NUdO6IQdiQWhWs=";
-+      arm64-linux_hash = "sha256-uu7iVexyss29Q7mZ280KeDLZWp6wwCh+TJj9XeZc/lQ=";
-+      x64-osx_hash = "sha256-POjIY2iPoYOQQci6AV/7X8t7GGbxVqROjlMzwERH/3c=";
+@@ -29,6 +30,7 @@ let
+       x64-linux_hash = "sha256-PwHIUbXxk9VOKd+I7EcrTEYlikfw2NUdO6IQdiQWhWs=";
+       arm64-linux_hash = "sha256-uu7iVexyss29Q7mZ280KeDLZWp6wwCh+TJj9XeZc/lQ=";
+       x64-osx_hash = "sha256-POjIY2iPoYOQQci6AV/7X8t7GGbxVqROjlMzwERH/3c=";
++      arm64-osx_hash = "sha256-JSdiyA0opa4dy5/RTSn/QvnKJ9VCWJcGhTkH5YIi5lg=";
      }
      ."${arch}-${os}_hash";
  in
- stdenv.mkDerivation rec {
-   pname = "lidarr";
--  version = "2.9.6.4552";
-+  version = "2.10.3.4602";
- 
-   src = fetchurl {
-     url = "https://github.com/lidarr/Lidarr/releases/download/v${version}/Lidarr.master.${version}.${os}-core-${arch}.tar.gz";
+@@ -79,6 +81,7 @@ stdenv.mkDerivation rec {
+       "x86_64-linux"
+       "aarch64-linux"
+       "x86_64-darwin"
++      "aarch64-darwin"
+     ];
+   };
+ }
+diff --git a/pkgs/servers/lidarr/update.sh b/pkgs/servers/lidarr/update.sh
+index 0da098f89bed..e87f6888a8dd 100755
+--- a/pkgs/servers/lidarr/update.sh
++++ b/pkgs/servers/lidarr/update.sh
+@@ -40,3 +40,4 @@ updateVersion $latestVersion
+ updateHash $latestVersion x64 linux
+ updateHash $latestVersion arm64 linux
+ updateHash $latestVersion x64 osx
++updateHash $latestVersion arm64 osx

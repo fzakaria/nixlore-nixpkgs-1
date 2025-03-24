@@ -1,24 +1,35 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lms: 3.62.1 -> 3.64.0
-Date: Mon, 24 Mar 2025 13:41:07 +0000
-Message-ID: <392230.rc2010206654@nixpkgs.nixlore.dev>
-In-Reply-To: <392230.patch.eee5fd9ffa7d@nixpkgs.nixlore.dev>
-References: <392230@nixpkgs.nixlore.dev> <392230.patch.eee5fd9ffa7d@nixpkgs.nixlore.dev>
+Subject: Re: nixos/etc: file content missing in generated erofs when using overlay
+Date: Mon, 24 Mar 2025 13:54:18 +0000
+Message-ID: <392109.c2748214467@nixpkgs.nixlore.dev>
+In-Reply-To: <392109@nixpkgs.nixlore.dev>
+References: <392109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392230#discussion_r2010206654
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392109#issuecomment-2748214467
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
-> @@ -58,38 +56,14 @@ stdenv.mkDerivation rec {
->    '';
->  
->    postInstall = ''
-> -    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/bin/ffmpeg" "${ffmpeg}/bin/ffmpeg"
-> +    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/bin/ffmpeg" "${lib.getExe ffmpeg}"
+Thank you for your kind reply. I know nothing about etc.overlay feature, but I'm just wondering does the line in etc-dump
+```
+/sudoers 781 100440 1 0 0 0 1.0 sudoers - -
+```
+looks like a correct result? because I think its nix store source path is missing here, while appears in the etc-json file, so it should looks like
+```
+/sudoers 781 100440 1 0 0 0 1.0 /nix/store/xxxxhashstrxxxx-sudoers - -
+```
+please correct me if I got it wrong :P
 
-I haven't used `lib.getExe` before. How does it work? 
-Specially with packages that have multiple binary files (like ffmpeg,ffplay,...)
+If the line in etc-dump is actually not right, maybe there's something wrong in the python script used to generate it. So maybe I can provide the origin etc-json file, to make the debug process easier. So the etc-json and etc-dump is in the attachment.
+
+[n9wqbdwz4q5zv4kyrihxggnakl3vh6k6-etc-json.json](https://github.com/user-attachments/files/19430748/n9wqbdwz4q5zv4kyrihxggnakl3vh6k6-etc-json.json)
+
+[7zrclhm261smhj278lmchl5ifimr26v8-etc-dump.txt](https://github.com/user-attachments/files/19430862/7zrclhm261smhj278lmchl5ifimr26v8-etc-dump.txt)
+
+(I manually appended .json and .txt to the filenames to make my file picker can recognize them as files to upload)
+
+> I'm not able to reproduce the issue after modifying nixpkgs' NixOS tests related to `/etc` overlay. Could you provide more details about your system configuration?
+
+I'm glad to help providing more information. But my configuration files are messed up and ... I need some time to clean up.

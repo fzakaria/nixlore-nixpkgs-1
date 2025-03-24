@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-01-14 -> 0-unstable-2025-03-15
-Date: Mon, 24 Mar 2025 22:36:10 +0000
-Message-ID: <369383.merged.1742855770@nixpkgs.nixlore.dev>
-In-Reply-To: <369383@nixpkgs.nixlore.dev>
-References: <369383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Mon, 24 Mar 2025 22:51:41 +0000
+Message-ID: <369283.c2749572337@nixpkgs.nixlore.dev>
+In-Reply-To: <369283@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369383
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2749572337
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e810643d7c078ee4d64fc757508ded4e6663e054.
+The hash instability is no longer an issue. Either they fixed it or it was never a problem with `fetchzip`.

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pict-rs_0_3: remove leftover files
-Date: Mon, 24 Mar 2025 21:25:46 +0000
-Message-ID: <392772.merged.1742851546@nixpkgs.nixlore.dev>
-In-Reply-To: <392772@nixpkgs.nixlore.dev>
-References: <392772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.weaviate-client: 4.11.1 -> 4.11.2
+Date: Mon, 24 Mar 2025 21:26:55 +0000
+Message-ID: <392790.merged.1742851615@nixpkgs.nixlore.dev>
+In-Reply-To: <392790@nixpkgs.nixlore.dev>
+References: <392790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392772
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392790
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b20adf12848e40c0d49041db2bc4dfcff5c3f587.
+Merged into master as 555baa6e77f352002aeda1f2ec6382bb960bc8c5.

@@ -1,27 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "wattmto" <wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nemo-preview: init at 6.4.0, xreader: enable introspection
-Date: Mon, 24 Mar 2025 23:31:34 +0000
-Message-ID: <391701.rc2011059078@nixpkgs.nixlore.dev>
-In-Reply-To: <391701.rc2011055317@nixpkgs.nixlore.dev>
-References: <391701@nixpkgs.nixlore.dev> <391701.rc2011055317@nixpkgs.nixlore.dev>
+Subject: Re: copilot-language-server: copilot-language-server fails to lauch
+Date: Mon, 24 Mar 2025 23:40:18 +0000
+Message-ID: <391730.c2749640330@nixpkgs.nixlore.dev>
+In-Reply-To: <391730@nixpkgs.nixlore.dev>
+References: <391730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391701#discussion_r2011059078
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391730#issuecomment-2749640330
+X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nemo-preview/package.nix b/pkgs/by-name/ne/nemo-preview/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  clutter-gtk,
-> +  clutter-gst,
-> +  wrapGAppsHook3,
-> +  nemo,
-> +  xreader,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+> Darwin can be also based on the stable or unstable branch of nixpkgs, right? I guess that could be the culprit for this problem...
 
-last line of file, after closing brace
+I'm on 24.11.

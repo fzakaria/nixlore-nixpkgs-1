@@ -1,56 +1,17 @@
-From: "RSWilli" <RSWilli@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gst=5Fall=5F1.*_1.24.10_=E2=86=92_1.26.X?=
-Date: Mon, 24 Mar 2025 09:31:07 +0000
-Message-ID: <392663@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_21.0.0-unstable-2025-03-16_?= =?utf-8?q?->_21.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 24 Mar 2025 09:34:10 +0000
+Message-ID: <392629.c2747466627@nixpkgs.nixlore.dev>
+In-Reply-To: <392629@nixpkgs.nixlore.dev>
+References: <392629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392663
-X-GitHub-Login: RSWilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392629#issuecomment-2747466627
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> Weekly LLVM git bump, we have to add the `libc` directory into the `llvm.src` due to `llvm-gpu-loader` requiring it.
 
-- Unstable (25.05)
-
-### Package name
-
-gst_all_1.*
-
-### Upstream version
-
-1.26
-
-### Nixpkgs version
-
-1.24.10
-
-### Changelog
-
-https://gstreamer.freedesktop.org/releases/1.26/
-
-### Notify maintainers
-
-@matthewbauer @ttuegel 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/392663
+Would be good to note this sort of thing in the commit message as well as just the PR body, which doesn't make it into the git history.

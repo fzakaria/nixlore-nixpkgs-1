@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.strawberry-django: 0.57.0 -> 0.57.1
-Date: Mon, 24 Mar 2025 14:22:13 +0000
-Message-ID: <392721.patch.9f6bfeafd4c1@nixpkgs.nixlore.dev>
-In-Reply-To: <392721@nixpkgs.nixlore.dev>
-References: <392721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.64.8 -> 2.0.0
+Date: Mon, 24 Mar 2025 14:22:34 +0000
+Message-ID: <392713.rc2010285428@nixpkgs.nixlore.dev>
+In-Reply-To: <392713.rc2010261680@nixpkgs.nixlore.dev>
+References: <392713@nixpkgs.nixlore.dev> <392713.rc2010261680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392721/commits/9f6bfeafd4c1540aa189350786395c6789ce865f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392713#discussion_r2010285428
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/strawberry-django/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+> @@ -36,6 +36,8 @@
+>  
+>  - NetBox version 4.0.X available as `netbox_4_0` was removed. Please upgrade to `4.2`.
+>  
+> +- `golangci-lint` has reached `v2`. Please read the changes and view the migration guide [here](https://golangci-lint.run/product/changelog/#200).
 
-diff --git a/pkgs/development/python-modules/strawberry-django/default.nix b/pkgs/development/python-modules/strawberry-django/default.nix
-index fe27ac73fbe8..939ad2561e93 100644
---- a/pkgs/development/python-modules/strawberry-django/default.nix
-+++ b/pkgs/development/python-modules/strawberry-django/default.nix
-@@ -33,14 +33,14 @@
- 
- buildPythonPackage rec {
-   pname = "strawberry-django";
--  version = "0.57.0";
-+  version = "0.57.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "strawberry-graphql";
-     repo = "strawberry-django";
-     tag = "v${version}";
--    hash = "sha256-AObSY5BkzK+uxKo4NIPN7GgFt/yxFyqxHz3j/wexziI=";
-+    hash = "sha256-nwqb9AVNQNIRdjYcutTaI3YfwuMDLP4mUirSXFq+WnI=";
-   };
- 
-   build-system = [
+Fine for me :)

@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: 3.0.7 -> 3.0.8
-Date: Mon, 24 Mar 2025 12:27:16 +0000
-Message-ID: <389813.c2747960840@nixpkgs.nixlore.dev>
-In-Reply-To: <389813@nixpkgs.nixlore.dev>
-References: <389813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
+Date: Mon, 24 Mar 2025 13:24:41 +0000
+Message-ID: <390039.c2748127140@nixpkgs.nixlore.dev>
+In-Reply-To: <390039@nixpkgs.nixlore.dev>
+References: <390039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389813#issuecomment-2747960840
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#issuecomment-2748127140
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Compiled and tested on NixOS, LGTM, thanks!
-
-thanks :)
+Looks good to me for the package part. However, I'd split the addition to the maintainer list into a separate changeset ("maintainers: add tmssngr").

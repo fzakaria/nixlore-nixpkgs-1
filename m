@@ -1,13 +1,13 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
-Date: Mon, 24 Mar 2025 14:57:16 +0000
-Message-ID: <359984.rc2010352705@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 14:59:41 +0000
+Message-ID: <359984.rc2010357721@nixpkgs.nixlore.dev>
 In-Reply-To: <359984.rc2001178033@nixpkgs.nixlore.dev>
 References: <359984@nixpkgs.nixlore.dev> <359984.rc2001178033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#discussion_r2010352705
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#discussion_r2010357721
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        callPackage,
 > +      newScope ? throw "lib.packagesFromDirectoryRecursive: newScope wasn't passed in args",
 
-Bumping :3
+Yes, I'll take over, but it's a bit fiddly, the fixups don't squash cleanly and I have to resolve merge conflicts with master, but I'm on it.

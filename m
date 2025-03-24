@@ -1,36 +1,41 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] phpPackages.psalm: fix `versionCheckHook` syntax
-Date: Mon, 24 Mar 2025 18:39:44 +0000
-Message-ID: <392813.patch.0f1b0ebc775d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] phpPackages.phpstan: add `versionCheckHook`
+Date: Mon, 24 Mar 2025 18:39:45 +0000
+Message-ID: <392813.patch.5f2387195a08@nixpkgs.nixlore.dev>
 In-Reply-To: <392813@nixpkgs.nixlore.dev>
 References: <392813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392813/commits/0f1b0ebc775d4144f6c5c7e6b3903b31dfb8cb2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392813/commits/5f2387195a080c9e61be5ce1a43fbdc9fc7e4703
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/psalm/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/php-packages/phpstan/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
-index 63f12fbad519..6d55d1cc98b3 100644
---- a/pkgs/development/php-packages/psalm/default.nix
-+++ b/pkgs/development/php-packages/psalm/default.nix
-@@ -33,11 +33,9 @@ php.buildComposerProject2 (finalAttrs: {
-   '';
-   vendorHash = "sha256-QObqXzazypumDnFtfNiFSZdpZ7PbsBZZBUsS3fseZok=";
+diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
+index b1b76bb2034d..6e818a3ec9bc 100644
+--- a/pkgs/development/php-packages/phpstan/default.nix
++++ b/pkgs/development/php-packages/phpstan/default.nix
+@@ -2,6 +2,7 @@
+   fetchFromGitHub,
+   lib,
+   php,
++  versionCheckHook,
+ }:
  
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
--  versionCheckProgramArg = [ "--version" ];
-   doInstallCheck = true;
+ php.buildComposerProject2 (finalAttrs: {
+@@ -18,6 +19,10 @@ php.buildComposerProject2 (finalAttrs: {
+   vendorHash = "sha256-QwZoEGE7oAm1Ha1EB/E1quMMSSTmsayOpO3JgGISQjE=";
+   composerStrictValidation = false;
+ 
++  doInstallCheck = true;
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  versionCheckProgramArg = "--version";
- 
++
    meta = {
-     broken = lib.versionOlder php.version "8.2";
+     changelog = "https://github.com/phpstan/phpstan/releases/tag/${finalAttrs.version}";
+     description = "PHP Static Analysis Tool";

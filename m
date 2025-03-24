@@ -1,17 +1,26 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_apache-airflow_2.7.3_=E2=86=92_2.10.5?=
-Date: Mon, 24 Mar 2025 18:14:57 +0000
-Message-ID: <387022.c2749022531@nixpkgs.nixlore.dev>
-In-Reply-To: <387022@nixpkgs.nixlore.dev>
-References: <387022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] shortwave: 4.0.1 -> 5.0.0
+Date: Mon, 24 Mar 2025 18:21:40 +0000
+Message-ID: <386661.c2749039262@nixpkgs.nixlore.dev>
+In-Reply-To: <386661@nixpkgs.nixlore.dev>
+References: <386661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387022#issuecomment-2749022531
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386661#issuecomment-2749039262
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are also releasing beta tags so it might be good if we can see if it solves some of our woes.
+> The main addition is the recording feature being overhauled, but it doesn't break the previous functionality by any means. I'll leave it up to you if that still fits into the backport criteria ;)
 
-https://github.com/apache/airflow/releases/tag/3.0.0b4
+Sounds OK to me :)
+
+There is a hash mismatch now, according to ofborg:
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/wz0b1j70qyga2ilab7yl6dw2fslb2j7m-shortwave-5.0.0-vendor.tar.gz.drv':
+         specified: sha256-DBWg9Xss1ChbPyI3MiN7eTXhSUG37ZaYS/HFxou9d/w=
+            got:    sha256-IAbQ5eNdJSQ55ERu0dvcvYDeZGdGRKSSH+2x8fwXOXA=
+error: 1 dependencies of derivation '/nix/store/i8d8zjkaakmfv8dvxha6x93mnm4k261d-shortwave-5.0.0.drv' failed to build
+```

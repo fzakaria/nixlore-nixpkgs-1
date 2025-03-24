@@ -1,53 +1,83 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] immich: fix cross build for FreeBSD
-Date: Mon, 24 Mar 2025 14:25:29 +0000
-Message-ID: <392722.patch.1916f27171b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] helix: 24.07 -> 25.01
+Date: Mon, 24 Mar 2025 14:25:30 +0000
+Message-ID: <392722.patch.d2f49dfc4c79@nixpkgs.nixlore.dev>
 In-Reply-To: <392722@nixpkgs.nixlore.dev>
 References: <392722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/1916f27171b3ed092591a466485784061b00a762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/d2f49dfc4c79c041a43c78b5078816da5050013e
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55061b066dc50ca1b01e3d953f982750733dcb65)
+Diff: https://github.com/helix-editor/helix/compare/None...25.01
+(cherry picked from commit e9f23698d0562cd4dce6abd9d28fa70ad3550db6)
 ---
- pkgs/by-name/im/immich/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/he/helix/package.nix | 30 ++++++++++++++++++++++++------
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index ba07d913e755..14753fbc706c 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildNpmPackage,
-   fetchFromGitHub,
-   fetchpatch2,
-@@ -168,6 +169,13 @@ buildNpmPackage' {
-     # see https://github.com/immich-app/immich/issues/13971
-     substituteInPlace src/services/backup.service.ts \
-       --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/pg_dumpall`' '`pg_dump`'
-+
-+    # some part of the build wants to use un-prefixed binaries. let them.
-+    mkdir -p $TMP/bin
-+    ln -s "$(type -p ${stdenv.cc.targetPrefix}pkg-config)" $TMP/bin/pkg-config
-+    ln -s "$(type -p ${stdenv.cc.targetPrefix}c++filt)" $TMP/bin/c++filt
-+    ln -s "$(type -p ${stdenv.cc.targetPrefix}readelf)" $TMP/bin/readelf
-+    export PATH="$TMP/bin:$PATH"
-   '';
+diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+index 1a918acf6e31..549e1ca1b2ba 100644
+--- a/pkgs/by-name/he/helix/package.nix
++++ b/pkgs/by-name/he/helix/package.nix
+@@ -4,21 +4,23 @@
+   rustPlatform,
+   git,
+   installShellFiles,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "helix";
+-  version = "24.07";
++  version = "25.01";
+ 
+   # This release tarball includes source code for the tree-sitter grammars,
+   # which is not ordinarily part of the repository.
+   src = fetchzip {
+     url = "https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz";
+-    hash = "sha256-R8foMx7YJ01ZS75275xPQ52Ns2EB3OPop10F4nicmoA=";
++    hash = "sha256-HyDsHimDug+8vX0wfon4pK0DEYH5402CDinp3EZpaWs=";
+     stripRoot = false;
+   };
+ 
+-  cargoHash = "sha256-Y8zqdS8vl2koXmgFY0hZWWP1ZAO8JgwkoPTYPVpkWsA=";
++  cargoHash = "sha256-G3gJRI12JFk+A4DP65TOcD9jBJvNrb4aPr9V9uv4JP0=";
  
    nativeBuildInputs = [
-@@ -256,7 +264,7 @@ buildNpmPackage' {
-       Scrumplex
-       titaniumtown
-     ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-     mainProgram = "server";
-   };
- }
+     git
+@@ -39,12 +41,28 @@ rustPlatform.buildRustPackage rec {
+     cp contrib/helix.png $out/share/icons/hicolor/256x256/apps
+   '';
+ 
+-  meta = with lib; {
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  # `hx --version` outputs 25.1 instead of 25.01
++  preVersionCheck = ''
++    export version=${lib.replaceStrings [ ".0" ] [ "." ] version}
++  '';
++  versionCheckProgram = "${placeholder "out"}/bin/hx";
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
+     description = "Post-modern modal text editor";
+     homepage = "https://helix-editor.com";
+-    license = licenses.mpl20;
++    changelog = "https://github.com/helix-editor/helix/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.mpl20;
+     mainProgram = "hx";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       danth
+       yusdacra
+       zowoq

@@ -1,58 +1,68 @@
 From: "Corbin Wunderlich" <corbin.wunderlich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] [24.11] xpra 6.1.3 -> xpra 6.2.5
-Date: Mon, 24 Mar 2025 14:25:42 +0000
-Message-ID: <392722.patch.b914fa7a9a2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] [24.11] xpra: add a few missing dependencies
+Date: Mon, 24 Mar 2025 14:25:43 +0000
+Message-ID: <392722.patch.e33b5bea6d82@nixpkgs.nixlore.dev>
 In-Reply-To: <392722@nixpkgs.nixlore.dev>
 References: <392722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/b914fa7a9a2a2b00a2c5c43b7b6a5f49bbb1fdd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/e33b5bea6d82d6eeeec932764da9ddd843f70f6a
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported from 6325e32
 ---
- pkgs/tools/X11/xpra/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/tools/X11/xpra/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
-index d5820048b0f0..4e483188f8fa 100644
+index 4e483188f8fa..41f2494d88cb 100644
 --- a/pkgs/tools/X11/xpra/default.nix
 +++ b/pkgs/tools/X11/xpra/default.nix
-@@ -24,6 +24,7 @@
-   lz4,
-   nv-codec-headers-10,
-   nvidia_x11 ? null,
-+  cudaPackages,
-   pam,
-   pandoc,
-   pango,
-@@ -40,7 +41,7 @@
-   xorgserver,
-   xxHash,
-   clang,
--}:
-+}@args:
- 
- let
-   inherit (python3.pkgs) cython buildPythonApplication;
-@@ -76,13 +77,15 @@ let
- in
- buildPythonApplication rec {
-   pname = "xpra";
--  version = "6.1.3";
-+  version = "6.2.5";
-+
-+  stdenv = if withNvenc then cudaPackages.backendStdenv else args.stdenv;
- 
-   src = fetchFromGitHub {
-     owner = "Xpra-org";
-     repo = "xpra";
-     rev = "v${version}";
--    hash = "sha256-b21kSHaveRzJhFvdNaFdoQpC9B3Hu0X79EOIjkbvxWk=";
-+    hash = "sha256-XY8NZhWCRLjpgq0dOClzftvMR7g/X64b+OYyjOGC/lM=";
-   };
- 
-   patches = [
+@@ -35,6 +35,10 @@
+   which,
+   x264,
+   x265,
++  libavif,
++  libspng,
++  openh264,
++  libyuv,
+   xauth,
+   xdg-utils,
+   xorg,
+@@ -127,6 +131,8 @@ buildPythonApplication rec {
+     ]
+     ++ (with gst_all_1; [
+       gst-libav
++      gst-vaapi
++      gst-plugins-ugly
+       gst-plugins-bad
+       gst-plugins-base
+       gst-plugins-good
+@@ -149,6 +155,10 @@ buildPythonApplication rec {
+       pango
+       x264
+       x265
++      libavif
++      libspng
++      openh264
++      libyuv
+       xxHash
+     ]
+     ++ lib.optional withNvenc nvencHeaders;
+@@ -174,10 +184,14 @@ buildPythonApplication rec {
+         pygobject3
+         pyinotify
+         pyopengl
++        pyopengl-accelerate
+         python-uinput
+         pyxdg
+         rencode
+         invoke
++        aioquic
++        uvloop
++        pyopenssl
+       ]
+       ++ lib.optionals withNvenc [
+         pycuda

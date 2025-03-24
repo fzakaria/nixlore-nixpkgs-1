@@ -1,109 +1,100 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] lib.packagesFromDirectoryRecursive: hoist `processDir` out of the lambda
-Date: Mon, 24 Mar 2025 18:03:53 +0000
-Message-ID: <392800.patch.6cc285d6131f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] lib.packagesFromDirectoryRecursive: reject unknown arguments
+Date: Mon, 24 Mar 2025 18:03:54 +0000
+Message-ID: <392800.patch.93d76b7344e7@nixpkgs.nixlore.dev>
 In-Reply-To: <392800@nixpkgs.nixlore.dev>
 References: <392800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392800/commits/6cc285d6131f1b84d46c06827548f6818a5f7361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392800/commits/93d76b7344e7f1b6a2369c83ff389f6b387e04ff
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a bug preventing `recurseIntoDirectory` from changing the `directory` argument.
-
-Moreover, `processDir` now cannot capture arguments from the `packagesFromDirectoryRecursive` call,
-entirely preventing this class of bug from reoccurring should new parameters be added etc.
+see [discussion](https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1862458435)
 ---
- lib/filesystem.nix | 64 ++++++++++++++++++++++++++++++----------------
- 1 file changed, 42 insertions(+), 22 deletions(-)
+ doc/release-notes/rl-2505.section.md |  7 +++++--
+ lib/filesystem.nix                   | 31 ++++++++--------------------
+ 2 files changed, 14 insertions(+), 24 deletions(-)
 
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 4eeb8f1c76d3..2f009a44bd8d 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -69,6 +69,9 @@
+ 
+ - The `virtualisation.hypervGuest.videoMode` option has been removed. Standard tooling can now be used to configure display modes for Hyper-V VMs.
+ 
++- [`lib.packagesFromDirectoryRecursive`] now rejects unknown arguments.
++  [`lib.packagesFromDirectoryRecursive`]: https://nixos.org/manual/nixpkgs/stable/#function-library-lib.filesystem.packagesFromDirectoryRecursive
++
+ ### Deprecations {#sec-nixpkgs-release-25.05-lib-deprecations}
+ 
+ - `functor` is an implementation detail and should not be relied upon, but since its status wasn't clear and it has had some use cases without alternatives, changes are being handled as gracefully as possible. Deprecations within functor:
+@@ -85,6 +88,6 @@
+ 
+ - `rustPlatform.buildRustPackage` stops handling the deprecated argument `cargoSha256`. Out-of-tree packages that haven't migrated from `cargoSha256` to `cargoHash` now receive errors.
+ 
+-### Other notable changes {#sec-release-25.05-lib-notable-changes}
++### Additions and Improvements {#sec-nixpkgs-release-25.05-lib-additions-improvements}
+ 
+-- `lib.packagesFromDirectoryRecursive` can now construct nested scopes matching the directory tree passed as input.
++- [`lib.packagesFromDirectoryRecursive`] can now construct nested scopes matching the directory tree passed as input.
 diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index afc8468730cf..a3abab391d2a 100644
+index a3abab391d2a..4218c3fa4749 100644
 --- a/lib/filesystem.nix
 +++ b/lib/filesystem.nix
-@@ -396,6 +396,45 @@ in
-     let
-       inherit (lib) concatMapAttrs id makeScope recurseIntoAttrs removeSuffix;
-       inherit (lib.path) append;
+@@ -311,7 +311,7 @@ in
+       newScope? :: AttrSet -> scope,
+       directory :: Path,
+       recurseIntoDirectory? :: (args -> AttrSet) -> args -> AttrSet,
+-      ...
++      recurseArgs? :: Any
+     }) -> AttrSet
+     ```
+ 
+@@ -349,6 +349,9 @@ in
+       ```
+       :::
+ 
++    `recurseArgs`
++    : Optional argument, which can be hold data used by `recurseIntoDirectory`
 +
-+      # Generate an attrset corresponding to a given directory.
-+      # This function is outside `packagesFromDirectoryRecursive`'s lambda expression,
-+      #  to prevent accidentally using its parameters.
-+      processDir = { callPackage, directory, ... }@args:
-+        concatMapAttrs (name: type:
-+          # for each directory entry
-+          let path = append directory name; in
-+          if type == "directory" then {
-+            # recurse into directories
-+            "${name}" = packagesFromDirectoryRecursive (args // {
-+              directory = path;
-+            });
-+          } else if type == "regular" && hasSuffix ".nix" name then {
-+            # call .nix files
-+            "${removeSuffix ".nix" name}" = callPackage path {};
-+          } else if type == "regular" then {
-+            # ignore non-nix files
-+          } else throw ''
-+            lib.filesystem.packagesFromDirectoryRecursive: Unsupported file type ${type} at path ${toString path}
-+          ''
-+        ) (builtins.readDir directory);
-+
-+      defaultRecurse = processDir: args:
-+        if args ? newScope then
-+          # Create a new scope and mark it `recurseForDerivations`.
-+          # This lets the packages refer to each other.
-+          # See:
-+          #  [lib.makeScope](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.customisation.makeScope) and
-+          #  [lib.recurseIntoAttrs](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.customisation.makeScope)
-+          recurseIntoAttrs (makeScope args.newScope (self:
-+            # generate the attrset representing the directory, using the new scope's `callPackage` and `newScope`
-+            processDir (args // {
-+              inherit (self) callPackage newScope;
-+            })
-+          ))
-+        else
-+          processDir args
-+      ;
+     # Examples
+     :::{.example}
+     ## Basic use of `lib.packagesFromDirectoryRecursive`
+@@ -438,28 +441,12 @@ in
      in
      {
        callPackage,
-@@ -403,7 +442,7 @@ in
-       # recurseIntoDirectory can modify the function used when processing directory entries; see nixdoc above
-       recurseIntoDirectory ?
-         if args ? newScope then
--          # `processDir` is the same function as defined below,
-+          # `processDir` is the same function as defined above
-           # `args` are the arguments passed to (this recursive call of) `packagesFromDirectoryRecursive`
-           processDir: { newScope, ... }@args:
-             # Create a new scope and mark it `recurseForDerivations`.
-@@ -428,25 +467,6 @@ in
-     if pathExists defaultPath then
-       # if `${directory}/package.nix` exists, call it directly
-       callPackage defaultPath {}
--    else let
--      processDir = { callPackage, ... }@newArgs:
--        concatMapAttrs (name: type:
--          # otherwise, for each directory entry
--          let path = append directory name; in
--          if type == "directory" then {
--            # recurse into directories
--            "${name}" = packagesFromDirectoryRecursive (newArgs // {
--              directory = path;
--            });
--          } else if type == "regular" && hasSuffix ".nix" name then {
--            # call .nix files
--            "${removeSuffix ".nix" name}" = callPackage path {};
--          } else if type == "regular" then {
--            # ignore non-nix files
--          } else throw ''
--            lib.filesystem.packagesFromDirectoryRecursive: Unsupported file type ${type} at path ${toString path}
--          ''
--        ) (builtins.readDir directory);
--      in
--        recurseIntoDirectory processDir args;
-+    else
-+      recurseIntoDirectory processDir args;
- }
++      newScope ? throw "lib.packagesFromDirectoryRecursive: newScope wasn't passed in args",
+       directory,
+-      # recurseIntoDirectory can modify the function used when processing directory entries; see nixdoc above
+-      recurseIntoDirectory ?
+-        if args ? newScope then
+-          # `processDir` is the same function as defined above
+-          # `args` are the arguments passed to (this recursive call of) `packagesFromDirectoryRecursive`
+-          processDir: { newScope, ... }@args:
+-            # Create a new scope and mark it `recurseForDerivations`.
+-            # This lets the packages refer to each other.
+-            # See:
+-            #  [lib.makeScope](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.customisation.makeScope) and
+-            #  [lib.recurseIntoAttrs](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.customisation.makeScope)
+-            recurseIntoAttrs (makeScope newScope (self:
+-              # generate the attrset representing the directory, using the new scope's `callPackage` and `newScope`
+-              processDir (args // {
+-                inherit (self) callPackage newScope;
+-              })
+-            ))
+-        else
+-          # otherwise, no modification is necessary
+-          id,
+-      ...
++      # recurseIntoDirectory can modify the function used when processing directory entries
++      #  and recurseArgs can (optionally) hold data for its use ; see function documentation
++      recurseArgs ? throw "lib.packagesFromDirectoryRecursive: recurseArgs wasn't passed in args",
++      recurseIntoDirectory ? defaultRecurse,
+     }@args:
+     let
+       defaultPath = append directory "package.nix";

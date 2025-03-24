@@ -1,18 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.177.11 -> 0.178.5
-Date: Mon, 24 Mar 2025 00:34:24 +0000
-Message-ID: <391630.c2746591089@nixpkgs.nixlore.dev>
-In-Reply-To: <391630@nixpkgs.nixlore.dev>
-References: <391630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemstash: Update gems to latest version.
+Date: Mon, 24 Mar 2025 01:10:58 +0000
+Message-ID: <391572.merged.1742778658@nixpkgs.nixlore.dev>
+In-Reply-To: <391572@nixpkgs.nixlore.dev>
+References: <391572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391630#issuecomment-2746591089
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391572
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version fails to build on my system with
-```
-error: could not find `cargo-about` in registry `crates-io` with version `^0.6`
-```
+Merged into master as 2a4a79618bbcf05eb529369e28afcbb90903103a.

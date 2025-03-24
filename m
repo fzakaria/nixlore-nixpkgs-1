@@ -1,41 +1,62 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] epson-escpr2: 1.2.27 -> 1.2.28
-Date: Mon, 24 Mar 2025 14:26:32 +0000
-Message-ID: <392722.patch.1507dd42e713@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] triforce-lv2: init at 0.2.0
+Date: Mon, 24 Mar 2025 14:26:33 +0000
+Message-ID: <392722.patch.b884414475a4@nixpkgs.nixlore.dev>
 In-Reply-To: <392722@nixpkgs.nixlore.dev>
 References: <392722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/1507dd42e71340756e47cc74556ff4592766aa1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392722/commits/b884414475a496124eb6f0d3902c3db9ae0afc97
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb51d4a7526a45fc8fae4a604237912912ca5ac1)
+(cherry picked from commit 1f382b2f16d87b6f9089844583f90be6054c0bfe)
 ---
- pkgs/by-name/ep/epson-escpr2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tr/triforce-lv2/package.nix | 36 ++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/tr/triforce-lv2/package.nix
 
-diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-index 958a2314713a..7861ad96ceb3 100644
---- a/pkgs/by-name/ep/epson-escpr2/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr2/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.2.27";
-+  version = "1.2.28";
- 
-   src = fetchurl {
-     # To find the most recent version go to
-     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
-     # and retrieve the download link for source package for arm CPU for the tar.gz (the x86 link targets to rpm source files)
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/77/53/1540531c6f47c62d3846d9a8943b1ecec7f825a1/epson-inkjet-printer-escpr2-1.2.27-1.tar.gz";
--    hash = "sha256-h1RaqkN+hdVGVy0ancqfYoeNp/TTfJYy5oRxhPizO2Q=";
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/80/15/8bd63ccd14a1966e9c3658d374686c5bb104bb04/epson-inkjet-printer-escpr2-1.2.28-1.tar.gz";
-+    hash = "sha256-lv8Hgo7JzT4igY8ek7EXdyFO34l735dpMC+gWkO5rvY=";
-   };
- 
-   buildInputs = [ cups ];
+diff --git a/pkgs/by-name/tr/triforce-lv2/package.nix b/pkgs/by-name/tr/triforce-lv2/package.nix
+new file mode 100644
+index 000000000000..f6f156347537
+--- /dev/null
++++ b/pkgs/by-name/tr/triforce-lv2/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "triforce-lv2";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "chadmed";
++    repo = "triforce";
++    rev = version;
++    hash = "sha256-Rv4FHDmmTELYwrxfWDt/TghspLQBGgiREaq3KV98EQY=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-ltrvwvrzRPtgB4y/TeIHhIQdWAfo2NHTeDYvDqTuPXE=";
++
++  installPhase = ''
++    export LIBDIR=$out/lib
++    mkdir -p $LIBDIR
++
++    make
++    make install
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/chadmed/triforce";
++    description = "Minimum Variance Distortionless Response adaptive beamformer for the microphone array found in some Apple Silicon laptops";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ yuka ];
++    platforms = platforms.linux;
++  };
++}

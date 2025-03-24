@@ -1,50 +1,64 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agrep: unbreak
-Date: Mon, 24 Mar 2025 09:00:16 +0000
-Message-ID: <392657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agrep: unbreak
+Date: Mon, 24 Mar 2025 09:00:17 +0000
+Message-ID: <392657.patch.d2cfb467f2c9@nixpkgs.nixlore.dev>
+In-Reply-To: <392657@nixpkgs.nixlore.dev>
+References: <392657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392657/commits/d2cfb467f2c943be90b2ad9377a3e58b7e8136c2
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting with gcc14, implicit declaration are now a compiler error. By patching the package we successfully fix the build
-
-https://github.com/NixOS/nixpkgs/issues/388196
-https://github.com/NixOS/nixpkgs/pull/356812
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Starting with gcc14, implicit declaration are now a compiler error. By
+patching the package we successfully fix the build
 ---
+ pkgs/by-name/ag/agrep/package.nix | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392657
-base-commit: ee04cf23b64ad00864a1229325d52d17be49d7e5
+diff --git a/pkgs/by-name/ag/agrep/package.nix b/pkgs/by-name/ag/agrep/package.nix
+index 229f7860441b..eab2450765a7 100644
+--- a/pkgs/by-name/ag/agrep/package.nix
++++ b/pkgs/by-name/ag/agrep/package.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+-  stdenv,
+   fetchFromGitHub,
++  fetchpatch,
++  stdenv,
+ }:
+ let
+   # This repository has numbered versions, but not Git tags.
+@@ -18,6 +19,29 @@ stdenv.mkDerivation {
+     hash = "sha256-2J4bw5BVZgTEcIn9IuD5Q8/L+8tldDbToDefuxDf85g=";
+   };
+ 
++  patches = [
++    # Implicit declaration of functions & implicit int
++    # https://github.com/Wikinaut/agrep/pull/31
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/Wikinaut/agrep/pull/31.patch";
++      hash = "sha256-9ik2RANq12T/1vCUYTBNomzw+aJVa/LU2RsZovu3r3E=";
++    })
++  ];
++
++  postPatch = ''
++    # agrep only doesn't includes <sys/stat.h> for Linux
++    # Starting from gcc14, this is a compiler error
++    substituteInPlace checkfil.c recursiv.c \
++      --replace-fail '#ifdef __APPLE__
++        #include <sys/stat.h>
++    #endif' '#include <sys/stat.h>'
++
++    substituteInPlace newmgrep.c \
++      --replace-fail '#if defined(_WIN32) || defined(__APPLE__)
++        #include <sys/stat.h>
++    #endif' '#include <sys/stat.h>'
++  '';
++
+   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-std=c89";

@@ -1,47 +1,61 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "Sun YangKai" <sunk67188@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/etc: fix normal files in overlay
-Date: Mon, 24 Mar 2025 15:16:08 +0000
-Message-ID: <392733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix the normal file in etc.overlay
+Date: Mon, 24 Mar 2025 15:16:09 +0000
+Message-ID: <392733.patch.f599d89b5fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <392733@nixpkgs.nixlore.dev>
+References: <392733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392733/commits/f599d89b5fc80eab21a58ec2a23ca0207c0ac89e
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close #392109
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/etc/build-composefs-dump.py | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392733
-base-commit: d196099d3d9f24ead8e31b5c53ee3e19959da6ab
+diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
+index fe739a621ec4..587990fe0284 100644
+--- a/nixos/modules/system/etc/build-composefs-dump.py
++++ b/nixos/modules/system/etc/build-composefs-dump.py
+@@ -166,7 +166,8 @@ def main() -> None:
+                 composefs_path = ComposefsPath(
+                     attrs,
+                     path=glob_target,
+-                    size=100,
++                    # since paths should be all ascii chars, it's safe to use len here
++                    size=len(glob_source),
+                     filetype=FileType.symlink,
+                     mode="0777",
+                     payload=glob_source,
+@@ -178,8 +179,8 @@ def main() -> None:
+             if mode == "symlink" or mode == "direct-symlink":
+                 composefs_path = ComposefsPath(
+                     attrs,
+-                    # A high approximation of the size of a symlink
+-                    size=100,
++                    # since paths should be all ascii chars, it's safe to use len here
++                    size=len(source),
+                     filetype=FileType.symlink,
+                     mode="0777",
+                     payload=source,
+@@ -187,6 +188,7 @@ def main() -> None:
+             elif os.path.isdir(source):
+                 composefs_path = ComposefsPath(
+                     attrs,
++                    # size for directory is ignored by composefs, value is not important
+                     size=4096,
+                     filetype=FileType.directory,
+                     mode=mode,
+@@ -198,8 +200,7 @@ def main() -> None:
+                     size=os.stat(source).st_size,
+                     filetype=FileType.file,
+                     mode=mode,
+-                    # payload needs to be relative path in this case
+-                    payload=target.lstrip("/"),
++                    payload=source,
+                 )
+             paths[target] = composefs_path
+             add_leading_directories(target, attrs, paths)

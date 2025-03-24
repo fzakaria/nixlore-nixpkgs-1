@@ -1,17 +1,15 @@
-From: "felixzieger" <felixzieger@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scooter: 0.3.0 -> 0.4.0
-Date: Mon, 24 Mar 2025 09:52:28 +0000
-Message-ID: <392578.r2709777771@nixpkgs.nixlore.dev>
-In-Reply-To: <392578@nixpkgs.nixlore.dev>
-References: <392578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: remove recursion
+Date: Mon, 24 Mar 2025 09:54:06 +0000
+Message-ID: <392668.c2747521753@nixpkgs.nixlore.dev>
+In-Reply-To: <392668@nixpkgs.nixlore.dev>
+References: <392668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392578#pullrequestreview-2709777771
-X-GitHub-Login: felixzieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392668#issuecomment-2747521753
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: felixzieger <felixzieger@users.noreply.github.com>
+cc: @nyabinary @a-kenji

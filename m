@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 11.3.4 -> 11.4.1
-Date: Mon, 24 Mar 2025 13:27:08 +0000
-Message-ID: <392711.patch.9b4711dcae5d@nixpkgs.nixlore.dev>
-In-Reply-To: <392711@nixpkgs.nixlore.dev>
-References: <392711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gay: 1.2.9 -> 1.3.4
+Date: Mon, 24 Mar 2025 13:29:10 +0000
+Message-ID: <392697.r2710392348@nixpkgs.nixlore.dev>
+In-Reply-To: <392697@nixpkgs.nixlore.dev>
+References: <392697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392711/commits/9b4711dcae5d35c8cdfe4f081630abcf720b35ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392697#pullrequestreview-2710392348
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyway/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fl/flyway/package.nix b/pkgs/by-name/fl/flyway/package.nix
-index b63021ff639a..2f2e391fac7b 100644
---- a/pkgs/by-name/fl/flyway/package.nix
-+++ b/pkgs/by-name/fl/flyway/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flyway";
--  version = "11.3.4";
-+  version = "11.4.1";
-   src = fetchurl {
-     url =
-       "mirror://maven/org/flywaydb/flyway-commandline/${finalAttrs.version}/flyway-commandline-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-oJ8/PWMN/9BE0waLWbHoUVMuBcwbUltr0hLzilHRqVc=";
-+    sha256 = "sha256-tOPUBHB8nLdXnJfgd9zn+ph/KTWr7eXu7fRQ8RlpncA=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

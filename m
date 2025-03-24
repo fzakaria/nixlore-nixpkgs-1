@@ -1,27 +1,25 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] vim*: organize
-Date: Mon, 24 Mar 2025 02:54:06 +0000
-Message-ID: <392471.rc2009388897@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 02:56:06 +0000
+Message-ID: <392471.rc2009390099@nixpkgs.nixlore.dev>
 In-Reply-To: <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
 References: <392471@nixpkgs.nixlore.dev> <392471.patch.06422e6363c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009388897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392471#discussion_r2009390099
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1383,24 +1378,6 @@ in
-> [...]
-> -
-> -    # Add magick to package.path
-> -    patches = [ ./patches/image-nvim/magick.patch ];
-> -
-> -    postPatch = ''
-> -      substituteInPlace lua/image/magick.lua \
-> -        --replace-fail @nix_magick@ ${luajitPackages.magick}
-> -    '';
+> @@ -1232,11 +1232,6 @@ in
+>      dependencies = [ self.plenary-nvim ];
+>    };
+>  
+> -  # NOTE: this overrides a luaPackages-based plugin
+> -  gitsigns-nvim = super.gitsigns-nvim.overrideAttrs {
+> -    dependencies = [ self.plenary-nvim ];
+> -  };
 
-Are we sure these patches aren't needed? Maybe they are already done by the lua package?
+Before merging we should cross-reference each lua package, checking it declares the right dependencies

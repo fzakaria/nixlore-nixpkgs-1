@@ -1,17 +1,27 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: copilot-language-server: copilot-language-server fails to lauch
-Date: Mon, 24 Mar 2025 23:40:18 +0000
-Message-ID: <391730.c2749640330@nixpkgs.nixlore.dev>
-In-Reply-To: <391730@nixpkgs.nixlore.dev>
-References: <391730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nemo-preview: init at 6.4.0, xreader: enable introspection
+Date: Mon, 24 Mar 2025 23:57:21 +0000
+Message-ID: <391701.rc2011077787@nixpkgs.nixlore.dev>
+In-Reply-To: <391701.patch.5f653f9640bf@nixpkgs.nixlore.dev>
+References: <391701@nixpkgs.nixlore.dev> <391701.patch.5f653f9640bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391730#issuecomment-2749640330
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391701#discussion_r2011077787
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Darwin can be also based on the stable or unstable branch of nixpkgs, right? I guess that could be the culprit for this problem...
+> diff --git a/pkgs/by-name/ne/nemo-preview/package.nix b/pkgs/by-name/ne/nemo-preview/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    wrapGAppsHook3
+> +    gobject-introspection
+> +    meson
+> +    pkg-config
+> +    glib
+> +    ninja
+> +    xreader
 
-I'm on 24.11.
+This likely belongs to `buildInputs`, meson looks for `xreader-document-1.5` and `xreader-view-1.5` from the host.

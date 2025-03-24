@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schemacrawler: 16.25.2 -> 16.25.3
-Date: Mon, 24 Mar 2025 19:07:17 +0000
-Message-ID: <392824.patch.e080a6c97b07@nixpkgs.nixlore.dev>
-In-Reply-To: <392824@nixpkgs.nixlore.dev>
-References: <392824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] mozillavpn: 2.25.0 -> 2.26.0
+Date: Mon, 24 Mar 2025 19:07:36 +0000
+Message-ID: <392825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392824/commits/e080a6c97b0776d15d73b7af54ddff42a5b93668
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392825
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/schemacrawler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #392812.
 
-diff --git a/pkgs/by-name/sc/schemacrawler/package.nix b/pkgs/by-name/sc/schemacrawler/package.nix
-index 25fb91fc771f..2877a95a6268 100644
---- a/pkgs/by-name/sc/schemacrawler/package.nix
-+++ b/pkgs/by-name/sc/schemacrawler/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "schemacrawler";
--  version = "16.25.2";
-+  version = "16.25.3";
- 
-   src = fetchzip {
-     url = "https://github.com/schemacrawler/SchemaCrawler/releases/download/v${finalAttrs.version}/schemacrawler-${finalAttrs.version}-bin.zip";
--    hash = "sha256-pFOe+IgkPrIAFpZW6O4Mgt77EFDlz4F/xO+WYjBvHrs=";
-+    hash = "sha256-GAPGu3t4k2hMeBpu/bOiCgRCQVlrEHIGhcp31B/p1vM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392825
+base-commit: 8e4956a77819fb5e1be98ba892784af045c37e8c

@@ -1,40 +1,51 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.cssselect2: 0.7.0 -> 0.8.0
-Date: Mon, 24 Mar 2025 17:23:56 +0000
-Message-ID: <392788.patch.9f5c01a2ee89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.weasyprint: 64.1 -> 65.0
+Date: Mon, 24 Mar 2025 17:23:57 +0000
+Message-ID: <392788.patch.e2f48eb91eb6@nixpkgs.nixlore.dev>
 In-Reply-To: <392788@nixpkgs.nixlore.dev>
 References: <392788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392788/commits/9f5c01a2ee89089b1e66a9f0a7014c962768ce41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392788/commits/e2f48eb91eb6459726e65a931725ab3ccfd1b1c4
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog:
+https://github.com/Kozea/WeasyPrint/releases/tag/v65.0
 ---
- pkgs/development/python-modules/cssselect2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/weasyprint/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cssselect2/default.nix b/pkgs/development/python-modules/cssselect2/default.nix
-index 3f92e6567f13..c024d3a2d680 100644
---- a/pkgs/development/python-modules/cssselect2/default.nix
-+++ b/pkgs/development/python-modules/cssselect2/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
+index 7ef86149c1b3..5e4f75bb2249 100644
+--- a/pkgs/development/python-modules/weasyprint/default.nix
++++ b/pkgs/development/python-modules/weasyprint/default.nix
+@@ -25,7 +25,7 @@
  
  buildPythonPackage rec {
-   pname = "cssselect2";
--  version = "0.7.0";
-+  version = "0.8.0";
-   pyproject = true;
+   pname = "weasyprint";
+-  version = "64.1";
++  version = "65.0";
+   format = "pyproject";
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.10";
- 
+   disabled = pythonOlder "3.9";
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HM2YTauJ/GiVUEOspOGwPgzynK2YgPbijjunp0sUqlo=";
-+    hash = "sha256-dnT/uVSjtGFiOSruKjoK7bLhTs+Z/MKGRJAPTm4+nTo=";
+     inherit version;
+     pname = "weasyprint";
+-    hash = "sha256-KLAvLGQJuvzhsSINnXanNFh1vTvQjE9t+/UQu5KpR1c=";
++    hash = "sha256-PGed6Wp8hxrgDwjNHncgDzPipJ014gnHIRWTJ1eN+Yg=";
    };
  
-   postPatch = ''
+   patches = [
+@@ -49,8 +49,6 @@ buildPythonPackage rec {
+ 
+   build-system = [ flit-core ];
+ 
+-  pythonRelaxDeps = [ "tinycss2" ];
+-
+   dependencies = [
+     cffi
+     cssselect2

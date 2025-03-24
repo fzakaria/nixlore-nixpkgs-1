@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Remove titanium, titaniumenv, and titanium-alloy
-Date: Sat, 22 Mar 2025 15:37:21 +0000
-Message-ID: <363755.c2745323995@nixpkgs.nixlore.dev>
-In-Reply-To: <363755@nixpkgs.nixlore.dev>
-References: <363755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2025-01-12 -> 0-unstable-2025-03-13
+Date: Mon, 24 Mar 2025 10:37:30 +0000
+Message-ID: <363690.merged.1742812650@nixpkgs.nixlore.dev>
+In-Reply-To: <363690@nixpkgs.nixlore.dev>
+References: <363690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363755#issuecomment-2745323995
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363690
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is interesting. I found out about the nixpkgs release notes file by accident and also didn't understand it's use case correctly. I thought this file should be used for nixpkgs internal changes (also because these make out the most entries currently). This new file should probably be announced much better, maybe including a change to the PR template.
+Merged into master as 3ad3350739296f4421a974fb982cb48e1257a058.

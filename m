@@ -1,37 +1,19 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shell.nix: include gh in the default shell
-Date: Mon, 24 Mar 2025 19:12:36 +0000
-Message-ID: <392828.patch.463650fe4b52@nixpkgs.nixlore.dev>
-In-Reply-To: <392828@nixpkgs.nixlore.dev>
-References: <392828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
+Date: Mon, 24 Mar 2025 19:15:41 +0000
+Message-ID: <392804.c2749163692@nixpkgs.nixlore.dev>
+In-Reply-To: <392804@nixpkgs.nixlore.dev>
+References: <392804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392828/commits/463650fe4b52c42e50474d8e8ab32421174d0c5a
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2749163692
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub's CLI is now used by nixpkgs-review to fetch Nixpkgs evaluation
-results from GitHub Actions. Including it in the default shell will
-allow all contributors to easily log-in to GitHub when nixpkgs-review
-tries to fetch evaluation results.
+Thanks, for doing this.
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
----
- shell.nix | 3 +++
- 1 file changed, 3 insertions(+)
+The change looks reasonable at first glance, though tests should probably be updated as well.
 
-diff --git a/shell.nix b/shell.nix
-index ecb444e75ec0..d8235f187559 100644
---- a/shell.nix
-+++ b/shell.nix
-@@ -35,5 +35,8 @@ curPkgs
-     # Helper to review Nixpkgs PRs
-     # See CONTRIBUTING.md
-     nixpkgs-review
-+    # Command-line utility for working with GitHub
-+    # Used by nixpkgs-review to fetch eval results
-+    gh
-   ];
- }
+I am currently focusing on [GNOME 48](https://github.com/NixOS/nixpkgs/pull/386514) upgrade, will take a deeper look after that is done.

@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwinfo: 23.3 -> 23.4
-Date: Mon, 24 Mar 2025 05:34:07 +0000
-Message-ID: <392631.patch.f08347f7888b@nixpkgs.nixlore.dev>
-In-Reply-To: <392631@nixpkgs.nixlore.dev>
-References: <392631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Halloy: Moves alsa-lib to linux build inputs
+Date: Mon, 24 Mar 2025 05:37:25 +0000
+Message-ID: <392625.c2746946102@nixpkgs.nixlore.dev>
+In-Reply-To: <392625@nixpkgs.nixlore.dev>
+References: <392625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392631/commits/f08347f7888bd536f2a42368327026b69407d675
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392625#issuecomment-2746946102
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hw/hwinfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hw/hwinfo/package.nix b/pkgs/by-name/hw/hwinfo/package.nix
-index 15a20ebd10a8..9e6da40732ba 100644
---- a/pkgs/by-name/hw/hwinfo/package.nix
-+++ b/pkgs/by-name/hw/hwinfo/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hwinfo";
--  version = "23.3";
-+  version = "23.4";
- 
-   src = fetchFromGitHub {
-     owner = "opensuse";
-     repo = "hwinfo";
-     rev = finalAttrs.version;
--    hash = "sha256-TOW6jD7ZTA32H4oByaVkDAjUSwo9JSID7WSBYj7ZzBs=";
-+    hash = "sha256-mTkDyfdAwjJwBEp/bOYRz0zfzPSzOUEI5hp+mridZsA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392625`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- halloy

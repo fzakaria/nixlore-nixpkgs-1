@@ -1,26 +1,17 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lorem: 1.4 -> 1.5
-Date: Mon, 24 Mar 2025 07:59:17 +0000
-Message-ID: <392612.c2747216401@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 07:59:57 +0000
+Message-ID: <392612.r2709471300@nixpkgs.nixlore.dev>
 In-Reply-To: <392612@nixpkgs.nixlore.dev>
 References: <392612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392612#issuecomment-2747216401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392612#pullrequestreview-2709471300
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392612`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lorem
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

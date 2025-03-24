@@ -1,28 +1,27 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Ytermusic: return cargo.lock to git version
-Date: Mon, 24 Mar 2025 21:39:02 +0000
-Message-ID: <390235.r2711738558@nixpkgs.nixlore.dev>
-In-Reply-To: <390235@nixpkgs.nixlore.dev>
-References: <390235@nixpkgs.nixlore.dev>
+Date: Mon, 24 Mar 2025 21:51:50 +0000
+Message-ID: <390235.rc2010974430@nixpkgs.nixlore.dev>
+In-Reply-To: <390235.rc2010500681@nixpkgs.nixlore.dev>
+References: <390235@nixpkgs.nixlore.dev> <390235.rc2010500681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#pullrequestreview-2711738558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#discussion_r2010974430
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/yt/ytermusic/package.nix b/pkgs/by-name/yt/ytermusic/package.nix
+> @@ -19,14 +19,9 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -      "rusty_ytdl-0.6.6" = "sha256-htXD8v9Yd7S0iLjP6iZu94tP5KO5vbmkdUybqA7OtlU=";
+> -      "symphonia-0.5.4" = "sha256-uf0BbpqtlpZhsnV7Cm8egxjb/fXSINsOANTjDUQ4U9M=";
+> -    };
+> -  };
+> -  postPatch = "cp ${./Cargo.lock} Cargo.lock";
+> +  useFetchCargoVendor = true;
+> +
+> +  cargoHash = "sha256-5rHJ/ilARC/+9QieaLNHO4maXh/z0BDwTX7p7SBTDCc=";
 
-```
-┏━ 4 Errors: 
-┃ error: builder for '/nix/store/zl5vnqbm4izxnfwcy5krlnb6xl9685id-source.drv' failed with exit code 1
-┃ error: build of '/nix/store/zl5vnqbm4izxnfwcy5krlnb6xl9685id-source.drv' on 'ssh-ng://rosetta-builder' failed: hash mismatch in fixed-output derivation '/nix/store/zl5vnqbm4izxnfwcy5krlnb6xl9685id-source.drv':
-┃          specified: sha256-B4qey0ibBCc0BDObxgE8wR9fIERKF38EMxYPrS73b/I=
-┃             got:    sha256-nu/vedQNs5TgCG1v5qwwDTnFTyXCS2KnLVrnEhCtzCs=
-┃ error: builder for '/nix/store/n9hm7y8ks62dhi4gm9hsmp9ba46p678f-source.drv' failed with exit code 1
-┃ error: build of '/nix/store/n9hm7y8ks62dhi4gm9hsmp9ba46p678f-source.drv' on 'ssh-ng://rosetta-builder' failed: hash mismatch in fixed-output derivation '/nix/store/n9hm7y8ks62dhi4gm9hsmp9ba46p678f-source.drv':
-┃          specified: sha256-B4qey0ibBCc0BDObxgE8wR9fIERKF38EMxYPrS73b/I=
-┃             got:    sha256-nu/vedQNs5TgCG1v5qwwDTnFTyXCS2KnLVrnEhCtzCs=
-```
-Something odd is going on here.
+@Lite5h4dow my review comment referenced `cargoHash`, but you've used it for the repository hash instead.

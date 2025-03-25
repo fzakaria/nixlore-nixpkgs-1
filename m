@@ -1,40 +1,65 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Xfce updates 2025-03-25
-Date: Tue, 25 Mar 2025 14:26:59 +0000
-Message-ID: <393090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xfce.libxfce4util: 4.20.0 -> 4.20.1
+Date: Tue, 25 Mar 2025 14:27:00 +0000
+Message-ID: <393090.patch.ce2d5c051b13@nixpkgs.nixlore.dev>
+In-Reply-To: <393090@nixpkgs.nixlore.dev>
+References: <393090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393090/commits/ce2d5c051b13b6ef449ffdcf60095b6549c8eca4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We will switch to meson when the package prefers meson.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/xfce/libxfce4util/-/compare/libxfce4util-4.20.0...libxfce4util-4.20.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/393090
-base-commit: 04d59c3c24a165ec80f3d24e9e4967a189091fc9
+ .../xfce/core/libxfce4util/default.nix        | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/libxfce4util/default.nix b/pkgs/desktops/xfce/core/libxfce4util/default.nix
+index 620141aac698..dfc8f206f3db 100644
+--- a/pkgs/desktops/xfce/core/libxfce4util/default.nix
++++ b/pkgs/desktops/xfce/core/libxfce4util/default.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   mkXfceDerivation,
+   lib,
++  python3,
+   vala,
+   glib,
+   withIntrospection ?
+@@ -14,19 +15,27 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "libxfce4util";
+-  version = "4.20.0";
++  version = "4.20.1";
+ 
+-  sha256 = "sha256-0qbJSCXHsVz3XILHICFhciyz92LgMZiR7XFLAESHRGQ=";
++  sha256 = "sha256-QlT5ev4NhjR/apbgYQsjrweJ2IqLySozLYLzCAnmkfM=";
+ 
+-  nativeBuildInputs = lib.optionals withIntrospection [
+-    gobject-introspection
+-    vala # vala bindings require GObject introspection
+-  ];
++  nativeBuildInputs =
++    [
++      python3
++    ]
++    ++ lib.optionals withIntrospection [
++      gobject-introspection
++      vala # vala bindings require GObject introspection
++    ];
+ 
+   propagatedBuildInputs = [
+     glib
+   ];
+ 
++  postPatch = ''
++    patchShebangs xdt-gen-visibility
++  '';
++
+   meta = with lib; {
+     description = "Extension library for Xfce";
+     mainProgram = "xfce4-kiosk-query";

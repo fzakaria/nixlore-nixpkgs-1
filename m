@@ -1,19 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 6.12.7 -> 6.14.7
-Date: Tue, 25 Mar 2025 02:13:11 +0000
-Message-ID: <382201.c2749868136@nixpkgs.nixlore.dev>
-In-Reply-To: <382201@nixpkgs.nixlore.dev>
-References: <382201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m17n_lib: 1.8.4 -> 1.8.5
+Date: Tue, 25 Mar 2025 22:28:59 +0000
+Message-ID: <382299.merged.1742941739@nixpkgs.nixlore.dev>
+In-Reply-To: <382299@nixpkgs.nixlore.dev>
+References: <382299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382201#issuecomment-2749868136
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382299
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we upgrade to 6.14 directly?
-
-It includes this patch which fixes a quite nasty bug which breaks using glibc with C++ code:
-
-https://patchwork.kernel.org/project/linux-hardening/patch/20241218145758.701008-1-aleksander.lobakin@intel.com/
+Merged into staging as 9063c6d73373344c1e8f7d6e86125faa56be1a4c.

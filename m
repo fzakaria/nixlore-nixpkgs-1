@@ -1,27 +1,15 @@
-From: "jasoncrevier" <jasoncrevier@users.noreply.github.com>
+From: "henningphan" <henningphan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heynote: init at 2.1.3
-Date: Mon, 24 Mar 2025 23:22:59 +0000
-Message-ID: <391457.rc2011052428@nixpkgs.nixlore.dev>
-In-Reply-To: <391457.rc2009085891@nixpkgs.nixlore.dev>
-References: <391457@nixpkgs.nixlore.dev> <391457.rc2009085891@nixpkgs.nixlore.dev>
+Subject: Re: Feat: support providing a secret file to frp service
+Date: Tue, 25 Mar 2025 00:23:29 +0000
+Message-ID: <391108.c2749718124@nixpkgs.nixlore.dev>
+In-Reply-To: <391108@nixpkgs.nixlore.dev>
+References: <391108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391457#discussion_r2011052428
-X-GitHub-Login: jasoncrevier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391108#issuecomment-2749718124
+X-GitHub-Login: henningphan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/heynote/package.nix b/pkgs/by-name/he/heynote/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  extraInstallCommands = ''
-> +    mkdir -p $out/share/pixmaps $out/share/licenses/heynote
-> +    cp ${appimageContents}/heynote.png $out/share/pixmaps/
-> +    cp ${appimageContents}/heynote.desktop $out
-> +    cp ${appimageContents}/LICENSE.heynote.txt $out/share/licenses/heynote/LICENSE
-> +    mv $out/bin/${pname} $out/bin/heynote-temp
-> +    mv $out/bin/heynote-temp $out/bin/heynote
-
-You're correct, thanks -- removed that above line and it builds.
+seems we are partially blocked at least for the use case when we want to use auth.token, the server config doesnt support includes statements. Still possible to provide certs though.

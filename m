@@ -1,17 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "streadway" <streadway@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages_12: 12.4 -> 12.8
-Date: Tue, 25 Mar 2025 16:13:43 +0000
-Message-ID: <390885.c2751801307@nixpkgs.nixlore.dev>
-In-Reply-To: <390885@nixpkgs.nixlore.dev>
-References: <390885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroku: 10.2.0 -> 10.4.0
+Date: Tue, 25 Mar 2025 19:59:20 +0000
+Message-ID: <390853.c2752378646@nixpkgs.nixlore.dev>
+In-Reply-To: <390853@nixpkgs.nixlore.dev>
+References: <390853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885#issuecomment-2751801307
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390853#issuecomment-2752378646
+X-GitHub-Login: streadway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, will update the PR later today and merge.
+A workaround for `heroku redis:cli` that works for public formations is:
 
-I will add myself to the CUDA maintainers team in nixpkgs, if you don't mind, so I can catch the fallout if any.
+```console
+redis-cli --insecure --user default -u $(heroku config:get REDIS_URL -a APP_NAME | sed 's#://#://default#')
+```

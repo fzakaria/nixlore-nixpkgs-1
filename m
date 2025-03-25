@@ -1,15 +1,15 @@
-From: "khorshuheng" <khorshuheng@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: appflowy: kde windows not appearing
-Date: Tue, 25 Mar 2025 03:13:20 +0000
-Message-ID: <392685.c2749947003@nixpkgs.nixlore.dev>
-In-Reply-To: <392685@nixpkgs.nixlore.dev>
-References: <392685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chmlib: Fix build on darwin
+Date: Tue, 25 Mar 2025 03:15:13 +0000
+Message-ID: <392652.merged.1742872513@nixpkgs.nixlore.dev>
+In-Reply-To: <392652@nixpkgs.nixlore.dev>
+References: <392652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392685#issuecomment-2749947003
-X-GitHub-Login: khorshuheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392652
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexyao2015 Can you check if `kdialog` is available on your system?
+Merged into master as b49515b79f832dc309d5d9342e7d94e589658d2c.

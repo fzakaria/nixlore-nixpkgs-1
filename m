@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.blivet: 3.12.0 -> 3.12.1
-Date: Tue, 25 Mar 2025 17:44:13 +0000
-Message-ID: <393147.patch.df5d730c9e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <393147@nixpkgs.nixlore.dev>
-References: <393147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 2.0.6 -> 2.0.7
+Date: Tue, 25 Mar 2025 17:45:16 +0000
+Message-ID: <393130.rc2012622503@nixpkgs.nixlore.dev>
+In-Reply-To: <393130.patch.22e7be86f4b5@nixpkgs.nixlore.dev>
+References: <393130@nixpkgs.nixlore.dev> <393130.patch.22e7be86f4b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393147/commits/df5d730c9e0a4eea03c72c6f47d39513ddc4029c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393130#discussion_r2012622503
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/blivet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
+> @@ -84,17 +84,6 @@
+> [...]
+> -  # only redfish for x86_64
+> -  haveRedfish = stdenv.hostPlatform.isx86_64;
+> -
+> -  # only use msr if x86 (requires cpuid)
+> -  haveMSR = isx86;
+> -
+> -  # # Currently broken on Aarch64
+> -  # haveFlashrom = isx86;
 
-diff --git a/pkgs/development/python-modules/blivet/default.nix b/pkgs/development/python-modules/blivet/default.nix
-index fe09f4028541..623b61520354 100644
---- a/pkgs/development/python-modules/blivet/default.nix
-+++ b/pkgs/development/python-modules/blivet/default.nix
-@@ -35,14 +35,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "blivet";
--  version = "3.12.0";
-+  version = "3.12.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "storaged-project";
-     repo = "blivet";
-     tag = "blivet-${version}";
--    hash = "sha256-09Fs9lwZksfAIH26bHyewr7ALuVo/cpMhb5xWaifXUg=";
-+    hash = "sha256-ppX2rd1rFkRhca7F56JVQUDEQzW7Cg8ifV60URs2IMY=";
-   };
- 
-   postPatch = ''
+What happened to these?
+I'm on mobile, so I couldn't check the upstream diff yet.

@@ -1,25 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obelisk: 0.8.0 -> 0.8.1
-Date: Tue, 25 Mar 2025 08:43:41 +0000
-Message-ID: <392661.rc2011593345@nixpkgs.nixlore.dev>
-In-Reply-To: <392661.patch.4edb4b5cb60f@nixpkgs.nixlore.dev>
-References: <392661@nixpkgs.nixlore.dev> <392661.patch.4edb4b5cb60f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-python-client: 0.24.0 -> 0.24.2
+Date: Tue, 25 Mar 2025 08:46:16 +0000
+Message-ID: <392866.r2712884339@nixpkgs.nixlore.dev>
+In-Reply-To: <392866@nixpkgs.nixlore.dev>
+References: <392866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392661#discussion_r2011593345
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392866#pullrequestreview-2712884339
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/obelisk/default.nix b/pkgs/development/tools/ocaml/obelisk/default.nix
-> @@ -7,13 +7,13 @@
->  
->  ocamlPackages.buildDunePackage rec {
->    pname = "obelisk";
-> -  version = "0.8.0";
-> +  version = "0.8.1";
->    duneVersion = "3";
+Approved.
 
-```suggestion
-```
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

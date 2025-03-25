@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xpra: html5 + systemd support
-Date: Tue, 25 Mar 2025 00:18:05 +0000
-Message-ID: <392598.rc2011092087@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 00:18:46 +0000
+Message-ID: <392598.rc2011092794@nixpkgs.nixlore.dev>
 In-Reply-To: <392598.rc2011021552@nixpkgs.nixlore.dev>
 References: <392598@nixpkgs.nixlore.dev> <392598.rc2011021552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392598#discussion_r2011092087
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392598#discussion_r2011092794
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
-BTW it's not a python library, it just uses python to build the frontend
+Ok makes sense then!

@@ -1,15 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_hyprlandPlugins.hyprscroller:_0-unstable-2025-0?= =?utf-8?q?3-07_->_0-unstable-202=E2=80=A6?=
-Date: Tue, 25 Mar 2025 16:45:12 +0000
-Message-ID: <393050.merged.1742921112@nixpkgs.nixlore.dev>
-In-Reply-To: <393050@nixpkgs.nixlore.dev>
-References: <393050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pcodec: init at 0.4.2
+Date: Tue, 25 Mar 2025 16:45:46 +0000
+Message-ID: <392913.rc2012520253@nixpkgs.nixlore.dev>
+In-Reply-To: <392913.rc2011086660@nixpkgs.nixlore.dev>
+References: <392913@nixpkgs.nixlore.dev> <392913.rc2011086660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393050
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392913#discussion_r2012520253
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3181957f1e76766852006d6d6e0a9045b4bd0104.
+> diff --git a/pkgs/development/python-modules/pcodec/default.nix b/pkgs/development/python-modules/pcodec/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    rustPlatform.maturinBuildHook
+> +    rustc
+> +  ];
+> +
+> +  dependencies = [ numpy ];
+> +
+> +  pythonImportsCheck = [ "pcodec" ];
+> +
+
+done, thanks!

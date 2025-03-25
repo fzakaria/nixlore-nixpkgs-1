@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dash: 3.0.0 -> 3.0.2
-Date: Tue, 25 Mar 2025 18:32:57 +0000
-Message-ID: <393150.reopened.1742927577@nixpkgs.nixlore.dev>
-In-Reply-To: <393150@nixpkgs.nixlore.dev>
-References: <393150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.98.2.25072 -> 1.98.2.25078
+Date: Tue, 25 Mar 2025 18:33:49 +0000
+Message-ID: <393154.r2714825520@nixpkgs.nixlore.dev>
+In-Reply-To: <393154@nixpkgs.nixlore.dev>
+References: <393154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393150
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393154#pullrequestreview-2714825520
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>

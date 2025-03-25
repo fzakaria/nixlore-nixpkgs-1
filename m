@@ -1,31 +1,91 @@
-From: "K900" <me@0upti.me>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.misc: don't build docs
-Date: Tue, 25 Mar 2025 16:35:32 +0000
-Message-ID: <393128.patch.b140839dd255@nixpkgs.nixlore.dev>
-In-Reply-To: <393128@nixpkgs.nixlore.dev>
-References: <393128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: Install shell completion
+Date: Tue, 25 Mar 2025 16:35:55 +0000
+Message-ID: <393103.c2751866559@nixpkgs.nixlore.dev>
+In-Reply-To: <393103@nixpkgs.nixlore.dev>
+References: <393103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393128/commits/b140839dd25520a907f1b002e1a9c3cdc529dacc
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393103#issuecomment-2751866559
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They're not used, saves a statistically insignificant amount of Hydra time.
----
- nixos/tests/misc.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/misc.nix b/nixos/tests/misc.nix
-index 5734b900f152..55d719aeafbb 100644
---- a/nixos/tests/misc.nix
-+++ b/nixos/tests/misc.nix
-@@ -19,7 +19,6 @@ import ./make-test-python.nix (
-           }
-         ];
-         environment.variables.EDITOR = lib.mkOverride 0 "emacs";
--        documentation.nixos.enable = lib.mkOverride 0 true;
-         systemd.tmpfiles.rules = [ "d /tmp 1777 root root 10d" ];
-         systemd.tmpfiles.settings."10-test"."/tmp/somefile".d = { };
-         virtualisation.fileSystems = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 393103`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14064970294
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-393103-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/j7n0s53mwfyi007x36bk16b1024aq4k4-mcap-cli-0.0.46
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-393103-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/w4nw3kbmjiaa2biqr84p6acqbjyn6fqa-mcap-cli-0.0.46
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-393103-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/jsi57p1ar9y15swi13rynkrrxwgbsyfd-mcap-cli-0.0.46
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-393103-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/5nvhha6z9xsj8q6ysqy278v7vy80jc0g-mcap-cli-0.0.46
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcap-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcap-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mcap-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mcap-cli

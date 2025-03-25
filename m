@@ -1,17 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomlq:_0.1.6_=E2=86=92_0.2.2?=
-Date: Tue, 25 Mar 2025 18:01:18 +0000
-Message-ID: <390198.c2752107539@nixpkgs.nixlore.dev>
-In-Reply-To: <390198@nixpkgs.nixlore.dev>
-References: <390198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2025.2 -> 2025.8
+Date: Tue, 25 Mar 2025 21:29:13 +0000
+Message-ID: <390126.c2752590491@nixpkgs.nixlore.dev>
+In-Reply-To: <390126@nixpkgs.nixlore.dev>
+References: <390126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390198#issuecomment-2752107539
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390126#issuecomment-2752590491
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be possible for me to add a commit to this PR? I need to update my maintainer info as it's using my old GH username and I don't wanna open a whole other PR for it
+> @NickCao what is your opinion on merging this? The segmentation fault is an issue in Halloy, not the package, and it doesn't really affect the functionality of the application.
 
-I am not sure if there is a canonical way to do this, but I’ll gladly cherry‐pick another commit.
+It's still a bad practice to ship a known broken package (I know the break is subtle and does not directly affect daily use). Now that upstream is aware of the issue let's see if we can wait for the next release where this is fixed.

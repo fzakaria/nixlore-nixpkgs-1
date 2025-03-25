@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wike: fix gnome shell search integration
-Date: Tue, 25 Mar 2025 18:04:02 +0000
-Message-ID: <376292.rc2012662720@nixpkgs.nixlore.dev>
-In-Reply-To: <376292.rc1939781054@nixpkgs.nixlore.dev>
-References: <376292@nixpkgs.nixlore.dev> <376292.rc1939781054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-01-10 -> 1.21.1-unstable-2025-02-28
+Date: Tue, 25 Mar 2025 18:47:24 +0000
+Message-ID: <376533.merged.1742928444@nixpkgs.nixlore.dev>
+In-Reply-To: <376533@nixpkgs.nixlore.dev>
+References: <376533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376292#discussion_r2012662720
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376533
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wike/package.nix b/pkgs/by-name/wi/wike/package.nix
-> @@ -61,6 +65,7 @@ python3.pkgs.buildPythonApplication rec {
->      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
->  
->      patchShebangs --update $out/share/wike/wike-sp
-> +    wrapPythonProgramsIn "$out/share/wike" "$out $pythonPath"
-
-Sounds like pretty nice idea :)
+Merged into master as ec5b957962c91bd1dedc8cbb064d423f868d29d9.

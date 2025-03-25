@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbip-ssh: init at 0-unstable-2024-10-09
-Date: Mon, 24 Mar 2025 12:29:23 +0000
-Message-ID: <374864.r2710215036@nixpkgs.nixlore.dev>
-In-Reply-To: <374864@nixpkgs.nixlore.dev>
-References: <374864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
+Date: Tue, 25 Mar 2025 16:52:54 +0000
+Message-ID: <374694.c2751920668@nixpkgs.nixlore.dev>
+In-Reply-To: <374694@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374864#pullrequestreview-2710215036
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#issuecomment-2751920668
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Gentle ping @SuperSandro2000, please look at my fixes/comments and update your reviews.

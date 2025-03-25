@@ -1,61 +1,47 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vvenc: 1.13.0 -> 1.13.1
-Date: Tue, 25 Mar 2025 19:36:06 +0000
-Message-ID: <393178.patch.d88852f1e946@nixpkgs.nixlore.dev>
-In-Reply-To: <393178@nixpkgs.nixlore.dev>
-References: <393178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hickory-dns: use stable updater
+Date: Tue, 25 Mar 2025 19:39:26 +0000
+Message-ID: <393179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393178/commits/d88852f1e946a82bc73bafb620d23d943814753c
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393179
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vv/vvenc/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Should have been included with #393065
 
-diff --git a/pkgs/by-name/vv/vvenc/package.nix b/pkgs/by-name/vv/vvenc/package.nix
-index 9efe72fd7f7d..978c40798a8d 100644
---- a/pkgs/by-name/vv/vvenc/package.nix
-+++ b/pkgs/by-name/vv/vvenc/package.nix
-@@ -5,11 +5,12 @@
-   gitUpdater,
-   testers,
-   cmake,
-+  nlohmann_json,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vvenc";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   outputs = [
-     "out"
-@@ -20,8 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "fraunhoferhhi";
-     repo = "vvenc";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-9fWKunafTniBsY9hK09+xYwvB7IgGPhZmgqauPHgB/g=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DPR1HmUYTjhKI+gTHERtxqThZ5oKKMoqYsfE709IrhA=";
-   };
- 
-   patches = [ ./unset-darwin-cmake-flags.patch ];
-@@ -33,10 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-   );
- 
-+  buildInputs = [ nlohmann_json ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
-     (lib.cmakeBool "VVENC_INSTALL_FULLFEATURE_APP" true)
-+    (lib.cmakeBool "VVENC_ENABLE_THIRDPARTY_JSON" true)
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-   ];
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393179
+base-commit: 40c368645497aa7aba319af24a8af1c97772093b

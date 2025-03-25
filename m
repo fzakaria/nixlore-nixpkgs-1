@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melange: 0.22.0 -> 0.23.4
-Date: Tue, 25 Mar 2025 02:45:26 +0000
-Message-ID: <392950.patch.0f27483fd2c8@nixpkgs.nixlore.dev>
-In-Reply-To: <392950@nixpkgs.nixlore.dev>
-References: <392950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eartag: 0.6.4 -> 0.6.5
+Date: Tue, 25 Mar 2025 02:45:35 +0000
+Message-ID: <392584.r2712154439@nixpkgs.nixlore.dev>
+In-Reply-To: <392584@nixpkgs.nixlore.dev>
+References: <392584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392950/commits/0f27483fd2c875ba8e81c438fe4ccac098d9e091
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392584#pullrequestreview-2712154439
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melange/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/me/melange/package.nix b/pkgs/by-name/me/melange/package.nix
-index 104b8b260233..2504292861c9 100644
---- a/pkgs/by-name/me/melange/package.nix
-+++ b/pkgs/by-name/me/melange/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "melange";
--  version = "0.22.0";
-+  version = "0.23.4";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-i6H8fjSc8ui4RTUxDARPF3b6Fkxxj9C6ZJHDEvbKg94=";
-+    hash = "sha256-3/iENeBC2kaHu3G5eWiRJgj/NbjOfj4/1LjrXQYedVo=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -26,7 +26,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-oWZXzT0SbKoZPdOg+jWCSJovBH3s5PKoitDq6HyEPU8=";
-+  vendorHash = "sha256-PMuavQeRs1t4Ianv5gSp/mtrzW0gIzFzIVUWHbIc9rU=";
- 
-   subPackages = [ "." ];
- 
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

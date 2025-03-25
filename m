@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mumble: crash on launch (missing paths/libs?)
-Date: Tue, 25 Mar 2025 16:08:51 +0000
-Message-ID: <392992.c2751786862@nixpkgs.nixlore.dev>
-In-Reply-To: <392992@nixpkgs.nixlore.dev>
-References: <392992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-functions-core-tools: 4.0.6610 -> 4.0.7030
+Date: Tue, 25 Mar 2025 16:23:03 +0000
+Message-ID: <392858.r2714407449@nixpkgs.nixlore.dev>
+In-Reply-To: <392858@nixpkgs.nixlore.dev>
+References: <392858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392992#issuecomment-2751786862
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392858#pullrequestreview-2714407449
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toastal I'm not sure if it's related, but please test if it works without #383163. That got merged a few weeks ago.
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>

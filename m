@@ -1,15 +1,31 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.9+tod1
-Date: Tue, 25 Mar 2025 13:05:37 +0000
-Message-ID: <388905.c2751200303@nixpkgs.nixlore.dev>
-In-Reply-To: <388905@nixpkgs.nixlore.dev>
-References: <388905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Tue, 25 Mar 2025 13:22:27 +0000
+Message-ID: <388735.rc2012089024@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.rc2006205219@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.rc2006205219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388905#issuecomment-2751200303
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2012089024
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an issue [upstream](https://gitlab.freedesktop.org/3v1n0/libfprint-tod-vfs0090/-/issues/2), in the meanwhile we could use the overlay for `libfprint-2-tod1-vfs0090` I guess.
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  pythonImportsCheck = [
+> +    "cut_cross_entropy"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
+> +    homepage = "https://github.com/apple/ml-cross-entropy";
+> +    license = lib.licenses.asl20;
+
+> This is Apple Sample Code License. I'm doubting whether this is free license or not, mainly because it stated "Apple grants you a **personal**, non-exclusive license", but it did not limit business use particularly.
+
+It’s fine, since they grant a “personal” licence to anyone in return for following the standard permissive licence requirements, and that licence includes permission to redistribute.
+
+It should be added as `lib.licenses.aml`, maybe in a separate PR.

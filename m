@@ -1,19 +1,29 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krep: init at 0.3.4
-Date: Tue, 25 Mar 2025 17:35:10 +0000
-Message-ID: <392965.r2714621373@nixpkgs.nixlore.dev>
-In-Reply-To: <392965@nixpkgs.nixlore.dev>
-References: <392965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix propagatedUserEnvPkgs when __structuredAttrs is true again
+Date: Tue, 25 Mar 2025 17:40:37 +0000
+Message-ID: <392928.c2752054697@nixpkgs.nixlore.dev>
+In-Reply-To: <392928@nixpkgs.nixlore.dev>
+References: <392928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392965#pullrequestreview-2714621373
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392928#issuecomment-2752054697
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What attribute do you want tested?
 
-lgtm
+I would like to see if
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+```nix
+pkgs.hello.overrideAttrs { __structuredAttrs = true; propagatedUserEnvPkgs = [ null pkgs.bash ]; }
+```
+
+built output produces the correct `$out/nix-support/propagated-user-env-packages` file.
+
+I would be curious about the result for `[ null null pkgs.bash ]` and `[ null null ]` as well.
+
+> I'll spin up a build on my Ampere system at home.
+
+Thanks a lot!

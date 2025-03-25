@@ -1,17 +1,29 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mumble: crash on launch (missing paths/libs?)
-Date: Tue, 25 Mar 2025 19:23:14 +0000
-Message-ID: <392992.c2752303618@nixpkgs.nixlore.dev>
-In-Reply-To: <392992@nixpkgs.nixlore.dev>
-References: <392992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix propagatedUserEnvPkgs when __structuredAttrs is true again
+Date: Tue, 25 Mar 2025 19:26:33 +0000
+Message-ID: <392928.c2752310313@nixpkgs.nixlore.dev>
+In-Reply-To: <392928@nixpkgs.nixlore.dev>
+References: <392928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392992#issuecomment-2752303618
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392928#issuecomment-2752310313
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@felixsinger](https://github.com/felixsinger) best course of action to do that? Pull in an old Nipkgs pin for Mumble … or overlay on old Poco?
+> I would like to see if
+> 
+> ```nix
+> pkgs.hello.overrideAttrs { __structuredAttrs = true; propagatedUserEnvPkgs = [ null pkgs.bash ]; }
+> ```
+> 
+> built output produces the correct `$out/nix-support/propagated-user-env-packages` file.
+> 
+> I would be curious about the result for `[ null null pkgs.bash ]` and `[ null null ]` as well.
 
-You are using the unstable channel? Then I would clone nixpkgs, checkout `nixos-unstable` and revert the related commits from that pull request. Then either build a new derivation with `nixos-rebuild switch -I nixpkgs=<path_to_your_repo>` or just build Mumble within the repository with `nix-build -A mumble`.
+Ok it built and only has bash interactive in it.
+
+```
+ /nix/store/63j885krhx6yc0dv8z5z5csg97ihz7hy-bash-interactive-5.2p37
+```

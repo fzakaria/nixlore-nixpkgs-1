@@ -1,32 +1,26 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] krep: init at 0.3.4
-Date: Tue, 25 Mar 2025 06:47:52 +0000
-Message-ID: <392965.rc2011430214@nixpkgs.nixlore.dev>
-In-Reply-To: <392965.patch.972cbe56cbca@nixpkgs.nixlore.dev>
-References: <392965@nixpkgs.nixlore.dev> <392965.patch.972cbe56cbca@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 06:48:08 +0000
+Message-ID: <392965.c2750253079@nixpkgs.nixlore.dev>
+In-Reply-To: <392965@nixpkgs.nixlore.dev>
+References: <392965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392965#discussion_r2011430214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392965#issuecomment-2750253079
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krep/package.nix b/pkgs/by-name/kr/krep/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  buildPhase = ''
-> +    ENABLE_ARCH_DETECTION=0 make
-> +  '';
-> +
-> +  installPhase = ''
-> +    make install PREFIX=$out
-> +  '';
-> +
+## `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  doInstallCheck = true;
-  nativeInstallCheck = [ versionCheckHook ];
+Command: `nixpkgs-review pr 392965`
 
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- krep

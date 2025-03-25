@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dbalan" <dbalan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.castor: 0.22.1 -> 0.23.0
-Date: Tue, 25 Mar 2025 07:39:54 +0000
-Message-ID: <389253.c2750358353@nixpkgs.nixlore.dev>
-In-Reply-To: <389253@nixpkgs.nixlore.dev>
-References: <389253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: init at 0.10.9-unstable-2025-03-11
+Date: Tue, 25 Mar 2025 10:31:44 +0000
+Message-ID: <389363.c2750804797@nixpkgs.nixlore.dev>
+In-Reply-To: <389363@nixpkgs.nixlore.dev>
+References: <389363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389253#issuecomment-2750358353
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389363#issuecomment-2750804797
+X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> weird, I am able to paste stuff copied from Thunar and from a screenshot application.
+(my wm is sway)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-389253-to-release-24.11 origin/release-24.11
-cd .worktree/backport-389253-to-release-24.11
-git switch --create backport-389253-to-release-24.11
-git cherry-pick -x 1949dc49aa61f665d71b9084c9c7bde0b6a889a1
-```
+I was testing with `pcmanfm`, also on sway. Just tested using thunar -- copy-paste works!
+
+Pasting with pcmanfm creates the necessary entries in the note, but the file does not get copied
+![screenshot-2025-Mar-25-11-28](https://github.com/user-attachments/assets/9c60af91-13a2-4817-a453-964f01048ef2)

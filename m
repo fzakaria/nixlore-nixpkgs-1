@@ -1,55 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cjuniorfox" <cjuniorfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dash: 3.0.0 -> 3.0.2
-Date: Tue, 25 Mar 2025 17:46:53 +0000
-Message-ID: <393150.patch.3bd056cf711a@nixpkgs.nixlore.dev>
-In-Reply-To: <393150@nixpkgs.nixlore.dev>
-References: <393150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cups brother dcpt500wlpr package
+Date: Tue, 25 Mar 2025 17:47:20 +0000
+Message-ID: <393151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393150/commits/3bd056cf711a7013df6660f8d9a0a29dcb35e1ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393151
+X-GitHub-Login: cjuniorfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Add support for the Brother DCP-T500W Network printer. https://support.brother.com/g/b/downloadhowto.aspx?c=br&lang=pt&prod=dcpt500w_all&os=128&dlid=dlf101957_000&flang=4&type3=561
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index fb0ac0ccbb68..8f2c0f969586 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -16,7 +16,6 @@
-   dash-core-components,
-   dash-table,
-   importlib-metadata,
--  stringcase,
-   typing-extensions,
-   requests,
-   retrying,
-@@ -37,14 +36,14 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "3.0.0";
-+  version = "3.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = "dash";
-     tag = "v${version}";
--    hash = "sha256-plGYBMwVQLBar48nv2BIH7ttfXM8Dnb3E0sPOZ2Et2M=";
-+    hash = "sha256-cBFSqp4GWnWJQtaCWdfbLj+C7fT8XSA0SpxK8MU5LT0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -83,7 +82,6 @@ buildPythonPackage rec {
-     dash-core-components
-     dash-table
-     importlib-metadata
--    stringcase
-     typing-extensions
-     requests
-     retrying
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393151
+base-commit: fb0fb09b5c914a4821e518bd8d11fbd86efe31d4

@@ -1,82 +1,51 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polkit: fix building with useSystemd = false
-Date: Tue, 25 Mar 2025 10:43:54 +0000
-Message-ID: <393045.patch.f55c3eeab57b@nixpkgs.nixlore.dev>
-In-Reply-To: <393045@nixpkgs.nixlore.dev>
-References: <393045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logstalgia: 1.1.2 -> 1.1.4
+Date: Tue, 25 Mar 2025 10:44:26 +0000
+Message-ID: <393046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393045/commits/f55c3eeab57bfd1c35a53d23d734675fe820b5dc
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393046
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PKG_CONFIG_* environment variables are only read from when
-systemd.pc is found.  This meant that the ! test -e "$DESTDIR" check
-would fail when built without systemd.  Avoid that by handling the
-systemd files unconditionally installed in lib the same way we do
-for etc.
----
- pkgs/by-name/po/polkit/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Release notes:
+- https://github.com/acaudwell/Logstalgia/releases/tag/logstalgia-1.1.4
+- https://github.com/acaudwell/Logstalgia/releases/tag/logstalgia-1.1.3
 
-diff --git a/pkgs/by-name/po/polkit/package.nix b/pkgs/by-name/po/polkit/package.nix
-index 1ecf173e5608..fdd957b47b9f 100644
---- a/pkgs/by-name/po/polkit/package.nix
-+++ b/pkgs/by-name/po/polkit/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   pkg-config,
-   glib,
-   expat,
-@@ -61,6 +62,12 @@ stdenv.mkDerivation rec {
-     # Allow changing base for paths in pkg-config file as before.
-     # https://gitlab.freedesktop.org/polkit/polkit/-/merge_requests/100
-     ./0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
-+
-+    (fetchpatch {
-+      name = "elogind.patch";
-+      url = "https://github.com/polkit-org/polkit/commit/55ee1b70456eca8281dda9612c485c619122f202.patch";
-+      hash = "sha256-XOsDyYFBDWxs0PGAgqm3OSUycKR8fYa2ySZqBl8EX7E=";
-+    })
-   ];
- 
-   depsBuildBuild = [
-@@ -120,10 +127,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   env = {
--    PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
--    PKG_CONFIG_SYSTEMD_SYSUSERS_DIR = "${placeholder "out"}/lib/sysusers.d";
--    PKG_CONFIG_SYSTEMD_TMPFILES_DIR = "${placeholder "out"}/lib/tmpfiles.d";
--
-     # HACK: We want to install policy files files to $out/share but polkit
-     # should read them from /run/current-system/sw/share on a NixOS system.
-     # Similarly for config files in /etc.
-@@ -144,6 +147,7 @@ stdenv.mkDerivation rec {
-       "-Dtests=${lib.boolToString doCheck}"
-       "-Dgtk_doc=${lib.boolToString withIntrospection}"
-       "-Dman=true"
-+      "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       "-Dsession_tracking=${if useSystemd then "logind" else "elogind"}"
-@@ -172,9 +176,13 @@ stdenv.mkDerivation rec {
-         mv "$DESTDIR/''${!o}" "''${!o}"
-     done
-     mv "$DESTDIR/etc" "$out"
-+    mv "$DESTDIR/usr/lib"/{sysusers,tmpfiles}.d "$out/lib"
-     mv "$DESTDIR${system}/share"/* "$out/share"
-     # Ensure we did not forget to install anything.
--    rmdir --parents --ignore-fail-on-non-empty "$DESTDIR${builtins.storeDir}" "$DESTDIR${system}/share"
-+    rmdir --parents --ignore-fail-on-non-empty \
-+        "$DESTDIR${builtins.storeDir}" \
-+        "$DESTDIR/usr/lib" \
-+        "$DESTDIR${system}/share"
-     ! test -e "$DESTDIR"
-   '';
- 
+Resolves https://github.com/NixOS/nixpkgs/issues/392688.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393046
+base-commit: 1fcfb2dceaa75e8a932a6f05be15985e68886b3f

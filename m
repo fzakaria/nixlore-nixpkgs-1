@@ -1,63 +1,47 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: simplify auto-non-generated using `lib.pipe`
-Date: Tue, 25 Mar 2025 17:56:46 +0000
-Message-ID: <393152.rc2012646337@nixpkgs.nixlore.dev>
-In-Reply-To: <393152.rc2012637083@nixpkgs.nixlore.dev>
-References: <393152@nixpkgs.nixlore.dev> <393152.rc2012637083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.waymax: init at 0-unstable-2025-03-25
+Date: Tue, 25 Mar 2025 17:58:41 +0000
+Message-ID: <393155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393152#discussion_r2012646337
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393155
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
-> @@ -33,9 +33,15 @@ let
-> [...]
->    nonGeneratedPlugins =
->      self: super:
-> -    lib.mapAttrs (name: _: callPackage (./non-generated + "/${name}") { }) (
-> -      lib.filterAttrs (name: type: type == "directory") (builtins.readDir ./non-generated)
-> -    );
-> +    let
-> +      nonGenerated = ./non-generated;
-> +      call = name: callPackage (nonGenerated + "/${name}") { };
+cc @justinfu distributing waymax!
 
-Do you prefer:
+## Things done
 
-```diff
-diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
-index 0fa6e19e3159..b9b1b049accc 100644
---- a/pkgs/applications/editors/vim/plugins/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/default.nix
-@@ -33,14 +33,10 @@ let
- 
-   nonGeneratedPlugins =
-     self: super:
--    let
--      nonGenerated = ./non-generated;
--      call = name: callPackage (nonGenerated + "/${name}") { };
--    in
--    lib.pipe nonGenerated [
-+    lib.pipe ./non-generated [
-       builtins.readDir
-       (lib.filterAttrs (_: type: type == "directory"))
--      (builtins.mapAttrs (name: _: call name))
-+      (builtins.mapAttrs (name: _: callPackage (./non-generated + "/${name}") { }))
-     ];
- 
-   plugins = callPackage ./generated.nix {
-```
-
-?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-My thought process was having the `call` binding defined in a `let..in` block kept the line length and per-line complexity low on the `mapAttrs` line.
+Add a :+1: [reaction] to [pull requests you find important].
 
-I was also kinda imagining that down the line a scoped `callPackage` or a `callPackageWith` (custom auto-args) might end up being used for calling vim plugins, and having a separate binding would make that easier to implement neatly.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-I'm happy to change to whichever style you prefer.
+GitHub: https://github.com/NixOS/nixpkgs/pull/393155
+base-commit: 657dd8d7cd99764396d2a0c4b1b8b59ab0b9ca3b

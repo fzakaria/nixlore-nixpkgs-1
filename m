@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildPgrxExtension: mark packages as broken on darwin
-Date: Tue, 25 Mar 2025 13:44:12 +0000
-Message-ID: <392868.rc2012141142@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 13:45:10 +0000
+Message-ID: <392868.rc2012144020@nixpkgs.nixlore.dev>
 In-Reply-To: <392868.rc2011968429@nixpkgs.nixlore.dev>
 References: <392868@nixpkgs.nixlore.dev> <392868.rc2011968429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#discussion_r2012141142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#discussion_r2012144020
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,10 @@ Content-Transfer-Encoding: 8bit
 > +      # See comment in postgresql's generic.nix doInstallCheck section
 > +      broken = stdenv.hostPlatform.isDarwin;
 
-Eh, no, it would be the other way around. Nobody can opt-out - they would **all** be marked as broken on darwin. But if a package is broken in a different condition as well, that would be preserved.
+Ah, not true. I meant to write `||` instead of `or`...
+
+So my proposal would be:
+
+```suggestion
+      broken = args.meta.broken || stdenv.hostPlatform.isDarwin;
+```

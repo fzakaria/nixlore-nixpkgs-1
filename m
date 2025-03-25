@@ -1,15 +1,30 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Halloy: Moves alsa-lib to linux build inputs
-Date: Tue, 25 Mar 2025 17:51:39 +0000
-Message-ID: <392625.c2752081674@nixpkgs.nixlore.dev>
-In-Reply-To: <392625@nixpkgs.nixlore.dev>
-References: <392625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xpra: html5 + systemd support
+Date: Tue, 25 Mar 2025 17:55:35 +0000
+Message-ID: <392598.c2752091779@nixpkgs.nixlore.dev>
+In-Reply-To: <392598@nixpkgs.nixlore.dev>
+References: <392598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392625#issuecomment-2752081674
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392598#issuecomment-2752091779
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#393148 appears to be a more polished version of this pull request
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392598`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- xpra
+- xpra-html5
+- xpra.dist
+- xpraWithNvenc
+- xpraWithNvenc.dist

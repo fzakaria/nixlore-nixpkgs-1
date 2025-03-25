@@ -1,27 +1,27 @@
-From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
-Date: Tue, 25 Mar 2025 11:26:15 +0000
-Message-ID: <388939.rc2011890188@nixpkgs.nixlore.dev>
-In-Reply-To: <388939.rc2007497323@nixpkgs.nixlore.dev>
-References: <388939@nixpkgs.nixlore.dev> <388939.rc2007497323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Tue, 25 Mar 2025 12:02:02 +0000
+Message-ID: <388735.rc2011942562@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.rc2006205219@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.rc2006205219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r2011890188
-X-GitHub-Login: MatthieuBarthel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2011942562
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postal.nix b/nixos/modules/services/mail/postal.nix
-> @@ -0,0 +1,530 @@
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +            AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-> +            CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-> +          };
-> +        };
+> +  pythonImportsCheck = [
+> +    "cut_cross_entropy"
+> +  ];
 > +
-> +        postal-web = serviceDefaults // {
-> +          serviceConfig = serviceConfigDefaults // {
-> +            ExecStart = "${pkgs.postal}/bin/postal web-server";
+> +  meta = with lib; {
+> +    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
+> +    homepage = "https://github.com/apple/ml-cross-entropy";
+> +    license = lib.licenses.asl20;
 
-I had to replace `eval` by `exec` in the postal executable (done in the package), this avoids to create a sub-process and puma now works with systemd-notify. I checked the other services and they don't support it, seems good to me.
+This is Apple Sample Code License. I'm doubting whether this is free license or not, mainly because it stated "Apple grants you a **personal**, non-exclusive license", but it did not limit business use particularly.

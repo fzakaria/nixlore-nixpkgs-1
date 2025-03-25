@@ -1,47 +1,140 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fetchurl: add `unpacked` passthru
-Date: Tue, 25 Mar 2025 01:45:55 +0000
-Message-ID: <392938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetchurl: add `unpacked` passthru
+Date: Tue, 25 Mar 2025 01:45:56 +0000
+Message-ID: <392938.patch.c903654ffade@nixpkgs.nixlore.dev>
+In-Reply-To: <392938@nixpkgs.nixlore.dev>
+References: <392938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392938/commits/c903654ffade9b91989286962f6c6dad9059fa9e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`some-package.src.unpacked` is great convenience to have when you want to for example view the `setup.py` or `pyproject.toml` file in the `src` of a `fetchPypi` package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/build-helpers/fetchers.chapter.md   | 12 +++++-
+ pkgs/build-support/fetchurl/default.nix | 56 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  1 +
+ 3 files changed, 68 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392938
-base-commit: 77f77a046ad361fad11c36d38da4cf99c617ae5e
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index fd7b41f64c70..18cee0a22228 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -399,6 +399,17 @@ If `pname` and `version` are specified, `fetchurl` will use those values and wil
+ 
+ : The same `url` attribute passed in the argument to `fetchurl`.
+ 
++`unpacked` (Derivation)
++
++: A convenience derivation for quick access to downloaded archives, as unpacked by the standard [`unpackPhase`](#ssec-unpack-phase) in [`stdenv`](#chap-stdenv).
++  If `recursiveHash` is set to `true` then this output will avoid unnecessary builds and reference the `fetchurl` result directly.
++
++  This attribute can be quickly built with e.g. `nix-build . -A hello.src.unpacked`.
++  Internally it makes use of `pkgs.srcOnly`, but it will not apply any patches since it is not aware of any.
++
++  Using this will push duplicate data to the store.
++  As such it will raise a warning on instantiation, primarily to disallow use within Nixpkgs.
++
+ ### Examples {#ssec-pkgs-fetchers-fetchurl-examples}
+ 
+ :::{.example #ex-fetchers-fetchurl-nixpkgs-version}
+@@ -928,4 +939,3 @@ fetchtorrent {
+ 
+ - `config`: When using `transmission` as the `backend`, a json configuration can
+   be supplied to transmission. Refer to the [upstream documentation](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md) for information on how to configure.
+-
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 9575d98960fe..75584731d2ea 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -5,6 +5,7 @@
+   },
+   stdenvNoCC,
+   curl, # Note that `curl' may be `null', in case of the native stdenvNoCC.
++  srcOnly ? null,
+   cacert ? null,
+ }:
+ 
+@@ -199,6 +200,9 @@ assert
+       curlOptsList = [ ${lib.concatMapStringsSep " " lib.strings.escapeNixString curlOpts} ];'' true;
+ 
+ stdenvNoCC.mkDerivation (
++  # This is only for access to '_finalAttrs.finalPackage', please
++  # avoid referencing '_finalAttrs' for treewide eval performance reasons
++  _finalAttrs:
+   (
+     if (pname != "" && version != "") then
+       { inherit pname version; }
+@@ -273,6 +277,58 @@ stdenvNoCC.mkDerivation (
+     inherit meta;
+     passthru = {
+       inherit url;
++      /**
++        A convenience derivation for quick access to downloaded
++        archives, as unpacked by the standard `unpackPhase` in `stdenv`.
++        If `recursiveHash` is set to `true` then this output will avoid
++        unnecessary builds and reference the `fetchurl` result directly.
++
++        This attribute can be quickly built with e.g. `nix-build . -A hello.src.unpacked`.
++        Internally it makes use of `pkgs.srcOnly`, but it will not apply any patches
++        since it is not aware of any.
++
++        Using this will push duplicate data to the store.
++        As such it will raise a warning on instantiation, primarily to disallow use within Nixpkgs.
++
++        # Examples
++
++        ```shell
++        $ nix-build . -A hello.src.unpacked
++        trace: evaluation warning: Avoid using `(fetchurl {...}).unpacked` in derivations as it will push duplicate data to the store and any cache.
++        this derivation will be built:
++          /nix/store/00b1nzgl2pdnxxardrbxv3349xvhcvz3-hello-2.12.1.tar.gz-unpacked-source.drv
++          building '/nix/store/00b1nzgl2pdnxxardrbxv3349xvhcvz3-hello-2.12.1.tar.gz-unpacked-source.drv'
++        Running phase: unpackPhase
++        unpacking source archive /nix/store/pa10z4ngm0g83kx9mssrqzz30s84vq7k-hello-2.12.1.tar.gz
++        source root is hello-2.12.1
++        setting SOURCE_DATE_EPOCH to timestamp 1653865426 of file "hello-2.12.1/ChangeLog"
++        $ head -n2 result/README
++        This is the README file for the GNU Hello distribution.
++        Hello prints a friendly greeting.  It also serves as a sample GNU
++        ```
++      */
++      unpacked =
++        lib.warnOnInstantiate
++          "Avoid using `(fetchurl {...}).unpacked` in derivations as it will push duplicate data to the store and any cache."
++          (
++            if srcOnly == null then
++              null # early on bootstrap, not needed
++            else if recursiveHash then
++              lib.removeAttrs _finalAttrs.finalPackage [ "unpacked" ]
++              // {
++                passthru = removeAttrs _finalAttrs.finalPackage.passthru [ "unpacked" ];
++              }
++            else
++              srcOnly {
++                name = "${_finalAttrs.finalPackage.name}-unpacked";
++                src = _finalAttrs.finalPackage;
++                stdenv = stdenvNoCC;
++                inherit preferLocalBuild;
++                passthru = {
++                  inherit url;
++                } // passthru;
++              }
++          );
+     } // passthru;
+   }
+ )
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2abb8a327f4..b5523cb12796 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -643,6 +643,7 @@ with pkgs;
+       makeOverridable (import ../build-support/fetchurl) {
+         inherit lib stdenvNoCC buildPackages;
+         inherit cacert;
++        inherit srcOnly;
+         curl = buildPackages.curlMinimal.override (old: rec {
+           # break dependency cycles
+           fetchurl = stdenv.fetchurlBoot;

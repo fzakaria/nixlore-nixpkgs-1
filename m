@@ -1,32 +1,35 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.39.0 -> 5.46.0
-Date: Tue, 25 Mar 2025 08:08:05 +0000
-Message-ID: <388179.c2750416851@nixpkgs.nixlore.dev>
-In-Reply-To: <388179@nixpkgs.nixlore.dev>
-References: <388179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
+Date: Tue, 25 Mar 2025 21:38:25 +0000
+Message-ID: <388067.rc2012977335@nixpkgs.nixlore.dev>
+In-Reply-To: <388067.patch.2bd9e401fd39@nixpkgs.nixlore.dev>
+References: <388067@nixpkgs.nixlore.dev> <388067.patch.2bd9e401fd39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388179#issuecomment-2750416851
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#discussion_r2012977335
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, there has been a change in version hash. Again:
-```sh
-error: hash mismatch in fixed-output derivation '/nix/store/1d269c9c0sysz8iksxb1yhlar244b6s6-source.drv':
-         specified: sha256-I1vUHKMeOqk9He4U+6rgfDjkzDbiKcyoAm5AJgHThso=
-            got:    sha256-xNv2MdGHHGbQMxjwFdfWVdr0xXCxPqX8EnnFD0uVqsA=
-error: 1 dependencies of derivation '/nix/store/x44bggbi9jqcn9qjqpw500bfgz88sawv-yandex-music-5.42.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/m5fr9la7v0021wm10bl5pgcp997fbmpv-review-shell.drv' failed to build
+> diff --git a/pkgs/servers/nextcloud/packages/apps/memories.nix b/pkgs/servers/nextcloud/packages/apps/memories.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +      ffprobe = lib.getExe' ffmpeg-headless "ffprobe";
+> +      go-vod = lib.getExe go-vod;
+> +    })
+> +  ];
+> +
+> +  postPatch = ''
+> +    rm -rf bin-ext/
+> +
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/388179
+Remove the signature json such that the admin console does not complain about the missing bin-ext dir and the patched files
 
---------- Report for 'x86_64-linux' ---------
-1 package failed to build:
-yandex-music
+> Some files have not passed the integrity check. List of invalid files… Rescan… For more details see the [documentation ↗](https://docs.nextcloud.com/server/30/go.php?to=admin-code-integrity).
 
-error: build log of '/nix/store/x44bggbi9jqcn9qjqpw500bfgz88sawv-yandex-music-5.42.0.drv^*' is not available
-error: build log of '/nix/store/qd8w8cncikb1kslfvcbsvhwmysqca2dm-yandex-music-5.42.0' is not available
+
+```suggestion
+    rm appinfo/signature.json
+
 ```

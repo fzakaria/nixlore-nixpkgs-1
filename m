@@ -1,15 +1,15 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] objfw: 1.2.4 -> 1.3
-Date: Tue, 25 Mar 2025 10:46:50 +0000
-Message-ID: <392240.c2750845969@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 10:46:59 +0000
+Message-ID: <392240.merged.1742899619@nixpkgs.nixlore.dev>
 In-Reply-To: <392240@nixpkgs.nixlore.dev>
 References: <392240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392240#issuecomment-2750845969
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392240
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 49f5c5dfb3402d92a373689cf5ea0e14f65a8a0d.

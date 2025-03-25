@@ -1,31 +1,20 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] WIP: implement a secret vars store in nixpkgs
-Date: Tue, 25 Mar 2025 11:30:33 +0000
-Message-ID: <370444.rc2011896534@nixpkgs.nixlore.dev>
-In-Reply-To: <370444.rc2011890777@nixpkgs.nixlore.dev>
-References: <370444@nixpkgs.nixlore.dev> <370444.rc2011890777@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 11:44:49 +0000
+Message-ID: <370444.r2713325933@nixpkgs.nixlore.dev>
+In-Reply-To: <370444@nixpkgs.nixlore.dev>
+References: <370444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#discussion_r2011896534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370444#pullrequestreview-2713325933
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/vars/on-machine-backend.nix b/nixos/modules/system/vars/on-machine-backend.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +            all_files_missing=false
-> +          else
-> +            all_files_present=false
-> +          fi
-> +        '') (lib.attrValues gen.files)}
-> +
-> +        if [ $all_files_missing = false ] && [ $all_files_present = false ] ; then
-> +          echo "Inconsistent state for generator: {gen.name}"
+Thank you so much for this, I'd love having such a feature upstream and think this would at the very least be good step forward!
 
-I sadly think that "Inconsistent state for generator: ${gen.name}" is a pretty bad error message here. I think it should at least try to communicate to the user what exactly is wrong, i.e. which file was found / not found. Ideally it would communicate something actionable as well, i.e:
+I've left a few comments, but feel free to ignore all of them (@Kranzes comment regarding umasks and @4z3 about traps overriding each other as well as the eval error are the only 3 i noticed, that should be blockers IMO).
+I know you've got a lot on your plate but hope you'll continue working on this or let us know if not, so someone could pick this up, @Lassulus 
 
-`You can try purging ''${OUT_DIR:-${cfg.fileLocation}}, after making sure it contains nothing you want to keep`
-
-I understand that it's annoying to implement in bash, but I am not sure that bash is the right choice of language here in the first place tbh.
+(Personally not too fond of bash as a language for something that entails so much string & path manipulation, but that's the authors choice ;))

@@ -1,38 +1,48 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] libcdio: add update script
-Date: Tue, 25 Mar 2025 17:04:38 +0000
-Message-ID: <393134.patch.ced9e64fafc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] libcdio: remove with lib;
+Date: Tue, 25 Mar 2025 17:04:39 +0000
+Message-ID: <393134.patch.afd32df18c02@nixpkgs.nixlore.dev>
 In-Reply-To: <393134@nixpkgs.nixlore.dev>
 References: <393134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393134/commits/ced9e64fafc81118179832f18e5c2f9088aff281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393134/commits/afd32df18c0254b63177bcfa15c9b617a12c72df
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcdio/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/li/libcdio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/li/libcdio/package.nix b/pkgs/by-name/li/libcdio/package.nix
-index 4c89d3bc40c0..800157109f04 100644
+index 800157109f04..73f1f6de7667 100644
 --- a/pkgs/by-name/li/libcdio/package.nix
 +++ b/pkgs/by-name/li/libcdio/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  nix-update-script,
-   autoreconfHook,
-   testers,
-   texinfo,
-@@ -68,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    updateScript = nix-update-script { };
+@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = nix-update-script { };
    };
  
-   meta = with lib; {
+-  meta = with lib; {
++  meta = {
+     description = "Library for OS-independent CD-ROM and CD image access";
+     longDescription = ''
+       GNU libcdio is a library for OS-independent CD-ROM and
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+       programs such as an audio CD player and an extractor.
+     '';
+     homepage = "https://www.gnu.org/software/libcdio/";
+-    license = licenses.gpl2Plus;
++    license = lib.licenses.gpl2Plus;
+     pkgConfigModules = [
+       "libcdio"
+       "libcdio++"
+@@ -89,6 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
+       "libiso9660++"
+       "libudf"
+     ];
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+   };
+ })

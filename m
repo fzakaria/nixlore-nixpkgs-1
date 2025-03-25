@@ -1,35 +1,46 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix eval of tests
-Date: Tue, 25 Mar 2025 14:43:57 +0000
-Message-ID: <393063.c2751507127@nixpkgs.nixlore.dev>
-In-Reply-To: <393063@nixpkgs.nixlore.dev>
-References: <393063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] catppuccin-sddm-corners: 0-unstable-2024-05-07 -> 0-unstable-2025-03-25
+Date: Tue, 25 Mar 2025 14:44:25 +0000
+Message-ID: <393099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393063#issuecomment-2751507127
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393099
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breakage seems unfortunate.
+## Things done
+Migrated sddm theme from qt5 to qt6 since qt5 is becoming EOL soon.
 
-From a language perspective:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-An attributeSet with `__functor` is polymorphic. So `builtins.isFunction` should return `true` because it is a function
-`builtins.isAttrs`  should also return `true` (since it is polymorphic).
+---
 
-I expect this regression where introduced by: https://github.com/NixOS/nixpkgs/pull/386208
+Add a :+1: [reaction] to [pull requests you find important].
 
-Previously it returned a lambda function now returns a functor, both of which are arguably `functions`.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-@roberth Should we revert #386208 ? 
-
-Revert no:
-
-- So far seems the only breakage ?
-- A value produced by `with lib.types; either function str` should be checked with `lib` arguably. We can't expect builtins to know about what lib.types returns.
-- This might be an arguably small regression which might be ok, if we add it to the lib breaking release notes?
-
-Revert yes:
-- lib must guarantee stability and could cause more breakage if people don't expect their options value to get tranformed into a _functor by .merge
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393099
+base-commit: d3c2689ed6bc106bd1b817112e7dca7853f7594e

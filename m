@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Discord updates
-Date: Tue, 25 Mar 2025 17:30:18 +0000
-Message-ID: <393137.c2752026415@nixpkgs.nixlore.dev>
-In-Reply-To: <393137@nixpkgs.nixlore.dev>
-References: <393137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.109 -> 0.110
+Date: Tue, 25 Mar 2025 17:31:12 +0000
+Message-ID: <393132.c2752028742@nixpkgs.nixlore.dev>
+In-Reply-To: <393132@nixpkgs.nixlore.dev>
+References: <393132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393137#issuecomment-2752026415
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393132#issuecomment-2752028742
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393137`
+Command: `nixpkgs-review pr 393132`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
+- got

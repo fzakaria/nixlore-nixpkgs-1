@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Tue, 25 Mar 2025 12:02:02 +0000
-Message-ID: <388735.rc2011942562@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 12:53:25 +0000
+Message-ID: <388735.rc2012028580@nixpkgs.nixlore.dev>
 In-Reply-To: <388735.rc2006205219@nixpkgs.nixlore.dev>
 References: <388735@nixpkgs.nixlore.dev> <388735.rc2006205219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2011942562
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2012028580
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/apple/ml-cross-entropy";
 > +    license = lib.licenses.asl20;
 
-This is Apple Sample Code License. I'm doubting whether this is free license or not, mainly because it stated "Apple grants you a **personal**, non-exclusive license", but it did not limit business use particularly.
+It's [Apple MIT License](https://spdx.org/licenses/AML.html). It's not approved by FSF nor OSI but [Fedora thought "It is free and GPL compatible. "](https://fedoraproject.org/wiki/Licensing/Apple_MIT_License).

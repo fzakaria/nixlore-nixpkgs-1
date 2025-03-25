@@ -1,97 +1,47 @@
-From: "oliverwiegers" <oliver.wiegers@netlogix.de>
+From: "clementpoiret" <clementpoiret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/headscale: Add extraSettings option
-Date: Tue, 25 Mar 2025 14:38:39 +0000
-Message-ID: <393096.patch.cc3bfb0191c7@nixpkgs.nixlore.dev>
-In-Reply-To: <393096@nixpkgs.nixlore.dev>
-References: <393096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bibiman: 0.11.0 -> 0.11.3
+Date: Tue, 25 Mar 2025 14:39:36 +0000
+Message-ID: <393097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393096/commits/cc3bfb0191c7db15ca6a872dd9fd1452652fa398
-X-GitHub-Login: oliverwiegers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393097
+X-GitHub-Login: clementpoiret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`extraSettings` adds the possibility to headscale config options that
-don't have a nixos module option exposed.
----
- .../modules/services/networking/headscale.nix | 12 ++++++++++-
- nixos/tests/headscale.nix                     | 20 +++++++++++++++++++
- 2 files changed, 31 insertions(+), 1 deletion(-)
+This MR updates bibiman from v0.11.0 to v0.11.3
 
-diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-index 33336ebdd119..00dade98dc60 100644
---- a/nixos/modules/services/networking/headscale.nix
-+++ b/nixos/modules/services/networking/headscale.nix
-@@ -18,8 +18,9 @@ let
-     unix_socket = "${runDir}/headscale.sock";
-   };
- 
-+  configOptions = lib.recursiveUpdate cfg.settings cfg.extraSettings;
-   settingsFormat = pkgs.formats.yaml { };
--  configFile = settingsFormat.generate "headscale.yaml" cfg.settings;
-+  configFile = settingsFormat.generate "headscale.yaml" configOptions;
-   cliConfigFile = settingsFormat.generate "headscale.yaml" cliConfig;
- 
-   assertRemovedOption = option: message: {
-@@ -479,6 +480,15 @@ in
-           };
-         };
-       };
-+
-+      extraSettings = lib.mkOption {
-+        default = { };
-+        type = lib.types.attrsOf lib.types.anything;
-+        description = ''
-+          Extra configuration options which are serialized to yaml and added
-+          to the headscale.yaml file.
-+        '';
-+      };
-     };
-   };
- 
-diff --git a/nixos/tests/headscale.nix b/nixos/tests/headscale.nix
-index a4368838e87a..6f0504c62ef4 100644
---- a/nixos/tests/headscale.nix
-+++ b/nixos/tests/headscale.nix
-@@ -48,6 +48,15 @@ in
-                 override_local_dns = false;
-               };
-             };
-+            extraSettings = {
-+              dns.extra_records = [
-+                {
-+                  name = "grafana.myvpn.example.com";
-+                  type = "A";
-+                  value = "100.64.0.3";
-+                }
-+              ];
-+            };
-           };
-           nginx = {
-             enable = true;
-@@ -73,7 +82,13 @@ in
-       };
-     };
- 
-+  # Type checking on extra packages doesn't work yet
-+  skipTypeCheck = true;
-+  extraPythonPackages = p: [ p.pyyaml ];
-+
-   testScript = ''
-+    import yaml
-+
-     start_all()
-     headscale.wait_for_unit("headscale")
-     headscale.wait_for_open_port(443)
-@@ -90,5 +105,10 @@ in
-     # Check that they are reachable from the tailnet
-     peer1.wait_until_succeeds("tailscale ping peer2")
-     peer2.wait_until_succeeds("tailscale ping peer1.tailnet")
-+
-+    with open("/etc/headscale/config.yaml", encoding="utf-8") as config:
-+        config_dict = yaml.safe_load(config)
-+        assert "extra_records" in config_dict["dns"].keys(), "Config file does not contain settings from services.headscale.extraSettings."
-+        assert config_dict["dns"]["extra_records"][0]["name"] == "grafana.myvpn.example.com", "Extra record has wrong name or does not exist."
-   '';
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393097
+base-commit: d3c2689ed6bc106bd1b817112e7dca7853f7594e

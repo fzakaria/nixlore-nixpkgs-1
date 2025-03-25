@@ -1,31 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: fix building with useSystemd = false
-Date: Tue, 25 Mar 2025 23:00:21 +0000
-Message-ID: <393045.rc2013046668@nixpkgs.nixlore.dev>
-In-Reply-To: <393045.patch.f55c3eeab57b@nixpkgs.nixlore.dev>
-References: <393045@nixpkgs.nixlore.dev> <393045.patch.f55c3eeab57b@nixpkgs.nixlore.dev>
+Subject: Re: docker: dockerd randomly segfaults
+Date: Tue, 25 Mar 2025 23:05:01 +0000
+Message-ID: <392815.c2752733992@nixpkgs.nixlore.dev>
+In-Reply-To: <392815@nixpkgs.nixlore.dev>
+References: <392815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393045#discussion_r2013046668
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392815#issuecomment-2752733992
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/polkit/package.nix b/pkgs/by-name/po/polkit/package.nix
-> @@ -172,9 +175,13 @@ stdenv.mkDerivation rec {
->          mv "$DESTDIR/''${!o}" "''${!o}"
->      done
->      mv "$DESTDIR/etc" "$out"
-> +    mv "$DESTDIR/usr/lib"/* "$out/lib"
-
-With people merging stuff from r-ryantm without proper review of upstream changes, I am a bit paranoid. I think I would prefer more explicit 
-
-```suggestion
-    mkdir "$out/lib"
-    mv "$DESTDIR/usr/lib/"{sysusers,tmpfiles}".d" "$out/lib"
-```
-
-to reduce the chance of new hardcoded artifact slipping through our fingers. The third one can be set by `-Dsystemdsystemunitdir`.
-
-Or maybe we could convince upstream to add options for the `.d` as well.
+I noticed what I think is the same issue for a few days now. Only noticed it after I set a number of my services not to `restart: no` for unrelated reasons. I suspect this might have happened before without me noticing.

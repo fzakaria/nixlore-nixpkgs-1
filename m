@@ -1,17 +1,45 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msieve: unbreak on GCC 14
-Date: Tue, 25 Mar 2025 13:21:26 +0000
-Message-ID: <392185.c2751244748@nixpkgs.nixlore.dev>
-In-Reply-To: <392185@nixpkgs.nixlore.dev>
-References: <392185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3packages.mlxtend: 0.23.3->0.23.4, python3packages.mlxtend: fix scikit-learn >=1.6.0 compat
+Date: Tue, 25 Mar 2025 13:29:25 +0000
+Message-ID: <392453.r2713765172@nixpkgs.nixlore.dev>
+In-Reply-To: <392453@nixpkgs.nixlore.dev>
+References: <392453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392185#issuecomment-2751244748
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392453#pullrequestreview-2713765172
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this an upstream commit, or at least submitted upstream?
+Approved.
 
-No. The project is not very active (though seeing occasional fixes). I did not find a way to contact the current maintainer Brian Gladman, but I will keep trying. This is simply a fix I developed after observing the differences between the code and GZip API. I built the app and tested that it works.
+Thanks for the fix, changes LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392453`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mlxtend
+- python312Packages.mlxtend.dist
+- python313Packages.mlxtend
+- python313Packages.mlxtend.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mlxtend
+- python312Packages.mlxtend.dist
+- python313Packages.mlxtend
+- python313Packages.mlxtend.dist
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

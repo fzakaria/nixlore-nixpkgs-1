@@ -1,29 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Tue, 25 Mar 2025 18:16:44 +0000
-Message-ID: <392837.rc2012695459@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.patch.14d55c19b584@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.patch.14d55c19b584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemtap-sdt: init
+Date: Tue, 25 Mar 2025 18:17:00 +0000
+Message-ID: <392921.r2714774634@nixpkgs.nixlore.dev>
+In-Reply-To: <392921@nixpkgs.nixlore.dev>
+References: <392921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2012695459
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392921#pullrequestreview-2714774634
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +        configPackages = lib.mkDefault ([
-> +          pkgs.xdg-desktop-portal-cosmic
-> +        ]);
-> +      };
-> +    };
-> +
-> +    systemd = {
-> +      packages = with pkgs; [ cosmic-session ];
+Approved.
 
-```suggestion
-      packages = [ pkgs.cosmic-session ];
-```
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

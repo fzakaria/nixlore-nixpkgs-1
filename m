@@ -1,47 +1,21 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.85.1 -> 1.86.0
-Date: Tue, 25 Mar 2025 20:56:11 +0000
-Message-ID: <393014.c2752527790@nixpkgs.nixlore.dev>
-In-Reply-To: <393014@nixpkgs.nixlore.dev>
-References: <393014@nixpkgs.nixlore.dev>
+Subject: Re: oterm: crash when creating new chat with `TypeError: OptionList.add_option() got an unexpected keyword argument 'item'`
+Date: Tue, 25 Mar 2025 21:01:49 +0000
+Message-ID: <392681.c2752539821@nixpkgs.nixlore.dev>
+In-Reply-To: <392681@nixpkgs.nixlore.dev>
+References: <392681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393014#issuecomment-2752527790
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392681#issuecomment-2752539821
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The fix has been released in oterm 0.9.5.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+However, when I try to build it, it fails because mcp is too old. I tried setting mcp as relaxDeps but it then errored.
 
-Command: `nixpkgs-review pr 393014`
+So I tried to upadate mcp, but mcp 1.5.0 (and 1.4.0 also) need uv-dynamic-versioning, which I added to the build-system. Then it complained that git was missing, which I added to the native build inputs. And now it says: `RuntimeError: Error getting the version from source `uv-dynamic-versioning`: This does not appear to be a Git project`. I'm not sure what to do from here.
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- discourse
-- discourseAllPlugins
-
-  :white_check_mark: 17 packages built:
-
-- ags
-- dart-sass
-- dart-sass.pubcache
-- gitlab
-- gitlab-ee
-- homer
-- jekyll
-- jsonnet
-- jsonnet.doc
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- shopware-cli
-- voicevox
+@FliegendeWurst @SuperSandro2000 may I request your advice / hints ? Thanks.

@@ -1,31 +1,38 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] xbase: update homepage
-Date: Tue, 25 Mar 2025 10:30:11 +0000
-Message-ID: <393043.patch.1039a2e16535@nixpkgs.nixlore.dev>
-In-Reply-To: <393043@nixpkgs.nixlore.dev>
-References: <393043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unrar: 7.1.5 -> 7.1.6
+Date: Tue, 25 Mar 2025 10:32:58 +0000
+Message-ID: <393025.r2713217793@nixpkgs.nixlore.dev>
+In-Reply-To: <393025@nixpkgs.nixlore.dev>
+References: <393025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393043/commits/1039a2e16535acf1a8c4bfc2cd329f3fcc7ab45f
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393025#pullrequestreview-2713217793
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xb/xbase/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/xb/xbase/package.nix b/pkgs/by-name/xb/xbase/package.nix
-index 7f3afa0b159b..cd512138b5d3 100644
---- a/pkgs/by-name/xb/xbase/package.nix
-+++ b/pkgs/by-name/xb/xbase/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "http://linux.techass.com/projects/xdb/";
-+    homepage = "https://sourceforge.net/projects/xdb/";
-     description = "C++ class library formerly known as XDB";
-     platforms = platforms.linux;
-     license = licenses.lgpl2;
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393025`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- python313Packages.unrardll
+- python313Packages.unrardll.dist
+- rar2fs
+- rarcrack
+- sabnzbd
+- unrar
+- unrar.dev
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

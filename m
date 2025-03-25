@@ -1,27 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pcodec: init at 0.4.2
-Date: Tue, 25 Mar 2025 17:08:57 +0000
-Message-ID: <392913.rc2012563141@nixpkgs.nixlore.dev>
-In-Reply-To: <392913.patch.3730c68cd496@nixpkgs.nixlore.dev>
-References: <392913@nixpkgs.nixlore.dev> <392913.patch.3730c68cd496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drop root5, bump applgrid to 1.6.27
+Date: Tue, 25 Mar 2025 17:09:23 +0000
+Message-ID: <392892.c2751971465@nixpkgs.nixlore.dev>
+In-Reply-To: <392892@nixpkgs.nixlore.dev>
+References: <392892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392913#discussion_r2012563141
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392892#issuecomment-2751971465
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pcodec/default.nix b/pkgs/development/python-modules/pcodec/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    rustPlatform.maturinBuildHook
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  dependencies = [ numpy ];
+Result of `nixpkgs-review pr 392892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This should go above `nativeCheckInputs` (nit).
+  2 packages failed to build:
+
+- apfelgrid
+- xfitter
+
+  1 package built:
+
+- applgrid

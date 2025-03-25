@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Also install when config.php exists but is empty
-Date: Tue, 25 Mar 2025 10:43:42 +0000
-Message-ID: <391375.merged.1742899422@nixpkgs.nixlore.dev>
-In-Reply-To: <391375@nixpkgs.nixlore.dev>
-References: <391375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vulkan-cts: 1.3.10.0 -> 1.4.1.3
+Date: Tue, 25 Mar 2025 10:51:47 +0000
+Message-ID: <391105.c2750858362@nixpkgs.nixlore.dev>
+In-Reply-To: <391105@nixpkgs.nixlore.dev>
+References: <391105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391375
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391105#issuecomment-2750858362
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fcfb2dceaa75e8a932a6f05be15985e68886b3f.
+Sounds mostly good to me, thanks!
+As the packages are rather similar, it would be good to share the code for them. The `cts-sources.py` script is the same and the `default.nix` is almost identical, so it would be a shame to have the code duplicated :)

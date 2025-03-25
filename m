@@ -1,64 +1,67 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.certbot-dns-google: don't depend on oauth2client
-Date: Tue, 25 Mar 2025 05:00:59 +0000
-Message-ID: <392968.patch.38b08b664c76@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.google-auth: don't depend on oauth2client
+Date: Tue, 25 Mar 2025 05:01:00 +0000
+Message-ID: <392968.patch.250d6e6c5739@nixpkgs.nixlore.dev>
 In-Reply-To: <392968@nixpkgs.nixlore.dev>
 References: <392968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392968/commits/38b08b664c766a6ea642ff5468d53074c372ea02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392968/commits/250d6e6c57396106be94bf31ebe9ddb87f587da6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dependency was removed in https://github.com/certbot/certbot/pull/9670.
+The tests succeed without it.
 ---
- .../certbot-dns-google/default.nix               | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../python-modules/google-auth/default.nix    | 30 +++++++------------
+ 1 file changed, 11 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certbot-dns-google/default.nix b/pkgs/development/python-modules/certbot-dns-google/default.nix
-index 1061502b7bac..ed1d24e44ba4 100644
---- a/pkgs/development/python-modules/certbot-dns-google/default.nix
-+++ b/pkgs/development/python-modules/certbot-dns-google/default.nix
-@@ -3,33 +3,31 @@
-   acme,
-   certbot,
-   google-api-python-client,
+diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
+index 095159884bf4..11113fa11ed5 100644
+--- a/pkgs/development/python-modules/google-auth/default.nix
++++ b/pkgs/development/python-modules/google-auth/default.nix
+@@ -11,7 +11,6 @@
+   freezegun,
+   grpcio,
+   mock,
 -  oauth2client,
-+  google-auth,
-   pytestCheckHook,
--  pythonOlder,
-+  setuptools,
- }:
+   pyasn1-modules,
+   pyjwt,
+   pyopenssl,
+@@ -68,24 +67,17 @@ buildPythonPackage rec {
+     requests = [ requests ];
+   };
  
- buildPythonPackage rec {
-   pname = "certbot-dns-google";
--  format = "setuptools";
--
-   inherit (certbot) src version;
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
+-  nativeCheckInputs =
+-    [
+-      aioresponses
+-      flask
+-      freezegun
+-      grpcio
+-      mock
+-    ]
+-    ++ lib.optionals (pythonOlder "3.13") [
+-      oauth2client
+-    ]
+-    ++ [
+-      pytest-asyncio
+-      pytest-localserver
+-      pytestCheckHook
+-      responses
+-    ]
+-    ++ lib.flatten (lib.attrValues optional-dependencies);
++  nativeCheckInputs = [
++    aioresponses
++    flask
++    freezegun
++    grpcio
++    mock
++    pytest-asyncio
++    pytest-localserver
++    pytestCheckHook
++    responses
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
  
-   sourceRoot = "${src.name}/certbot-dns-google";
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     acme
-     certbot
-     google-api-python-client
--    oauth2client
-+    google-auth
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pytestFlagsArray = [
-     "-p no:cacheprovider"
--    # https://github.com/certbot/certbot/issues/9988
--    "-Wignore::DeprecationWarning"
-   ];
- 
-   meta = certbot.meta // {
+   pythonImportsCheck = [
+     "google.auth"

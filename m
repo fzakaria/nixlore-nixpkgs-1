@@ -1,59 +1,45 @@
-From: "willow" <52585984+Kek5chen@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.pure: temporarily remove broken checks
-Date: Tue, 25 Mar 2025 19:23:34 +0000
-Message-ID: <393174.patch.cde294461348@nixpkgs.nixlore.dev>
-In-Reply-To: <393174@nixpkgs.nixlore.dev>
-References: <393174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] avisynthplus: 3.7.3 -> 3.7.4
+Date: Tue, 25 Mar 2025 19:23:41 +0000
+Message-ID: <393175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393174/commits/cde2944613484e0ff92a21164e28d1dccca7aa6b
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393175
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/pure.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+## Things done
 
-diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
-index c5a288b8f027..56c7577dbb8e 100644
---- a/pkgs/shells/fish/plugins/pure.nix
-+++ b/pkgs/shells/fish/plugins/pure.nix
-@@ -2,8 +2,10 @@
-   lib,
-   buildFishPlugin,
-   fetchFromGitHub,
--  git,
--  fishtape_3,
-+
-+# Disabled because of broken tests
-+# git,
-+# fishtape_3,
- }:
- 
- buildFishPlugin rec {
-@@ -17,14 +19,15 @@ buildFishPlugin rec {
-     hash = "sha256-8zxqPU9N5XGbKc0b3bZYkQ3yH64qcbakMsHIpHZSne4=";
-   };
- 
--  nativeCheckInputs = [ git ];
--  checkPlugins = [ fishtape_3 ];
--  checkPhase = ''
--    rm tests/pure_tools_installer.test.fish
--    rm tests/_pure_uninstall.test.fish
--
--    fishtape tests/*.test.fish
--  '';
-+  # Checks disabled because broken upstream https://github.com/pure-fish/pure/issues/360
-+  # nativeCheckInputs = [ git ];
-+  # checkPlugins = [ fishtape_3 ];
-+  # checkPhase = ''
-+  #   rm tests/pure_tools_installer.test.fish
-+  #   rm tests/_pure_uninstall.test.fish
-+  #
-+  #   fishtape tests/*.test.fish
-+  # '';
- 
-   meta = {
-     description = "Pretty, minimal and fast Fish prompt, ported from zsh";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393175
+base-commit: 40c368645497aa7aba319af24a8af1c97772093b

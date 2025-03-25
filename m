@@ -1,21 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 2.0.6 -> 2.0.7
-Date: Tue, 25 Mar 2025 17:15:43 +0000
-Message-ID: <393130.r2714570783@nixpkgs.nixlore.dev>
-In-Reply-To: <393130@nixpkgs.nixlore.dev>
-References: <393130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenpower: added patch for amd_pci_dev_to_node_id
+Date: Tue, 25 Mar 2025 17:22:18 +0000
+Message-ID: <393127.c2752005896@nixpkgs.nixlore.dev>
+In-Reply-To: <393127@nixpkgs.nixlore.dev>
+References: <393127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393130#pullrequestreview-2714570783
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393127#issuecomment-2752005896
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-aarch64-linux fails with:
-
-```
-       > meson.build:1:0: ERROR: Unknown options: "plugin_msr, plugin_redfish, plugin_synaptics_mst"
-```
+Wtf the zenpower source is gone.... AGAIN, this is the third time.
+specifically a up to date source, not the ocerman one.

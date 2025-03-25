@@ -1,79 +1,61 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] lilypond-unstable: 2.25.24 -> 2.25.25; lilypond: switch to fetchzip
-Date: Tue, 25 Mar 2025 19:22:55 +0000
-Message-ID: <393173.patch.532374255841@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] lilypond: enable docs
+Date: Tue, 25 Mar 2025 19:22:56 +0000
+Message-ID: <393173.patch.f731ebd198e1@nixpkgs.nixlore.dev>
 In-Reply-To: <393173@nixpkgs.nixlore.dev>
 References: <393173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393173/commits/5323742558411221038c90765de6242b0727337a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393173/commits/f731ebd198e12d2f8f870aaa4584d29f04290246
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/lilypond/default.nix  | 6 +++---
- pkgs/misc/lilypond/unstable.nix | 8 ++++----
- pkgs/misc/lilypond/update.sh    | 2 +-
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/misc/lilypond/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index accba97801c3..bd7b8b95546c 100644
+index bd7b8b95546c..2377cebb484c 100644
 --- a/pkgs/misc/lilypond/default.nix
 +++ b/pkgs/misc/lilypond/default.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
-   lib,
--  fetchurl,
-+  fetchzip,
-   ghostscript,
-   gyre-fonts,
-   texinfo,
-@@ -46,9 +46,9 @@ stdenv.mkDerivation rec {
-   pname = "lilypond";
-   version = "2.24.4";
- 
--  src = fetchurl {
-+  src = fetchzip {
-     url = "http://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
--    hash = "sha256-6W+gNXHHnyDhl5ZTr6vb5O5Cdlo9n9FJU/DNnupReBw=";
-+    hash = "sha256-UYdORvodrVchxslOxpMiXrAh7DtB9sWp9yqZU/jeB9Y=";
-   };
- 
-   postInstall = ''
-diff --git a/pkgs/misc/lilypond/unstable.nix b/pkgs/misc/lilypond/unstable.nix
-index eb856d392db1..e1ada341b288 100644
---- a/pkgs/misc/lilypond/unstable.nix
-+++ b/pkgs/misc/lilypond/unstable.nix
-@@ -1,14 +1,14 @@
- {
-   lib,
--  fetchurl,
-+  fetchzip,
-   lilypond,
+@@ -34,10 +34,11 @@
+   texliveSmall,
+   tex ? texliveSmall.withPackages (
+     ps: with ps; [
+-      lh
+-      metafont
+       epsf
+       fontinst
++      fontware
++      lh
++      metafont
+     ]
+   ),
  }:
+@@ -69,7 +70,6 @@ stdenv.mkDerivation rec {
+   '';
  
- lilypond.overrideAttrs (oldAttrs: rec {
--  version = "2.25.24";
--  src = fetchurl {
-+  version = "2.25.25";
-+  src = fetchzip {
-     url = "https://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
--    hash = "sha256-1n6mJBbZcfQYsmrjWxcG/EtIyF9uHNRVT7fX3+zoXc4=";
-+    hash = "sha256-OO3yXA2PgOuUUR4Bo5wP4PieBvIxV1N9hPiapOB6cAE=";
+   configureFlags = [
+-    "--disable-documentation"
+     # FIXME: these URW fonts are not OTF, configure reports "URW++ OTF files... no".
+     "--with-urwotf-dir=${ghostscript.fonts}/share/fonts"
+     "--with-texgyre-dir=${gyre-fonts}/share/fonts/truetype/"
+@@ -129,12 +129,16 @@ stdenv.mkDerivation rec {
+     supportedFeatures = [ "commit" ];
    };
  
-   passthru.updateScript = {
-diff --git a/pkgs/misc/lilypond/update.sh b/pkgs/misc/lilypond/update.sh
-index e9c3f48805af..a2dc8e48242d 100755
---- a/pkgs/misc/lilypond/update.sh
-+++ b/pkgs/misc/lilypond/update.sh
-@@ -21,5 +21,5 @@ echo "[{\"commitMessage\":\"$ATTR: $PREV -> $NEXT\"}]"
- 
- # update hash
- PREV=$(nix eval --raw -f default.nix $ATTR.src.outputHash)
--NEXT=$(nix hash to-sri --type sha256 $(nix-prefetch-url --type sha256 $(nix eval --raw -f default.nix $ATTR.src.url)))
-+NEXT=$(nix hash to-sri --type sha256 $(nix-prefetch-url --type sha256 --unpack $(nix eval --raw -f default.nix $ATTR.src.url)))
- sed -i "s|$PREV|$NEXT|" "$FILE"
++  # documentation makefile uses "out" for different purposes, hence we explicitly set it to an empty string
++  makeFlags = [ "out=" ];
++
+   meta = {
+     description = "Music typesetting system";
+     homepage = "https://lilypond.org/";
+     license = with lib.licenses; [
+       gpl3Plus # most code
+       gpl3Only # ly/articulate.ly
++      fdl13Plus # docs
+       ofl # mf/
+     ];
+     maintainers = with lib.maintainers; [

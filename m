@@ -1,13 +1,13 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nemo-preview: init at 6.4.0, xreader: enable introspection
-Date: Tue, 25 Mar 2025 00:09:43 +0000
-Message-ID: <391701.rc2011086035@nixpkgs.nixlore.dev>
-In-Reply-To: <391701.rc2011077787@nixpkgs.nixlore.dev>
-References: <391701@nixpkgs.nixlore.dev> <391701.rc2011077787@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 00:10:45 +0000
+Message-ID: <391701.rc2011086780@nixpkgs.nixlore.dev>
+In-Reply-To: <391701.patch.5f653f9640bf@nixpkgs.nixlore.dev>
+References: <391701@nixpkgs.nixlore.dev> <391701.patch.5f653f9640bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391701#discussion_r2011086035
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391701#discussion_r2011086780
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ne/nemo-preview/package.nix b/pkgs/by-name/ne/nemo-preview/package.nix
 > @@ -0,0 +1,69 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    wrapGAppsHook3
-> +    gobject-introspection
-> +    meson
-> +    pkg-config
-> +    glib
-> +    ninja
-> +    xreader
+> +    clutter-gst
+> +    nemo
+> +  ];
+> +
+> +  env = {
+> +    PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
+> +    PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "${placeholder "out"}/share/gir-1.0";
+> +    PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_TYPELIBDIR = "${placeholder "out"}/lib/girepository-1.0";
 
-Is that the only change needed? I just want to implement all the changes and get this thing merged.
+~~(Sorry I haven't tested the PR yet)~~ How are these three variables used?
+
+For example when packaging nemo-fileroller I did `PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR` mostly because it installs things to wrong prefix `libnemo.get_variable(pkgconfig: 'extensiondir')`.

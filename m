@@ -1,49 +1,92 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aws-lambda-builders: 1.53.0 -> 1.54.0
-Date: Tue, 25 Mar 2025 17:26:33 +0000
-Message-ID: <393140.patch.3c29fb5927bf@nixpkgs.nixlore.dev>
-In-Reply-To: <393140@nixpkgs.nixlore.dev>
-References: <393140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 2.0.6 -> 2.0.7
+Date: Tue, 25 Mar 2025 17:27:59 +0000
+Message-ID: <393130.c2752020340@nixpkgs.nixlore.dev>
+In-Reply-To: <393130@nixpkgs.nixlore.dev>
+References: <393130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393140/commits/3c29fb5927bf0f8b97221aec48b3954cea87c221
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393130#issuecomment-2752020340
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aws-lambda-builders/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index 3f49679b12ae..2dbb3eb83d53 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.53.0";
-+  version = "1.54.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     tag = "v${version}";
--    hash = "sha256-4OiXri1u4co1cuDm7bLyw8XfMg2S3sKrkPWF2tD8zg8=";
-+    hash = "sha256-o5AwQ16842Yualz3ct7TDjDSSOz7X5J2S4e1e+mpZEg=";
-   };
- 
-   postPatch = ''
-@@ -76,7 +76,7 @@ buildPythonPackage rec {
-     description = "Tool to compile, build and package AWS Lambda functions";
-     mainProgram = "lambda-builders";
-     homepage = "https://github.com/awslabs/aws-lambda-builders";
--    changelog = "https://github.com/aws/aws-lambda-builders/releases/tag/v${version}";
-+    changelog = "https://github.com/aws/aws-lambda-builders/releases/tag/${src.tag}";
-     longDescription = ''
-       Lambda Builders is a Python library to compile, build and package
-       AWS Lambda functions for several runtimes & frameworks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393130`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- libsForQt5.discover
+- plasma5Packages.discover
+
+  :white_check_mark: 26 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- gnome-software
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- libsForQt5.discover
+- plasma5Packages.discover
+
+  :white_check_mark: 25 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators

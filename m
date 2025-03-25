@@ -1,22 +1,15 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libical: 3.0.19 -> 3.0.20
-Date: Tue, 25 Mar 2025 08:00:23 +0000
-Message-ID: <392708.rc2011518918@nixpkgs.nixlore.dev>
-In-Reply-To: <392708.r2712747898@nixpkgs.nixlore.dev>
-References: <392708@nixpkgs.nixlore.dev> <392708.r2712747898@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 08:00:29 +0000
+Message-ID: <392708.r2712747898@nixpkgs.nixlore.dev>
+In-Reply-To: <392708@nixpkgs.nixlore.dev>
+References: <392708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392708#discussion_r2011518918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392708#pullrequestreview-2712747898
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dl/dl-librescore/package.nix b/pkgs/by-name/dl/dl-librescore/package.nix
-> @@ -6,14 +6,14 @@
->  , cctools
->  }:
->  
-> -buildNpmPackage rec {
-
-Wrong file??
+Changes requested.

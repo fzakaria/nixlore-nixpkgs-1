@@ -1,49 +1,103 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dependency-track: fix nginx config for frontend
-Date: Tue, 25 Mar 2025 10:23:23 +0000
-Message-ID: <393041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dependency-track: fix nginx config for frontend
+Date: Tue, 25 Mar 2025 10:23:24 +0000
+Message-ID: <393041.patch.4bc3f4392375@nixpkgs.nixlore.dev>
+In-Reply-To: <393041@nixpkgs.nixlore.dev>
+References: <393041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393041/commits/4bc3f4392375ef1e59bcc9783f64991a92107ea1
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparend I fell for some browser cache when implementing this in the first place. This patch is based on the upstream nginx config.
+Apparend I fell for some browser cache when implementing this in the
+first place. This patch is based on the upstream nginx config.
 
 https://github.com/DependencyTrack/frontend/blob/5f318aca10f85f1f5d7a91d7627883bd506cc48e/docker/etc/nginx/templates/default.conf.template
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/web-apps/dependency-track.nix    | 22 +++++++++++--
+ nixos/tests/dependency-track.nix              | 33 +++++++++++--------
+ 2 files changed, 39 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393041
-base-commit: 4943d52f69f1033799000d3d371baf1c5a2a370d
+diff --git a/nixos/modules/services/web-apps/dependency-track.nix b/nixos/modules/services/web-apps/dependency-track.nix
+index 129770926222..32f25e81f242 100644
+--- a/nixos/modules/services/web-apps/dependency-track.nix
++++ b/nixos/modules/services/web-apps/dependency-track.nix
+@@ -509,9 +509,27 @@ in
+       upstreams.dependency-track.servers."localhost:${toString cfg.port}" = { };
+       virtualHosts.${cfg.nginx.domain} = {
+         locations = {
+-          "/".alias = "${cfg.package.frontend}/dist/";
++          "/" = {
++            alias = "${cfg.package.frontend}/dist/";
++            index = "index.html";
++            tryFiles = "$uri $uri/ /index.html";
++            extraConfig = ''
++              location ~ (index\.html)$ {
++                add_header Cache-Control "max-age=0, no-cache, no-store, must-revalidate";
++                add_header Pragma "no-cache";
++                add_header Expires 0;
++              }
++            '';
++          };
+           "/api".proxyPass = "http://dependency-track";
+-          "= /static/config.json".alias = frontendConfigFile;
++          "= /static/config.json" = {
++            alias = frontendConfigFile;
++            extraConfig = ''
++              add_header Cache-Control "max-age=0, no-cache, no-store, must-revalidate";
++              add_header Pragma "no-cache";
++              add_header Expires 0;
++            '';
++          };
+         };
+       };
+     };
+diff --git a/nixos/tests/dependency-track.nix b/nixos/tests/dependency-track.nix
+index 088ec8df82e3..baa55e779058 100644
+--- a/nixos/tests/dependency-track.nix
++++ b/nixos/tests/dependency-track.nix
+@@ -45,22 +45,27 @@ import ./make-test-python.nix (
+         };
+     };
+ 
+-    testScript = ''
+-      import json
++    testScript =
++      # python
++      ''
++        import json
+ 
+-      start_all()
++        start_all()
+ 
+-      server.wait_for_unit("dependency-track.service")
+-      server.wait_until_succeeds(
+-        "journalctl -o cat -u dependency-track.service | grep 'Dependency-Track is ready'"
+-      )
+-      server.wait_for_open_port(${toString dependencyTrackPort})
+-
+-      with subtest("version api returns correct version"):
+-        version = json.loads(
+-          server.succeed("curl http://localhost/api/version")
++        server.wait_for_unit("dependency-track.service")
++        server.wait_until_succeeds(
++          "journalctl -o cat -u dependency-track.service | grep 'Dependency-Track is ready'"
+         )
+-        assert version["version"] == "${pkgs.dependency-track.version}"
+-    '';
++        server.wait_for_open_port(${toString dependencyTrackPort})
++
++        with subtest("version api returns correct version"):
++          version = json.loads(
++            server.succeed("curl http://localhost/api/version")
++          )
++          assert version["version"] == "${pkgs.dependency-track.version}"
++
++        with subtest("nginx serves frontend"):
++          server.succeed("curl http://localhost/ | grep \"<title>Dependency-Track</title>\"")
++      '';
+   }
+ )

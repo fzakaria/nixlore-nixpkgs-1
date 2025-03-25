@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.albucore: 0.0.23 -> 0.0.24
-Date: Tue, 25 Mar 2025 05:37:43 +0000
-Message-ID: <389856.c2750144201@nixpkgs.nixlore.dev>
-In-Reply-To: <389856@nixpkgs.nixlore.dev>
-References: <389856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xpad-noone: init
+Date: Tue, 25 Mar 2025 09:29:53 +0000
+Message-ID: <389752.merged.1742894993@nixpkgs.nixlore.dev>
+In-Reply-To: <389752@nixpkgs.nixlore.dev>
+References: <389752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389856#issuecomment-2750144201
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389752
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-requires https://github.com/albumentations-team/albumentations/pull/2470 to be in a released version of albumentations
+Merged into master as f630533b4a19b8de2ebd0798e445ddc5910f229d.

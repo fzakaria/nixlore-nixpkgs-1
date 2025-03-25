@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kin-openapi: 0.130.0 -> 0.131.0
-Date: Tue, 25 Mar 2025 20:26:34 +0000
-Message-ID: <393029.merged.1742934394@nixpkgs.nixlore.dev>
-In-Reply-To: <393029@nixpkgs.nixlore.dev>
-References: <393029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeus-cling: mark as broken on darwin
+Date: Tue, 25 Mar 2025 20:29:43 +0000
+Message-ID: <393026.merged.1742934583@nixpkgs.nixlore.dev>
+In-Reply-To: <393026@nixpkgs.nixlore.dev>
+References: <393026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393029
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393026
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c06622a0a12f8e1d16ea41e3343c7ad9dd68bb3.
+Merged into master as 23d3029c3a74769deb7a8134953d810a49f5a3f2.

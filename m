@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] re2c: 4.0.2 -> 4.1
-Date: Mon, 24 Mar 2025 22:15:30 +0000
-Message-ID: <382641.c2749521738@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 21:21:35 +0000
+Message-ID: <382641.r2715232588@nixpkgs.nixlore.dev>
 In-Reply-To: <382641@nixpkgs.nixlore.dev>
 References: <382641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382641#issuecomment-2749521738
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382641#pullrequestreview-2715232588
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5310
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

@@ -1,36 +1,301 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niggowai" <niggowai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 9.11.9 -> 9.11.11
-Date: Tue, 25 Mar 2025 21:10:36 +0000
-Message-ID: <393203.patch.83b56acdd2ff@nixpkgs.nixlore.dev>
-In-Reply-To: <393203@nixpkgs.nixlore.dev>
-References: <393203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby: add support for vulkan
+Date: Tue, 25 Mar 2025 21:12:50 +0000
+Message-ID: <393202.c2752561029@nixpkgs.nixlore.dev>
+In-Reply-To: <393202@nixpkgs.nixlore.dev>
+References: <393202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393203/commits/83b56acdd2ff2e23f3a2cfac62b38acd5df2ae42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393202#issuecomment-2752561029
+X-GitHub-Login: niggowai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 1804d9a86e37..d6624fde408d 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -19,10 +19,10 @@
-     #
-     # Ensure you also check ../mattermostLatest/package.nix.
-     regex = "^v(9\\.11\\.[0-9]+)$";
--    version = "9.11.9";
--    srcHash = "sha256-sEu5s+yMCPYxvyc7kuiA9AE/qBi08iTqhYxwO7J9xiE=";
-+    version = "9.11.11";
-+    srcHash = "sha256-ugFGb85Oolg9pXeNi2JFKWQ4eebmdr/O3xIGbKGFSvQ=";
-     vendorHash = "sha256-h/hcdVImU3wFp7BGHS/TxYBEWGv9v06y8etaz9OrHTA=";
--    npmDepsHash = "sha256-B7pXMHwyf7dQ2x2VJu+mdZz03/9FyyYvFYOw8XguTH8=";
-+    npmDepsHash = "sha256-Kk0Bbx/Rs5xpwSpgpm9BSMMEMKmO6kgKgyv/oDIAZ7w=";
-   },
- }:
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- libsForQt5.discover
+- linuxKernel.packages.linux_5_10.xone
+- linuxKernel.packages.linux_5_10_hardened.xone
+- linuxKernel.packages.linux_5_4.xone
+- linuxKernel.packages.linux_5_4_hardened.xone
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+- qubes-core-vchan-xen
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :x: 6 packages failed to build:
+
+- auto-cpufreq
+- auto-cpufreq.dist
+- htcondor
+- plasticity
+- python313Packages.guestfs
+- python313Packages.guestfs.dist
+
+  :white_check_mark: 250 packages built:
+
+- appvm
+- aws-sam-cli
+- aws-sam-cli.dist
+- azure-functions-core-tools
+- bdf2sfd
+- buildkit
+- cables
+- checkov
+- checkov.dist
+- cnspec
+- collectd
+- coppwr
+- cunicu
+- das
+- das.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
+- docker-machine-kvm2
+- easyeffects
+- easyeffects.debug
+- fdroidserver
+- fdroidserver.dist
+- forgejo
+- forgejo.data
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- glab
+- gnome-boxes
+- gnome-firmware
+- gnome-software
+- gnomeExtensions.easyeffects-preset-selector
+- go-ethereum
+- go-ethereum.clef
+- go-ethereum.geth
+- guestfs-tools
+- halloy
+- hurl
+- iio-hyprland
+- ipxe
+- kargo
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- kics
+- kubedb-cli
+- libguestfs
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd
+- libnats-c
+- libnats-c.debug
+- libnats-c.dev
+- librenms
+- libsForQt5.kinfocenter
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- libvmi
+- libvmi.dev
+- libvmi.lib
+- linuxKernel.packages.linux_5_15.xone
+- linuxKernel.packages.linux_5_15_hardened.xone
+- linuxKernel.packages.linux_6_1.xone
+- linuxKernel.packages.linux_6_12.xone
+- linuxKernel.packages.linux_hardened.xone (linuxKernel.packages.linux_6_12_hardened.xone)
+- linuxKernel.packages.linux_6_13.xone
+- linuxKernel.packages.linux_6_13_hardened.xone
+- linuxKernel.packages.linux_6_14.xone
+- linuxKernel.packages.linux_6_1_hardened.xone
+- linuxKernel.packages.linux_6_6.xone
+- linuxKernel.packages.linux_6_6_hardened.xone
+- linuxKernel.packages.linux_ham.xone
+- linuxKernel.packages.linux_latest_libre.xone
+- linuxKernel.packages.linux_libre.xone
+- linuxKernel.packages.linux_lqx.xone
+- linuxKernel.packages.linux_xanmod.xone
+- linuxKernel.packages.linux_xanmod_latest.xone (linuxKernel.packages.linux_xanmod_stable.xone)
+- linuxKernel.packages.linux_zen.xone
+- local-ai
+- lsp-plugins
+- lsp-plugins.dev
+- lsp-plugins.doc
+- mani
+- meilisearch
+- mgmt
+- minikube
+- mistral-rs
+- multipass
+- nerdctl
+- netscanner
+- ocamlPackages.ocaml_libvirt
+- onagre
+- open-webui
+- open-webui.dist
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- parsedmarc
+- parsedmarc.dist
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- perl540Packages.SysVirt
+- perl540Packages.SysVirt.devdoc
+- podman-bootc
+- pop-launcher
+- pretalx
+- pretalx.dist
+- pretalx.static
+- prometheus-libvirt-exporter
+- protoc-gen-go
+- prowler
+- prowler.dist
+- pulseeffects-legacy
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist
+- python312Packages.dash-bootstrap-templates
+- python312Packages.dash-bootstrap-templates.dist
+- python312Packages.dash.dist
+- python312Packages.extract-msg
+- python312Packages.extract-msg.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.mypy-boto3-iotwireless
+- python312Packages.mypy-boto3-iotwireless.dist
+- python312Packages.mypy-boto3-ssm
+- python312Packages.mypy-boto3-ssm.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- xen (python312Packages.xen)
+- xen.boot (python312Packages.xen.boot)
+- xen.dev (python312Packages.xen.dev)
+- xen.doc (python312Packages.xen.doc)
+- xen.man (python312Packages.xen.man)
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.checkdmarc
+- python313Packages.checkdmarc.dist
+- python313Packages.cyclopts
+- python313Packages.cyclopts.dist
+- python313Packages.dash
+- python313Packages.dash-bootstrap-components
+- python313Packages.dash-bootstrap-components.dist
+- python313Packages.dash-bootstrap-templates
+- python313Packages.dash-bootstrap-templates.dist
+- python313Packages.dash.dist
+- python313Packages.extract-msg
+- python313Packages.extract-msg.dist
+- python313Packages.libvirt
+- python313Packages.libvirt.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.mypy-boto3-iotwireless
+- python313Packages.mypy-boto3-iotwireless.dist
+- python313Packages.mypy-boto3-ssm
+- python313Packages.mypy-boto3-ssm.dist
+- python313Packages.publicsuffixlist
+- python313Packages.publicsuffixlist.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
+- python313Packages.unrardll
+- python313Packages.unrardll.dist
+- python313Packages.xen
+- python313Packages.xen.boot
+- python313Packages.xen.dev
+- python313Packages.xen.doc
+- python313Packages.xen.man
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- rar2fs
+- rarcrack
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_1.ruby-libvirt
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_4.ruby-libvirt
+- sabnzbd
+- secretscanner
+- stevenblack-blocklist
+- stevenblack-blocklist.ads
+- stevenblack-blocklist.fakenews
+- stevenblack-blocklist.gambling
+- stevenblack-blocklist.porn
+- stevenblack-blocklist.social
+- tabby
+- terraform-providers.datadog
+- terraform-providers.huaweicloud
+- terraform-providers.migadu
+- terraform-providers.vultr
+- terragrunt
+- trustymail
+- trustymail.dist
+- unrar
+- unrar.dev
+- vagrant
+- vimPlugins.blink-cmp
+- vimPlugins.blink-emoji-nvim
+- vimPlugins.blink-nerdfont-nvim
+- vimPlugins.hurl
+- virt-manager
+- virt-manager-qt
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- virtnbdbackup.dist
+- watchmate
+- wprs
+- xen-guest-agent
+- zoraxy

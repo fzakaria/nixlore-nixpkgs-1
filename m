@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "JumpIn-Git" <JumpIn-Git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule workspace support
-Date: Mon, 24 Mar 2025 19:44:17 +0000
-Message-ID: <347998.c2749223033@nixpkgs.nixlore.dev>
-In-Reply-To: <347998@nixpkgs.nixlore.dev>
-References: <347998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydralauncher: init at 3.2.3
+Date: Tue, 25 Mar 2025 16:13:52 +0000
+Message-ID: <347781.c2751801733@nixpkgs.nixlore.dev>
+In-Reply-To: <347781@nixpkgs.nixlore.dev>
+References: <347781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347998#issuecomment-2749223033
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347781#issuecomment-2751801733
+X-GitHub-Login: JumpIn-Git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, my bad 😅 I think I meant to link to this one: https://github.com/NixOS/nixpkgs/issues/203039
+just installed it since it came into `nixos-unstable`, works perfectly!

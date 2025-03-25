@@ -1,15 +1,15 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fishPlugins.pure
-Date: Tue, 25 Mar 2025 19:18:16 +0000
-Message-ID: <393104.c2752293622@nixpkgs.nixlore.dev>
-In-Reply-To: <393104@nixpkgs.nixlore.dev>
-References: <393104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenpower: added patch for amd_pci_dev_to_node_id
+Date: Tue, 25 Mar 2025 19:20:16 +0000
+Message-ID: <393127.r2714945904@nixpkgs.nixlore.dev>
+In-Reply-To: <393127@nixpkgs.nixlore.dev>
+References: <393127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393104#issuecomment-2752293622
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393127#pullrequestreview-2714945904
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yea lets do that
+Okay, since the source is gone perhaps just point to this fork? @Artturin

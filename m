@@ -1,56 +1,20 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_emacs-macport_29.4_=E2=86=92_30.1?=
-Date: Tue, 25 Mar 2025 04:08:13 +0000
-Message-ID: <392960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Tue, 25 Mar 2025 04:08:32 +0000
+Message-ID: <392837.c2750020337@nixpkgs.nixlore.dev>
+In-Reply-To: <392837@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392960
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#issuecomment-2750020337
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> If you're copying @lilyinstarlight's work verbatim, at least have the dignity of adding a `Co-authored-by`
 
-- Unstable (25.05)
+You don't need to attack anyone to get your point across. Could have mentioned the same thing without assuming I'm a bad guy. My libcosmicAppHook PR was the first to attribute Lily so don't paint me as a bad guy. The earlier PRs from me did not attribute Lily because I'm not at all familiar with software copyrights and didn't know how to do it properly. I asked Lily how the "header" should look like and it resulted in [this](https://github.com/NixOS/nixpkgs/pull/380312/commits/5f411a7f057ef7a12dcf2b54ca57279a5311a2aa#diff-14d1deeef3e9be1953465e99eca605d10fb6d2dcb112b437ba9ca1e752649019R1-R4).
 
-### Package name
-
-emacs-macport
-
-### Upstream version
-
-30.1
-
-### Nixpkgs version
-
-29.4
-
-### Changelog
-
-https://github.com/jdtsmith/emacs-mac/blob/emacs-mac-30_1_exp/ChangeLog.5
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/392960
+I woke up and the first thing I read about this PR is ~feedback in form of accusation~ some good ol' character assassination. :/
+I might be an idiot in but I'm not a malicious actor.

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2025.3.2025031001 -> 2024.15.2024091301
-Date: Tue, 25 Mar 2025 15:24:12 +0000
-Message-ID: <392786.c2751645276@nixpkgs.nixlore.dev>
-In-Reply-To: <392786@nixpkgs.nixlore.dev>
-References: <392786@nixpkgs.nixlore.dev>
+Subject: Re: mumble: crash on launch (missing paths/libs?)
+Date: Tue, 25 Mar 2025 15:25:29 +0000
+Message-ID: <392992.c2751649296@nixpkgs.nixlore.dev>
+In-Reply-To: <392992@nixpkgs.nixlore.dev>
+References: <392992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392786#issuecomment-2751645276
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392992#issuecomment-2751649296
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OOF. What is wrong with these PRs, and my fault again for not being careful
+Just tested Mumble on Gnome with Wayland and that worked fine. I will test with sway soon.

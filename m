@@ -1,115 +1,49 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] localsearch: 3.8.2 -> 3.9.0
-Date: Tue, 25 Mar 2025 05:00:16 +0000
-Message-ID: <392967.patch.8c4ce0c77538@nixpkgs.nixlore.dev>
-In-Reply-To: <392967@nixpkgs.nixlore.dev>
-References: <392967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python313Packages.google-api-python-client: don't depend on oauth2client
+Date: Tue, 25 Mar 2025 05:00:57 +0000
+Message-ID: <392968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392967/commits/8c4ce0c77538dcbf46d960c3193ca4fd1099a3bc
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392968
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prefer extracting metadata of media files using ffmpeg and nog
-gstreamer. See Changelog:
-https://gitlab.gnome.org/GNOME/localsearch/-/blob/ad45f7b6468bb6b59460cea7a72b417392297366/NEWS#L1-42
 
-Changelog-Reviewed-By: Doron Behar <doron.behar@gmail.com>
+The dependency was removed in https://github.com/googleapis/google-api-python-client/pull/499.
+Also see https://google-auth.readthedocs.io/en/latest/oauth2client-deprecation.html.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/lo/localsearch/package.nix           | 15 ++++-----------
- .../tracker-landlock-nix-store-permission.patch   | 14 +++++++-------
- 2 files changed, 11 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/lo/localsearch/package.nix b/pkgs/by-name/lo/localsearch/package.nix
-index 9533e51e006e..b37450d50a2f 100644
---- a/pkgs/by-name/lo/localsearch/package.nix
-+++ b/pkgs/by-name/lo/localsearch/package.nix
-@@ -19,11 +19,11 @@
-   bzip2,
-   dbus,
-   exempi,
-+  ffmpeg,
-   giflib,
-   glib,
-   gobject-introspection,
-   gnome,
--  gst_all_1,
-   icu,
-   json-glib,
-   libcue,
-@@ -39,7 +39,6 @@
-   libtiff,
-   libuuid,
-   libxml2,
--  networkmanager,
-   poppler,
-   systemd,
-   taglib,
-@@ -50,11 +49,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "localsearch";
--  version = "3.8.2";
-+  version = "3.9.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
--    hash = "sha256-zaaRlfaEU1eo2RwCNnDv6SI49NE4oe96FAH0WiqEA84=";
-+    hash = "sha256-1C9AjcP7KP5U9amrv18d7PWBjbnC6exRwJRkvf0MFLk=";
-   };
- 
-   patches = [
-@@ -87,16 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
-       bzip2
-       dbus
-       exempi
-+      ffmpeg
-       giflib
-       gexiv2
-       totem-pl-parser
-       tinysparql
--      gst_all_1.gst-plugins-base
--      gst_all_1.gst-plugins-good
--      gst_all_1.gst-plugins-bad
--      gst_all_1.gst-plugins-ugly
--      gst_all_1.gstreamer
--      gst_all_1.gst-libav
-       icu
-       json-glib
-       libcue
-@@ -116,7 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       libseccomp
--      networkmanager
-       systemd
-       upower
-     ]
-diff --git a/pkgs/by-name/lo/localsearch/tracker-landlock-nix-store-permission.patch b/pkgs/by-name/lo/localsearch/tracker-landlock-nix-store-permission.patch
-index 4715241ee628..a95ffb296546 100644
---- a/pkgs/by-name/lo/localsearch/tracker-landlock-nix-store-permission.patch
-+++ b/pkgs/by-name/lo/localsearch/tracker-landlock-nix-store-permission.patch
-@@ -1,8 +1,8 @@
--diff --git a/src/libtracker-miners-common/tracker-landlock.c b/src/libtracker-miners-common/tracker-landlock.c
--index 6d4510be1..1de5d5a90 100644
----- a/src/libtracker-miners-common/tracker-landlock.c
--+++ b/src/libtracker-miners-common/tracker-landlock.c
--@@ -184,6 +184,10 @@ gboolean
-+diff --git i/src/common/tracker-landlock.c w/src/common/tracker-landlock.c
-+index 55dd7a44e..48dc0f65d 100644
-+--- i/src/common/tracker-landlock.c
-++++ w/src/common/tracker-landlock.c
-+@@ -185,6 +185,10 @@ gboolean
-  tracker_landlock_init (const gchar * const *indexed_folders)
-  {
-  	TrackerLandlockRule stock_rules[] = {
-@@ -11,5 +11,5 @@ index 6d4510be1..1de5d5a90 100644
- +		  LANDLOCK_ACCESS_FS_READ_FILE |
- +		  LANDLOCK_ACCESS_FS_READ_DIR) },
-  		/* Allow access to the executable itself */
-- 		{ LIBEXECDIR "/tracker-extract-3",
-- 		 LANDLOCK_ACCESS_FS_READ_FILE |
-+ 		{ LIBEXECDIR "/localsearch-extractor-3",
-+ 		  LANDLOCK_ACCESS_FS_READ_FILE |
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392968
+base-commit: 6a101bc27ca1fc0e864851b3b1ea4d9c48981247

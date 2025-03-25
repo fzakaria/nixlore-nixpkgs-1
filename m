@@ -1,22 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cudaPackages_12: 12.4 -> 12.8
-Date: Tue, 25 Mar 2025 15:54:01 +0000
-Message-ID: <390885.c2751741658@nixpkgs.nixlore.dev>
-In-Reply-To: <390885@nixpkgs.nixlore.dev>
-References: <390885@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 15:55:40 +0000
+Message-ID: <390885.rc2012428204@nixpkgs.nixlore.dev>
+In-Reply-To: <390885.patch.9cf78b87eafe@nixpkgs.nixlore.dev>
+References: <390885@nixpkgs.nixlore.dev> <390885.patch.9cf78b87eafe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885#issuecomment-2751741658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885#discussion_r2012428204
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i think something went wrong with your review
+> diff --git a/pkgs/development/cuda-modules/gpus.nix b/pkgs/development/cuda-modules/gpus.nix
+> @@ -193,33 +196,35 @@
+> [...]
+> +    {
+> +      # NVIDIA B100 Accelerated
+> +      archName = "Blackwell";
+> +      computeCapability = "10.0a";
+> +      isJetson = false;
+> +      minCudaVersion = "12.8";
+> +      dontDefaultAfter = null;
+> +      maxCudaVersion = null;
 
-Yes, I think the machine must've run out of storage...
-
-> I guess that it's up to `@SomeoneSerge` and/or `@ConnorBaker` to make a call on this.
-
-
-I'll just voice my more general stance on this, for the future: if people become unresponsive it's perfectly reasonable to move stuff in lack of their feedback, assuming due diligence. Gaetan pointed out on matrix that this update is becoming a blocker for other work such as fixing mistral-rs. We've previously already gone by the route of "update and face the fallout", I think we must do so again until we have resources to do more than minimum maintenance
+Instead of removing metadata let's add some boolean for filtering it out in default capabilities computation.

@@ -1,13 +1,13 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Tue, 25 Mar 2025 18:56:59 +0000
-Message-ID: <392837.rc2012758874@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.rc2012743099@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.rc2012743099@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 19:01:34 +0000
+Message-ID: <392837.rc2012765159@nixpkgs.nixlore.dev>
+In-Reply-To: <392837.rc2012693909@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev> <392837.rc2012693909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2012758874
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2012765159
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
 > @@ -0,0 +1,173 @@
 > [...]
-> +      with pkgs;
-> +      [
-> +        adwaita-icon-theme
-> +        alsa-utils
-> +        cosmic-applets
-> +        cosmic-applibrary
-> +        cosmic-bg
-> +        (cosmic-comp.override { useXWayland = cfg.xwayland.enable; })
+> +    ]) config.environment.cosmic.excludePackages;
+> +
+> +    # Required options for the COSMIC DE
+> +    environment.sessionVariables.X11_BASE_RULES_XML = "${config.services.xserver.xkb.dir}/rules/base.xml";
+> +    environment.sessionVariables.X11_EXTRA_RULES_XML = "${config.services.xserver.xkb.dir}/rules/base.extras.xml";
+> +    hardware.graphics.enable = true;
+> +    programs.dconf.packages = with pkgs; [ cosmic-session ];
+> +    security.pam.services.cosmic-greeter = { };
 
-No, it doesn't disable XWayland support. It's already handled below by adding it to the system packages when `xwayland.enable` is set to `true`.
+Do you mind listing the options you want documented?

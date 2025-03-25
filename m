@@ -1,12 +1,12 @@
 From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.123.0 -> 1.124.0
-Date: Tue, 25 Mar 2025 22:32:05 +0000
-Message-ID: <393193.c2752693877@nixpkgs.nixlore.dev>
-In-Reply-To: <393193@nixpkgs.nixlore.dev>
-References: <393193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.22.1 -> 0.23.0
+Date: Tue, 25 Mar 2025 22:32:29 +0000
+Message-ID: <393196.c2752694432@nixpkgs.nixlore.dev>
+In-Reply-To: <393196@nixpkgs.nixlore.dev>
+References: <393196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393193#issuecomment-2752693877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393196#issuecomment-2752694432
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,34 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 393193`
+Command: `nixpkgs-review pr 393196`
 
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14071294898
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14071299209
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- doctl
+- bpftrace (linuxKernel.packages.linux_5_10.bpftrace, linuxKernel.packages.linux_5_10_hardened.bpftrace, linuxKernel.packages.linux_5_15.bpftrace, linuxKernel.packages.linux_5_15_hardened.bpftrace, linuxKernel.packages.linux_5_4.bpftrace, linuxKernel.packages.linux_5_4_hardened.bpftrace, linuxKernel.packages.linux_6_1.bpftrace, linuxKernel.packages.linux_6_12.bpftrace, linuxKernel.packages.linux_6_12_hardened.bpftrace, linuxKernel.packages.linux_6_13.bpftrace, linuxKernel.packages.linux_6_13_hardened.bpftrace, linuxKernel.packages.linux_6_14.bpftrace, linuxKernel.packages.linux_6_1_hardened.bpftrace, linuxKernel.packages.linux_6_6.bpftrace, linuxKernel.packages.linux_6_6_hardened.bpftrace, linuxKernel.packages.linux_ham.bpftrace, linuxKernel.packages.linux_hardened.bpftrace, linuxKernel.packages.linux_latest_libre.bpftrace, linuxKernel.packages.linux_libre.bpftrace, linuxKernel.packages.linux_lqx.bpftrace, linuxKernel.packages.linux_xanmod.bpftrace, linuxKernel.packages.linux_xanmod_latest.bpftrace, linuxKernel.packages.linux_xanmod_stable.bpftrace, linuxKernel.packages.linux_zen.bpftrace, linuxPackages-libre.bpftrace, linuxPackages.bpftrace, linuxPackages_5_10_hardened.bpftrace, linuxPackages_5_15_hardened.bpftrace, linuxPackages_5_4_hardened.bpftrace, linuxPackages_6_12_hardened.bpftrace, linuxPackages_6_13_hardened.bpftrace, linuxPackages_6_1_hardened.bpftrace, linuxPackages_6_6_hardened.bpftrace, linuxPackages_ham.bpftrace, linuxPackages_hardened.bpftrace, linuxPackages_latest-libre.bpftrace, linuxPackages_latest.bpftrace, linuxPackages_lqx.bpftrace, linuxPackages_xanmod.bpftrace, linuxPackages_xanmod_latest.bpftrace, linuxPackages_xanmod_stable.bpftrace, linuxPackages_zen.bpftrace)
+- bpftrace.man (linuxKernel.packages.linux_5_10.bpftrace.man, linuxKernel.packages.linux_5_10_hardened.bpftrace.man, linuxKernel.packages.linux_5_15.bpftrace.man, linuxKernel.packages.linux_5_15_hardened.bpftrace.man, linuxKernel.packages.linux_5_4.bpftrace.man, linuxKernel.packages.linux_5_4_hardened.bpftrace.man, linuxKernel.packages.linux_6_1.bpftrace.man, linuxKernel.packages.linux_6_12.bpftrace.man, linuxKernel.packages.linux_6_12_hardened.bpftrace.man, linuxKernel.packages.linux_6_13.bpftrace.man, linuxKernel.packages.linux_6_13_hardened.bpftrace.man, linuxKernel.packages.linux_6_14.bpftrace.man, linuxKernel.packages.linux_6_1_hardened.bpftrace.man, linuxKernel.packages.linux_6_6.bpftrace.man, linuxKernel.packages.linux_6_6_hardened.bpftrace.man, linuxKernel.packages.linux_ham.bpftrace.man, linuxKernel.packages.linux_hardened.bpftrace.man, linuxKernel.packages.linux_latest_libre.bpftrace.man, linuxKernel.packages.linux_libre.bpftrace.man, linuxKernel.packages.linux_lqx.bpftrace.man, linuxKernel.packages.linux_xanmod.bpftrace.man, linuxKernel.packages.linux_xanmod_latest.bpftrace.man, linuxKernel.packages.linux_xanmod_stable.bpftrace.man, linuxKernel.packages.linux_zen.bpftrace.man, linuxPackages-libre.bpftrace.man, linuxPackages.bpftrace.man, linuxPackages_5_10_hardened.bpftrace.man, linuxPackages_5_15_hardened.bpftrace.man, linuxPackages_5_4_hardened.bpftrace.man, linuxPackages_6_12_hardened.bpftrace.man, linuxPackages_6_13_hardened.bpftrace.man, linuxPackages_6_1_hardened.bpftrace.man, linuxPackages_6_6_hardened.bpftrace.man, linuxPackages_ham.bpftrace.man, linuxPackages_hardened.bpftrace.man, linuxPackages_latest-libre.bpftrace.man, linuxPackages_latest.bpftrace.man, linuxPackages_lqx.bpftrace.man, linuxPackages_xanmod.bpftrace.man, linuxPackages_xanmod_latest.bpftrace.man, linuxPackages_xanmod_stable.bpftrace.man, linuxPackages_zen.bpftrace.man)
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- doctl
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- doctl
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- doctl
+- bpftrace (linuxKernel.packages.linux_5_10.bpftrace, linuxKernel.packages.linux_5_10_hardened.bpftrace, linuxKernel.packages.linux_5_15.bpftrace, linuxKernel.packages.linux_5_15_hardened.bpftrace, linuxKernel.packages.linux_5_4.bpftrace, linuxKernel.packages.linux_5_4_hardened.bpftrace, linuxKernel.packages.linux_6_1.bpftrace, linuxKernel.packages.linux_6_12.bpftrace, linuxKernel.packages.linux_6_12_hardened.bpftrace, linuxKernel.packages.linux_6_13.bpftrace, linuxKernel.packages.linux_6_13_hardened.bpftrace, linuxKernel.packages.linux_6_14.bpftrace, linuxKernel.packages.linux_6_1_hardened.bpftrace, linuxKernel.packages.linux_6_6.bpftrace, linuxKernel.packages.linux_6_6_hardened.bpftrace, linuxKernel.packages.linux_ham.bpftrace, linuxKernel.packages.linux_hardened.bpftrace, linuxKernel.packages.linux_latest_libre.bpftrace, linuxKernel.packages.linux_libre.bpftrace, linuxKernel.packages.linux_lqx.bpftrace, linuxKernel.packages.linux_xanmod.bpftrace, linuxKernel.packages.linux_xanmod_latest.bpftrace, linuxKernel.packages.linux_xanmod_stable.bpftrace, linuxKernel.packages.linux_zen.bpftrace, linuxPackages-libre.bpftrace, linuxPackages.bpftrace, linuxPackages_5_10_hardened.bpftrace, linuxPackages_5_15_hardened.bpftrace, linuxPackages_5_4_hardened.bpftrace, linuxPackages_6_12_hardened.bpftrace, linuxPackages_6_13_hardened.bpftrace, linuxPackages_6_1_hardened.bpftrace, linuxPackages_6_6_hardened.bpftrace, linuxPackages_ham.bpftrace, linuxPackages_hardened.bpftrace, linuxPackages_latest-libre.bpftrace, linuxPackages_latest.bpftrace, linuxPackages_lqx.bpftrace, linuxPackages_xanmod.bpftrace, linuxPackages_xanmod_latest.bpftrace, linuxPackages_xanmod_stable.bpftrace, linuxPackages_zen.bpftrace)
+- bpftrace.man (linuxKernel.packages.linux_5_10.bpftrace.man, linuxKernel.packages.linux_5_10_hardened.bpftrace.man, linuxKernel.packages.linux_5_15.bpftrace.man, linuxKernel.packages.linux_5_15_hardened.bpftrace.man, linuxKernel.packages.linux_5_4.bpftrace.man, linuxKernel.packages.linux_5_4_hardened.bpftrace.man, linuxKernel.packages.linux_6_1.bpftrace.man, linuxKernel.packages.linux_6_12.bpftrace.man, linuxKernel.packages.linux_6_12_hardened.bpftrace.man, linuxKernel.packages.linux_6_13.bpftrace.man, linuxKernel.packages.linux_6_13_hardened.bpftrace.man, linuxKernel.packages.linux_6_14.bpftrace.man, linuxKernel.packages.linux_6_1_hardened.bpftrace.man, linuxKernel.packages.linux_6_6.bpftrace.man, linuxKernel.packages.linux_6_6_hardened.bpftrace.man, linuxKernel.packages.linux_ham.bpftrace.man, linuxKernel.packages.linux_hardened.bpftrace.man, linuxKernel.packages.linux_latest_libre.bpftrace.man, linuxKernel.packages.linux_libre.bpftrace.man, linuxKernel.packages.linux_lqx.bpftrace.man, linuxKernel.packages.linux_xanmod.bpftrace.man, linuxKernel.packages.linux_xanmod_latest.bpftrace.man, linuxKernel.packages.linux_xanmod_stable.bpftrace.man, linuxKernel.packages.linux_zen.bpftrace.man, linuxPackages-libre.bpftrace.man, linuxPackages.bpftrace.man, linuxPackages_5_10_hardened.bpftrace.man, linuxPackages_5_15_hardened.bpftrace.man, linuxPackages_5_4_hardened.bpftrace.man, linuxPackages_6_12_hardened.bpftrace.man, linuxPackages_6_13_hardened.bpftrace.man, linuxPackages_6_1_hardened.bpftrace.man, linuxPackages_6_6_hardened.bpftrace.man, linuxPackages_ham.bpftrace.man, linuxPackages_hardened.bpftrace.man, linuxPackages_latest-libre.bpftrace.man, linuxPackages_latest.bpftrace.man, linuxPackages_lqx.bpftrace.man, linuxPackages_xanmod.bpftrace.man, linuxPackages_xanmod_latest.bpftrace.man, linuxPackages_xanmod_stable.bpftrace.man, linuxPackages_zen.bpftrace.man)

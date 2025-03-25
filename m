@@ -1,15 +1,15 @@
-From: "kinzokudev" <kinzokudev@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomlq:_0.1.6_=E2=86=92_0.2.2?=
-Date: Tue, 25 Mar 2025 12:03:38 +0000
-Message-ID: <390198.c2751035217@nixpkgs.nixlore.dev>
-In-Reply-To: <390198@nixpkgs.nixlore.dev>
-References: <390198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeium: 1.40.1 -> 1.42.3
+Date: Tue, 25 Mar 2025 14:01:11 +0000
+Message-ID: <390330.c2751367255@nixpkgs.nixlore.dev>
+In-Reply-To: <390330@nixpkgs.nixlore.dev>
+References: <390330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390198#issuecomment-2751035217
-X-GitHub-Login: kinzokudev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390330#issuecomment-2751367255
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible for me to add a commit to this PR? I need to update my maintainer info as it's using my old GH username and I don't wanna open a whole other PR for it
+@NixOS/nixpkgs-merge-bot merge

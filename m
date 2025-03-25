@@ -1,17 +1,27 @@
-From: "silvanshade" <silvanshade@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libblake3: use older tbb version on macOS
-Date: Tue, 25 Mar 2025 18:37:45 +0000
-Message-ID: <393048.r2714834055@nixpkgs.nixlore.dev>
-In-Reply-To: <393048@nixpkgs.nixlore.dev>
-References: <393048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Tue, 25 Mar 2025 18:40:31 +0000
+Message-ID: <392837.rc2012737357@nixpkgs.nixlore.dev>
+In-Reply-To: <392837.rc2012693909@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev> <392837.rc2012693909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393048#pullrequestreview-2714834055
-X-GitHub-Login: silvanshade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2012737357
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +    ]) config.environment.cosmic.excludePackages;
+> +
+> +    # Required options for the COSMIC DE
+> +    environment.sessionVariables.X11_BASE_RULES_XML = "${config.services.xserver.xkb.dir}/rules/base.xml";
+> +    environment.sessionVariables.X11_EXTRA_RULES_XML = "${config.services.xserver.xkb.dir}/rules/base.extras.xml";
+> +    hardware.graphics.enable = true;
+> +    programs.dconf.packages = with pkgs; [ cosmic-session ];
+> +    security.pam.services.cosmic-greeter = { };
 
-Reviewed-by: silvanshade <silvanshade@users.noreply.github.com>
+Only for the options where the reasoning isn't obvious from an outside glance.

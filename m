@@ -1,27 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: simplify auto-non-generated using `lib.pipe`
-Date: Tue, 25 Mar 2025 17:52:32 +0000
-Message-ID: <393152.rc2012637083@nixpkgs.nixlore.dev>
-In-Reply-To: <393152.patch.72a11168125c@nixpkgs.nixlore.dev>
-References: <393152@nixpkgs.nixlore.dev> <393152.patch.72a11168125c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 2.0.6 -> 2.0.7
+Date: Tue, 25 Mar 2025 17:53:46 +0000
+Message-ID: <393130.rc2012639288@nixpkgs.nixlore.dev>
+In-Reply-To: <393130.rc2012622503@nixpkgs.nixlore.dev>
+References: <393130@nixpkgs.nixlore.dev> <393130.rc2012622503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393152#discussion_r2012637083
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393130#discussion_r2012639288
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
-> @@ -33,9 +33,15 @@ let
+> diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
+> @@ -84,17 +84,6 @@
 > [...]
->    nonGeneratedPlugins =
->      self: super:
-> -    lib.mapAttrs (name: _: callPackage (./non-generated + "/${name}") { }) (
-> -      lib.filterAttrs (name: type: type == "directory") (builtins.readDir ./non-generated)
-> -    );
-> +    let
-> +      nonGenerated = ./non-generated;
-> +      call = name: callPackage (nonGenerated + "/${name}") { };
+> -  # only redfish for x86_64
+> -  haveRedfish = stdenv.hostPlatform.isx86_64;
+> -
+> -  # only use msr if x86 (requires cpuid)
+> -  haveMSR = isx86;
+> -
+> -  # # Currently broken on Aarch64
+> -  # haveFlashrom = isx86;
 
-This feels a little overkill for a single usage, I think.
+ - https://github.com/fwupd/fwupd/commit/587b5b177d6ff50aa4d458b726f590f9bafbba6c
+ - https://github.com/fwupd/fwupd/commit/5bff80d05c610963a34744411896bf13ef06ec48

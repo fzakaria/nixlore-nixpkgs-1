@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flex-ncat: 0.4-20240817.1 -> 0.5-2025031901
-Date: Tue, 25 Mar 2025 00:08:25 +0000
-Message-ID: <392916.patch.c83e5c62ae29@nixpkgs.nixlore.dev>
-In-Reply-To: <392916@nixpkgs.nixlore.dev>
-References: <392916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pcodec: init at 0.4.2
+Date: Tue, 25 Mar 2025 00:09:51 +0000
+Message-ID: <392913.rc2011086148@nixpkgs.nixlore.dev>
+In-Reply-To: <392913.patch.3730c68cd496@nixpkgs.nixlore.dev>
+References: <392913@nixpkgs.nixlore.dev> <392913.patch.3730c68cd496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392916/commits/c83e5c62ae29fd5d9e5a004251d477f73b9c7cea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392913#discussion_r2011086148
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flex-ncat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pcodec/default.nix b/pkgs/development/python-modules/pcodec/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  pyproject = true;
+> +
+> +  build-system = [
+> +    cargo
+> +    rustPlatform.cargoSetupHook
+> +    rustPlatform.maturinBuildHook
+> +    rustc
 
-diff --git a/pkgs/by-name/fl/flex-ncat/package.nix b/pkgs/by-name/fl/flex-ncat/package.nix
-index 9066cd6290e6..7e6abf1edeb2 100644
---- a/pkgs/by-name/fl/flex-ncat/package.nix
-+++ b/pkgs/by-name/fl/flex-ncat/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "flex-ncat";
--  version = "0.4-20240817.1";
-+  version = "0.5-2025031901";
- 
-   src = fetchFromGitHub {
-     owner = "kc2g-flex-tools";
-     repo = "nCAT";
-     rev = "v${version}";
--    hash = "sha256-OjivRCWSGdzko31KwiYb1FcIE+1W94XOYiE/GS4Ky3s=";
-+    hash = "sha256-hbsrs9lgpxNqG8mmXsft01LmpX4dBpl1ncpdTWBgrUQ=";
-   };
- 
-   vendorHash = "sha256-RqQMCP9rmdTG5AXLXkIQz0vE7qF+3RZ1BDdVRYoHHQs=";
+Are you sure `rustc` is needed?

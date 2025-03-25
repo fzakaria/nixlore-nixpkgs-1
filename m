@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mum: init at 0.5.1
-Date: Tue, 25 Mar 2025 21:45:34 +0000
-Message-ID: <391666.r2715285515@nixpkgs.nixlore.dev>
-In-Reply-To: <391666@nixpkgs.nixlore.dev>
-References: <391666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.4.3 -> 0.4.4
+Date: Tue, 25 Mar 2025 21:50:40 +0000
+Message-ID: <392006.c2752628632@nixpkgs.nixlore.dev>
+In-Reply-To: <392006@nixpkgs.nixlore.dev>
+References: <392006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391666#pullrequestreview-2715285515
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392006#issuecomment-2752628632
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Not quite
+Backported to #393209

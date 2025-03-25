@@ -1,33 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nettee: 0.3.4 -> 0.3.5, switch to SourceForge, fix build
-Date: Tue, 25 Mar 2025 22:33:38 +0000
-Message-ID: <393218.rc2013026524@nixpkgs.nixlore.dev>
-In-Reply-To: <393218.patch.25feed0b26a8@nixpkgs.nixlore.dev>
-References: <393218@nixpkgs.nixlore.dev> <393218.patch.25feed0b26a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] libarchive: 3.7.7 -> 3.7.8
+Date: Tue, 25 Mar 2025 22:34:10 +0000
+Message-ID: <393224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393218#discussion_r2013026524
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393224
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nettee/package.nix b/pkgs/by-name/ne/nettee/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    url = "mirror://sourceforge/nettee/nettee-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-WeZ18CLexdWy8RlHNh0Oo/6KXxzShZT8/xklAWyB8ss=";
-> +  };
-> +
-> +  patches = [ ./fix-cmake-output.patch ];
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
+Bot-based backport to `staging-24.11`, triggered by a label in #391577.
 
-```suggestion
-  # additional shell scripts require accudate (not in nixpkgs)
-  postInstall = ''
-    rm $out/bin/*.sh
-  '';
-```
-No point in having these scripts then, I would think.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393224
+base-commit: e6c75e7ce34fc8a70f5f2cf29145ad6b1d19bef3

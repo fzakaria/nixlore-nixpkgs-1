@@ -1,55 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python312Packages.smolagents: fix on darwin
-Date: Tue, 25 Mar 2025 09:34:50 +0000
-Message-ID: <393024.patch.3a68fa208dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <393024@nixpkgs.nixlore.dev>
-References: <393024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unrar: 7.1.5 -> 7.1.6
+Date: Tue, 25 Mar 2025 09:35:22 +0000
+Message-ID: <393025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393024/commits/3a68fa208dcc7c31521d4c22a94dc6175a268ebd
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393025
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/smolagents/default.nix       | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+https://www.rarlab.com/rar_add.htm
 
-diff --git a/pkgs/development/python-modules/smolagents/default.nix b/pkgs/development/python-modules/smolagents/default.nix
-index 56bc9f39d327..b26a14f557c4 100644
---- a/pkgs/development/python-modules/smolagents/default.nix
-+++ b/pkgs/development/python-modules/smolagents/default.nix
-@@ -20,7 +20,6 @@
-   pytest-datadir,
-   pytestCheckHook,
-   python-dotenv,
--  rank-bm25,
-   requests,
-   rich,
-   setuptools,
-@@ -127,8 +126,24 @@ buildPythonPackage rec {
-     ++ lib.optionals stdenv.isDarwin [
-       # Missing dependencies
-       "test_get_mlx"
-+
-+      # Fatal Python error: Aborted
-+      # thread '<unnamed>' panicked, Attempted to create a NULL object.
-+      # duckduckgo_search/duckduckgo_search.py", line 83 in __init__
-+      "TestDuckDuckGoSearchTool"
-+      "test_init_agent_with_different_toolsets"
-+      "test_multiagents_save"
-+      "test_new_instance"
-     ];
- 
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # No module named 'torch._C._distributed_c10d'; 'torch._C' is not a package
-+    "tests/test_final_answer.py"
-+    "tests/test_types.py"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Barebones library for agents";
-     homepage = "https://github.com/huggingface/smolagents";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393025
+base-commit: f630533b4a19b8de2ebd0798e445ddc5910f229d

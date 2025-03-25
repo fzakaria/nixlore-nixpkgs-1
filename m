@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copilot-language-server: fix dynamically linked error in copilot-language-server derivation
-Date: Tue, 25 Mar 2025 10:35:39 +0000
-Message-ID: <391748.c2750814988@nixpkgs.nixlore.dev>
-In-Reply-To: <391748@nixpkgs.nixlore.dev>
-References: <391748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.7.7 -> 3.7.8
+Date: Tue, 25 Mar 2025 11:07:15 +0000
+Message-ID: <391577.r2713320184@nixpkgs.nixlore.dev>
+In-Reply-To: <391577@nixpkgs.nixlore.dev>
+References: <391577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391748#issuecomment-2750814988
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391577#pullrequestreview-2713320184
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's move on then :)
+Approved.
+
+Test failure is unrelated to this pr
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

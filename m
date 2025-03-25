@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdrant: 1.13.4 -> 1.13.6
-Date: Tue, 25 Mar 2025 09:23:56 +0000
-Message-ID: <393023.patch.3a11d2451293@nixpkgs.nixlore.dev>
-In-Reply-To: <393023@nixpkgs.nixlore.dev>
-References: <393023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ungoogled-chromium: 134.0.6998.117-1 -> 134.0.6998.165-1
+Date: Tue, 25 Mar 2025 09:26:20 +0000
+Message-ID: <392862.c2750624530@nixpkgs.nixlore.dev>
+In-Reply-To: <392862@nixpkgs.nixlore.dev>
+References: <392862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393023/commits/3a11d2451293015171b6ddbdd08c3863cdd4e946
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392862#issuecomment-2750624530
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/qdrant/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/search/qdrant/default.nix b/pkgs/servers/search/qdrant/default.nix
-index 34b6917744d7..7c8dd710dce4 100644
---- a/pkgs/servers/search/qdrant/default.nix
-+++ b/pkgs/servers/search/qdrant/default.nix
-@@ -15,18 +15,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "qdrant";
--  version = "1.13.4";
-+  version = "1.13.6";
- 
-   src = fetchFromGitHub {
-     owner = "qdrant";
-     repo = "qdrant";
-     tag = "v${version}";
--    hash = "sha256-77BuXTrQPtg7lus4WXukYSrJllR9hBMqn8+xAaq96z8=";
-+    hash = "sha256-l/nWlpV3eecTzFK3MnHzmXGYocxKw+YPsyfHWuE/rwg=";
-   };
- 
-   useFetchCargoVendor = true;
- 
--  cargoHash = "sha256-r+UilkSsV875j7tNkGJxuR/XC8Y1Fk4nqHYah9Z9q9c=";
-+  cargoHash = "sha256-VUUL+oz8nCCNvDohDLfRai+KKd6uG0RLti31mk40wVY=";
- 
-   nativeBuildInputs = [
-     protobuf
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392862`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf

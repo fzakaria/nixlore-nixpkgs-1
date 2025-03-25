@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.dask: 2025.2.0 -> 2025.3.0
-Date: Tue, 25 Mar 2025 23:11:24 +0000
-Message-ID: <391973.merged.1742944284@nixpkgs.nixlore.dev>
-In-Reply-To: <391973@nixpkgs.nixlore.dev>
-References: <391973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: init module
+Date: Tue, 25 Mar 2025 23:46:52 +0000
+Message-ID: <392018.c2752783851@nixpkgs.nixlore.dev>
+In-Reply-To: <392018@nixpkgs.nixlore.dev>
+References: <392018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391973
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392018#issuecomment-2752783851
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d15069c6cbacecb8d1225839969a4d896484ff.
+Not weighing in with a review myself as this is generally above my head, but I'd love to see this merged as I've spent far too long recently defending against AI scrapers maxing out my box.

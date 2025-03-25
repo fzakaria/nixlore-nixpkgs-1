@@ -1,39 +1,48 @@
-From: "Michael Bednarek" <mbednarek360@protonmail.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprlandPlugins.hyprscroller: 0-unstable-2025-03-07 -> 0-unstable-2025-03-24
-Date: Tue, 25 Mar 2025 11:02:17 +0000
-Message-ID: <393050.patch.1b455d2b939b@nixpkgs.nixlore.dev>
-In-Reply-To: <393050@nixpkgs.nixlore.dev>
-References: <393050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirt: switch to socket based daemons
+Date: Tue, 25 Mar 2025 11:09:47 +0000
+Message-ID: <393051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393050/commits/1b455d2b939b82d1ec56abbd5967a93b7c47be15
-X-GitHub-Login: mbednarek360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393051
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hyprwm/hyprland-plugins/hyprscroller.nix                | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Modified the configuration to, instead of enabling the monolithic daemon, enable the sockets for each individual libvirt component as outlined [here](https://libvirt.org/daemons.html)
+- Modified the package itself to remove postInstall step that deleted some of the libvirt modular daemon service files
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
-index b32093a6dc7b..83090727ed08 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
-@@ -9,13 +9,13 @@
- 
- mkHyprlandPlugin hyprland {
-   pluginName = "hyprscroller";
--  version = "0-unstable-2025-03-07";
-+  version = "0-unstable-2025-03-24";
- 
-   src = fetchFromGitHub {
-     owner = "dawsers";
-     repo = "hyprscroller";
--    rev = "fb3b2ec63c85f22a107bd635890fcb1afc30b01f";
--    hash = "sha256-FErWOeUmyFWPNjE+EYWVvVwXGO7+4lVqZBwiapXa6Yw=";
-+    rev = "5b62ca58790f8c2961da79af95efa458f6a814fe";
-+    hash = "sha256-monOoefLpK2cUAPBlJlVt9BkoSELQmYVysj81zJ74i0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393051
+base-commit: 39feb5ab8b6eba1619ad2c5ec8184d55ddd40c0f

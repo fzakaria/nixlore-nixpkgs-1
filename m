@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xpra: html5 + systemd support
-Date: Tue, 25 Mar 2025 00:16:07 +0000
-Message-ID: <392598.rc2011090764@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 00:17:21 +0000
+Message-ID: <392598.rc2011091624@nixpkgs.nixlore.dev>
 In-Reply-To: <392598.rc2011021552@nixpkgs.nixlore.dev>
 References: <392598@nixpkgs.nixlore.dev> <392598.rc2011021552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392598#discussion_r2011090764
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392598#discussion_r2011091624
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
-No idea
-
-BTW isn't it preInstall and postInstall?
+Oh yes definitely X)

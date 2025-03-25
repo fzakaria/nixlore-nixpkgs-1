@@ -1,25 +1,19 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPgrxExtension: mark packages as broken on darwin
-Date: Tue, 25 Mar 2025 13:48:18 +0000
-Message-ID: <392868.rc2012151343@nixpkgs.nixlore.dev>
-In-Reply-To: <392868.rc2011968429@nixpkgs.nixlore.dev>
-References: <392868@nixpkgs.nixlore.dev> <392868.rc2011968429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freerdp: drop freerdp 2.x, move to by-name
+Date: Tue, 25 Mar 2025 13:56:38 +0000
+Message-ID: <392754.c2751352735@nixpkgs.nixlore.dev>
+In-Reply-To: <392754@nixpkgs.nixlore.dev>
+References: <392754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#discussion_r2012151343
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392754#issuecomment-2751352735
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-> @@ -178,6 +178,11 @@ let
->        (args.checkFeatures or [ ])
->        ++ (lib.optionals usePgTestCheckFeature [ "pg_test" ])
->        ++ [ "pg${pgrxPostgresMajor}" ];
-> +
-> +    meta = (args.meta or { }) // {
-> +      # See comment in postgresql's generic.nix doInstallCheck section
-> +      broken = stdenv.hostPlatform.isDarwin;
+The commit ordering isn't ideal, because in the middle of the two commits we have packages depending on an alias.  Could it be structured as follows?
 
-Sure, that's fine by me as well :)
+1. Point freerdp to 3
+2. treewide to use unversioned freerdp
+3. Remove freerdp2 and move freerdp3 to be an alias

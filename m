@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ddnet-server: build fixes
-Date: Tue, 25 Mar 2025 12:41:56 +0000
-Message-ID: <391366.r2713588195@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 12:42:09 +0000
+Message-ID: <391366.r2713588818@nixpkgs.nixlore.dev>
 In-Reply-To: <391366@nixpkgs.nixlore.dev>
 References: <391366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391366#pullrequestreview-2713588195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391366#pullrequestreview-2713588818
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

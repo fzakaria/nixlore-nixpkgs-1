@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vmware-workstation
-Date: Tue, 25 Mar 2025 19:21:33 +0000
-Message-ID: <392841.c2752300240@nixpkgs.nixlore.dev>
-In-Reply-To: <392841@nixpkgs.nixlore.dev>
-References: <392841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-hyprland: 0-unstable-2024-09-29 -> 0-unstable-2025-03-18
+Date: Tue, 25 Mar 2025 19:22:16 +0000
+Message-ID: <392766.merged.1742930536@nixpkgs.nixlore.dev>
+In-Reply-To: <392766@nixpkgs.nixlore.dev>
+References: <392766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392841#issuecomment-2752300240
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392766
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/vmware-workstation-fails-to-unpack-tar-archive/62161/1
+Merged into master as 40c368645497aa7aba319af24a8af1c97772093b.

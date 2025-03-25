@@ -1,22 +1,20 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdr: drop
-Date: Tue, 25 Mar 2025 16:01:16 +0000
-Message-ID: <391122.rc2012438964@nixpkgs.nixlore.dev>
-In-Reply-To: <391122.rc2012432108@nixpkgs.nixlore.dev>
-References: <391122@nixpkgs.nixlore.dev> <391122.rc2012432108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vulkan-cts: 1.3.10.0 -> 1.4.1.3
+Date: Tue, 25 Mar 2025 16:03:03 +0000
+Message-ID: <391105.c2751769204@nixpkgs.nixlore.dev>
+In-Reply-To: <391105@nixpkgs.nixlore.dev>
+References: <391105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391122#discussion_r2012438964
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391105#issuecomment-2751769204
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -469,6 +469,7 @@ mapAliases {
->    fastnlo = throw "'fastnlo' has been renamed to/replaced by 'fastnlo-toolkit'"; # Converted to throw 2024-10-17
->    fastnlo_toolkit = fastnlo-toolkit; # Added 2024-01-03
->    fcitx5-catppuccin = catppuccin-fcitx5; # Added 2024-06-19
-> +  fdr = throw "fdr cannot be built from source and depends on Python 2.x"; # Added 2025-03-19
-
-Sure, I can do that
+It seems like `deqp-vksc` does not work correctly at the moment, so I’d also be fine with just dropping it.
+```bash
+$ deqp-vksc -n dEQP-VKSC.info.device
+…
+FATAL ERROR: Couldn't match tags from sub.qpa Subprocess failed with exit code 0(0) at vktTestPackage.cpp:1009
+```

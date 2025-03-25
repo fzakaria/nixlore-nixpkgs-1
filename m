@@ -1,104 +1,55 @@
-From: "Sylvain Fankhauser" <sephi@nibelheim.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.django-tasks: init at 0.6.1
-Date: Tue, 25 Mar 2025 21:06:30 +0000
-Message-ID: <393201.patch.04eab41479f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.wagtail: 6.3.2 -> 6.4.1
+Date: Tue, 25 Mar 2025 21:06:31 +0000
+Message-ID: <393201.patch.ce76df54cf58@nixpkgs.nixlore.dev>
 In-Reply-To: <393201@nixpkgs.nixlore.dev>
 References: <393201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393201/commits/04eab41479f6b2efaa0a353ed7ef9fb1656bdb80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393201/commits/ce76df54cf5809890e1903e678ba823be7d4f12b
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-tasks/default.nix   | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-tasks/default.nix
+ pkgs/development/python-modules/wagtail/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-tasks/default.nix b/pkgs/development/python-modules/django-tasks/default.nix
-new file mode 100644
-index 000000000000..22777ae71ca1
---- /dev/null
-+++ b/pkgs/development/python-modules/django-tasks/default.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  django,
-+  django-stubs-ext,
-+  typing-extensions,
-+  coverage,
-+  dj-database-url,
-+  django-stubs,
-+  ruff,
-+  mysqlclient,
-+  psycopg,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "django-tasks";
-+  version = "0.6.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "RealOrangeOne";
-+    repo = "django-tasks";
-+    rev = version;
-+    hash = "sha256-MLztM4jVQV2tHPcIExbPGX+hCHSTqaQJeTbQqaVA3V4=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    django
-+    django-stubs-ext
-+    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    dev = [
-+      coverage
-+      dj-database-url
-+      django-stubs
-+      ruff
-+    ];
-+    mysql = [
-+      mysqlclient
-+    ];
-+    postgres = [
-+      psycopg
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "django_tasks"
-+  ];
-+
-+  meta = {
-+    description = "A reference implementation and backport of background workers and tasks in Django";
-+    homepage = "https://github.com/RealOrangeOne/django-tasks";
-+    license = lib.licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 125ba193228c..360bc05bd483 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3720,6 +3720,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
+index 0e6aa006fb15..35a741e95e3f 100644
+--- a/pkgs/development/python-modules/wagtail/default.nix
++++ b/pkgs/development/python-modules/wagtail/default.nix
+@@ -8,6 +8,7 @@
+   django-filter,
+   django-modelcluster,
+   django-taggit,
++  django-tasks,
+   django-treebeard,
+   djangorestframework,
+   draftjs-exporter,
+@@ -26,14 +27,14 @@
  
-   django-taggit = callPackage ../development/python-modules/django-taggit { };
+ buildPythonPackage rec {
+   pname = "wagtail";
+-  version = "6.3.2";
++  version = "6.4.1";
+   format = "setuptools";
  
-+  django-tasks = callPackage ../development/python-modules/django-tasks { };
-+
-   django-tastypie = callPackage ../development/python-modules/django-tastypie { };
+   disabled = pythonOlder "3.8";
  
-   django-tenants = callPackage ../development/python-modules/django-tenants { };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-5CcSIr0kmAQKYN1eJyKNzUgcwjEKqPyVHw9OI9IPvFA=";
++    hash = "sha256-zsPm1JIKbRePoetvSvgLNw/dVXDtkkuXkQThV/EMoJc=";
+   };
+ 
+   postPatch = ''
+@@ -49,6 +50,7 @@ buildPythonPackage rec {
+     django-filter
+     django-modelcluster
+     django-taggit
++    django-tasks
+     djangorestframework
+     draftjs-exporter
+     html5lib

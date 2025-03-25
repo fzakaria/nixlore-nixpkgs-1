@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "kinzokudev" <kinzokudev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: 2.4.3 -> 2.4.4
-Date: Tue, 25 Mar 2025 11:45:28 +0000
-Message-ID: <390546.merged.1742903128@nixpkgs.nixlore.dev>
-In-Reply-To: <390546@nixpkgs.nixlore.dev>
-References: <390546@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomlq:_0.1.6_=E2=86=92_0.2.2?=
+Date: Tue, 25 Mar 2025 12:03:38 +0000
+Message-ID: <390198.c2751035217@nixpkgs.nixlore.dev>
+In-Reply-To: <390198@nixpkgs.nixlore.dev>
+References: <390198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390546
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390198#issuecomment-2751035217
+X-GitHub-Login: kinzokudev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 15884d703c3e3ce3fd0e6fa3aec294f07cb50460.
+Would it be possible for me to add a commit to this PR? I need to update my maintainer info as it's using my old GH username and I don't wanna open a whole other PR for it

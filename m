@@ -1,21 +1,21 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] msedgedriver: 130.0.2849.1 -> 146.0.3856.72
-Date: Tue, 25 Mar 2025 16:23:42 +0000
-Message-ID: <393123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dotenv: 1.0.1 -> 1.1.0
+Date: Tue, 25 Mar 2025 16:27:54 +0000
+Message-ID: <393124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393123
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393124
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver?form=MA13LH
+https://github.com/theskumar/python-dotenv/releases/tag/v1.1.0
 
 ## Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -33,7 +33,7 @@ https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver?form=MA13LH
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -43,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/393123
-base-commit: 27298c9e6596851fe781e04e54704d705d91f38b
+GitHub: https://github.com/NixOS/nixpkgs/pull/393124
+base-commit: 06c35db8daf9078ca53b6fac19818541c9622a93

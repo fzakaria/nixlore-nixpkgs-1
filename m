@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libical: 3.0.19 -> 3.0.20
-Date: Tue, 25 Mar 2025 09:01:15 +0000
-Message-ID: <392708.merged.1742893275@nixpkgs.nixlore.dev>
-In-Reply-To: <392708@nixpkgs.nixlore.dev>
-References: <392708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] extra-container: 0.12 -> 0.13
+Date: Tue, 25 Mar 2025 09:04:23 +0000
+Message-ID: <393015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392708
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393015
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ec69aa348cc729b528a5cc1e307739b6cf1d4d07.
+Bot-based backport to `release-24.11`, triggered by a label in #364574.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393015
+base-commit: c146b52685afbffdbffec0a58f61f97f32a136be

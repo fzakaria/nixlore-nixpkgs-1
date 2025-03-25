@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netmaker-full: 0.30.0 -> 0.90.0
-Date: Tue, 25 Mar 2025 08:39:33 +0000
-Message-ID: <393013.patch.fc6464c0f748@nixpkgs.nixlore.dev>
-In-Reply-To: <393013@nixpkgs.nixlore.dev>
-References: <393013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.64.8 -> 2.0.0
+Date: Tue, 25 Mar 2025 08:40:53 +0000
+Message-ID: <392713.c2750502090@nixpkgs.nixlore.dev>
+In-Reply-To: <392713@nixpkgs.nixlore.dev>
+References: <392713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393013/commits/fc6464c0f748f1a97adb297d408a016cd175b0fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392713#issuecomment-2750502090
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/netmaker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/netmaker/default.nix b/pkgs/applications/networking/netmaker/default.nix
-index 4df72311568d..1b6d530016b2 100644
---- a/pkgs/applications/networking/netmaker/default.nix
-+++ b/pkgs/applications/networking/netmaker/default.nix
-@@ -13,16 +13,16 @@
- 
- buildGoModule rec {
-   pname = "netmaker";
--  version = "0.30.0";
-+  version = "0.90.0";
- 
-   src = fetchFromGitHub {
-     owner = "gravitl";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Z2omesoEB6lJFy8ph6CFTb6XWsdgsvEG+i49dXmaC0Y=";
-+    hash = "sha256-/7tj3SuTa2lSMgN4f2/OutzoPvAN7ARK1RKTLlMw13Y=";
-   };
- 
--  vendorHash = "sha256-PYkjJ17hS0E0ncsUdrGWRn+3dEwZxS1nD0UjSDQflQ8=";
-+  vendorHash = "sha256-Yd9vwdIwAGinIr/RLGdb4N9hsDeMu9aB2Z1EVnlxxtA=";
- 
-   inherit subPackages;
- 
+Workaround exists apparently: https://github.com/nametake/golangci-lint-langserver/issues/51#issuecomment-2749797427

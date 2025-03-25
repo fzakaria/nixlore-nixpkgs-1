@@ -1,17 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "expat: 2.6.4 -> 2.7.0"
-Date: Tue, 25 Mar 2025 16:56:19 +0000
-Message-ID: <392267.c2751933820@nixpkgs.nixlore.dev>
-In-Reply-To: <392267@nixpkgs.nixlore.dev>
-References: <392267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rio-stac: init at 0.10.1
+Date: Tue, 25 Mar 2025 16:56:29 +0000
+Message-ID: <392056.c2751934248@nixpkgs.nixlore.dev>
+In-Reply-To: <392056@nixpkgs.nixlore.dev>
+References: <392056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392267#issuecomment-2751933820
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392056#issuecomment-2751934248
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We certainly won't manage to start a new all-rebuild window earlier than this weekend, so I expect that's it.
+> It is indeed a CLI, so you should add `meta.mainProgram` and `versionCheckHook` if possible.
+> 
+> Also, add a `pkgs/by-name/ri/rio-stac/package.nix` containing:
+> 
+> ```nix
+> { python3Packages }: with python3Packages; toPythonApplication rio-stac
+> ```
 
-The only question is if we care what's on `staging` until that moment.  (I'm fine with both: merging this PR or not for this interim.)
+Thanks @GaetanLepage !
+
+But the when I built this locally, I found no `bin` folder being generated. So I'm actually not sure what is the issue. So I didn't add it. [earlier comment](https://github.com/NixOS/nixpkgs/pull/392056#discussion_r2008995563)

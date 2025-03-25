@@ -1,13 +1,13 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wike: fix gnome shell search integration
-Date: Tue, 25 Mar 2025 17:14:48 +0000
-Message-ID: <376292.rc2012571973@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 18:04:02 +0000
+Message-ID: <376292.rc2012662720@nixpkgs.nixlore.dev>
 In-Reply-To: <376292.rc1939781054@nixpkgs.nixlore.dev>
 References: <376292@nixpkgs.nixlore.dev> <376292.rc1939781054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376292#discussion_r2012571973
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376292#discussion_r2012662720
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      patchShebangs --update $out/share/wike/wike-sp
 > +    wrapPythonProgramsIn "$out/share/wike" "$out $pythonPath"
 
-I think this means we can move the `(python3.withPackages ...)` out of `propagatedBuildInputs` and into `buildInputs`. I've made this change and the search provider seems to be runnable.
-
-I think this is a precautionary suggestion as propagated inputs [should be used with care](https://nixos.org/manual/nixpkgs/stable/#ssec-stdenv-dependencies-propagated). But correct me if I'm wrong, @SuperSandro2000 :smile:
+Sounds like pretty nice idea :)

@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.46.0 -> 11.46.2
-Date: Tue, 25 Mar 2025 19:07:01 +0000
-Message-ID: <392979.c2752266818@nixpkgs.nixlore.dev>
-In-Reply-To: <392979@nixpkgs.nixlore.dev>
-References: <392979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Tue, 25 Mar 2025 19:07:08 +0000
+Message-ID: <392837.rc2012772748@nixpkgs.nixlore.dev>
+In-Reply-To: <392837.rc2012650691@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev> <392837.rc2012650691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392979#issuecomment-2752266818
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2012772748
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +        alsa-utils
+> +        cosmic-applets
+> +        cosmic-applibrary
+> +        cosmic-bg
+> +        (cosmic-comp.override { useXWayland = cfg.xwayland.enable; })
+> +        cosmic-edit
+> +        cosmic-files
+> +        (config.services.displayManager.cosmic-greeter.package)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392979`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cnspec
+Un-resolving this conversation for a question. Do you mind if, instead of adding the greeter package from the cosmic module, I add it from the cosmic-greeter module?

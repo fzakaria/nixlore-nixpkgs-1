@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] phpPackages.php-codesniffer: 3.11.3 -> 3.12.0
-Date: Tue, 25 Mar 2025 07:46:59 +0000
-Message-ID: <392997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.php-codesniffer: 3.11.3 -> 3.12.0
+Date: Tue, 25 Mar 2025 07:47:00 +0000
+Message-ID: <392997.patch.4ceeea63b8bb@nixpkgs.nixlore.dev>
+In-Reply-To: <392997@nixpkgs.nixlore.dev>
+References: <392997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392997/commits/4ceeea63b8bb28fcef557a7923a483ca3c1d3dbe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #392526.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 996686c09b30f145c8380e3b665daf96f38b863b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/392997
-base-commit: 30c28d4587e646fabdec50555b0dbcece6bdda8e
+ pkgs/development/php-packages/php-codesniffer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
+index c5bd03de8a1a..3da3c55795e7 100644
+--- a/pkgs/development/php-packages/php-codesniffer/default.nix
++++ b/pkgs/development/php-packages/php-codesniffer/default.nix
+@@ -6,16 +6,16 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "php-codesniffer";
+-  version = "3.11.3";
++  version = "3.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "PHPCSStandards";
+     repo = "PHP_CodeSniffer";
+     tag = "${finalAttrs.version}";
+-    hash = "sha256-yOi3SFBZfE6WhmMRHt0z86UJPnDnc9hXHtzYe5Ess6c=";
++    hash = "sha256-wlI/ylBeSkeg96sDwvDV9EedSLILFqsl96yWIOFtDQo=";
+   };
+ 
+-  vendorHash = "sha256-XAyRbfISIpIa4H9IX4TvpDnHhLj6SdqyKlpyG68mnUM=";
++  vendorHash = "sha256-RY/GOMK+Qq36du8GLXXiwjDjKD49gNN02OugwjOvrJ4=";
+ 
+   meta = {
+     changelog = "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/tag/${finalAttrs.version}";

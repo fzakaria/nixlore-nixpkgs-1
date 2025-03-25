@@ -1,15 +1,34 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] babashka-unwrapped: 1.12.196 -> 1.12.197
-Date: Tue, 25 Mar 2025 07:44:00 +0000
-Message-ID: <386006.c2750365738@nixpkgs.nixlore.dev>
-In-Reply-To: <386006@nixpkgs.nixlore.dev>
-References: <386006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xeus: 3.2.0 -> 5.2.0
+Date: Tue, 25 Mar 2025 09:22:43 +0000
+Message-ID: <385730.r2713002451@nixpkgs.nixlore.dev>
+In-Reply-To: <385730@nixpkgs.nixlore.dev>
+References: <385730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386006#issuecomment-2750365738
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385730#pullrequestreview-2713002451
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@versality keylight-cli fails to build with the latest version of babashka. Could you please look into it? It would be great to merge this update of babashka into master without breaking your package.
+Approved.
+
+Looks good to me now! Thanks for your work and your patience.
+nixpkgs-review
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385730`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- xeus
+- xeus-cling
+- xeus-zmq
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

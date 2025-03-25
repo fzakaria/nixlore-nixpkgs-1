@@ -1,68 +1,83 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "ferres" <justferres@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dm-tree: cleanup
-Date: Tue, 25 Mar 2025 22:06:16 +0000
-Message-ID: <393216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dm-tree: cleanup
+Date: Tue, 25 Mar 2025 22:06:17 +0000
+Message-ID: <393216.patch.b375f56bd4fb@nixpkgs.nixlore.dev>
+In-Reply-To: <393216@nixpkgs.nixlore.dev>
+References: <393216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393216/commits/b375f56bd4fb77d105121d9a08b08adb7a9ed7f2
 X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-address PR #384477 and resolves the issue with missing symbol. The essence of the issue was that abseil-cpp library was built with different flags for dm-tree leading to ldd issues only when used with specific libraries linked for the same process (e.g. pyarrow).
-```bash
-@nixos ➜ nixpkgs git:(dm-tree/fix) 
-$ nix-shell -E 'with import <nixpkgs> {}; pkgs.mkShell {buildInputs = [(python3.withPackages (ps: with ps; [pyarrow dm-tree]))];}' --run 'python -c "import pyarrow; import tree; print(True)"
-'
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/m2flkjzg6a958k7pspyq6rfspn4gsn8d-python3-3.12.9-env/lib/python3.12/site-packages/tree/__init__.py", line 23, in <module>
-    from .sequence import _is_attrs
-  File "/nix/store/m2flkjzg6a958k7pspyq6rfspn4gsn8d-python3-3.12.9-env/lib/python3.12/site-packages/tree/sequence.py", line 19, in <module>
-    from tree import _tree
-ImportError: /nix/store/m2flkjzg6a958k7pspyq6rfspn4gsn8d-python3-3.12.9-env/lib/python3.12/site-packages/tree/_tree.cpython-312-x86_64-linux-gnu.so: undefined symbol: _ZNK4absl12lts_20240722
-11string_view5rfindEcm
-@nixos ➜ nixpkgs git:(dm-tree/fix) 
-$ nix-shell -E 'with import ./. {}; pkgs.mkShell {buildInputs = [(python3.withPackages (ps: with ps; [pyarrow dm-tree]))];}' --run 'python -c "import pyarrow; import tree; print(True)"'
-this derivation will be built:
-  /nix/store/bgbri4frxzkc4v4gmbwhl79bsn77q6pq-python3-3.12.9-env.drv
-building '/nix/store/bgbri4frxzkc4v4gmbwhl79bsn77q6pq-python3-3.12.9-env.drv'...
-created 248 symlinks in user environment
-True
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../dm-tree/0003-don-t-configure-apple.patch  | 21 -------------------
+ .../python-modules/dm-tree/default.nix        |  5 ++++-
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 5 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/dm-tree/0003-don-t-configure-apple.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-Tagging @GaetanLepage for review
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393216
-base-commit: f62d6734af4581af614cab0f2aa16bcecfc33c11
+diff --git a/pkgs/development/python-modules/dm-tree/0003-don-t-configure-apple.patch b/pkgs/development/python-modules/dm-tree/0003-don-t-configure-apple.patch
+deleted file mode 100644
+index ac51e3bd50d1..000000000000
+--- a/pkgs/development/python-modules/dm-tree/0003-don-t-configure-apple.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/tree/CMakeLists.txt b/tree/CMakeLists.txt
+-index 4fd1b1a..2d1d9d3 100644
+---- a/tree/CMakeLists.txt
+-+++ b/tree/CMakeLists.txt
+-@@ -40,16 +40,6 @@ if (NOT (WIN32 OR MSVC))
+-   endif()
+- endif()
+- 
+--if(APPLE)
+--  # On MacOS:
+--  #   -undefined dynamic_lookup is necessary for pybind11 linking
+--  set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-everything -w -undefined dynamic_lookup")
+--
+--  # On MacOS, we need this so that CMake will use the right Python if the user
+--  # has a virtual environment active
+--  set (CMAKE_FIND_FRAMEWORK LAST)
+--endif()
+--
+- # Fetch pybind to be able to use pybind11_add_module symbol.
+- set(PYBIND_VER v2.10.1)
+- include(FetchContent)
+diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+index 8192377125f5..3e9b803192fc 100644
+--- a/pkgs/development/python-modules/dm-tree/default.nix
++++ b/pkgs/development/python-modules/dm-tree/default.nix
+@@ -30,13 +30,16 @@ buildPythonPackage rec {
+     tag = version;
+     hash = "sha256-cHuaqA89r90TCPVHNP7B1cfK+WxqmfTXndJ/dRdmM24=";
+   };
+-
+   # Allows to forward cmake args through the conventional `cmakeFlags`
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace-fail \
+         "cmake_args = [" \
+         'cmake_args = [ *os.environ.get("cmakeFlags", "").split(),'
++    substituteInPlace tree/CMakeLists.txt \
++      --replace-fail \
++        "CMAKE_CXX_STANDARD 14" \
++        "CMAKE_CXX_STANDARD 17"
+   '';
+   cmakeFlags = [
+     (lib.cmakeBool "USE_SYSTEM_ABSEIL" true)
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7543f3ec1f8c..1cda76d0ea93 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3945,7 +3945,7 @@ self: super: with self; {
+   dm-sonnet = callPackage ../development/python-modules/dm-sonnet { };
+ 
+   dm-tree = callPackage ../development/python-modules/dm-tree {
+-    abseil-cpp = pkgs.abseil-cpp.override { cxxStandard = "14"; };
++    inherit (pkgs) abseil-cpp;
+   };
+ 
+   dmenu-python = callPackage ../development/python-modules/dmenu { };

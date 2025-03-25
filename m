@@ -1,16 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composer-require-checker: add `versionCheckHook`
+Subject: [PATCH 1/1] composer-require-checker: add `versionCheckHook`
 Date: Tue, 25 Mar 2025 07:43:53 +0000
-Message-ID: <392987.c2750365512@nixpkgs.nixlore.dev>
-In-Reply-To: <392987@nixpkgs.nixlore.dev>
-References: <392987@nixpkgs.nixlore.dev>
+Message-ID: <392995.patch.77d046e079e4@nixpkgs.nixlore.dev>
+In-Reply-To: <392995@nixpkgs.nixlore.dev>
+References: <392995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392987#issuecomment-2750365512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392995/commits/77d046e079e498d6298829bfc29af1683bf15650
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #392995
+(cherry picked from commit 372f7b72f66cad4035b4609c88a6f32508fe1dbd)
+---
+ pkgs/by-name/co/composer-require-checker/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/co/composer-require-checker/package.nix b/pkgs/by-name/co/composer-require-checker/package.nix
+index 5ae7d176ec1c..e2d0e3ca4ecf 100644
+--- a/pkgs/by-name/co/composer-require-checker/package.nix
++++ b/pkgs/by-name/co/composer-require-checker/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchgit,
+   php,
++  versionCheckHook,
+ }:
+ 
+ php.buildComposerProject2 (finalAttrs: {
+@@ -17,6 +18,10 @@ php.buildComposerProject2 (finalAttrs: {
+ 
+   vendorHash = "sha256-GGT/9kBpd7PU/pMJFWw1rrEW2QFUlrp3lljUCyo+/bw=";
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
+   meta = {
+     description = "CLI tool to check whether a specific composer package uses imported symbols that aren't part of its direct composer dependencies";
+     homepage = "https://github.com/maglnet/ComposerRequireChecker/";

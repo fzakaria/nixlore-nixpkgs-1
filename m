@@ -1,31 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Tue, 25 Mar 2025 17:58:38 +0000
-Message-ID: <392837.rc2012650691@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.patch.14d55c19b584@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.patch.14d55c19b584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcaselector: 2.4.2 -> 2.5.1
+Date: Tue, 25 Mar 2025 17:59:57 +0000
+Message-ID: <392936.r2714702497@nixpkgs.nixlore.dev>
+In-Reply-To: <392936@nixpkgs.nixlore.dev>
+References: <392936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2012650691
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392936#pullrequestreview-2714702497
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +        alsa-utils
-> +        cosmic-applets
-> +        cosmic-applibrary
-> +        cosmic-bg
-> +        (cosmic-comp.override { useXWayland = cfg.xwayland.enable; })
-> +        cosmic-edit
-> +        cosmic-files
-> +        (config.services.displayManager.cosmic-greeter.package)
+Approved.
 
-Redundant parentheses, can be removed.
-
-```suggestion
-        config.services.displayManager.cosmic-greeter.package
-```
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

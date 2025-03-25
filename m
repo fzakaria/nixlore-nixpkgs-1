@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sopwith: 2.7.0 -> 2.8.0
-Date: Tue, 25 Mar 2025 16:31:08 +0000
-Message-ID: <392057.c2751852799@nixpkgs.nixlore.dev>
-In-Reply-To: <392057@nixpkgs.nixlore.dev>
-References: <392057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "expat: 2.6.4 -> 2.7.0"
+Date: Tue, 25 Mar 2025 16:56:19 +0000
+Message-ID: <392267.c2751933820@nixpkgs.nixlore.dev>
+In-Reply-To: <392267@nixpkgs.nixlore.dev>
+References: <392267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392057#issuecomment-2751852799
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392267#issuecomment-2751933820
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+We certainly won't manage to start a new all-rebuild window earlier than this weekend, so I expect that's it.
+
+The only question is if we care what's on `staging` until that moment.  (I'm fine with both: merging this PR or not for this interim.)

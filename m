@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuifeed: 0.3.2 -> 0.4.1
-Date: Tue, 25 Mar 2025 07:53:30 +0000
-Message-ID: <392820.merged.1742889210@nixpkgs.nixlore.dev>
-In-Reply-To: <392820@nixpkgs.nixlore.dev>
-References: <392820@nixpkgs.nixlore.dev>
+Subject: Re: mumble: crash on launch (missing paths/libs?)
+Date: Tue, 25 Mar 2025 07:56:41 +0000
+Message-ID: <392992.c2750392080@nixpkgs.nixlore.dev>
+In-Reply-To: <392992@nixpkgs.nixlore.dev>
+References: <392992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392820
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392992#issuecomment-2750392080
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 698214a32beb4f4c8e3942372c694f40848b360d.
+@felixsinger `sway` on unstable

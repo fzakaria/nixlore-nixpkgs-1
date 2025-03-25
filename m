@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] yt-dlp: 2025.3.21 -> 2025.3.25
-Date: Tue, 25 Mar 2025 21:57:05 +0000
-Message-ID: <393212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yt-dlp: 2025.3.21 -> 2025.3.25
+Date: Tue, 25 Mar 2025 21:57:06 +0000
+Message-ID: <393212.patch.6b08ad7ecc5d@nixpkgs.nixlore.dev>
+In-Reply-To: <393212@nixpkgs.nixlore.dev>
+References: <393212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393212/commits/6b08ad7ecc5d03c1b6d47465588821711a2c2602
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #392954.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Diff: https://github.com/yt-dlp/yt-dlp/compare/refs/tags/2025.03.21...2025.03.25
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.03.25
+(cherry picked from commit 38ac3408a80fcc8a87760a2f781d9057bebbe240)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/393212
-base-commit: d02d88f8de5b882ccdde0465d8fa2db3aa1169f7
+ pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index a6dafaf9a74d..05c0bc68b689 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -17,13 +17,13 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2025.3.21";
++  version = "2025.3.25";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "yt_dlp";
+-    hash = "sha256-W89HsolyVOo4FpNajd5H0kO/9VZ4LM7WsWorhea2gro=";
++    hash = "sha256-x/QlFvnfMdrvU8yiWQI5QBzzHbfE6spnZnz9gvLgric=";
+   };
+ 
+   build-system = with python3Packages; [

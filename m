@@ -1,47 +1,54 @@
-From: "r14c" <r14c@users.noreply.github.com>
+From: "r14c" <hello@r14c.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fix hypergiant overrides
-Date: Tue, 25 Mar 2025 19:08:57 +0000
-Message-ID: <393168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] fix hyperscene overrides
+Date: Tue, 25 Mar 2025 19:08:58 +0000
+Message-ID: <393168.patch.9d394e5563a2@nixpkgs.nixlore.dev>
+In-Reply-To: <393168@nixpkgs.nixlore.dev>
+References: <393168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393168/commits/9d394e5563a22f5085943b61b91204f92c359ecf
 X-GitHub-Login: r14c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chicken-hypergiant was marked as broken, I updated the overrides so it would build again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/chicken/5/overrides.nix         | 25 ++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393168
-base-commit: 299fb5a5290100225369f375e39f1c2c5fe268b8
+diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+index 9f2570038e1f..f8b3864a692f 100644
+--- a/pkgs/development/compilers/chicken/5/overrides.nix
++++ b/pkgs/development/compilers/chicken/5/overrides.nix
+@@ -289,7 +289,30 @@ in
+   chicken-doc-admin = broken;
+   coops-utils = broken;
+   crypt = broken;
+-  hypergiant = broken;
++  hypergiant =
++    old:
++    (
++      (addToBuildInputsWithPkgConfig (
++        [
++          pkgs.libepoxy
++        ]
++      ))
++      old
++    )
++    // {
++      # hyperscene re-exports symbols from deps
++      propagatedBuildInputs = [
++        chickenEggs.glfw3
++        chickenEggs.glls
++        chickenEggs.gl-type
++        chickenEggs.hyperscene
++        chickenEggs.noise
++        chickenEggs.hyperscene
++        chickenEggs.soil
++        chickenEggs.srfi-18
++        chickenEggs.bitstring
++      ];
++    };
+   iup = broken;
+   kiwi = broken;
+   lmdb-ht = broken;

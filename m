@@ -1,23 +1,19 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mni_autoreg: unstable-2022-05-20 -> 0.99.70-unstable-2024-10-04, unbreak on GCC 14
-Date: Tue, 25 Mar 2025 22:23:51 +0000
-Message-ID: <392153.rc2013018596@nixpkgs.nixlore.dev>
-In-Reply-To: <392153.rc2012960046@nixpkgs.nixlore.dev>
-References: <392153@nixpkgs.nixlore.dev> <392153.rc2012960046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.13.7-zen1 -> 6.14-zen1, linuxKernel.kernels.linux_lqx: 6.13.7-lqx1 -> 6.13.8-lqx1
+Date: Tue, 25 Mar 2025 22:34:14 +0000
+Message-ID: <392507.c2752696580@nixpkgs.nixlore.dev>
+In-Reply-To: <392507@nixpkgs.nixlore.dev>
+References: <392507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392153#discussion_r2013018596
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392507#issuecomment-2752696580
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mn/mni_autoreg/package.nix b/pkgs/by-name/mn/mni_autoreg/package.nix
-> @@ -10,13 +10,13 @@
->  
->  stdenv.mkDerivation {
->    pname = "mni_autoreg";
-> -  version = "unstable-2022-05-20";
-> +  version = "0-unstable-2024-10-04";
+> > Should probably wait for 6.14-lqx to release now that 6.14-zen1 is out.
+> 
+> Historically the `lqx` kernels took a much longer time to bump major kernel versions than `zen`. I am not sure if it is still the case, but I would merge this PR as-is and eventually once upstream releases `6.14-lqx` I would bump it in another PR.
 
-I learn something new every day, thank you guys!
+Liquorix has been uploading pretty soon after Zen for the past few releases so I just kind of assumed that that was the standard. I'm all good to have this merged now. Thanks for the info!

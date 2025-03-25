@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootly: 2.21.2 -> 2.24.2
-Date: Tue, 25 Mar 2025 20:25:34 +0000
-Message-ID: <392963.merged.1742934334@nixpkgs.nixlore.dev>
-In-Reply-To: <392963@nixpkgs.nixlore.dev>
-References: <392963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 8.36.13 -> 8.36.14
+Date: Tue, 25 Mar 2025 20:26:02 +0000
+Message-ID: <393032.r2715091306@nixpkgs.nixlore.dev>
+In-Reply-To: <393032@nixpkgs.nixlore.dev>
+References: <393032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393032#pullrequestreview-2715091306
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f84c277d9a610401d28224a875fe0d75e8053c30.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

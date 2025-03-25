@@ -1,16 +1,20 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] `fetchurl`: improve error messages
-Date: Tue, 25 Mar 2025 17:05:29 +0000
-Message-ID: <393136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchurl: Improve error messages
+Date: Tue, 25 Mar 2025 17:05:30 +0000
+Message-ID: <393136.patch.33044b9bd8a5@nixpkgs.nixlore.dev>
+In-Reply-To: <393136@nixpkgs.nixlore.dev>
+References: <393136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393136/commits/33044b9bd8a564f324af1070540e166041a8f7d7
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently saw this error message, which I needed to use the `--debugger` to locate:
+I recently saw this error message, which required I use the `--debugger`
+to locate:
+
 ```
 error:
        … while evaluating an expression to select 'drvPath' on it
@@ -21,7 +25,10 @@ error:
 
        error: multiple hashes passed to fetchurl
 ```
-This patch improves the error message, and other error messages from `fetchurl`:
+
+This patch improves the error message, and other error messages from
+`fetchurl`:
+
 ```
 error:
        … while evaluating an expression to select 'drvPath' on it
@@ -34,36 +41,66 @@ error:
          "https://github.com/reorg/pg_repack/archive/refs/tags/ver_1.5.0.tar.gz"
        ]
 ```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchurl/default.nix | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393136
-base-commit: b8bdc18c7499e467ebff467068c8617396e264a1
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index e4a70743334b..9575d98960fe 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -119,16 +119,23 @@ in
+ 
+   # Additional packages needed as part of a fetch
+   nativeBuildInputs ? [ ],
+-}:
++}@args:
+ 
+ let
+   urls_ =
+     if urls != [ ] && url == "" then
+-      (if lib.isList urls then urls else throw "`urls` is not a list")
++      (
++        if lib.isList urls then urls else throw "`urls` is not a list: ${lib.generators.toPretty { } urls}"
++      )
+     else if urls == [ ] && url != "" then
+-      (if lib.isString url then [ url ] else throw "`url` is not a string")
++      (
++        if lib.isString url then
++          [ url ]
++        else
++          throw "`url` is not a string: ${lib.generators.toPretty { } urls}"
++      )
+     else
+-      throw "fetchurl requires either `url` or `urls` to be set";
++      throw "fetchurl requires either `url` or `urls` to be set: ${lib.generators.toPretty { } args}";
+ 
+   hash_ =
+     if
+@@ -143,7 +150,7 @@ let
+         ]
+       ) > 1
+     then
+-      throw "multiple hashes passed to fetchurl"
++      throw "multiple hashes passed to fetchurl: ${lib.generators.toPretty { } urls_}"
+     else
+ 
+     if hash != "" then
+@@ -155,7 +162,7 @@ let
+       if outputHashAlgo != "" then
+         { inherit outputHashAlgo outputHash; }
+       else
+-        throw "fetchurl was passed outputHash without outputHashAlgo"
++        throw "fetchurl was passed outputHash without outputHashAlgo: ${lib.generators.toPretty { } urls_}"
+     else if sha512 != "" then
+       {
+         outputHashAlgo = "sha512";
+@@ -177,7 +184,7 @@ let
+         outputHash = "";
+       }
+     else
+-      throw "fetchurl requires a hash for fixed-output derivation: ${lib.concatStringsSep ", " urls_}";
++      throw "fetchurl requires a hash for fixed-output derivation: ${lib.generators.toPretty urls_}";
+ in
+ 
+ assert

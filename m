@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mupen64plus: 0-unstable-2024-10-29 -> 0-unstable-2025-03-04
-Date: Mon, 24 Mar 2025 22:45:46 +0000
-Message-ID: <376577.merged.1742856346@nixpkgs.nixlore.dev>
-In-Reply-To: <376577@nixpkgs.nixlore.dev>
-References: <376577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] opensmtpd-extras: drop in favor of standalone filters
+Date: Tue, 25 Mar 2025 18:47:47 +0000
+Message-ID: <376913.c2752221531@nixpkgs.nixlore.dev>
+In-Reply-To: <376913@nixpkgs.nixlore.dev>
+References: <376913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376577
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376913#issuecomment-2752221531
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 193558494ea8b50dab22bb47f90a08e771532118.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5313

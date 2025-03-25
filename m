@@ -1,25 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: fix to detect CUDA libraries
-Date: Tue, 25 Mar 2025 03:57:51 +0000
-Message-ID: <392458.rc2011253770@nixpkgs.nixlore.dev>
-In-Reply-To: <392458.rc2009264303@nixpkgs.nixlore.dev>
-References: <392458@nixpkgs.nixlore.dev> <392458.rc2009264303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.13.7-zen1 -> 6.14-zen1, linuxKernel.kernels.linux_lqx: 6.13.7-lqx1 -> 6.13.8-lqx1
+Date: Tue, 25 Mar 2025 04:51:14 +0000
+Message-ID: <392507.c2750073011@nixpkgs.nixlore.dev>
+In-Reply-To: <392507@nixpkgs.nixlore.dev>
+References: <392507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392458#discussion_r2011253770
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392507#issuecomment-2750073011
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sunshine/package.nix b/pkgs/by-name/su/sunshine/package.nix
-> @@ -170,6 +172,10 @@ stdenv'.mkDerivation rec {
->      ]
->      ++ lib.optionals (!cudaSupport) [
->        (lib.cmakeBool "SUNSHINE_ENABLE_CUDA" false)
-> +
-> +    ]
-> +    ++ lib.optionals (cudaSupport) [
-> +      "-DCMAKE_CUDA_COMPILER=${(lib.getExe cudaPackages.cuda_nvcc)}"
-
-Yes, it looks like cmake is able to detect nvcc without this flag. This flag can be dropped.
+Should probably wait for 6.14-lqx to release now that 6.14-zen1 is out.

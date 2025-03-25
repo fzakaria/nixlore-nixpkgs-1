@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.githubkit: 0.12.8 -> 0.12.9
-Date: Tue, 25 Mar 2025 18:40:35 +0000
-Message-ID: <393161.patch.55540bc17068@nixpkgs.nixlore.dev>
-In-Reply-To: <393161@nixpkgs.nixlore.dev>
-References: <393161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 1.129.0 -> 1.130.3
+Date: Tue, 25 Mar 2025 18:40:48 +0000
+Message-ID: <393108.rc2012737765@nixpkgs.nixlore.dev>
+In-Reply-To: <393108.patch.3576f9736782@nixpkgs.nixlore.dev>
+References: <393108@nixpkgs.nixlore.dev> <393108.patch.3576f9736782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393161/commits/55540bc17068731469c0994bf23f95493e889a5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393108#discussion_r2012737765
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/githubkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+> @@ -166,13 +166,6 @@ buildNpmPackage' {
+>      # see https://github.com/immich-app/immich/issues/13971
+>      substituteInPlace src/services/backup.service.ts \
+>        --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/pg_dumpall`' '`pg_dump`'
+> -
+> -    # some part of the build wants to use un-prefixed binaries. let them.
+> -    mkdir -p $TMP/bin
+> -    ln -s "$(type -p ${stdenv.cc.targetPrefix}pkg-config)" $TMP/bin/pkg-config
 
-diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index b3d82a2e15bd..7bcb99458521 100644
---- a/pkgs/development/python-modules/githubkit/default.nix
-+++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "githubkit";
--  version = "0.12.8";
-+  version = "0.12.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "yanyongyu";
-     repo = "githubkit";
-     tag = "v${version}";
--    hash = "sha256-gR8nZnD/+foKTCNtxzPIitw4HyR0hwN9YeZg/0kIAco=";
-+    hash = "sha256-S2nCFFqsLDkx7f50VxcfIF1qHO+VLiV79752UDvIcDM=";
-   };
- 
-   pythonRelaxDeps = [ "hishel" ];
+Why was this line removed? The build succeeds with it

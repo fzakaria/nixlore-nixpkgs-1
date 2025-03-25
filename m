@@ -1,29 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPgrxExtension: mark packages as broken on darwin
-Date: Tue, 25 Mar 2025 12:27:32 +0000
-Message-ID: <392868.rc2011985296@nixpkgs.nixlore.dev>
-In-Reply-To: <392868.rc2011968429@nixpkgs.nixlore.dev>
-References: <392868@nixpkgs.nixlore.dev> <392868.rc2011968429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-do: 0.1.7 -> 0.1.8
+Date: Tue, 25 Mar 2025 12:40:02 +0000
+Message-ID: <393053.c2751127557@nixpkgs.nixlore.dev>
+In-Reply-To: <393053@nixpkgs.nixlore.dev>
+References: <393053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#discussion_r2011985296
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393053#issuecomment-2751127557
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-> @@ -178,6 +178,11 @@ let
->        (args.checkFeatures or [ ])
->        ++ (lib.optionals usePgTestCheckFeature [ "pg_test" ])
->        ++ [ "pg${pgrxPostgresMajor}" ];
-> +
-> +    meta = (args.meta or { }) // {
-> +      # See comment in postgresql's generic.nix doInstallCheck section
-> +      broken = stdenv.hostPlatform.isDarwin;
+## `nixpkgs-review` result
 
-Good point, I guess it should be something like this instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-      broken = args.meta.broken or stdenv.hostPlatform.isDarwin;
-```
+Command: `nixpkgs-review pr 393053`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obs-do

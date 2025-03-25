@@ -1,31 +1,59 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] robotframework-tidy: fix build
-Date: Tue, 25 Mar 2025 23:15:27 +0000
-Message-ID: <393237.patch.8ced044325aa@nixpkgs.nixlore.dev>
-In-Reply-To: <393237@nixpkgs.nixlore.dev>
-References: <393237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.deepsearch-toolkit: relax certifi dependency
+Date: Tue, 25 Mar 2025 23:16:15 +0000
+Message-ID: <393232.c2752747493@nixpkgs.nixlore.dev>
+In-Reply-To: <393232@nixpkgs.nixlore.dev>
+References: <393232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393237/commits/8ced044325aa0c2cc237cd0d45d80adfa813479a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393232#issuecomment-2752747493
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/robotframework-tidy/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/robotframework-tidy/package.nix b/pkgs/by-name/ro/robotframework-tidy/package.nix
-index c129758de6af..19c1d4b75f20 100644
---- a/pkgs/by-name/ro/robotframework-tidy/package.nix
-+++ b/pkgs/by-name/ro/robotframework-tidy/package.nix
-@@ -18,7 +18,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   build-system = with python3.pkgs; [ setuptools ];
- 
--  pythonRelaxDeps = [ "rich-click" ];
-+  pythonRelaxDeps = [ "rich_click" ];
- 
-   dependencies = with python3.pkgs; [
-     robotframework
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393232`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.deepsearch-toolkit
+- python312Packages.deepsearch-toolkit.dist
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepsearch-toolkit.dist

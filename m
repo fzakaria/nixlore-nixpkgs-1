@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guestfs-tools: 1.52.2 -> 1.52.3
-Date: Tue, 25 Mar 2025 23:20:28 +0000
-Message-ID: <384283.merged.1742944828@nixpkgs.nixlore.dev>
-In-Reply-To: <384283@nixpkgs.nixlore.dev>
-References: <384283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] rocmPackages_6: bump to 6.3.1 and add more packages
+Date: Tue, 25 Mar 2025 23:30:57 +0000
+Message-ID: <384159.c2752764425@nixpkgs.nixlore.dev>
+In-Reply-To: <384159@nixpkgs.nixlore.dev>
+References: <384159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384283
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384159#issuecomment-2752764425
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f50845224b60dd88ffa0e0665cf06ae12452cb29.
+@GZGavinZhao why has this be closed?

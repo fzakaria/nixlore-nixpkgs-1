@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: fix `rm` command argument
-Date: Tue, 25 Mar 2025 14:53:17 +0000
-Message-ID: <392853.merged.1742914397@nixpkgs.nixlore.dev>
-In-Reply-To: <392853@nixpkgs.nixlore.dev>
-References: <392853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rakudo: 2025.01 -> 2025.03
+Date: Tue, 25 Mar 2025 15:18:02 +0000
+Message-ID: <393022.c2751624042@nixpkgs.nixlore.dev>
+In-Reply-To: <393022@nixpkgs.nixlore.dev>
+References: <393022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392853
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393022#issuecomment-2751624042
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ebe5f065ebe487fab79ea45d10e2c792265db04.
+@momeemt Can't reproduce. Could you please share your logs?

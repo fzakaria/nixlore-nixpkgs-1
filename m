@@ -1,70 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] snipe-it: reformat, cleanup
-Date: Tue, 25 Mar 2025 08:09:47 +0000
-Message-ID: <393004.patch.2fe3665994ff@nixpkgs.nixlore.dev>
-In-Reply-To: <393004@nixpkgs.nixlore.dev>
-References: <393004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snipe-it: use `php84`, remove custom override
+Date: Tue, 25 Mar 2025 08:09:54 +0000
+Message-ID: <393002.c2750423315@nixpkgs.nixlore.dev>
+In-Reply-To: <393002@nixpkgs.nixlore.dev>
+References: <393002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393004/commits/2fe3665994ff7892ad549e1fa2ce61e37a9216ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393002#issuecomment-2750423315
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e472d971998296deff1ca28a8ff1f6dc197794c)
----
- pkgs/by-name/sn/snipe-it/package.nix | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/sn/snipe-it/package.nix b/pkgs/by-name/sn/snipe-it/package.nix
-index 9a1cd732c6e9..26674a859f2d 100644
---- a/pkgs/by-name/sn/snipe-it/package.nix
-+++ b/pkgs/by-name/sn/snipe-it/package.nix
-@@ -1,9 +1,10 @@
--{ lib
--, dataDir ? "/var/lib/snipe-it"
--, fetchFromGitHub
--, mariadb
--, nixosTests
--, php84
-+{
-+  lib,
-+  dataDir ? "/var/lib/snipe-it",
-+  fetchFromGitHub,
-+  mariadb,
-+  nixosTests,
-+  php84,
- }:
- 
- php84.buildComposerProject2 (finalAttrs: {
-@@ -13,7 +14,7 @@ php84.buildComposerProject2 (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "snipe";
-     repo = "snipe-it";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-iS9PfWZlwWfxMkCJS7Lbp2+XxoGJz2yedn4nsu34YhU=";
-   };
- 
-@@ -44,7 +45,7 @@ php84.buildComposerProject2 (finalAttrs: {
-     phpPackage = php84;
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Free open source IT asset/license management system";
-     longDescription = ''
-       Snipe-IT was made for IT asset management, to enable IT departments to track
-@@ -54,8 +55,8 @@ php84.buildComposerProject2 (finalAttrs: {
-     '';
-     homepage = "https://snipeitapp.com/";
-     changelog = "https://github.com/snipe/snipe-it/releases/tag/v${finalAttrs.version}";
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [ yayayayaka ];
--    platforms = platforms.linux;
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ yayayayaka ];
-+    platforms = lib.platforms.linux;
-   };
- })
+Git push to origin failed for release-24.11 with exitcode 1

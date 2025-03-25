@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: 7.5.0 -> 8.0.0
-Date: Tue, 25 Mar 2025 07:32:53 +0000
-Message-ID: <385812.c2750345624@nixpkgs.nixlore.dev>
-In-Reply-To: <385812@nixpkgs.nixlore.dev>
-References: <385812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babashka-unwrapped: 1.12.196 -> 1.12.197
+Date: Tue, 25 Mar 2025 07:44:00 +0000
+Message-ID: <386006.c2750365738@nixpkgs.nixlore.dev>
+In-Reply-To: <386006@nixpkgs.nixlore.dev>
+References: <386006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385812#issuecomment-2750345624
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386006#issuecomment-2750365738
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #392988
+@versality keylight-cli fails to build with the latest version of babashka. Could you please look into it? It would be great to merge this update of babashka into master without breaking your package.

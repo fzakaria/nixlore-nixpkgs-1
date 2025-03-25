@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rumboon" <rumboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqlite: 8.36.13 -> 8.36.14
-Date: Tue, 25 Mar 2025 09:58:54 +0000
-Message-ID: <393032.patch.a974aaebc497@nixpkgs.nixlore.dev>
-In-Reply-To: <393032@nixpkgs.nixlore.dev>
-References: <393032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] windsurf: 1.5.6 -> 1.5.9
+Date: Tue, 25 Mar 2025 09:59:45 +0000
+Message-ID: <393033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393032/commits/a974aaebc497f148504e882c8375b9e560c6ec1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393033
+X-GitHub-Login: rumboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rqlite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bumped version from 1.5.6 to 1.5.9
 
-diff --git a/pkgs/by-name/rq/rqlite/package.nix b/pkgs/by-name/rq/rqlite/package.nix
-index c75aabefd0ac..be52bf837eda 100644
---- a/pkgs/by-name/rq/rqlite/package.nix
-+++ b/pkgs/by-name/rq/rqlite/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "rqlite";
--  version = "8.36.13";
-+  version = "8.36.14";
- 
-   src = fetchFromGitHub {
-     owner = "rqlite";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1yDz9rbjJCzl0pXvrMoAHdv4O9DAnE9HN6LQm3wp6kI=";
-+    sha256 = "sha256-dEs9xMJyy2QdZ4N3E65fjN5EXmQW6KIqWhy+92ac5yg=";
-   };
- 
--  vendorHash = "sha256-kdBYU0+8G/XspBXWPXTUy3vwbM90irM8xIpQgTMtRrA=";
-+  vendorHash = "sha256-AOebt6kA0WCgEbSySfIPzRp0QnNtwdnPlEFJJSDO978=";
- 
-   subPackages = [
-     "cmd/rqlite"
+1.5.9 
+
+Changes
+
+    Gemini 2.5 Pro (Beta)
+    Gemini 2.5 Pro is now available in beta!
+    Gemini 2.5 Pro takes 1x user prompt credits on every message and 1x flow action credits on each tool call
+
+
+Fixes
+
+    Fixes to "Remote - SSH" extension, including custom SSH binary path setting
+
+---
+
+1.5.8 
+
+Fixes
+
+    Fixes for Cascade, which now better respects User-Defined Memories
+    Improvements for Browser Previews
+    Fixes for a few Cascade layout issues impacting icons
+
+---
+
+#Source: https://codeium.com/changelog
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393033
+base-commit: 8733895ca1308ee25c8b266c4b324279e137424e

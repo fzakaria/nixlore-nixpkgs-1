@@ -1,46 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lorem: 1.4 -> 1.5
-Date: Tue, 25 Mar 2025 02:58:12 +0000
-Message-ID: <392952.patch.9ae933af9144@nixpkgs.nixlore.dev>
-In-Reply-To: <392952@nixpkgs.nixlore.dev>
-References: <392952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {llvm,triton-llvm}: fix nondeterministic hang
+Date: Tue, 25 Mar 2025 03:00:15 +0000
+Message-ID: <392651.rc2011212227@nixpkgs.nixlore.dev>
+In-Reply-To: <392651.patch.b2be4d482b24@nixpkgs.nixlore.dev>
+References: <392651@nixpkgs.nixlore.dev> <392651.patch.b2be4d482b24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392952/commits/9ae933af914494395e114353648e04e0c3665317
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392651#discussion_r2011212227
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lorem/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -112,6 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    patches =
+>      lib.optional (lib.versionOlder release_version "14") ./llvm-config-link-static.patch
+> +    # Fix tests nondeterministically hanging: https://github.com/llvm/llvm-project/pull/132861
+> +    ++ lib.optional (lib.versionAtLeast release_version "17") ./llvm-exegesis-timeout.patch
 
-diff --git a/pkgs/by-name/lo/lorem/package.nix b/pkgs/by-name/lo/lorem/package.nix
-index f8e1da98c726..ed6bb0111784 100644
---- a/pkgs/by-name/lo/lorem/package.nix
-+++ b/pkgs/by-name/lo/lorem/package.nix
-@@ -18,20 +18,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lorem";
--  version = "1.4";
-+  version = "1.5";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World/design";
-     repo = "lorem";
-     rev = finalAttrs.version;
--    hash = "sha256-6+kDKKK1bkIOZlqzKWpzpjAS5o7bkbVFITMZVmJijuU=";
-+    hash = "sha256-q6gpxxNebf2G/lT5wWXT/lVp3zR8QLWB8/sdK+wLTJ8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     src = finalAttrs.src;
-     name = "${finalAttrs.pname}-${finalAttrs.version}";
--    hash = "sha256-l6vd521DmV019Yu5O1Kf5RKan2ROCBHlPiEDhf34Grc=";
-+    hash = "sha256-4JYYcfsEoCGJWZCp0273gXrf8hfuHL/QSsLEHvNa4uA=";
-   };
- 
-   nativeBuildInputs = [
+Please use `getVersionFile` and attach it to `pkgs/development/compilers/llvm/common/patches.nix`.

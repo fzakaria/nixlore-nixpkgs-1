@@ -1,25 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ytermusic: return cargo.lock to git version
-Date: Mon, 24 Mar 2025 23:50:01 +0000
-Message-ID: <390235.c2749658831@nixpkgs.nixlore.dev>
-In-Reply-To: <390235@nixpkgs.nixlore.dev>
-References: <390235@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/15]_gst=5Fall=5F1:_1.24.10_=E2=86=92_1.26.0?=
+Date: Tue, 25 Mar 2025 08:11:05 +0000
+Message-ID: <390268.c2750426420@nixpkgs.nixlore.dev>
+In-Reply-To: <390268@nixpkgs.nixlore.dev>
+References: <390268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#issuecomment-2749658831
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390268#issuecomment-2750426420
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lite5h4dow 
-you can update the Cargo.lock by running `cargo update time` in the root of the ytermusic repository,
-then generate a diff with `git diff > $PATH-TO-NIXPKGS/pkgs/by-name/yt/ytermusic/time-crate.patch`.
-
-tack this in just below the `src` of your `package.nix`
-```nix
-  # The `time` crate doesn't build on Rust 1.80+
-  # https://github.com/NixOS/nixpkgs/issues/332957
-  cargoPatches = [ ./time-crate.patch ];
-```
-and finally update the `cargoHash`; that should fix it all :)
+If you don't have the patience to wait for it to be merged you can pull in your PR as a patch itself on top of the commit you're operating

@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ipfs-cluster: init
-Date: Tue, 25 Mar 2025 08:58:33 +0000
-Message-ID: <292290.rc2011626691@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 09:25:52 +0000
+Message-ID: <292290.rc2011677220@nixpkgs.nixlore.dev>
 In-Reply-To: <292290.rc2011528053@nixpkgs.nixlore.dev>
 References: <292290@nixpkgs.nixlore.dev> <292290.rc2011528053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292290#discussion_r2011626691
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292290#discussion_r2011677220
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      user = lib.mkOption {
 
-Yes, although in that case you could just remove `cfg.user` / `cfg.group` and use services.kubo.* directly, I think?
+Indeed, done!

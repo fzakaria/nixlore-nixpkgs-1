@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 9.11.9 -> 9.11.11
-Date: Tue, 25 Mar 2025 23:10:23 +0000
-Message-ID: <393203.c2752740883@nixpkgs.nixlore.dev>
-In-Reply-To: <393203@nixpkgs.nixlore.dev>
-References: <393203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.compressed-tensors: disable failing tests on darwin
+Date: Tue, 25 Mar 2025 23:10:34 +0000
+Message-ID: <393233.merged.1742944234@nixpkgs.nixlore.dev>
+In-Reply-To: <393233@nixpkgs.nixlore.dev>
+References: <393233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393203#issuecomment-2752740883
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393233
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a fix for those failing tests on aarch64 in another PR (#376838).
+Merged into master as 9cc9afd5f1ec4c0ef11b1e3ae87892a95284226b.

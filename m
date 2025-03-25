@@ -1,12 +1,12 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] strfry: init at 1.0.4
-Date: Tue, 25 Mar 2025 19:08:32 +0000
-Message-ID: <385587.rc2012775241@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 19:08:45 +0000
+Message-ID: <385587.rc2012775793@nixpkgs.nixlore.dev>
 In-Reply-To: <385587.patch.e6b51c9110db@nixpkgs.nixlore.dev>
 References: <385587@nixpkgs.nixlore.dev> <385587.patch.e6b51c9110db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385587#discussion_r2012775241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385587#discussion_r2012775793
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/st/strfry/package.nix b/pkgs/by-name/st/strfry/package.nix
 > @@ -0,0 +1,66 @@
 > [...]
-> +    fetchSubmodules = true;
-> +    leaveDotGit = true;
-> +  };
+> +    libuv # libuv1-dev
+> +    libnotify # libnotify-dev
+> +    secp256k1 # libsecp256k1-dev
+> +    zlib-ng # alternative to zlib1g-dev
+> +    zstd # libzstd-dev
+> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    gcc
-> +    perl
-> +    git
+> +  makeFlags = [ "-j$NIX_BUILD_CORES" ];
 
 ```suggestion
-    perl
 ```

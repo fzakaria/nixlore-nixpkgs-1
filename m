@@ -1,35 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxgw-wenkai-tc: 1.510 -> 1.511
-Date: Tue, 25 Mar 2025 14:44:32 +0000
-Message-ID: <393100.patch.bb23aa7442c5@nixpkgs.nixlore.dev>
-In-Reply-To: <393100@nixpkgs.nixlore.dev>
-References: <393100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.fast-hadamard-transform: init at 1.0.4
+Date: Tue, 25 Mar 2025 14:45:05 +0000
+Message-ID: <393101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393100/commits/bb23aa7442c5132d9c35b8a9dfeb5c98b009d8f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393101
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxgw-wenkai-tc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
+Fixes #376944
 
-diff --git a/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix b/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
-index 1c9b128ccafd..6cb1035803fa 100644
---- a/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
-+++ b/pkgs/by-name/lx/lxgw-wenkai-tc/package.nix
-@@ -6,10 +6,10 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "lxgw-wenkai-tc";
--  version = "1.510";
-+  version = "1.511";
-   src = fetchurl {
-     url = "https://github.com/lxgw/LxgwWenKaiTC/releases/download/v${version}/lxgw-wenkai-tc-v${version}.tar.gz";
--    hash = "sha256-gcPEGs1oawxRGcKZawxJsJ0q179Zd9iAFIplnF4oWY4=";
-+    hash = "sha256-2XeON6wzV8OuFsFKRGKpsOJUxQAsQsFoRu+vDyWoMkI=";
-   };
- 
-   installPhase = ''
+This package Contains Pytorch and CUDA codes.
+ I am trying to contribute fast-hadamard-transform to the nixpkgs but the CUDA compilation is killing me.
+
+I am adamant on learning how the CUDA-python hooks and packages works. So please if you see something wrong, just tell me.
+
+If at any point the compilation becomes successful, i will squash these commits.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393101
+base-commit: 28a6e4943b04e441d316c3bfb8dec022c2668ea0

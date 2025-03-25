@@ -1,17 +1,167 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.dtrace: init at 411
-Date: Tue, 25 Mar 2025 00:18:51 +0000
-Message-ID: <392918.c2749711725@nixpkgs.nixlore.dev>
-In-Reply-To: <392918@nixpkgs.nixlore.dev>
-References: <392918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.awkward: 2.8.0 -> 2.8.1
+Date: Tue, 25 Mar 2025 00:22:50 +0000
+Message-ID: <392908.c2749717357@nixpkgs.nixlore.dev>
+In-Reply-To: <392908@nixpkgs.nixlore.dev>
+References: <392908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392918#issuecomment-2749711725
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392908#issuecomment-2749717357
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will try to look at this in more detail soon, but I’m curious what the use case is? My understanding was that DTrace is just kinda broken in general on Apple Silicon.
+## `nixpkgs-review` result
 
-The use case is to generate USDT probe headers to put into Lix, ghc, etc. I have not tested whether dtrace works *in general* with USDT probes on macOS, but I can confirm that *this* dtrace generates the same headers as the system one, which means that it fulfils my objective in packaging it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392908`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.awkward
+- python313Packages.awkward-pandas
+- python313Packages.awkward-pandas.dist
+- python313Packages.awkward.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.awkward
+- python313Packages.awkward-pandas
+- python313Packages.awkward-pandas.dist
+- python313Packages.awkward.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 40 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.awkward
+- python313Packages.awkward-pandas
+- python313Packages.awkward-pandas.dist
+- python313Packages.awkward.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python313Packages.dask-awkward
+- python313Packages.dask-awkward.dist
+- python313Packages.dask-histogram
+- python313Packages.dask-histogram.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 28 packages built:
+
+- python312Packages.awkward
+- python312Packages.awkward-pandas
+- python312Packages.awkward-pandas.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.awkward
+- python313Packages.awkward-pandas
+- python313Packages.awkward-pandas.dist
+- python313Packages.awkward.dist
+- python313Packages.correctionlib
+- python313Packages.correctionlib.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist

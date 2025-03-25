@@ -1,29 +1,32 @@
-From: "fangpenlin" <fangpenlin@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beanhub-import: 1.0.7 -> 1.2.0
-Date: Mon, 24 Mar 2025 23:23:12 +0000
-Message-ID: <388138.rc2011052602@nixpkgs.nixlore.dev>
-In-Reply-To: <388138.rc2011028436@nixpkgs.nixlore.dev>
-References: <388138@nixpkgs.nixlore.dev> <388138.rc2011028436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.39.0 -> 5.46.0
+Date: Tue, 25 Mar 2025 08:08:05 +0000
+Message-ID: <388179.c2750416851@nixpkgs.nixlore.dev>
+In-Reply-To: <388179@nixpkgs.nixlore.dev>
+References: <388179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388138#discussion_r2011052602
-X-GitHub-Login: fangpenlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388179#issuecomment-2750416851
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beanhub-import/package.nix b/pkgs/by-name/be/beanhub-import/package.nix
-> @@ -1,36 +1,28 @@
-> [...]
-> -  pydantic,
-> -  pytz,
-> -  pyyaml,
-> +  python3,
->  }:
->  
-> -buildPythonPackage rec {
-> +python3.pkgs.buildPythonPackage rec {
+I think, there has been a change in version hash. Again:
+```sh
+error: hash mismatch in fixed-output derivation '/nix/store/1d269c9c0sysz8iksxb1yhlar244b6s6-source.drv':
+         specified: sha256-I1vUHKMeOqk9He4U+6rgfDjkzDbiKcyoAm5AJgHThso=
+            got:    sha256-xNv2MdGHHGbQMxjwFdfWVdr0xXCxPqX8EnnFD0uVqsA=
+error: 1 dependencies of derivation '/nix/store/x44bggbi9jqcn9qjqpw500bfgz88sawv-yandex-music-5.42.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/m5fr9la7v0021wm10bl5pgcp997fbmpv-review-shell.drv' failed to build
 
-I thought `buildPythonPackage` and `python3.pkgs.buildPythonPackage` are the same thing? Are they different?
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/388179
 
-And as this is a library, isn't the `buildPythonApplication` one for application, like command line tools?
+--------- Report for 'x86_64-linux' ---------
+1 package failed to build:
+yandex-music
+
+error: build log of '/nix/store/x44bggbi9jqcn9qjqpw500bfgz88sawv-yandex-music-5.42.0.drv^*' is not available
+error: build log of '/nix/store/qd8w8cncikb1kslfvcbsvhwmysqca2dm-yandex-music-5.42.0' is not available
+```

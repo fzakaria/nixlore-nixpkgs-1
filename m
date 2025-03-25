@@ -1,15 +1,20 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mumble: crash on launch (missing paths/libs?)
-Date: Tue, 25 Mar 2025 07:56:41 +0000
-Message-ID: <392992.c2750392080@nixpkgs.nixlore.dev>
-In-Reply-To: <392992@nixpkgs.nixlore.dev>
-References: <392992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] snipe-it: 7.1.15 -> 7.1.16
+Date: Tue, 25 Mar 2025 07:56:49 +0000
+Message-ID: <393000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392992#issuecomment-2750392080
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger `sway` on unstable
+Bot-based backport to `release-24.11`, triggered by a label in #378576.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393000
+base-commit: 3a0eea154d1fe9ff4a53c1ad0b81a2b0ef5a9d21

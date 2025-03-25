@@ -1,39 +1,39 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nqp: 2025.01 -> 2025.03
-Date: Tue, 25 Mar 2025 09:23:12 +0000
-Message-ID: <393022.patch.2de38412b48d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rakudo: 2025.01 -> 2025.03
+Date: Tue, 25 Mar 2025 09:23:13 +0000
+Message-ID: <393022.patch.05a889a9250f@nixpkgs.nixlore.dev>
 In-Reply-To: <393022@nixpkgs.nixlore.dev>
 References: <393022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393022/commits/2de38412b48d1bb9e96a4e46aae810adc0af9793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393022/commits/05a889a9250f1250bd4b54217669e323ea31bdec
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/nqp.nix | 4 ++--
+ pkgs/development/interpreters/rakudo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
-index b1d06179fc23..e0ef64022138 100644
---- a/pkgs/development/interpreters/rakudo/nqp.nix
-+++ b/pkgs/development/interpreters/rakudo/nqp.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
+index 145f515a3c1d..ce69c2b8488d 100644
+--- a/pkgs/development/interpreters/rakudo/default.nix
++++ b/pkgs/development/interpreters/rakudo/default.nix
+@@ -12,14 +12,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "nqp";
+   pname = "rakudo";
 -  version = "2025.01";
 +  version = "2025.03";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "raku";
-     repo = "nqp";
+     owner = "rakudo";
+     repo = "rakudo";
      rev = version;
--    hash = "sha256-45L3fEL8jIk9bkKpuhrsLM014zNW1P7Kf6qVXxJjWws=";
-+    hash = "sha256-/+MfjR7J2fwwMu8oRaBqjKi1dI0+6WZENzpymXEYN/Q=";
+-    hash = "sha256-NrbeB6/VnxlUt6glIvetK1o9huWaeVD6WLdpi4bb2FU=";
++    hash = "sha256-7gqBjhPtD4gm3D3uNlzOFftETvgbdQn7TKlKaEke/hg=";
      fetchSubmodules = true;
    };
  

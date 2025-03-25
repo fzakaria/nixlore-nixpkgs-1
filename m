@@ -1,37 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] fetchhg: add `unpacked` to passthru to match `fetchurl`
-Date: Tue, 25 Mar 2025 01:45:58 +0000
-Message-ID: <392938.patch.32c2cc40a78d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fetchsvn: add `unpacked` to passthru to match `fetchurl`
+Date: Tue, 25 Mar 2025 01:45:59 +0000
+Message-ID: <392938.patch.1c852e3eb2c9@nixpkgs.nixlore.dev>
 In-Reply-To: <392938@nixpkgs.nixlore.dev>
 References: <392938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392938/commits/32c2cc40a78dc386ce012876096465255e9183d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392938/commits/1c852e3eb2c95cbc0fac2ca2e539b038a4118085
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchhg/default.nix | 10 ++++++++--
+ pkgs/build-support/fetchsvn/default.nix | 10 ++++++++--
  1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
-index dd6a8cfa87be..5a1da77d3b4c 100644
---- a/pkgs/build-support/fetchhg/default.nix
-+++ b/pkgs/build-support/fetchhg/default.nix
-@@ -17,7 +17,7 @@ if hash != null && sha256 != null then
+diff --git a/pkgs/build-support/fetchsvn/default.nix b/pkgs/build-support/fetchsvn/default.nix
+index 70df66af82ab..d108bb03b2de 100644
+--- a/pkgs/build-support/fetchsvn/default.nix
++++ b/pkgs/build-support/fetchsvn/default.nix
+@@ -52,7 +52,7 @@ in
+ if hash != "" && sha256 != "" then
    throw "Only one of sha256 or hash can be set"
  else
-   # TODO: statically check if mercurial as the https support if the url starts with https.
 -  stdenvNoCC.mkDerivation {
 +  stdenvNoCC.mkDerivation (finalAttrs: {
-     name = "hg-archive" + (lib.optionalString (name != null) "-${name}");
+     name = name_;
      builder = ./builder.sh;
-     nativeBuildInputs = [ mercurial ];
-@@ -38,4 +38,10 @@ else
+     nativeBuildInputs = [
+@@ -82,4 +82,10 @@ else
  
-     inherit url rev;
+     impureEnvVars = lib.fetchers.proxyImpureEnvVars;
      inherit preferLocalBuild;
 -  }
 +

@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regal: 0.31.1 -> 0.32.0
-Date: Tue, 25 Mar 2025 19:11:28 +0000
-Message-ID: <393171.patch.a904142d566d@nixpkgs.nixlore.dev>
-In-Reply-To: <393171@nixpkgs.nixlore.dev>
-References: <393171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fix hypergiant overrides
+Date: Tue, 25 Mar 2025 19:11:58 +0000
+Message-ID: <393168.c2752279520@nixpkgs.nixlore.dev>
+In-Reply-To: <393168@nixpkgs.nixlore.dev>
+References: <393168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393171/commits/a904142d566d3749b4b7f28c61bd85dbe9be82ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393168#issuecomment-2752279520
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/regal/package.nix b/pkgs/by-name/re/regal/package.nix
-index f011f2f17dbc..e29b786008b2 100644
---- a/pkgs/by-name/re/regal/package.nix
-+++ b/pkgs/by-name/re/regal/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   name = "regal";
--  version = "0.31.1";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "StyraInc";
-     repo = "regal";
-     rev = "v${version}";
--    hash = "sha256-hacpTx19DVm2MMm2UdfGlgcNhxZCVVskqO1Z4KDPV+M=";
-+    hash = "sha256-fO/hZw5aoDshemK0vmlwUJiSqGQ2peF5egT40029aAg=";
-   };
- 
--  vendorHash = "sha256-D1ti8wAJewTScWojAPva7gdgBJSZBr0Ruvd7NEXAB+k=";
-+  vendorHash = "sha256-ExM7v2n2j8IhcuhA9S05gJvQq5x+jDjZtTcG+nXIorM=";
- 
-   ldflags = [
-     "-s"
+The PR's base branch is set to master, but 7677 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
+  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 f0946fa5f1fb876a9dc2e1850d9d3a4e3f914092
+  git push --force-with-lease
+  ```

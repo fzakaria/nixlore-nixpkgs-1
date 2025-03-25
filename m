@@ -1,67 +1,73 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.google-auth: don't depend on oauth2client
-Date: Tue, 25 Mar 2025 05:01:00 +0000
-Message-ID: <392968.patch.250d6e6c5739@nixpkgs.nixlore.dev>
-In-Reply-To: <392968@nixpkgs.nixlore.dev>
-References: <392968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {jronnet,kclvm,kile-wl,kord}: use fetchCargoVendor
+Date: Tue, 25 Mar 2025 05:14:59 +0000
+Message-ID: <392689.c2750105395@nixpkgs.nixlore.dev>
+In-Reply-To: <392689@nixpkgs.nixlore.dev>
+References: <392689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392968/commits/250d6e6c57396106be94bf31ebe9ddb87f587da6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392689#issuecomment-2750105395
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests succeed without it.
----
- .../python-modules/google-auth/default.nix    | 30 +++++++------------
- 1 file changed, 11 insertions(+), 19 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
-index 095159884bf4..11113fa11ed5 100644
---- a/pkgs/development/python-modules/google-auth/default.nix
-+++ b/pkgs/development/python-modules/google-auth/default.nix
-@@ -11,7 +11,6 @@
-   freezegun,
-   grpcio,
-   mock,
--  oauth2client,
-   pyasn1-modules,
-   pyjwt,
-   pyopenssl,
-@@ -68,24 +67,17 @@ buildPythonPackage rec {
-     requests = [ requests ];
-   };
- 
--  nativeCheckInputs =
--    [
--      aioresponses
--      flask
--      freezegun
--      grpcio
--      mock
--    ]
--    ++ lib.optionals (pythonOlder "3.13") [
--      oauth2client
--    ]
--    ++ [
--      pytest-asyncio
--      pytest-localserver
--      pytestCheckHook
--      responses
--    ]
--    ++ lib.flatten (lib.attrValues optional-dependencies);
-+  nativeCheckInputs = [
-+    aioresponses
-+    flask
-+    freezegun
-+    grpcio
-+    mock
-+    pytest-asyncio
-+    pytest-localserver
-+    pytestCheckHook
-+    responses
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   pythonImportsCheck = [
-     "google.auth"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 392689`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14051401325
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- jrsonnet
+- kcl
+- kclvm
+- kclvm_cli
+- kile-wl
+- kord
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- jrsonnet
+- kcl
+- kclvm
+- kclvm_cli
+- kile-wl
+- kord
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- kord
+
+  :white_check_mark: 4 packages built:
+
+- jrsonnet
+- kcl
+- kclvm
+- kclvm_cli
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- kord
+
+  :white_check_mark: 4 packages built:
+
+- jrsonnet
+- kcl
+- kclvm
+- kclvm_cli

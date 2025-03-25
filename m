@@ -1,41 +1,20 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] composer-require-checker: add `versionCheckHook`
-Date: Tue, 25 Mar 2025 07:30:58 +0000
-Message-ID: <392987.patch.372f7b72f66c@nixpkgs.nixlore.dev>
-In-Reply-To: <392987@nixpkgs.nixlore.dev>
-References: <392987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] n98-magerun2: 7.5.0 -> 8.0.0
+Date: Tue, 25 Mar 2025 07:32:53 +0000
+Message-ID: <392988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392987/commits/372f7b72f66cad4035b4609c88a6f32508fe1dbd
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392988
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/composer-require-checker/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #385812.
 
-diff --git a/pkgs/by-name/co/composer-require-checker/package.nix b/pkgs/by-name/co/composer-require-checker/package.nix
-index 2a4473205f9f..a9e200dc1a5f 100644
---- a/pkgs/by-name/co/composer-require-checker/package.nix
-+++ b/pkgs/by-name/co/composer-require-checker/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchgit,
-   php,
-+  versionCheckHook,
- }:
- 
- php.buildComposerProject2 (finalAttrs: {
-@@ -17,6 +18,10 @@ php.buildComposerProject2 (finalAttrs: {
- 
-   vendorHash = "sha256-bNeQEfwXly3LFuEKeSK6J6pRfQF6TNwUqu3SdTswmFI=";
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-   meta = {
-     description = "CLI tool to check whether a specific composer package uses imported symbols that aren't part of its direct composer dependencies";
-     homepage = "https://github.com/maglnet/ComposerRequireChecker/";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/392988
+base-commit: dc3423f146118aa43c11df07a2e401926187c1ae

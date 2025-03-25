@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.php-codesniffer: 3.11.3 -> 3.12.0
-Date: Tue, 25 Mar 2025 07:47:00 +0000
-Message-ID: <392997.patch.4ceeea63b8bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] phpPackages.php-codesniffer: 3.11.3 -> 3.12.0
+Date: Tue, 25 Mar 2025 07:47:10 +0000
+Message-ID: <392997.merged.1742888830@nixpkgs.nixlore.dev>
 In-Reply-To: <392997@nixpkgs.nixlore.dev>
 References: <392997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392997/commits/4ceeea63b8bb28fcef557a7923a483ca3c1d3dbe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392997
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 996686c09b30f145c8380e3b665daf96f38b863b)
----
- pkgs/development/php-packages/php-codesniffer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
-index c5bd03de8a1a..3da3c55795e7 100644
---- a/pkgs/development/php-packages/php-codesniffer/default.nix
-+++ b/pkgs/development/php-packages/php-codesniffer/default.nix
-@@ -6,16 +6,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "php-codesniffer";
--  version = "3.11.3";
-+  version = "3.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "PHPCSStandards";
-     repo = "PHP_CodeSniffer";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-yOi3SFBZfE6WhmMRHt0z86UJPnDnc9hXHtzYe5Ess6c=";
-+    hash = "sha256-wlI/ylBeSkeg96sDwvDV9EedSLILFqsl96yWIOFtDQo=";
-   };
- 
--  vendorHash = "sha256-XAyRbfISIpIa4H9IX4TvpDnHhLj6SdqyKlpyG68mnUM=";
-+  vendorHash = "sha256-RY/GOMK+Qq36du8GLXXiwjDjKD49gNN02OugwjOvrJ4=";
- 
-   meta = {
-     changelog = "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/tag/${finalAttrs.version}";
+Merged into release-24.11 as 34af4a89aff5b03b1f11587bfbab3239d42f078f.

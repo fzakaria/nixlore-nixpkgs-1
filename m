@@ -1,22 +1,47 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libical: 3.0.19 -> 3.0.20
-Date: Tue, 25 Mar 2025 08:22:48 +0000
-Message-ID: <392708.rc2011553700@nixpkgs.nixlore.dev>
-In-Reply-To: <392708.rc2011518918@nixpkgs.nixlore.dev>
-References: <392708@nixpkgs.nixlore.dev> <392708.rc2011518918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] inv-sig-helper: 0-unstable-2025-02-26 -> 0-unstable-2025-03-24
+Date: Tue, 25 Mar 2025 08:23:51 +0000
+Message-ID: <393007.c2750456137@nixpkgs.nixlore.dev>
+In-Reply-To: <393007@nixpkgs.nixlore.dev>
+References: <393007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392708#discussion_r2011553700
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393007#issuecomment-2750456137
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dl/dl-librescore/package.nix b/pkgs/by-name/dl/dl-librescore/package.nix
-> @@ -6,14 +6,14 @@
->  , cctools
->  }:
->  
-> -buildNpmPackage rec {
+## `nixpkgs-review` result
 
-Wait, I totally messed up here. I did not even have my first coffee this morning. :cry:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393007`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inv-sig-helper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inv-sig-helper
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- inv-sig-helper
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- inv-sig-helper

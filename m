@@ -1,15 +1,16 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs, (emacs30-nox): emacsPackages no longer visible(?) to emacs
-Date: Tue, 25 Mar 2025 01:40:51 +0000
-Message-ID: <388829.c2749820574@nixpkgs.nixlore.dev>
-In-Reply-To: <388829@nixpkgs.nixlore.dev>
-References: <388829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipe-it: 7.1.16 -> 8.0.4
+Date: Tue, 25 Mar 2025 07:58:02 +0000
+Message-ID: <389005.c2750394704@nixpkgs.nixlore.dev>
+In-Reply-To: <389005@nixpkgs.nixlore.dev>
+References: <389005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2749820574
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389005#issuecomment-2750394704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I am using a pinned version of nixpkgs for emacs as a fix for now, the current lsp-mode revision breaks nixd support as well. (already fixed upstream but not propagated down yet.)
+Successfully created backport PR for `release-24.11`:
+- #393001

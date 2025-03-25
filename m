@@ -1,29 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: fix propagatedUserEnvPkgs when __structuredAttrs is true again
-Date: Tue, 25 Mar 2025 19:26:33 +0000
-Message-ID: <392928.c2752310313@nixpkgs.nixlore.dev>
-In-Reply-To: <392928@nixpkgs.nixlore.dev>
-References: <392928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Tue, 25 Mar 2025 19:27:34 +0000
+Message-ID: <392837.rc2012804924@nixpkgs.nixlore.dev>
+In-Reply-To: <392837.rc2012743099@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev> <392837.rc2012743099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392928#issuecomment-2752310313
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2012804924
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to see if
-> 
-> ```nix
-> pkgs.hello.overrideAttrs { __structuredAttrs = true; propagatedUserEnvPkgs = [ null pkgs.bash ]; }
-> ```
-> 
-> built output produces the correct `$out/nix-support/propagated-user-env-packages` file.
-> 
-> I would be curious about the result for `[ null null pkgs.bash ]` and `[ null null ]` as well.
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +      with pkgs;
+> +      [
+> +        adwaita-icon-theme
+> +        alsa-utils
+> +        cosmic-applets
+> +        cosmic-applibrary
+> +        cosmic-bg
+> +        (cosmic-comp.override { useXWayland = cfg.xwayland.enable; })
 
-Ok it built and only has bash interactive in it.
-
-```
- /nix/store/63j885krhx6yc0dv8z5z5csg97ihz7hy-bash-interactive-5.2p37
-```
+Setting `useXWayland = false` in the cosmic-comp override doesn't disable XWayland support for the COSMIC desktop environment, but rather, it prevents PATH pollution by ensuring XWayland is provided through a single, explicit source in the system packages instead of being duplicated within the compositor package itself. When a user enables XWayland with `services.desktopManager.cosmic.xwayland.enable = true`, the module correctly adds the standalone `xwayland` package to the system packages list via `lib.optionals cfg.xwayland.enable [ xwayland ]`, providing XWayland through the system-wide PATH rather than redundantly including it in cosmic-comp's wrapped PATH environment.

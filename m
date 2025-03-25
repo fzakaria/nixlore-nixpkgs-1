@@ -1,17 +1,25 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "mexisme" <mexisme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchCargoVendor fails for duplicate versions of same crate
-Date: Mon, 24 Mar 2025 22:58:52 +0000
-Message-ID: <359340.c2749581810@nixpkgs.nixlore.dev>
-In-Reply-To: <359340@nixpkgs.nixlore.dev>
-References: <359340@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us can't find xdg-desktop-portal
+Date: Tue, 25 Mar 2025 01:04:35 +0000
+Message-ID: <359533.c2749772856@nixpkgs.nixlore.dev>
+In-Reply-To: <359533@nixpkgs.nixlore.dev>
+References: <359533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359340#issuecomment-2749581810
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359533#issuecomment-2749772856
+X-GitHub-Login: mexisme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also affects `oxide-rs`
-(currently has a patch)
-(the latest version no longer has duplication)
+> [@JRodez](https://github.com/JRodez)
+> 
+> I think I have a better approach using `systemd-tmpfiles`:
+> 
+>   systemd.tmpfiles.rules = [
+>     "L+ /usr/share/xdg-desktop-portal/portals - - - - /run/current-system/sw/share/xdg-desktop-portal/portals "
+>     "L+ /usr/libexec/xdg-desktop-portal-kde - - - - /run/current-system/sw/libexec/xdg-desktop-portal-kde "
+>     "L+ /usr/libexec/xdg-desktop-portal - - - - /run/current-system/sw/libexec/xdg-desktop-portal "
+>   ];
+
+Instead of this, you may prefer [`envfs`](https://github.com/Mic92/envfs?tab=readme-ov-file#installation-in-nixos) ?

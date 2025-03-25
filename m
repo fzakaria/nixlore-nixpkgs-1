@@ -1,27 +1,28 @@
-From: "JumpIn-Git" <JumpIn-Git@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fishPlugins.pure
-Date: Tue, 25 Mar 2025 15:54:13 +0000
-Message-ID: <393104.c2751742187@nixpkgs.nixlore.dev>
-In-Reply-To: <393104@nixpkgs.nixlore.dev>
-References: <393104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-wenkai: 1.510 -> 1.511
+Date: Tue, 25 Mar 2025 15:55:23 +0000
+Message-ID: <393095.c2751745724@nixpkgs.nixlore.dev>
+In-Reply-To: <393095@nixpkgs.nixlore.dev>
+References: <393095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393104#issuecomment-2751742187
-X-GitHub-Login: JumpIn-Git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393095#issuecomment-2751745724
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> well, we can leave this open for tracking since others might report this here as well, or we could possibly patch this on our side which might be necessary since the repo has been inactive for a year.
+## `nixpkgs-review` result
 
-For now, I will just disable checks:
-```
-    (pure.overrideAttrs {
-      nativeCheckInputs = [];
-      checkPlugins = [];
-      checkPhase = "";
-    })
-```
-this worked.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The options are to wait for a fix (repo and issues are quite inactive) or remove this check that doesnt work, some other checks are also removed in the original checkPhase
+Command: `nixpkgs-review pr 393095`
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/14064217012
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxgw-wenkai

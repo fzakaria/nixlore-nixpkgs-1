@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xpra: html5 + systemd support
-Date: Tue, 25 Mar 2025 17:42:46 +0000
-Message-ID: <392598.rc2012618918@nixpkgs.nixlore.dev>
-In-Reply-To: <392598.rc2011021552@nixpkgs.nixlore.dev>
-References: <392598@nixpkgs.nixlore.dev> <392598.rc2011021552@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: texpresso[-tectonic]
+Date: Tue, 25 Mar 2025 17:46:02 +0000
+Message-ID: <392649.c2752067880@nixpkgs.nixlore.dev>
+In-Reply-To: <392649@nixpkgs.nixlore.dev>
+References: <392649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392598#discussion_r2012618918
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392649#issuecomment-2752067880
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xp/xpra-html5/package.nix b/pkgs/by-name/xp/xpra-html5/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  buildInputs = [
-> +    python3
-> +    uglify-js
-> +  ];
-> +
-> +  installPhase = "python $src/setup.py install $out /share/xpra/www /share/xpra/www";
-> +
-> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-
-Done
+this is an upstream "issue" that seems to resolve when building locally. Does building locally work for you as well?

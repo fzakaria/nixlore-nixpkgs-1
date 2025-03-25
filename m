@@ -1,38 +1,24 @@
-From: "99jte" <99jte@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix khelpcenter manpages
-Date: Mon, 24 Mar 2025 22:12:24 +0000
-Message-ID: <389602.rc2010994016@nixpkgs.nixlore.dev>
-In-Reply-To: <389602.rc2008673630@nixpkgs.nixlore.dev>
-References: <389602@nixpkgs.nixlore.dev> <389602.rc2008673630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xpad-noone: init
+Date: Tue, 25 Mar 2025 01:23:33 +0000
+Message-ID: <389752.rc2011140619@nixpkgs.nixlore.dev>
+In-Reply-To: <389752.rc1996712897@nixpkgs.nixlore.dev>
+References: <389752@nixpkgs.nixlore.dev> <389752.rc1996712897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r2010994016
-X-GitHub-Login: 99jte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389752#discussion_r2011140619
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/khelpcenter/default.nix b/pkgs/kde/gear/khelpcenter/default.nix
-> @@ -1,14 +1,29 @@
-> [...]
->  }:
->  mkKdeDerivation {
->    pname = "khelpcenter";
->  
->    extraBuildInputs = [
->      qtwebengine
->      xapian
-> +    python3
+> diff --git a/nixos/modules/hardware/xone.nix b/nixos/modules/hardware/xone.nix
+> @@ -21,6 +21,7 @@ in
+>        extraModulePackages = with config.boot.kernelPackages; [ xone ];
+>      };
+>      hardware.firmware = [ pkgs.xow_dongle-firmware ];
+> +    hardware.xpad-noone.enable = lib.mkDefault true;
 
-It runs automatically as-is.
-```
-> git checkout master
-> nix-build -A kdePackages.khelpcenter
-> head -n 1 result/libexec/.khc_mansearch.py-wrapped
-#!/bin/env python3
-> git checkout fix-khelpcenter
-> nix-build -A kdePackages.khelpcenter
-> head -n 1 result/libexec/.khc_mansearch.py-wrapped
-#!/nix/store/wz0j2zi02rvnjiz37nn28h3gfdq61svz-python3-3.12.9/bin/python3
-```
-As I understand it, this behavior is reliable?
+> I think this change deserves its own PR with a release notes entry
+
+ok, I have dropped the commit. I will create a new PR while the PR being merged

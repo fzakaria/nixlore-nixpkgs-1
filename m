@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildPgrxExtension: mark packages as broken on darwin
-Date: Tue, 25 Mar 2025 13:45:10 +0000
-Message-ID: <392868.rc2012144020@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 13:48:18 +0000
+Message-ID: <392868.rc2012151343@nixpkgs.nixlore.dev>
 In-Reply-To: <392868.rc2011968429@nixpkgs.nixlore.dev>
 References: <392868@nixpkgs.nixlore.dev> <392868.rc2011968429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#discussion_r2012144020
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#discussion_r2012151343
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      # See comment in postgresql's generic.nix doInstallCheck section
 > +      broken = stdenv.hostPlatform.isDarwin;
 
-Ah, not true. I meant to write `||` instead of `or`...
-
-So my proposal would be:
-
-```suggestion
-      broken = args.meta.broken || stdenv.hostPlatform.isDarwin;
-```
+Sure, that's fine by me as well :)

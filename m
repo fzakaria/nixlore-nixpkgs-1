@@ -1,19 +1,20 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mni_autoreg: unstable-2022-05-20 -> 0.99.70-unstable-2024-10-04, unbreak on GCC 14
-Date: Tue, 25 Mar 2025 16:24:32 +0000
-Message-ID: <392153.r2714407343@nixpkgs.nixlore.dev>
-In-Reply-To: <392153@nixpkgs.nixlore.dev>
-References: <392153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rio-stac: init at 0.10.1
+Date: Tue, 25 Mar 2025 16:27:34 +0000
+Message-ID: <392056.c2751842467@nixpkgs.nixlore.dev>
+In-Reply-To: <392056@nixpkgs.nixlore.dev>
+References: <392056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392153#pullrequestreview-2714407343
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392056#issuecomment-2751842467
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It is indeed a CLI, so you should add `meta.mainProgram` and `versionCheckHook` if possible.
 
-Diff LGTM.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Also, add a `pkgs/by-name/ri/rio-stac/package.nix` containing:
+```nix
+{ python3Packages }: with python3Packages; toPythonApplication rio-stac
+```

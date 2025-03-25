@@ -1,24 +1,29 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Modular services
-Date: Mon, 24 Mar 2025 23:09:46 +0000
-Message-ID: <372170.c2749596863@nixpkgs.nixlore.dev>
-In-Reply-To: <372170@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 10:44:50 +0000
+Message-ID: <372170.rc2011818701@nixpkgs.nixlore.dev>
+In-Reply-To: <372170.patch.af04a80c7627@nixpkgs.nixlore.dev>
+References: <372170@nixpkgs.nixlore.dev> <372170.patch.af04a80c7627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-2749596863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#discussion_r2011818701
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i had some motivation to play with this branch on the weekend so i tried to implement a backend for a different service manager than `systemd`
+> diff --git a/pkgs/by-name/gh/ghostunnel/service.nix b/pkgs/by-name/gh/ghostunnel/service.nix
+> @@ -0,0 +1,229 @@
+> [...]
+> +    };
+> +
+> +    # TODO assertions
+> +
+> +    process = {
+> +      executable = pkgs.writeScriptBin "run-ghostunnel" ''
+> +        #!${pkgs.runtimeShell}
+> +        exec ${lib.getExe cfg.package} ${
 
-i guess a little bit of work would need to be done to actually make this code service manager agnostics - my assumptions about this code and making it service manager agnostic are:
+not all service managers provide a direct way to set `PATH` per service like `systemd` does
 
-- the `ghostunnel/service.nix` file includes `systemd` units unconditionally - the entire `systemd` config should eventually be guarded off by an if statement so there isn't `systemd` config in my non `systemd` backend, right?
-- the `ghostunnel/service.nix` uses `systemd` specific stuff like `$CREDENTIALS_DIRECTORY` in the generic `process.executable` option - that should also be guarded off by an if statement, right?
-
----
-
-overall the process was very simple and took me under 30 minutes to integrate this into the service manager i was using... so i feel fairly positive about this PR now - i will reiterate though, i just wish that someone in the community would implement at least one of my checklist items to show interest... not everything needs to rest on the shoulders of @roberth, right? :sweat_smile:
+this could also cover environment variables too - which i mention because i have seen a few service managers which support a single environment file which leaves end users without a way to set environment variables if distro upstream uses this file

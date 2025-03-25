@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-dock-hyprland: 0.4.3 -> 0.4.4
-Date: Tue, 25 Mar 2025 02:01:27 +0000
-Message-ID: <392941.patch.8f6b977bb182@nixpkgs.nixlore.dev>
-In-Reply-To: <392941@nixpkgs.nixlore.dev>
-References: <392941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.dtrace: init at 411
+Date: Tue, 25 Mar 2025 02:03:21 +0000
+Message-ID: <392918.c2749853468@nixpkgs.nixlore.dev>
+In-Reply-To: <392918@nixpkgs.nixlore.dev>
+References: <392918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392941/commits/8f6b977bb182c62ca3e6b3f1b2194a2086e75f17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392918#issuecomment-2749853468
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Maybe once we replace xcbuild with Swift Build we can consider using the upstream Xcode projects, but patching and dealing with them will still really suck (since they don’t usually build outside of Apple).
 
-diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-index 2cc7265359e6..3cf0161f6354 100644
---- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-+++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "nwg-dock-hyprland";
--  version = "0.4.3";
-+  version = "0.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-dock-hyprland";
-     tag = "v${version}";
--    hash = "sha256-l2JB+CmdQg/bDXneJ+rjv4z6xjB+BERh0rLZFETCMtE=";
-+    hash = "sha256-mkwUDPBMpFxr+W5bRSQFevYVhZ949intKRU+KNo0/Gc=";
-   };
- 
--  vendorHash = "sha256-3ubDvtl/FvVyoRMRNBhwCoIJkJNFvlrWue+cNNGe5eI=";
-+  vendorHash = "sha256-6qgUvTByq4mkJoG38pI8eVe5o0pVI9O+/y/ZTDS5hw8=";
- 
-   ldflags = [
-     "-s"
+Yeah the dtrace was depending on a giant pile of internal only headers and private frameworks, most of them unnecessary. My effort to rewrite the build system was certainly lower than figuring out how the heck xcode works. It's... baroque.
+
+As to the meson stuff: I found it *extremely* confusing to see files from the directory used without appearing as nix language path literals. The way that it fetches all the meson files in the hierarchy and then drills down to just the package is cute but it was a violation of my standard assumptions with respect to nix code: no file is used unless it appears as a path literal. And it seems like it's just done to avoid one line of code in each derivation, which feels like a poor trade for assumption violations.
+
+> While the Lix team is set as the maintainers, I assume this will get bumped when the other source releases are bumped? For example, the 15.3 source releases were uploaded a few weeks ago. We’ll be updating those soon. If they included a dtrace update (which they don’t), should dtrace also be updated?
+
+Fine with me, I listed us there not to block things but to be notified of changes or breakages since we will be using it.

@@ -1,18 +1,17 @@
-From: "alper-han" <alper-han@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking bug for code-cursor 0.45.14 -> current
-Date: Tue, 25 Mar 2025 09:56:02 +0000
-Message-ID: <392555.c2750706823@nixpkgs.nixlore.dev>
-In-Reply-To: <392555@nixpkgs.nixlore.dev>
-References: <392555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: fix to detect CUDA libraries
+Date: Tue, 25 Mar 2025 09:56:55 +0000
+Message-ID: <392458.c2750709363@nixpkgs.nixlore.dev>
+In-Reply-To: <392458@nixpkgs.nixlore.dev>
+References: <392458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392555#issuecomment-2750706823
-X-GitHub-Login: alper-han
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392458#issuecomment-2750709363
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Will you do something for the beta versions?
-Maybe there might be people who want to try it.
+https://discourse.nixos.org/t/rtx-3070-sunshine-nvec-encoding-fails/62131/4

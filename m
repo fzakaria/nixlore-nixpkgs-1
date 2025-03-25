@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] liburcu: 0.15.0 -> 0.15.1
-Date: Mon, 24 Mar 2025 22:15:31 +0000
-Message-ID: <383198.c2749521751@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2025 17:19:43 +0000
+Message-ID: <383198.merged.1742923183@nixpkgs.nixlore.dev>
 In-Reply-To: <383198@nixpkgs.nixlore.dev>
 References: <383198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383198#issuecomment-2749521751
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383198
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5310
+Merged into staging as dd1a2552ec902cfe75347a8f5e370309879f5912.

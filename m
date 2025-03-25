@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mni_autoreg: unstable-2022-05-20 -> 0.99.70-unstable-2024-10-04, unbreak on GCC 14
-Date: Tue, 25 Mar 2025 23:10:50 +0000
-Message-ID: <392153.r2715398954@nixpkgs.nixlore.dev>
-In-Reply-To: <392153@nixpkgs.nixlore.dev>
-References: <392153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: add nextcloud-setup
+Date: Tue, 25 Mar 2025 23:23:18 +0000
+Message-ID: <392226.r2715410804@nixpkgs.nixlore.dev>
+In-Reply-To: <392226@nixpkgs.nixlore.dev>
+References: <392226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392153#pullrequestreview-2715398954
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392226#pullrequestreview-2715410804
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Reviewed-by: networkException <networkException@users.noreply.github.com>

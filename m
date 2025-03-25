@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.forgejo{,-lts}: migrate to runTest
-Date: Tue, 25 Mar 2025 11:55:27 +0000
-Message-ID: <392797.merged.1742903727@nixpkgs.nixlore.dev>
-In-Reply-To: <392797@nixpkgs.nixlore.dev>
-References: <392797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell.nix: include gh in the default shell
+Date: Tue, 25 Mar 2025 12:08:25 +0000
+Message-ID: <392828.r2713495086@nixpkgs.nixlore.dev>
+In-Reply-To: <392828@nixpkgs.nixlore.dev>
+References: <392828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392797
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392828#pullrequestreview-2713495086
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc9b690d424f73ef6e4cbe78f4c9708cd4c58102.
+Approved.
+
+LGTM!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

@@ -1,47 +1,236 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightburn: Migrate to by-name
-Date: Tue, 25 Mar 2025 00:43:48 +0000
-Message-ID: <392922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightburn: Migrate to by-name
+Date: Tue, 25 Mar 2025 00:43:49 +0000
+Message-ID: <392922.patch.c8f80813975c@nixpkgs.nixlore.dev>
+In-Reply-To: <392922@nixpkgs.nixlore.dev>
+References: <392922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392922/commits/c8f80813975cc1f02c4704e4858a81d02903e88a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove redundant entry
 ---
+ .../graphics/lightburn/default.nix            | 94 -------------------
+ pkgs/by-name/li/lightburn/package.nix         | 94 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 94 insertions(+), 96 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/lightburn/default.nix
+ create mode 100644 pkgs/by-name/li/lightburn/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/392922
-base-commit: 33319c30139450939f8bfae8c4a5dca7ae3a6221
+diff --git a/pkgs/applications/graphics/lightburn/default.nix b/pkgs/applications/graphics/lightburn/default.nix
+deleted file mode 100644
+index 95ce9327b1fb..000000000000
+--- a/pkgs/applications/graphics/lightburn/default.nix
++++ /dev/null
+@@ -1,94 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  p7zip,
+-  nss,
+-  nspr,
+-  libusb1,
+-  cups,
+-  autoPatchelfHook,
+-  libgpg-error,
+-  e2fsprogs,
+-  makeDesktopItem,
+-  copyDesktopItems,
+-  xorg,
+-  libGL,
+-  alsa-lib,
+-  freetype,
+-  fontconfig,
+-  makeWrapper,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "lightburn";
+-  version = "1.7.07";
+-
+-  src = fetchurl {
+-    url = "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v${version}/LightBurn-Linux64-v${version}.7z";
+-    hash = "sha256-MFv+y1GVoio4ok7negpX4ABaya7Z+s8zqM85YhOFxVo=";
+-  };
+-
+-  nativeBuildInputs = [
+-    p7zip
+-    autoPatchelfHook
+-    copyDesktopItems
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [
+-    nss
+-    nspr
+-    libusb1
+-    cups
+-    libgpg-error
+-    e2fsprogs
+-    xorg.libX11
+-    xorg.libxcb
+-    libGL
+-    alsa-lib
+-    freetype
+-    fontconfig
+-  ];
+-
+-  unpackPhase = ''
+-    7z x $src
+-  '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "lightburn";
+-      exec = "lightburn";
+-      icon = "lightburn";
+-      genericName = "LightBurn";
+-      desktopName = "LightBurn";
+-    })
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/opt
+-    cp -ar LightBurn $out/opt/lightburn
+-    install -Dm644 $out/opt/lightburn/LightBurn.png $out/share/pixmaps/lightburn.png
+-
+-    runHook postInstall
+-  '';
+-
+-  postFixup = ''
+-    mkdir $out/bin
+-    makeWrapper $out/opt/lightburn/AppRun $out/bin/lightburn \
+-      --unset QT_PLUGIN_PATH \
+-      --unset QML2_IMPORT_PATH
+-  '';
+-
+-  meta = {
+-    description = "Layout, editing, and control software for your laser cutter";
+-    homepage = "https://lightburnsoftware.com";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ q3k ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "lightburn";
+-  };
+-}
+diff --git a/pkgs/by-name/li/lightburn/package.nix b/pkgs/by-name/li/lightburn/package.nix
+new file mode 100644
+index 000000000000..95ce9327b1fb
+--- /dev/null
++++ b/pkgs/by-name/li/lightburn/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  p7zip,
++  nss,
++  nspr,
++  libusb1,
++  cups,
++  autoPatchelfHook,
++  libgpg-error,
++  e2fsprogs,
++  makeDesktopItem,
++  copyDesktopItems,
++  xorg,
++  libGL,
++  alsa-lib,
++  freetype,
++  fontconfig,
++  makeWrapper,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lightburn";
++  version = "1.7.07";
++
++  src = fetchurl {
++    url = "https://release.lightburnsoftware.com/LightBurn/Release/LightBurn-v${version}/LightBurn-Linux64-v${version}.7z";
++    hash = "sha256-MFv+y1GVoio4ok7negpX4ABaya7Z+s8zqM85YhOFxVo=";
++  };
++
++  nativeBuildInputs = [
++    p7zip
++    autoPatchelfHook
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  buildInputs = [
++    nss
++    nspr
++    libusb1
++    cups
++    libgpg-error
++    e2fsprogs
++    xorg.libX11
++    xorg.libxcb
++    libGL
++    alsa-lib
++    freetype
++    fontconfig
++  ];
++
++  unpackPhase = ''
++    7z x $src
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "lightburn";
++      exec = "lightburn";
++      icon = "lightburn";
++      genericName = "LightBurn";
++      desktopName = "LightBurn";
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/opt
++    cp -ar LightBurn $out/opt/lightburn
++    install -Dm644 $out/opt/lightburn/LightBurn.png $out/share/pixmaps/lightburn.png
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    mkdir $out/bin
++    makeWrapper $out/opt/lightburn/AppRun $out/bin/lightburn \
++      --unset QT_PLUGIN_PATH \
++      --unset QML2_IMPORT_PATH
++  '';
++
++  meta = {
++    description = "Layout, editing, and control software for your laser cutter";
++    homepage = "https://lightburnsoftware.com";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ q3k ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "lightburn";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bed93f186b43..415917344bc5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14027,8 +14027,6 @@ with pkgs;
+ 
+   ledger-web = callPackage ../applications/office/ledger-web { };
+ 
+-  lightburn = callPackage ../applications/graphics/lightburn { };
+-
+   lighthouse-steamvr = callPackage ../tools/misc/lighthouse-steamvr {
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };

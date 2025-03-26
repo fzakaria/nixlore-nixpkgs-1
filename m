@@ -1,77 +1,104 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.bx-py-utils: 98 -> 108
-Date: Wed, 26 Mar 2025 23:56:45 +0000
-Message-ID: <393550.patch.444bb18acba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.jaraco-abode: 6.2.1 -> 6.3.0
+Date: Wed, 26 Mar 2025 23:56:46 +0000
+Message-ID: <393550.patch.dbd4a16a18e3@nixpkgs.nixlore.dev>
 In-Reply-To: <393550@nixpkgs.nixlore.dev>
 References: <393550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393550/commits/444bb18acba08afa0f23ff9d889bb8ba98041e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393550/commits/dbd4a16a18e394f61da935b249d1503ef1be8710
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/boxine/bx_py_utils/compare/refs/tags/v98...v108
+Diff: https://github.com/jaraco/jaraco.abode/compare/refs/tags/v6.2.1...v6.3.0
 
-Changelog: https://github.com/boxine/bx_py_utils/releases/tag/v108
+Changelog: https://github.com/jaraco/jaraco.abode/blob/v6.3.0/NEWS.rst
 ---
- .../python-modules/bx-py-utils/default.nix         | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../python-modules/jaraco-abode/default.nix   | 26 +++++++++----------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bx-py-utils/default.nix b/pkgs/development/python-modules/bx-py-utils/default.nix
-index 45ac1d45af95..7c1a7c3a848f 100644
---- a/pkgs/development/python-modules/bx-py-utils/default.nix
-+++ b/pkgs/development/python-modules/bx-py-utils/default.nix
-@@ -7,7 +7,10 @@
-   setuptools-scm,
-   beautifulsoup4,
-   boto3,
-+  freezegun,
-   lxml,
-+  openpyxl,
-+  parameterized,
-   pdoc,
+diff --git a/pkgs/development/python-modules/jaraco-abode/default.nix b/pkgs/development/python-modules/jaraco-abode/default.nix
+index 3154651d486c..e5c4147dd0ac 100644
+--- a/pkgs/development/python-modules/jaraco-abode/default.nix
++++ b/pkgs/development/python-modules/jaraco-abode/default.nix
+@@ -9,15 +9,15 @@
+   jaraco-collections,
+   jaraco-itertools,
+   jaraco-context,
++  jaraco-functools,
+   jaraco-net,
+   keyring,
+   lomond,
+   more-itertools,
+   platformdirs,
++  pytest-responses,
    pytestCheckHook,
-   requests-mock,
-@@ -16,7 +19,7 @@
+-  pythonOlder,
+   requests,
+-  requests-mock,
+   requests-toolbelt,
+   setuptools,
+   setuptools-scm,
+@@ -25,24 +25,22 @@
  
  buildPythonPackage rec {
-   pname = "bx-py-utils";
--  version = "98";
-+  version = "108";
+   pname = "jaraco-abode";
+-  version = "6.2.1";
++  version = "6.3.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.10";
- 
-@@ -26,7 +29,7 @@ buildPythonPackage rec {
-     owner = "boxine";
-     repo = "bx_py_utils";
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "jaraco";
+     repo = "jaraco.abode";
      tag = "v${version}";
--    hash = "sha256-VJ4510HLTqdRfeUEe2srT8+W9AaRpi+Mm6srZOOp0fc=";
-+    hash = "sha256-VMGP5yl+7kiZ3Ww4ESJPHABDCMZG1VsVDgVoLnGU5r4=";
+-    hash = "sha256-t5AI2wpSM6xMzULEZYkUgGvcODM8PVxdd2Vy/PV0Ga4=";
++    hash = "sha256-AqnyQdLkg2vobVJ84X15AB0Yyj3gZf4rP3pEdk3MqZ4=";
    };
  
-   postPatch = ''
-@@ -59,7 +62,10 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     requests
+     lomond
+     colorlog
+@@ -57,11 +55,12 @@ buildPythonPackage rec {
+     bx-py-utils
+     platformdirs
+     jaraco-itertools
++    jaraco-functools
+   ];
+ 
    nativeCheckInputs = [
-     beautifulsoup4
-     boto3
-+    freezegun
-     lxml
-+    openpyxl
-+    parameterized
-     pdoc
++    pytest-responses
      pytestCheckHook
-     requests-mock
-@@ -82,9 +88,9 @@ buildPythonPackage rec {
+-    requests-mock
+   ];
  
-   meta = {
-     description = "Various Python utility functions";
--    mainProgram = "publish";
-+    mainProgram = "bx_py_utils";
-     homepage = "https://github.com/boxine/bx_py_utils";
--    changelog = "https://github.com/boxine/bx_py_utils/releases/tag/v${version}";
-+    changelog = "https://github.com/boxine/bx_py_utils/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
+   pythonImportsCheck = [ "jaraco.abode" ];
+@@ -79,13 +78,12 @@ buildPythonPackage rec {
+     "test_camera_capture_no_control_URLs"
+   ];
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/jaraco/jaraco.abode/blob/${version}/CHANGES.rst";
++  meta = {
++    changelog = "https://github.com/jaraco/jaraco.abode/blob/${src.tag}/NEWS.rst";
+     homepage = "https://github.com/jaraco/jaraco.abode";
+     description = "Library interfacing to the Abode home security system";
+-    mainProgram = "abode";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       jamiemagee
+       dotlambda
+     ];

@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_26: fix cross
-Date: Wed, 26 Mar 2025 12:47:23 +0000
-Message-ID: <392832.c2754287264@nixpkgs.nixlore.dev>
-In-Reply-To: <392832@nixpkgs.nixlore.dev>
-References: <392832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-cloud: 0.144.0 -> 0.145.0
+Date: Wed, 26 Mar 2025 13:14:48 +0000
+Message-ID: <392902.r2717131076@nixpkgs.nixlore.dev>
+In-Reply-To: <392902@nixpkgs.nixlore.dev>
+References: <392902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392832#issuecomment-2754287264
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392902#pullrequestreview-2717131076
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-392832-to-release-24.11 origin/release-24.11
-cd .worktree/backport-392832-to-release-24.11
-git switch --create backport-392832-to-release-24.11
-git cherry-pick -x c0df86f0ab7460fd64f5789f1b92d189eb16305d e9494dd2232526279f6229d3f1ce3b6da1609cb3 ac543ea035a0d6b3b8dc5187d82a04fc06c78d20
-```
+Reviewed-by: tie <tie@users.noreply.github.com>

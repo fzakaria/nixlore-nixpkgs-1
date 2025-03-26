@@ -1,17 +1,41 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkosi: 24.3-unstable-2024-08-28 -> 25.3
-Date: Tue, 25 Mar 2025 23:23:41 +0000
-Message-ID: <376421.r2715411131@nixpkgs.nixlore.dev>
-In-Reply-To: <376421@nixpkgs.nixlore.dev>
-References: <376421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.db-dtypes: 1.3.1 -> 1.4.2
+Date: Wed, 26 Mar 2025 19:32:39 +0000
+Message-ID: <376476.c2755549170@nixpkgs.nixlore.dev>
+In-Reply-To: <376476@nixpkgs.nixlore.dev>
+References: <376476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376421#pullrequestreview-2715411131
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376476#issuecomment-2755549170
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 376476`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- harlequin
+- harlequin.dist
+- python312Packages.db-dtypes
+- python312Packages.db-dtypes.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery.dist
+- python312Packages.harlequin-bigquery
+- python312Packages.harlequin-bigquery.dist
+- python313Packages.db-dtypes
+- python313Packages.db-dtypes.dist
+- python313Packages.google-cloud-bigquery
+- python313Packages.google-cloud-bigquery.dist
+- python313Packages.harlequin-bigquery
+- python313Packages.harlequin-bigquery.dist

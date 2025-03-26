@@ -1,36 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kea: 2.6.1 -> 2.6.2
-Date: Wed, 26 Mar 2025 17:57:24 +0000
-Message-ID: <393443.patch.85f1601303b3@nixpkgs.nixlore.dev>
-In-Reply-To: <393443@nixpkgs.nixlore.dev>
-References: <393443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] `lixPackageSets.lix_2_92`: init
+Date: Wed, 26 Mar 2025 18:00:03 +0000
+Message-ID: <393444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393443/commits/85f1601303b3cf56232993932d4e9dde5454d0b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393444
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/kea/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This adapts #375030 now that #391402 is merged, as are the `editline` (#391425, #391426) and `capnproto` (#391424) packaging updates.
 
-diff --git a/pkgs/by-name/ke/kea/package.nix b/pkgs/by-name/ke/kea/package.nix
-index aa8a8a762ecd..fdf3db9bbe05 100644
---- a/pkgs/by-name/ke/kea/package.nix
-+++ b/pkgs/by-name/ke/kea/package.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kea";
--  version = "2.6.1"; # only even minor versions are stable
-+  version = "2.6.2"; # only even minor versions are stable
- 
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/${pname}/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-0s4UqRwuJIrSh24pFS1ke8xeQzvGja+tDuluwWb8+tE=";
-+    hash = "sha256-ilC2MQNzS1nDuGGczWdm0t/uPwLjpfnzq8HNVfcPpCQ=";
-   };
- 
-   patches = [
+See: https://lix.systems/blog/2025-01-18-lix-2.92-release/
+
+Note that `lixPackageSets.stable` has not been updated to 2.92 due to a `curl` bug upstream: https://git.lix.systems/lix-project/lix/issues/662
+
+This new release introduces a bunch of changes at the packaging level, reliant on new features of Meson and new features of some of our dependencies.
+
+The approach taken here is that it's OK to add more dependencies than required for older versions but not OK to break them.
+
+Moreover, Lix is now load-bearing dependent on the Clang stdenv, it cannot be compiled with GCC anymore.
+
+An escape hatch is included (`enableStrictLLVMChecks`) but if this escape hatch is used, the user is on its own and should probably work with GCC upstream to fix miscompilations.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393444
+base-commit: 81d33d175598fd618eecbf4545fa5933db638750

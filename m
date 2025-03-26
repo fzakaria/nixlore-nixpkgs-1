@@ -1,51 +1,29 @@
 From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {zenmonitor,linuxPackages.zenpower}: Switch to new upstreams and update
-Date: Wed, 26 Mar 2025 20:16:12 +0000
-Message-ID: <393199.c2755651609@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 20:17:17 +0000
+Message-ID: <393199.r2718524874@nixpkgs.nixlore.dev>
 In-Reply-To: <393199@nixpkgs.nixlore.dev>
 References: <393199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393199#issuecomment-2755651609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393199#pullrequestreview-2718524874
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ignore the `linuxPackages_5_4_hardened.zenpower` failure, that didn't find the kernel in cache and was building it, so I killed it.
 
-Command: `nixpkgs-review pr 393199`
+```
+╰─λ file results/linuxPackages.zenpower-x86_64-linux/lib/modules/6.12.20/kernel/drivers/hwmon/zenpower/zenpower.ko
+results/linuxPackages.zenpower-x86_64-linux/lib/modules/6.12.20/kernel/drivers/hwmon/zenpower/zenpower.ko: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), BuildID[sha1]=420ea26874eb54f78f612998b0e983855f04818b, not stripped
+```
 
----
-### `x86_64-linux`
+```
+╰─λ file results/linuxPackages_latest.zenpower-x86_64-linux/lib/modules/6.14.0/kernel/drivers/hwmon/zenpower/zenpower.ko
+results/linuxPackages_latest.zenpower-x86_64-linux/lib/modules/6.14.0/kernel/drivers/hwmon/zenpower/zenpower.ko: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), BuildID[sha1]=d1b5e204ecb5e3871951d8c8e2a06092ba62adf6, not strippe
+```
 
-  :x: 1 package failed to build:
-
-- linuxPackages_5_4_hardened.zenpower (linuxKernel.packages.linux_5_4_hardened.zenpower)
-
-  :white_check_mark: 22 packages built:
-
-- linuxKernel.packages.linux_5_10.zenpower
-- linuxPackages_5_10_hardened.zenpower (linuxKernel.packages.linux_5_10_hardened.zenpower)
-- linuxKernel.packages.linux_5_15.zenpower
-- linuxPackages_5_15_hardened.zenpower (linuxKernel.packages.linux_5_15_hardened.zenpower)
-- linuxKernel.packages.linux_5_4.zenpower
-- linuxKernel.packages.linux_6_1.zenpower
-- linuxPackages.zenpower (linuxKernel.packages.linux_6_12.zenpower)
-- linuxPackages_hardened.zenpower (linuxPackages_6_12_hardened.zenpower)
-- linuxKernel.packages.linux_6_13.zenpower
-- linuxPackages_6_13_hardened.zenpower (linuxKernel.packages.linux_6_13_hardened.zenpower)
-- linuxPackages_latest.zenpower (linuxKernel.packages.linux_6_14.zenpower)
-- linuxPackages_6_1_hardened.zenpower (linuxKernel.packages.linux_6_1_hardened.zenpower)
-- linuxKernel.packages.linux_6_6.zenpower
-- linuxPackages_6_6_hardened.zenpower (linuxKernel.packages.linux_6_6_hardened.zenpower)
-- linuxPackages_ham.zenpower (linuxKernel.packages.linux_ham.zenpower)
-- linuxPackages_latest-libre.zenpower (linuxKernel.packages.linux_latest_libre.zenpower)
-- linuxPackages-libre.zenpower (linuxKernel.packages.linux_libre.zenpower)
-- linuxPackages_lqx.zenpower (linuxKernel.packages.linux_lqx.zenpower)
-- linuxPackages_xanmod.zenpower (linuxKernel.packages.linux_xanmod.zenpower)
-- linuxPackages_xanmod_latest.zenpower (linuxKernel.packages.linux_xanmod_latest.zenpower, linuxPackages_xanmod_stable.zenpower)
-- linuxPackages_zen.zenpower (linuxKernel.packages.linux_zen.zenpower)
-- zenmonitor
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qr-backup: init at 1.1.4
-Date: Wed, 26 Mar 2025 00:56:38 +0000
-Message-ID: <392426.rc2013165264@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 01:02:07 +0000
+Message-ID: <392426.rc2013178220@nixpkgs.nixlore.dev>
 In-Reply-To: <392426.rc2013127688@nixpkgs.nixlore.dev>
 References: <392426@nixpkgs.nixlore.dev> <392426.rc2013127688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#discussion_r2013165264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#discussion_r2013178220
 X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,24 @@ Content-Transfer-Encoding: 8bit
 > + }
 > ++BLESSED_OUTPUT = dict.fromkeys(BLESSED_OUTPUT, None)
 
-Thank you :3
-I have a talent for butchering other peoples code in horrible ways to get something to work :)
+Also, `--fast` is surprisingly fast.
 
-***
-
-(Admittedly, there were about 5 `sed` regex attempts trying to find a way to somewhat-durably substitute those hashes before it actually clicked that I was trying to manipulate a Python dictionary.)
-
-The janky part of the patch solution was that it affected `test_assert_full_zeros_same()` as well. A loop with a special case could’ve fixed that, but I figured the 1-line patch was the simple and reliable solution.
+I’ve replaced my janky patch with this for now:
+```nix
+  patches = [
+    # Backported from the upstream master branch so we can `doCheck` on
+    # the latest release version without needing to vendor a patch to
+    # disable the fragile regression tests
+    (fetchpatch {
+      name = "0001-Rename-from-regression-to-reproducibility-tests.patch";
+      url = "https://github.com/za3k/qr-backup/commit/ec8ab373110de62d2e1f6f47c9a34e9e1a73c571.patch";
+      hash = "sha256-93wxmCeH3qxZkDLZa9giMGUmVHdXSitXzet6WnAbQRw=";
+    })
+    (fetchpatch {
+      name = "0002-Add-fast-option-to-tests.patch";
+      url = "https://github.com/za3k/qr-backup/commit/e7d028eb4fddaa7f8628c88e1604d5e64f546389.patch";
+      hash = "sha256-5Ib+bs+ciqH1z0kvHBD7PrefTTwD6nWk+6pEPqxc9uU=";
+    })
+  ];
+```
+(Commented as ‘regression’ still since ‘reproducibility’ may have special meaning to Nix users)

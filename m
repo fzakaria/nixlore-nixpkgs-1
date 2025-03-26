@@ -1,109 +1,71 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] python313Packages.kicad-python: init at 0.4.0
-Date: Wed, 26 Mar 2025 01:31:35 +0000
-Message-ID: <393261.patch.833f9f9c2e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] python313Packages.atopile: 0.10.15 -> 0.10.23
+Date: Wed, 26 Mar 2025 01:31:36 +0000
+Message-ID: <393261.patch.7b399afac28e@nixpkgs.nixlore.dev>
 In-Reply-To: <393261@nixpkgs.nixlore.dev>
 References: <393261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/833f9f9c2e4d14dfcf5bb9706c790f23e5b4de6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/7b399afac28eb3d8d2609223d9fa36f9112d14e3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/kicad-python/default.nix   | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/kicad-python/default.nix
+https://github.com/atopile/atopile/compare/v0.10.15...v0.10.23
 
-diff --git a/pkgs/development/python-modules/kicad-python/default.nix b/pkgs/development/python-modules/kicad-python/default.nix
-new file mode 100644
-index 000000000000..3344a073b448
---- /dev/null
-+++ b/pkgs/development/python-modules/kicad-python/default.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitLab,
-+  poetry-core,
-+  protoletariat,
-+  mypy-protobuf,
-+  pkgs,
-+  protobuf,
-+  pynng,
-+  pytestCheckHook,
-+  gitMinimal,
-+  pythonOlder,
-+  typing-extensions,
-+}:
-+buildPythonPackage rec {
-+  pname = "kicad-python";
-+  version = "0.4.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitLab {
-+    owner = "kicad/code";
-+    repo = "kicad-python";
-+    tag = version;
-+    hash = "sha256-M2vJ/lSwc1XjrG661ayNIOZKJitmy/UPM2SesQI1xYE=";
-+    fetchSubmodules = true;
-+  };
-+
-+  build-system = [
-+    poetry-core
-+    protoletariat
-+  ];
-+
-+  dependencies = [
-+    protobuf
-+    pynng
-+    mypy-protobuf
-+  ]
-+  ++ (lib.optional (pythonOlder "3.13") typing-extensions);
-+
-+  nativeBuildInputs = [
-+    pkgs.protobuf
-+    mypy-protobuf
-+    gitMinimal
-+  ];
-+
-+  pythonRelaxDeps = [ "protobuf" ];
-+
-+  # fixes: FileExistsError: File already exists .../kipy/__init__.py
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'script =' "#"
-+  '';
-+
-+  preBuild = ''
-+    python build.py
-+  '';
-+
-+  pythonImportsCheck = [ "kipy" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  meta = {
-+    description = "KiCad API Python Bindings";
-+    homepage = "https://kicad.org/";
-+    downloadPage = "https://gitlab.com/kicad/code/kicad-python";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e9d4818d3599..f575af2ab995 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7737,6 +7737,8 @@ self: super: with self; {
+python313Packages.atopile: remove posthog patch
+---
+ pkgs/development/python-modules/atopile/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+index 80df90597e75..080d1bb8aa90 100644
+--- a/pkgs/development/python-modules/atopile/default.nix
++++ b/pkgs/development/python-modules/atopile/default.nix
+@@ -21,6 +21,7 @@
+   fastapi-github-oidc,
+   freetype-py,
+   gitpython,
++  kicad-python,
+   kicadcliwrapper,
+   matplotlib,
+   mcp,
+@@ -56,7 +57,7 @@
  
-   kicad = toPythonModule (pkgs.kicad.override { python3 = python; }).src;
+ buildPythonPackage rec {
+   pname = "atopile";
+-  version = "0.10.15";
++  version = "0.10.23";
+   pyproject = true;
  
-+  kicad-python = callPackage ../development/python-modules/kicad-python { };
-+
-   kicadcliwrapper = callPackage ../development/python-modules/kicadcliwrapper { };
+   disabled = pythonOlder "3.13";
+@@ -65,7 +66,7 @@ buildPythonPackage rec {
+     owner = "atopile";
+     repo = "atopile";
+     tag = "v${version}";
+-    hash = "sha256-18+hPvVSKgYnjpreJLs4ZeeA1T8gCDtoXWznOFjMEwA=";
++    hash = "sha256-dwlST3Cf4SLSYvuaPBbpkwHG0c57NZ+9tIWXcXsI1wQ=";
+   };
  
-   kinparse = callPackage ../development/python-modules/kinparse { };
+   build-system = [
+@@ -93,6 +94,7 @@ buildPythonPackage rec {
+     fastapi-github-oidc
+     freetype-py
+     gitpython
++    kicad-python
+     kicadcliwrapper
+     matplotlib
+     mcp
+@@ -124,11 +126,6 @@ buildPythonPackage rec {
+     "zstd"
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace src/atopile/telemetry.py \
+-      --replace-fail "api_key=" "project_api_key="
+-  '';
+-
+   pythonImportsCheck = [ "atopile" ];
+ 
+   preCheck = ''

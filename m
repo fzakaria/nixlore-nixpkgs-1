@@ -1,27 +1,19 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "jleeuwes" <jleeuwes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Tue, 25 Mar 2025 21:56:28 +0000
-Message-ID: <380731.rc2012994525@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.rc1997640784@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.rc1997640784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ebusd: change default configpath
+Date: Wed, 26 Mar 2025 16:39:42 +0000
+Message-ID: <380997.c2755056658@nixpkgs.nixlore.dev>
+In-Reply-To: <380997@nixpkgs.nixlore.dev>
+References: <380997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2012994525
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380997#issuecomment-2755056658
+X-GitHub-Login: jleeuwes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +in
-> +{
-> +  meta.maintainers = with lib.maintainers; [
-> +    BonusPlay
-> +    arunoruto
-> +  ];
-> +
-> +  options.services.beszel.agent = {
+The version update has been handled already by https://github.com/NixOS/nixpkgs/pull/391842
 
-I haven't tested the commit, but iirc `cfg.environment` has to be a string, so I added `toInt` :)
+One thing remains in this PR: addressing the notice at <https://github.com/john30/ebusd-configuration?tab=readme-ov-file#important-notice>:
+
+> The old web service at [cfg.ebusd.eu](https://cfg.ebusd.eu/) (https and http) is at its end of life and will be shutdown soon (likely end of 2024).

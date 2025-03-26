@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mlflow: 2.20.2 -> 2.20.3
-Date: Wed, 26 Mar 2025 19:37:39 +0000
-Message-ID: <386560.merged.1743017859@nixpkgs.nixlore.dev>
-In-Reply-To: <386560@nixpkgs.nixlore.dev>
-References: <386560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.11 -> 0.3.14-3
+Date: Wed, 26 Mar 2025 19:52:40 +0000
+Message-ID: <386864.c2755602072@nixpkgs.nixlore.dev>
+In-Reply-To: <386864@nixpkgs.nixlore.dev>
+References: <386864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386560
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386864#issuecomment-2755602072
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69493921eaab90c0ea4581aa864775742b61d0d8.
+You did `nix-shell` (no arguments) in the nixpkgs root, right? (or used the `nixfmt-rfc-style` package?)

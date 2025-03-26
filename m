@@ -1,93 +1,99 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] python313Packages.atopile: 0.9.6 -> 0.10.15
-Date: Wed, 26 Mar 2025 01:31:33 +0000
-Message-ID: <393261.patch.00b548017949@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] python313Packages.protoletariat: init at 3.3.10
+Date: Wed, 26 Mar 2025 01:31:34 +0000
+Message-ID: <393261.patch.2032eb494280@nixpkgs.nixlore.dev>
 In-Reply-To: <393261@nixpkgs.nixlore.dev>
 References: <393261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/00b5480179494a138f3e3f2521954a4c76cd69eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/2032eb4942807048cb41377af3f72a188bff51e6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/atopile/atopile/compare/v0.9.6...v0.10.15
+protoletariat
 ---
- .../python-modules/atopile/default.nix            | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../python-modules/protoletariat/default.nix  | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/protoletariat/default.nix
 
-diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-index d1d1c4e12429..80df90597e75 100644
---- a/pkgs/development/python-modules/atopile/default.nix
-+++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -12,7 +12,6 @@
-   nanobind,
-   # deps
-   antlr4-python3-runtime,
--  attrs,
-   atopile-easyeda2kicad,
-   black,
-   case-converter,
-@@ -24,9 +23,11 @@
-   gitpython,
-   kicadcliwrapper,
-   matplotlib,
-+  mcp,
-   more-itertools,
-   natsort,
-   numpy,
-+  ordered-set,
-   pathvalidate,
-   pint,
-   posthog,
-@@ -55,7 +56,7 @@
- 
- buildPythonPackage rec {
-   pname = "atopile";
--  version = "0.9.6";
-+  version = "0.10.15";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -64,7 +65,7 @@ buildPythonPackage rec {
-     owner = "atopile";
-     repo = "atopile";
-     tag = "v${version}";
--    hash = "sha256-U+Hw+Dl+47RVl9U6dVZIBo0F7Y7b64P/iyNCDhQoJXU=";
-+    hash = "sha256-18+hPvVSKgYnjpreJLs4ZeeA1T8gCDtoXWznOFjMEwA=";
+diff --git a/pkgs/development/python-modules/protoletariat/default.nix b/pkgs/development/python-modules/protoletariat/default.nix
+new file mode 100644
+index 000000000000..721f90d3c927
+--- /dev/null
++++ b/pkgs/development/python-modules/protoletariat/default.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  astunparse,
++  grpcio-tools,
++  click,
++  pkgs,
++  protobuf,
++  mypy-protobuf,
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++buildPythonPackage rec {
++  pname = "protoletariat";
++  version = "3.3.10";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cpcloud";
++    repo = "protoletariat";
++    tag = version;
++    hash = "sha256-oaZmgen/7WkX+nNuphrcyniL7Z/OaeqlcnbCnqR5h0w=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    astunparse
++    click
++    grpcio-tools
++    protobuf
++  ];
++
++  pythonRelaxDeps = [
++    "protobuf"
++  ];
++
++  postPatch = ''
++    substituteInPlace protoletariat/__main__.py \
++      --replace-fail 'default="protoc",' 'default="${lib.getExe' pkgs.protobuf "protoc"}",'
++  '';
++
++  pythonImportsCheck = [ "protoletariat" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++    mypy-protobuf
++  ];
++
++  meta = {
++    description = "Python protocol buffers for the rest of us";
++    changelog = "https://github.com/cpcloud/protoletariat/blob/${version}/CHANGELOG.md";
++    license = with lib.licenses; [ asl20 ];
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 355a7214a19d..e9d4818d3599 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12048,6 +12048,8 @@ self: super: with self; {
+     inherit (pkgs.__splicedPackages) protobuf;
    };
  
-   build-system = [
-@@ -83,7 +84,6 @@ buildPythonPackage rec {
++  protoletariat = callPackage ../development/python-modules/protoletariat { };
++
+   proton-client = callPackage ../development/python-modules/proton-client { };
  
-   dependencies = [
-     antlr4-python3-runtime
--    attrs
-     atopile-easyeda2kicad
-     black # used as a dependency
-     case-converter
-@@ -95,9 +95,11 @@ buildPythonPackage rec {
-     gitpython
-     kicadcliwrapper
-     matplotlib
-+    mcp
-     more-itertools
-     natsort
-     numpy
-+    ordered-set
-     pathvalidate
-     pint
-     posthog
-@@ -117,7 +119,10 @@ buildPythonPackage rec {
-     zstd
-   ];
- 
--  pythonRelaxDeps = [ "zstd" ];
-+  pythonRelaxDeps = [
-+    "posthog"
-+    "zstd"
-+  ];
- 
-   postPatch = ''
-     substituteInPlace src/atopile/telemetry.py \
+   proton-core = callPackage ../development/python-modules/proton-core { };

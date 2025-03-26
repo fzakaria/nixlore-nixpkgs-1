@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rio-stac: init at 0.10.1
-Date: Wed, 26 Mar 2025 20:28:11 +0000
-Message-ID: <392056.merged.1743020891@nixpkgs.nixlore.dev>
-In-Reply-To: <392056@nixpkgs.nixlore.dev>
-References: <392056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xf86videovmware: fix 3d support with mesa
+Date: Wed, 26 Mar 2025 21:15:33 +0000
+Message-ID: <392492.c2755764284@nixpkgs.nixlore.dev>
+In-Reply-To: <392492@nixpkgs.nixlore.dev>
+References: <392492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392056
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492#issuecomment-2755764284
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bad4ad05dd43307ecb0596ade4518dc6d51614b.
+@K900 Did you make some progress? 
+
+I actually found another missing feature of the modesetting driver😄: it does not support to use multiple monitors (e.g. the cycle monitor feature or xinerama as the xf86videovmware driver calls it).
+
+So that brings me back to the original question: What is the downside of continuing supporting the DDX for now?
+As far as I can tell, it means one more enabled boolean flag for mesa and one more mesa build through the buildInput for the xf86videovmware package.
+
+Can you live with that? Or what do you need so that you could live with supporting this DDX? Do you want to bring more people in to discuss this?

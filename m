@@ -1,41 +1,53 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Wed, 26 Mar 2025 23:14:13 +0000
-Message-ID: <393448.rc2015116392@nixpkgs.nixlore.dev>
-In-Reply-To: <393448.rc2014779152@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev> <393448.rc2014779152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-gamble: 2.9.0 -> 2.10.0
+Date: Wed, 26 Mar 2025 23:16:06 +0000
+Message-ID: <393539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2015116392
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393539
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +buildGoModule {
-> +  pname = "opkssh";
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "openpubkey";
-> +    repo = "opkssh";
-> +    rev = version;
+Homepage [git-gamble.is-cool.dev](https://git-gamble.is-cool.dev/)
 
-> I'm not sure what you're talking about, tags can be force pushed, but they usually are not.
+Upgrade from 2.9.0 to 2.10.0 [CHANGELOG.md](https://gitlab.com/pinage404/git-gamble/-/blob/version/2.10.0/CHANGELOG.md)
 
-Okay, usually things won't break, then. But, I'd rather have stronger guarantees.
+Skip flaky test https://github.com/NixOS/nixpkgs/pull/391370#issuecomment-2741879707
 
-> Pinning revs would require a bigger discussion
+Closes https://github.com/NixOS/nixpkgs/pull/391370
 
-Well, we can have a bigger discussion, I guess, but you can find many uses of SHA-1 revisions within `nixpkgs`, already. `buildGoModule` supports them and insofar as they're more immutable then I'd like to use them.
+## Things done
 
->  and in my opinion they don't have a real benefit over tags while requiring more work.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-They don't require more work (`git rev-parse HEAD` vs. `git rev-parse $TAG` and then same copy-paste). The benefit is that revisions unambiguously point to a specific change set - tags don't. Also, I'm the proposed maintainer of this package - so, I should be the one worried about extra work, here, and I'm not, really. If someone else takes over maintenance and wants to switch to tag-pinned revisions then :shrug: .
+---
 
-> This is not possible since the code is pinned by a hash, different code would have a different hash.
+Add a :+1: [reaction] to [pull requests you find important].
 
-It is possible and happens all the time (despite different source code producing a different hash). Maybe you've run into this and never knew. https://github.com/NixOS/nixpkgs/issues/170350 and https://github.com/NixOS/nixpkgs/pull/170349 and the like.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393539
+base-commit: 6a6c6f214044a87525c03ba50760de25f3d0cdf6

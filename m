@@ -1,33 +1,25 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "za3k" <za3k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sklearn-compat: init at 0.1.3, python3packages.imbalanced-learn: fix build
-Date: Wed, 26 Mar 2025 00:30:33 +0000
-Message-ID: <392405.c2752832281@nixpkgs.nixlore.dev>
-In-Reply-To: <392405@nixpkgs.nixlore.dev>
-References: <392405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qr-backup: init at 1.1.4
+Date: Wed, 26 Mar 2025 00:32:18 +0000
+Message-ID: <392426.c2752834257@nixpkgs.nixlore.dev>
+In-Reply-To: <392426@nixpkgs.nixlore.dev>
+References: <392426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392405#issuecomment-2752832281
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#issuecomment-2752834257
+X-GitHub-Login: za3k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+>    #ghostscript # FIXME - listed upstream but don't know what needs it yet
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+ghostscript is needed by 'convert' and 'zbarimg' to read PDFs.
+In turn, that's needed by qr-backup for restore, or for backups with --no-skip-checks (the default)
 
-Command: `nixpkgs-review pr 392405`
+The failing line is not printing the exact command it's running (will fix) but the commands the test actually runs are:
 
----
-### `x86_64-linux`
+> python3 qr-backup --skip-checks - --backup-date 2022-09-22 --encrypt PASSWORD
+> python3 qr-backup --restore - --encrypt PASSWORD
 
-  :white_check_mark: 8 packages built:
-
-- python312Packages.imbalanced-learn
-- python312Packages.imbalanced-learn.dist
-- python312Packages.sklearn-compat
-- python312Packages.sklearn-compat.dist
-- python313Packages.imbalanced-learn
-- python313Packages.imbalanced-learn.dist
-- python313Packages.sklearn-compat
-- python313Packages.sklearn-compat.dist
+You'll want to replace the bare `-` in each with an actual file for testing.

@@ -1,60 +1,39 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/22] python313Packages.atopile: 0.9.0 -> 0.9.6
-Date: Wed, 26 Mar 2025 01:31:31 +0000
-Message-ID: <393261.patch.ed2a0f86a053@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/22] python313Packages.kicadcliwrapper: 1.1.0 -> 1.1.1
+Date: Wed, 26 Mar 2025 01:31:32 +0000
+Message-ID: <393261.patch.2bc70e568465@nixpkgs.nixlore.dev>
 In-Reply-To: <393261@nixpkgs.nixlore.dev>
 References: <393261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/ed2a0f86a05366880d7603243e497b2362a6db70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/2bc70e5684652055c0812106cc492940aee39908
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/atopile/atopile/releases/tag/v0.9.1
-https://github.com/atopile/atopile/releases/tag/v0.9.2
-https://github.com/atopile/atopile/releases/tag/v0.9.3
-https://github.com/atopile/atopile/releases/tag/v0.9.4
-https://github.com/atopile/atopile/releases/tag/v0.9.5
-https://github.com/atopile/atopile/releases/tag/v0.9.6
 ---
- pkgs/development/python-modules/atopile/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/kicadcliwrapper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-index 59e149098751..d1d1c4e12429 100644
---- a/pkgs/development/python-modules/atopile/default.nix
-+++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -55,7 +55,7 @@
+diff --git a/pkgs/development/python-modules/kicadcliwrapper/default.nix b/pkgs/development/python-modules/kicadcliwrapper/default.nix
+index b58282ed5ec1..c7f6d5b341e8 100644
+--- a/pkgs/development/python-modules/kicadcliwrapper/default.nix
++++ b/pkgs/development/python-modules/kicadcliwrapper/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "atopile";
--  version = "0.9.0";
-+  version = "0.9.6";
+   pname = "kicadcliwrapper";
+-  version = "1.1.0";
++  version = "1.1.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -64,7 +64,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "atopile";
-     repo = "atopile";
+     repo = "kicadcliwrapper";
      tag = "v${version}";
--    hash = "sha256-kmoOP9Dp3wBiabq022uKnN/UtpBfH6oSUOd0HC2f0I0=";
-+    hash = "sha256-U+Hw+Dl+47RVl9U6dVZIBo0F7Y7b64P/iyNCDhQoJXU=";
+-    hash = "sha256-D9uvNwNLi9zz/TW+uAOXve/JFjeol1IbZSeunFWCEZA=";
++    hash = "sha256-s1j0k6SvZiIHu8PKGTR+GaYUZIlFq5TKYuxoCsvsvUY=";
    };
  
    build-system = [
-@@ -117,12 +117,7 @@ buildPythonPackage rec {
-     zstd
-   ];
- 
--  pythonRelaxDeps = [
--    "black"
--    "rich"
--    "psutil"
--    "zstd"
--  ];
-+  pythonRelaxDeps = [ "zstd" ];
- 
-   postPatch = ''
-     substituteInPlace src/atopile/telemetry.py \

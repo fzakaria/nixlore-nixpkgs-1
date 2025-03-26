@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartmontools: fix static build
-Date: Wed, 26 Mar 2025 12:49:18 +0000
-Message-ID: <388944.merged.1742993358@nixpkgs.nixlore.dev>
-In-Reply-To: <388944@nixpkgs.nixlore.dev>
-References: <388944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legcord: add `autoPatchElfHook` for venmic module
+Date: Wed, 26 Mar 2025 17:45:48 +0000
+Message-ID: <388827.c2755297220@nixpkgs.nixlore.dev>
+In-Reply-To: <388827@nixpkgs.nixlore.dev>
+References: <388827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388944
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388827#issuecomment-2755297220
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 958b2c578279c75c105db53c403c0ff1ccb9de67.
+> I'm personally cool with merging it as-is. I haven't had time since I've been studying for and doing midterms this week, but I'll have time after Friday to restart the `venmic` packaging experimenting I've been doing.
+> 
+> Though there's the separate update PR that probably needs to be updated after this would be merged, or vice versa, we should keep that in mind.
+
+Any update on this by the way? :P

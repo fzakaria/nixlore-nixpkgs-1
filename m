@@ -1,41 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mic92: update my matrix handle and drop gpg
-Date: Wed, 26 Mar 2025 21:00:01 +0000
-Message-ID: <393506.patch.f40337752ace@nixpkgs.nixlore.dev>
-In-Reply-To: <393506@nixpkgs.nixlore.dev>
-References: <393506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] pnpm_10: 10.6.5 -> 10.7.0
+Date: Wed, 26 Mar 2025 21:01:05 +0000
+Message-ID: <393484.r2718611229@nixpkgs.nixlore.dev>
+In-Reply-To: <393484@nixpkgs.nixlore.dev>
+References: <393484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393506/commits/f40337752acebed5bba3b3c538dcd20ff68888fa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393484#pullrequestreview-2718611229
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bdbb2a003e9b06e3723457b8d6d8f0b67afede7a)
----
- maintainers/maintainer-list.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 59e7f84f4064..af8e12f056c2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14342,16 +14342,10 @@
-   };
-   mic92 = {
-     email = "joerg@thalheim.io";
--    matrix = "@mic92:nixos.dev";
-+    matrix = "@joerg:thalheim.io";
-     github = "Mic92";
-     githubId = 96200;
-     name = "Jörg Thalheim";
--    keys = [
--      {
--        # compare with https://keybase.io/Mic92
--        fingerprint = "3DEE 1C55 6E1C 3DC5 54F5  875A 003F 2096 411B 5F92";
--      }
--    ];
-   };
-   michaeladler = {
-     email = "therisen06@gmail.com";
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

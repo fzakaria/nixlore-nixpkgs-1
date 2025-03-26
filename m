@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icingaweb2-ipl: 0.14.1 -> 0.14.2
-Date: Wed, 26 Mar 2025 17:16:59 +0000
-Message-ID: <393431.patch.ac71da1cb458@nixpkgs.nixlore.dev>
-In-Reply-To: <393431@nixpkgs.nixlore.dev>
-References: <393431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminer: 5.0.5 -> 5.0.6
+Date: Wed, 26 Mar 2025 17:18:02 +0000
+Message-ID: <393429.c2755159965@nixpkgs.nixlore.dev>
+In-Reply-To: <393429@nixpkgs.nixlore.dev>
+References: <393429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393431/commits/ac71da1cb4580e75cb67198b50c8a08372966de0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393429#issuecomment-2755159965
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/icingaweb2/ipl.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/icingaweb2/ipl.nix b/pkgs/servers/icingaweb2/ipl.nix
-index e935c283f306..e408fc8130c2 100644
---- a/pkgs/servers/icingaweb2/ipl.nix
-+++ b/pkgs/servers/icingaweb2/ipl.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "icingaweb2-ipl";
--  version = "0.14.1";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "Icinga";
-     repo = "icinga-php-library";
-     rev = "v${version}";
--    hash = "sha256-TR2hd8TdWA2zSyalxBaqqdcK6FO2CovqddF8mvvyb1U=";
-+    hash = "sha256-dzrYiZJx7h0gQzXbmp1X3NKlWZAl7hKCEd05+lSRomg=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393429`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- adminer

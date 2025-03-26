@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdsh: 0.9.1 -> 0.9.2
-Date: Wed, 26 Mar 2025 21:39:33 +0000
-Message-ID: <393219.merged.1743025173@nixpkgs.nixlore.dev>
-In-Reply-To: <393219@nixpkgs.nixlore.dev>
-References: <393219@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_discourse_3.3.3_=E2=86=92_3.4.2?=
+Date: Wed, 26 Mar 2025 21:40:26 +0000
+Message-ID: <393520.c2755806541@nixpkgs.nixlore.dev>
+In-Reply-To: <393520@nixpkgs.nixlore.dev>
+References: <393520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393219
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393520#issuecomment-2755806541
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 277be461e40955f56a06f1d023807644c4160116.
+If we can't update this package we should mark it as vulnerable again.

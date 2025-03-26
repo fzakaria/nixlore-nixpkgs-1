@@ -1,50 +1,56 @@
-From: "Rane" <rane+git@junkyard.systems>
+From: "alastortenebris" <alastortenebris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: Add rane as a maintainer, and to the Xen team
-Date: Wed, 26 Mar 2025 05:49:04 +0000
-Message-ID: <393306.patch.009ec1d3141c@nixpkgs.nixlore.dev>
-In-Reply-To: <393306@nixpkgs.nixlore.dev>
-References: <393306@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Calibre_7.26.0_=E2=86=92_8.0.1?=
+Date: Wed, 26 Mar 2025 05:54:23 +0000
+Message-ID: <393307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393306/commits/009ec1d3141c9ecf2c3ab3b951428890f2c40e6f
-X-GitHub-Login: digitalrane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393307
+X-GitHub-Login: alastortenebris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 8 ++++++++
- maintainers/team-list.nix       | 1 +
- 2 files changed, 9 insertions(+)
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ded32a943da7..306766e7c998 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19822,6 +19822,14 @@
-     githubId = 5653911;
-     name = "Rampoina";
-   };
-+  rane = {
-+    name = "Rane";
-+    email = "rane+git@junkyard.systems";
-+    matrix = "@rane:junkyard.systems";
-+    github = "digitalrane";
-+    githubId = 1829286;
-+    keys = [ { fingerprint = "EBB6 0EE1 488F D04C D922  C039 AE96 1AF5 9D40 10B5"; } ];
-+  };
-   ranfdev = {
-     email = "ranfdev@gmail.com";
-     name = "Lorenzo Miglietta";
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 61a40c13ac3b..a27ed96e443a 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -1162,6 +1162,7 @@ with lib.maintainers;
-       hehongbo
-       lach
-       sigmasquadron
-+      rane
-     ];
-     scope = "Maintain the Xen Project Hypervisor and the related tooling ecosystem.";
-     shortName = "Xen Project Hypervisor";
+- Unstable (25.05)
+
+### Package name
+
+calibre
+
+### Upstream version
+
+8.0.1
+
+### Nixpkgs version
+
+7.26.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@pSub 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/393307

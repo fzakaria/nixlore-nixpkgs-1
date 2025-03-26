@@ -1,27 +1,19 @@
 From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] darwin.dtrace: init at 411
-Date: Wed, 26 Mar 2025 18:23:43 +0000
-Message-ID: <392918.rc2014780145@nixpkgs.nixlore.dev>
-In-Reply-To: <392918.rc2014666798@nixpkgs.nixlore.dev>
-References: <392918@nixpkgs.nixlore.dev> <392918.rc2014666798@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 18:27:11 +0000
+Message-ID: <392918.c2755399092@nixpkgs.nixlore.dev>
+In-Reply-To: <392918@nixpkgs.nixlore.dev>
+References: <392918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392918#discussion_r2014780145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392918#issuecomment-2755399092
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dtrace/0001-Patches-for-building-externally-to-Apple.patch b/pkgs/os-specific/darwin/apple-source-releases/dtrace/0001-Patches-for-building-externally-to-Apple.patch
-> @@ -0,0 +1,260 @@
-> [...]
-> +
-> + #if DTRACE_TARGET_APPLE_MAC
-> +@@ -46,7 +46,7 @@
-> +
-> + #include "libproc.h"
-> + #include "libproc_apple.h"
-> +-#include "libproc_internal.h"
-> ++// #include "libproc_internal.h"
+> Is it just a matter of avoiding the file path prefixes for the builds for the subdirectories? To unblock things without tweaking the build files too much, it would be possible to drop the dontCopyMeson and just copy the rest of the files in addition for now, right?
 
-yeah i considered it; it turns out several of these imports are unnecessary and it was quite annoying to make that stuff work in a development environment (i had a directory i was copying xnu headers into before starting to ask the question of if i needed them at all).
+I was very suspicious of the meson copying being buggy since it was copying `**/meson*`, effectively, into the build directory, which would be splatting all the meson files on top of each other or so. Then I was motivated by not being blocked on a staging cycle (and general really bad build latency locally if i have to rebuild the world) to ship this (as would be required by changing the meson copying).
+
+It is possible that I'm wrong about such bugs though.

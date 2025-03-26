@@ -1,15 +1,27 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Saturn745" <Saturn745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 13.17.0 -> 14.2.0
-Date: Wed, 26 Mar 2025 02:32:51 +0000
-Message-ID: <392895.closed.1742956371@nixpkgs.nixlore.dev>
-In-Reply-To: <392895@nixpkgs.nixlore.dev>
-References: <392895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.38.2 -> 0.39.1
+Date: Wed, 26 Mar 2025 02:56:46 +0000
+Message-ID: <392604.c2753116161@nixpkgs.nixlore.dev>
+In-Reply-To: <392604@nixpkgs.nixlore.dev>
+References: <392604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392895
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392604#issuecomment-2753116161
+X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392604`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- netbird
+- netbird-ui

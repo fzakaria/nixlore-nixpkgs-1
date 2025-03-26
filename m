@@ -1,17 +1,26 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Another call for Darwin maintainers
-Date: Tue, 25 Mar 2025 16:08:00 +0000
-Message-ID: <323144.c2751784421@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 10:30:51 +0000
+Message-ID: <323144.c2753934100@nixpkgs.nixlore.dev>
 In-Reply-To: <323144@nixpkgs.nixlore.dev>
 References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2751784421
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2753934100
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to become part of the nix-darwin team. I'm still a new nix contributor, with only around [11 pull requests in nixpkgs so far](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+involves%3A%40me+author%3Adwt), but I do try to get stuff on darwin fixed.
+Hello, I want to help fixing failing darwin packages whenever they come up with the `darwin-maintainers` ping.
 
-My passion includes games like [Unreal Tournament](https://github.com/NixOS/nixpkgs/pull/377549), [2](https://github.com/NixOS/nixpkgs/pull/380727), [3](https://github.com/NixOS/nixpkgs/pull/389068) and [Quake 3](https://github.com/NixOS/nixpkgs/pull/388021)
+A considerable portion of my (very few) contributions are about un-breaking darwin packages:
+- https://github.com/NixOS/nixpkgs/pull/389261
+- https://github.com/NixOS/nixpkgs/pull/385701
+- https://github.com/NixOS/nixpkgs/pull/375602
+- https://github.com/NixOS/nixpkgs/pull/215775
+- https://github.com/NixOS/nixpkgs/pull/191785
+
+I daily drive a MacBook Air M2 and can test for both `aarch64-darwin` and `x86_64-darwin` specific PRs. I also use a config with `sandbox = true` and `auto-allocate-uids = true`, so sometimes I run into obscure issues, but I think it is a good thing because I can submit a fix before they reach others.
+
+Thank you for your consideration. :D

@@ -1,23 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "michaelzeagler" <michaelzeagler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/code-server: recommend libargon2 over `npx argon2-cli`
-Date: Wed, 26 Mar 2025 22:10:08 +0000
-Message-ID: <388640.rc2015064467@nixpkgs.nixlore.dev>
-In-Reply-To: <388640.rc1986901277@nixpkgs.nixlore.dev>
-References: <388640@nixpkgs.nixlore.dev> <388640.rc1986901277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] questdb: fix missing script
+Date: Wed, 26 Mar 2025 22:11:38 +0000
+Message-ID: <388915.c2755857519@nixpkgs.nixlore.dev>
+In-Reply-To: <388915@nixpkgs.nixlore.dev>
+References: <388915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388640#discussion_r2015064467
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388915#issuecomment-2755857519
+X-GitHub-Login: michaelzeagler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
-> @@ -86,7 +86,7 @@ in
->        hashedPassword = lib.mkOption {
->          default = "";
->          description = ''
-> -          Create the password with: `echo -n 'thisismypassword' | npx argon2-cli -e`.
-> +          Create the password with: {command}`echo -n 'thisismypassword' | nix run nixpkgs#libargon2 -- "$(pwgen 20 -n1)" -e`
-
-:shipit:
+Would love to see this fixed. I carried over a VPN configuration from Gnome and it just broke this week and it'd be nice if it could get fixed with an update.

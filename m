@@ -1,82 +1,47 @@
-From: "Emily" <vcs@emily.moe>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mjmap: 0.1.0-unstable-2025-03-06 -> 1.0.1
-Date: Wed, 26 Mar 2025 16:31:35 +0000
-Message-ID: <393422.patch.457a03403a63@nixpkgs.nixlore.dev>
-In-Reply-To: <393422@nixpkgs.nixlore.dev>
-References: <393422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scaleway-cli: 2.37.0 -> 2.38.0
+Date: Wed, 26 Mar 2025 16:32:10 +0000
+Message-ID: <393423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393422/commits/457a03403a63003e92a4b94abe847bbea536399c
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393423
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mj/mjmap/package.nix | 38 +++++++++++++++++++++----------
- 1 file changed, 26 insertions(+), 12 deletions(-)
+Diff: https://github.com/scaleway/scaleway-cli/compare/v2.37.0...v2.38.0
 
-diff --git a/pkgs/by-name/mj/mjmap/package.nix b/pkgs/by-name/mj/mjmap/package.nix
-index b8925073aad2..8bd3d74f477e 100644
---- a/pkgs/by-name/mj/mjmap/package.nix
-+++ b/pkgs/by-name/mj/mjmap/package.nix
-@@ -2,33 +2,47 @@
-   lib,
-   buildGoModule,
-   fetchFromSourcehut,
--  unstableGitUpdater,
-+  scdoc,
-+  installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
-+let
-+  version = "1.0.1";
-+in
-+
- buildGoModule {
-   pname = "mjmap";
--  version = "0.1.0-unstable-2025-03-06";
-+  inherit version;
- 
-   src = fetchFromSourcehut {
-     owner = "~rockorager";
-     repo = "mjmap";
--    rev = "fdc1658f1a3d57594479535692ed06c6e19cc859";
--    hash = "sha256-178S4Y4h31z0OCedS44udxyv8TfgZoDykApg3pX15oQ=";
-+    rev = "v${version}";
-+    hash = "sha256-VV+bZ01l+uEe3wqdYyVwpzsZJNzoTCD38F6a58dozbg=";
-   };
- 
--  vendorHash = "sha256-fJuPrzjRH0FpYj2D9CsFdsdzYT0C3/D2PhmJIZTsgfQ=";
-+  vendorHash = "sha256-sZsS8q/hkA2T/8QmtKzNof0mzCuWYin227+/7k3XTM0=";
-+
-+  nativeBuildInputs = [
-+    scdoc
-+    installShellFiles
-+  ];
- 
--  installCheckPhase = ''
--    runHook preInstallCheck
-+  nativeInstallCheckInputs = [ versionCheckHook ];
- 
--    $out/bin/mjmap --version >/dev/null
-+  versionCheckProgram = "mjmap";
- 
--    runHook postInstallCheck
-+  postBuild = ''
-+    make mjmap.1
-   '';
- 
--  passthru.updateScript = unstableGitUpdater {
--    tagPrefix = "v.";
--  };
-+  postInstall = ''
-+    installManPage mjmap.1
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Sendmail‐compatible JMAP client";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393423
+base-commit: ad1401c0bc81cb65bc6b4ee5b7bdb3fd929c30ff

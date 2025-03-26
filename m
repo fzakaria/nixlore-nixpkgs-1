@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "axelsimon" <axelsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filius: init at 2.6.1
-Date: Sat, 22 Mar 2025 16:22:58 +0000
-Message-ID: <326102.c2745341077@nixpkgs.nixlore.dev>
-In-Reply-To: <326102@nixpkgs.nixlore.dev>
-References: <326102@nixpkgs.nixlore.dev>
+Subject: Re: useACMEHost support for kanidm service module
+Date: Wed, 26 Mar 2025 23:28:50 +0000
+Message-ID: <326206.c2755994332@nixpkgs.nixlore.dev>
+In-Reply-To: <326206@nixpkgs.nixlore.dev>
+References: <326206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#issuecomment-2745341077
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326206#issuecomment-2755994332
+X-GitHub-Login: axelsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I think i have just hit this issue with a kanidm install failing on NixOS 24.11 with the following in the `kanidm.service` logs:
+```
+kanidm.service: Failed to set up mount namespacing: /var/lib/acme/idm.example.com: No such file or directory
+kanidm.service: Failed at step NAMESPACE spawning /nix/store/wzzclv4ijh04nqy3l7mpjl9nr52aahlc-kanidm-1.4.6/bin/kanidmd: No such file or directory
+```
+The directory and relevant certificate and key files are properly created by `security.acme.certs.<idm.example.com>`, just to be clear.
 
-https://discourse.nixos.org/t/packaging-maven-project/47000/3
+@erictapen @Flakebi can we trouble you to have a look?

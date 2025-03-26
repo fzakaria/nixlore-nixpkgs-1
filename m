@@ -1,15 +1,15 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.82.0 -> 0.82.1-15
-Date: Wed, 26 Mar 2025 14:38:12 +0000
-Message-ID: <393204.closed.1742999892@nixpkgs.nixlore.dev>
-In-Reply-To: <393204@nixpkgs.nixlore.dev>
-References: <393204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmsman: 3.17.1 -> 3.18.0
+Date: Wed, 26 Mar 2025 14:46:52 +0000
+Message-ID: <393271.c2754696965@nixpkgs.nixlore.dev>
+In-Reply-To: <393271@nixpkgs.nixlore.dev>
+References: <393271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393204
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393271#issuecomment-2754696965
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

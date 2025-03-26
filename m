@@ -1,71 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.yangson: 1.5.6 -> 1.6.2
-Date: Wed, 26 Mar 2025 00:46:45 +0000
-Message-ID: <384569.c2752876695@nixpkgs.nixlore.dev>
-In-Reply-To: <384569@nixpkgs.nixlore.dev>
-References: <384569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roomarranger: init at 10.0.1
+Date: Wed, 26 Mar 2025 00:47:29 +0000
+Message-ID: <384740.r2715523496@nixpkgs.nixlore.dev>
+In-Reply-To: <384740@nixpkgs.nixlore.dev>
+References: <384740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384569#issuecomment-2752876695
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384740#pullrequestreview-2715523496
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+diff lgtm + `NIXPKGS_ALLOW_UNFREE=1 nix run github:bellackn/nixpkgs#roomarranger --impure` wfm, thanks !
 
-Command: `nixpkgs-review pr 384569`
+Some funny GUI behavior to note : 
+- ctrl+mousewheel resize the map, but also the main window (which is unexpected on a tiling WM)
+- the 3D view has some transparency here and there, so my wallpaper appear in the sky and through the carpet
 
----
-### `x86_64-linux`
+![image](https://github.com/user-attachments/assets/1220c422-212c-4e8d-99e7-455fba93b851)
 
-  :white_check_mark: 46 packages built:
-
-- ansible (ansible_2_18, python312Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
-- ansible_2_16
-- ansible_2_16.dist
-- ansible_2_17
-- ansible_2_17.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- napalm
-- napalm.dist
-- peering-manager
-- python312Packages.ansible
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.ansible-vault-rw
-- python312Packages.ansible-vault-rw.dist
-- python312Packages.ansible.dist
-- python312Packages.napalm
-- python312Packages.napalm-hp-procurve
-- python312Packages.napalm-hp-procurve.dist
-- python312Packages.napalm-ros
-- python312Packages.napalm-ros.dist
-- python312Packages.napalm.dist
-- python312Packages.netbox-napalm-plugin
-- python312Packages.netbox-napalm-plugin.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
-- ttp (python312Packages.ttp)
-- ttp.dist (python312Packages.ttp.dist)
-- python312Packages.yangson
-- python312Packages.yangson.dist
-- python313Packages.yangson
-- python313Packages.yangson.dist
-- scap-security-guide
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dioxionary: init at 1.1.4
-Date: Wed, 26 Mar 2025 06:20:47 +0000
-Message-ID: <390260.r2716016518@nixpkgs.nixlore.dev>
-In-Reply-To: <390260@nixpkgs.nixlore.dev>
-References: <390260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengamepadui: 0.35.8 -> 0.37.0
+Date: Wed, 26 Mar 2025 06:20:54 +0000
+Message-ID: <390277.closed.1742970054@nixpkgs.nixlore.dev>
+In-Reply-To: <390277@nixpkgs.nixlore.dev>
+References: <390277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390260#pullrequestreview-2716016518
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390277
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise looks good to me, let me know when you have made the changes.
+Closed without merging.

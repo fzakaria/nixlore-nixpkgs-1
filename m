@@ -1,45 +1,67 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xrock: init at 1.1.2
-Date: Wed, 26 Mar 2025 02:43:05 +0000
-Message-ID: <393275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrock: init at 1.1.2
+Date: Wed, 26 Mar 2025 02:43:06 +0000
+Message-ID: <393275.patch.9e42f69919c8@nixpkgs.nixlore.dev>
+In-Reply-To: <393275@nixpkgs.nixlore.dev>
+References: <393275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393275/commits/9e42f69919c8bcc64ecec48d3e5c490439409f4b
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ pkgs/by-name/xr/xrock/package.nix | 41 +++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/xr/xrock/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393275
-base-commit: 24693557f72603e8f2c514ee26854d5c2aad9090
+diff --git a/pkgs/by-name/xr/xrock/package.nix b/pkgs/by-name/xr/xrock/package.nix
+new file mode 100644
+index 000000000000..d4ea29f37c77
+--- /dev/null
++++ b/pkgs/by-name/xr/xrock/package.nix
+@@ -0,0 +1,41 @@
++{
++  fetchFromGitHub,
++  lib,
++  libusb1,
++  pkg-config,
++  stdenv,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "xrock";
++  version = "1.1.2";
++
++  src = fetchFromGitHub {
++    owner = "xboot";
++    repo = "xrock";
++    tag = "v${version}";
++    hash = "sha256-4b/Us0UybWL2XQOqwR36TAEUmbx3WOtKi6H9VYetweA=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ libusb1 ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp xrock $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Low-level tooling for working with Rockchip SoCs";
++    homepage = "https://github.com/xboot/xrock";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ felixsinger ];
++    platforms = lib.platforms.linux;
++    mainProgram = "xrock";
++  };
++}

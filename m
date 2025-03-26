@@ -1,103 +1,78 @@
 From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.svcs: init at 25.1.0
-Date: Wed, 26 Mar 2025 09:42:28 +0000
-Message-ID: <393351.patch.2ca73bb93951@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pytest-fixture-classes: init at 1.0.3
+Date: Wed, 26 Mar 2025 09:42:29 +0000
+Message-ID: <393351.patch.3d6bcc3c4e30@nixpkgs.nixlore.dev>
 In-Reply-To: <393351@nixpkgs.nixlore.dev>
 References: <393351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351/commits/2ca73bb93951fc0128881cda9168f2c22dfa2eef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351/commits/3d6bcc3c4e30fcc7654b19554274f92655a4f97b
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/svcs/default.nix           | 64 +++++++++++++++++++
+ .../pytest-fixture-classes/default.nix        | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/svcs/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-fixture-classes/default.nix
 
-diff --git a/pkgs/development/python-modules/svcs/default.nix b/pkgs/development/python-modules/svcs/default.nix
+diff --git a/pkgs/development/python-modules/pytest-fixture-classes/default.nix b/pkgs/development/python-modules/pytest-fixture-classes/default.nix
 new file mode 100644
-index 000000000000..efdfef71f506
+index 000000000000..aa567afe7806
 --- /dev/null
-+++ b/pkgs/development/python-modules/svcs/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/pytest-fixture-classes/default.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
-+  hatch-vcs,
-+  hatch-fancy-pypi-readme,
-+  attrs,
-+  # test dependencies
++  poetry-core,
 +  pytestCheckHook,
-+  aiohttp,
-+  fastapi,
-+  flask,
-+  httpx,
-+  pyramid,
-+  pytest-asyncio,
-+  starlette,
-+  sybil,
++  typing-extensions,
++  pytest,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "svcs";
-+  version = "25.1.0";
++  pname = "pytest-fixture-classes";
++  version = "1.0.3";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "hynek";
-+    repo = "svcs";
++    owner = "zmievsa";
++    repo = "pytest-fixture-classes";
 +    tag = version;
-+    hash = "sha256-dDPmOKGifAGmAH3TD0NzJvR8lUB5qDWbxIwzHtNeF+4=";
++    hash = "sha256-A3HsDhCGxoJnkl841tZ/7lIn8UyGy5NRjVWODZV7aOQ=";
 +  };
 +
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+    hatch-fancy-pypi-readme
-+  ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    attrs
++    typing-extensions
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+    sybil
-+    aiohttp
-+    fastapi
-+    flask
-+    pyramid
-+    starlette
-+    httpx
-+  ];
++  pythonImportsCheck = [ "pytest_fixture_classes" ];
 +
-+  pythonImportsCheck = [ "svcs" ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "Flexible Service Locator for Python";
-+    homepage = "https://github.com/hynek/svcs";
-+    changelog = "https://github.com/hynek/svcs/releases/tag/${version}";
++    description = "Fixtures as classes that work well with dependency injection, autocompletetion, type checkers, and language servers";
++    homepage = "https://github.com/zmievsa/pytest-fixture-classes";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ taranarmo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index caca6c353f9e..c098d1652250 100644
+index c098d1652250..3f4e670d629a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17514,6 +17514,8 @@ self: super: with self; {
+@@ -14223,6 +14223,8 @@ self: super: with self; {
  
-   sv-ttk = callPackage ../development/python-modules/sv-ttk { };
+   pytest-filter-subpackage = callPackage ../development/python-modules/pytest-filter-subpackage { };
  
-+  svcs = callPackage ../development/python-modules/svcs { };
++  pytest-fixture-classes = callPackage ../development/python-modules/pytest-fixture-classes { };
 +
-   svg-path = callPackage ../development/python-modules/svg-path { };
+   pytest-fixture-config = callPackage ../development/python-modules/pytest-fixture-config { };
  
-   svg-py = callPackage ../development/python-modules/svg-py { };
+   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };

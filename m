@@ -1,41 +1,48 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] recon-ng: use replaceVars instead of substituteAll
-Date: Wed, 26 Mar 2025 10:33:59 +0000
-Message-ID: <393361.patch.96a488a0de74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xdg-desktop-portal: use replaceVars instead of substituteAll
+Date: Wed, 26 Mar 2025 10:34:00 +0000
+Message-ID: <393361.patch.18f137582c62@nixpkgs.nixlore.dev>
 In-Reply-To: <393361@nixpkgs.nixlore.dev>
 References: <393361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393361/commits/96a488a0de74c08b56f874d33ee31ed8eacb0c25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393361/commits/18f137582c62584c7673e61f47638ef6ea95ac30
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/recon-ng/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/xdg-desktop-portal/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/re/recon-ng/package.nix b/pkgs/by-name/re/recon-ng/package.nix
-index 03aed8ec2638..1a08b38e3462 100644
---- a/pkgs/by-name/re/recon-ng/package.nix
-+++ b/pkgs/by-name/re/recon-ng/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   python3,
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 1b4ec15a1b93..e5ba0179d415 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -27,7 +27,7 @@
+   gst_all_1,
+   libgudev,
+   umockdev,
 -  substituteAll,
 +  replaceVars,
-   fetchpatch,
+   enableGeoLocation ? true,
+   enableSystemd ? true,
  }:
- python3.pkgs.buildPythonApplication rec {
-@@ -49,8 +49,7 @@ python3.pkgs.buildPythonApplication rec {
+@@ -51,14 +51,12 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # The icon validator copied from Flatpak needs to access the gdk-pixbuf loaders
+     # in the Nix store and cannot bind FHS paths since those are not available on NixOS.
+-    (substituteAll {
+-      src = ./fix-icon-validation.patch;
++    (replaceVars ./fix-icon-validation.patch {
+       inherit (builtins) storeDir;
+     })
  
-   postPatch =
-     let
--      setup = substituteAll {
--        src = ./setup.py;
-+      setup = replaceVars ./setup.py {
-         inherit pname version;
-       };
-     in
+     # Same for the sound validator, except the gdk-pixbuf part.
+-    (substituteAll {
+-      src = ./fix-sound-validation.patch;
++    (replaceVars ./fix-sound-validation.patch {
+       inherit (builtins) storeDir;
+     })
+ 

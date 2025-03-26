@@ -1,17 +1,16 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dm-tree: cleanup
-Date: Wed, 26 Mar 2025 17:41:44 +0000
-Message-ID: <393216.rc2014700682@nixpkgs.nixlore.dev>
-In-Reply-To: <393216.rc2014674096@nixpkgs.nixlore.dev>
-References: <393216@nixpkgs.nixlore.dev> <393216.rc2014674096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] SDL2: point alias to sdl2-compat
+Date: Wed, 26 Mar 2025 17:43:34 +0000
+Message-ID: <393386.c2755282324@nixpkgs.nixlore.dev>
+In-Reply-To: <393386@nixpkgs.nixlore.dev>
+References: <393386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393216#discussion_r2014700682
-X-GitHub-Login: ferrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393386#issuecomment-2755282324
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/0003-don-t-configure-apple.patch b/pkgs/development/python-modules/dm-tree/0003-don-t-configure-apple.patch
-
-It smelled like this
+renamed SDL2_legacy -> SDL2_classic, added myself and marcin-serwin to maintainers
+Here is hoping this rebase hell didn't break anything again….

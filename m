@@ -1,26 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.46.2 -> 11.47.1
-Date: Wed, 26 Mar 2025 22:07:33 +0000
-Message-ID: <393468.c2755851205@nixpkgs.nixlore.dev>
-In-Reply-To: <393468@nixpkgs.nixlore.dev>
-References: <393468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] key: 2.12.2 -> 2.12.3
+Date: Wed, 26 Mar 2025 22:08:01 +0000
+Message-ID: <393499.r2718720156@nixpkgs.nixlore.dev>
+In-Reply-To: <393499@nixpkgs.nixlore.dev>
+References: <393499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393468#issuecomment-2755851205
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393499#pullrequestreview-2718720156
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Good to see that the same gradle deps hash is valid on the stable branch.
+Programs runs without any issues.
 
-Command: `nixpkgs-review pr 393468`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cnspec
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,59 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-dotnettools.csharp: 2.63.32 -> 2.69.25
-Date: Wed, 26 Mar 2025 23:50:30 +0000
-Message-ID: <393548.patch.4409a60fdc81@nixpkgs.nixlore.dev>
-In-Reply-To: <393548@nixpkgs.nixlore.dev>
-References: <393548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] netkittftp: fix compilation, modernize
+Date: Wed, 26 Mar 2025 23:51:25 +0000
+Message-ID: <393549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393548/commits/4409a60fdc81ee03f7562a2ce3f5f31bca862cb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393549
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/ms-dotnettools.csharp/lockfile.json     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Fix build issues by pulling Debian patch:  https://sources.debian.org/patches/netkit-tftp/0.17-23/debian_changes_0.17-18.patch/
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/lockfile.json b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/lockfile.json
-index 70521c0013e6..3015e3ffdcd1 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/lockfile.json
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/lockfile.json
-@@ -1,7 +1,7 @@
- {
--  "version": "2.63.32",
-+  "version": "2.69.25",
-   "linux-x64": {
--    "hash": "sha256-laI6zoydOKAkRHZvHXQ6eFEJoFrb2I2Fe6gvti3eoJg=",
-+    "hash": "sha256-RG3iuQXEePJvn9kh58tkXJeakdh6w8W1D4A6hn7NhQs=",
-     "binaries": [
-       ".debugger/createdump",
-       ".debugger/vsdbg",
-@@ -11,7 +11,7 @@
-     ]
-   },
-   "linux-arm64": {
--    "hash": "sha256-3XWSzNhPSoAUlVVe3RNQ/Ttxm4WIuWahH0hGd4FXFhw=",
-+    "hash": "sha256-sMUUS90uXEnIc8QyQ7Vk8/bhaUcqgwWIPObl8/qkkYI=",
-     "binaries": [
-       ".debugger/createdump",
-       ".debugger/vsdbg",
-@@ -21,7 +21,7 @@
-     ]
-   },
-   "darwin-x64": {
--    "hash": "sha256-TfI6XR2jCxKCNt3mNu+ndH3KqHctWK+JF52eNd+QaLQ=",
-+    "hash": "sha256-7jdVpzEx1zqvtSbr7Z6g5YnlNJyCK33g2REbx27X5Ls=",
-     "binaries": [
-       ".debugger/x86_64/createdump",
-       ".debugger/x86_64/vsdbg",
-@@ -31,7 +31,7 @@
-     ]
-   },
-   "darwin-arm64": {
--    "hash": "sha256-SoTaPgFYuxilmXZ/QXrc8xrMa58u6HnmuhiNK9knfME=",
-+    "hash": "sha256-Oz6gGQbZwcAoy8m1mLQxOQypjoo6LQc/j1OcRX94YII=",
-     "binaries": [
-       ".debugger/arm64/createdump",
-       ".debugger/arm64/vsdbg",
+The package is long dead, but this patch fixes the compilation on GCC 14.
+
+- https://github.com/NixOS/nixpkgs/issues/388196
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393549
+base-commit: 02588b5ff18d8c1b572d406a52fe86e62fd6a1d9

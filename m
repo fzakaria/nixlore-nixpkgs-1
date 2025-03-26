@@ -1,19 +1,40 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Wed, 26 Mar 2025 18:45:09 +0000
-Message-ID: <393448.c2755438921@nixpkgs.nixlore.dev>
-In-Reply-To: <393448@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-to-pgp: 1.1.4 -> 1.1.6
+Date: Wed, 26 Mar 2025 18:46:06 +0000
+Message-ID: <393449.c2755440980@nixpkgs.nixlore.dev>
+In-Reply-To: <393449@nixpkgs.nixlore.dev>
+References: <393449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#issuecomment-2755438921
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393449#issuecomment-2755440980
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * `meta` is missing.
-> * commit message should be "opkssh: init at 0.3.0". See https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions
-> * the tag should be fetched directly
+## `nixpkgs-review` result
 
-Regarding the last point: [revisions are more reliable than tags.](https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2014779152) Why the imposition?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393449`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ssh-to-pgp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ssh-to-pgp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ssh-to-pgp

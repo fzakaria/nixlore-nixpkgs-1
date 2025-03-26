@@ -1,37 +1,20 @@
-From: "Robert Medeiros" <robert@crimeminister.org>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] overturemaps: 0.12.0 -> 0.14.0
-Date: Wed, 26 Mar 2025 23:46:36 +0000
-Message-ID: <393547.patch.fe9da650ef54@nixpkgs.nixlore.dev>
-In-Reply-To: <393547@nixpkgs.nixlore.dev>
-References: <393547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: rename nvimSkipModule into nvimSkipModules
+Date: Wed, 26 Mar 2025 23:48:56 +0000
+Message-ID: <393379.c2756015353@nixpkgs.nixlore.dev>
+In-Reply-To: <393379@nixpkgs.nixlore.dev>
+References: <393379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393547/commits/fe9da650ef54668bb0b575a4f2709268b9749a60
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393379#issuecomment-2756015353
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/overturemaps/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+it's more convoluted than I expected to do this nix side. I couldn't have the eval see nvimSkipModule.
+I tried to rewrite buildVimPlugin with lib.extendMkDerivation to access the fixed point to no avail. I think it is something worth doing but in a separate PR.
 
-diff --git a/pkgs/by-name/ov/overturemaps/package.nix b/pkgs/by-name/ov/overturemaps/package.nix
-index 788d75e593c8..f0dbe48c7f3d 100644
---- a/pkgs/by-name/ov/overturemaps/package.nix
-+++ b/pkgs/by-name/ov/overturemaps/package.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "overturemaps";
--  version = "0.12.0";
-+  version = "0.14.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Nr8ZB5A8ePJI69IL4Mzjmz22FLzsTGdfP+eTSAqCcoc=";
-+    hash = "sha256-UtYS5FcNBT9IIiybKUXK+jwGnXQ+oR/HQI3ntfV8NYg=";
-   };
- 
-   build-system = with python3Packages; [ poetry-core ];
+I could go full nuke and `exit 1` in the if but let's assume the build goes on: 
+case1: build works. Ok so nvimSkipModule was not needed
+case2: build fails: person looks at the logs and sees the message. We are still ok.

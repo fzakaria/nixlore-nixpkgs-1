@@ -1,34 +1,47 @@
 From: "TessyJames28" <tessyjames28@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kitty: ensure reproducibility by setting SOURCE_DATE_EPOCH
-Date: Wed, 26 Mar 2025 13:38:02 +0000
-Message-ID: <393392.patch.e5df6ea4d465@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kitty: refactor to improve reproducibility
+Date: Wed, 26 Mar 2025 13:38:03 +0000
+Message-ID: <393392.patch.99f5c0a5853b@nixpkgs.nixlore.dev>
 In-Reply-To: <393392@nixpkgs.nixlore.dev>
 References: <393392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393392/commits/e5df6ea4d4652d76ff6ac81a486f447f2109028a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393392/commits/99f5c0a5853b812bfbb828da177d1cdc0b23af4e
 X-GitHub-Login: TessyJames28
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/binutils/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ki/kitty/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-index d45258fff303..1600f41c1ab0 100644
---- a/pkgs/os-specific/darwin/binutils/default.nix
-+++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -61,6 +61,11 @@ stdenvNoCC.mkDerivation {
+diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
+index fd8674f00f4c..ccbf89e2ddf9 100644
+--- a/pkgs/by-name/ki/kitty/package.nix
++++ b/pkgs/by-name/ki/kitty/package.nix
+@@ -186,8 +186,15 @@ buildPythonApplication rec {
+         --disable-link-time-optimization \
+         ${commonOptions}
+       '';
++      reproducibilityOptions = ''
++        export PYTHONHASHSEED=0
++        export LC_ALL=C.UTF-8
++        export TZ=UTC
++        export SPHINXOPTS="-W -q"
++      '';
+     in
+     ''
++      ${reproducibilityOptions}
+       runHook preBuild
  
-   nativeBuildInputs = [ makeWrapper ];
+       # Add the font by hand because fontconfig does not finds it in darwin
+@@ -287,7 +294,7 @@ buildPythonApplication rec {
  
-+  postPatch = ''
-+    # Fix timestamps to ensure reproducibility
-+    export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
-+  '';
-+
-   buildCommand = ''
-     mkdir -p $out/bin $out/include
+     installShellCompletion --cmd kitty \
+       --bash <("$out/bin/kitty" +complete setup bash) \
+-      --fish <("$out/bin/kitty" +complete setup fish2) \
++      --fish <("$out/bin/kitty" +complete setup fish2 | LC_ALL=C sort) \
+       --zsh  <("$out/bin/kitty" +complete setup zsh)
  
+     terminfo_src=${

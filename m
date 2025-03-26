@@ -1,51 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sparsezoo: fix by relaxing numpy
-Date: Wed, 26 Mar 2025 00:10:27 +0000
-Message-ID: <393245.c2752809696@nixpkgs.nixlore.dev>
-In-Reply-To: <393245@nixpkgs.nixlore.dev>
-References: <393245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: do not use native cpu optimizations
+Date: Wed, 26 Mar 2025 00:12:22 +0000
+Message-ID: <393166.c2752811939@nixpkgs.nixlore.dev>
+In-Reply-To: <393166@nixpkgs.nixlore.dev>
+References: <393166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393245#issuecomment-2752809696
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393166#issuecomment-2752811939
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393245`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.sparsezoo
-- python312Packages.sparsezoo.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.sparsezoo
-- python312Packages.sparsezoo.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.sparsezoo
-- python312Packages.sparsezoo.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.sparsezoo
-- python312Packages.sparsezoo.dist
+I do not know much about this sanitizer. So I do not know! haha. I agree though.

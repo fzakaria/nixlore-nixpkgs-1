@@ -1,41 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: 1.25.0 -> 1.25.1
-Date: Wed, 26 Mar 2025 19:51:24 +0000
-Message-ID: <393485.patch.0afb78982958@nixpkgs.nixlore.dev>
-In-Reply-To: <393485@nixpkgs.nixlore.dev>
-References: <393485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-utils.buildVscodeExtension: support alternative installPhase and sourceRoot
+Date: Wed, 26 Mar 2025 19:51:42 +0000
+Message-ID: <393486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393485/commits/0afb78982958f95ae4399fc08a61cf7dd8cff0e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393486
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/istioctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Due to `vscode-utils.buildVscodeExtension`, only supporting a its own default `installPhase` and `sourceRoot` we end up with weird hacks like https://github.com/catppuccin/vscode/blob/9bcff9eba7ab54a842e60ab7b68f3ee6f5bae34c/nix/default.nix#L78 which I believe should be avoided.
 
-diff --git a/pkgs/by-name/is/istioctl/package.nix b/pkgs/by-name/is/istioctl/package.nix
-index 327502f54029..1a4b2f80e207 100644
---- a/pkgs/by-name/is/istioctl/package.nix
-+++ b/pkgs/by-name/is/istioctl/package.nix
-@@ -7,15 +7,15 @@
- 
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.25.0";
-+  version = "1.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    hash = "sha256-dTV5yjQZG7RjfUmXGil6ad46HaZzUCwk27EdP+yYbRE=";
-+    hash = "sha256-DAr7JHZsop1+BuPKC5mD+9pL4JFEp6jjjeSvX+I9uH0=";
-   };
--  vendorHash = "sha256-KecRVqI00F/qoLkbi1CaKotyTnSp0K/u7xKPb45TYMY=";
-+  vendorHash = "sha256-dhAJEjKq1wfti2j2xt3NoQUoVRgowIKJhUfJxsFG5yw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393486
+base-commit: c5ae2c1f10e24f6fce1e8cc9172e8bd5992128b4

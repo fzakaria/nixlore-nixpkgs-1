@@ -1,15 +1,15 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 9.2.0 -> 9.2.1
-Date: Wed, 26 Mar 2025 17:27:08 +0000
-Message-ID: <393368.c2755181903@nixpkgs.nixlore.dev>
-In-Reply-To: <393368@nixpkgs.nixlore.dev>
-References: <393368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.10.4 -> 0.11.0
+Date: Wed, 26 Mar 2025 17:27:09 +0000
+Message-ID: <393390.c2755181985@nixpkgs.nixlore.dev>
+In-Reply-To: <393390@nixpkgs.nixlore.dev>
+References: <393390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393368#issuecomment-2755181903
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393390#issuecomment-2755181985
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Everything looks good for me, like the new `:checkhealth` styling.

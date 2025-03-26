@@ -1,17 +1,20 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 2.53.2 -> 2.53.3
+Subject: [PATCH 0/1] [Backport release-24.11] firefly-iii: 6.2.9 -> 6.2.10
 Date: Wed, 26 Mar 2025 07:43:46 +0000
-Message-ID: <393165.r2716160504@nixpkgs.nixlore.dev>
-In-Reply-To: <393165@nixpkgs.nixlore.dev>
-References: <393165@nixpkgs.nixlore.dev>
+Message-ID: <393319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393165#pullrequestreview-2716160504
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393319
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #392103.
 
-Reviewed-by: cideM <cideM@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393319
+base-commit: d02d88f8de5b882ccdde0465d8fa2db3aa1169f7

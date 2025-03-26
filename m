@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chalk: init at 1.29.4
-Date: Wed, 26 Mar 2025 18:35:42 +0000
-Message-ID: <393146.rc2014797322@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 18:36:08 +0000
+Message-ID: <393146.rc2014797928@nixpkgs.nixlore.dev>
 In-Reply-To: <393146.patch.57d927ab1c4e@nixpkgs.nixlore.dev>
 References: <393146@nixpkgs.nixlore.dev> <393146.patch.57d927ab1c4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393146#discussion_r2014797322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393146#discussion_r2014797928
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ch/chalk/package.nix b/pkgs/by-name/ch/chalk/package.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +  src = fetchurl {
-> +    url = chalkUrl;
-> +    hash = chalkHash;
-> +  };
 > +  dontUnpack = true;
 > +
 > +  outputs = [
 > +    "out"
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
 
-redundant
+```suggestion
+    runHook preInstall
+
+    mkdir -p $out/bin
+```
+and postInstall

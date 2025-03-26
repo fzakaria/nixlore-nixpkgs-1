@@ -1,10 +1,12 @@
-From: "zombietype" <zombietype@users.noreply.github.com>
+From: "Anish Bhobe" <anish.bhobe@telecom-paris.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imgui: Add Docking feature.
-Date: Wed, 26 Mar 2025 07:50:16 +0000
-Message-ID: <393321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imgui: Add Docking feature.
+Date: Wed, 26 Mar 2025 07:50:17 +0000
+Message-ID: <393321.patch.51cf54bdbd9c@nixpkgs.nixlore.dev>
+In-Reply-To: <393321@nixpkgs.nixlore.dev>
+References: <393321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393321/commits/51cf54bdbd9c1a0a2f833cced82451df0d9c25bd
 X-GitHub-Login: zombietype
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,72 @@ Content-Transfer-Encoding: 8bit
 
 Branch: https://github.com/ocornut/imgui/tree/docking
 Wiki: https://github.com/ocornut/imgui/wiki/Docking
-
-Docking is an imgui feature that is maintained in a separate branch.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/imgui/default.nix | 32 ++++++++++++++------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393321
-base-commit: 187fb6354b9188029ab12ae712957dc9ceda9b95
+diff --git a/pkgs/development/libraries/imgui/default.nix b/pkgs/development/libraries/imgui/default.nix
+index 8619f3db1261..a59075a3a6dd 100644
+--- a/pkgs/development/libraries/imgui/default.nix
++++ b/pkgs/development/libraries/imgui/default.nix
+@@ -41,6 +41,7 @@
+   IMGUI_FREETYPE ? false,
+   IMGUI_FREETYPE_LUNASVG ? false,
+   IMGUI_USE_WCHAR32 ? false,
++  IMGUI_EXPERIMENTAL_DOCKING ? false,
+ }@args:
+ 
+ let
+@@ -54,8 +55,8 @@ let
+       })
+     ];
+   };
+-in
+ 
++in
+ stdenv.mkDerivation rec {
+   pname = "imgui";
+   version = "1.91.4";
+@@ -66,12 +67,25 @@ stdenv.mkDerivation rec {
+     "lib"
+   ];
+ 
+-  src = fetchFromGitHub {
+-    owner = "ocornut";
+-    repo = "imgui";
+-    tag = "v${version}";
+-    hash = "sha256-6j4keBOAzbBDsV0+R4zTNlsltxz2dJDGI43UIrHXDNM=";
+-  };
++  src =
++    let
++      source =
++        if !IMGUI_EXPERIMENTAL_DOCKING then
++          {
++            owner = "ocornut";
++            repo = "imgui";
++            tag = "v${version}";
++            hash = "sha256-6j4keBOAzbBDsV0+R4zTNlsltxz2dJDGI43UIrHXDNM=";
++          }
++        else
++          {
++            owner = "ocornut";
++            repo = "imgui";
++            tag = "v${version}-docking";
++            hash = "sha256-b0ZXuSXV8U8eBU6WE6blxUvS6xaIgEt9Svob+Kow0g8=";
++          };
++    in
++    fetchFromGitHub source;
+ 
+   cmakeRules = "${vcpkgSource}/ports/imgui";
+   postPatch = ''
+@@ -140,9 +154,7 @@ stdenv.mkDerivation rec {
+     description = "Bloat-free Graphical User interface for C++ with minimal dependencies";
+     homepage = "https://github.com/ocornut/imgui";
+     license = lib.licenses.mit; # vcpkg licensed as MIT too
+-    maintainers = with lib.maintainers; [
+-      SomeoneSerge
+-    ];
++    maintainers = with lib.maintainers; [ SomeoneSerge ];
+     platforms = lib.platforms.all;
+   };
+ }

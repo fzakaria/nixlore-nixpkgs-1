@@ -1,20 +1,27 @@
-From: "BirbIrl" <BirbIrl@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight: 1.3.9 -> 1.3.14; moonlight: improved stuff and fixed updating
-Date: Wed, 26 Mar 2025 11:52:05 +0000
-Message-ID: <389945.c2754140303@nixpkgs.nixlore.dev>
-In-Reply-To: <389945@nixpkgs.nixlore.dev>
-References: <389945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: init at 0.1.8
+Date: Wed, 26 Mar 2025 12:47:30 +0000
+Message-ID: <389933.rc2014071421@nixpkgs.nixlore.dev>
+In-Reply-To: <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
+References: <389933@nixpkgs.nixlore.dev> <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389945#issuecomment-2754140303
-X-GitHub-Login: BirbIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933#discussion_r2014071421
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-insert mercy swooping in gif
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  cairo,
+> +  pango,
+> +  libxkbcommon,
+> +  glib,
+> +  pipewire,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
 
-new version works by just upping da number and changing hashes, tested on a nixpkgs overlay:
-version:  `version = "1.3.11";`
-git hash:    ` hash = "sha256-lhTv0kAe9qvowcWVt2pxEKLcdVg2HcMYZMvqxWlDx7E=";`
-pnpm hash:    `hash = "sha256-FlvWV8SjZLRJ5LzDRtbeVJsy+w+z71NjLysebJo3Ujk=";`
+Still using buildRustPackage when you shouldn't be.

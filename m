@@ -1,113 +1,45 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.cadwyn: init at 5.4.4
-Date: Wed, 26 Mar 2025 09:42:30 +0000
-Message-ID: <393351.patch.aafb6e2c8d3a@nixpkgs.nixlore.dev>
-In-Reply-To: <393351@nixpkgs.nixlore.dev>
-References: <393351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.sagemaker-core: run tests
+Date: Wed, 26 Mar 2025 09:44:48 +0000
+Message-ID: <393352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351/commits/aafb6e2c8d3acabb174e8a1a224558145ce09725
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393352
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- .../python-modules/cadwyn/default.nix         | 73 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/cadwyn/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/cadwyn/default.nix b/pkgs/development/python-modules/cadwyn/default.nix
-new file mode 100644
-index 000000000000..b483cc3675b9
---- /dev/null
-+++ b/pkgs/development/python-modules/cadwyn/default.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pytestCheckHook,
-+  # runtime dependencies
-+  fastapi,
-+  issubclass,
-+  jinja2,
-+  pydantic,
-+  starlette,
-+  typing-extensions,
-+  typing-inspection,
-+  # test dependencies
-+  dirty-equals,
-+  httpx,
-+  inline-snapshot,
-+  pydantic-settings,
-+  pytest-fixture-classes,
-+  python-multipart,
-+  svcs,
-+  typer,
-+  uvicorn,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "cadwyn";
-+  version = "5.4.4";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "zmievsa";
-+    repo = "cadwyn";
-+    tag = version;
-+    hash = "sha256-u5TNk0sATdTIEvM0Ri5U+o7/3gCG5Y+BTp3GGuBQAvE=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    fastapi
-+    issubclass
-+    jinja2
-+    pydantic
-+    starlette
-+    typing-extensions
-+    typing-inspection
-+  ];
-+
-+  pythonImportsCheck = [ "cadwyn" ];
-+
-+  nativeCheckInputs = [
-+    dirty-equals
-+    httpx
-+    inline-snapshot
-+    pydantic-settings
-+    pytestCheckHook
-+    pytest-fixture-classes
-+    python-multipart
-+    svcs
-+    typer
-+    uvicorn
-+  ];
-+
-+  meta = {
-+    description = "Production-ready community-driven modern Stripe-like API versioning in FastAPI";
-+    homepage = "https://github.com/zmievsa/cadwyn";
-+    changelog = "https://github.com/zmievsa/cadwyn/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ taranarmo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3f4e670d629a..fe204cb36216 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2230,6 +2230,8 @@ self: super: with self; {
- 
-   cachy = callPackage ../development/python-modules/cachy { };
- 
-+  cadwyn = callPackage ../development/python-modules/cadwyn { };
-+
-   caffe = toPythonModule (
-     pkgs.caffe.override {
-       pythonSupport = true;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393352
+base-commit: e92e613240f3ece9d882f5e48033ea437601d248

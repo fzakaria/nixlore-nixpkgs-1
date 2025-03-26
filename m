@@ -1,19 +1,30 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qr-backup: init at 1.1.4
-Date: Wed, 26 Mar 2025 02:08:00 +0000
-Message-ID: <392426.c2753058112@nixpkgs.nixlore.dev>
-In-Reply-To: <392426@nixpkgs.nixlore.dev>
-References: <392426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: fix to detect CUDA libraries
+Date: Wed, 26 Mar 2025 02:10:18 +0000
+Message-ID: <392458.c2753060560@nixpkgs.nixlore.dev>
+In-Reply-To: <392458@nixpkgs.nixlore.dev>
+References: <392458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#issuecomment-2753058112
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392458#issuecomment-2753060560
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`versionCheckHook` wasn’t working properly because I was calling the `(pre|post)Check` instead of `(pre|post)InstallCheck` hooks in `installCheckPhase`.
+## `nixpkgs-review` result
 
-`versionCheckHook` is a sanity check that makes sure the intended package version is found in the output of `--version`. Otherwise, if you forget to update a hash, Nix may silently keep using an old version, assuming it already has the source code with that hash and doesn’t need to fetch it again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Fixed now
+Command: `nixpkgs-review pr 392458 --extra-nixpkgs-config '{ cudaSupport = true; }' --package sunshine --package nixosTests.sunshine`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sunshine
+
+  :white_check_mark: 1 package built:
+
+- sunshine

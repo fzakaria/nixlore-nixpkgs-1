@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1345 -> 3.0.1347
-Date: Wed, 26 Mar 2025 19:26:51 +0000
-Message-ID: <393466.c2755535996@nixpkgs.nixlore.dev>
-In-Reply-To: <393466@nixpkgs.nixlore.dev>
-References: <393466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.392 -> 3.2.393
+Date: Wed, 26 Mar 2025 19:26:57 +0000
+Message-ID: <393467.c2755536182@nixpkgs.nixlore.dev>
+In-Reply-To: <393467@nixpkgs.nixlore.dev>
+References: <393467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393466#issuecomment-2755535996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393467#issuecomment-2755536182
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393466`
+Command: `nixpkgs-review pr 393467`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+- checkov
+- checkov.dist

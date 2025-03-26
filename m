@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mcpadapt: 0.0.15 -> 0.0.16
-Date: Wed, 26 Mar 2025 22:05:51 +0000
-Message-ID: <393470.c2755847292@nixpkgs.nixlore.dev>
-In-Reply-To: <393470@nixpkgs.nixlore.dev>
-References: <393470@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 26 Mar 2025 22:06:04 +0000
+Message-ID: <393359.c2755847681@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393470#issuecomment-2755847292
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2755847681
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Darwin doesn’t have any blockers (AFAIK). The SDK and toolchain situation is pretty good right now.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393470`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
+I would like to move the old frameworks to `darwin-aliases.nix` once the tree-wide reformat is done, but the timeline for breaking changes will be tough to make due to my limited availability. While removing the old frameworks is not breaking, moving them to `darwin-aliases.nix` will turn their usage in nixpkgs into an eval error.

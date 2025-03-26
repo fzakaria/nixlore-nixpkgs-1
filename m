@@ -1,15 +1,29 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] grub2: apply patches for security issues
-Date: Wed, 26 Mar 2025 18:54:16 +0000
-Message-ID: <390608.merged.1743015256@nixpkgs.nixlore.dev>
-In-Reply-To: <390608@nixpkgs.nixlore.dev>
-References: <390608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yay: init at 12.4.2
+Date: Wed, 26 Mar 2025 19:24:00 +0000
+Message-ID: <390689.rc2014862004@nixpkgs.nixlore.dev>
+In-Reply-To: <390689.patch.56d31751e3b8@nixpkgs.nixlore.dev>
+References: <390689@nixpkgs.nixlore.dev> <390689.patch.56d31751e3b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390608
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390689#discussion_r2014862004
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as fac0e57889eca729082a3c14764e36d46f2008f9.
+> diff --git a/pkgs/by-name/ya/yay/package.nix b/pkgs/by-name/ya/yay/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    in
+> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+> +
+> +  postInstall = ''
+> +    installManPage doc/yay.8
+> +    installShellCompletion --name yay.bash --bash completions/bash
+> +    installShellCompletion --name yay.fish --fish completions/fish
+> +    installShellCompletion --name _yay --zsh completions/zsh
+
+These should be conditional.
+
+https://github.com/NixOS/nixpkgs/blob/e3488d0458aa555434a10fd8b732545ef97ffc03/pkgs/development/python-modules/patool/default.nix#L64

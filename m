@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 10.19.0 -> 11.0.0
-Date: Wed, 26 Mar 2025 02:19:48 +0000
-Message-ID: <393274.patch.5e536a3649a8@nixpkgs.nixlore.dev>
-In-Reply-To: <393274@nixpkgs.nixlore.dev>
-References: <393274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stellar-cli: init at 22.8.1
+Date: Wed, 26 Mar 2025 02:26:49 +0000
+Message-ID: <393075.rc2013291100@nixpkgs.nixlore.dev>
+In-Reply-To: <393075.patch.130d85b5f765@nixpkgs.nixlore.dev>
+References: <393075@nixpkgs.nixlore.dev> <393075.patch.130d85b5f765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393274/commits/5e536a3649a8c1bfb8fb4840f39bf74ae6792094
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393075#discussion_r2013291100
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/st/stellar-cli/package.nix b/pkgs/by-name/st/stellar-cli/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +    installShellCompletion --cmd stellar \
+> +      --bash <($out/bin/stellar completion --shell bash) \
+> +      --fish <($out/bin/stellar completion --shell fish) \
+> +      --zsh <($out/bin/stellar completion --shell zsh)
+> +  '';
+> +
+> +  meta = {
+> +    description = "CLI for Stellar developers ";
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index 3e642a252c66..37d9e614caa9 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "10.19.0";
-+  version = "11.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-uHF8YjA1j3bbAmdqthObeewmJGepyGsf/o4UBjXt3l8=";
-+    hash = "sha256-6j8r4Rh/FrHSp/Frearot4DSabqU0UHUE13xhkLVI1c=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-FfJFbgjrBddAtSq8eLsCM+GXMWbSNU4EyjExv7C8W54=";
-+  vendorHash = "sha256-Q/L9Q78vOM9loSGFqSkcKqAmaffxEnGVjYrgA6TpepE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+```suggestion
+    description = "CLI for Stellar developers";
+```

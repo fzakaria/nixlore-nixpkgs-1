@@ -1,33 +1,56 @@
-From: "rinx" <rinx@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.31.1 -> 0.32.0
-Date: Wed, 26 Mar 2025 01:04:59 +0000
-Message-ID: <393171.r2715585189@nixpkgs.nixlore.dev>
-In-Reply-To: <393171@nixpkgs.nixlore.dev>
-References: <393171@nixpkgs.nixlore.dev>
+Subject: Package request: airport-utils
+Date: Wed, 26 Mar 2025 01:14:17 +0000
+Message-ID: <393259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393171#pullrequestreview-2715585189
-X-GitHub-Login: rinx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393259
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the package
 
-LGTM
+Utilities for management and configuration of the Apple Airport wireless LAN base stations and their relatives
 
-tested on aarch64-darwin
+### Upstream homepage
 
-```bash
-~                                                                                                                                                  09:56:22
-❯ nix build 'github:r-ryantm/nixpkgs/a904142d566d3749b4b7f28c61bd85dbe9be82ef#regal'
-❯ ./result/bin/regal version
-Version:    0.32.0
-Go Version: go1.24.1
-Platform:   darwin/arm64
-Commit:     0.32.0
-Timestamp:  unknown
-Hostname:   unknown
-```
+https://jsevy.com/wordpress/index.php/airport/
 
-Reviewed-by: rinx <rinx@users.noreply.github.com>
+### Source URL
+
+Varies
+
+### License
+
+GPL (unknown version)
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/393259

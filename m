@@ -1,15 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Wed, 26 Mar 2025 18:33:08 +0000
-Message-ID: <393448.c2755412867@nixpkgs.nixlore.dev>
-In-Reply-To: <393448@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] owntone: 28.11 -> 28.12
+Date: Wed, 26 Mar 2025 18:33:35 +0000
+Message-ID: <393442.r2718278527@nixpkgs.nixlore.dev>
+In-Reply-To: <393442@nixpkgs.nixlore.dev>
+References: <393442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#issuecomment-2755412867
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393442#pullrequestreview-2718278527
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't push every time you make a small change, that is very heavy on CI and also makes it very annoying to review.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

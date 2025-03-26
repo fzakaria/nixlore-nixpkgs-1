@@ -1,27 +1,15 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krep: init at 0.3.4
-Date: Wed, 26 Mar 2025 21:05:08 +0000
-Message-ID: <392965.rc2014997421@nixpkgs.nixlore.dev>
-In-Reply-To: <392965.rc2013805389@nixpkgs.nixlore.dev>
-References: <392965@nixpkgs.nixlore.dev> <392965.rc2013805389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_26: fix cross
+Date: Wed, 26 Mar 2025 21:14:57 +0000
+Message-ID: <392832.c2755763242@nixpkgs.nixlore.dev>
+In-Reply-To: <392832@nixpkgs.nixlore.dev>
+References: <392832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392965#discussion_r2014997421
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392832#issuecomment-2755763242
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krep/package.nix b/pkgs/by-name/kr/krep/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  };
-> +
-> +  buildPhase = ''
-> +    ENABLE_ARCH_DETECTION=0 make
-> +  '';
-> +
-> +  installPhase = ''
-> +    make install PREFIX=$out
-
-Not sure how to do this. I added PREFIX to makeFlags but the `result` was empty.
+https://github.com/NixOS/nixpkgs/pull/393509

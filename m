@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
-Date: Wed, 26 Mar 2025 19:26:39 +0000
-Message-ID: <393463.c2755535604@nixpkgs.nixlore.dev>
-In-Reply-To: <393463@nixpkgs.nixlore.dev>
-References: <393463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.147 -> 9.2.148
+Date: Wed, 26 Mar 2025 19:26:45 +0000
+Message-ID: <393464.c2755535807@nixpkgs.nixlore.dev>
+In-Reply-To: <393464@nixpkgs.nixlore.dev>
+References: <393464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393463#issuecomment-2755535604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393464#issuecomment-2755535807
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,44 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393463`
+Command: `nixpkgs-review pr 393464`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 34 packages built:
+  :white_check_mark: 26 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-eks
-- python312Packages.mypy-boto3-eks.dist
-- python312Packages.mypy-boto3-keyspaces
-- python312Packages.mypy-boto3-keyspaces.dist
-- python312Packages.mypy-boto3-marketplace-entitlement
-- python312Packages.mypy-boto3-marketplace-entitlement.dist
-- python312Packages.mypy-boto3-meteringmarketplace
-- python312Packages.mypy-boto3-meteringmarketplace.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-eks
-- python313Packages.mypy-boto3-eks.dist
-- python313Packages.mypy-boto3-keyspaces
-- python313Packages.mypy-boto3-keyspaces.dist
-- python313Packages.mypy-boto3-marketplace-entitlement
-- python313Packages.mypy-boto3-marketplace-entitlement.dist
-- python313Packages.mypy-boto3-meteringmarketplace
-- python313Packages.mypy-boto3-meteringmarketplace.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist
+- python313Packages.ailment
+- python313Packages.ailment.dist
+- python313Packages.archinfo
+- python313Packages.archinfo.dist
+- python313Packages.claripy
+- python313Packages.claripy.dist
+- python313Packages.cle
+- python313Packages.cle.dist
+- python313Packages.pyvex
+- python313Packages.pyvex.dist

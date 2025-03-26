@@ -1,15 +1,15 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {motoc,zpool-auto-expand-partitions}: use fetchCargoVendor
-Date: Wed, 26 Mar 2025 07:30:12 +0000
-Message-ID: <392907.c2753464935@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 07:42:51 +0000
+Message-ID: <392907.c2753489011@nixpkgs.nixlore.dev>
 In-Reply-To: <392907@nixpkgs.nixlore.dev>
 References: <392907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392907#issuecomment-2753464935
-X-GitHub-Login: KSJ2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392907#issuecomment-2753489011
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Related](https://github.com/NixOS/nixpkgs/pull/391603)
+Then I will drop both waylus and crunchy-cli commits and merge.

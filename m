@@ -1,52 +1,69 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.cadwyn: init at 5.4.4
-Date: Wed, 26 Mar 2025 09:42:26 +0000
-Message-ID: <393351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.issubclass: init at 0.1.2
+Date: Wed, 26 Mar 2025 09:42:27 +0000
+Message-ID: <393351.patch.8837283fb6f5@nixpkgs.nixlore.dev>
+In-Reply-To: <393351@nixpkgs.nixlore.dev>
+References: <393351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351/commits/8837283fb6f5dc5e1ac86f3fb8e85fc8d55b1e18
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a cadwyn python package
-https://github.com/zmievsa/cadwyn
-and its dependency not yet added in nixpkgs
-https://pypi.org/project/issubclass/
-
-The cadwyn package is a dependency for Apache Airflow 3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/issubclass/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/issubclass/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393351
-base-commit: bcc20cad1608fbbe08641e5106c0755cfd0154ad
+diff --git a/pkgs/development/python-modules/issubclass/default.nix b/pkgs/development/python-modules/issubclass/default.nix
+new file mode 100644
+index 000000000000..041ec408e62e
+--- /dev/null
++++ b/pkgs/development/python-modules/issubclass/default.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++}:
++
++buildPythonPackage rec {
++  pname = "issubclass";
++  version = "0.1.2";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "zmievsa";
++    repo = "issubclass";
++    tag = version;
++    hash = "sha256-a4EUbQY5duicnxuwtpBQ/7UBmtmeU+ZaySEnT4lmgLs=";
++  };
++
++  build-system = [ poetry-core ];
++
++  pythonImportsCheck = [ "issubclass" ];
++
++  meta = {
++    description = "issubclass() builtin that doesn't raise TypeError when arguments are not classes";
++    homepage = "https://pypi.org/project/issubclass";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ taranarmo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4870605e1404..caca6c353f9e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7199,6 +7199,8 @@ self: super: with self; {
+ 
+   israel-rail-api = callPackage ../development/python-modules/israel-rail-api { };
+ 
++  issubclass = callPackage ../development/python-modules/issubclass { };
++
+   itables = callPackage ../development/python-modules/itables { };
+ 
+   itanium-demangler = callPackage ../development/python-modules/itanium-demangler { };

@@ -1,23 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.lark-oapi: init at 1.3.6
-Date: Tue, 25 Mar 2025 16:06:32 +0000
-Message-ID: <355381.rc2012449916@nixpkgs.nixlore.dev>
-In-Reply-To: <355381.patch.ba4fc8def026@nixpkgs.nixlore.dev>
-References: <355381@nixpkgs.nixlore.dev> <355381.patch.ba4fc8def026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.streamLayeredImage: Improve layer sharing for large images
+Date: Wed, 26 Mar 2025 09:18:01 +0000
+Message-ID: <355189.c2753703214@nixpkgs.nixlore.dev>
+In-Reply-To: <355189@nixpkgs.nixlore.dev>
+References: <355189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355381#discussion_r2012449916
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355189#issuecomment-2753703214
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12068,6 +12068,11 @@ self: super: with self; {
->  
->    protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
->  
-> +  # Protobuf 3.x
-> +  protobuf3 = callPackage ../development/python-modules/protobuf/3.nix {
+> Discussion: Can this be expressed as another strategy in the pipeline API?
 
-I think this should go above protobuf3-to-dict, to fix the sorting. Probably.
+Maybe? The pipeline API is still marked as experimental and not really documented. I don't feel like trying to fit this into an undocumented API. It could be a followup PR by someone else. Maybe @adrian-gierakowski is interested. The algorithm is designed to work on its own though, so I don't think it's needed for merging this.

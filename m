@@ -1,34 +1,81 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] python313Packages.atopile: fix posthog telemery initialization
-Date: Wed, 26 Mar 2025 01:31:23 +0000
-Message-ID: <393261.patch.1c8f95a6459e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] python313Packages.kicadcliwrapper: 1.0.4 -> 1.10
+Date: Wed, 26 Mar 2025 01:31:24 +0000
+Message-ID: <393261.patch.7eea5b3b944b@nixpkgs.nixlore.dev>
 In-Reply-To: <393261@nixpkgs.nixlore.dev>
 References: <393261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/1c8f95a6459e36ce0bb214f4ef95f7fac670dd16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/7eea5b3b944bec62158a9b07d05276ab3ce0f424
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+changelog:https://github.com/atopile/kicadcliwrapper/releases/tag/v1.1.0
 ---
- pkgs/development/python-modules/atopile/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../kicadcliwrapper/default.nix               | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-index a2cff63f3037..c7aba8d9a238 100644
---- a/pkgs/development/python-modules/atopile/default.nix
-+++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -120,6 +120,11 @@ buildPythonPackage rec {
-     "psutil"
+diff --git a/pkgs/development/python-modules/kicadcliwrapper/default.nix b/pkgs/development/python-modules/kicadcliwrapper/default.nix
+index 9135e8ee1851..b58282ed5ec1 100644
+--- a/pkgs/development/python-modules/kicadcliwrapper/default.nix
++++ b/pkgs/development/python-modules/kicadcliwrapper/default.nix
+@@ -2,29 +2,29 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  hatchling,
++  hatch-vcs,
+   typing-extensions,
++  pytestCheckHook,
++  kicad,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "kicadcliwrapper";
+-  version = "1.0.4";
++  version = "1.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "atopile";
+     repo = "kicadcliwrapper";
+     tag = "v${version}";
+-    hash = "sha256-S1Sd3TgLUIT1TcG8WbEgHgUqIcXvzVdvfwrPnpaK7/g=";
++    hash = "sha256-D9uvNwNLi9zz/TW+uAOXve/JFjeol1IbZSeunFWCEZA=";
+   };
+ 
+-  # this script is used the generated the bindings
+-  # and is intended for development.
+-  preCheck = ''
+-    rm src/kicadcliwrapper/main.py
+-  '';
+-
+-  build-system = [ poetry-core ];
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
+ 
+   dependencies = [ typing-extensions ];
+ 
+@@ -35,7 +35,16 @@ buildPythonPackage rec {
+     "kicadcliwrapper.lib"
    ];
  
-+  postPatch = ''
-+    substituteInPlace src/atopile/telemetry.py \
-+      --replace-fail "api_key=" "project_api_key="
+-  doCheck = false; # no tests
++  # this script is used to generate the bindings
++  # and is intended for development.
++  preCheck = ''
++    rm src/kicadcliwrapper/main.py
 +  '';
 +
-   pythonImportsCheck = [ "atopile" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    kicad
++  ];
  
-   preCheck = ''
+   meta = {
+     description = "Strongly typed, auto-generated bindings for KiCAD's CLI";

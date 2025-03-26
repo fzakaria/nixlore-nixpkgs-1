@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.spacelift: 1.20.3 -> 1.20.4
-Date: Wed, 26 Mar 2025 22:23:29 +0000
-Message-ID: <393495.merged.1743027809@nixpkgs.nixlore.dev>
-In-Reply-To: <393495@nixpkgs.nixlore.dev>
-References: <393495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.incus: 0.2.0 -> 0.3.0
+Date: Wed, 26 Mar 2025 22:24:22 +0000
+Message-ID: <393494.r2718740170@nixpkgs.nixlore.dev>
+In-Reply-To: <393494@nixpkgs.nixlore.dev>
+References: <393494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393494#pullrequestreview-2718740170
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bceead42295ecd91e0576ec834b9c86fdcccfe2f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,42 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codec2: mark cross as broken
-Date: Wed, 26 Mar 2025 13:10:51 +0000
-Message-ID: <393389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codec2: mark cross as broken
+Date: Wed, 26 Mar 2025 13:10:52 +0000
+Message-ID: <393389.patch.bd00d7fafb81@nixpkgs.nixlore.dev>
+In-Reply-To: <393389@nixpkgs.nixlore.dev>
+References: <393389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393389/commits/bd00d7fafb81f19e3e831275c33d86b96cb156e3
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/drowe67/codec2/blob/main/src/generate_codebook.c#L7
-
-Seemed non-trivial to fix, so just marked as broken.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/393389
-base-commit: 4024d3c5e719281489a894872137b04304cebcac
+ pkgs/by-name/co/codec2/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/co/codec2/package.nix b/pkgs/by-name/co/codec2/package.nix
+index f5c82cfb8a51..c7e001de04d7 100644
+--- a/pkgs/by-name/co/codec2/package.nix
++++ b/pkgs/by-name/co/codec2/package.nix
+@@ -48,5 +48,7 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Only;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ markuskowa ];
++    # generate_codebook only built for host platform
++    broken = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+   };
+ }

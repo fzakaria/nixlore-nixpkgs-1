@@ -1,51 +1,42 @@
-From: "fusion44" <git.bleep096@passmail.net>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose-cli: 1.0.10 -> 1.0.15
-Date: Wed, 26 Mar 2025 13:03:39 +0000
-Message-ID: <393388.patch.01707eca2d0f@nixpkgs.nixlore.dev>
-In-Reply-To: <393388@nixpkgs.nixlore.dev>
-References: <393388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codec2: mark cross as broken
+Date: Wed, 26 Mar 2025 13:10:51 +0000
+Message-ID: <393389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393388/commits/01707eca2d0f273c921fc6e377c557d39e84fac3
-X-GitHub-Login: fusion44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393389
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goose-cli/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+https://github.com/drowe67/codec2/blob/main/src/generate_codebook.c#L7
 
-diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-index f9e9f87e9b22..449361d4fdee 100644
---- a/pkgs/by-name/go/goose-cli/package.nix
-+++ b/pkgs/by-name/go/goose-cli/package.nix
-@@ -26,17 +26,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "goose-cli";
--  version = "1.0.10";
-+  version = "1.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "block";
-     repo = "goose";
-     tag = "v${version}";
--    hash = "sha256-GPlxA6ZIy+kLFicuqGqtom9iavNV+geKJIwVBLDg4KE=";
-+    hash = "sha256-9uIpwJaRpYvsWW8ysFQWgogp/4hh5b72+5dNwYQKrM8=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Ty1ygZ4BB1eHkMffRWXhfvXK5QtZXejYy0kXRPYXdME=";
-+  cargoHash = "sha256-5qMciAnX34fbiV5Oy/+V3o7S3NwubxyRRNFXWcQK+kE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-@@ -61,6 +61,7 @@ rustPlatform.buildRustPackage rec {
-       "--skip=config::base::tests::test_secret_management"
-       # Observer should be Some with both init project keys set
-       "--skip=tracing::langfuse_layer::tests::test_create_langfuse_observer"
-+      "--skip=providers::gcpauth::tests::test_token_refresh_race_condition"
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       # Lazy instance has previously been poisoned
+Seemed non-trivial to fix, so just marked as broken.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393389
+base-commit: 4024d3c5e719281489a894872137b04304cebcac

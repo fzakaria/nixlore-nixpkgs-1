@@ -1,12 +1,12 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pytinyrenderer: init at 0.0.14
-Date: Wed, 26 Mar 2025 13:44:33 +0000
-Message-ID: <393394.patch.4d62c8546862@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.mujoco-mjx: init at 3.3.0
+Date: Wed, 26 Mar 2025 13:44:34 +0000
+Message-ID: <393394.patch.9a6297dc5e81@nixpkgs.nixlore.dev>
 In-Reply-To: <393394@nixpkgs.nixlore.dev>
 References: <393394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393394/commits/4d62c8546862064d30282eab7423456fbe08d97f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393394/commits/9a6297dc5e8197d53fe7aa02ee847babdbfbb628
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,63 +14,77 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- .../python-modules/pytinyrenderer/default.nix | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytinyrenderer/default.nix
+ .../python-modules/mujoco-mjx/default.nix     | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mujoco-mjx/default.nix
 
-diff --git a/pkgs/development/python-modules/pytinyrenderer/default.nix b/pkgs/development/python-modules/pytinyrenderer/default.nix
+diff --git a/pkgs/development/python-modules/mujoco-mjx/default.nix b/pkgs/development/python-modules/mujoco-mjx/default.nix
 new file mode 100644
-index 000000000000..c2dc075095de
+index 000000000000..7073dc4484d1
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytinyrenderer/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/mujoco-mjx/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++
++  # src / metadata
++  mujoco-main,
++
++  # build-system
 +  setuptools,
++
++  # dependencies
++  absl-py,
++  etils,
++  importlib-resources,
++  jax,
++  jaxlib,
++  mujoco,
++  scipy,
++  trimesh,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pytinyrenderer";
-+  version = "0.0.14";
++buildPythonPackage {
++  pname = "mujoco-mjx";
++  inherit (mujoco-main) src version;
++
 +  pyproject = true;
 +
-+  # github has no tags
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-X+20eYUJy5EaA6O8no3o1NWqNrHeUuuHjv7xBLlaPRU=";
-+  };
++  sourceRoot = "${mujoco-main.src.name}/mjx";
 +
-+  build-system = [
-+    setuptools
-+  ];
++  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [
-+    "pytinyrenderer"
-+  ];
++  dependencies = [
++    absl-py
++    etils
++    importlib-resources
++    jax
++    jaxlib
++    mujoco
++    scipy
++    trimesh
++  ] ++ etils.optional-dependencies.epath;
 +
-+  # There are no tests in the pypi archive
-+  doCheck = false;
++  pythonImportsCheck = [ "mujoco.mjx" ];
 +
 +  meta = {
-+    description = "Python bindings for Tiny Renderer";
-+    homepage = "https://pypi.org/project/pytinyrenderer/";
-+    license = lib.licenses.asl20;
++    description = "MuJoCo XLA (MJX)";
++    inherit (mujoco.meta) homepage changelog license;
 +    maintainers = with lib.maintainers; [ nim65s ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9abac7174fad..01db0f0e07f1 100644
+index 01db0f0e07f1..704825453925 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14898,6 +14898,8 @@ self: super: with self; {
+@@ -10123,6 +10123,8 @@ self: super: with self; {
  
-   pytimeparse2 = callPackage ../development/python-modules/pytimeparse2 { };
+   mujoco = callPackage ../development/python-modules/mujoco { inherit (pkgs) mujoco; };
  
-+  pytinyrenderer = callPackage ../development/python-modules/pytinyrenderer { };
++  mujoco-mjx = callPackage ../development/python-modules/mujoco-mjx { mujoco-main = pkgs.mujoco; };
 +
-   pytlv = callPackage ../development/python-modules/pytlv { };
+   mujson = callPackage ../development/python-modules/mujson { };
  
-   pytm = callPackage ../development/python-modules/pytm { };
+   mullvad-api = callPackage ../development/python-modules/mullvad-api { };

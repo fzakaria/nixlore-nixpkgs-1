@@ -1,19 +1,27 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vscode-extensions-update: init
-Date: Tue, 25 Mar 2025 22:44:46 +0000
-Message-ID: <389585.r2715364231@nixpkgs.nixlore.dev>
-In-Reply-To: <389585@nixpkgs.nixlore.dev>
-References: <389585@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 03:44:05 +0000
+Message-ID: <389585.rc2013339895@nixpkgs.nixlore.dev>
+In-Reply-To: <389585.patch.762fcb12a961@nixpkgs.nixlore.dev>
+References: <389585@nixpkgs.nixlore.dev> <389585.patch.762fcb12a961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389585#pullrequestreview-2715364231
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389585#discussion_r2013339895
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
+> @@ -8,13 +8,7 @@
+> [...]
+> -  coreutils,
+> -  gnused,
+> -  jq,
+> -  nix,
+> +  vscode-extensions-update-script,
+>  }:
+>  
+>  vscode-utils.buildVscodeMarketplaceExtension rec {
 
-Haven't reviewed the update script itself but this is a really nice centralization of the update scripts, it removes a lot of complexity from packages. Good job.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+Shouldn't we add the updater by default in this builder ?

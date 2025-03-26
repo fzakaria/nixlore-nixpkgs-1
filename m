@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mymindstorm" <mymindstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goobook: move to top-level
-Date: Wed, 26 Mar 2025 03:37:39 +0000
-Message-ID: <393172.rc2013335908@nixpkgs.nixlore.dev>
-In-Reply-To: <393172.rc2013332692@nixpkgs.nixlore.dev>
-References: <393172@nixpkgs.nixlore.dev> <393172.rc2013332692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zenmap: init at 7.95
+Date: Wed, 26 Mar 2025 03:38:32 +0000
+Message-ID: <393262.rc2013336518@nixpkgs.nixlore.dev>
+In-Reply-To: <393262.rc2013330510@nixpkgs.nixlore.dev>
+References: <393262@nixpkgs.nixlore.dev> <393262.rc2013330510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393172#discussion_r2013335908
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393262#discussion_r2013336518
+X-GitHub-Login: mymindstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goobook/package.nix b/pkgs/by-name/go/goobook/package.nix
-> @@ -1,46 +1,39 @@
+> diff --git a/pkgs/by-name/ze/zenmap/package.nix b/pkgs/by-name/ze/zenmap/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> -  oauth2client,
-> -  setuptools,
-> -  pyxdg,
-> +  python3,
->  }:
->  
-> -buildPythonPackage rec {
-> +python3.pkgs.buildPythonApplication rec {
+> +  build-system = with python3Packages; [
+> +    setuptools
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    wrapGAppsHook3
+> +    gobject-introspection
+> +  ];
 
-Because of cross-compiling?
+I'm not too clear on the difference as well. My understanding is that `dependencies` are for dependencies of the python code and are more invasive than `nativeBuildInputs`. E.g. if I move `nmap` to `nativeBuildInputs` it will throw an error. Because of that, I tried to limit my use of `dependencies` as much as possible.

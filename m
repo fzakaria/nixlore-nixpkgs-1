@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcpkg-tool: 2025-01-29 -> 2025-03-13
-Date: Tue, 25 Mar 2025 21:53:43 +0000
-Message-ID: <386132.merged.1742939623@nixpkgs.nixlore.dev>
-In-Reply-To: <386132@nixpkgs.nixlore.dev>
-References: <386132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/incus: add AppArmor rules
+Date: Wed, 26 Mar 2025 05:33:10 +0000
+Message-ID: <386060.c2753291920@nixpkgs.nixlore.dev>
+In-Reply-To: <386060@nixpkgs.nixlore.dev>
+References: <386060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386132
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060#issuecomment-2753291920
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fbac1f48c083f83b8d5a6efe70ea211e69696d1.
+Some [garbage was committed](https://github.com/NixOS/nixpkgs/compare/ba91cb1c210ec1ece2455b4dcdbe059876388c32..c12f9a1636daf01c2b9434e7d5ff237a9970202a) by accident.

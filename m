@@ -1,26 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Sync nix maintainers with reality
-Date: Wed, 26 Mar 2025 08:21:16 +0000
-Message-ID: <393331.rc2013602412@nixpkgs.nixlore.dev>
-In-Reply-To: <393331.patch.2681649b3e74@nixpkgs.nixlore.dev>
-References: <393331@nixpkgs.nixlore.dev> <393331.patch.2681649b3e74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.40.4 -> 3.40.5
+Date: Wed, 26 Mar 2025 08:35:50 +0000
+Message-ID: <393326.c2753598460@nixpkgs.nixlore.dev>
+In-Reply-To: <393326@nixpkgs.nixlore.dev>
+References: <393326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393331#discussion_r2013602412
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393326#issuecomment-2753598460
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -816,11 +816,14 @@ with lib.maintainers;
->      shortName = "Mercury Employees";
->    };
->  
-> +  # same as https://github.com/orgs/NixOS/teams/nix-team
->    nix = {
->      members = [
->        eelco
-> -      grahamc
+## `nixpkgs-review` result
 
-cc @nbp and @grahamc I dropped you because you seem not to maintain nix in nixpkgs and you are not in the nix team.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393326`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qgis-ltr

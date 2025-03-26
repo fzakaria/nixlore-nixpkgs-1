@@ -1,374 +1,163 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] netsurf-browser: move to by-name
-Date: Wed, 26 Mar 2025 17:25:23 +0000
-Message-ID: <393433.patch.829014a2d006@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] netsurf: drop package set
+Date: Wed, 26 Mar 2025 17:25:24 +0000
+Message-ID: <393433.patch.b36a8544ccbf@nixpkgs.nixlore.dev>
 In-Reply-To: <393433@nixpkgs.nixlore.dev>
 References: <393433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393433/commits/829014a2d00615627335727b10c3c47e82a1427d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393433/commits/b36a8544ccbf7fb430043b52790f5587141f3319
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/netsurf/browser.nix   | 152 ----------------
- .../networking/browsers/netsurf/default.nix   |   2 +-
- pkgs/by-name/ne/netsurf-browser/package.nix   | 162 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   1 -
- 4 files changed, 163 insertions(+), 154 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/browser.nix
- create mode 100644 pkgs/by-name/ne/netsurf-browser/package.nix
+ .../networking/browsers/netsurf/default.nix   | 46 -------------------
+ pkgs/by-name/im/imv/package.nix               |  4 +-
+ pkgs/development/libraries/gegl/default.nix   |  4 +-
+ pkgs/top-level/aliases.nix                    | 18 ++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 22 insertions(+), 52 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/netsurf/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/browser.nix b/pkgs/applications/networking/browsers/netsurf/browser.nix
-deleted file mode 100644
-index bc734f614071..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/browser.nix
-+++ /dev/null
-@@ -1,152 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  SDL,
--  check,
--  curl,
--  expat,
--  gperf,
--  gtk2,
--  gtk3,
--  libXcursor,
--  libXrandr,
--  libidn,
--  libjpeg,
--  libjxl,
--  libpng,
--  libwebp,
--  libxml2,
--  makeWrapper,
--  openssl,
--  perlPackages,
--  pkg-config,
--  wrapGAppsHook3,
--  xxd,
--
--  # Netsurf-specific dependencies
--  buildsystem,
--  libcss,
--  libdom,
--  libhubbub,
--  libnsbmp,
--  libnsfb,
--  libnsgif,
--  libnslog,
--  libnspsl,
--  libnsutils,
--  libparserutils,
--  libsvgtiny,
--  libutf8proc,
--  libwapcaplet,
--  nsgenbind,
--
--  # Configuration
--  uilib,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "netsurf";
--  version = "3.11";
--
--  src = fetchurl {
--    url = "http://download.netsurf-browser.org/netsurf/releases/source/netsurf-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-wopiau/uQo0FOxP4i1xECSIkWXZSLRLq8TfP0y0gHLI=";
--  };
--
--  nativeBuildInputs = [
--    makeWrapper
--    perlPackages.HTMLParser
--    perlPackages.perl
--    pkg-config
--    xxd
--  ]
--  ++ lib.optional (uilib == "gtk2" || uilib == "gtk3") wrapGAppsHook3;
--
--  buildInputs = [
--    check
--    curl
--    gperf
--    libXcursor
--    libXrandr
--    libidn
--    libjpeg
--    libjxl
--    libpng
--    libwebp
--    libxml2
--    openssl
--
--    libcss
--    libdom
--    libhubbub
--    libnsbmp
--    libnsfb
--    libnsgif
--    libnslog
--    libnspsl
--    libnsutils
--    libparserutils
--    libsvgtiny
--    libutf8proc
--    libwapcaplet
--    nsgenbind
--  ]
--  ++ lib.optionals (uilib == "framebuffer") [
--    expat
--    SDL
--  ]
--  ++ lib.optional (uilib == "gtk2") gtk2
--  ++ lib.optional (uilib == "gtk3") gtk3;
--
--  # Since at least 2018 AD, GCC and other compilers run in `-fno-common` mode as
--  # default, in order to comply with C standards and also get rid of some bad
--  # quality code. Because of this, many codebases that weren't updated need to
--  # be patched -- or the `-fcommon` flag should be explicitly passed to the
--  # compiler
--
--  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=85678
--  # https://github.com/NixOS/nixpkgs/issues/54506
--
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
--
--  env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-D_DARWIN_C_SOURCE";
--
--  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-liconv";
--
--  patchPhase = lib.optionalString stdenv.cc.isClang ''
--    runHook prePatch
--
--    substituteInPlace Makefile \
--      --replace-warn '--trace' '-t' \
--      --replace-warn '-Wimplicit-fallthrough=3' '-Wimplicit-fallthrough'
--
--    runHook postPatch
--  '';
--
--  preConfigure = ''
--    cat <<EOF > Makefile.config
--    override NETSURF_GTK_RES_PATH  := $out/share/
--    override NETSURF_USE_GRESOURCE := YES
--    EOF
--  '';
--
--  makeFlags = [
--    "PREFIX=${placeholder "out"}"
--    "TARGET=${uilib}"
--  ];
--
--  meta = {
--    homepage = "https://www.netsurf-browser.org/";
--    description = "Free, open source, small web browser";
--    mainProgram = "netsurf-gtk3";
--    longDescription = ''
--      NetSurf is a free, open source web browser. It is written in C and
--      released under the GNU Public Licence version 2. NetSurf has its own
--      layout and rendering engine entirely written from scratch. It is small and
--      capable of handling many of the web standards in use today.
--    '';
--    license = lib.licenses.gpl2Only;
--    inherit (buildsystem.meta) maintainers platforms;
--  };
--})
 diff --git a/pkgs/applications/networking/browsers/netsurf/default.nix b/pkgs/applications/networking/browsers/netsurf/default.nix
-index ef17632feb0c..9b9adf5444d9 100644
+deleted file mode 100644
+index 9b9adf5444d9..000000000000
 --- a/pkgs/applications/networking/browsers/netsurf/default.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/default.nix
-@@ -25,7 +25,7 @@ lib.makeScope pkgs.newScope (
-       }
-       .${self.ui} or null;
- 
--    browser = callPackage ./browser.nix { };
-+    browser = pkgs.netsurf-browser;
- 
-     buildsystem = pkgs.netsurf-buildsystem;
-     libcss = pkgs.libcss;
-diff --git a/pkgs/by-name/ne/netsurf-browser/package.nix b/pkgs/by-name/ne/netsurf-browser/package.nix
-new file mode 100644
-index 000000000000..48529d3c09c1
---- /dev/null
-+++ b/pkgs/by-name/ne/netsurf-browser/package.nix
-@@ -0,0 +1,162 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  SDL,
-+  check,
-+  curl,
-+  expat,
-+  gperf,
-+  gtk2,
-+  gtk3,
-+  libXcursor,
-+  libXrandr,
-+  libidn,
-+  libjpeg,
-+  libjxl,
-+  libpng,
-+  libwebp,
-+  libxml2,
-+  makeWrapper,
-+  openssl,
-+  perlPackages,
-+  pkg-config,
-+  wrapGAppsHook3,
-+  xxd,
-+
-+  # Netsurf-specific dependencies
-+  netsurf-buildsystem,
-+  libcss,
-+  libdom,
-+  libhubbub,
-+  libnsbmp,
-+  libnsfb,
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{ lib, pkgs }:
+-
+-lib.makeScope pkgs.newScope (
+-  self:
+-  let
+-    inherit (self) callPackage;
+-  in
+-  {
+-    # ui can be: gtk2, gtk3, sixel, framebuffer. Note that console display (sixel)
+-    # requires a terminal that supports `sixel` capabilities, such as mlterm
+-    # or xterm -ti 340
+-    ui = "gtk3";
+-    uilib =
+-      {
+-        "framebuffer" = "framebuffer";
+-        "gtk2" = "gtk2";
+-        "gtk3" = "gtk3";
+-        "sixel" = "framebuffer";
+-      }
+-      .${self.ui} or null; # Null will never happen
+-    SDL =
+-      {
+-        "sixel" = pkgs.SDL_sixel;
+-        "framebuffer" = pkgs.SDL;
+-      }
+-      .${self.ui} or null;
+-
+-    browser = pkgs.netsurf-browser;
+-
+-    buildsystem = pkgs.netsurf-buildsystem;
+-    libcss = pkgs.libcss;
+-    libdom = pkgs.libdom;
+-    libhubbub = pkgs.libhubbub;
+-    libnsbmp = pkgs.libnsbmp;
+-    libnsfb = pkgs.libnsfb;
+-    libnsgif = pkgs.libnsgif;
+-    libnslog = pkgs.libnslog;
+-    libnspsl = pkgs.libnspsl;
+-    libnsutils = pkgs.libnsutils;
+-    libparserutils = pkgs.libparserutils;
+-    libsvgtiny = pkgs.libsvgtiny;
+-    libutf8proc = pkgs.libutf8proc;
+-    libwapcaplet = pkgs.libwapcaplet;
+-    nsgenbind = pkgs.nsgenbind;
+-  }
+-)
+diff --git a/pkgs/by-name/im/imv/package.nix b/pkgs/by-name/im/imv/package.nix
+index aab4fe4ab54c..af7faf513f2d 100644
+--- a/pkgs/by-name/im/imv/package.nix
++++ b/pkgs/by-name/im/imv/package.nix
+@@ -33,7 +33,7 @@
+   libjxl,
+   libpng,
+   librsvg,
+-  netsurf,
 +  libnsgif,
-+  libnslog,
-+  libnspsl,
-+  libnsutils,
-+  libparserutils,
-+  libsvgtiny,
-+  libutf8proc,
-+  libwapcaplet,
-+  nsgenbind,
-+
-+  # Configuration
-+  uilib ? "gtk3",
-+}:
-+
-+assert lib.assertOneOf "uilib" uilib [
-+  "framebuffer"
-+  "gtk2"
-+  "gtk3"
-+];
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "netsurf";
-+  version = "3.11";
-+
-+  src = fetchurl {
-+    url = "http://download.netsurf-browser.org/netsurf/releases/source/netsurf-${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-wopiau/uQo0FOxP4i1xECSIkWXZSLRLq8TfP0y0gHLI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    perlPackages.HTMLParser
-+    perlPackages.perl
-+    pkg-config
-+    xxd
-+  ]
-+  ++ lib.optional (uilib == "gtk2" || uilib == "gtk3") wrapGAppsHook3;
-+
-+  buildInputs = [
-+    check
-+    curl
-+    gperf
-+    libXcursor
-+    libXrandr
-+    libidn
-+    libjpeg
-+    libjxl
-+    libpng
-+    libwebp
-+    libxml2
-+    openssl
-+    libcss
-+    libdom
-+    libhubbub
-+    libnsbmp
-+    (libnsfb.override {
-+      inherit
-+        SDL
-+        uilib
-+        ;
-+    })
-+    libnsgif
-+    libnslog
-+    libnspsl
-+    libnsutils
-+    libparserutils
-+    libsvgtiny
-+    libutf8proc
-+    libwapcaplet
-+    nsgenbind
-+  ]
-+  ++ lib.optionals (uilib == "framebuffer") [
-+    expat
-+    SDL
-+  ]
-+  ++ lib.optional (uilib == "gtk2") gtk2
-+  ++ lib.optional (uilib == "gtk3") gtk3;
-+
-+  # Since at least 2018 AD, GCC and other compilers run in `-fno-common` mode as
-+  # default, in order to comply with C standards and also get rid of some bad
-+  # quality code. Because of this, many codebases that weren't updated need to
-+  # be patched -- or the `-fcommon` flag should be explicitly passed to the
-+  # compiler
-+
-+  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=85678
-+  # https://github.com/NixOS/nixpkgs/issues/54506
-+
-+  env.NIX_CFLAGS_COMPILE = "-fcommon";
-+
-+  env.CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-D_DARWIN_C_SOURCE";
-+
-+  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-liconv";
-+
-+  patchPhase = lib.optionalString stdenv.cc.isClang ''
-+    runHook prePatch
-+
-+    substituteInPlace Makefile \
-+      --replace-warn '--trace' '-t' \
-+      --replace-warn '-Wimplicit-fallthrough=3' '-Wimplicit-fallthrough'
-+
-+    runHook postPatch
-+  '';
-+
-+  preConfigure = ''
-+    cat <<EOF > Makefile.config
-+    override NETSURF_GTK_RES_PATH  := $out/share/
-+    override NETSURF_USE_GRESOURCE := YES
-+    EOF
-+  '';
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+    "TARGET=${uilib}"
-+  ];
-+
-+  meta = {
-+    homepage = "https://www.netsurf-browser.org/";
-+    description = "Free, open source, small web browser";
-+    mainProgram = "netsurf-gtk3";
-+    longDescription = ''
-+      NetSurf is a free, open source web browser. It is written in C and
-+      released under the GNU Public Licence version 2. NetSurf has its own
-+      layout and rendering engine entirely written from scratch. It is small and
-+      capable of handling many of the web standards in use today.
-+    '';
-+    license = lib.licenses.gpl2Only;
-+    inherit (netsurf-buildsystem.meta) maintainers platforms;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ac4c5207e43..458c04bca33e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3394,7 +3394,6 @@ with pkgs;
+   libheif,
+ }:
+ 
+@@ -56,9 +56,9 @@ let
+       librsvg
+       libheif
+       libjxl
++      libnsgif
+       ;
+     libjpeg = libjpeg_turbo;
+-    inherit (netsurf) libnsgif;
    };
  
-   netsurf = recurseIntoAttrs (callPackage ../applications/networking/browsers/netsurf { });
--  netsurf-browser = netsurf.browser;
+   backendFlags = builtins.map (
+diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+index b010281d4891..9a65b4de99ec 100644
+--- a/pkgs/development/libraries/gegl/default.nix
++++ b/pkgs/development/libraries/gegl/default.nix
+@@ -16,7 +16,7 @@
+   lensfun,
+   libspiro,
+   maxflow,
+-  netsurf,
++  libnsgif,
+   pango,
+   poly2tri-c,
+   poppler,
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+     lensfun
+     libspiro
+     maxflow
+-    netsurf.libnsgif
++    libnsgif
+     pango
+     poly2tri-c
+     poppler
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 839044f332d3..dff8cded3136 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1663,6 +1663,24 @@ mapAliases {
+   netbox_3_3 = throw "netbox 3.3 series has been removed as it was EOL"; # Added 2023-09-02
+   netbox_3_5 = throw "netbox 3.5 series has been removed as it was EOL"; # Added 2024-01-22
+   netbox_3_7 = throw "netbox 3.7 series has been removed as it was EOL"; # Added 2025-04-23
++  netsurf = recurseIntoAttrs {
++    browser = lib.warnOnInstantiate "'netsurf.browser' has been renamed to 'netsurf-browser'" netsurf-browser; # Added 2025-03-26
++    buildsystem = lib.warnOnInstantiate "'netsurf.buildsystem' has been renamed to 'netsurf-buildsystem'" netsurf-buildsystem; # Added 2025-03-26
++    libcss = lib.warnOnInstantiate "'netsurf.libcss' has been renamed to 'libcss'" libcss; # Added 2025-03-26
++    libdom = lib.warnOnInstantiate "'netsurf.libdom' has been renamed to 'libdom'" libdom; # Added 2025-03-26
++    libhubbub = lib.warnOnInstantiate "'netsurf.libhubbub' has been renamed to 'libhubbub'" libhubbub; # Added 2025-03-26
++    libnsbmp = lib.warnOnInstantiate "'netsurf.libnsbmp' has been renamed to 'libnsbmp'" libnsbmp; # Added 2025-03-26
++    libnsfb = lib.warnOnInstantiate "'netsurf.libnsfb' has been renamed to 'libnsfb'" libnsfb; # Added 2025-03-26
++    libnsgif = lib.warnOnInstantiate "'netsurf.libnsgif' has been renamed to 'libnsgif'" libnsgif; # Added 2025-03-26
++    libnslog = lib.warnOnInstantiate "'netsurf.libnslog' has been renamed to 'libnslog'" libnslog; # Added 2025-03-26
++    libnspsl = lib.warnOnInstantiate "'netsurf.libnspsl' has been renamed to 'libnspsl'" libnspsl; # Added 2025-03-26
++    libnsutils = lib.warnOnInstantiate "'netsurf.libnsutils' has been renamed to 'libnsutils'" libnsutils; # Added 2025-03-26
++    libparserutils = lib.warnOnInstantiate "'netsurf.libparserutils' has been renamed to 'libparserutils'" libparserutils; # Added 2025-03-26
++    libsvgtiny = lib.warnOnInstantiate "'netsurf.libsvgtiny' has been renamed to 'libsvgtiny'" libsvgtiny; # Added 2025-03-26
++    libutf8proc = lib.warnOnInstantiate "'netsurf.libutf8proc' has been renamed to 'libutf8proc'" libutf8proc; # Added 2025-03-26
++    libwapcaplet = lib.warnOnInstantiate "'netsurf.libwapcaplet' has been renamed to 'libwapcaplet'" libwapcaplet; # Added 2025-03-26
++    nsgenbind = lib.warnOnInstantiate "'netsurf.nsgenbind' has been renamed to 'nsgenbind'" nsgenbind; # Added 2025-03-26
++  };
+   nettools = net-tools; # Added 2025-06-11
+   newt-go = fosrl-newt; # Added 2025-06-24
+   notify-sharp = throw "'notify-sharp' has been removed as it was unmaintained and depends on deprecated dbus-sharp versions"; # Added 2025-08-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 458c04bca33e..2aad380e85f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3393,8 +3393,6 @@ with pkgs;
+     withCloudUi = true;
+   };
  
+-  netsurf = recurseIntoAttrs (callPackage ../applications/networking/browsers/netsurf { });
+-
    nyxt = callPackage ../applications/networking/browsers/nyxt {
      sbcl = sbcl_2_4_6;
+     inherit (gst_all_1)

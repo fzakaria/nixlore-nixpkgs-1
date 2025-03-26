@@ -1,47 +1,101 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] netsurf.*: move to by-name
-Date: Wed, 26 Mar 2025 17:25:07 +0000
-Message-ID: <393433@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] netsurf-buildsystem: move to by-name
+Date: Wed, 26 Mar 2025 17:25:08 +0000
+Message-ID: <393433.patch.2ce9d785135a@nixpkgs.nixlore.dev>
+In-Reply-To: <393433@nixpkgs.nixlore.dev>
+References: <393433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393433/commits/2ce9d785135a536552b788d5d83eb495b13d2123
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libs are not netsurf exclusive and are used by other projects.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../browsers/netsurf/buildsystem.nix          | 27 -------------------
+ .../networking/browsers/netsurf/default.nix   |  2 +-
+ .../ne/netsurf-buildsystem/package.nix        | 27 +++++++++++++++++++
+ 3 files changed, 28 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/netsurf/buildsystem.nix
+ create mode 100644 pkgs/by-name/ne/netsurf-buildsystem/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393433
-base-commit: 248c0a88d17d4e6488721fd61a59ec16cc440262
+diff --git a/pkgs/applications/networking/browsers/netsurf/buildsystem.nix b/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
+deleted file mode 100644
+index aae1857ba079..000000000000
+--- a/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "netsurf-buildsystem";
+-  version = "1.10";
+-
+-  src = fetchurl {
+-    url = "http://download.netsurf-browser.org/libs/releases/buildsystem-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-PT451WnkRnfEsXkSm95hTGV5jis+YlMWAjnR/W6uTXk=";
+-  };
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-  ];
+-
+-  meta = {
+-    homepage = "https://www.netsurf-browser.org/";
+-    description = "NetSurf browser shared build system";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ fgaz ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/applications/networking/browsers/netsurf/default.nix b/pkgs/applications/networking/browsers/netsurf/default.nix
+index 11f9742975a6..845a115e739c 100644
+--- a/pkgs/applications/networking/browsers/netsurf/default.nix
++++ b/pkgs/applications/networking/browsers/netsurf/default.nix
+@@ -27,7 +27,7 @@ lib.makeScope pkgs.newScope (
+ 
+     browser = callPackage ./browser.nix { };
+ 
+-    buildsystem = callPackage ./buildsystem.nix { };
++    buildsystem = pkgs.netsurf-buildsystem;
+     libcss = callPackage ./libcss.nix { };
+     libdom = callPackage ./libdom.nix { };
+     libhubbub = callPackage ./libhubbub.nix { };
+diff --git a/pkgs/by-name/ne/netsurf-buildsystem/package.nix b/pkgs/by-name/ne/netsurf-buildsystem/package.nix
+new file mode 100644
+index 000000000000..aae1857ba079
+--- /dev/null
++++ b/pkgs/by-name/ne/netsurf-buildsystem/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "netsurf-buildsystem";
++  version = "1.10";
++
++  src = fetchurl {
++    url = "http://download.netsurf-browser.org/libs/releases/buildsystem-${finalAttrs.version}.tar.gz";
++    hash = "sha256-PT451WnkRnfEsXkSm95hTGV5jis+YlMWAjnR/W6uTXk=";
++  };
++
++  makeFlags = [
++    "PREFIX=$(out)"
++  ];
++
++  meta = {
++    homepage = "https://www.netsurf-browser.org/";
++    description = "NetSurf browser shared build system";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fgaz ];
++    platforms = lib.platforms.unix;
++  };
++})

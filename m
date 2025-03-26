@@ -1,17 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] petsc: refactor inputs, configureFlags; add tests, petscPackages scope
-Date: Wed, 26 Mar 2025 12:25:55 +0000
-Message-ID: <392392.r2716977494@nixpkgs.nixlore.dev>
-In-Reply-To: <392392@nixpkgs.nixlore.dev>
-References: <392392@nixpkgs.nixlore.dev>
+Subject: Re: duplicity: build fails for Black version conflict (required version `24` does not match `25.1.0`)
+Date: Wed, 26 Mar 2025 12:41:06 +0000
+Message-ID: <392506.c2754269101@nixpkgs.nixlore.dev>
+In-Reply-To: <392506@nixpkgs.nixlore.dev>
+References: <392506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392392#pullrequestreview-2716977494
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392506#issuecomment-2754269101
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+You shouldn't have to run the tests unless you're modifying the package locally, because it'll just pull from the binary cache.
 
-That looks like a nice improvement. I wasn't aware of the existence of newScope but it looks like a good fit. I'm intrigued that all the config flags for include and lib dirs are not necessary anymore. LGTM. You should squash the commit, though :)
+If you need to modify it, you can always do `duplicity.overrideAttrs { doCheck = false; }`.

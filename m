@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-cli: 0.0.29 -> 0.0.32
-Date: Wed, 26 Mar 2025 13:53:39 +0000
-Message-ID: <392281.c2754483585@nixpkgs.nixlore.dev>
-In-Reply-To: <392281@nixpkgs.nixlore.dev>
-References: <392281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 9.32.0 -> 10.0.3
+Date: Wed, 26 Mar 2025 14:13:53 +0000
+Message-ID: <392541.c2754582222@nixpkgs.nixlore.dev>
+In-Reply-To: <392541@nixpkgs.nixlore.dev>
+References: <392541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392281#issuecomment-2754483585
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392541#issuecomment-2754582222
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5319
+I wouldn't say they are typical, right now all four platforms are building on Hydra successfully.
+Something must have changed in this update.

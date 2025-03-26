@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-apiserver: 3.29.1 -> 3.29.3
-Date: Wed, 26 Mar 2025 01:38:33 +0000
-Message-ID: <393265.patch.d0076b786629@nixpkgs.nixlore.dev>
-In-Reply-To: <393265@nixpkgs.nixlore.dev>
-References: <393265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
+Date: Wed, 26 Mar 2025 01:40:04 +0000
+Message-ID: <393260.c2753029547@nixpkgs.nixlore.dev>
+In-Reply-To: <393260@nixpkgs.nixlore.dev>
+References: <393260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393265/commits/d0076b786629f97389bb062fd850eada2a3ac246
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#issuecomment-2753029547
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Running both commands on my system via my own flake, not this PR:
+```text
+../flake ❄ ❯ nix run .#copilot-language-server --impure -- --version
+1.290.0
 
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index e4932bc8e8e0..ff3b837c6dde 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -2,16 +2,16 @@
- 
- builtins.mapAttrs (pname: { doCheck ? true, mainProgram ? pname, subPackages }: buildGoModule rec {
-   inherit pname;
--  version = "3.29.1";
-+  version = "3.29.3";
- 
-   src = fetchFromGitHub {
-     owner = "projectcalico";
-     repo = "calico";
-     rev = "v${version}";
--    hash = "sha256-e/xyrFJ9t+awpU8u8uYmXFRnk92/06vI5OoClyAMKTU=";
-+    hash = "sha256-JK/iKVLXT8h+xZpkjVBEI8vfgRuoTHwWaoKikjBsJgI=";
-   };
- 
--  vendorHash = "sha256-OP3J2NE491Aivzo80OmLAyQGe3hixLTz0p9FSA897ao=";
-+  vendorHash = "sha256-dkBOhuX/tf+emLLeZ+7fI+z1pKwZLD0ZqZNxUMS32NE=";
- 
-   inherit doCheck subPackages;
- 
+../flake ❄ ❯ nix run .#copilot-language-server-fhs --impure -- --version
+1.290.0
+```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393260`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- copilot-language-server-fhs

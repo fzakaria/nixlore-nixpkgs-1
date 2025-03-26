@@ -1,19 +1,19 @@
 From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qr-backup: init at 1.1.4
-Date: Wed, 26 Mar 2025 01:54:31 +0000
-Message-ID: <392426.c2753043701@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 02:08:00 +0000
+Message-ID: <392426.c2753058112@nixpkgs.nixlore.dev>
 In-Reply-To: <392426@nixpkgs.nixlore.dev>
 References: <392426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#issuecomment-2753043701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#issuecomment-2753058112
 X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> imagemagickBig is exactly what we'd want, sounds perfect.
+`versionCheckHook` wasn’t working properly because I was calling the `(pre|post)Check` instead of `(pre|post)InstallCheck` hooks in `installCheckPhase`.
 
-Already listed :)
-`zbar` depends on the `Big` variant, so we’re already pulling it in transitively.
-So there’s no waste in using the `Big` variant for the direct dependency as well.
+`versionCheckHook` is a sanity check that makes sure the intended package version is found in the output of `--version`. Otherwise, if you forget to update a hash, Nix may silently keep using an old version, assuming it already has the source code with that hash and doesn’t need to fetch it again.
+
+Fixed now

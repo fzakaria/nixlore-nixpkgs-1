@@ -1,17 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: duplicity: build fails for Black version conflict (required version `24` does not match `25.1.0`)
-Date: Wed, 26 Mar 2025 12:41:06 +0000
-Message-ID: <392506.c2754269101@nixpkgs.nixlore.dev>
-In-Reply-To: <392506@nixpkgs.nixlore.dev>
-References: <392506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rio-stac: init at 0.10.1
+Date: Wed, 26 Mar 2025 13:24:45 +0000
+Message-ID: <392056.c2754393081@nixpkgs.nixlore.dev>
+In-Reply-To: <392056@nixpkgs.nixlore.dev>
+References: <392056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392506#issuecomment-2754269101
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392056#issuecomment-2754393081
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You shouldn't have to run the tests unless you're modifying the package locally, because it'll just pull from the binary cache.
+> Maybe it's a packaging issue on their end then... It's fine to package only the library for now. But it would be better to at least open an issue upstream.
 
-If you need to modify it, you can always do `duplicity.overrideAttrs { doCheck = false; }`.
+Thanks @GaetanLepage !
+
+I have added a comment in the file. For now I'm not opening an issue upstream.

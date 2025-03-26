@@ -1,48 +1,50 @@
-From: "digitalrane" <digitalrane@users.noreply.github.com>
+From: "Rane" <rane+git@junkyard.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: Add rane as a maintainer, and to the Xen team
-Date: Wed, 26 Mar 2025 05:49:03 +0000
-Message-ID: <393306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: Add rane as a maintainer, and to the Xen team
+Date: Wed, 26 Mar 2025 05:49:04 +0000
+Message-ID: <393306.patch.009ec1d3141c@nixpkgs.nixlore.dev>
+In-Reply-To: <393306@nixpkgs.nixlore.dev>
+References: <393306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393306/commits/009ec1d3141c9ecf2c3ab3b951428890f2c40e6f
 X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR re-adds me to the maintainers list, and to the Xen maintainers team.
-I'd previous excused myself in #356074 due to other commitments and no NixOS use, but I'm back in action.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 8 ++++++++
+ maintainers/team-list.nix       | 1 +
+ 2 files changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393306
-base-commit: 9c213ed8beda030e6fbc43456ccba0a70b90077f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ded32a943da7..306766e7c998 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19822,6 +19822,14 @@
+     githubId = 5653911;
+     name = "Rampoina";
+   };
++  rane = {
++    name = "Rane";
++    email = "rane+git@junkyard.systems";
++    matrix = "@rane:junkyard.systems";
++    github = "digitalrane";
++    githubId = 1829286;
++    keys = [ { fingerprint = "EBB6 0EE1 488F D04C D922  C039 AE96 1AF5 9D40 10B5"; } ];
++  };
+   ranfdev = {
+     email = "ranfdev@gmail.com";
+     name = "Lorenzo Miglietta";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 61a40c13ac3b..a27ed96e443a 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -1162,6 +1162,7 @@ with lib.maintainers;
+       hehongbo
+       lach
+       sigmasquadron
++      rane
+     ];
+     scope = "Maintain the Xen Project Hypervisor and the related tooling ecosystem.";
+     shortName = "Xen Project Hypervisor";

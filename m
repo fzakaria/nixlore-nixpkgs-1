@@ -1,29 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.{nix_2_28,nix_2_26}: switch simplified meson build
-Date: Wed, 26 Mar 2025 21:36:28 +0000
-Message-ID: <393509.c2755800190@nixpkgs.nixlore.dev>
-In-Reply-To: <393509@nixpkgs.nixlore.dev>
-References: <393509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.blivet: 3.12.0 -> 3.12.1
+Date: Wed, 26 Mar 2025 21:36:45 +0000
+Message-ID: <393147.r2718672353@nixpkgs.nixlore.dev>
+In-Reply-To: <393147@nixpkgs.nixlore.dev>
+References: <393147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393509#issuecomment-2755800190
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393147#pullrequestreview-2718672353
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393509`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- nixVersions.latest
-- nixVersions.latest.dev
-- nixVersions.latest.doc
-- nixVersions.latest.man
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

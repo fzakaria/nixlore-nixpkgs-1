@@ -1,12 +1,12 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.mujoco-mjx: init at 3.3.0
-Date: Wed, 26 Mar 2025 13:44:34 +0000
-Message-ID: <393394.patch.9a6297dc5e81@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.brax: init at 0.12.1
+Date: Wed, 26 Mar 2025 13:44:35 +0000
+Message-ID: <393394.patch.555d7ca7db05@nixpkgs.nixlore.dev>
 In-Reply-To: <393394@nixpkgs.nixlore.dev>
 References: <393394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393394/commits/9a6297dc5e8197d53fe7aa02ee847babdbfbb628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393394/commits/555d7ca7db059977b7a8150a8950752a2cdaeead
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,77 +14,140 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- .../python-modules/mujoco-mjx/default.nix     | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/mujoco-mjx/default.nix
+ .../python-modules/brax/default.nix           | 113 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 115 insertions(+)
+ create mode 100644 pkgs/development/python-modules/brax/default.nix
 
-diff --git a/pkgs/development/python-modules/mujoco-mjx/default.nix b/pkgs/development/python-modules/mujoco-mjx/default.nix
+diff --git a/pkgs/development/python-modules/brax/default.nix b/pkgs/development/python-modules/brax/default.nix
 new file mode 100644
-index 000000000000..7073dc4484d1
+index 000000000000..5610ee08f322
 --- /dev/null
-+++ b/pkgs/development/python-modules/mujoco-mjx/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/brax/default.nix
+@@ -0,0 +1,113 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+
-+  # src / metadata
-+  mujoco-main,
++  fetchFromGitHub,
++  stdenv,
 +
 +  # build-system
 +  setuptools,
 +
 +  # dependencies
 +  absl-py,
++  dm-env,
 +  etils,
-+  importlib-resources,
++  flask,
++  flask-cors,
++  flax,
++  grpcio,
++  gym,
 +  jax,
 +  jaxlib,
++  jaxopt,
++  jinja2,
++  ml-collections,
 +  mujoco,
++  mujoco-mjx,
++  numpy,
++  optax,
++  orbax-checkpoint,
++  pillow,
++  pytinyrenderer,
 +  scipy,
++  tensorboardx,
 +  trimesh,
++
++  # tests
++  pytestCheckHook,
++  pytest-xdist,
++  transforms3d,
 +}:
 +
-+buildPythonPackage {
-+  pname = "mujoco-mjx";
-+  inherit (mujoco-main) src version;
-+
++buildPythonPackage rec {
++  pname = "brax";
++  version = "0.12.1";
 +  pyproject = true;
 +
-+  sourceRoot = "${mujoco-main.src.name}/mjx";
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "brax";
++    tag = "v${version}";
++    hash = "sha256-whkkqTTy5CY6soyS5D7hWtBZuVHc6si1ArqwLgzHDkw=";
++  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++  ];
 +
 +  dependencies = [
 +    absl-py
++    # TODO: remove dm_env after dropping legacy v1 code
++    dm-env
 +    etils
-+    importlib-resources
++    flask
++    flask-cors
++    flax
++    # TODO: remove grpcio and gym after dropping legacy v1 code
++    grpcio
++    gym
 +    jax
 +    jaxlib
++    jaxopt
++    jinja2
++    ml-collections
 +    mujoco
++    mujoco-mjx
++    numpy
++    optax
++    orbax-checkpoint
++    pillow
++    # TODO: remove pytinyrenderer after dropping legacy v1 code
++    pytinyrenderer
 +    scipy
++    tensorboardx
 +    trimesh
-+  ] ++ etils.optional-dependencies.epath;
++  ];
 +
-+  pythonImportsCheck = [ "mujoco.mjx" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-xdist
++    transforms3d
++  ];
++
++  disabledTests = lib.optionals stdenv.hostPlatform.isAarch64 [
++    # Flaky:
++    # AssertionError: Array(-0.00135638, dtype=float32) != 0.0 within 0.001 delta (Array(0.00135638, dtype=float32) difference)
++    "test_pendulum_period2"
++  ];
++
++  disabledTestPaths = [
++    # ValueError: matmul: Input operand 1 has a mismatch in its core dimension
++    "brax/generalized/constraint_test.py"
++  ];
++
++  pythonImportsCheck = [
++    "brax"
++  ];
 +
 +  meta = {
-+    description = "MuJoCo XLA (MJX)";
-+    inherit (mujoco.meta) homepage changelog license;
++    description = "Massively parallel rigidbody physics simulation on accelerator hardware";
++    homepage = "https://github.com/google/brax";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ nim65s ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01db0f0e07f1..704825453925 100644
+index 704825453925..d09c74ea223f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10123,6 +10123,8 @@ self: super: with self; {
+@@ -2010,6 +2010,8 @@ self: super: with self; {
  
-   mujoco = callPackage ../development/python-modules/mujoco { inherit (pkgs) mujoco; };
+   bravia-tv = callPackage ../development/python-modules/bravia-tv { };
  
-+  mujoco-mjx = callPackage ../development/python-modules/mujoco-mjx { mujoco-main = pkgs.mujoco; };
++  brax = callPackage ../development/python-modules/brax { };
 +
-   mujson = callPackage ../development/python-modules/mujson { };
+   breathe = callPackage ../development/python-modules/breathe { };
  
-   mullvad-api = callPackage ../development/python-modules/mullvad-api { };
+   breezy = callPackage ../development/python-modules/breezy { };

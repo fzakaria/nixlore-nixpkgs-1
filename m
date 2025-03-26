@@ -1,30 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.{nix_2_28,nix_2_26}: switch simplified meson build
-Date: Wed, 26 Mar 2025 21:57:46 +0000
-Message-ID: <393509.rc2015053477@nixpkgs.nixlore.dev>
-In-Reply-To: <393509.patch.abd52dd8723a@nixpkgs.nixlore.dev>
-References: <393509@nixpkgs.nixlore.dev> <393509.patch.abd52dd8723a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyspiflash: 0.6.3 -> 0.6.5
+Date: Wed, 26 Mar 2025 21:58:02 +0000
+Message-ID: <393341.r2718704827@nixpkgs.nixlore.dev>
+In-Reply-To: <393341@nixpkgs.nixlore.dev>
+References: <393341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393509#discussion_r2015053477
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393341#pullrequestreview-2718704827
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common-meson.nix b/pkgs/tools/package-management/nix/common-meson.nix
-> @@ -0,0 +1,286 @@
-> [...]
-> +  # passthru tests
-> +  pkgsi686Linux,
-> +  pkgsStatic,
-> +  runCommand,
-> +  pkgs,
-> +}:
-> +let
-> +  self = stdenv.mkDerivation {
+Approved.
 
-I believe it's better to use `finalAttrs.finalPackage` rather than a let-bound `self`, isn't it?
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

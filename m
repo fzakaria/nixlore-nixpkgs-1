@@ -1,17 +1,29 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] readest: 0.9.23 -> 0.9.28
-Date: Wed, 26 Mar 2025 19:40:41 +0000
-Message-ID: <392500.r2718448356@nixpkgs.nixlore.dev>
-In-Reply-To: <392500@nixpkgs.nixlore.dev>
-References: <392500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport_16: 16.4.17 -> 16.4.18; teleport_17: 17.3.3 -> 17.4.0
+Date: Wed, 26 Mar 2025 19:53:03 +0000
+Message-ID: <392197.c2755602899@nixpkgs.nixlore.dev>
+In-Reply-To: <392197@nixpkgs.nixlore.dev>
+References: <392197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392500#pullrequestreview-2718448356
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392197#issuecomment-2755602899
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392197`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_17
+- teleport_17.client

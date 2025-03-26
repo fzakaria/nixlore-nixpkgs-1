@@ -1,26 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcl: 1.9.2 -> 1.9.3
-Date: Wed, 26 Mar 2025 16:42:21 +0000
-Message-ID: <393424.c2755063863@nixpkgs.nixlore.dev>
-In-Reply-To: <393424@nixpkgs.nixlore.dev>
-References: <393424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itgmania: 1.0.0 -> 1.0.1
+Date: Wed, 26 Mar 2025 16:47:25 +0000
+Message-ID: <393276.c2755077035@nixpkgs.nixlore.dev>
+In-Reply-To: <393276@nixpkgs.nixlore.dev>
+References: <393276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393424#issuecomment-2755063863
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393276#issuecomment-2755077035
+X-GitHub-Login: Maxwell-lt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ITGmania 1.0.1 has not yet had a final release, this version will likely be overwritten. If that happens, this will fail to build as the tag will point to a different commit.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393424`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- abcl
+The final release is expected to occur within a few hours. I'll check at that point whether the hash matches what's in this PR, and if not I can manually create a new 1.0.1 update PR.

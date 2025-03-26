@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.{nix_2_28,nix_2_26}: switch simplified meson build
-Date: Wed, 26 Mar 2025 22:19:59 +0000
-Message-ID: <393509.rc2015072311@nixpkgs.nixlore.dev>
-In-Reply-To: <393509.rc2015053477@nixpkgs.nixlore.dev>
-References: <393509@nixpkgs.nixlore.dev> <393509.rc2015053477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall-proxy: 0.15.9 -> 0.15.10
+Date: Wed, 26 Mar 2025 22:20:18 +0000
+Message-ID: <393460.r2718735394@nixpkgs.nixlore.dev>
+In-Reply-To: <393460@nixpkgs.nixlore.dev>
+References: <393460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393509#discussion_r2015072311
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393460#pullrequestreview-2718735394
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common-meson.nix b/pkgs/tools/package-management/nix/common-meson.nix
-> @@ -0,0 +1,286 @@
-> [...]
-> +  # passthru tests
-> +  pkgsi686Linux,
-> +  pkgsStatic,
-> +  runCommand,
-> +  pkgs,
-> +}:
-> +let
-> +  self = stdenv.mkDerivation {
+Approved.
 
-I didn't know about finalPackage.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

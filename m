@@ -1,78 +1,113 @@
 From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pytest-fixture-classes: init at 1.0.3
-Date: Wed, 26 Mar 2025 09:42:29 +0000
-Message-ID: <393351.patch.3d6bcc3c4e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.cadwyn: init at 5.4.4
+Date: Wed, 26 Mar 2025 09:42:30 +0000
+Message-ID: <393351.patch.aafb6e2c8d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <393351@nixpkgs.nixlore.dev>
 References: <393351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351/commits/3d6bcc3c4e30fcc7654b19554274f92655a4f97b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351/commits/aafb6e2c8d3acabb174e8a1a224558145ce09725
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../pytest-fixture-classes/default.nix        | 39 +++++++++++++++++++
+ .../python-modules/cadwyn/default.nix         | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-fixture-classes/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cadwyn/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-fixture-classes/default.nix b/pkgs/development/python-modules/pytest-fixture-classes/default.nix
+diff --git a/pkgs/development/python-modules/cadwyn/default.nix b/pkgs/development/python-modules/cadwyn/default.nix
 new file mode 100644
-index 000000000000..aa567afe7806
+index 000000000000..b483cc3675b9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-fixture-classes/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/cadwyn/default.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
++  hatchling,
 +  pytestCheckHook,
++  # runtime dependencies
++  fastapi,
++  issubclass,
++  jinja2,
++  pydantic,
++  starlette,
 +  typing-extensions,
-+  pytest,
++  typing-inspection,
++  # test dependencies
++  dirty-equals,
++  httpx,
++  inline-snapshot,
++  pydantic-settings,
++  pytest-fixture-classes,
++  python-multipart,
++  svcs,
++  typer,
++  uvicorn,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-fixture-classes";
-+  version = "1.0.3";
++  pname = "cadwyn";
++  version = "5.4.4";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "zmievsa";
-+    repo = "pytest-fixture-classes";
++    repo = "cadwyn";
 +    tag = version;
-+    hash = "sha256-A3HsDhCGxoJnkl841tZ/7lIn8UyGy5NRjVWODZV7aOQ=";
++    hash = "sha256-u5TNk0sATdTIEvM0Ri5U+o7/3gCG5Y+BTp3GGuBQAvE=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
++    fastapi
++    issubclass
++    jinja2
++    pydantic
++    starlette
 +    typing-extensions
++    typing-inspection
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_fixture_classes" ];
++  pythonImportsCheck = [ "cadwyn" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    dirty-equals
++    httpx
++    inline-snapshot
++    pydantic-settings
++    pytestCheckHook
++    pytest-fixture-classes
++    python-multipart
++    svcs
++    typer
++    uvicorn
++  ];
 +
 +  meta = {
-+    description = "Fixtures as classes that work well with dependency injection, autocompletetion, type checkers, and language servers";
-+    homepage = "https://github.com/zmievsa/pytest-fixture-classes";
++    description = "Production-ready community-driven modern Stripe-like API versioning in FastAPI";
++    homepage = "https://github.com/zmievsa/cadwyn";
++    changelog = "https://github.com/zmievsa/cadwyn/releases/tag/${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ taranarmo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c098d1652250..3f4e670d629a 100644
+index 3f4e670d629a..fe204cb36216 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14223,6 +14223,8 @@ self: super: with self; {
+@@ -2230,6 +2230,8 @@ self: super: with self; {
  
-   pytest-filter-subpackage = callPackage ../development/python-modules/pytest-filter-subpackage { };
+   cachy = callPackage ../development/python-modules/cachy { };
  
-+  pytest-fixture-classes = callPackage ../development/python-modules/pytest-fixture-classes { };
++  cadwyn = callPackage ../development/python-modules/cadwyn { };
 +
-   pytest-fixture-config = callPackage ../development/python-modules/pytest-fixture-config { };
- 
-   pytest-flake8 = callPackage ../development/python-modules/pytest-flake8 { };
+   caffe = toPythonModule (
+     pkgs.caffe.override {
+       pythonSupport = true;

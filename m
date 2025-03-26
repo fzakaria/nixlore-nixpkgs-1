@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.thespian: 3.10.7 -> 4.0.0
-Date: Tue, 25 Mar 2025 22:40:56 +0000
-Message-ID: <381185.merged.1742942456@nixpkgs.nixlore.dev>
-In-Reply-To: <381185@nixpkgs.nixlore.dev>
-References: <381185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.6 -> 3.2.7
+Date: Wed, 26 Mar 2025 10:36:17 +0000
+Message-ID: <381311.c2753956953@nixpkgs.nixlore.dev>
+In-Reply-To: <381311@nixpkgs.nixlore.dev>
+References: <381311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381185
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381311#issuecomment-2753956953
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ba2e59f1b408153887a8850fb03a08d859e23a4.
+https://github.com/ruby/ruby/releases/tag/v3_2_8 released

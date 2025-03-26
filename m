@@ -1,39 +1,18 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "rafaelpirolla" <rafaelpirolla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] survex: fix and enable strictDeps
-Date: Wed, 26 Mar 2025 12:31:26 +0000
-Message-ID: <393383.patch.fa36b8fdedb1@nixpkgs.nixlore.dev>
-In-Reply-To: <393383@nixpkgs.nixlore.dev>
-References: <393383@nixpkgs.nixlore.dev>
+Subject: autoraise: compile with EXPERIMENTAL_FOCUS_FIRST flag
+Date: Wed, 26 Mar 2025 12:33:41 +0000
+Message-ID: <393384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393383/commits/fa36b8fdedb16a1e2667723c8185c40ef93605b5
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393384
+X-GitHub-Login: rafaelpirolla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/survex/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+https://github.com/NixOS/nixpkgs/blob/f0946fa5f1fb876a9dc2e1850d9d3a4e3f914092/pkgs/by-name/au/autoraise/package.nix#L24
 
-diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-index a3e42d9121fb..f49e5db55a6a 100644
---- a/pkgs/applications/misc/survex/default.nix
-+++ b/pkgs/applications/misc/survex/default.nix
-@@ -57,10 +57,16 @@ stdenv.mkDerivation rec {
-       libX11
-     ];
- 
-+  strictDeps = true;
-+
-   postPatch = ''
-     patchShebangs .
-   '';
- 
-+  configureFlags = [
-+    "WX_CONFIG=${lib.getExe' (lib.getDev wxGTK32) "wx-config"}"
-+  ];
-+
-   enableParallelBuilding = true;
-   doCheck = (!stdenv.hostPlatform.isDarwin); # times out
-   enableParallelChecking = false;
+Would be awesome if it would be compiled with the EXPERIMENTAL_FOCUS_FIRST flag set.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/393384

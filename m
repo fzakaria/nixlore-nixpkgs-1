@@ -1,30 +1,21 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Wed, 26 Mar 2025 18:57:56 +0000
-Message-ID: <393448.rc2014827500@nixpkgs.nixlore.dev>
-In-Reply-To: <393448.rc2014794409@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev> <393448.rc2014794409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/systems: use Darwin architecture names for `config` and `uname`
+Date: Wed, 26 Mar 2025 18:57:59 +0000
+Message-ID: <393213.c2755468525@nixpkgs.nixlore.dev>
+In-Reply-To: <393213@nixpkgs.nixlore.dev>
+References: <393213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2014827500
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393213#issuecomment-2755468525
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "opkssh";
-> +    rev = version;
-> +    hash = "sha256-RtTo/wj4v+jtJ4xZJD0YunKtxT7zZ1esgJOSEtxnLOg=";
-> +  };
-> +
-> +  vendorHash = "sha256-MK7lEBKMVZv4jbYY2Vf0zYjw7YV+13tB0HkO3tCqzEI=";
-> +
-> +  meta = with lib; {
+> I’m working on bootstrapping GHC on the community builder, which will hopefully finish before that :)
 
-That pattern is old and shouldn't be introduced anymore
-See https://github.com/NixOS/nixpkgs/issues/208242
+We have answers: turns out the fix was broken in the first place and you're going to accidentally fix it. Thank you!!!
 
-It's fine for `lib.maintainers`, but a general `with lib;` should be avoided
+```
+Warning: supplying the --target arm64-apple-darwin != aarch64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
+```

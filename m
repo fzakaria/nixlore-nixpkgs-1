@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-replay-source: 1.8.0 -> 1.8.1
-Date: Wed, 26 Mar 2025 21:44:45 +0000
-Message-ID: <393251.merged.1743025485@nixpkgs.nixlore.dev>
-In-Reply-To: <393251@nixpkgs.nixlore.dev>
-References: <393251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calico-pod2daemon: 3.29.1 -> 3.29.3
+Date: Wed, 26 Mar 2025 21:46:12 +0000
+Message-ID: <393268.c2755816794@nixpkgs.nixlore.dev>
+In-Reply-To: <393268@nixpkgs.nixlore.dev>
+References: <393268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393268#issuecomment-2755816794
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1859cd0c4750dcd57a0fb0b2f953c0bbdcb3e666.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/393264

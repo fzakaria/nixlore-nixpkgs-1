@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] androidenv: simplify updating, track latest, and recurseIntoAttrs all packages
-Date: Wed, 26 Mar 2025 06:08:46 +0000
-Message-ID: <379534.c2753338685@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 06:16:45 +0000
+Message-ID: <379534.c2753350654@nixpkgs.nixlore.dev>
 In-Reply-To: <379534@nixpkgs.nixlore.dev>
 References: <379534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2753338685
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2753350654
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm. I think we may just need to regenerate the repo.json with the update script. May have a few cycles to spend on that soon...
+I am just wondering if anything can be done about the hash mismatch, if upstream decides to modify it without creating a new tag/release, it will just error out, without regular maintenance.

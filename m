@@ -1,52 +1,56 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netsurf.libsvgtiny: fix build on GCC 14
-Date: Wed, 26 Mar 2025 23:34:25 +0000
-Message-ID: <393543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netsurf.libsvgtiny: fix build on GCC 14
+Date: Wed, 26 Mar 2025 23:34:26 +0000
+Message-ID: <393543.patch.bc0d96b69fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <393543@nixpkgs.nixlore.dev>
+References: <393543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393543/commits/bc0d96b69fb719b8c3aaf21f6f058762a34598c3
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull patch from unreleased upstream which fix calloc argument order error.
-
-References:
-- https://github.com/NixOS/nixpkgs/pull/393228
-- https://github.com/NixOS/nixpkgs/pull/393229
-- https://github.com/NixOS/nixpkgs/issues/388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/netsurf/libsvgtiny.nix      | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393543
-base-commit: d29ca634b245635f9063752c341241c1ee18bc14
+diff --git a/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix b/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
+index bcdc561da2d1..7afe97c3bf9a 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   gperf,
+   pkg-config,
+   buildsystem,
+@@ -20,6 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-w1cifwLoP7KnaxK5ARkaCCIp2x8Ac2Lo8xx1RRDCoBw=";
+   };
+ 
++  patches = [
++    # fixes libdom build on gcc 14 due to calloc-transposed-args warning
++    # remove on next release
++    (fetchpatch {
++      name = "fix-calloc-transposed-args.patch";
++      url = "https://source.netsurf-browser.org/libsvgtiny.git/patch/?id=9d14633496ae504557c95d124b97a71147635f04";
++      hash = "sha256-IRWWjyFXd+lWci/bKR9uPDKbP3ttK6zNB6Cy5bv4huc=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     gperf
+     pkg-config
+@@ -38,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
+   ];
+ 
++  enableParallelBuilding = true;
++
+   meta = {
+     homepage = "https://www.netsurf-browser.org/projects/libsvgtiny/";
+     description = "NetSurf SVG decoder";

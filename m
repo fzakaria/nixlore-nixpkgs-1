@@ -1,15 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.608 -> 0.0.610
-Date: Wed, 26 Mar 2025 18:00:22 +0000
-Message-ID: <391190.closed.1743012022@nixpkgs.nixlore.dev>
-In-Reply-To: <391190@nixpkgs.nixlore.dev>
-References: <391190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests.limine.bios: init
+Date: Wed, 26 Mar 2025 18:22:50 +0000
+Message-ID: <391368.c2755389438@nixpkgs.nixlore.dev>
+In-Reply-To: <391368@nixpkgs.nixlore.dev>
+References: <391368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391190
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391368#issuecomment-2755389438
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased after Limine was updated to 9.2.1.

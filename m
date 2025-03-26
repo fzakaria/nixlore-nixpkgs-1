@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itgmania: 1.0.0 -> 1.0.1
-Date: Wed, 26 Mar 2025 02:45:18 +0000
-Message-ID: <393276.patch.5193070a4e21@nixpkgs.nixlore.dev>
-In-Reply-To: <393276@nixpkgs.nixlore.dev>
-References: <393276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stellar-cli: init at 22.8.1
+Date: Wed, 26 Mar 2025 02:52:42 +0000
+Message-ID: <393075.rc2013307262@nixpkgs.nixlore.dev>
+In-Reply-To: <393075.patch.130d85b5f765@nixpkgs.nixlore.dev>
+References: <393075@nixpkgs.nixlore.dev> <393075.patch.130d85b5f765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393276/commits/5193070a4e2144305cc415fce9632a30c7999f35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393075#discussion_r2013307262
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itgmania/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stellar-cli/package.nix b/pkgs/by-name/st/stellar-cli/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "stellar-cli";
+> +  version = "22.6.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "stellar";
+> +    repo = "stellar-cli";
+> +    tag = "v${version}";
 
-diff --git a/pkgs/by-name/it/itgmania/package.nix b/pkgs/by-name/it/itgmania/package.nix
-index 9247d8596b47..6a29cde5e9fa 100644
---- a/pkgs/by-name/it/itgmania/package.nix
-+++ b/pkgs/by-name/it/itgmania/package.nix
-@@ -23,14 +23,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "itgmania";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "itgmania";
-     repo = "itgmania";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-GzpsyyjR7NhgCQ9D7q8G4YU7HhV1C1es1C1355gHnV8=";
-+    hash = "sha256-CD39u6QNicTqpOOVL4jXbD8nyssGfKwBq0yqq6P2Dsc=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "stellar-cli";
+  version = "22.6.0";
+
+  src = fetchFromGitHub {
+    owner = "stellar";
+    repo = "stellar-cli";
+    tag = "v${finalAttrs.version}";
+```

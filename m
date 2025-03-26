@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtickit: split package in dev, man and out outputs and fix cross compilation
-Date: Wed, 26 Mar 2025 10:26:30 +0000
-Message-ID: <393247.c2753915026@nixpkgs.nixlore.dev>
-In-Reply-To: <393247@nixpkgs.nixlore.dev>
-References: <393247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nettee: 0.3.4 -> 0.3.5, switch to SourceForge, fix build
+Date: Wed, 26 Mar 2025 10:31:51 +0000
+Message-ID: <393218.r2716653351@nixpkgs.nixlore.dev>
+In-Reply-To: <393218@nixpkgs.nixlore.dev>
+References: <393218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393247#issuecomment-2753915026
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393218#pullrequestreview-2716653351
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5316
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

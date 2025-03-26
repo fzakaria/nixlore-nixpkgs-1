@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kornia-rs: use fetchCargoVendor
-Date: Wed, 26 Mar 2025 11:28:23 +0000
-Message-ID: <391871.merged.1742988503@nixpkgs.nixlore.dev>
-In-Reply-To: <391871@nixpkgs.nixlore.dev>
-References: <391871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ticker: fix version set at buildtime
+Date: Wed, 26 Mar 2025 12:48:40 +0000
+Message-ID: <391684.merged.1742993320@nixpkgs.nixlore.dev>
+In-Reply-To: <391684@nixpkgs.nixlore.dev>
+References: <391684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391871
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391684
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cc9649bfe45ca6875c5509811c4e28e52799087.
+Merged into master as 7399befd42fd2ad3aff1589ef727663dd0e011dc.

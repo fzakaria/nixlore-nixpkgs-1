@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ansible-core: 2.18.3 -> 2.18.4
-Date: Wed, 26 Mar 2025 02:57:00 +0000
-Message-ID: <393277.patch.d99a9f820bfc@nixpkgs.nixlore.dev>
-In-Reply-To: <393277@nixpkgs.nixlore.dev>
-References: <393277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stellar-cli: init at 22.8.1
+Date: Wed, 26 Mar 2025 03:00:43 +0000
+Message-ID: <393075.rc2013312430@nixpkgs.nixlore.dev>
+In-Reply-To: <393075.patch.130d85b5f765@nixpkgs.nixlore.dev>
+References: <393075@nixpkgs.nixlore.dev> <393075.patch.130d85b5f765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393277/commits/d99a9f820bfc2db2a2240a7a3d07f4a18f6d7b26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393075#discussion_r2013312430
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stellar-cli/package.nix b/pkgs/by-name/st/stellar-cli/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +      --bash <($out/bin/stellar completion --shell bash) \
+> +      --fish <($out/bin/stellar completion --shell fish) \
+> +      --zsh <($out/bin/stellar completion --shell zsh)
+> +  '';
+> +
+> +  meta = {
+> +    description = "CLI for Stellar developers ";
+> +    homepage = "https://github.com/stellar/stellar-cli";
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index 7cf89891c004..090b58a2411d 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-core";
--  version = "2.18.3";
-+  version = "2.18.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "ansible_core";
-     inherit version;
--    hash = "sha256-jE6spAhFI44mAbm8nb+9T27TUCy4smMnifdc5Hir/e4=";
-+    hash = "sha256-4fj1wzVGNisO6TPglpo7o2S0hlFab6G8Jeu12V+OxfQ=";
-   };
- 
-   # ansible_connection is already wrapped, so don't pass it through
+```suggestion
+    homepage = "https://github.com/stellar/stellar-cli";
+    changelog = "https://github.com/stellar/stellar-cli/releases/tag/v${finalAttrs.version}";
+
+```

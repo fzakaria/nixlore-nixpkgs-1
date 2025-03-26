@@ -1,15 +1,19 @@
-From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itgmania: 1.0.0 -> 1.0.1
-Date: Wed, 26 Mar 2025 16:58:53 +0000
-Message-ID: <393276.closed.1743008333@nixpkgs.nixlore.dev>
-In-Reply-To: <393276@nixpkgs.nixlore.dev>
-References: <393276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixVersions.nix_2_26: fix cross"
+Date: Wed, 26 Mar 2025 17:02:40 +0000
+Message-ID: <393428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393276
-X-GitHub-Login: Maxwell-lt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393428
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reverts NixOS/nixpkgs#392832
+
+Broke eval.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393428
+base-commit: 80852687b356562fd10b67fc93d803d154c7fee5

@@ -1,47 +1,124 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "heisfer" <heisfer@refract.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zoxide: init module
-Date: Wed, 26 Mar 2025 20:14:43 +0000
-Message-ID: <393493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zoxide: init module
+Date: Wed, 26 Mar 2025 20:14:44 +0000
+Message-ID: <393493.patch.825381d5ed73@nixpkgs.nixlore.dev>
+In-Reply-To: <393493@nixpkgs.nixlore.dev>
+References: <393493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393493/commits/825381d5ed73b78ce38cdd35474ef5ed3de1762f
 X-GitHub-Login: heisfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added zoxide module. have been using it in my nixos configurations. Tested with all 4 shells.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/zoxide.nix             | 72 +++++++++++++++++++
+ 3 files changed, 75 insertions(+)
+ create mode 100644 nixos/modules/programs/zoxide.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393493
-base-commit: 3c2abf154019abe0c8a55b15c4162abf9d98d878
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 80ab576b438c..4ebf4f30bd63 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -150,6 +150,8 @@
+ 
+ - [duckdns](https://www.duckdns.org), free dynamic DNS. Available with [services.duckdns](options.html#opt-services.duckdns.enable)
+ 
++- [Zoxide](https://github.com/ajeetdsouza/zoxide), a smarter cd command, inspired by z and autojump. Available as [programs.zoxide](options.html#opt-programs.zoxide.enable)
++
+ - [victorialogs][https://docs.victoriametrics.com/victorialogs/], log database from VictoriaMetrics. Available as [services.victorialogs](#opt-services.victorialogs.enable)
+ 
+ - [gokapi](https://github.com/Forceu/Gokapi), Lightweight selfhosted Firefox Send alternative without public upload. AWS S3 supported. Available with [services.gokapi](options.html#opt-services.gokapi.enable)
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 902503335169..05ade64f3f4b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -353,6 +353,7 @@
+   ./programs/ydotool.nix
+   ./programs/yubikey-touch-detector.nix
+   ./programs/zmap.nix
++  ./programs/zoxide.nix
+   ./programs/zsh/oh-my-zsh.nix
+   ./programs/zsh/zsh-autoenv.nix
+   ./programs/zsh/zsh-autosuggestions.nix
+diff --git a/nixos/modules/programs/zoxide.nix b/nixos/modules/programs/zoxide.nix
+new file mode 100644
+index 000000000000..de85259d0100
+--- /dev/null
++++ b/nixos/modules/programs/zoxide.nix
+@@ -0,0 +1,72 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  inherit (lib.options) mkEnableOption mkPackageOption mkOption;
++  inherit (lib.modules) mkIf;
++  inherit (lib.meta) getExe;
++  inherit (lib.types) listOf str;
++  inherit (lib.strings) concatStringsSep;
++
++  cfg = config.programs.zoxide;
++
++  cfgFlags = concatStringsSep " " cfg.flags;
++
++in
++{
++  options.programs.zoxide = {
++    enable = mkEnableOption "zoxide, a smarter cd command that learns your habits";
++    package = mkPackageOption pkgs "zoxide" { };
++
++    enableBashIntegration = mkEnableOption "Bash integration" // {
++      default = true;
++    };
++    enableZshIntegration = mkEnableOption "Zsh integration" // {
++      default = true;
++    };
++    enableFishIntegration = mkEnableOption "Fish integration" // {
++      default = true;
++    };
++    enableXonshIntegration = mkEnableOption "Xonsh integration" // {
++      default = true;
++    };
++
++    flags = mkOption {
++      type = listOf str;
++      default = [ ];
++      example = [
++        "--no-cmd"
++        "--cmd j"
++      ];
++      description = ''
++        List of flags for zoxide init
++      '';
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    programs = {
++      zsh.interactiveShellInit = mkIf cfg.enableZshIntegration ''
++        eval "$(${getExe cfg.package} init zsh ${cfgFlags} )"
++      '';
++      bash.interactiveShellInit = mkIf cfg.enableBashIntegration ''
++        eval "$(${getExe cfg.package} init bash ${cfgFlags} )"
++      '';
++      fish.interactiveShellInit = mkIf cfg.enableFishIntegration ''
++        ${getExe cfg.package} init fish ${cfgFlags} | source
++      '';
++      xonsh.config = ''
++        execx($(${getExe cfg.package} init xonsh ${cfgFlags}), 'exec', __xonsh__.ctx, filename='zoxide')
++      '';
++    };
++
++  };
++
++  meta.maintainers = with lib.maintainers; [ heisfer ];
++}

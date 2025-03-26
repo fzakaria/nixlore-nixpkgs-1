@@ -1,17 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "thefeiter" <thefeiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warehouse: init at 2.0.2
-Date: Wed, 26 Mar 2025 18:18:56 +0000
-Message-ID: <393407.r2718244882@nixpkgs.nixlore.dev>
-In-Reply-To: <393407@nixpkgs.nixlore.dev>
-References: <393407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-telegram: switch from using umask to install -m
+Date: Wed, 26 Mar 2025 18:20:42 +0000
+Message-ID: <393418.c2755384407@nixpkgs.nixlore.dev>
+In-Reply-To: <393418@nixpkgs.nixlore.dev>
+References: <393418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393407#pullrequestreview-2718244882
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393418#issuecomment-2755384407
+X-GitHub-Login: thefeiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+So if umask is the way to go, this MR is irrelevant

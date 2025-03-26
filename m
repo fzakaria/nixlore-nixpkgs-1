@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.392 -> 3.2.393
-Date: Wed, 26 Mar 2025 19:26:57 +0000
-Message-ID: <393467.c2755536182@nixpkgs.nixlore.dev>
-In-Reply-To: <393467@nixpkgs.nixlore.dev>
-References: <393467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chalk: init at 1.29.4
+Date: Wed, 26 Mar 2025 19:27:02 +0000
+Message-ID: <393146.rc2014865825@nixpkgs.nixlore.dev>
+In-Reply-To: <393146.rc2014797322@nixpkgs.nixlore.dev>
+References: <393146@nixpkgs.nixlore.dev> <393146.rc2014797322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393467#issuecomment-2755536182
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393146#discussion_r2014865825
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ch/chalk/package.nix b/pkgs/by-name/ch/chalk/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  src = fetchurl {
+> +    url = chalkUrl;
+> +    hash = chalkHash;
+> +  };
+> +  dontUnpack = true;
+> +
+> +  outputs = [
+> +    "out"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393467`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+Yeah, you can remove the whole `outputs` declaration here.

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 24.11] `pkgs/tools/package-management/nix/default.nix`: Format
-Date: Wed, 26 Mar 2025 22:11:44 +0000
-Message-ID: <393511.merged.1743027104@nixpkgs.nixlore.dev>
-In-Reply-To: <393511@nixpkgs.nixlore.dev>
-References: <393511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.11.2 -> 1.11.3
+Date: Wed, 26 Mar 2025 22:14:00 +0000
+Message-ID: <393410.merged.1743027240@nixpkgs.nixlore.dev>
+In-Reply-To: <393410@nixpkgs.nixlore.dev>
+References: <393410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393511
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393410
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ee269fe0f7727e2d89dc8d240eadc5cfe44ce1a9.
+Merged into master as 83ddfc67cf449f1f89e90f3879bc14ad4d5257e0.

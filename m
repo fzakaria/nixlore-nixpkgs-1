@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.reolink-aio: 0.12.3 -> 0.13.0
-Date: Wed, 26 Mar 2025 05:41:53 +0000
-Message-ID: <393299.c2753303906@nixpkgs.nixlore.dev>
-In-Reply-To: <393299@nixpkgs.nixlore.dev>
-References: <393299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.57.1 -> 0.58.0
+Date: Wed, 26 Mar 2025 05:41:59 +0000
+Message-ID: <393298.c2753304025@nixpkgs.nixlore.dev>
+In-Reply-To: <393298@nixpkgs.nixlore.dev>
+References: <393298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393299#issuecomment-2753303906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393298#issuecomment-2753304025
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393299`
+Command: `nixpkgs-review pr 393298`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 7 packages built:
 
-- home-assistant-component-tests.reolink
-- python312Packages.reolink-aio
-- python312Packages.reolink-aio.dist
-- python313Packages.reolink-aio
-- python313Packages.reolink-aio.dist
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.switchbot
+- python312Packages.pyswitchbot
+- python312Packages.pyswitchbot.dist
+- python313Packages.pyswitchbot
+- python313Packages.pyswitchbot.dist

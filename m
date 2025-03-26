@@ -1,63 +1,93 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] python313Packages.atopile: 0.8.2 -> 0.9.0
-Date: Wed, 26 Mar 2025 01:31:28 +0000
-Message-ID: <393261.patch.8a90e3c12533@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] python313Packages.easyda2ato: remove
+Date: Wed, 26 Mar 2025 01:31:29 +0000
+Message-ID: <393261.patch.fd281e2c9159@nixpkgs.nixlore.dev>
 In-Reply-To: <393261@nixpkgs.nixlore.dev>
 References: <393261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/8a90e3c12533de49b712d12f201a71e6ee65b56f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/fd281e2c91590a62795a928525a1622af9851c4d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/atopile/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/easyeda2ato/default.nix    | 41 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/easyeda2ato/default.nix
 
-diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-index cffb66ce64c8..8c7131e1e6ac 100644
---- a/pkgs/development/python-modules/atopile/default.nix
-+++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -43,6 +43,7 @@
-   shapely,
-   typer,
-   urllib3,
-+  zstd,
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/easyeda2ato/default.nix b/pkgs/development/python-modules/easyeda2ato/default.nix
+deleted file mode 100644
+index 362b07e2ce67..000000000000
+--- a/pkgs/development/python-modules/easyeda2ato/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  setuptools,
+-  pydantic,
+-  requests,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "easyeda2ato";
+-  version = "0.2.7";
+-  pyproject = true;
+-
+-  # repo version does not match
+-  src = fetchPypi {
+-    inherit pname version;
+-
+-    hash = "sha256-bHhBN+h9Vx9Q4wZVKxMzkEEXzV7hKoQz8i+JpkSFsYA=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    pydantic
+-    requests
+-  ];
+-
+-  pythonImportsCheck = [ "easyeda2kicad" ];
+-
+-  doCheck = false; # no tests
+-
+-  meta = {
+-    description = "Convert any LCSC components (including EasyEDA) to KiCad library";
+-    homepage = "https://github.com/uPesy/easyeda2kicad.py";
+-    changelog = "https://github.com/uPesy/easyeda2kicad.py/releases/tag/v${version}";
+-    license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ sigmanificient ];
+-    mainProgram = "easyeda2kicad";
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index c545be2e4b11..54a8601511b1 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -231,6 +231,7 @@ mapAliases ({
+   dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
+   dugong = throw "dugong is unmaintained since 2022 and has therefore been removed"; # added 2024-12-12
+   editdistance-s = throw "editdistance-s has been removed since it was added solely for the identity package, which has moved on to ukkonen"; # added 2025-08-04
++  easyeda2ato = throw "easyeda2ato as been removed in favor of atopile-easyda2kicad"; # added 2025-06-08
+   eebrightbox = throw "eebrightbox is unmaintained upstream and has therefore been removed"; # added 2022-02-03
+   EasyProcess = easyprocess; # added 2023-02-19
+   email_validator = email-validator; # added 2022-06-22
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1fcb02b828be..355a7214a19d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4484,8 +4484,6 @@ self: super: with self; {
  
-   # tests
-@@ -54,7 +55,7 @@
+   easydict = callPackage ../development/python-modules/easydict { };
  
- buildPythonPackage rec {
-   pname = "atopile";
--  version = "0.8.2";
-+  version = "0.9.0";
-   pyproject = true;
+-  easyeda2ato = callPackage ../development/python-modules/easyeda2ato { };
+-
+   easyenergy = callPackage ../development/python-modules/easyenergy { };
  
-   disabled = pythonOlder "3.12";
-@@ -63,7 +64,7 @@ buildPythonPackage rec {
-     owner = "atopile";
-     repo = "atopile";
-     tag = "v${version}";
--    hash = "sha256-NnaPXNJAwLF9Q/5qqbZoz4nxfOIjnO5nefC7NnHZeWw=";
-+    hash = "sha256-kmoOP9Dp3wBiabq022uKnN/UtpBfH6oSUOd0HC2f0I0=";
-   };
- 
-   build-system = [
-@@ -113,12 +114,14 @@ buildPythonPackage rec {
-     shapely
-     typer
-     urllib3
-+    zstd
-   ];
- 
-   pythonRelaxDeps = [
-     "black"
-     "rich"
-     "psutil"
-+    "zstd"
-   ];
- 
-   postPatch = ''
+   easygui = callPackage ../development/python-modules/easygui { };

@@ -1,59 +1,51 @@
-From: "thefeiter" <git@marvinfeiter.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-telegram: switch from using umask to install -m
-Date: Wed, 26 Mar 2025 16:16:54 +0000
-Message-ID: <393418.patch.603713d5a395@nixpkgs.nixlore.dev>
-In-Reply-To: <393418@nixpkgs.nixlore.dev>
-References: <393418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.6.9 -> 0.6.10
+Date: Wed, 26 Mar 2025 16:18:03 +0000
+Message-ID: <393372.c2754992792@nixpkgs.nixlore.dev>
+In-Reply-To: <393372@nixpkgs.nixlore.dev>
+References: <393372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393418/commits/603713d5a3950606fc05c74655e8154f6215f0e6
-X-GitHub-Login: thefeiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393372#issuecomment-2754992792
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/matrix/mautrix-telegram.nix | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
-index f3adbc26ab58..eb8adfb6edb4 100644
---- a/nixos/modules/services/matrix/mautrix-telegram.nix
-+++ b/nixos/modules/services/matrix/mautrix-telegram.nix
-@@ -192,12 +192,9 @@ in
-           # substitute the settings file by environment variables
-           # in this case read from EnvironmentFile
-           test -f '${settingsFile}' && rm -f '${settingsFile}'
--          old_umask=$(umask)
--          umask 0177
--          ${pkgs.envsubst}/bin/envsubst \
--            -o '${settingsFile}' \
-+          install -m 600 <( ${pkgs.envsubst}/bin/envsubst \
-             -i '${settingsFileUnsubstituted}'
--          umask $old_umask
-+            ) '${settingsFile}'
- 
-           # generate the appservice's registration file if absent
-           if [ ! -f '${registrationFile}' ]; then
-@@ -207,18 +204,15 @@ in
-               --registration='${registrationFile}'
-           fi
- 
--          old_umask=$(umask)
--          umask 0177
-           # 1. Overwrite registration tokens in config
-           #    is set, set it as the login shared secret value for the configured
-           #    homeserver domain.
--          ${pkgs.yq}/bin/yq -s '.[0].appservice.as_token = .[1].as_token
-+          install -m 600 <( ${pkgs.yq}/bin/yq -s '.[0].appservice.as_token = .[1].as_token
-             | .[0].appservice.hs_token = .[1].hs_token
-             | .[0]' \
--            '${settingsFile}' '${registrationFile}' > '${settingsFile}.tmp'
-+            '${settingsFile}' '${registrationFile}'
-+            ) '${settingsFile}.tmp'
-           mv '${settingsFile}.tmp' '${settingsFile}'
--
--          umask $old_umask
-         ''
-         + lib.optionalString (pkgs.mautrix-telegram ? alembic) ''
-           # run automatic database init and migration scripts
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393372 --skip-package-regex home-assistant.*`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+
+  :white_check_mark: 19 packages built:
+
+- hatch
+- hatch.dist
+- heroic
+- prefect
+- prefect.dist
+- python312Packages.uv
+- python312Packages.uv-build
+- python312Packages.uv-build.dist
+- python312Packages.uv.dist
+- python313Packages.homeassistant-stubs
+- python313Packages.homeassistant-stubs.dist
+- python313Packages.uv
+- python313Packages.uv-build
+- python313Packages.uv-build.dist
+- python313Packages.uv.dist
+- umu-launcher
+- umu-launcher-unwrapped
+- uv
+- windmill

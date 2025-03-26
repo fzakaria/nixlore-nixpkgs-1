@@ -1,53 +1,53 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix withCFlags
-Date: Wed, 26 Mar 2025 18:43:14 +0000
-Message-ID: <393458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix withCFlags
+Date: Wed, 26 Mar 2025 18:43:15 +0000
+Message-ID: <393458.patch.a6cdefc9c738@nixpkgs.nixlore.dev>
+In-Reply-To: <393458@nixpkgs.nixlore.dev>
+References: <393458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393458/commits/a6cdefc9c738c8a99c916612e3ce0e44b5f107f6
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some derivations set `NIX_CFLAGS_COMPILE` directly as args (i.e. not in env) which results in:
-```
-error: The ‘env’ attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping: NIX_CFLAGS_COMPILE
-```
-(There are more adapters that need the same handling but probably makes sense to come up with a more general approach of merging `args` and `env.args`).
-
-Related https://github.com/NixOS/nixpkgs/issues/306953.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/adapters.nix | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393458
-base-commit: d8ec98c75b9fe5bf877bcced91b2105da07ef9b0
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 54527f841242..4535eae6165a 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -412,11 +412,25 @@ rec {
+   withCFlags =
+     compilerFlags: stdenv:
+     stdenv.override (old: {
+-      mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
+-        env = (args.env or { }) // {
+-          NIX_CFLAGS_COMPILE = toString (args.env.NIX_CFLAGS_COMPILE or "") + " ${toString compilerFlags}";
+-        };
+-      });
++      mkDerivationFromStdenv = extendMkDerivationArgs old (
++        args:
++        let
++          diff =
++            if (args ? env && args.env ? NIX_CFLAGS_COMPILE && builtins.isList args.env.NIX_CFLAGS_COMPILE) then
++              { env.NIX_CFLAGS_COMPILE = args.env.NIX_CFLAGS_COMPILE ++ compilerFlags; }
++            else if
++              (args ? env && args.env ? NIX_CFLAGS_COMPILE && builtins.isString args.env.NIX_CFLAGS_COMPILE)
++            then
++              { env.NIX_CFLAGS_COMPILE = args.env.NIX_CFLAGS_COMPILE + " ${toString compilerFlags}"; }
++            else if (args ? NIX_CFLAGS_COMPILE && builtins.isList args.NIX_CFLAGS_COMPILE) then
++              { NIX_CFLAGS_COMPILE = args.NIX_CFLAGS_COMPILE ++ compilerFlags; }
++            else if (args ? NIX_CFLAGS_COMPILE && builtins.isString args.NIX_CFLAGS_COMPILE) then
++              { NIX_CFLAGS_COMPILE = args.NIX_CFLAGS_COMPILE + " ${toString compilerFlags}"; }
++            else
++              { env.NIX_CFLAGS_COMPILE = toString compilerFlags; };
++        in
++        lib.recursiveUpdate args diff
++      );
+     });
+ 
+   # Overriding the SDK changes the Darwin SDK used to build the package, which:

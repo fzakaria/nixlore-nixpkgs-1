@@ -1,107 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.whisper: cleanup
-Date: Wed, 26 Mar 2025 00:15:06 +0000
-Message-ID: <382964.c2752815031@nixpkgs.nixlore.dev>
-In-Reply-To: <382964@nixpkgs.nixlore.dev>
-References: <382964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] terraform-providers.proxmox: 2.9.14 -> 3.0.1-rc6
+Date: Wed, 26 Mar 2025 18:10:45 +0000
+Message-ID: <383041.merged.1743012645@nixpkgs.nixlore.dev>
+In-Reply-To: <383041@nixpkgs.nixlore.dev>
+References: <383041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382964#issuecomment-2752815031
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383041
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 382964`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.carbon
-- python312Packages.carbon.dist
-- python312Packages.graphite-web
-- python312Packages.graphite-web.dist
-- python312Packages.rrdtool
-- python312Packages.rrdtool.dist
-- python312Packages.whisper
-- python312Packages.whisper.dist
-- python313Packages.carbon
-- python313Packages.carbon.dist
-- python313Packages.graphite-web
-- python313Packages.graphite-web.dist
-- python313Packages.rrdtool
-- python313Packages.rrdtool.dist
-- python313Packages.whisper
-- python313Packages.whisper.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.carbon
-- python312Packages.carbon.dist
-- python312Packages.graphite-web
-- python312Packages.graphite-web.dist
-- python312Packages.rrdtool
-- python312Packages.rrdtool.dist
-- python312Packages.whisper
-- python312Packages.whisper.dist
-- python313Packages.carbon
-- python313Packages.carbon.dist
-- python313Packages.graphite-web
-- python313Packages.graphite-web.dist
-- python313Packages.rrdtool
-- python313Packages.rrdtool.dist
-- python313Packages.whisper
-- python313Packages.whisper.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.carbon
-- python312Packages.carbon.dist
-- python312Packages.graphite-web
-- python312Packages.graphite-web.dist
-- python312Packages.rrdtool
-- python312Packages.rrdtool.dist
-- python312Packages.whisper
-- python312Packages.whisper.dist
-- python313Packages.carbon
-- python313Packages.carbon.dist
-- python313Packages.graphite-web
-- python313Packages.graphite-web.dist
-- python313Packages.rrdtool
-- python313Packages.rrdtool.dist
-- python313Packages.whisper
-- python313Packages.whisper.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.carbon
-- python312Packages.carbon.dist
-- python312Packages.graphite-web
-- python312Packages.graphite-web.dist
-- python312Packages.rrdtool
-- python312Packages.rrdtool.dist
-- python312Packages.whisper
-- python312Packages.whisper.dist
-- python313Packages.carbon
-- python313Packages.carbon.dist
-- python313Packages.graphite-web
-- python313Packages.graphite-web.dist
-- python313Packages.rrdtool
-- python313Packages.rrdtool.dist
-- python313Packages.whisper
-- python313Packages.whisper.dist
+Merged into release-24.11 as 92434601082767fa6bf4e398a509d0e58d930f82.

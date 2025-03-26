@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs: support and enable __structuredAttrs in elisp build helpers
-Date: Tue, 25 Mar 2025 13:28:15 +0000
-Message-ID: <387193.c2751265129@nixpkgs.nixlore.dev>
-In-Reply-To: <387193@nixpkgs.nixlore.dev>
-References: <387193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003-plus: 0-unstable-2025-02-11 -> 0-unstable-2025-03-15
+Date: Wed, 26 Mar 2025 10:22:45 +0000
+Message-ID: <387194.merged.1742984565@nixpkgs.nixlore.dev>
+In-Reply-To: <387194@nixpkgs.nixlore.dev>
+References: <387194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387193#issuecomment-2751265129
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387194
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kurnevsky See my comments in https://github.com/NixOS/nixpkgs/issues/388829
+Merged into master as 04275a6be4f5ede60d9a55eb85de5e539b02678e.

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.6.9 -> 0.6.10
-Date: Wed, 26 Mar 2025 16:33:18 +0000
-Message-ID: <393372.c2755039650@nixpkgs.nixlore.dev>
-In-Reply-To: <393372@nixpkgs.nixlore.dev>
-References: <393372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaaaxy: 1.6.0 -> 1.6.64
+Date: Wed, 26 Mar 2025 16:33:55 +0000
+Message-ID: <393420.c2755041363@nixpkgs.nixlore.dev>
+In-Reply-To: <393420@nixpkgs.nixlore.dev>
+References: <393420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393372#issuecomment-2755039650
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393420#issuecomment-2755041363
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,67 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393372 --skip-package-regex home-assistant.*`
+Command: `nixpkgs-review pr 393420`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-
-  :white_check_mark: 19 packages built:
-
-- hatch
-- hatch.dist
-- heroic
-- prefect
-- prefect.dist
-- python312Packages.uv
-- python312Packages.uv-build
-- python312Packages.uv-build.dist
-- python312Packages.uv.dist
-- python313Packages.homeassistant-stubs
-- python313Packages.homeassistant-stubs.dist
-- python313Packages.uv
-- python313Packages.uv-build
-- python313Packages.uv-build.dist
-- python313Packages.uv.dist
-- umu-launcher
-- umu-launcher-unwrapped
-- uv
-- windmill
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-
-  :white_check_mark: 18 packages built:
-
-- hatch
-- hatch.dist
-- prefect
-- prefect.dist
-- python312Packages.uv
-- python312Packages.uv-build
-- python312Packages.uv-build.dist
-- python312Packages.uv.dist
-- python313Packages.homeassistant-stubs
-- python313Packages.homeassistant-stubs.dist
-- python313Packages.uv
-- python313Packages.uv-build
-- python313Packages.uv-build.dist
-- python313Packages.uv.dist
-- umu-launcher
-- umu-launcher-unwrapped
-- uv
-- windmill
+- aaaaxy
+- aaaaxy.testing_infra

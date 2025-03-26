@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vscode-extensions-update: init
-Date: Wed, 26 Mar 2025 03:59:34 +0000
-Message-ID: <389585.rc2013350214@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 05:50:04 +0000
+Message-ID: <389585.rc2013434378@nixpkgs.nixlore.dev>
 In-Reply-To: <389585.rc2013339895@nixpkgs.nixlore.dev>
 References: <389585@nixpkgs.nixlore.dev> <389585.rc2013339895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389585#discussion_r2013350214
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389585#discussion_r2013434378
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >  vscode-utils.buildVscodeMarketplaceExtension rec {
 
-Yep, with the option to override.
+What do you mean?

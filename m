@@ -1,17 +1,26 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot.kernelPatches: description update
-Date: Wed, 26 Mar 2025 06:33:39 +0000
-Message-ID: <392641.c2753374607@nixpkgs.nixlore.dev>
-In-Reply-To: <392641@nixpkgs.nixlore.dev>
-References: <392641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: fix darwin build
+Date: Wed, 26 Mar 2025 06:50:36 +0000
+Message-ID: <393052.c2753399081@nixpkgs.nixlore.dev>
+In-Reply-To: <393052@nixpkgs.nixlore.dev>
+References: <393052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392641#issuecomment-2753374607
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393052#issuecomment-2753399081
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be nice to move the description of the options into the example then.
+## `nixpkgs-review` result
 
-I agree, and it is already in the example which was also the reason why I removed it from the description, does everything with my PR look alright :D
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393052`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- klayout

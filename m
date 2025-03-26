@@ -1,27 +1,25 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aaaaxy: 1.6.0 -> 1.6.64
-Date: Wed, 26 Mar 2025 16:33:55 +0000
-Message-ID: <393420.c2755041363@nixpkgs.nixlore.dev>
-In-Reply-To: <393420@nixpkgs.nixlore.dev>
-References: <393420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] SDL2: point alias to sdl2-compat
+Date: Wed, 26 Mar 2025 16:34:08 +0000
+Message-ID: <393386.rc2014571589@nixpkgs.nixlore.dev>
+In-Reply-To: <393386.rc2014536443@nixpkgs.nixlore.dev>
+References: <393386@nixpkgs.nixlore.dev> <393386.rc2014536443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393420#issuecomment-2755041363
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393386#discussion_r2014571589
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10182,8 +10182,9 @@ with pkgs;
+>    };
+>  
+>    SDL = SDL_compat;
+> +  SDL2 = sdl2-compat;
+>  
+> -  SDL2 = callPackage ../development/libraries/SDL2 {
+> +  SDL2_legacy = callPackage ../by-name/sd/SDL2_legacy/package.nix {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393420`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- aaaaxy
-- aaaaxy.testing_infra
+fair call; there seems to be the SDL_classic alias too.

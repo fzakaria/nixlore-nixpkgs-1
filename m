@@ -1,56 +1,22 @@
-From: "alienzj" <alienzj@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: qsync
-Date: Wed, 26 Mar 2025 14:22:51 +0000
-Message-ID: <393397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby: 3.1.6 -> 3.1.7, 3.2.6 -> 3.2.8
+Date: Wed, 26 Mar 2025 14:24:42 +0000
+Message-ID: <393396.c2754618717@nixpkgs.nixlore.dev>
+In-Reply-To: <393396@nixpkgs.nixlore.dev>
+References: <393396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393397
-X-GitHub-Login: alienzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393396#issuecomment-2754618717
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
-
-Qsync: Cross-device file sync for individuals and teams.
-
-### Upstream homepage
-
-https://www.qnap.com/en/software/qsync
-
-### Source URL
-
-https://download.qnap.com/Storage/Utility/QNAPQsyncClientUbuntux64-1.0.11.0509.deb
-
-### License
-
-unfree
-
-### Platforms
-
-x86_64-linux
-
-### Additional context
-
-_No response_
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/393397
+The PR's base branch is set to staging, but 33 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 4534205b6162367d019216c04c6a22833c93b5af 53250341832bfe4c97eb9707bd6cc16ce775fa70
+  git push --force-with-lease
+  ```

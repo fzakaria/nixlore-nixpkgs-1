@@ -1,37 +1,62 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_26: fix cross
-Date: Wed, 26 Mar 2025 18:59:14 +0000
-Message-ID: <392832.c2755471160@nixpkgs.nixlore.dev>
-In-Reply-To: <392832@nixpkgs.nixlore.dev>
-References: <392832@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vmware-workstation
+Date: Wed, 26 Mar 2025 19:04:38 +0000
+Message-ID: <392841.c2755482904@nixpkgs.nixlore.dev>
+In-Reply-To: <392841@nixpkgs.nixlore.dev>
+References: <392841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392832#issuecomment-2755471160
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392841#issuecomment-2755482904
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think splitting it up currently doesn’t give a practical benefit.
-> 
-> IMO there are huge practical benefits, and I wrote an RFC about better layering to spell them out, but it takes a while for these things to bake. For example, we wouldn't need any `nixForLinking` if everything was using the right stuff downstream.
+> Is there a way to authenticate the download issue or any workarounds to make the build work?
 
-Getting rid of one alias doesn't seem a good enough reasons to have this much complexity in nixpkgs.
+With a broadcom account, download the currently 17.6.1 vmware bundle file
 
-> 
-> > (And even if the override is sketchy, we probably should not change the public flag API of a package as central as Nix without a deprecation cycle or at least an explicit error message.)
-> 
-> The "nix everything" was supposed to be the compat shim. IMO once we're fully transitioned over, nothing should be using it.
+Obtain the downloaded file's hash and add it to the nix store (edit the path here and run it)
+```sh
+nix hash to-sri --type sha256 $(nix-prefetch-url --type sha256 file:///home/your-user/Downloads/VMware-Workstation-17.6.1-24319023.x86_64.bundle.tar)
+```
 
-I am voting for a simpler meson package until this transition is actually being finished.
+Add this to your config, update the hash that you got before and rebuild:
+```nix
+nixpkgs.overlays = [
+  (
+    final: prev:
+    let
+      finalAttrs = final.vmware-workstation;
+      baseUrl = "https://softwareupdate.vmware.com/cds/vmw-desktop/ws/${finalAttrs.version}/${finalAttrs.build}/linux";
+      vmware-unpack-env = prev.buildFHSEnv {
+        pname = "vmware-unpack-env";
+        inherit (finalAttrs) version;
+        targetPkgs = pkgs: [ pkgs.zlib ];
+      };
+    in
+    {
+      vmware-workstation = prev.vmware-workstation.overrideAttrs rec {
+        src = prev.requireFile rec {
+          name = "VMware-Workstation-${finalAttrs.version}-${finalAttrs.build}.x86_64.bundle.tar";
+          url = "${baseUrl}/core/${name}";
+          hash = "sha256-FzcS/koLJTXiUWH5H1Au0Eiz8VAH8mboidkQeDLRPmQ=";
+        };
+        unpackPhase =''
+          tar -xf ${src}
+          ${vmware-unpack-env}/bin/vmware-unpack-env -c "sh VMware-Workstation-17.6.1-24319023.x86_64.bundle --extract unpacked"
+        '';
+      };
+    }
+  )
+];
+```
 
-> 
-> > I think the complexity of packaging/components.nix would have generated substantial review feedback
-> 
-> I would like to do that. We're pioneering a lot of stuff, including file sets, so there are a lot of idioms to be shaken out.
-> 
-> > But I’m more concerned about the fact that the freeze is on the horizon and stuff is still broken because of it.
-> 
-> Yeah, that is the frustrating part. It's been 6 months since we "just" delayed Meson for 24.11, and somehow it still feels like we are running out out of time.
+You may get a message that "Unfortunately, we cannot download file VMware-Workstation-17.6.1-24319023.x86_64.bundle.tar automatically.", follow the instructions in the error message, essentially run the following then rebuild again:
+```sh
+nix-store --add-fixed sha256 VMware-Workstation-17.6.1-24319023.x86_64.bundle.tar
+```
 
-I also feel like I no longer have a good overview what differences between the nixpkgs and the nix repo is. There subtle different.
+In theory this should work for 17.6.1, newer versions probably require more tweaking. However I haven't tested it with an actual vmware file
+
+Edit: updated the nix config because the previous didn't work

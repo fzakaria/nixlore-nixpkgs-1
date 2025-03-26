@@ -1,15 +1,15 @@
-From: "antipatico" <antipatico@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balatro: 1.0.1n -> 1.0.1o
-Date: Wed, 26 Mar 2025 10:48:19 +0000
-Message-ID: <385878.c2753986922@nixpkgs.nixlore.dev>
-In-Reply-To: <385878@nixpkgs.nixlore.dev>
-References: <385878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-buildx: 0.20.1 -> 0.22.0
+Date: Wed, 26 Mar 2025 14:21:23 +0000
+Message-ID: <386014.merged.1742998883@nixpkgs.nixlore.dev>
+In-Reply-To: <386014@nixpkgs.nixlore.dev>
+References: <386014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385878#issuecomment-2753986922
-X-GitHub-Login: antipatico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386014
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BUMP?
+Merged into master as 17d12f779086b2c0fcac7dbba43a68adf41f74df.

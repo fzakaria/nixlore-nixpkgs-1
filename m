@@ -1,15 +1,31 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitter: 0-unstable-2024-02-26 -> 0-unstable-2025-02-25; nixos/nitter: rename guestAccounts to sessionsFile
-Date: Wed, 26 Mar 2025 18:05:36 +0000
-Message-ID: <393028.c2755349670@nixpkgs.nixlore.dev>
-In-Reply-To: <393028@nixpkgs.nixlore.dev>
-References: <393028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_26: fix cross
+Date: Wed, 26 Mar 2025 18:10:26 +0000
+Message-ID: <392832.c2755361452@nixpkgs.nixlore.dev>
+In-Reply-To: <392832@nixpkgs.nixlore.dev>
+References: <392832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393028#issuecomment-2755349670
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392832#issuecomment-2755361452
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinidoge I have an instance running at nit[dot]uku[dot]moe with this PR applied and it seems to be working flawlessly, but you can go check it out if you want!
+> I think splitting it up currently doesn’t give a practical benefit.
+
+IMO there are huge practical benefits, and I wrote an RFC about better layering to spell them out, but it takes a while for these things to bake. For example, we wouldn't need any `nixForLinking` if everything was using the right stuff downstream.
+
+> (And even if the override is sketchy, we probably should not change the public flag API of a package as central as Nix without a deprecation cycle or at least an explicit error message.)
+
+The "nix everything" was supposed to be the compat shim. IMO once we're fully transitioned over, nothing should be using it.
+
+> I think the complexity of packaging/components.nix would have generated substantial review feedback
+
+I would like to do that. We're pioneering a lot of stuff, including file sets, so there are a lot of idioms to be shaken out.
+
+----
+
+> But I’m more concerned about the fact that the freeze is on the horizon and stuff is still broken because of it.
+
+Yeah, that is the frustrating part. It's been 6 months since we "just" delayed Meson for 24.11, and somehow it still feels like we are running out out of time.

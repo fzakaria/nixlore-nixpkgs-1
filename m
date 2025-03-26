@@ -1,60 +1,75 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_factor-lang_0.99_=E2=86=92_0.100?=
-Date: Wed, 26 Mar 2025 12:45:18 +0000
-Message-ID: <393387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testers.testEqualContents: Fix diffoscope false positive
+Date: Wed, 26 Mar 2025 12:47:07 +0000
+Message-ID: <393381.rc2014070688@nixpkgs.nixlore.dev>
+In-Reply-To: <393381.patch.36eba9ca9e1d@nixpkgs.nixlore.dev>
+References: <393381@nixpkgs.nixlore.dev> <393381.patch.36eba9ca9e1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393387
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393381#discussion_r2014070688
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+> @@ -54,19 +54,46 @@
+>    } ''
+>      echo "Checking:"
+>      printf '%s\n' "$assertion"
+> -    if ! diffoscope --no-progress --text-color=always --exclude-directory-metadata=no -- "$actual" "$expected"
+> +    # --exclude-directory-metadata=yes: This reports false positives such as the internal directory sizes,
+> +    # so we work around this by excluding the directory metadata, and then checking the executable bits later.
 
-- Unstable (25.05)
+Do we need to check executable bit for directories? I assume directories should always have executable bit set in Nix store since it cannot be represented in [NAR](https://nix.dev/manual/nix/2.22/protocols/nix-archive).
 
-### Package name
+Hm, though this doesn’t seem to be the case now…
 
-factor-lang
+```
+nix-repl> :b pkgs.runCommand "foo" { } "mkdir -p $out/foo && chmod -x $out/foo"
 
-### Upstream version
+This derivation produced the following outputs:
+  out -> /nix/store/1xnsf9n8ar37vhbb0w6fjciaf8bkz7w1-foo
 
-0.100
+$ ls -al /nix/store/1xnsf9n8ar37vhbb0w6fjciaf8bkz7w1-foo
+total 0
+dr-xr-xr-x 1 root root     6 Jan  1  1970 ./
+drwxrwxr-t 1 root nixbld 11M Mar 26 15:41 ../
+dr--r--r-- 1 root root     0 Jan  1  1970 foo/
 
-### Nixpkgs version
+$ ls -al /nix/store/1xnsf9n8ar37vhbb0w6fjciaf8bkz7w1-foo/foo
+ls: cannot access '/nix/store/1xnsf9n8ar37vhbb0w6fjciaf8bkz7w1-foo/foo/.': Permission denied
+ls: cannot access '/nix/store/1xnsf9n8ar37vhbb0w6fjciaf8bkz7w1-foo/foo/..': Permission denied
+total 0
+d????????? ? ? ? ?            ? ./
+d????????? ? ? ? ?            ? ../
 
-0.99
+$ nix nar pack /nix/store/1xnsf9n8ar37vhbb0w6fjciaf8bkz7w1-foo >foo.nar
+$ nix nar ls --json --recursive foo.nar /
+{"entries":{"foo":{"entries":{},"type":"directory"}},"type":"directory"}
+```
 
-### Changelog
+```
+nix-repl> :b pkgs.runCommand "foo" { } "mkdir -p $out/foo && touch $out/foo/bar && chmod -x $out/foo"
 
-https://re.factorcode.org/2024/09/factor-0-100-now-available.html
+This derivation produced the following outputs:
+  out -> /nix/store/6nbxwp349lfbk3yrd2mgv3nya78s7bp8-foo
 
-### Notify maintainers
+$ ls -al  /nix/store/6nbxwp349lfbk3yrd2mgv3nya78s7bp8-foo
+total 0
+dr-xr-xr-x 1 root root     6 Jan  1  1970 ./
+drwxrwxr-t 1 root nixbld 11M Mar 26 15:49 ../
+dr--r--r-- 1 root root     6 Jan  1  1970 foo/
 
-@spacefrogg 
+$ ls -al  /nix/store/6nbxwp349lfbk3yrd2mgv3nya78s7bp8-foo/foo
+ls: cannot access '/nix/store/6nbxwp349lfbk3yrd2mgv3nya78s7bp8-foo/foo/.': Permission denied
+ls: cannot access '/nix/store/6nbxwp349lfbk3yrd2mgv3nya78s7bp8-foo/foo/..': Permission denied
+ls: cannot access '/nix/store/6nbxwp349lfbk3yrd2mgv3nya78s7bp8-foo/foo/bar': Permission denied
+total 0
+d????????? ? ? ? ?            ? ./
+d????????? ? ? ? ?            ? ../
+-????????? ? ? ? ?            ? bar
 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/393387
+$ nix nar pack /nix/store/6nbxwp349lfbk3yrd2mgv3nya78s7bp8-foo >foo.nar
+error: getting status of '/nix/store/6nbxwp349lfbk3yrd2mgv3nya78s7bp8-foo/foo/bar': Permission denied
+```

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: migrate NixOS `handleTest` -> `runTest`
-Date: Wed, 26 Mar 2025 10:57:54 +0000
-Message-ID: <386873.c2754010782@nixpkgs.nixlore.dev>
-In-Reply-To: <386873@nixpkgs.nixlore.dev>
-References: <386873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trakkr: init at 0.1.7
+Date: Wed, 26 Mar 2025 14:38:32 +0000
+Message-ID: <386708.c2754666852@nixpkgs.nixlore.dev>
+In-Reply-To: <386708@nixpkgs.nixlore.dev>
+References: <386708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386873#issuecomment-2754010782
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386708#issuecomment-2754666852
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@jiriks74 agreed, informing the users is important.
 
-https://discourse.nixos.org/t/excited-to-start-contributing/62198/2
+If you need me for anything let me know, otherwise just request another review when you want me to take another look

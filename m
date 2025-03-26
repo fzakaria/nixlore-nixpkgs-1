@@ -1,15 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] readest: 0.9.23 -> 0.9.28
-Date: Wed, 26 Mar 2025 16:50:28 +0000
-Message-ID: <392500.c2755084890@nixpkgs.nixlore.dev>
-In-Reply-To: <392500@nixpkgs.nixlore.dev>
-References: <392500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bat: fix settings type handling
+Date: Wed, 26 Mar 2025 17:07:21 +0000
+Message-ID: <392495.c2755133425@nixpkgs.nixlore.dev>
+In-Reply-To: <392495@nixpkgs.nixlore.dev>
+References: <392495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392500#issuecomment-2755084890
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392495#issuecomment-2755133425
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.9.26 released, building and testing rn
+@tanya1866 I've just noticed that you are an Outreachy applicant. This pull request does not meet the requirements for any of the projects you have chosen. Please review the instructions in the Outreachy website for information about where exactly to contribute.
+
+If you wish to contribute to the project I'm mentoring (`Ensuring the reproducibility of packages in the Nix Packages collection`), please see [this list](https://github.com/orgs/NixOS/projects/30/views/10).

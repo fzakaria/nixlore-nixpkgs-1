@@ -1,15 +1,49 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "eilvelia" <eilvelia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 9.32.0 -> 10.0.3
-Date: Wed, 26 Mar 2025 13:35:44 +0000
-Message-ID: <392541.c2754426097@nixpkgs.nixlore.dev>
-In-Reply-To: <392541@nixpkgs.nixlore.dev>
-References: <392541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filen-cli: 0.0.29 -> 0.0.32
+Date: Wed, 26 Mar 2025 13:53:19 +0000
+Message-ID: <392281.c2754482660@nixpkgs.nixlore.dev>
+In-Reply-To: <392281@nixpkgs.nixlore.dev>
+References: <392281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392541#issuecomment-2754426097
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392281#issuecomment-2754482660
+X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the darwin failures I think are typical, but the aarch linux fail is new, something about the node build process. It looks like it's not grabbing the esbuild platform specific dependency correctly. The esbuild dependency hasn't been changed for this version and was working before, so I'm not sure why it's not working now
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 392281`
+
+Logs: https://github.com/eilvelia/nixpkgs-review-gha/actions/runs/14084634221
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filen-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filen-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- filen-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- filen-cli

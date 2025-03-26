@@ -1,27 +1,56 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "otonik" <otonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kitty reproducibility fix
-Date: Wed, 26 Mar 2025 15:24:19 +0000
-Message-ID: <393392.rc2014426827@nixpkgs.nixlore.dev>
-In-Reply-To: <393392.patch.99f5c0a5853b@nixpkgs.nixlore.dev>
-References: <393392@nixpkgs.nixlore.dev> <393392.patch.99f5c0a5853b@nixpkgs.nixlore.dev>
+Subject: Package request: kopf
+Date: Wed, 26 Mar 2025 15:26:45 +0000
+Message-ID: <393411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393392#discussion_r2014426827
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393411
+X-GitHub-Login: otonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-> @@ -186,8 +186,15 @@ buildPythonApplication rec {
->          --disable-link-time-optimization \
->          ${commonOptions}
->        '';
-> +      reproducibilityOptions = ''
-> +        export PYTHONHASHSEED=0
-> +        export LC_ALL=C.UTF-8
-> +        export TZ=UTC
+### Describe the package
 
-```suggestion
-```
-None of these do anything in the Nix sandbox.
+"Kopf — A Python framework for writing Kubernetes Operators. It allows developers to define custom controllers using familiar Pythonic patterns."
+
+### Upstream homepage
+
+https://kopf.readthedocs.io/en/stable/
+
+### Source URL
+
+https://github.com/nolar/kopf
+
+### License
+
+MIT License
+
+### Platforms
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/393411

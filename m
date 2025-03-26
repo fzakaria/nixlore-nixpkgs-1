@@ -1,131 +1,51 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "mymindstorm" <mymindstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] python313Packages.apotile: enable tests
-Date: Wed, 26 Mar 2025 01:31:38 +0000
-Message-ID: <393261.patch.93364bdfa067@nixpkgs.nixlore.dev>
-In-Reply-To: <393261@nixpkgs.nixlore.dev>
-References: <393261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zenmap: init at 7.95
+Date: Wed, 26 Mar 2025 01:36:22 +0000
+Message-ID: <393262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/93364bdfa0675a8571526668c1e66cd14b589ff2
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393262
+X-GitHub-Login: mymindstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/atopile/default.nix        | 82 +++++++++++++++++--
- 1 file changed, 74 insertions(+), 8 deletions(-)
+Fixes #287288
 
-diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
-index d23011337da9..87a79f26dbd4 100644
---- a/pkgs/development/python-modules/atopile/default.nix
-+++ b/pkgs/development/python-modules/atopile/default.nix
-@@ -50,9 +50,13 @@
- 
-   # tests
-   pytestCheckHook,
--  pytest-xdist,
-+
-+  pytest-benchmark,
-   pytest-timeout,
-+  pytest-datafiles,
-+  pytest-xdist,
-   hypothesis,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-@@ -128,24 +132,86 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "atopile" ];
- 
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+    pytestCheckHook
-+    pytest-xdist
-+    pytest-benchmark
-+    pytest-datafiles
-+    pytest-timeout
-+    hypothesis
-+  ];
-+
-   preCheck = ''
-     # do not report worker logs to filee
-     substituteInPlace test/conftest.py \
-       --replace-fail "worker_id =" "worker_id = None #"
- 
-+    # unrecognized flags
-     substituteInPlace pyproject.toml \
-       --replace-fail "--html=artifacts/test-report.html" "" \
--      --replace-fail "--self-contained-html" ""
-+      --replace-fail "--self-contained-html" "" \
-+      --replace-fail "--numprocesses=auto" "" \
-+
-+    # Replace this function call that cause test to hang
-+    substituteInPlace            \
-+      test/cli/test_packages.py  \
-+      test/library/test_names.py \
-+      test/test_examples.py      \
-+      test/test_parse_utils.py   \
-+        --replace-fail "_repo_root()" "Path('$(pwd)')"
-+
-+    # Fix crash due to empty list in fixture tests
-+    substituteInPlace            \
-+      test/test_examples.py      \
-+      test/test_parse_utils.py   \
-+        --replace-fail "p.stem" "p.stem if isinstance(p, Path) else p"
-   '';
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-xdist
--    pytest-timeout
--    hypothesis
-+  disabledTestPaths = [
-+    # timouts
-+    "test/test_cli.py"
-+    "test/cli/test_packages.py"
-+    "test/end_to_end/test_net_naming.py"
-+    "test/end_to_end/test_pcb_export.py"
-+    "test/exporters/bom/test_bom.py"
-+    "test/front_end/test_front_end_pick.py"
-+    "test/libs/picker/test_pickers.py"
-+  ];
-+
-+  disabledTests = [
-+    # timeout
-+    "test_build_error_logging"
-+    "test_performance_mifs_bus_params"
-+    "test_resistor"
-+    "test_reserved_attrs"
-+    # requires internet
-+    "test_simple_pick"
-+    "test_simple_negative_pick"
-+    "test_jlcpcb_pick_resistor"
-+    "test_jlcpcb_pick_capacitor"
-+    "test_regression_rp2040_usb_diffpair_full"
-+    "test_model_translations"
-+    # type error
-+    "test_alternate_trait_constructor_with_params"
-+    "test_parameterised_trait_with_params"
-+    "test_trait_alternate_constructor_precedence"
-+    "test_trait_template_enum"
-+    "test_trait_template_enum_invalid"
-+    # failure
-+    "test_solve_voltage_divider_complex"
-+  ];
-+
-+  # in order to use pytest marker, we need to use ppytestFlagsArray
-+  # using pytestFlags causes `ERROR: file or directory not found: slow`
-+  pytestFlagsArray = [
-+    "-m='not slow and not not_in_ci and not regression'"
-+    "--timeout=10" # any test taking long, timouts with more than 60s
-+    "--benchmark-disable"
-+    "--tb=line"
-   ];
- 
--  doCheck = false; # test are hanging
-+  doCheck = true;
- 
-   meta = {
-     description = "Design circuit boards with code";
+Zenmap is the offical GUI for nmap, a network scanner. It was previously included in nixpkgs, but disabled due to requiring python 2. Since then, upstream has migrated to python 3.
+
+Zenmap is also a bit strange to package because its source code lives in a subdirectory of nmap's source code. A new package seemed most appropriate because I felt that adding an option to nmap would overcomplicate things. I was also unable to build it using nmap's makefile, whereas `buildPythonPackage` works perfectly.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393262
+base-commit: ca566ec8da3dac20c5f8e1d345d4e32daba9891d

@@ -1,54 +1,41 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nix: add nix team as maintainers for nix
-Date: Wed, 26 Mar 2025 21:00:00 +0000
-Message-ID: <393506.patch.6dd67017f086@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mic92: update my matrix handle and drop gpg
+Date: Wed, 26 Mar 2025 21:00:01 +0000
+Message-ID: <393506.patch.f40337752ace@nixpkgs.nixlore.dev>
 In-Reply-To: <393506@nixpkgs.nixlore.dev>
 References: <393506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393506/commits/6dd67017f086d9c8656c28246a294f3521976564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393506/commits/f40337752acebed5bba3b3c538dcd20ff68888fa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2681649b3e74cb835148b280a4ecc3c8b27e1d25)
+(cherry picked from commit bdbb2a003e9b06e3723457b8d6d8f0b67afede7a)
 ---
- maintainers/team-list.nix                    | 7 +++++--
- pkgs/tools/package-management/nix/common.nix | 2 +-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 3582789d91f6..1316160b9dc2 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -748,11 +748,14 @@ with lib.maintainers;
-     shortName = "Mercury Employees";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 59e7f84f4064..af8e12f056c2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14342,16 +14342,10 @@
    };
- 
-+  # same as https://github.com/orgs/NixOS/teams/nix-team
-   nix = {
-     members = [
-       eelco
--      grahamc
--      pierron
-+      mic92
-+      tomberek
-+      roberth
-+      ericson2314
-     ];
-     scope = "Maintain the Nix package manager.";
-     shortName = "Nix/nix-cli ecosystem";
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index daae2ed63586..b9cc226428ba 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -5,7 +5,7 @@
- , hash ? null
- , src ? fetchFromGitHub { owner = "NixOS"; repo = "nix"; rev = version; inherit hash; }
- , patches ? [ ]
--, maintainers ? with lib.maintainers; [ eelco lovesegfault artturin ]
-+, maintainers ? lib.teams.nix.members ++ [ lib.maintainers.lovesegfault lib.maintainers.artturin ]
- , self_attribute_name
- }@args:
- assert (hash == null) -> (src != null);
+   mic92 = {
+     email = "joerg@thalheim.io";
+-    matrix = "@mic92:nixos.dev";
++    matrix = "@joerg:thalheim.io";
+     github = "Mic92";
+     githubId = 96200;
+     name = "Jörg Thalheim";
+-    keys = [
+-      {
+-        # compare with https://keybase.io/Mic92
+-        fingerprint = "3DEE 1C55 6E1C 3DC5 54F5  875A 003F 2096 411B 5F92";
+-      }
+-    ];
+   };
+   michaeladler = {
+     email = "therisen06@gmail.com";

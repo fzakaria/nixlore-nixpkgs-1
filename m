@@ -1,96 +1,105 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] python313Packages.fastapi-github-oidc: init at 0.3.0
-Date: Wed, 26 Mar 2025 01:31:21 +0000
-Message-ID: <393261.patch.3d4984b32b48@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] python313Packages.atopile: 0.3.24 -> 0.4.1
+Date: Wed, 26 Mar 2025 01:31:22 +0000
+Message-ID: <393261.patch.5000a3bee7d6@nixpkgs.nixlore.dev>
 In-Reply-To: <393261@nixpkgs.nixlore.dev>
 References: <393261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/3d4984b32b4843f66653665e4827edd870fb6d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/5000a3bee7d69cc8aaa22cd25a51ba13beef9fc0
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog:
-https://github.com/atopile/fastapi-github-oidc/releases/tag/0.3.0
+changelog: https://github.com/atopile/atopile/releases/tag/v0.4.1
 ---
- .../fastapi-github-oidc/default.nix           | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastapi-github-oidc/default.nix
+ .../python-modules/atopile/default.nix           | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi-github-oidc/default.nix b/pkgs/development/python-modules/fastapi-github-oidc/default.nix
-new file mode 100644
-index 000000000000..75614652e872
---- /dev/null
-+++ b/pkgs/development/python-modules/fastapi-github-oidc/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  hatch-vcs,
-+  fastapi,
-+  pyjwt,
-+  httpx,
+diff --git a/pkgs/development/python-modules/atopile/default.nix b/pkgs/development/python-modules/atopile/default.nix
+index 817b39ec8097..a2cff63f3037 100644
+--- a/pkgs/development/python-modules/atopile/default.nix
++++ b/pkgs/development/python-modules/atopile/default.nix
+@@ -19,6 +19,7 @@
+   cookiecutter,
+   dataclasses-json,
+   deprecated,
++  fastapi-github-oidc,
+   freetype-py,
+   gitpython,
+   kicadcliwrapper,
+@@ -26,7 +27,6 @@
+   more-itertools,
+   natsort,
+   numpy,
+-  pandas,
+   pathvalidate,
+   pint,
+   posthog,
+@@ -34,6 +34,7 @@
+   pydantic-settings,
+   pygls,
+   questionary,
 +  requests,
-+  pytestCheckHook,
-+  lib,
-+}:
-+buildPythonPackage rec {
-+  pname = "fastapi-github-oidc";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "atopile";
-+    repo = "fastapi-github-oidc";
-+    tag = version;
-+    hash = "sha256-FS50++Hy9h0RFrSnc4PbXFPh/1OO0JOaFdIZwoXa86A=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    fastapi
-+    pyjwt
-+    httpx
+   rich,
+   ruamel-yaml,
+   ruff,
+@@ -53,7 +54,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "atopile";
+-  version = "0.3.24";
++  version = "0.4.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -62,7 +63,7 @@ buildPythonPackage rec {
+     owner = "atopile";
+     repo = "atopile";
+     tag = "v${version}";
+-    hash = "sha256-erHgjzg+nODEU4WzD3aP3UAv+K59SVEjpDs8VX/RFE0=";
++    hash = "sha256-N8tFD1tl1Vnn0nrQEWdE/vuJHbuSguRYg+oH7QH1m48=";
+   };
+ 
+   build-system = [
+@@ -88,6 +89,7 @@ buildPythonPackage rec {
+     cookiecutter
+     dataclasses-json
+     deprecated
++    fastapi-github-oidc
+     freetype-py
+     gitpython
+     kicadcliwrapper
+@@ -95,7 +97,6 @@ buildPythonPackage rec {
+     more-itertools
+     natsort
+     numpy
+-    pandas
+     pathvalidate
+     pint
+     posthog
+@@ -103,6 +104,7 @@ buildPythonPackage rec {
+     pydantic-settings
+     pygls
+     questionary
 +    requests
-+  ];
-+
-+  pythonImportsCheck = [
-+    "github_oidc.client"
-+    "github_oidc.server"
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTests = [
-+    "test_with_auth" # calls github api
-+  ];
-+
-+  meta = {
-+    description = "FastAPI compatible middleware to authenticate Github OIDC Tokens";
-+    homepage = "https://github.com/atopile/fastapi-github-oidc";
-+    changelog = "https://github.com/atopile/fastapi-github-oidc/releases/tag/${src.tag}";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 127657c027ec..1fcb02b828be 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4963,6 +4963,8 @@ self: super: with self; {
+     rich
+     ruamel-yaml
+     ruff
+@@ -113,15 +115,9 @@ buildPythonPackage rec {
+     urllib3
+   ];
  
-   fastapi-cli = callPackage ../development/python-modules/fastapi-cli { };
+-  preBuild = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "scikit-build-core==0.9.2" "scikit-build-core>=0.9.2"
+-  '';
+-
+   pythonRelaxDeps = [
+     "black"
+     "psutil"
+-    "posthog"
+   ];
  
-+  fastapi-github-oidc = callPackage ../development/python-modules/fastapi-github-oidc { };
-+
-   fastapi-mail = callPackage ../development/python-modules/fastapi-mail { };
- 
-   fastapi-mcp = callPackage ../development/python-modules/fastapi-mcp { };
+   pythonImportsCheck = [ "atopile" ];

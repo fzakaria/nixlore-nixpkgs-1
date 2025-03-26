@@ -1,19 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mum: init at 0.5.1
-Date: Wed, 26 Mar 2025 02:11:49 +0000
-Message-ID: <391666.r2715723688@nixpkgs.nixlore.dev>
-In-Reply-To: <391666@nixpkgs.nixlore.dev>
-References: <391666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weylus: unstable-2022-06-07 -> 0.11.4-unstable-2025-02-24; modernize derivation; move to by-name
+Date: Wed, 26 Mar 2025 07:45:02 +0000
+Message-ID: <391603.rc2013552346@nixpkgs.nixlore.dev>
+In-Reply-To: <391603@nixpkgs.nixlore.dev>
+References: <391603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391666#pullrequestreview-2715723688
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391603#discussion_r2013552346
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/weylus.nix b/nixos/modules/programs/weylus.nix
+> @@ -28,21 +26,25 @@ in
+> [...]
+> +      type = package;
+> +      default = pkgs.callPackage ../../../pkgs/by-name/we/weylus/package.nix { };
+> +      defaultText = lib.literalExpression "pkgs.callPackage ../../../pkgs/by-name/we/weylus/package.nix {}";
+> +      description = ''
+> +        The weylus package to use.
+> +      '';
+> +    };
+>    };
 
-LGTM. Thanks for your patience!
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Why was this change made?

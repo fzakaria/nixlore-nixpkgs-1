@@ -1,15 +1,20 @@
-From: "johnhamelink" <johnhamelink@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: emacs, (emacs30-nox): emacsPackages no longer visible(?) to emacs
-Date: Wed, 26 Mar 2025 10:15:28 +0000
-Message-ID: <388829.c2753883776@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 10:41:11 +0000
+Message-ID: <388829.c2753969322@nixpkgs.nixlore.dev>
 In-Reply-To: <388829@nixpkgs.nixlore.dev>
 References: <388829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2753883776
-X-GitHub-Login: johnhamelink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2753969322
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your work on this @jian-lin, I am currently using your workaround successfully for now. I will try out 392928 as well as soon as I find a spare minute!
+> I thought the number of packages affected by the issue that #392928 fixes is small given what people said here.  So I posted how to fix it locally instead of pushing a temp fix to Nixpkgs.  However, after seeing [another][1] report (cc @johnhamelink), it seems the number is not small.  Maybe it is better to push a [temp fix][2] to Nixpkgs.
+> 
+> [2]: https://github.com/NixOS/nixpkgs/pull/393314
+> [1]: https://github.com/nix-community/emacs-overlay/issues/486
+
+IIRC, the staging changes will soon go into `master` as the release approaches.

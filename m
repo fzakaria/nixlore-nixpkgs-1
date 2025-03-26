@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ALVR: Steam crash or pitch black view in headset (nixpkgs stable branch)
-Date: Wed, 26 Mar 2025 17:11:13 +0000
-Message-ID: <359680.c2755143491@nixpkgs.nixlore.dev>
-In-Reply-To: <359680@nixpkgs.nixlore.dev>
-References: <359680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
+Date: Wed, 26 Mar 2025 18:25:48 +0000
+Message-ID: <359984.c2755395820@nixpkgs.nixlore.dev>
+In-Reply-To: <359984@nixpkgs.nixlore.dev>
+References: <359984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359680#issuecomment-2755143491
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#issuecomment-2755395820
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice with a separate issue for tracking nvidia related issues. Or deem this one to be the nvidia related ones. Either one of those. Because we know there are issues with nvidia, as we do _NOTHING_ for nvidia, which is not unknown.
+Merged in #392800

@@ -1,27 +1,20 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Wed, 26 Mar 2025 18:31:18 +0000
-Message-ID: <393448.rc2014791045@nixpkgs.nixlore.dev>
-In-Reply-To: <393448.patch.87abb89f9cfb@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev> <393448.patch.87abb89f9cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] Firefox: 136.0.2 -> 136.0.3
+Date: Wed, 26 Mar 2025 18:31:39 +0000
+Message-ID: <393456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2014791045
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393456
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    hash = "sha256-RtTo/wj4v+jtJ4xZJD0YunKtxT7zZ1esgJOSEtxnLOg=";
-> +  };
-> +
-> +  vendorHash = "sha256-MK7lEBKMVZv4jbYY2Vf0zYjw7YV+13tB0HkO3tCqzEI=";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/openpubkey/opkssh";
-> +    description = "opkssh (OpenPubkey SSH)";
+Bot-based backport to `release-24.11`, triggered by a label in #393256.
 
-This description is not sufficient. Someone reading this has no idea what is meant by this.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393456
+base-commit: 92434601082767fa6bf4e398a509d0e58d930f82

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.147 -> 9.2.148
-Date: Wed, 26 Mar 2025 19:26:45 +0000
-Message-ID: <393464.c2755535807@nixpkgs.nixlore.dev>
-In-Reply-To: <393464@nixpkgs.nixlore.dev>
-References: <393464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1345 -> 3.0.1347
+Date: Wed, 26 Mar 2025 19:26:51 +0000
+Message-ID: <393466.c2755535996@nixpkgs.nixlore.dev>
+In-Reply-To: <393466@nixpkgs.nixlore.dev>
+References: <393466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393464#issuecomment-2755535807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393466#issuecomment-2755535996
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393464`
+Command: `nixpkgs-review pr 393466`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 26 packages built:
+  :white_check_mark: 4 packages built:
 
-- python312Packages.ailment
-- python312Packages.ailment.dist
-- python312Packages.angr
-- python312Packages.angr.dist
-- python312Packages.angrcli
-- python312Packages.angrcli.dist
-- python312Packages.angrop
-- python312Packages.angrop.dist
-- python312Packages.archinfo
-- python312Packages.archinfo.dist
-- python312Packages.claripy
-- python312Packages.claripy.dist
-- python312Packages.cle
-- python312Packages.cle.dist
-- python312Packages.pyvex
-- python312Packages.pyvex.dist
-- python313Packages.ailment
-- python313Packages.ailment.dist
-- python313Packages.archinfo
-- python313Packages.archinfo.dist
-- python313Packages.claripy
-- python313Packages.claripy.dist
-- python313Packages.cle
-- python313Packages.cle.dist
-- python313Packages.pyvex
-- python313Packages.pyvex.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

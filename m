@@ -1,41 +1,96 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] python313Packages.atopile-easyda2ato: 0.9.4 -> 0.9.5
-Date: Wed, 26 Mar 2025 01:31:20 +0000
-Message-ID: <393261.patch.c63ad81e7583@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] python313Packages.fastapi-github-oidc: init at 0.3.0
+Date: Wed, 26 Mar 2025 01:31:21 +0000
+Message-ID: <393261.patch.3d4984b32b48@nixpkgs.nixlore.dev>
 In-Reply-To: <393261@nixpkgs.nixlore.dev>
 References: <393261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/c63ad81e7583c9b39d94eb5e0accc10f41d5e228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393261/commits/3d4984b32b4843f66653665e4827edd870fb6d81
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog:
-https://github.com/atopile/easyeda2kicad.py/releases/tag/v0.9.5
+https://github.com/atopile/fastapi-github-oidc/releases/tag/0.3.0
 ---
- .../python-modules/atopile-easyeda2kicad/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../fastapi-github-oidc/default.nix           | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastapi-github-oidc/default.nix
 
-diff --git a/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix b/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-index be856d53ed31..1b91aa1437fe 100644
---- a/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-+++ b/pkgs/development/python-modules/atopile-easyeda2kicad/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/fastapi-github-oidc/default.nix b/pkgs/development/python-modules/fastapi-github-oidc/default.nix
+new file mode 100644
+index 000000000000..75614652e872
+--- /dev/null
++++ b/pkgs/development/python-modules/fastapi-github-oidc/default.nix
+@@ -0,0 +1,55 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  hatch-vcs,
++  fastapi,
++  pyjwt,
++  httpx,
++  requests,
++  pytestCheckHook,
++  lib,
++}:
++buildPythonPackage rec {
++  pname = "fastapi-github-oidc";
++  version = "0.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "atopile";
++    repo = "fastapi-github-oidc";
++    tag = version;
++    hash = "sha256-FS50++Hy9h0RFrSnc4PbXFPh/1OO0JOaFdIZwoXa86A=";
++  };
++
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
++
++  dependencies = [
++    fastapi
++    pyjwt
++    httpx
++    requests
++  ];
++
++  pythonImportsCheck = [
++    "github_oidc.client"
++    "github_oidc.server"
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    "test_with_auth" # calls github api
++  ];
++
++  meta = {
++    description = "FastAPI compatible middleware to authenticate Github OIDC Tokens";
++    homepage = "https://github.com/atopile/fastapi-github-oidc";
++    changelog = "https://github.com/atopile/fastapi-github-oidc/releases/tag/${src.tag}";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 127657c027ec..1fcb02b828be 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4963,6 +4963,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "atopile-easyeda2kicad";
--  version = "0.9.4";
-+  version = "0.9.5";
-   pyproject = true;
+   fastapi-cli = callPackage ../development/python-modules/fastapi-cli { };
  
-   src = fetchFromGitHub {
-     owner = "atopile";
-     repo = "easyeda2kicad.py";
-     tag = "v${version}";
--    hash = "sha256-pdP91tWeyQWh9ow02EXA2XIUsaexitX1R/OeyFQJ9vI=";
-+    hash = "sha256-TLGLNe/Lk2WpYMzmX2iK3S27/QRqTOdHqO8XIMZSda4=";
-   };
++  fastapi-github-oidc = callPackage ../development/python-modules/fastapi-github-oidc { };
++
+   fastapi-mail = callPackage ../development/python-modules/fastapi-mail { };
  
-   build-system = [
+   fastapi-mcp = callPackage ../development/python-modules/fastapi-mcp { };

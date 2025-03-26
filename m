@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] libnspsl: move to by-name
-Date: Wed, 26 Mar 2025 17:25:18 +0000
-Message-ID: <393433.patch.da5860d2b6c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] libnsutils: move to by-name
+Date: Wed, 26 Mar 2025 17:25:19 +0000
+Message-ID: <393433.patch.7a2468106094@nixpkgs.nixlore.dev>
 In-Reply-To: <393433@nixpkgs.nixlore.dev>
 References: <393433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393433/commits/da5860d2b6c26d081e7610975f0940b9224d3ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393433/commits/7a24681060945dff04373c0dd36b20af5f113111
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../networking/browsers/netsurf/default.nix   |  2 +-
- .../networking/browsers/netsurf/libnspsl.nix  | 33 -------------------
- pkgs/by-name/li/libnspsl/package.nix          | 33 +++++++++++++++++++
+ .../browsers/netsurf/libnsutils.nix           | 33 -------------------
+ pkgs/by-name/li/libnsutils/package.nix        | 33 +++++++++++++++++++
  3 files changed, 34 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/netsurf/libnspsl.nix
- create mode 100644 pkgs/by-name/li/libnspsl/package.nix
+ delete mode 100644 pkgs/applications/networking/browsers/netsurf/libnsutils.nix
+ create mode 100644 pkgs/by-name/li/libnsutils/package.nix
 
 diff --git a/pkgs/applications/networking/browsers/netsurf/default.nix b/pkgs/applications/networking/browsers/netsurf/default.nix
-index 007bf905742a..bd5fe45dfba2 100644
+index bd5fe45dfba2..b9d343e081c2 100644
 --- a/pkgs/applications/networking/browsers/netsurf/default.nix
 +++ b/pkgs/applications/networking/browsers/netsurf/default.nix
-@@ -35,7 +35,7 @@ lib.makeScope pkgs.newScope (
-     libnsfb = pkgs.libnsfb;
+@@ -36,7 +36,7 @@ lib.makeScope pkgs.newScope (
      libnsgif = pkgs.libnsgif;
      libnslog = pkgs.libnslog;
--    libnspsl = callPackage ./libnspsl.nix { };
-+    libnspsl = pkgs.libnspsl;
-     libnsutils = callPackage ./libnsutils.nix { };
+     libnspsl = pkgs.libnspsl;
+-    libnsutils = callPackage ./libnsutils.nix { };
++    libnsutils = pkgs.libnsutils;
      libparserutils = pkgs.libparserutils;
      libsvgtiny = callPackage ./libsvgtiny.nix { };
-diff --git a/pkgs/applications/networking/browsers/netsurf/libnspsl.nix b/pkgs/applications/networking/browsers/netsurf/libnspsl.nix
+     libutf8proc = callPackage ./libutf8proc.nix { };
+diff --git a/pkgs/applications/networking/browsers/netsurf/libnsutils.nix b/pkgs/applications/networking/browsers/netsurf/libnsutils.nix
 deleted file mode 100644
-index 3b07876961fa..000000000000
---- a/pkgs/applications/networking/browsers/netsurf/libnspsl.nix
+index d72cbc6eec27..000000000000
+--- a/pkgs/applications/networking/browsers/netsurf/libnsutils.nix
 +++ /dev/null
 @@ -1,33 +0,0 @@
 -{
@@ -48,12 +48,12 @@ index 3b07876961fa..000000000000
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "netsurf-libnspsl";
--  version = "0.1.6";
+-  pname = "netsurf-libnsutils";
+-  version = "0.1.1";
 -
 -  src = fetchurl {
--    url = "http://download.netsurf-browser.org/libs/releases/libnspsl-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-08WCBct40xC/gcpVNHotCYcZzsrHBGvDZ5g7E4tFAgs=";
+-    url = "http://download.netsurf-browser.org/libs/releases/libnsutils-${finalAttrs.version}-src.tar.gz";
+-    hash = "sha256-VpS0Um5FjtAAQTzmAnWJy+EKJXp+zwZaAUIdxymd6pI=";
 -  };
 -
 -  nativeBuildInputs = [ pkg-config ];
@@ -67,16 +67,16 @@ index 3b07876961fa..000000000000
 -
 -  meta = {
 -    homepage = "https://www.netsurf-browser.org/";
--    description = "NetSurf Public Suffix List - Handling library";
+-    description = "Generalised utility library for netsurf browser";
 -    license = lib.licenses.mit;
 -    inherit (buildsystem.meta) maintainers platforms;
 -  };
 -})
-diff --git a/pkgs/by-name/li/libnspsl/package.nix b/pkgs/by-name/li/libnspsl/package.nix
+diff --git a/pkgs/by-name/li/libnsutils/package.nix b/pkgs/by-name/li/libnsutils/package.nix
 new file mode 100644
-index 000000000000..a8df91f2bb6f
+index 000000000000..50f774db9528
 --- /dev/null
-+++ b/pkgs/by-name/li/libnspsl/package.nix
++++ b/pkgs/by-name/li/libnsutils/package.nix
 @@ -0,0 +1,33 @@
 +{
 +  lib,
@@ -87,12 +87,12 @@ index 000000000000..a8df91f2bb6f
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libnspsl";
-+  version = "0.1.6";
++  pname = "libnsutils";
++  version = "0.1.1";
 +
 +  src = fetchurl {
-+    url = "http://download.netsurf-browser.org/libs/releases/libnspsl-${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-08WCBct40xC/gcpVNHotCYcZzsrHBGvDZ5g7E4tFAgs=";
++    url = "http://download.netsurf-browser.org/libs/releases/libnsutils-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-VpS0Um5FjtAAQTzmAnWJy+EKJXp+zwZaAUIdxymd6pI=";
 +  };
 +
 +  nativeBuildInputs = [ pkg-config ];
@@ -106,7 +106,7 @@ index 000000000000..a8df91f2bb6f
 +
 +  meta = {
 +    homepage = "https://www.netsurf-browser.org/";
-+    description = "NetSurf Public Suffix List - Handling library";
++    description = "Generalised utility library for netsurf browser";
 +    license = lib.licenses.mit;
 +    inherit (netsurf-buildsystem.meta) maintainers platforms;
 +  };

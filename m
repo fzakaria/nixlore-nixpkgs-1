@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Release_schedule?=
-Date: Wed, 26 Mar 2025 12:12:12 +0000
-Message-ID: <390768.c2754196842@nixpkgs.nixlore.dev>
-In-Reply-To: <390768@nixpkgs.nixlore.dev>
-References: <390768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cudaPackages_12: 12.4 -> 12.8
+Date: Wed, 26 Mar 2025 15:43:34 +0000
+Message-ID: <390885.c2754888169@nixpkgs.nixlore.dev>
+In-Reply-To: <390885@nixpkgs.nixlore.dev>
+References: <390885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390768#issuecomment-2754196842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885#issuecomment-2754888169
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Will investigate and try to fix the issue in the upcoming days.
 
-https://discourse.nixos.org/t/excited-to-start-contributing/62198/4
+It was easier than I thought - GCC14 compatibility - fix in https://github.com/NixOS/nixpkgs/pull/393413

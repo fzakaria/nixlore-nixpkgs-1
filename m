@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik,authentik.outposts.{ldap,radius,proxy}: 2025.2.1 -> 2025.2.3
-Date: Wed, 26 Mar 2025 10:41:33 +0000
-Message-ID: <391292.r2716685993@nixpkgs.nixlore.dev>
-In-Reply-To: <391292@nixpkgs.nixlore.dev>
-References: <391292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editline: recognize `Alt-Left`/`Alt-Right` on more platforms
+Date: Wed, 26 Mar 2025 11:14:33 +0000
+Message-ID: <391426.c2754051587@nixpkgs.nixlore.dev>
+In-Reply-To: <391426@nixpkgs.nixlore.dev>
+References: <391426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391292#pullrequestreview-2716685993
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391426#issuecomment-2754051587
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to update website-deps.outputHash too
-
-`sha256-iE0KyQS62j1P+ADmn/L7o2EKDWUiAkTfJKfFZqLgN5E=`
+2.92.0-3 tagged now. :)

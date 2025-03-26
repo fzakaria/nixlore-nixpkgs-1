@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.392 -> 3.2.393
-Date: Wed, 26 Mar 2025 22:29:26 +0000
-Message-ID: <393467.merged.1743028166@nixpkgs.nixlore.dev>
-In-Reply-To: <393467@nixpkgs.nixlore.dev>
-References: <393467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chalk: init at 1.29.4
+Date: Wed, 26 Mar 2025 22:35:23 +0000
+Message-ID: <393146.r2718753211@nixpkgs.nixlore.dev>
+In-Reply-To: <393146@nixpkgs.nixlore.dev>
+References: <393146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393467
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393146#pullrequestreview-2718753211
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3689dd7a12055db4dc9fa7bee337ab1927d4575.
+Approved.
+
+Reviewed-by: 9999years <9999years@users.noreply.github.com>

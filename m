@@ -1,19 +1,23 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/systems: use Darwin architecture names for `config` and `uname`
-Date: Wed, 26 Mar 2025 15:59:06 +0000
-Message-ID: <393213.c2754935480@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 16:00:45 +0000
+Message-ID: <393213.r2717808678@nixpkgs.nixlore.dev>
 In-Reply-To: <393213@nixpkgs.nixlore.dev>
 References: <393213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393213#issuecomment-2754935480
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393213#pullrequestreview-2717808678
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have a simple way to reproduce the issue from https://github.com/NixOS/nixpkgs/issues/389038 with Haskell?
+Approved.
 
-The reproducer is one line of code (happens to every Haskell program including hello world), see the issue. I'm not sure how you can override the CC it's using to not have to rebuild a ghc to confirm though. Would have to do some light reading and debugging. I remember writing some hacks involving `bear intercept` last time i was looking at Haskell linking problems in order to yoink the commands it was running.
+> I think the only blocker here is deciding whether we want to do this, or continue to hack around it only in the LLVM build, or fight Apple/LLVM expectations about what the triple should look like.
 
-If it's valuable to this cause, I have a fast work machine; I could bootstrap a ghc overnight and find out!
+Fighting Apple and LLVM sounds like unneeded pain when the patch is as clear and concise as this one is. I'd be happy with 10x the number of changes through the tree if it means aligning with upstream expectations on the default upstream compiler. The fact that _most_ of these changes were deletions and removals of platform mentions was also good to see.
+
+I'd hate to wait for 25.11 for something like this. I'm in favor of merging it once we have assurance on its technical merits.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

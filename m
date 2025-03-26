@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimserver: 9.0.1 -> 9.0.2
-Date: Wed, 26 Mar 2025 11:48:40 +0000
-Message-ID: <390666.merged.1742989720@nixpkgs.nixlore.dev>
-In-Reply-To: <390666@nixpkgs.nixlore.dev>
-References: <390666@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Release_schedule?=
+Date: Wed, 26 Mar 2025 12:12:12 +0000
+Message-ID: <390768.c2754196842@nixpkgs.nixlore.dev>
+In-Reply-To: <390768@nixpkgs.nixlore.dev>
+References: <390768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390666
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390768#issuecomment-2754196842
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4534205b6162367d019216c04c6a22833c93b5af.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/excited-to-start-contributing/62198/4

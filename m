@@ -1,49 +1,77 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.jaraco-abode: 6.2.1 -> 6.3.0
-Date: Wed, 26 Mar 2025 23:56:44 +0000
-Message-ID: <393550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.bx-py-utils: 98 -> 108
+Date: Wed, 26 Mar 2025 23:56:45 +0000
+Message-ID: <393550.patch.444bb18acba0@nixpkgs.nixlore.dev>
+In-Reply-To: <393550@nixpkgs.nixlore.dev>
+References: <393550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393550/commits/444bb18acba08afa0f23ff9d889bb8ba98041e32
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jaraco/jaraco.abode/compare/refs/tags/v6.2.1...v6.3.0
+Diff: https://github.com/boxine/bx_py_utils/compare/refs/tags/v98...v108
 
-Changelog: https://github.com/jaraco/jaraco.abode/blob/v6.3.0/NEWS.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/boxine/bx_py_utils/releases/tag/v108
 ---
+ .../python-modules/bx-py-utils/default.nix         | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393550
-base-commit: 02588b5ff18d8c1b572d406a52fe86e62fd6a1d9
+diff --git a/pkgs/development/python-modules/bx-py-utils/default.nix b/pkgs/development/python-modules/bx-py-utils/default.nix
+index 45ac1d45af95..7c1a7c3a848f 100644
+--- a/pkgs/development/python-modules/bx-py-utils/default.nix
++++ b/pkgs/development/python-modules/bx-py-utils/default.nix
+@@ -7,7 +7,10 @@
+   setuptools-scm,
+   beautifulsoup4,
+   boto3,
++  freezegun,
+   lxml,
++  openpyxl,
++  parameterized,
+   pdoc,
+   pytestCheckHook,
+   requests-mock,
+@@ -16,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bx-py-utils";
+-  version = "98";
++  version = "108";
+ 
+   disabled = pythonOlder "3.10";
+ 
+@@ -26,7 +29,7 @@ buildPythonPackage rec {
+     owner = "boxine";
+     repo = "bx_py_utils";
+     tag = "v${version}";
+-    hash = "sha256-VJ4510HLTqdRfeUEe2srT8+W9AaRpi+Mm6srZOOp0fc=";
++    hash = "sha256-VMGP5yl+7kiZ3Ww4ESJPHABDCMZG1VsVDgVoLnGU5r4=";
+   };
+ 
+   postPatch = ''
+@@ -59,7 +62,10 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     beautifulsoup4
+     boto3
++    freezegun
+     lxml
++    openpyxl
++    parameterized
+     pdoc
+     pytestCheckHook
+     requests-mock
+@@ -82,9 +88,9 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Various Python utility functions";
+-    mainProgram = "publish";
++    mainProgram = "bx_py_utils";
+     homepage = "https://github.com/boxine/bx_py_utils";
+-    changelog = "https://github.com/boxine/bx_py_utils/releases/tag/v${version}";
++    changelog = "https://github.com/boxine/bx_py_utils/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };

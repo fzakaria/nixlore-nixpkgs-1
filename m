@@ -1,40 +1,26 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mic92: update my matrix handle and drop gpg
-Date: Wed, 26 Mar 2025 08:20:20 +0000
-Message-ID: <393331.patch.bdbb2a003e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <393331@nixpkgs.nixlore.dev>
-References: <393331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Sync nix maintainers with reality
+Date: Wed, 26 Mar 2025 08:21:16 +0000
+Message-ID: <393331.rc2013602412@nixpkgs.nixlore.dev>
+In-Reply-To: <393331.patch.2681649b3e74@nixpkgs.nixlore.dev>
+References: <393331@nixpkgs.nixlore.dev> <393331.patch.2681649b3e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393331/commits/bdbb2a003e9b06e3723457b8d6d8f0b67afede7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393331#discussion_r2013602412
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -816,11 +816,14 @@ with lib.maintainers;
+>      shortName = "Mercury Employees";
+>    };
+>  
+> +  # same as https://github.com/orgs/NixOS/teams/nix-team
+>    nix = {
+>      members = [
+>        eelco
+> -      grahamc
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ded32a943da7..4b69f9633023 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15462,16 +15462,10 @@
-   };
-   mic92 = {
-     email = "joerg@thalheim.io";
--    matrix = "@mic92:nixos.dev";
-+    matrix = "@joerg:thalheim.io";
-     github = "Mic92";
-     githubId = 96200;
-     name = "Jörg Thalheim";
--    keys = [
--      {
--        # compare with https://keybase.io/Mic92
--        fingerprint = "3DEE 1C55 6E1C 3DC5 54F5  875A 003F 2096 411B 5F92";
--      }
--    ];
-   };
-   michaeladler = {
-     email = "therisen06@gmail.com";
+cc @nbp and @grahamc I dropped you because you seem not to maintain nix in nixpkgs and you are not in the nix team.

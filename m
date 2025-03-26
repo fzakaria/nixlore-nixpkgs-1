@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages.whisper: cleanup
-Date: Tue, 25 Mar 2025 23:57:58 +0000
-Message-ID: <382964.rc2013087068@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 00:07:22 +0000
+Message-ID: <382964.rc2013093710@nixpkgs.nixlore.dev>
 In-Reply-To: <382964.rc2013085707@nixpkgs.nixlore.dev>
 References: <382964@nixpkgs.nixlore.dev> <382964.rc2013085707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382964#discussion_r2013087068
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382964#discussion_r2013093710
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  preCheck =
 > +    # redis not practical in test environment
 
-And redisTestHook is on staging
+Seems to work!

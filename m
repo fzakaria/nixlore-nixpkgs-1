@@ -1,17 +1,18 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ed-odyssey-materials-helper: init at 2.156
-Date: Wed, 26 Mar 2025 03:31:04 +0000
-Message-ID: <389035.c2753151675@nixpkgs.nixlore.dev>
-In-Reply-To: <389035@nixpkgs.nixlore.dev>
-References: <389035@nixpkgs.nixlore.dev>
+Subject: Re: emacs, (emacs30-nox): emacsPackages no longer visible(?) to emacs
+Date: Wed, 26 Mar 2025 07:04:14 +0000
+Message-ID: <388829.c2753419981@nixpkgs.nixlore.dev>
+In-Reply-To: <388829@nixpkgs.nixlore.dev>
+References: <388829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389035#issuecomment-2753151675
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388829#issuecomment-2753419981
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good.
+I thought the number of packages affected by the issue that #392928 fixes is small given what people said here.  So I posted how to fix it locally instead of pushing a temp fix to Nixpkgs.  However, after seeing [another][1] report (cc @johnhamelink), it seems the number is not small.  Maybe it is better to push a [temp fix][2] to Nixpkgs.
 
-I agree that setting the handler in the package makes the most sense. If you need any help or something let me know. Otherwise I will wait and review again when something changed.
+[2]: https://github.com/NixOS/nixpkgs/pull/393314
+[1]: https://github.com/nix-community/emacs-overlay/issues/486

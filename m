@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages_12: 12.4 -> 12.8
-Date: Wed, 26 Mar 2025 00:05:27 +0000
-Message-ID: <390885.c2752804067@nixpkgs.nixlore.dev>
-In-Reply-To: <390885@nixpkgs.nixlore.dev>
-References: <390885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-changelog-generator: Update gems and added faraday-retry gem
+Date: Wed, 26 Mar 2025 02:43:06 +0000
+Message-ID: <390707.closed.1742956986@nixpkgs.nixlore.dev>
+In-Reply-To: <390707@nixpkgs.nixlore.dev>
+References: <390707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390885#issuecomment-2752804067
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390707
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will add myself to the CUDA maintainers team in nixpkgs,
-
-Welcome on the team! Consider opening a PR to https://github.com/NixOS/nixos-homepage/ if you haven't yet
+Closed without merging.

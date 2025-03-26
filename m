@@ -1,30 +1,24 @@
-From: "pancho horrillo" <pancho@pancho.name>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers/team-list: add panchoh to Emacs team
-Date: Wed, 26 Mar 2025 20:56:59 +0000
-Message-ID: <393504.patch.135e65bd3d60@nixpkgs.nixlore.dev>
-In-Reply-To: <393504@nixpkgs.nixlore.dev>
-References: <393504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `pkgs/tools/package-management/nix/default.nix`: Format
+Date: Wed, 26 Mar 2025 20:58:27 +0000
+Message-ID: <393498.c2755732955@nixpkgs.nixlore.dev>
+In-Reply-To: <393498@nixpkgs.nixlore.dev>
+References: <393498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393504/commits/135e65bd3d60b68fc871e3650402b0fff8bdaa52
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393498#issuecomment-2755732955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 587d63898ea3..297f8abd0aeb 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -331,6 +331,7 @@ with lib.maintainers;
-       AndersonTorres
-       adisbladis
-       linj
-+      panchoh
-     ];
-     scope = "Maintain the Emacs editor and packages.";
-     shortName = "Emacs";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-393498-to-release-24.11 origin/release-24.11
+cd .worktree/backport-393498-to-release-24.11
+git switch --create backport-393498-to-release-24.11
+git cherry-pick -x ab043a85689a8f38be8a5723a9dac28c0f730214
+```

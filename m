@@ -1,73 +1,47 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/installer: introduce `lix-simple` variant
-Date: Wed, 26 Mar 2025 18:00:05 +0000
-Message-ID: <393444.patch.0d079338b2f5@nixpkgs.nixlore.dev>
-In-Reply-To: <393444@nixpkgs.nixlore.dev>
-References: <393444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crunchy-cli: drop
+Date: Wed, 26 Mar 2025 18:00:25 +0000
+Message-ID: <393445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393444/commits/0d079338b2f5e681304215e901eebf9e9cb1dd58
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393445
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An installer tests exacerbates the distribution packaging but in the
-case of NixOS: the Nix package manager implementation.
+crunchy-cli was [sunset by upstream](https://github.com/crunchy-labs/crunchy-cli/issues/362)
 
-As part of our classical release management process, the Lix team tests
-whether a NixOS system installs just fine with Lix or not.
+## Things done
 
-To avoid bloating the CI needlessly and keeping it simple, we only
-introduce it on the simple variant and give a general way to pipe a Nix
-implementation inside of an installer test.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Change-Id: I781da14475867dc2d946b740bad10af5de79ec5a
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- nixos/tests/installer.nix                        | 5 +++++
- pkgs/tools/package-management/lix/common-lix.nix | 1 +
- 2 files changed, 6 insertions(+)
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 6be3346d9850..db9fccaa2bb4 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -638,6 +638,7 @@ let
-       clevisTest ? false,
-       clevisFallbackTest ? false,
-       disableFileSystems ? false,
-+      selectNixPackage ? pkgs: pkgs.nixStable,
-     }:
-     let
-       isEfi = bootLoader == "systemd-boot" || (bootLoader == "grub" && grubUseEfi);
-@@ -701,6 +702,7 @@ let
-             virtualisation.rootDevice = "/dev/vdb";
- 
-             hardware.enableAllFirmware = mkForce false;
-+            nix.package = selectNixPackage pkgs;
- 
-             # The test cannot access the network, so any packages we
-             # need must be included in the VM.
-@@ -1101,6 +1103,9 @@ in
-   # The (almost) simplest partitioning scheme: a swap partition and
-   # one big filesystem partition.
-   simple = makeInstallerTest "simple" simple-test-config;
-+  lix-simple = makeInstallerTest "simple" simple-test-config // {
-+    selectNixPackage = pkgs: pkgs.lix;
-+  };
- 
-   switchToFlake = makeInstallerTest "switch-to-flake" simple-test-config-flake;
- 
-diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
-index b9077e7672d4..6f819fb734ef 100644
---- a/pkgs/tools/package-management/lix/common-lix.nix
-+++ b/pkgs/tools/package-management/lix/common-lix.nix
-@@ -351,6 +351,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit aws-sdk-cpp boehmgc;
-     tests = {
-       misc = nixosTests.nix-misc.lix;
-+      installer = nixosTests.installer.lix-simple;
-     };
-   };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393445
+base-commit: 85547aa0a2107370edaa2d8c2b248d853e82034a

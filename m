@@ -1,17 +1,15 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/incus: add AppArmor rules
-Date: Wed, 26 Mar 2025 13:04:01 +0000
-Message-ID: <386060.c2754332953@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 14:00:09 +0000
+Message-ID: <386060.c2754507534@nixpkgs.nixlore.dev>
 In-Reply-To: <386060@nixpkgs.nixlore.dev>
 References: <386060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060#issuecomment-2754332953
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060#issuecomment-2754507534
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the previous state dir fix is incorrect, and breaks `all` when AA is enabled. I have reverted that part, and confirmed that both `nix-build -A nixosTests.incus-lts.all` and `nix-build -A nixosTests.incus.all` can complete successfully when AA is enabled in the test.
-
-I have now adjusted the AA test to include all test cases, and kept the old `all` test to be without AA, so we can easily check if a failure is caused by AA itself.
+Thanks. I'll take a look soon and let you know if I have any more problems. I probably won't turn AA on by default quite yet, but hope to do so when I refactor the tests. This should all easily by doable before 25.05.

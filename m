@@ -1,26 +1,24 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trakkr: init at 0.1.7
-Date: Wed, 26 Mar 2025 08:01:13 +0000
-Message-ID: <386708.c2753524319@nixpkgs.nixlore.dev>
-In-Reply-To: <386708@nixpkgs.nixlore.dev>
-References: <386708@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: valkey
+Date: Wed, 26 Mar 2025 08:26:44 +0000
+Message-ID: <387010.c2753578341@nixpkgs.nixlore.dev>
+In-Reply-To: <387010@nixpkgs.nixlore.dev>
+References: <387010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386708#issuecomment-2753524319
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387010#issuecomment-2753578341
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the great suggestion @ToasterUwU! I'd probably do something unnecessarily harder (like implementing the file picker dialog and probably a conf file so that it'd be saved).
-
-But since this is something that is *hidden* in the build script I'm thinking of adding something like `zenity` to the package and making a wrapper script. It would check if the default folder exists and if it does not it would make a simple popup notifying the user that they either have to start the game at least once or they have to set the variable.
+fails for me too (`nix build github:NuschtOS/nuschtpkgs/a776709fc2b9df6669fa5c1fa2ee4fcc56f53b93#valkey -Lv`):
 
 ```
-Default journal folder was not found!
-If you're not using Steam (or use a custom library, set the CUSTOM_JOURNAL_LOCATION environment variable to the correct path.
-
-You have to be in game at least once for the path to exist. 
-``
-
-Without something like this I think that basically no one would know about this setting.
+valkey> !!! WARNING The following tests failed:
+valkey> *** [err]: CLUSTER SLOT-STATS cpu-usec for blocking commands, unblocked on timeout. in tests/unit/cluster/slot-stats.tcl
+valkey> Timeout waiting for blocked clients
+valkey> *** [err]: AOF will open a temporary INCR AOF to accumulate data until the first AOFRW success when AOF is dynamically enabled in tests/integration/aof-multi-part.tcl
+valkey> Expected 'file appendonly.aof.2.base.rdb seq 2 type b' to be equal to 'file appendonly.aof.1.base.rdb seq 1 type b' (context: type source line 125 file /build/source/tests/support/aofmanifest.tcl cmd {assert_equal [lindex $lines $i] [lindex $content $i]} proc ::assert_aof_manifest_content level 2)
+valkey> Cleanup: may take some time... OK
+```

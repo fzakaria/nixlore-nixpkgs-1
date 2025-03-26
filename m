@@ -1,24 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 26 Mar 2025 23:22:27 +0000
-Message-ID: <393359.c2755987623@nixpkgs.nixlore.dev>
-In-Reply-To: <393359@nixpkgs.nixlore.dev>
-References: <393359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rmscene: 0.6.1 -> 0.7.0
+Date: Wed, 26 Mar 2025 23:25:18 +0000
+Message-ID: <393528.merged.1743031518@nixpkgs.nixlore.dev>
+In-Reply-To: <393528@nixpkgs.nixlore.dev>
+References: <393528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2755987623
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393528
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Android team
-
-~~We have an autoupdate script now for nixpkgs Android build tools, and are currently dealing with some unstable mirror issues. Have to spend a couple cycles getting this resolved:~~
-
-~~https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2753451282~~ It merged! 
-
-## Miscellaneous module stuff
-
-- Fixes for Mattermost test issues: https://github.com/NixOS/nixpkgs/pull/376838
-- Virtual wifi test framework, and Kismet module, with docs about how to test wifi things with nixpkgs: https://github.com/NixOS/nixpkgs/pull/380819
+Merged into master as 8b857576af85145ae0fc1b0e4b798b400f53dc7a.

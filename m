@@ -1,13 +1,13 @@
-From: "za3k" <za3k@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qr-backup: init at 1.1.4
-Date: Wed, 26 Mar 2025 00:42:13 +0000
-Message-ID: <392426.rc2013127688@nixpkgs.nixlore.dev>
-In-Reply-To: <392426@nixpkgs.nixlore.dev>
-References: <392426@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 00:56:38 +0000
+Message-ID: <392426.rc2013165264@nixpkgs.nixlore.dev>
+In-Reply-To: <392426.rc2013127688@nixpkgs.nixlore.dev>
+References: <392426@nixpkgs.nixlore.dev> <392426.rc2013127688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#discussion_r2013127688
-X-GitHub-Login: za3k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392426#discussion_r2013165264
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > + }
 > ++BLESSED_OUTPUT = dict.fromkeys(BLESSED_OUTPUT, None)
 
-This is a good solution and I applaud your coding skills. I would not be able to come up with this patch for most codebases.
+Thank you :3
+I have a talent for butchering other peoples code in horrible ways to get something to work :)
+
+***
+
+(Admittedly, there were about 5 `sed` regex attempts trying to find a way to somewhat-durably substitute those hashes before it actually clicked that I was trying to manipulate a Python dictionary.)
+
+The janky part of the patch solution was that it affected `test_assert_full_zeros_same()` as well. A loop with a special case could’ve fixed that, but I figured the 1-line patch was the simple and reliable solution.

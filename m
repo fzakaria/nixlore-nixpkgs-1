@@ -1,315 +1,228 @@
 From: "Rane" <rane+git@junkyard.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/xen: Add v2 bootspec extension with multiboot support
-Date: Wed, 26 Mar 2025 04:13:45 +0000
-Message-ID: <393287.patch.c0dcc49d242d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/limine: Add support for booting Xen
+Date: Wed, 26 Mar 2025 04:13:46 +0000
+Message-ID: <393287.patch.647c04f2e97a@nixpkgs.nixlore.dev>
 In-Reply-To: <393287@nixpkgs.nixlore.dev>
 References: <393287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287/commits/c0dcc49d242daa954448cd4d80d0b252aa3aa30d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287/commits/647c04f2e97a543b34ea011871d506c3ff45b892
 X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualisation/xen-boot-builder.sh        |  35 +++-
- nixos/modules/virtualisation/xen-dom0.nix     | 149 +++++++++++++-----
- 2 files changed, 135 insertions(+), 49 deletions(-)
+ .../boot/loader/limine/limine-install.py      | 152 +++++++++++++++++-
+ 1 file changed, 151 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/xen-boot-builder.sh b/nixos/modules/virtualisation/xen-boot-builder.sh
-index f8363b337662..3fe689297864 100755
---- a/nixos/modules/virtualisation/xen-boot-builder.sh
-+++ b/nixos/modules/virtualisation/xen-boot-builder.sh
-@@ -3,14 +3,15 @@
+diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+index 21cf817509fc..0e212df1047e 100644
+--- a/nixos/modules/system/boot/loader/limine/limine-install.py
++++ b/nixos/modules/system/boot/loader/limine/limine-install.py
+@@ -16,6 +16,15 @@ import sys
+ import tempfile
+ import textwrap
  
- export LC_ALL=C
- 
--# Handle input argument and exit if the flag is invalid. See virtualisation.xen.efi.bootBuilderVerbosity below.
--[[ $# -ne 1 ]] && echo -e "\e[1;31merror:\e[0m xenBootBuilder must be called with exactly one verbosity argument. See the \e[1;34mvirtualisation.xen.efi.bootBuilderVerbosity\e[0m option." && exit 1
-+# Handle input argument and exit if the flag is invalid. See virtualisation.xen.boot.builderVerbosity below.
-+[[ $# -ne 1 ]] && echo -e "\e[1;31merror:\e[0m xenBootBuilder must be called with exactly one verbosity argument. See the \e[1;34mvirtualisation.xen.boot.builderVerbosity\e[0m option." && exit 1
++@dataclass
++class XenBootSpec:
++    """Represent the bootspec extension for Xen dom0 kernels"""
 +
- case "$1" in
-     "quiet") true ;;
-     "default" | "info") echo -n "Installing Xen Project Hypervisor boot entries..." ;;
-     "debug") echo -e "\e[1;34mxenBootBuilder:\e[0m called with the '$1' flag" ;;
-     *)
--        echo -e "\e[1;31merror:\e[0m xenBootBuilder was called with an invalid argument. See the \e[1;34mvirtualisation.xen.efi.bootBuilderVerbosity\e[0m option."
-+        echo -e "\e[1;31merror:\e[0m xenBootBuilder was called with an invalid argument. See the \e[1;34mvirtualisation.xen.boot.builderVerbosity\e[0m option."
-         exit 2
-         ;;
- esac
-@@ -46,8 +47,26 @@ for gen in "${gens[@]}"; do
++    efiPath: str
++    multibootPath: str
++    params: List[str]
++    version: str
++
+ @dataclass
+ class BootSpec:
+     system: str
+@@ -25,6 +34,7 @@ class BootSpec:
+     label: str
+     toplevel: str
+     specialisations: Dict[str, "BootSpec"]
++    xen: XenBootSpec | None
+     initrd: str | None = None
+     initrdSecrets: str | None = None
  
-     # We do nothing if the Bootspec for the current $gen does not contain the Xen
-     # extension, which is added as a configuration attribute below.
-+    # We determine this by checking for the v1 or v2 bootspec extension,
-+    # and setting the appropriate attributes based on version
-+    xenSpecVer=""
-+    xenParamVar=""
-+    xenEfiPath=""
-     if grep -sq '"org.xenproject.bootspec.v1"' "$bootspecFile"; then
--        [ "$1" = "debug" ] && echo -e "                \e[1;32msuccess:\e[0m found Xen entries in $gen."
-+        xenSpecVer="v1"
-+        xenParamVar="xenParams"
-+        xenEfiPath="xen"
-+    fi
-+    # We prefer the v2 extension, so if both are present somehow,
-+    # we will use the v2 attributes
-+    if grep -sq '"org.xenproject.bootspec.v2"' "$bootspecFile"; then
-+        xenSpecVer="v2"
-+        xenParamVar="params"
-+        xenEfiPath="efiPath"
-+    fi
-+    # Check for a valid Xen spec being detected
-+    if [ -n "$xenSpecVer" ]; then
-+        [ "$1" = "debug" ] && echo -e "                \e[1;32msuccess:\e[0m found $xenSpecVer Xen entries in $gen."
- 
-         # TODO: Support DeviceTree booting. Xen has some special handling for DeviceTree
-         # attributes, which will need to be translated in a boot script similar to this
-@@ -63,7 +82,7 @@ for gen in "${gens[@]}"; do
-         # the corresponding nixos generation, substituting `nixos` with `xen`:
-         # `xen-$profile-generation-$number-specialisation-$specialisation.{cfg,conf}`
-         xenGen=$(echo "$gen" | sed 's_/loader/entries/nixos_/loader/entries/xen_g;s_^.*/xen_xen_g;s_.conf$__g')
--        bootParams=$(jq -re '."org.xenproject.bootspec.v1".xenParams | join(" ")' "$bootspecFile")
-+        bootParams=$(jq -re ".\"org.xenproject.bootspec.$xenSpecVer\".$xenParamVar | join(\" \")" "$bootspecFile")
-         kernel=$(jq -re '."org.nixos.bootspec.v1".kernel | sub("^/nix/store/"; "") | sub("/bzImage"; "-bzImage.efi")' "$bootspecFile")
-         kernelParams=$(jq -re '."org.nixos.bootspec.v1".kernelParams | join(" ")' "$bootspecFile")
-         initrd=$(jq -re '."org.nixos.bootspec.v1".initrd | sub("^/nix/store/"; "") | sub("/initrd"; "-initrd.efi")' "$bootspecFile")
-@@ -90,7 +109,7 @@ EOF
-         # Create Xen UKI for $generation. Most of this is lifted from
-         # https://xenbits.xenproject.org/docs/unstable/misc/efi.html.
-         [ "$1" = "debug" ] && echo -e "\e[1;34mxenBootBuilder:\e[0m making Xen UKI..."
--        xenEfi=$(jq -re '."org.xenproject.bootspec.v1".xen' "$bootspecFile")
-+        xenEfi=$(jq -re ".\"org.xenproject.bootspec.$xenSpecVer\".$xenEfiPath" "$bootspecFile")
-         finalSection=$(objdump --header --wide "$xenEfi" | tail -n +6 | sort --key="4,4" | tail -n 1 | grep -Eo '\.[a-z]*')
-         padding=$(objdump --header --section="$finalSection" "$xenEfi" | awk -v section="$finalSection" '$0 ~ section { printf("0x%016x\n", and(strtonum("0x"$3) + strtonum("0x"$4) + 0xfff, compl(0xfff)))};')
-         [ "$1" = "debug" ] && echo "               - padding: $padding"
-@@ -133,8 +152,8 @@ mapfile -t postGenerations < <(find "$efiMountPoint"/loader/entries -type f -nam
- # any hypervisor boot entries.
- if ((${#postGenerations[@]} == 0)); then
-     case "$1" in
--        "default" | "info") echo "none found." && echo -e "If you believe this is an error, set the \e[1;34mvirtualisation.xen.efi.bootBuilderVerbosity\e[0m option to \e[1;34m\"debug\"\e[0m and rebuild to print debug logs." ;;
--        "debug") echo -e "\e[1;34mxenBootBuilder:\e[0m wrote \e[1;31mno generations\e[0m. Most likely, there were no generations with a valid \e[1;34morg.xenproject.bootspec.v1\e[0m entry." ;;
-+        "default" | "info") echo "none found." && echo -e "If you believe this is an error, set the \e[1;34mvirtualisation.xen.boot.builderVerbosity\e[0m option to \e[1;34m\"debug\"\e[0m and rebuild to print debug logs." ;;
-+        "debug") echo -e "\e[1;34mxenBootBuilder:\e[0m wrote \e[1;31mno generations\e[0m. Most likely, there were no generations with a valid \e[1;34morg.xenproject.bootspec.v1\e[0m or \e[1;34morg.xenproject.bootspec.v2\e[0m entry." ;;
-     esac
- 
- # If the script is successful, change the default boot, say "done.", write a
-diff --git a/nixos/modules/virtualisation/xen-dom0.nix b/nixos/modules/virtualisation/xen-dom0.nix
-index 2911c0c1d97c..a67706a2eb0b 100644
---- a/nixos/modules/virtualisation/xen-dom0.nix
-+++ b/nixos/modules/virtualisation/xen-dom0.nix
-@@ -51,7 +51,7 @@ let
-         gnused
-         jq
-       ])
--      ++ optionals (cfg.efi.bootBuilderVerbosity == "info") (
-+      ++ optionals (cfg.boot.builderVerbosity == "info") (
-         with pkgs;
-         [
-           bat
-@@ -146,6 +146,48 @@ in
-         "path"
-       ]
+@@ -129,11 +139,136 @@ def get_kernel_uri(kernel_path: str) -> str:
+ def bootjson_to_bootspec(bootjson: dict) -> BootSpec:
+     specialisations = bootjson['org.nixos.specialisation.v1']
+     specialisations = {k: bootjson_to_bootspec(v) for k, v in specialisations.items()}
++    xen = None
++    if 'org.xenproject.bootspec.v2' in bootjson:
++        xen = bootjson['org.xenproject.bootspec.v2']
+     return BootSpec(
+         **bootjson['org.nixos.bootspec.v1'],
+         specialisations=specialisations,
++        xen=xen,
      )
-+    (mkRenamedOptionModule
-+      [
-+        "virtualisation"
-+        "xen"
-+        "efi"
-+        "bootBuilderVerbosity"
-+      ]
-+      [
-+        "virtualisation"
-+        "xen"
-+        "boot"
-+        "builderVerbosity"
-+      ]
+ 
++def generate_xen_efi_files(
++        bootspec: BootSpec,
++        gen: str
++        ) -> str:
++    """Generate a Xen EFI xen.cfg file, and copy required files in place.
++
++    Assumes the bootspec has already been validated as having the requried
++    Xen keys.
++
++    Arguments:
++    bootspec -- the NixOS BootSpec requiring Xen EFI configuration
++    gen -- The system generation requiring Xen EFI configuration
++
++    Returns the path to the Xen EFI binary
++    """
++
++    xen_efi_boot_path = get_copied_path_uri(bootspec.xen['efiPath'], f'xen/{gen}')
++    xen_efi_path = get_dest_path(bootspec.xen['efiPath'], f'xen/{gen}')
++
++    xen_efi_cfg_dir = os.path.dirname(xen_efi_path)
++    xen_efi_cfg_path = xen_efi_path[:-4] + '.cfg'
++
++    if not os.path.exists(xen_efi_cfg_dir):
++        os.makedirs(xen_efi_cfg_dir)
++
++    xen_efi_cfg = (
++        f'default=nixos{gen}\n\n' +
++        f'[nixos{gen}]\n'
++        )
++    # set xen dom0 parameters
++    if 'params' in bootspec.xen and len(bootspec.xen['params']) > 0:
++        xen_efi_cfg += 'options=' + ' '.join(bootspec.xen['params']).strip() + '\n'
++
++    # set kernel and copy in-place
++    xen_efi_kernel_path = get_dest_path(bootspec.kernel, f'xen/{gen}')
++    copy_file(bootspec.kernel, xen_efi_kernel_path)
++    xen_efi_cfg += (
++        'kernel=' + os.path.basename(xen_efi_kernel_path) + ' '
++        + ' '.join(['init=' + bootspec.init] + bootspec.kernelParams).strip()
++        + '\n'
 +    )
-+    (mkRenamedOptionModule
-+      [
-+        "virtualisation"
-+        "xen"
-+        "bootParams"
-+      ]
-+      [
-+        "virtualisation"
-+        "xen"
-+        "boot"
-+        "params"
-+      ]
-+    )
-+    (mkRenamedOptionModule
-+      [
-+        "virtualisation"
-+        "xen"
-+        "efi"
-+        "path"
-+      ]
-+      [
-+        "virtualisation"
-+        "xen"
-+        "boot"
-+        "efi"
-+        "path"
-+      ]
-+    )
-   ];
++
++    # set ramdisk and copy initrd in-place
++    if bootspec.initrd:
++        xen_efi_initrd_path = get_dest_path(bootspec.initrd, f'xen/{gen}')
++        copy_file(bootspec.initrd, xen_efi_initrd_path)
++        xen_efi_cfg += 'ramdisk=' + os.path.basename(xen_efi_initrd_path) + '\n'
++
++    with open(xen_efi_cfg_path, 'w') as xen_efi_cfg_file:
++        xen_efi_cfg_file.write(xen_efi_cfg)
++
++    return xen_efi_boot_path
++
++def xen_config_entry(
++    levels: int, bootspec: BootSpec, xenVersion: str, gen: str, time: str, efi: bool
++) -> str:
++    """Generate EFI and BIOS entries for Xen dom0 kernels.
++
++    Arguments:
++    levels -- The number of Limine menu levels for entries
++    bootspec -- The NixOS BootSpec used for generating this Limine configuration
++    xenVersion -- The version of Xen the entry is generated for, from the boot extension
++    gen -- The system generation these entries are generated for
++    time -- The build time for the configuration
++    efi -- True if EFI protocol should be used for this entry
++    """
++    # generate Xen menu label for the current generation
++    entry = '/' * levels + f'Generation {gen} with Xen {xenVersion}' + (' EFI\n' if efi else '\n')
++    entry += f'comment: Xen {xenVersion} {bootspec.label}, built on {time}\n'
++    # load Xen dom0 as the executable, using multiboot for EFI & BIOS
++    if (
++            efi and
++            'multibootPath' in bootspec.xen and
++            len(bootspec.xen['multibootPath']) > 0 and
++            os.path.exists(bootspec.xen['multibootPath'])
++        ):
++        # Use the EFI protocol and generate Xen EFI configuration
++        # files and directories which are loaded by Xen's EFI binary
++        # directly.
++        # Ideally both EFI and BIOS booting would use multiboot2,
++        # however Limine's multiboot2 module has trouble finding
++        # an entry-point in Xen's multiboot binary, and multiboot1
++        # doesn't work under EFI.
++        # Upstream Limine issue #482
++        entry += 'protocol: efi\n'
++        entry += (
++            'path: ' + generate_xen_efi_files(bootspec, gen) + '\n'
++        )
++    elif (
++            'multibootPath' in bootspec.xen and
++            len(bootspec.xen['multibootPath']) > 0 and
++            os.path.exists(bootspec.xen['multibootPath'])
++        ):
++        # Use multiboot1 if not generating an EFI entry, as multiboot2
++        # doesn't work under Limine for booting Xen.
++        # Upstream Limine issue #483
++        entry += 'protocol: multiboot\n'
++        entry += (
++            'path: ' + get_copied_path_uri(bootspec.xen['multibootPath'], f'xen/{gen}') + '\n'
++        )
++        # set params as the multiboot executable's parameters
++        if 'params' in bootspec.xen and len(bootspec.xen['params']) > 0:
++            # TODO: Understand why the first argument is ignored below?
++            # --- to work around first argument being ignored
++            entry += (
++                'cmdline: -- ' + ' '.join(bootspec.xen['params']).strip() + '\n'
++            )
++        # load the linux kernel as the second module
++        entry += 'module_path: ' + get_kernel_uri(bootspec.kernel) + '\n'
++        # set kernel parameters as the parameters to the first module
++        # TODO: Understand why the first argument is ignored below?
++        # --- to work around first argument being ignored
++        entry += (
++            'module_string: -- '
++            + ' '.join(['init=' + bootspec.init] + bootspec.kernelParams).strip()
++            + '\n'
++        )
++        if bootspec.initrd:
++            # the final module is the initrd
++            entry += 'module_path: ' + get_kernel_uri(bootspec.initrd) + '\n'
++    return entry
  
-   ## Interface ##
-@@ -178,25 +220,24 @@ in
-       };
-     };
+ def config_entry(levels: int, bootspec: BootSpec, label: str, time: str) -> str:
+     entry = '/' * levels + label + '\n'
+@@ -175,6 +310,13 @@ def generate_config_entry(profile: str, gen: str, special: bool) -> str:
+     depth = 2
+     entry = ""
  
--    bootParams = mkOption {
--      default = [ ];
--      example = ''
--        [
--          "iommu=force:true,qinval:true,debug:true"
--          "noreboot=true"
--          "vga=ask"
--        ]
--      '';
--      type = listOf str;
--      description = ''
--        Xen Command Line parameters passed to Domain 0 at boot time.
--        Note: these are different from `boot.kernelParams`. See
--        the [Xen documentation](https://xenbits.xenproject.org/docs/unstable/misc/xen-command-line.html) for more information.
--      '';
--    };
--
--    efi = {
--      bootBuilderVerbosity = mkOption {
-+    boot = {
-+      params = mkOption {
-+        default = [ ];
-+        example = ''
-+          [
-+            "iommu=force:true,qinval:true,debug:true"
-+            "noreboot=true"
-+            "vga=ask"
-+          ]
-+        '';
-+        type = listOf str;
-+        description = ''
-+          Xen Command Line parameters passed to Domain 0 at boot time.
-+          Note: these are different from `boot.kernelParams`. See
-+          the [Xen documentation](https://xenbits.xenproject.org/docs/unstable/misc/xen-command-line.html) for more information.
-+        '';
-+      };
-+      builderVerbosity = mkOption {
-         type = enum [
-           "default"
-           "info"
-@@ -206,7 +247,7 @@ in
-         default = "default";
-         example = "info";
-         description = ''
--          The EFI boot entry builder script should be called with exactly one of the following arguments in order to specify its verbosity:
-+          The boot entry builder script should be called with exactly one of the following arguments in order to specify its verbosity:
++    # Xen, if configured, should be listed first for each generation
++    if boot_spec.xen and 'version' in boot_spec.xen:
++        xen_version = boot_spec.xen['version']
++        if config('efiSupport'):
++            entry += xen_config_entry(2, boot_spec, xen_version, gen, time, True)
++        entry += xen_config_entry(2, boot_spec, xen_version, gen, time, False)
++
+     if len(specialisation_list) > 0:
+         depth += 1
+         entry += '/' * (depth-1)
+@@ -189,6 +331,7 @@ def generate_config_entry(profile: str, gen: str, special: bool) -> str:
  
-           - `quiet` supresses all messages.
+     for spec, spec_boot_spec in specialisation_list:
+         entry += config_entry(depth, spec_boot_spec, f'{spec}', str(time))
++
+     return entry
  
-@@ -220,19 +261,33 @@ in
-           This option does not alter the actual functionality of the script, just the number of messages printed when rebuilding the system.
-         '';
-       };
--
--      path = mkOption {
--        type = path;
--        default = "${cfg.package.boot}/${cfg.package.efi}";
--        defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.efi}";
--        example = literalExpression "\${config.virtualisation.xen.package}/boot/efi/efi/nixos/xen-\${config.virtualisation.xen.package.version}.efi";
--        description = ''
--          Path to xen.efi. `pkgs.xen` is patched to install the xen.efi file
--          on `$boot/boot/xen.efi`, but an unpatched Xen build may install it
--          somewhere else, such as `$out/boot/efi/efi/nixos/xen.efi`. Unless
--          you're building your own Xen derivation, you should leave this
--          option as the default value.
--        '';
-+      bios = {
-+        path = mkOption {
-+          type = path;
-+          default = "${cfg.package.boot}/${cfg.package.multiboot}";
-+          defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.multiboot}";
-+          example = literalExpression "\${config.virtualisation.xen.package}/boot/xen-\${config.virtualisation.xen.package.version}";
-+          description = ''
-+            Path to the Xen `multiboot` binary used for BIOS booting.
-+            Unless you're building your own Xen derivation, you should leave this
-+            option as the default value.
-+          '';
-+        };
-+      };
-+      efi = {
-+        path = mkOption {
-+          type = path;
-+          default = "${cfg.package.boot}/${cfg.package.efi}";
-+          defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.efi}";
-+          example = literalExpression "\${config.virtualisation.xen.package}/boot/efi/efi/nixos/xen-\${config.virtualisation.xen.package.version}.efi";
-+          description = ''
-+            Path to xen.efi. `pkgs.xen` is patched to install the xen.efi file
-+            on `$boot/boot/xen.efi`, but an unpatched Xen build may install it
-+            somewhere else, such as `$out/boot/efi/efi/nixos/xen.efi`. Unless
-+            you're building your own Xen derivation, you should leave this
-+            option as the default value.
-+          '';
-+        };
-       };
-     };
  
-@@ -612,8 +667,9 @@ in
-       {
-         assertion =
-           config.boot.loader.systemd-boot.enable
--          || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable;
--        message = "Xen only supports booting on systemd-boot or Lanzaboote.";
-+          || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable
-+          || config.boot.loader.limine.enable;
-+        message = "Xen only supports booting on systemd-boot, Lanzaboote or Limine.";
-       }
-       {
-         assertion = config.boot.initrd.systemd.enable;
-@@ -639,7 +695,7 @@ in
-       }
-     ];
+@@ -273,6 +416,13 @@ def install_bootloader() -> None:
+             for file in files:
+                 paths[os.path.join(dir, file)] = False
  
--    virtualisation.xen.bootParams =
-+    virtualisation.xen.boot.params =
-       optionals cfg.trace [
-         "loglvl=all"
-         "guest_loglvl=all"
-@@ -692,17 +748,28 @@ in
-       '';
++    limine_xen_dir = os.path.join(limine_install_dir, 'xen')
++    if os.path.exists(limine_xen_dir):
++        print(f'cleaning {limine_xen_dir}')
++        shutil.rmtree(limine_xen_dir)
++
++    os.makedirs(limine_xen_dir)
++
+     profiles = [('system', get_gens())]
  
-       # Xen Bootspec extension. This extension allows NixOS bootloaders to
--      # fetch the `xen.efi` path and access the `cfg.bootParams` option.
-+      # fetch the dom0 kernel paths and access the `cfg.boot.params` option.
-       bootspec.extensions = {
-+        # Bootspec extension v1 is deprecated, and will be removed in 26.05
-+        # It is present for backwards compatibility
-         "org.xenproject.bootspec.v1" = {
--          xen = cfg.efi.path;
--          xenParams = cfg.bootParams;
-+          xen = cfg.boot.efi.path;
-+          xenParams = cfg.boot.params;
-+        };
-+        # Bootspec extension v2 includes more detail,
-+        # including supporting multiboot, and is the current supported
-+        # bootspec extension
-+        "org.xenproject.bootspec.v2" = {
-+          efiPath = cfg.boot.efi.path;
-+          multibootPath = cfg.boot.bios.path;
-+          version = cfg.package.version;
-+          params = cfg.boot.params;
-         };
-       };
+     for profile in get_profiles():
+@@ -482,7 +632,7 @@ def install_bootloader() -> None:
  
-       # See the `xenBootBuilder` script in the main `let...in` statement of this file.
-       loader.systemd-boot.extraInstallCommands = ''
--        ${getExe xenBootBuilder} ${cfg.efi.bootBuilderVerbosity}
-+        ${getExe xenBootBuilder} ${cfg.boot.builderVerbosity}
-       '';
-     };
+     print("removing unused boot files...")
+     for path in paths:
+-        if not paths[path]:
++        if not paths[path] and os.path.exists(path):
+             os.remove(path)
  
+ def main() -> None:

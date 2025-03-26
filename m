@@ -1,13 +1,13 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] readest: 0.9.23 -> 0.9.28
-Date: Wed, 26 Mar 2025 19:13:56 +0000
-Message-ID: <392500.rc2014847371@nixpkgs.nixlore.dev>
+Date: Wed, 26 Mar 2025 19:16:31 +0000
+Message-ID: <392500.rc2014850763@nixpkgs.nixlore.dev>
 In-Reply-To: <392500.rc2014727746@nixpkgs.nixlore.dev>
 References: <392500@nixpkgs.nixlore.dev> <392500.rc2014727746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392500#discussion_r2014847371
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392500#discussion_r2014850763
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >  rustPlatform.buildRustPackage rec {
 
-Hm not sure what to do with the `inherit pname version src;` in line 40
+`inherit (finalAttrs) pname version src;` is what your looking for

@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: init at 0.1.8
-Date: Thu, 27 Mar 2025 06:12:54 +0000
-Message-ID: <389933.rc2015728542@nixpkgs.nixlore.dev>
-In-Reply-To: <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
-References: <389933@nixpkgs.nixlore.dev> <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.llvm: refactor
+Date: Thu, 27 Mar 2025 08:24:56 +0000
+Message-ID: <389873.rc2015930669@nixpkgs.nixlore.dev>
+In-Reply-To: <389873.rc2007272192@nixpkgs.nixlore.dev>
+References: <389873@nixpkgs.nixlore.dev> <389873.rc2007272192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933#discussion_r2015728542
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389873#discussion_r2015930669
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -69,34 +85,15 @@ let
 > [...]
-> +    cairo
-> +    pango
-> +    glib
-> +    pipewire
-> +    libxkbcommon
-> +  ];
-> +
-> +  env.LIBCLANG_PATH = "${lib.getLib libclang}/lib";
+> -    '' + ''
+> -      cp -r ${monorepoSrc}/${pname} "$out"
+> -    '' + lib.optionalString (lib.versionAtLeast release_version "14") ''
+> -      cp -r ${monorepoSrc}/third-party "$out"
+> -    '' + lib.optionalString enablePolly ''
+> -      chmod u+w "$out/${pname}/tools"
+> -      cp -r ${monorepoSrc}/polly "$out/${pname}/tools"
+> -    '') else src;
 
-You can use `rustPlatform.bindgenHook` instead of this. If you do that, you can also remove clang and libclang from your buildInputs.
+Oh pname too — ­otherwise looks like it's moving in the "move doCheck" commit.

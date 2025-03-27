@@ -1,32 +1,32 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_38/66]_libpanel:_1.8.1_=E2=86=92_1.9.0?=
-Date: Thu, 27 Mar 2025 16:31:52 +0000
-Message-ID: <393771.patch.c865490974bf@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_39/66]_libpanel:_1.9.0_=E2=86=92_1.10.0?=
+Date: Thu, 27 Mar 2025 16:31:53 +0000
+Message-ID: <393771.patch.09c59ff2b7d0@nixpkgs.nixlore.dev>
 In-Reply-To: <393771@nixpkgs.nixlore.dev>
 References: <393771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/c865490974bfe81cc035bf90c590d4e52f658101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/09c59ff2b7d055876013a3aa6a374ac92f376278
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.8.1...1.9.0
+https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.9.0...1.10.0
 ---
  pkgs/by-name/li/libpanel/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libpanel/package.nix b/pkgs/by-name/li/libpanel/package.nix
-index 6006c6b141c7..faad75d960e7 100644
+index faad75d960e7..34b790588f9d 100644
 --- a/pkgs/by-name/li/libpanel/package.nix
 +++ b/pkgs/by-name/li/libpanel/package.nix
 @@ -16,7 +16,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "libpanel";
--  version = "1.8.1";
-+  version = "1.9.0";
+-  version = "1.9.0";
++  version = "1.10.0";
  
    outputs = [
      "out"
@@ -34,8 +34,8 @@ index 6006c6b141c7..faad75d960e7 100644
  
    src = fetchurl {
      url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor finalAttrs.version}/libpanel-${finalAttrs.version}.tar.xz";
--    hash = "sha256-uHuPqbeXaMxwQkN5PwFYoECh5G03uYiRiFRaf33Kpvs=";
-+    hash = "sha256-DRErGnBfJri8LbI7wg6ulF8l6ZzCrblr+gfY/qvAx2s=";
+-    hash = "sha256-DRErGnBfJri8LbI7wg6ulF8l6ZzCrblr+gfY/qvAx2s=";
++    hash = "sha256-V4zlEieP8rte7rtVCZOSxSU3pavZvQYpVn8QJTKziyU=";
    };
  
    strictDeps = true;

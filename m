@@ -1,15 +1,26 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpv: 0.39.0 -> 0.40.0
-Date: Thu, 27 Mar 2025 13:21:09 +0000
-Message-ID: <393399.c2758023714@nixpkgs.nixlore.dev>
-In-Reply-To: <393399@nixpkgs.nixlore.dev>
-References: <393399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
+Date: Thu, 27 Mar 2025 13:22:08 +0000
+Message-ID: <393260.rc2016572031@nixpkgs.nixlore.dev>
+In-Reply-To: <393260.rc2016510586@nixpkgs.nixlore.dev>
+References: <393260@nixpkgs.nixlore.dev> <393260.rc2016510586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393399#issuecomment-2758023714
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016572031
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to check the checkmark before: It also builds on aarch64-linux.
+> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
+> @@ -36,18 +52,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      stripRoot = false;
+>    };
+>  
+> -  npmDepsHash = "sha256-PLX/mN7xu8gMh2BkkyTncP3+rJ3nBmX+pHxl0ONXbe4=";
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +
+
+I guess your last comment is outdated now?

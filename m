@@ -1,48 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sblast: 0.7.0 -> 0.7.2
-Date: Thu, 27 Mar 2025 05:57:41 +0000
-Message-ID: <393620.patch.0601950326a4@nixpkgs.nixlore.dev>
-In-Reply-To: <393620@nixpkgs.nixlore.dev>
-References: <393620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-eval-jobs: 2.25.0 -> 2.26.0
+Date: Thu, 27 Mar 2025 05:58:19 +0000
+Message-ID: <393621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393620/commits/0601950326a4fa8d830dad43d816f32e02a5c217
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393621
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sb/sblast/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Diff: https://github.com/nix-community/nix-eval-jobs/compare/v2.25.0...v2.26.0
 
-diff --git a/pkgs/by-name/sb/sblast/package.nix b/pkgs/by-name/sb/sblast/package.nix
-index a9caf85253b0..fa0aa0178359 100644
---- a/pkgs/by-name/sb/sblast/package.nix
-+++ b/pkgs/by-name/sb/sblast/package.nix
-@@ -11,13 +11,13 @@
- let
-   self = buildGoModule rec {
-     pname = "sblast";
--    version = "0.7.0";
-+    version = "0.7.2";
- 
-     src = fetchFromGitHub {
-       owner = "ugjka";
-       repo = "sblast";
-       rev = "v${version}";
--      hash = "sha256-+ZeZ2lohAngfljCa/z9yjCKvQwCMEiwzzPFrpAU8lWA=";
-+      hash = "sha256-ICSnLfzBoaax3YKa4LiTBQ4zxgDxttxcN4YVLApFH24=";
-     };
- 
-     vendorHash = "sha256-yPwLilMiDR1aSeuk8AEmuYPsHPRWqiByGLwgkdI5t+s=";
-@@ -50,8 +50,7 @@ let
-     meta = {
-       description = "Blast your Linux audio to DLNA receivers";
-       homepage = "https://github.com/ugjka/sblast";
--      # license is "MIT+NoAI": <https://github.com/ugjka/sblast/blob/main/LICENSE>
--      license = lib.licenses.unfree;
-+      license = lib.licenses.mit;
-       mainProgram = "sblast";
-       maintainers = with lib.maintainers; [ colinsane ];
-       platforms = lib.platforms.linux;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393621
+base-commit: bd748ffa083e3ee97712a097103ca79d4fc56fc6

@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] kanidm: ensure matching versions for kanidm.withSecretProvisioning
-Date: Thu, 27 Mar 2025 17:15:50 +0000
-Message-ID: <393778.r2722760091@nixpkgs.nixlore.dev>
-In-Reply-To: <393778@nixpkgs.nixlore.dev>
-References: <393778@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/h2o:_disable_OCSP_stapling_w/_Let?= =?utf-8?q?=E2=80=99s_Encrypt_(support_sunset)?=
+Date: Thu, 27 Mar 2025 17:16:08 +0000
+Message-ID: <393765.c2758846620@nixpkgs.nixlore.dev>
+In-Reply-To: <393765@nixpkgs.nixlore.dev>
+References: <393765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393778#pullrequestreview-2722760091
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393765#issuecomment-2758846620
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+@ofborg test step-ca

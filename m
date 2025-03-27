@@ -1,15 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: 2024-03-13 -> 2025-01-22 (JDK 23)
-Date: Thu, 27 Mar 2025 00:57:31 +0000
-Message-ID: <384028.c2756102608@nixpkgs.nixlore.dev>
-In-Reply-To: <384028@nixpkgs.nixlore.dev>
-References: <384028@nixpkgs.nixlore.dev>
+Subject: Re: Package request: xapi
+Date: Thu, 27 Mar 2025 08:35:24 +0000
+Message-ID: <383985.c2757187105@nixpkgs.nixlore.dev>
+In-Reply-To: <383985@nixpkgs.nixlore.dev>
+References: <383985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384028#issuecomment-2756102608
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383985#issuecomment-2757187105
+X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that there are new commits upstream since this PR was made: https://github.com/openjdk/jextract/commits/master/
+@SigmaSquadron Is this in the scope of Xen Project Hypervisor, or it's a XenServer/XCP-ng/Citrix thing? I'm a little bit confused about this question when it comes to high-level toolstacks of the Xen ecosystem.

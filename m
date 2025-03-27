@@ -1,23 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-staging: 10.3 -> 10.4
-Date: Thu, 27 Mar 2025 17:25:15 +0000
-Message-ID: <393403.r2722798157@nixpkgs.nixlore.dev>
-In-Reply-To: <393403@nixpkgs.nixlore.dev>
-References: <393403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 27 Mar 2025 17:27:27 +0000
+Message-ID: <393359.c2758892193@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393403#pullrequestreview-2722798157
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2758892193
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## SDL1
+SDL1 has been removed. remaining packages are now using SDL1_compat. Fedora did that switch two years ago, this should be mostly stable. SDL1 "plugin" packages were updated to include all the debian patches and are in a good state.
 
-Oh yabridge doesn't currently support 10.x, so it'd be ok to ignore it for now.
+## SDL2
+The switch SDL2 -> sdl2-compat in #393386 was just merged to staging. ffmpeg works. Other than that, sdl2-compat only affects select leaf packages that are each trivially fixable.
 
-> Wine 9.22 and Wine 10.x currently don't work with yabridge. You will have to [downgrade to Wine 9.21](https://github.com/robbert-vdh/yabridge#downgrading-wine) for the time being.
-
-I was considering adding a custom variant for yabridge, but I haven't gotten around to that yet. I was struggling to set something up just with `overrideAttrs`, so maybe just another source in here would be simpler?
-
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+## Original Post:
+I would love to have https://github.com/NixOS/nixpkgs/pull/393386. We'll already be shipping 25.05 without legacy SDL1, but shipping without legacy SDL2 would be nice. This is *not* a blocker, but considering outright replacing a core dependency can be breaking this wouldn't be backport-eligible.

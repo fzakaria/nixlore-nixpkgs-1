@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1348 -> 3.0.1349
-Date: Thu, 27 Mar 2025 20:40:19 +0000
-Message-ID: <393625.r2723336628@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 20:40:23 +0000
+Message-ID: <393625.merged.1743108023@nixpkgs.nixlore.dev>
 In-Reply-To: <393625@nixpkgs.nixlore.dev>
 References: <393625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393625#pullrequestreview-2723336628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393625
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 003fba3c48ddc9a771174bbadab956bddc9134d5.

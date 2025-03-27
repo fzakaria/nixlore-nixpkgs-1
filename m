@@ -1,53 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] pixelfed: 0.12.3 -> 0.12.4
-Date: Thu, 27 Mar 2025 13:29:44 +0000
-Message-ID: <393727.patch.f03737158aa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] nixos/pixelfed: bump php version
+Date: Thu, 27 Mar 2025 13:29:45 +0000
+Message-ID: <393727.patch.35760d5ff21d@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/f03737158aa69f411bf0373f11df77cbc167d243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/35760d5ff21d7fe150a70fcf12198368a8c4d26c
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5ff9f5558169a67571b7d576060f86a2622fccd)
+(cherry picked from commit 9d71dc7005c4d2b601bf2f5343746d57e89c25a3)
 ---
- pkgs/by-name/pi/pixelfed/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/pixelfed.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pi/pixelfed/package.nix b/pkgs/by-name/pi/pixelfed/package.nix
-index 368501aa237d..dcca4491d827 100644
---- a/pkgs/by-name/pi/pixelfed/package.nix
-+++ b/pkgs/by-name/pi/pixelfed/package.nix
-@@ -1,24 +1,24 @@
- { lib
- , fetchFromGitHub
--, php
-+, php83
- , nixosTests
- , nix-update-script
- , dataDir ? "/var/lib/pixelfed"
- , runtimeDir ? "/run/pixelfed"
- }:
+diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+index 62db479da3d4..4c64a10951ab 100644
+--- a/nixos/modules/services/web-apps/pixelfed.nix
++++ b/nixos/modules/services/web-apps/pixelfed.nix
+@@ -40,7 +40,7 @@ in {
+     pixelfed = {
+       enable = mkEnableOption "a Pixelfed instance";
+       package = mkPackageOption pkgs "pixelfed" { };
+-      phpPackage = mkPackageOption pkgs "php82" { };
++      phpPackage = mkPackageOption pkgs "php83" { };
  
--php.buildComposerProject (finalAttrs: {
-+php83.buildComposerProject (finalAttrs: {
-   pname = "pixelfed";
--  version = "0.12.3";
-+  version = "0.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "pixelfed";
-     repo = "pixelfed";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-CKjqnxp7p2z/13zfp4HQ1OAmaoUtqBKS6HFm6TV8Jwg=";
-+    hash = "sha256-HEo0BOC/AEWhCApibxo2TBQF4kbLrbPEXqDygVQlVic=";
-   };
- 
--  vendorHash = "sha256-zjIjGkR9MCnjRho/ViqZ5EbS9MJ7OQ1kkg93jBssuZU=";
-+  vendorHash = "sha256-QkkSnQb9haH8SiXyLSS58VXSD4op7Hr4Z6vUAAYLIic=";
- 
-   postInstall = ''
-     mv "$out/share/php/${finalAttrs.pname}"/* $out
+       user = mkOption {
+         type = types.str;

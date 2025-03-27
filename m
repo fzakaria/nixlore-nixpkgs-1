@@ -1,15 +1,39 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "Tanya" <tanyaarora1866@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_058/100]_[Backport_release-24.11]_Frida-tools_update_+_f?= =?utf-8?q?rida-python_update_(#3=E2=80=A6?=
-Date: Thu, 27 Mar 2025 13:29:14 +0000
-Message-ID: <393727.patch.ca986d93405b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] duplicity: disable test_black due to Black version conflict
+Date: Thu, 27 Mar 2025 13:29:15 +0000
+Message-ID: <393727.patch.c8c06a2c149e@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/ca986d93405bca7353ad74a893fc907cea87cee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/c8c06a2c149ee9b0baf232f4a73542609d04f65c
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ca986d93405bca7353ad74a893fc907cea87cee5 is a merge and has no patch of its own.]
+(cherry picked from commit f2bb565322a98276440d43e10193f1f86290aff2)
+---
+ pkgs/by-name/du/duplicity/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/du/duplicity/package.nix b/pkgs/by-name/du/duplicity/package.nix
+index 23940a0d7462..393770c28c98 100644
+--- a/pkgs/by-name/du/duplicity/package.nix
++++ b/pkgs/by-name/du/duplicity/package.nix
+@@ -56,6 +56,7 @@ let
+       # ************* Module duplicity.backends.swiftbackend
+       # duplicity/backends/swiftbackend.py:176: [E0401(import-error), SwiftBackend._put] Unable to import 'swiftclient.service'
+       "test_pylint"
++      "test_black"
+     ];
+ 
+     nativeBuildInputs = [
+@@ -65,7 +66,6 @@ let
+       wrapGAppsNoGuiHook
+       python3.pkgs.setuptools-scm
+       python3.pkgs.pycodestyle
+-      python3.pkgs.black
+       python3.pkgs.pylint
+     ];
+ 

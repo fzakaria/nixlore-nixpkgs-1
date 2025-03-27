@@ -1,65 +1,131 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] code-cursor: 0.45.14 -> 0.47.8
-Date: Thu, 27 Mar 2025 05:14:57 +0000
-Message-ID: <393609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] code-cursor: use API for updates
+Date: Thu, 27 Mar 2025 05:14:58 +0000
+Message-ID: <393609.patch.563dc8688395@nixpkgs.nixlore.dev>
+In-Reply-To: <393609@nixpkgs.nixlore.dev>
+References: <393609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393609/commits/563dc8688395dca0b2a9374b199f73557cd93634
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Important -- please read
-
-Track the status of this PR at https://nixpk.gs/pr-tracker.html?pr=393609
-
-1. I know everybody has been waiting for a month after Cursor changed their build system. This release has some compromises:
-  * This release omits aarch64-linux (just this one time). Cursor is shipping 0.47.9 for Linux and 0.47.8 for Darwin; I could get three of the four working at 0.47.8.
-  * Fixed the window creation errors.
-  * Have not silenced the `Cannot find module './build/Debug/keymapping'` warning yet. ~~That file isn't in the source AppImage and I need to talk with the cursor team about it.~~ It's a known issue with Cursor, will be fixed on the next update here.
-2. If you're not a regular nixpkgs maintainer, please don't add comments. These can delay or block PR approval.
-
-## Work done
-
-1. Rewrote update script to use the supported API (with blessing from the Cursor team)
-3. Changes to the installPhase to account for changes in the Linux AppImage.
-4. Added missing runtime dependencies (this solves a host of display issues)
-
-Closes #391260
-Closes #392555
-Closes #386176
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] ~~aarch64-linux~~
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/code-cursor/package.nix | 48 +------------------------
+ pkgs/by-name/co/code-cursor/update.sh   | 39 ++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 47 deletions(-)
+ create mode 100755 pkgs/by-name/co/code-cursor/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393609
-base-commit: fdb9eeee3de3552885d32c2ffb284edcb6c5d927
+diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+index 07b98b9e796c..a263bc87e1fa 100644
+--- a/pkgs/by-name/co/code-cursor/package.nix
++++ b/pkgs/by-name/co/code-cursor/package.nix
+@@ -4,7 +4,6 @@
+   fetchurl,
+   appimageTools,
+   makeWrapper,
+-  writeScript,
+   undmg,
+ }:
+ let
+@@ -98,52 +97,7 @@ stdenvNoCC.mkDerivation {
+ 
+   passthru = {
+     inherit sources;
+-    updateScript = writeScript "update.sh" ''
+-      #!/usr/bin/env nix-shell
+-      #!nix-shell -i bash -p curl yq coreutils gnused trurl common-updater-scripts
+-      set -eu -o pipefail
+-
+-      baseUrl="https://download.todesktop.com/230313mzl4w4u92"
+-      latestLinux="$(curl -s $baseUrl/latest-linux.yml)"
+-      latestDarwin="$(curl -s $baseUrl/latest-mac.yml)"
+-      linuxVersion="$(echo "$latestLinux" | yq -r .version)"
+-
+-      currentVersion=$(nix-instantiate --eval -E "with import ./. {}; code-cursor.version or (lib.getVersion code-cursor)" | tr -d '"')
+-
+-      if [[ "$linuxVersion" != "$currentVersion" ]]; then
+-          darwinVersion="$(echo "$latestDarwin" | yq -r .version)"
+-          if [ "$linuxVersion" != "$darwinVersion" ]; then
+-              echo "Linux version ($linuxVersion) and Darwin version ($darwinVersion) do not match"
+-              exit 1
+-          fi
+-          version="$linuxVersion"
+-
+-          linuxFilename="$(echo "$latestLinux" | yq -r '.files[] | .url | select(. | endswith(".AppImage"))' | head -n 1)"
+-          linuxStem="$(echo "$linuxFilename" | sed -E s/^\(.+build.+\)-[^-]+AppImage$/\\1/)"
+-
+-          darwinFilename="$(echo "$latestDarwin" | yq -r '.files[] | .url | select(. | endswith(".dmg"))' | head -n 1)"
+-          darwinStem="$(echo "$darwinFilename" | sed -E s/^\(.+Build[^-]+\)-.+dmg$/\\1/)"
+-
+-          for platform in  "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"; do
+-              if [ $platform = "x86_64-linux" ]; then
+-                  url="$baseUrl/$linuxStem-x86_64.AppImage"
+-              elif [ $platform = "aarch64-linux" ]; then
+-                  url="$baseUrl/$linuxStem-arm64.AppImage"
+-              elif [ $platform = "x86_64-darwin" ]; then
+-                  url="$baseUrl/$darwinStem-x64.dmg"
+-              elif [ $platform = "aarch64-darwin" ]; then
+-                  url="$baseUrl/$darwinStem-arm64.dmg"
+-              else
+-                  echo "Unsupported platform: $platform"
+-                  exit 1
+-              fi
+-
+-              url=$(trurl --accept-space "$url")
+-              hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url" --name "cursor-$version")")
+-              update-source-version code-cursor $version $hash $url --system=$platform --ignore-same-version --source-key="sources.$platform"
+-          done
+-      fi
+-    '';
++    updateScript = ./update.sh;
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/co/code-cursor/update.sh b/pkgs/by-name/co/code-cursor/update.sh
+new file mode 100755
+index 000000000000..e0ee1c274321
+--- /dev/null
++++ b/pkgs/by-name/co/code-cursor/update.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl yq coreutils common-updater-scripts
++set -eu -o pipefail
++
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; code-cursor.version or (lib.getVersion code-cursor)" | tr -d '"')
++
++declare -A platforms=( [x86_64-linux]='linux-x64' [aarch64-linux]='linux-arm64' [x86_64-darwin]='darwin-x64' [aarch64-darwin]='darwin-arm64' )
++declare -A updates=( )
++first_version=""
++
++for platform in ${!platforms[@]}; do
++    api_platform=${platforms[$platform]}
++    result=$(curl -s "https://api2.cursor.sh/updates/api/download/stable/$api_platform/cursor")
++    version=$(echo $result | jq -r '.version')
++    if [[ "$version" == "$currentVersion" ]]; then
++      exit 0
++    fi
++    if [[ -z "$first_version" ]]; then
++      first_version=$version
++      first_platform=$platform
++    elif [[ "$version" != "$first_version" ]]; then
++      >&2 echo "Multiple versions found: $first_version ($first_platform) and $version ($platform)"
++      exit 1
++    fi
++    url=$(echo $result | jq -r '.downloadUrl')
++    # Exits with code 22 if not downloadable
++    curl --output /dev/null --silent --head --fail "$url"
++    updates+=( [$platform]="$result" )
++done
++
++# Install updates
++for platform in ${!updates[@]}; do
++  result=${updates[$platform]}
++  version=$(echo $result | jq -r '.version')
++  url=$(echo $result | jq -r '.downloadUrl')
++  source=$(nix-prefetch-url "$url" --name "cursor-$version")
++  hash=$(nix-hash --to-sri --type sha256 "$source")
++  update-source-version code-cursor $version $hash "$url" --system=$platform --ignore-same-version --source-key="sources.$platform"
++done

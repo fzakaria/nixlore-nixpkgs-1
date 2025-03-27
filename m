@@ -1,31 +1,25 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkmm3: update homepage
-Date: Thu, 27 Mar 2025 11:51:10 +0000
-Message-ID: <393697.patch.0a6ed8bfbb5a@nixpkgs.nixlore.dev>
-In-Reply-To: <393697@nixpkgs.nixlore.dev>
-References: <393697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gnunet{-gtk}: 0.23.1 -> 0.24.0
+Date: Thu, 27 Mar 2025 11:52:45 +0000
+Message-ID: <393685.c2757765182@nixpkgs.nixlore.dev>
+In-Reply-To: <393685@nixpkgs.nixlore.dev>
+References: <393685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393697/commits/0a6ed8bfbb5adcc831145dd0d65cc88ee396b2de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393685#issuecomment-2757765182
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtkmm/3.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I would rather not merge this now, as it breaks packages.
 
-diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
-index 16f0af732552..0796522a5660 100644
---- a/pkgs/development/libraries/gtkmm/3.x.nix
-+++ b/pkgs/development/libraries/gtkmm/3.x.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-       tutorial.
-     '';
- 
--    homepage = "https://gtkmm.org/";
-+    homepage = "https://gtkmm.gnome.org/";
- 
-     license = licenses.lgpl2Plus;
- 
+Yup, I agree.
+
+> I guess we could try to update them? taler-exchange for example, has an update (https://git.taler.net/exchange.git/tag/?h=v0.14.5)
+
+I've updated `taler-exchange` to the commit which uses the new API and it builds. Now, I'm working on the others.
+
+> And apologies for the nixpkgs-review noise, I am just testing nixpkgs-review-gha (https://github.com/JohnRTitor/nixpkgs-review-gha/commit/aa4ef27c6d308fa2b31f11ea223bfba98c3e4220), just one more run, I promise.
+
+It's alright, no problem 😁

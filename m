@@ -1,21 +1,27 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "fangpenlin" <fangpenlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Thu, 27 Mar 2025 20:57:18 +0000
-Message-ID: <388463.c2759457606@nixpkgs.nixlore.dev>
-In-Reply-To: <388463@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beanhub-import: 1.0.7 -> 1.2.0
+Date: Thu, 27 Mar 2025 23:55:27 +0000
+Message-ID: <388138.rc2017734718@nixpkgs.nixlore.dev>
+In-Reply-To: <388138.rc2011028436@nixpkgs.nixlore.dev>
+References: <388138@nixpkgs.nixlore.dev> <388138.rc2011028436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2759457606
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388138#discussion_r2017734718
+X-GitHub-Login: fangpenlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would suggest doing the cfg.settings stuff in a separate commit after all the others and have the initial 2.4 support be using the current settings options if that isn't too much work.
+> diff --git a/pkgs/by-name/be/beanhub-import/package.nix b/pkgs/by-name/be/beanhub-import/package.nix
+> @@ -1,36 +1,28 @@
+> [...]
+> -  pydantic,
+> -  pytz,
+> -  pyyaml,
+> +  python3,
+>  }:
+>  
+> -buildPythonPackage rec {
+> +python3.pkgs.buildPythonPackage rec {
 
-put it on my to-do list, but I don't feel like rebasing now :p
-
-still not 100% sure about what options we can/should keep/remove, mainly the sieve & imapsieve ones... it's gonna depend on how easy they are to implement with the new generator
-
-currently looking into sieve.scripts, sieve.pipeBins & imapsieve
+I see, I was thinking about getting the benefit of auto update, that's the major reason why I move it to `by-name` folder. I thought the nixpkg community is moving toward `by-name` style package, but didn't realize it doesn't cover the python library usecase. Thanks for letting me know. I will change it back shortly.

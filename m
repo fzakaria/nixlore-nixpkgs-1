@@ -1,19 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_24: 2.24.12 -> 2.24.13
-Date: Thu, 27 Mar 2025 14:17:05 +0000
-Message-ID: <393707.r2721830980@nixpkgs.nixlore.dev>
-In-Reply-To: <393707@nixpkgs.nixlore.dev>
-References: <393707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otb: remove legacy ITK patches and outdated package definition
+Date: Thu, 27 Mar 2025 14:17:09 +0000
+Message-ID: <393747.c2758226149@nixpkgs.nixlore.dev>
+In-Reply-To: <393747@nixpkgs.nixlore.dev>
+References: <393747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393707#pullrequestreview-2721830980
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393747#issuecomment-2758226149
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-No upstream packaging or dependencies changes
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Command: `nixpkgs-review pr 393747`

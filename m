@@ -1,39 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "rcambrj" <rcambrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustc: add opt-in argument to include `rust-src` component in `pkgs.rustc`
-Date: Thu, 27 Mar 2025 10:35:17 +0000
-Message-ID: <393680@nixpkgs.nixlore.dev>
+Subject: Re: pkgs/build-support/vm/default.nix: switch_root: can't execute '/nix/store/*-vm-run-stage2': Invalid argument
+Date: Thu, 27 Mar 2025 10:36:34 +0000
+Message-ID: <393677.c2757548264@nixpkgs.nixlore.dev>
+In-Reply-To: <393677@nixpkgs.nixlore.dev>
+References: <393677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393680
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393677#issuecomment-2757548264
+X-GitHub-Login: rcambrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Proposal
-
-Add an opt-in argument to the `rustc` derivation that enable the `rust-src`component to be built (and subsequently shipped in the compilers sysroot).
-
-# Reasoning
-
-Having the `rust-src` component available unlocks [`build-std`](https://doc.rust-lang.org/cargo/reference/unstable.html#build-std), which is an excellent simplification to Rust cross compilation issues.
-
-I deal a lot with custom targets, often using multiple differing targets in one project. The current cross-compilation single-target doctrine of Nix (e.g. one nixpkgs configuration per devshell) makes this unnecessarily complex. The only reason why I currently include  one of the typical suspects of rust overlays ([mozilla](https://github.com/mozilla/nixpkgs-mozilla/blob/master/rust-overlay.nix), [fenix](https://github.com/nix-community/fenix), [oxalica](https://github.com/oxalica/rust-overlay), ...) is to get a Rust with `rust-src`.
-
-However, all of these external things have limitation w/r/t integration into the rust ecosystem already packaged in Nix, e.g. due to compiler version mismatches. That is why I would really like to just have `rust-src` available in the `nixpkgs`' `rustc` itself.
-
-# Alternatives
-
-I tinkered a bit with symlinking `rustPlatform.rustLibSrc` or `rustPlatform.rustcSrc` via `overrideAttr` on top of `rustc-wrapper/default.nix`, but had no luck making it work. If possible, doing this in the wrapper of course is preferable, as it save a time costly re-build of rustc.
-
-__Maintainers__
-
-@Havvy 
-@figsoda
-@mic92
-@tjni
-@winter
-@zowoq
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/393680
+Looking back through the history, it seems as though something has changed outside of nixpkgs for this failure to have come about: I [commented back in January](https://github.com/NixOS/nixpkgs/pull/375792#issuecomment-2607231433) about a build success after @Mic92's fix to disable seccomp, so perhaps something has changed in Github runners. Maybe I should raise this with Github instead? I'm not exactly sure how to put it across though, any guidance would be appreciated.

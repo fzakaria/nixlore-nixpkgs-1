@@ -1,13 +1,13 @@
-From: "bmrips" <bmrips@users.noreply.github.com>
+From: "ErinvanderVeen" <ErinvanderVeen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clean: init at 3.1
-Date: Thu, 27 Mar 2025 08:31:35 +0000
-Message-ID: <393363.rc2015947290@nixpkgs.nixlore.dev>
-In-Reply-To: <393363.rc2015847251@nixpkgs.nixlore.dev>
-References: <393363@nixpkgs.nixlore.dev> <393363.rc2015847251@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 08:31:44 +0000
+Message-ID: <393363.rc2015947549@nixpkgs.nixlore.dev>
+In-Reply-To: <393363.rc2015845787@nixpkgs.nixlore.dev>
+References: <393363@nixpkgs.nixlore.dev> <393363.rc2015845787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393363#discussion_r2015947290
-X-GitHub-Login: bmrips
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393363#discussion_r2015947549
+X-GitHub-Login: ErinvanderVeen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cl/clean/package.nix b/pkgs/by-name/cl/clean/package.nix
 > @@ -1,50 +1,45 @@
 > [...]
-> -  preBuild = ''
-> -    substituteInPlace Makefile --replace 'INSTALL_DIR = $(CURRENTDIR)' 'INSTALL_DIR = '$out
+> -    "format"
+> -    "pic"
+> -  ];
 > -
-> -    substituteInPlace src/tools/clm/clm.c --replace '/usr/bin/gcc' $(type -p gcc)
-> -    substituteInPlace src/tools/clm/clm.c --replace '/usr/bin/as' $(type -p as)
-> +  patches = [
-> +    ./chroot-build-support-do-not-rebuild-equal-timestamps.patch
-> +    ./declare-functions-explicityly-for-gcc14.patch
+> -  # clm uses timestamps of dcl, icl, abc and o files to decide what must be rebuild
+> -  # and for chroot builds all of the library files will have equal timestamps.  This
+> -  # makes clm try to rebuild the library modules (and fail due to absence of write permission
+> -  # on the Nix store) every time any file is compiled.
 
-Right, missed that. Thank you!
+No, you're right. That's good!

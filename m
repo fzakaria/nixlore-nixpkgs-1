@@ -1,15 +1,33 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.109 -> 0.110
-Date: Thu, 27 Mar 2025 09:07:02 +0000
-Message-ID: <393132.c2757262822@nixpkgs.nixlore.dev>
-In-Reply-To: <393132@nixpkgs.nixlore.dev>
-References: <393132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otb: fix python support
+Date: Thu, 27 Mar 2025 09:08:34 +0000
+Message-ID: <393187.c2757267210@nixpkgs.nixlore.dev>
+In-Reply-To: <393187@nixpkgs.nixlore.dev>
+References: <393187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393132#issuecomment-2757262822
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393187#issuecomment-2757267210
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393187`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- otb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- otb

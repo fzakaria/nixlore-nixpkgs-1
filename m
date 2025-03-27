@@ -1,71 +1,61 @@
 From: "Leif Huhn" <lb.github@lisbethmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Add python amdsmi bindings.
-Date: Thu, 27 Mar 2025 23:56:46 +0000
-Message-ID: <393864.patch.2c12c920db75@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Include amdsmi python package as a dependency for vllm.
+Date: Thu, 27 Mar 2025 23:56:47 +0000
+Message-ID: <393864.patch.583beb7400a3@nixpkgs.nixlore.dev>
 In-Reply-To: <393864@nixpkgs.nixlore.dev>
 References: <393864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393864/commits/2c12c920db7552e438e34ada2c42ee4c81a12f0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393864/commits/583beb7400a30bc1d042036090fde4351daf02c5
 X-GitHub-Login: volfyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-amdsmi/default.nix  | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-amdsmi/default.nix
+ pkgs/development/python-modules/vllm/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-amdsmi/default.nix b/pkgs/development/python-modules/python-amdsmi/default.nix
-new file mode 100644
-index 000000000000..79aa9d8e6008
---- /dev/null
-+++ b/pkgs/development/python-modules/python-amdsmi/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  setuptools,
-+  fetchPypi,
-+  pyyaml,
-+}:
-+buildPythonPackage rec {
-+  pname = "amdsmi";
-+  version = "6.3.3";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-2IeUMJwQ8oAGuLjbhWPZPv+q8Sc9UCq8S79donI4BTA=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    setuptools
-+    pyyaml
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ml-energy/amdsmi";
-+    description = "Python bindings for ROCm/AMDSMI";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 92efd5f4c3c2..1ecabae2b218 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13462,6 +13462,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+index 4b5e208f7d57..67ef3c3b4730 100644
+--- a/pkgs/development/python-modules/vllm/default.nix
++++ b/pkgs/development/python-modules/vllm/default.nix
+@@ -58,6 +58,7 @@
+   depyf,
+   opencv-python-headless,
+   python-multipart,
++  python-amdsmi,
  
-   python3-openid = callPackage ../development/python-modules/python3-openid { };
+   awscli,
+   boto3,
+@@ -118,6 +119,7 @@ let
+       rocm-runtime
+       clr.icd
+       hipify
++      amdsmi
+     ];
  
-+  python-amdsmi = callPackage ../development/python-modules/python-amdsmi { };
+     # Fix `setuptools` not being found
+@@ -413,6 +415,9 @@ buildPythonPackage rec {
+     ++ lib.optionals cudaSupport [
+       cupy
+       pynvml
++    ]
++    ++ lib.optionals rocmSupport [
++      python-amdsmi
+     ];
+ 
+   dontUseCmakeConfigure = true;
+@@ -476,6 +481,12 @@ buildPythonPackage rec {
+   # updates the cutlass fetcher instead
+   passthru.skipBulkUpdate = true;
+ 
++  postFixup =
++    # expose runtime libraries necessary to use the gpu
++    lib.optionalString rocmSupport ''
++      wrapProgram "$out/bin/vllm" --set-default ROCM_PATH '${rocmtoolkit_joined}'
++    '';
 +
-   python-aodhclient = callPackage ../development/python-modules/python-aodhclient { };
- 
-   python-apt = callPackage ../development/python-modules/python-apt { };
+   meta = with lib; {
+     description = "High-throughput and memory-efficient inference and serving engine for LLMs";
+     changelog = "https://github.com/vllm-project/vllm/releases/tag/v${version}";

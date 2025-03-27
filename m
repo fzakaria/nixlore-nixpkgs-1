@@ -1,33 +1,41 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Thu, 27 Mar 2025 15:24:39 +0000
-Message-ID: <393448.rc2016934009@nixpkgs.nixlore.dev>
-In-Reply-To: <393448.rc2014779152@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev> <393448.rc2014779152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
+Date: Thu, 27 Mar 2025 15:33:00 +0000
+Message-ID: <393260.c2758490492@nixpkgs.nixlore.dev>
+In-Reply-To: <393260@nixpkgs.nixlore.dev>
+References: <393260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2016934009
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#issuecomment-2758490492
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +buildGoModule {
-> +  pname = "opkssh";
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "openpubkey";
-> +    repo = "opkssh";
-> +    rev = version;
+Minor changes:
+- Included a version attribute in `buildFHSEnv`
+- Replaced `copilot-language-server` argument name with `package`
+- Replaced the reference to the variable`executableName` with `package.meta.mainProgram`, so the `fhs` function only depends on the argument `package`.
 
-Look, I feel this thread is starting to grow disproportionately and taking up more time than it should. I completely understand that we all have our own preferences and opinions on how things should be done in a project, that's kinda _natural_ in open source.
+I will probably make a new PR and try to include [`testers.testVersion`](https://nixos.org/manual/nixpkgs/stable/#tester-testVersion) instead of `versionCheckHook`, with the hope to catch weird behaviour with the binary as introduced by #391730:
 
-That said, if you'd like to contribute, it's important to **follow the conventions currently in place**. If you disagree with them, there are two constructive options: either you choose not to contribute, or you try to improve the situation through the usual processes... for example, by opening an RFC.
+> [!NOTE]
+>  This is a check you add to passthru.tests which is mainly run by OfBorg, but not in Hydra. If you want a version check failure to block the build altogether, then [versionCheckHook](https://nixos.org/manual/nixpkgs/stable/#versioncheckhook) is the tool you’re looking for (and recommended for quick builds). The motivation for adding either of these checks would be
+> - Catch dynamic linking errors and such and missing environment variables that should be added by wrapping.
+> - Probable protection against accidentally building the wrong version, for example when using an “old” hash in a fixed-output derivation.
 
-To be clear: I absolutely *don't* want you to stop contributing. Contributions are always welcome and valued. But please try to understand that we can't reopen every decision (_right or wrong_) every time it's encountered in a PR. If we’re using `tag`, it’s because valid reasons led to that choice. If you disagree with it, this PR is not the right place to challenge that — it should be raised through the proper channels.
+And thank you @drupol for reviewing the PR and for the tips!
 
-Thanks for your understanding.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393260`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- copilot-language-server
+- copilot-language-server-fhs

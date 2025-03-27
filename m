@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: jemalloc
-Date: Thu, 27 Mar 2025 13:24:42 +0000
-Message-ID: <380852.c2758033510@nixpkgs.nixlore.dev>
-In-Reply-To: <380852@nixpkgs.nixlore.dev>
-References: <380852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 2.0.0 -> 2.2.1
+Date: Thu, 27 Mar 2025 15:35:01 +0000
+Message-ID: <380755.c2758496768@nixpkgs.nixlore.dev>
+In-Reply-To: <380755@nixpkgs.nixlore.dev>
+References: <380755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380852#issuecomment-2758033510
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380755#issuecomment-2758496768
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found another candidate - https://github.com/NixOS/nixpkgs/pull/393724 (also re-enabling parallel building 🤞). Unfortunately the build does seem deterministic on the same system, so it's a little hard to test/reproduce.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5325

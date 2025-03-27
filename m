@@ -1,40 +1,50 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 0.2.54 -> 0.2.56
-Date: Thu, 27 Mar 2025 18:54:12 +0000
-Message-ID: <393796.c2759111247@nixpkgs.nixlore.dev>
-In-Reply-To: <393796@nixpkgs.nixlore.dev>
-References: <393796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.openai: 1.68.2 -> 1.69.0
+Date: Thu, 27 Mar 2025 18:55:26 +0000
+Message-ID: <393799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393796#issuecomment-2759111247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393799
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update to latest version. No changes that effect build.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.68.2...v1.69.0
+Changelog: https://github.com/openai/openai-python/blob/v1.69.0/CHANGELOG.md
 
-Command: `nixpkgs-review pr 393796`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- claude-code
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/393799
+base-commit: c866fe72ac308ac6b7a46c56928d2f4429133b7b

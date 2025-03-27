@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp: 2.10.38 -> 2.99.10
-Date: Tue, 18 Mar 2025 10:41:13 +0000
-Message-ID: <333800.closed.1742294473@nixpkgs.nixlore.dev>
-In-Reply-To: <333800@nixpkgs.nixlore.dev>
-References: <333800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tt-rss: add email.passwordFile option, reformat
+Date: Thu, 27 Mar 2025 21:20:03 +0000
+Message-ID: <333995.r2723407333@nixpkgs.nixlore.dev>
+In-Reply-To: <333995@nixpkgs.nixlore.dev>
+References: <333995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333800
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333995#pullrequestreview-2723407333
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gileri <gileri@users.noreply.github.com>

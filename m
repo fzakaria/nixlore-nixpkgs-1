@@ -1,26 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.nanobind: disable check phase by default
-Date: Thu, 27 Mar 2025 18:08:24 +0000
-Message-ID: <393250.rc2017356953@nixpkgs.nixlore.dev>
-In-Reply-To: <393250.patch.dca06b8c2c3d@nixpkgs.nixlore.dev>
-References: <393250@nixpkgs.nixlore.dev> <393250.patch.dca06b8c2c3d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 27 Mar 2025 18:13:56 +0000
+Message-ID: <393359.c2759014343@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393250#discussion_r2017356953
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2759014343
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-> @@ -61,7 +68,7 @@ buildPythonPackage rec {
->      make -j $NIX_BUILD_CORES
->    '';
->  
-> -  nativeCheckInputs =
-> +  nativeCheckInputs = lib.optionals doCheck (
+### Go
 
-```suggestion
-  nativeCheckInputs = (
-```
-This is what is preventing the checks to be run.
+I'm working on removing removing the 1.22 toolchain, which is EOL: https://github.com/NixOS/nixpkgs/pull/394017
+Otherwise no blockers I'm aware of.

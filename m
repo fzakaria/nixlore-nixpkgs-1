@@ -1,39 +1,73 @@
-From: "Tygo van den Hurk" <91738110+Tygo-van-den-Hurk@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ergogen: init at 4.1.0
-Date: Thu, 27 Mar 2025 13:33:13 +0000
-Message-ID: <393730.patch.4f5e15251434@nixpkgs.nixlore.dev>
-In-Reply-To: <393730@nixpkgs.nixlore.dev>
-References: <393730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gnunet{-gtk}: 0.23.1 -> 0.24.0
+Date: Thu, 27 Mar 2025 13:34:09 +0000
+Message-ID: <393685.c2758060659@nixpkgs.nixlore.dev>
+In-Reply-To: <393685@nixpkgs.nixlore.dev>
+References: <393685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393730/commits/4f5e1525143431b9bea94ca27026d95eb92d06c1
-X-GitHub-Login: Tygo-van-den-Hurk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393685#issuecomment-2758060659
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/er/ergogen/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/er/ergogen/package.nix b/pkgs/by-name/er/ergogen/package.nix
-index aa1477b2e02b..8e7834f4344b 100644
---- a/pkgs/by-name/er/ergogen/package.nix
-+++ b/pkgs/by-name/er/ergogen/package.nix
-@@ -20,12 +20,15 @@ buildNpmPackage (finalAttrs: {
-   };
- 
-   npmDepsHash = "sha256-BQbf/2lWLYnrSjwWjDo6QceFyR+J/vhDcVgCaytGfl0=";
-+
-   makeCacheWritable = true;
-   dontNpmBuild = true;
-   npmPackFlags = [ "--ignore-scripts" ];
-   NODE_OPTIONS = "--openssl-legacy-provider";
-+
-   doInstallCheck = true;
--  nativeInstallCheck = [ versionCheckHook ];
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 393685`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14107617914
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- taler-challenger
+- taler-exchange
+- taler-merchant
+- taler-sync
+
+  :white_check_mark: 2 packages built:
+
+- gnunet
+- gnunet-gtk
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- taler-challenger
+- taler-exchange
+- taler-merchant
+- taler-sync
+
+  :white_check_mark: 2 packages built:
+
+- gnunet
+- gnunet-gtk
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gnunet-gtk
+
+  :white_check_mark: 1 package built:
+
+- gnunet
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gnunet-gtk
+
+  :white_check_mark: 1 package built:
+
+- gnunet

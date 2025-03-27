@@ -1,25 +1,55 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gnunet{-gtk}: 0.23.1 -> 0.24.0
-Date: Thu, 27 Mar 2025 11:52:45 +0000
-Message-ID: <393685.c2757765182@nixpkgs.nixlore.dev>
-In-Reply-To: <393685@nixpkgs.nixlore.dev>
-References: <393685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-chrony-exporter: init at 0.12.0
+Date: Thu, 27 Mar 2025 11:54:22 +0000
+Message-ID: <393698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393685#issuecomment-2757765182
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393698
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would rather not merge this now, as it breaks packages.
+prometheus-chrony-exporter (sorry for the first label/reviewer accident!)
 
-Yup, I agree.
+- produces a simple, static and dependency free single binary package
+-  will automatically follow / update upstream repo
+- next steps, after merge
+       - add native services.prometheus.exporter.chrony.[*] modules integration
 
-> I guess we could try to update them? taler-exchange for example, has an update (https://git.taler.net/exchange.git/tag/?h=v0.14.5)
+package/module will allow simple grafana dashbord integration for everyone:
+https://grafana.com/api/dashboards/15767/images/11667/image
 
-I've updated `taler-exchange` to the commit which uses the new API and it builds. Now, I'm working on the others.
+## Things done
 
-> And apologies for the nixpkgs-review noise, I am just testing nixpkgs-review-gha (https://github.com/JohnRTitor/nixpkgs-review-gha/commit/aa4ef27c6d308fa2b31f11ea223bfba98c3e4220), just one more run, I promise.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It's alright, no problem 😁
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393698
+base-commit: 6c5963357f3c1c840201eda129a99d455074db04

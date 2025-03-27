@@ -1,29 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
-Date: Thu, 27 Mar 2025 16:33:31 +0000
-Message-ID: <393287.rc2017074535@nixpkgs.nixlore.dev>
-In-Reply-To: <393287.rc2016745024@nixpkgs.nixlore.dev>
-References: <393287@nixpkgs.nixlore.dev> <393287.rc2016745024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chalk: init at 1.29.4
+Date: Thu, 27 Mar 2025 16:37:47 +0000
+Message-ID: <393146.rc2017083750@nixpkgs.nixlore.dev>
+In-Reply-To: <393146.patch.57d927ab1c4e@nixpkgs.nixlore.dev>
+References: <393146@nixpkgs.nixlore.dev> <393146.patch.57d927ab1c4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#discussion_r2017074535
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393146#discussion_r2017083750
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-> @@ -122,18 +131,72 @@ class BootSpec:
+> diff --git a/pkgs/by-name/ch/chalk/package.nix b/pkgs/by-name/ch/chalk/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
->      initrd: str | None = None
->      initrdSecrets: str | None = None
->  
-> -
->  def bootjson_to_bootspec(bootjson: dict) -> BootSpec:
->      specialisations = bootjson['org.nixos.specialisation.v1']
->      specialisations = {k: bootjson_to_bootspec(v) for k, v in specialisations.items()}
-> +    xen = bootjson['org.xenproject.bootspec.v1']
+> +  };
+> +  chalkHashByNixSystem = {
+> +    "aarch64-darwin" = "sha256-zHPfyeHdHfbxrUhjLJHbLkeuu7WwK4jtYX7bk5wimX0=";
+> +    "x86_64-darwin" = "sha256-D6lBrnBlD+OU5kQv6b6BzK+u7vB91rTtYpz8iBUeWdA=";
+> +    "aarch64-linux" = "sha256-XHaCLxVJbXjPILczDGWLFqP0q/nBO5O2A9lghkvM474=";
+> +    "x86_64-linux" = "sha256-hlNljLJm+m7l+Djni+ATKyWKSGKSDP0YN3CuJ4fXmWg=";
+> +  };
+> +  chalkHash = chalkHashByNixSystem."${stdenv.system}";
 
-> ...and `virtualisation.xen.enable` didn't work.
-
-Could you open an issue with what exactly didn't work? Assuming you're using `systemd-boot`, it should Just Work™
+https://github.com/NixOS/nixpkgs/issues/27069

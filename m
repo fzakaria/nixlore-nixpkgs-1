@@ -1,15 +1,22 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] [24.11] libblake3: 1.5.5 -> 1.7.0 (#391418)
-Date: Thu, 27 Mar 2025 13:29:56 +0000
-Message-ID: <393727.patch.839a41f5a5a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Backport jackett 24.11
+Date: Thu, 27 Mar 2025 13:30:12 +0000
+Message-ID: <393727.c2758048975@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/839a41f5a5a1e9768d7cf66c2d6085265899206e
-X-GitHub-Login: jmmaloney4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727#issuecomment-2758048975
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 839a41f5a5a1e9768d7cf66c2d6085265899206e is a merge and has no patch of its own.]
+The PR's base branch is set to master, but 7987 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
+  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 2332f3658f3f9c0b7c5c8357329c0737d5757331
+  git push --force-with-lease
+  ```

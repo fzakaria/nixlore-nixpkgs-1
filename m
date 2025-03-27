@@ -1,29 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Thu, 27 Mar 2025 03:20:11 +0000
-Message-ID: <393448.rc2015531657@nixpkgs.nixlore.dev>
-In-Reply-To: <393448.rc2015136817@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev> <393448.rc2015136817@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 27 Mar 2025 03:29:47 +0000
+Message-ID: <393359.c2756505099@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2015531657
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2756505099
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "openpubkey";
-> +    repo = "opkssh";
-> +    rev = version;
-> +    hash = "sha256-RtTo/wj4v+jtJ4xZJD0YunKtxT7zZ1esgJOSEtxnLOg=";
-> +  };
-> +
-> +  vendorHash = "sha256-MK7lEBKMVZv4jbYY2Vf0zYjw7YV+13tB0HkO3tCqzEI=";
-> +
+### 🐍 Python
 
-Yes, the `passthru.updateScript` can be used by either maintainers wanting to bump the version of the package or, more often, by the `ryantm` update bot.
-
-`nix-update-script` is a versatile option that perfectly handles the go modules (among other types of packages).
+For Python, I'm still planning to remove the 3.9 interpreter, which will EOL before Warbler goes EOL.

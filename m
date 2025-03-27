@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "orzklv" <orzklv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-128-unwrapped: 128.8.0esr -> 128.8.1esr
-Date: Thu, 27 Mar 2025 21:52:19 +0000
-Message-ID: <393836.patch.6b75ac0dd175@nixpkgs.nixlore.dev>
-In-Reply-To: <393836@nixpkgs.nixlore.dev>
-References: <393836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/e-imzo: initialize module
+Date: Thu, 27 Mar 2025 21:57:24 +0000
+Message-ID: <393835.c2759561413@nixpkgs.nixlore.dev>
+In-Reply-To: <393835@nixpkgs.nixlore.dev>
+References: <393835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393836/commits/6b75ac0dd175cb8e2299588139756088be89cc0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393835#issuecomment-2759561413
+X-GitHub-Login: orzklv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 366c0b970ae9..e004a4261d83 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -99,8 +99,8 @@ rec {
-   thunderbird-128 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "128.8.0esr";
--    sha512 = "a6ccdf5a067a1f908246885b22a1dadc66f4667d4ac74d1c1867c88a70b194c508e8d9e139f357ebc1d344f032fdc9b75c365fe49937d2463d7bd61b85ef86d1";
-+    version = "128.8.1esr";
-+    sha512 = "f1ef0a665f2cef49b427cbfb4a3548df0cccf4470c03367cdb3d2729d4f6bbf25056c378ffa9e1184b6687332998d12ff9ba251b97b7ca859d9d43be9d7414ba";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-128";
+i formatted the module with `nixfmt` but still it's failing at check.

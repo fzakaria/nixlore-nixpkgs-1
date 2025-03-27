@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2025-03-27
-Date: Thu, 27 Mar 2025 14:43:23 +0000
-Message-ID: <393598.merged.1743086603@nixpkgs.nixlore.dev>
-In-Reply-To: <393598@nixpkgs.nixlore.dev>
-References: <393598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sblast: 0.7.0 -> 0.7.2
+Date: Thu, 27 Mar 2025 14:52:06 +0000
+Message-ID: <393620.c2758359363@nixpkgs.nixlore.dev>
+In-Reply-To: <393620@nixpkgs.nixlore.dev>
+References: <393620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393598
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393620#issuecomment-2758359363
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 759641ba4cdbaad286d63bca7846324785f24bcc.
+this release changes the license from `MIT+NoAI` to plain `MIT`: <https://github.com/ugjka/sblast/commit/f871d11db9933777e02a025c7197e9cbaa85782d>; `meta.license` field should be updated.

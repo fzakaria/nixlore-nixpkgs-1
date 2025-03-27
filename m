@@ -1,45 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] prowlarr: 1.30.2.4939 -> 1.31.2.4975
-Date: Thu, 27 Mar 2025 13:29:07 +0000
-Message-ID: <393727.patch.7ff29b3edf27@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] cargo-tauri: 2.3.1 -> 2.4.0
+Date: Thu, 27 Mar 2025 13:29:08 +0000
+Message-ID: <393727.patch.583bcb9af2ed@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/7ff29b3edf279e34703025e7feec174e5470128a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/583bcb9af2ed4adff2a041510d9c9f00d304014f
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d94bc56745c647759f2df0d613e2da3b335fd39)
----
- pkgs/by-name/pr/prowlarr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/tauri-apps/tauri/compare/tauri-cli-v2.3.1...tauri-cli-v2.4.0
 
-diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-index 57663224375d..8a7f8d37f87d 100644
---- a/pkgs/by-name/pr/prowlarr/package.nix
-+++ b/pkgs/by-name/pr/prowlarr/package.nix
-@@ -37,16 +37,16 @@ let
+Changelog: https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.4.0
+(cherry picked from commit 5751af5d1dc8e9e99043b153b7c6991df30b40c2)
+---
+ pkgs/by-name/ca/cargo-tauri/package.nix  | 6 +++---
+ pkgs/by-name/ca/cargo-tauri/test-app.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
+index f6ba6386956c..3c5027f8cf4c 100644
+--- a/pkgs/by-name/ca/cargo-tauri/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri/package.nix
+@@ -13,17 +13,17 @@
  
-   hash =
-     {
--      aarch64-darwin = "sha256-F6q0JFiwESTenh9xAjqoqqQh911d8DMEWYm3CrYHoxI=";
--      aarch64-linux = "sha256-izh5er3uLUKFMjUCiZYBqtS9sosicSCo+qvavcnX/6s=";
--      x86_64-darwin = "sha256-BLklmXj8UbN8jjEXnHe1xsr2fF5H1enwztbKDU3IpPU=";
--      x86_64-linux = "sha256-aiH4bv47cnBzUtFwfJfmrY+2LaqgZkRXT2Jx8FkSX7M=";
-+      aarch64-darwin = "sha256-ZKs6zHcwRrzwRqJWs6pAAnfn7oiu2D6HclIj2/ADEm4=";
-+      aarch64-linux = "sha256-QJHJQEP5OBgMpCdOxURP98+e6mMBcNTAYSCORKnFXpw=";
-+      x86_64-darwin = "sha256-k3DchyolwqszS6m0N1t1tdqFCUvBrDrhKIQ56E74bUQ=";
-+      x86_64-linux = "sha256-7HKf5Pn0PUo3NPMdEcrw9dZl4EJkrchi2k9jtfqiXlg=";
-     }
-     .${stdenv.hostPlatform.system} or unsupported;
- in
- stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.30.2.4939";
-+  version = "1.31.2.4975";
+ rustPlatform.buildRustPackage rec {
+   pname = "tauri";
+-  version = "2.3.1";
++  version = "2.4.0";
  
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+   src = fetchFromGitHub {
+     owner = "tauri-apps";
+     repo = "tauri";
+     tag = "tauri-cli-v${version}";
+-    hash = "sha256-EQ/df2fPhB4j6HcBjnwwSES8l65QU0VUjkMJfDBh5MA=";
++    hash = "sha256-koNbtmNC/F5t10z/joP/+J0VAlu336E6t4N7tfnu8+8=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-d+d2QFZfGZ9n3wefxWaQC3ePmokAV5J5743jLYjfI2s=";
++  cargoHash = "sha256-Os/9VArYsPGAkjqsCjpR0+m9wds4l/HTFKdacacLU1I=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+index 38f1725a5c6e..4d43087d2c4e 100644
+--- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
++++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       ;
+ 
+-    hash = "sha256-qomBrnpJeFuDr3Vz173uYrMxTvVgu/qJvMAOYII4smI=";
++    hash = "sha256-U/wYt+cEDGqEIg/Q9nC0Xo4wyW0ljfd77929+b8iSnE=";
+   };
+ 
+   nativeBuildInputs = [

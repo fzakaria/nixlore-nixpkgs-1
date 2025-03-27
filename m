@@ -1,199 +1,167 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_62/66]_gst=5Fall=5F1.gst-plugins-rs:_0.13.3_=E2=86=92_0.?= =?utf-8?q?13.5?=
-Date: Thu, 27 Mar 2025 16:32:16 +0000
-Message-ID: <393771.patch.0a727853a8d4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_63/66]_gst=5Fall=5F1.gst-devtools:_1.24.10_=E2=86=92_1.2?= =?utf-8?q?6.0?=
+Date: Thu, 27 Mar 2025 16:32:17 +0000
+Message-ID: <393771.patch.aff65fcb08b6@nixpkgs.nixlore.dev>
 In-Reply-To: <393771@nixpkgs.nixlore.dev>
 References: <393771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/0a727853a8d4034b0735ff75dc52922e86c2ff2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/aff65fcb08b6098524ae9fee506472c62a9eaf74
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - Update https://gstreamer.freedesktop.org/releases/1.26/
+  - New tool dots-viewer, requires Rust
 - Format expression
-- Do not take `pname` from `finalAttrs`
+- Use `finalAttrs` pattern
+- Move `outputs` above `src` for consistency with other GStreamer packages
+- Add `updateScript`
 
-(cherry picked from commit 25fb0fc4691590be8dfb7c71f940b6ea1b01649c)
+(cherry picked from commit e7c996a54b03edee2a320895ea2fd59e410b567e)
 ---
- .../libraries/gstreamer/rs/default.nix        | 31 +++++--
- .../gstreamer/rs/ignore-network-tests.patch   | 12 +++
- .../gstreamer/rs/reqwest-init-tls.patch       | 85 +++++++++++++++++++
- 3 files changed, 119 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
- create mode 100644 pkgs/development/libraries/gstreamer/rs/reqwest-init-tls.patch
+ .../libraries/gstreamer/devtools/default.nix  | 106 ++++++++++++++----
+ 1 file changed, 83 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-index c80c40b1d3f4..69dd9d9ffd75 100644
---- a/pkgs/development/libraries/gstreamer/rs/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rs/default.nix
-@@ -157,7 +157,7 @@ assert lib.assertMsg (invalidPlugins == [ ])
+diff --git a/pkgs/development/libraries/gstreamer/devtools/default.nix b/pkgs/development/libraries/gstreamer/devtools/default.nix
+index a48ae45e77f4..d946ef4d99e6 100644
+--- a/pkgs/development/libraries/gstreamer/devtools/default.nix
++++ b/pkgs/development/libraries/gstreamer/devtools/default.nix
+@@ -1,34 +1,61 @@
+-{ lib, stdenv
+-, fetchurl
+-, cairo
+-, meson
+-, ninja
+-, pkg-config
+-, gstreamer
+-, gst-plugins-base
+-, gst-plugins-bad
+-, gst-rtsp-server
+-, python3
+-, gobject-introspection
+-, json-glib
+-# Checks meson.is_cross_build(), so even canExecute isn't enough.
+-, enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchpatch,
++  cairo,
++  meson,
++  ninja,
++  pkg-config,
++  gstreamer,
++  gst-plugins-base,
++  gst-plugins-bad,
++  gst-rtsp-server,
++  python3,
++  gobject-introspection,
++  rustPlatform,
++  rustc,
++  cargo,
++  json-glib,
++  # Checks meson.is_cross_build(), so even canExecute isn't enough.
++  enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
++  hotdoc,
++  directoryListingUpdater,
++  _experimental-update-script-combinators,
++  common-updater-scripts,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-rs";
--  version = "0.13.3";
-+  version = "0.13.5";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gst-devtools";
+-  version = "1.24.10";
+-
+-  src = fetchurl {
+-    url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-KYNTcUiwqNUrrSo/TJ3MqAj9WqEvzO4lrMSkJ38HgOw=";
+-  };
++  version = "1.26.0";
  
    outputs = [
      "out"
-@@ -169,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "gstreamer";
-     repo = "gst-plugins-rs";
-     rev = finalAttrs.version;
--    hash = "sha256-G6JdZXBNiZfbu6EBTOsJ4Id+BvPhIToZmHHi7zuapnE=";
-+    hash = "sha256-5jR/YLCBeFnB0+O2OOCLBEKwikiQ5e+SbOeQCijnd8Q=";
-     # TODO: temporary workaround for case-insensitivity problems with color-name crate - https://github.com/annymosse/color-name/pull/2
-     postFetch = ''
-       sedSearch="$(cat <<\EOF | sed -ze 's/\n/\\n/g'
-@@ -191,13 +191,21 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-   };
+     "dev"
+   ];
  
--  cargoDeps =
--    with finalAttrs;
--    rustPlatform.fetchCargoVendor {
--      inherit src;
--      name = "${pname}-${version}";
--      hash = "sha256-NFB9kNmCF3SnOgpSd7SSihma+Ooqwxtrym9Il4A+uQY=";
--    };
++  src = fetchurl {
++    url = "https://gstreamer.freedesktop.org/src/gst-devtools/gst-devtools-${finalAttrs.version}.tar.xz";
++    hash = "sha256-7/M9fcKSuwdKJ4jqiHtigzmP/e+vpJ+30I7+ZlimVkg=";
++  };
++
 +  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src patches;
-+    name = "gst-plugins-rs-${finalAttrs.version}";
-+    hash = "sha256-ErQ5Um0e7bWhzDErEN9vmSsKTpTAm4MA5PZ7lworVKU=";
++    inherit (finalAttrs) src cargoRoot;
++    name = "gst-devtools-${finalAttrs.version}";
++    hash = "sha256-p26jeKRDSPTgQzf4ckhLPSFa8RKsgkjUEXJG8IlPPZo=";
 +  };
 +
 +  patches = [
-+    # Disable uriplaylistbin test that requires network access.
-+    # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/676
-+    ./ignore-network-tests.patch
-+
-+    # Fix reqwest tests failing due to broken TLS lookup in native-tls dependency.
-+    # https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/issues/675
-+    ./reqwest-init-tls.patch
++    # Fix Requires in gstreamer-validate-1.0.pc
++    # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/8661
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/8c002efa867ae7fc566f9f977a15e338a488de50.patch";
++      stripLen = 3;
++      extraPrefix = "";
++      hash = "sha256-JH5rs9LT1YYOnOS1B1mbci9UFg/LfPyKmQ1J4LwQj7Q=";
++    })
 +  ];
- 
-   strictDeps = true;
- 
-@@ -257,6 +265,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   mesonCheckFlags = [ "--verbose" ];
- 
-+  preCheck = ''
-+    # Fontconfig error: No writable cache directories
-+    export HOME=$(mktemp -d)
-+  '';
 +
-   doInstallCheck =
-     (lib.elem "webp" selectedPlugins) && !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isElf;
-   installCheckPhase = ''
-diff --git a/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch b/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
-new file mode 100644
-index 000000000000..22bcce3f2e37
---- /dev/null
-+++ b/pkgs/development/libraries/gstreamer/rs/ignore-network-tests.patch
-@@ -0,0 +1,12 @@
-+diff --git a/utils/uriplaylistbin/tests/uriplaylistbin.rs b/utils/uriplaylistbin/tests/uriplaylistbin.rs
-+index dfd1c9ce..8ed24949 100644
-+--- a/utils/uriplaylistbin/tests/uriplaylistbin.rs
-++++ b/utils/uriplaylistbin/tests/uriplaylistbin.rs
-+@@ -534,6 +534,7 @@ fn infinite_to_finite() {
-+     assert_eq!(current_uri_index, 0);
-+ }
-+ 
-++#[ignore = "Requires network access"]
-+ #[test]
-+ /// cache HTTP playlist items
-+ fn cache() {
-diff --git a/pkgs/development/libraries/gstreamer/rs/reqwest-init-tls.patch b/pkgs/development/libraries/gstreamer/rs/reqwest-init-tls.patch
-new file mode 100644
-index 000000000000..24764673bec0
---- /dev/null
-+++ b/pkgs/development/libraries/gstreamer/rs/reqwest-init-tls.patch
-@@ -0,0 +1,85 @@
-+The reqwest tests fail due to reqwest Client initialization.
-+Bisected the issue to https://github.com/sfackler/rust-native-tls/compare/v0.2.12...v0.2.13 bump
-+in https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/commit/6d5d9753f4a28be350dc657c08a9ecc7f13b922a
-+the upcoming version of native-tls fixes that so let’s bump to that.
-+https://github.com/sfackler/rust-native-tls/compare/v0.2.13...v0.2.14
+   depsBuildBuild = [
+     pkg-config
+   ];
+@@ -38,6 +65,9 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     gobject-introspection
++    rustPlatform.cargoSetupHook
++    rustc
++    cargo
+   ] ++ lib.optionals enableDocumentation [
+     hotdoc
+   ];
+@@ -59,6 +89,36 @@ stdenv.mkDerivation rec {
+     (lib.mesonEnable "doc" enableDocumentation)
+   ];
+ 
++  cargoRoot = "dots-viewer";
 +
-+diff --git a/Cargo.lock b/Cargo.lock
-+index 244256cd..24f0c607 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -1700,7 +1700,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "33d852cb9b869c2a9b3df2f71a3074817f01e1844f839a144f5fcef059a4eb5d"
-+ dependencies = [
-+  "libc",
-+- "windows-sys 0.59.0",
-++ "windows-sys 0.52.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -2149,7 +2149,7 @@ dependencies = [
-+  "gobject-sys",
-+  "libc",
-+  "system-deps 7.0.3",
-+- "windows-sys 0.59.0",
-++ "windows-sys 0.52.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -4407,7 +4407,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "fc2f4eb4bc735547cfed7c0a4922cbd04a4655978c09b54f1f7b228750664c34"
-+ dependencies = [
-+  "cfg-if",
-+- "windows-targets 0.52.6",
-++ "windows-targets 0.48.5",
-+ ]
-+ 
-+ [[package]]
-+@@ -4791,9 +4791,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "native-tls"
-+-version = "0.2.13"
-++version = "0.2.14"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "0dab59f8e050d5df8e4dd87d9206fb6f65a483e20ac9fda365ade4fab353196c"
-++checksum = "87de3442987e9dbec73158d5c715e7ad9072fda936bb03d19d7fa10e00520f0e"
-+ dependencies = [
-+  "libc",
-+  "log",
-+@@ -5572,7 +5572,7 @@ dependencies = [
-+  "once_cell",
-+  "socket2",
-+  "tracing",
-+- "windows-sys 0.59.0",
-++ "windows-sys 0.52.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -6017,7 +6017,7 @@ dependencies = [
-+  "errno",
-+  "libc",
-+  "linux-raw-sys",
-+- "windows-sys 0.59.0",
-++ "windows-sys 0.52.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -6702,7 +6702,7 @@ dependencies = [
-+  "getrandom 0.3.1",
-+  "once_cell",
-+  "rustix",
-+- "windows-sys 0.59.0",
-++ "windows-sys 0.52.0",
-+ ]
-+ 
-+ [[package]]
-+@@ -7523,7 +7523,7 @@ version = "0.1.9"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "cf221c93e13a30d793f7645a0e7762c55d169dbb0a49671918a2319d289b10bb"
-+ dependencies = [
-+- "windows-sys 0.59.0",
-++ "windows-sys 0.48.0",
-+ ]
-+ 
-+ [[package]]
++  passthru = {
++    updateScript =
++      let
++        updateSource = directoryListingUpdater { };
++
++        updateLockfile = {
++          command = [
++            "sh"
++            "-c"
++            ''
++              PATH=${
++                lib.makeBinPath [
++                  common-updater-scripts
++                ]
++              }
++              update-source-version gst_all_1.gst-devtools --ignore-same-version --source-key=cargoDeps.vendorStaging > /dev/null
++            ''
++          ];
++          # Experimental feature: do not copy!
++          supportedFeatures = [ "silent" ];
++        };
++      in
++      _experimental-update-script-combinators.sequence [
++        updateSource
++        updateLockfile
++      ];
++  };
++
+   meta = with lib; {
+     description = "Integration testing infrastructure for the GStreamer framework";
+     homepage = "https://gstreamer.freedesktop.org";
+@@ -66,4 +126,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = [ ];
+   };
+-}
++})

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "juuyokka" <juuyokka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchurl: add `unpacked` passthru
-Date: Thu, 27 Mar 2025 06:16:04 +0000
-Message-ID: <392938.c2756859352@nixpkgs.nixlore.dev>
-In-Reply-To: <392938@nixpkgs.nixlore.dev>
-References: <392938@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_emacs-macport_29.4_=E2=86=92_30.1?=
+Date: Thu, 27 Mar 2025 06:50:51 +0000
+Message-ID: <392960.c2756919587@nixpkgs.nixlore.dev>
+In-Reply-To: <392960@nixpkgs.nixlore.dev>
+References: <392960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392938#issuecomment-2756859352
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392960#issuecomment-2756919587
+X-GitHub-Login: juuyokka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like all the allowAliases stuff isn't necessary? Unless your concern is that it will get picked up by Hydra. Also, can we somehow use `srcOnly` to define this, just to not duplicate the logic?
+That fork is still very alpha, but I went ahead and started working on it in #393512. It may need to reach stability before it can be merged.

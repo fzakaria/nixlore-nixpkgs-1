@@ -1,17 +1,15 @@
-From: "myypo" <myypo@users.noreply.github.com>
+From: "orzklv" <orzklv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPgrxExtension: mark packages as broken on darwin
-Date: Thu, 27 Mar 2025 20:25:49 +0000
-Message-ID: <392868.r2723305398@nixpkgs.nixlore.dev>
-In-Reply-To: <392868@nixpkgs.nixlore.dev>
-References: <392868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e-imzo: 4.64 -> 4.71
+Date: Thu, 27 Mar 2025 21:09:39 +0000
+Message-ID: <392842.closed.1743109779@nixpkgs.nixlore.dev>
+In-Reply-To: <392842@nixpkgs.nixlore.dev>
+References: <392842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#pullrequestreview-2723305398
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392842
+X-GitHub-Login: orzklv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: myypo <myypo@users.noreply.github.com>
+Closed without merging.

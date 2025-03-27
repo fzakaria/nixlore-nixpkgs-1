@@ -1,45 +1,59 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gappa:_1.4.0_=E2=86=92_1.6.0?=
-Date: Thu, 27 Mar 2025 07:42:43 +0000
-Message-ID: <393636@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gappa:_1.4.0_=E2=86=92_1.6.0?=
+Date: Thu, 27 Mar 2025 07:42:44 +0000
+Message-ID: <393636.patch.93576322a1b1@nixpkgs.nixlore.dev>
+In-Reply-To: <393636@nixpkgs.nixlore.dev>
+References: <393636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393636/commits/93576322a1b1b02a6cc2c6fab3029f4e4994dd79
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ga/gappa/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393636
-base-commit: b6d12f5938461576dcd8d0e4dfaceb89df41f86f
+diff --git a/pkgs/by-name/ga/gappa/package.nix b/pkgs/by-name/ga/gappa/package.nix
+index b13011605e50..0d853df0ca2c 100644
+--- a/pkgs/by-name/ga/gappa/package.nix
++++ b/pkgs/by-name/ga/gappa/package.nix
+@@ -5,15 +5,16 @@
+   gmp,
+   mpfr,
+   boost,
++  version ? "1.6.0",
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "gappa";
+-  version = "1.4.0";
++  inherit version;
+ 
+   src = fetchurl {
+-    url = "https://gforge.inria.fr/frs/download.php/file/38436/gappa-${version}.tar.gz";
+-    sha256 = "12x42z901pr05ldmparqdi8sq9s7fxbavhzk2dbq3l6hy247dwbb";
++    url = "https://gappa.gitlabpages.inria.fr/releases/gappa-${version}.tar.gz";
++    hash = "sha256-aNht0Ttv+gzS9eLzu4PQitRK/zQN9QQ4YOEjQ2d9xIM=";
+   };
+ 
+   buildInputs = [
+@@ -26,12 +27,12 @@ stdenv.mkDerivation rec {
+   installPhase = "./remake install";
+ 
+   meta = {
+-    homepage = "http://gappa.gforge.inria.fr/";
++    homepage = "https://gappa.gitlabpages.inria.fr/";
+     description = "Verifying and formally proving properties on numerical programs dealing with floating-point or fixed-point arithmetic";
+     mainProgram = "gappa";
+     license = with lib.licenses; [
+-      cecill20
+-      gpl2
++      cecill21
++      gpl3
+     ];
+     maintainers = with lib.maintainers; [ vbgl ];
+     platforms = lib.platforms.all;

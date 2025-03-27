@@ -1,28 +1,32 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localized: Move some more apps to by-name
-Date: Thu, 27 Mar 2025 19:02:55 +0000
-Message-ID: <393789.c2759129765@nixpkgs.nixlore.dev>
-In-Reply-To: <393789@nixpkgs.nixlore.dev>
-References: <393789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretls: init at 3.8.1
+Date: Thu, 27 Mar 2025 19:03:17 +0000
+Message-ID: <393761.rc2017456643@nixpkgs.nixlore.dev>
+In-Reply-To: <393761.patch.1e71d05f752c@nixpkgs.nixlore.dev>
+References: <393761@nixpkgs.nixlore.dev> <393761.patch.1e71d05f752c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393789#issuecomment-2759129765
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393761#discussion_r2017456643
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libretls/package.nix b/pkgs/by-name/li/libretls/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  # https://git.causal.agency/libretls/about/
+> +  updateAutotoolsGnuConfigScriptsPhase = ''
+> +    autoreconf -fi
+> +  '';
+> +
+> +  meta = {
+> +    description = "libtls for OpenSSL";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+    description = "Libtls for OpenSSL";
+```
 
-Command: `nixpkgs-review pr 393789`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cadre
-- xcode-install
-- xcpretty
+`description` has to be capitalized 
+ (https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes)

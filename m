@@ -1,19 +1,15 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "99linesofcode" <99linesofcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer-daemon: 3.9.0 -> 3.10.1
-Date: Thu, 27 Mar 2025 18:40:06 +0000
-Message-ID: <384992.c2759078255@nixpkgs.nixlore.dev>
-In-Reply-To: <384992@nixpkgs.nixlore.dev>
-References: <384992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_eslint=5Fd:_Failed_to_start_daemon_=E2=80=93_Error:_Timed_o?= =?utf-8?q?ut_waiting_for_config?=
+Date: Thu, 27 Mar 2025 20:45:50 +0000
+Message-ID: <384888.c2759436711@nixpkgs.nixlore.dev>
+In-Reply-To: <384888@nixpkgs.nixlore.dev>
+References: <384888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384992#issuecomment-2759078255
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384888#issuecomment-2759436711
+X-GitHub-Login: 99linesofcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will this PR also update the kernel package? or would that require a separate request/pr?
-
-It will, yes[^1]
-
-[^1]: https://github.com/NixOS/nixpkgs/blob/9825c5bcbf148f0cc581732168d05905bc8aa939/pkgs/os-specific/linux/openrazer/driver.nix#L12
+`eslint_d` doesn't even start because it expects a `eslint.config.js` to be present. The derivation should at the very least provide one so it starts up. I'm assuming that will allow us to pass `--config eslint.config.js` from the command-line.

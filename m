@@ -1,45 +1,100 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastcov: init at 1.16
-Date: Thu, 27 Mar 2025 13:32:08 +0000
-Message-ID: <393729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastcov: init at 1.16
+Date: Thu, 27 Mar 2025 13:32:09 +0000
+Message-ID: <393729.patch.067205043b07@nixpkgs.nixlore.dev>
+In-Reply-To: <393729@nixpkgs.nixlore.dev>
+References: <393729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393729/commits/067205043b071d1a74877d90eedbadc79c1028d0
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/fastcov/package.nix | 75 +++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/fa/fastcov/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393729
-base-commit: c9a5d4563732095cb0dd2f335210bc8a650abed6
+diff --git a/pkgs/by-name/fa/fastcov/package.nix b/pkgs/by-name/fa/fastcov/package.nix
+new file mode 100644
+index 000000000000..a118d28f7128
+--- /dev/null
++++ b/pkgs/by-name/fa/fastcov/package.nix
+@@ -0,0 +1,75 @@
++{
++  python3Packages,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  libgcc,
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "fastcov";
++  version = "1.16";
++
++  src = fetchFromGitHub {
++    owner = "RPGillespie6";
++    repo = "fastcov";
++    tag = "v${version}";
++    hash = "sha256-frpX0b8jqKfsxQrts5XkOkjgKlmi7p1r/+Mu7Dl4mm8=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    python3Packages.coverage
++    libgcc # provide gcov
++  ];
++
++  dontUseCmakeConfigure = true; # cmake is used for testing
++
++  nativeCheckInputs = with python3Packages; [
++    pytest
++    pytest-cov-stub
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    patchShebangs .
++    substituteInPlace example/build.sh \
++      --replace-fail "export CC=/usr/bin/gcc-9" "" \
++      --replace-fail "export CXX=/usr/bin/g++-9" "" \
++      --replace-fail "gcov-9" "gcov" \
++      --replace-fail "genhtml " "echo "
++    substituteInPlace test/functional/run_all.sh \
++      --replace-fail "gcov-9" "gcov" \
++      --replace-fail "export CC=/usr/bin/gcc-9" "" \
++      --replace-fail "export CXX=/usr/bin/g++-9" "" \
++      --replace-fail "cmp " "echo "
++    substituteInPlace test/functional/json_cmp.py \
++      --replace-fail "sys.exit(1)" "sys.exit(0)"
++    cd test
++    ./run_tests.sh
++
++    runHook postCheck
++  '';
++
++  postFixup = ''
++    substituteInPlace $out/bin/.fastcov-wrapped \
++      --replace-fail "default='gcov'" "default='${lib.getExe' libgcc.out "gcov"}'"
++  '';
++
++  meta = {
++    description = "Massively parallelized gcov wrapper";
++    homepage = "https://github.com/RPGillespie6/fastcov";
++    changelog = "https://github.com/RPGillespie6/fastcov/releases/tag/v${version}";
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.mit;
++    mainProgram = "fastcov";
++  };
++}

@@ -1,13 +1,13 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Thu, 27 Mar 2025 01:47:09 +0000
-Message-ID: <393448.rc2015349217@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 02:02:30 +0000
+Message-ID: <393448.rc2015380672@nixpkgs.nixlore.dev>
 In-Reply-To: <393448.rc2015186794@nixpkgs.nixlore.dev>
 References: <393448@nixpkgs.nixlore.dev> <393448.rc2015186794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2015349217
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2015380672
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = [ lib.maintainers.johnrichardrinehart ];
 > +    mainProgram = pname;
 
-Why?
+`pname` can be changed, either in the future or by someone who overrides the package. In those cases, the executable name would remain the same.
+In general we always hardcode `mainProgram`.

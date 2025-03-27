@@ -1,26 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rush: add maintainer and fix warning
-Date: Thu, 27 Mar 2025 10:28:54 +0000
-Message-ID: <393406.rc2016182061@nixpkgs.nixlore.dev>
-In-Reply-To: <393406.patch.14434a98430d@nixpkgs.nixlore.dev>
-References: <393406@nixpkgs.nixlore.dev> <393406.patch.14434a98430d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.setuptools-scm: roll back tomli for < 3.11 support
+Date: Thu, 27 Mar 2025 10:39:11 +0000
+Message-ID: <393122.c2757556669@nixpkgs.nixlore.dev>
+In-Reply-To: <393122@nixpkgs.nixlore.dev>
+References: <393122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393406#discussion_r2016182061
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393122#issuecomment-2757556669
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rush/package.nix b/pkgs/by-name/ru/rush/package.nix
-> @@ -25,7 +25,8 @@ stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> -  meta = {
-> +  meta = with lib; {
-> +    mainProgram = pname;
+> well, no, because it's replace-fail. (right?)
 
-```suggestion
-    mainProgram = "rush";
-```
+Well, yes, it is "automatic" in the sense that it will automatically fail if it needs to be removed. So there's no chance we will carry the older tomli for longer than needed.

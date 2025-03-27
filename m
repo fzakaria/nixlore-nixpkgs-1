@@ -1,41 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_19/66]_gnome-online-accounts:_3.53.2_=E2=86=92_3.54.1?=
-Date: Thu, 27 Mar 2025 16:31:33 +0000
-Message-ID: <393771.patch.f81fef707f79@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_20/66]_gobject-introspection:_1.82.0_=E2=86=92_1.83.2?=
+Date: Thu, 27 Mar 2025 16:31:34 +0000
+Message-ID: <393771.patch.2182f0ce0b73@nixpkgs.nixlore.dev>
 In-Reply-To: <393771@nixpkgs.nixlore.dev>
 References: <393771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/f81fef707f79ecf1ec208657f6ae2c17f350891d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/2182f0ce0b734bcc307f59fec8ec2e1dbee00326
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.53.2...3.54.1
+https://gitlab.gnome.org/GNOME/gobject-introspection/-/compare/1.82.0...1.83.2
 ---
- pkgs/by-name/gn/gnome-online-accounts/package.nix | 4 ++--
+ pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-online-accounts/package.nix b/pkgs/by-name/gn/gnome-online-accounts/package.nix
-index 35a39d6ae188..1a8212cb9a8d 100644
---- a/pkgs/by-name/gn/gnome-online-accounts/package.nix
-+++ b/pkgs/by-name/gn/gnome-online-accounts/package.nix
-@@ -32,7 +32,7 @@
- 
+diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+index 08673ee1df73..989a96f0f380 100644
+--- a/pkgs/development/libraries/gobject-introspection/default.nix
++++ b/pkgs/development/libraries/gobject-introspection/default.nix
+@@ -43,7 +43,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-online-accounts";
--  version = "3.53.2";
-+  version = "3.54.1";
+   pname = "gobject-introspection";
+-  version = "1.82.0";
++  version = "1.83.2";
  
-   outputs =
-     [
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
+   # by pygobject3 (and maybe others), but it's only searched in $out
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
--    hash = "sha256-QNWo1yErqc9R52F8XGvvAEUD42wL9o+a0I6bsnMaFhY=";
-+    hash = "sha256-nQWLOqyLLYtrKufLV8ioq+U55zyIIgwxW1uZ+Hzm79g=";
+     url = "mirror://gnome/sources/gobject-introspection/${lib.versions.majorMinor finalAttrs.version}/gobject-introspection-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-D1pMGQhCS/JrxB6TYRaMNjaFCA+9uHoZbIkchAHKLwk=";
++    hash = "sha256-igRCUX1NeT5Exky+ydKE33HJTxnmQJp14hej2Cvajq4=";
    };
  
-   mesonFlags = [
+   patches =

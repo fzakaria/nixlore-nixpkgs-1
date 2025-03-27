@@ -1,20 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] sonarr: 4.0.13.2932 -> 4.0.14.2939
-Date: Thu, 27 Mar 2025 00:26:10 +0000
-Message-ID: <393558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr: 4.0.13.2932 -> 4.0.14.2939
+Date: Thu, 27 Mar 2025 00:26:11 +0000
+Message-ID: <393558.patch.b9c013a340bc@nixpkgs.nixlore.dev>
+In-Reply-To: <393558@nixpkgs.nixlore.dev>
+References: <393558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393558/commits/b9c013a340bc91219ecf6d3d55ce1b1a09066f9a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #391400.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit de5d17112156bf80bb0f3870167c8a9f5268ebeb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/393558
-base-commit: 1b4fe582baa6fcf09ec72de2648c69acaee3231c
+ pkgs/by-name/so/sonarr/deps.json   | 4 ++--
+ pkgs/by-name/so/sonarr/package.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/so/sonarr/deps.json b/pkgs/by-name/so/sonarr/deps.json
+index e732b9a5c68a..a024d530ea4d 100644
+--- a/pkgs/by-name/so/sonarr/deps.json
++++ b/pkgs/by-name/so/sonarr/deps.json
+@@ -955,8 +955,8 @@
+   },
+   {
+     "pname": "SixLabors.ImageSharp",
+-    "version": "3.1.6",
+-    "hash": "sha256-FQjLyC4158F1GyhlKjzjGo6TxAu698rYWTY9lkko/fA="
++    "version": "3.1.7",
++    "hash": "sha256-jMD/FiIwW1kNhTI6hKig8/QFOO3eTQX/C22cSAcKBH4="
+   },
+   {
+     "pname": "Swashbuckle.AspNetCore.Annotations",
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index 88bd0da6bee8..ae45fb817bff 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -21,7 +21,7 @@
+   applyPatches,
+ }:
+ let
+-  version = "4.0.13.2932";
++  version = "4.0.14.2939";
+   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
+   # the already patched lockfile to `fetchYarnDeps`.
+   src = applyPatches {
+@@ -29,7 +29,7 @@ let
+       owner = "Sonarr";
+       repo = "Sonarr";
+       tag = "v${version}";
+-      hash = "sha256-BR7CU8q+L2CY2UqR9n0cbX9R7ergzRPPvSrLl7Cn7EU=";
++      hash = "sha256-gtEDrAosI0Kyk712Kf8QDuloUBq9AArKdukX/PKAo8M=";
+     };
+     patches =
+       [

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarshal_0_17,python3Packages.remarshal: add mainProgram
-Date: Thu, 27 Mar 2025 02:33:17 +0000
-Message-ID: <390902.merged.1743042797@nixpkgs.nixlore.dev>
-In-Reply-To: <390902@nixpkgs.nixlore.dev>
-References: <390902@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.11.1_=E2=86=92_5.12.0?=
+Date: Thu, 27 Mar 2025 04:01:08 +0000
+Message-ID: <390714.merged.1743048068@nixpkgs.nixlore.dev>
+In-Reply-To: <390714@nixpkgs.nixlore.dev>
+References: <390714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390902
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390714
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0162ad243dfdad053872ac36951cdbf4e010841a.
+Merged into master as c68b327aeda6d4fd2e352384fc0b22d8aa280266.

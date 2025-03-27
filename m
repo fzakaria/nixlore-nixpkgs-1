@@ -1,17 +1,21 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: mark darwin platforms as badPlatforms
-Date: Thu, 27 Mar 2025 13:22:38 +0000
-Message-ID: <392215.c2758027876@nixpkgs.nixlore.dev>
-In-Reply-To: <392215@nixpkgs.nixlore.dev>
-References: <392215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xf86videovmware: fix 3d support with mesa
+Date: Thu, 27 Mar 2025 13:34:44 +0000
+Message-ID: <392492.c2758062494@nixpkgs.nixlore.dev>
+In-Reply-To: <392492@nixpkgs.nixlore.dev>
+References: <392492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392215#issuecomment-2758027876
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492#issuecomment-2758062494
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked into the `std::char_traits<int>` not defined issue and made a PoC at the upstream discussion: https://github.com/mapnik/mapnik/issues/4499#issuecomment-2757961278
+> No, I was busy with other real life things. Do we know the closure size impact of readding XA?
 
-But curious how it manages to work on homebrew.
+@K900  Yes, I used the following command: `nix path-info -Sh $(nix-build --no-out-link -A mesa)`:
+WIth XA: 859.2 MiB
+Without XA: 845.9 MiB
+
+That means a closure size increase of only 1.57% which is in my opinion ok.

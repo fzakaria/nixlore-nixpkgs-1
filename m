@@ -1,19 +1,21 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargoSetupHook: set cargo target linker via env
-Date: Thu, 27 Mar 2025 04:25:46 +0000
-Message-ID: <389204.c2756634856@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 08:18:50 +0000
+Message-ID: <389204.c2757132809@nixpkgs.nixlore.dev>
 In-Reply-To: <389204@nixpkgs.nixlore.dev>
 References: <389204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389204#issuecomment-2756634856
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389204#issuecomment-2757132809
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stephen-huan: do you know which environment variables from the `setEnv` cause the issue? They may not all be needed. 
+> Will I still be able to work around this?
 
-For cross compiling some larger rust projects that use `cc-rs`, there are some important environment variables in there which tell `cc-rs` what compiler/linker to use. 
+That's a good point — @DavHau, it would be good to set the environment variables only if not already set.  Then it can easily be overridden by setting it for a specific derivation.
 
-All of the variables should probably be grouped, and moved into hooks, but someone who knows what all the env variables do should probably do it
+> Ideally nixpkgs should set the correct linker anyway, but the issue has been pretty dead.
+
+I've responded to the issue. Hope that helps get the ball rolling.

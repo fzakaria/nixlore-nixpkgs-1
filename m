@@ -1,27 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weylus: unstable-2022-06-07 -> 0.11.4-unstable-2025-02-24; modernize derivation; move to by-name
-Date: Thu, 27 Mar 2025 09:39:33 +0000
-Message-ID: <391603.rc2016077417@nixpkgs.nixlore.dev>
-In-Reply-To: <391603.rc2013563263@nixpkgs.nixlore.dev>
-References: <391603@nixpkgs.nixlore.dev> <391603.rc2013563263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neohtop: init at 1.1.2
+Date: Thu, 27 Mar 2025 09:41:42 +0000
+Message-ID: <391823.c2757353961@nixpkgs.nixlore.dev>
+In-Reply-To: <391823@nixpkgs.nixlore.dev>
+References: <391823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391603#discussion_r2016077417
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391823#issuecomment-2757353961
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/weylus/default.nix b/pkgs/applications/graphics/weylus/default.nix
-> @@ -1,121 +1,114 @@
-> [...]
-> -    mainProgram = "weylus";
->      homepage = "https://github.com/H-M-H/Weylus";
-> -    license = with licenses; [ agpl3Only ];
-> -    maintainers = with maintainers; [ lom ];
-> +    license = with lib.licenses; [ agpl3Only ];
-> +    mainProgram = "weylus";
-> +    maintainers = with lib.maintainers; [ lom ];
-> +    platforms = lib.platforms.linux;
+## `nixpkgs-review` result
 
-CC @emilazy @DontEatOreo
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391823`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neohtop

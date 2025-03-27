@@ -1,10 +1,12 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freerdp: build against sdl3
-Date: Thu, 27 Mar 2025 10:13:53 +0000
-Message-ID: <393673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freerdp: build against sdl3
+Date: Thu, 27 Mar 2025 10:13:54 +0000
+Message-ID: <393673.patch.146896ed5f23@nixpkgs.nixlore.dev>
+In-Reply-To: <393673@nixpkgs.nixlore.dev>
+References: <393673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393673/commits/146896ed5f23b8e3fc3b3fa92672008b623579ee
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,37 @@ Content-Transfer-Encoding: 8bit
 The sdl3 based client was stabilized in freerdp 3.9.0 release [1].
 
 [1] https://www.freerdp.com/2024/10/21/3_9_0-release
-
-followup to #392754
-
-Currently this is somewhat untested - this compiles, and upstream release notes claim this is fine, but i do have to run it through the tests to make sure. Relevant is the `sdl-freerdp` output. This was not even a thing on freerdp 2.x package, so realistically this should not break anything.
-
-I might add a nixos test, this depends on how motivated i am.
-
-Maintainer ping: @peterhoeg
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fr/freerdp/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393673
-base-commit: c1bdb17d00d772ffe08b78e9912d13b5700ae170
+diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
+index f8a72d6f8010..e345b300bb56 100644
+--- a/pkgs/by-name/fr/freerdp/package.nix
++++ b/pkgs/by-name/fr/freerdp/package.nix
+@@ -43,9 +43,9 @@
+   libpulseaudio,
+   cups,
+   pcsclite,
+-  SDL2,
+-  SDL2_ttf,
+-  SDL2_image,
++  sdl3,
++  sdl3-ttf,
++  sdl3-image,
+   systemd,
+   libjpeg_turbo,
+   libkrb5,
+@@ -136,9 +136,9 @@ stdenv.mkDerivation (finalAttrs: {
+       pcre2
+       pcsclite
+       pkcs11helper
+-      SDL2
+-      SDL2_ttf
+-      SDL2_image
++      sdl3
++      sdl3-ttf
++      sdl3-image
+       uriparser
+       zlib
+     ]

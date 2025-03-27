@@ -1,20 +1,68 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.290.0 -> 1.292.0
-Date: Thu, 27 Mar 2025 12:29:26 +0000
-Message-ID: <393597.r2721268931@nixpkgs.nixlore.dev>
-In-Reply-To: <393597@nixpkgs.nixlore.dev>
-References: <393597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gnunet{-gtk}: 0.23.1 -> 0.24.0
+Date: Thu, 27 Mar 2025 12:31:31 +0000
+Message-ID: <393685.c2757875072@nixpkgs.nixlore.dev>
+In-Reply-To: <393685@nixpkgs.nixlore.dev>
+References: <393685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393597#pullrequestreview-2721268931
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393685#issuecomment-2757875072
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
-Will clash with the fhs changes in #393260, but I can incorporate those when this get merged.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: arunoruto <arunoruto@users.noreply.github.com>
+Command: `nixpkgs-review pr 393685`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gnunet
+- gnunet-gtk
+- taler-challenger
+- taler-exchange
+- taler-merchant
+- taler-sync
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- taler-challenger
+- taler-merchant
+- taler-sync
+
+  :white_check_mark: 3 packages built:
+
+- gnunet
+- gnunet-gtk
+- taler-exchange
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gnunet-gtk
+
+  :white_check_mark: 1 package built:
+
+- gnunet
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gnunet-gtk
+
+  :white_check_mark: 1 package built:
+
+- gnunet

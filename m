@@ -1,35 +1,29 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zap: 2.16.0 -> 2.16.1
-Date: Thu, 27 Mar 2025 00:05:35 +0000
-Message-ID: <393162.c2756033643@nixpkgs.nixlore.dev>
-In-Reply-To: <393162@nixpkgs.nixlore.dev>
-References: <393162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
+Date: Thu, 27 Mar 2025 00:09:29 +0000
+Message-ID: <393448.rc2015158932@nixpkgs.nixlore.dev>
+In-Reply-To: <393448.rc2014779152@nixpkgs.nixlore.dev>
+References: <393448@nixpkgs.nixlore.dev> <393448.rc2014779152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393162#issuecomment-2756033643
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2015158932
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +buildGoModule {
+> +  pname = "opkssh";
+> +  inherit version;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "openpubkey";
+> +    repo = "opkssh";
+> +    rev = version;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> I'm still not sure if i'm understanding correctly, the fetched code won't ever change unless the hash argument is updated. So upstream cannot magically force push a tag and screw with our code. Pinning by commit hash instead of a tag is not common in nixpkgs afaik.
 
-Command: `nixpkgs-review pr 393162`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14095794622
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zap
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zap
+Different people fetching at points in time across a force-pushed tag would fetch the "wrong" revision if the source is stored in something like `cache.nixos.org` and the user has that substituter configured (default) since the source will be resolved by the pinned `hash` argument in the FOD, not the hash of the source code as would be determined by the resolved revision at that point in time. Users who want to guarantee they have the right source when using a tag reference would need to "empty out" the `hash` argument in order to force it to re-validate (annoying and error prone). Tags are impure and more annoying to deal with, generally, IME.

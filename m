@@ -1,39 +1,56 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/importNpmLock.buildNodeModules: Add note regarding package-lock-only
-Date: Thu, 27 Mar 2025 12:00:54 +0000
-Message-ID: <393699.patch.6900384c1bd2@nixpkgs.nixlore.dev>
-In-Reply-To: <393699@nixpkgs.nixlore.dev>
-References: <393699@nixpkgs.nixlore.dev>
+Subject: Package request: lightpanda
+Date: Thu, 27 Mar 2025 12:01:06 +0000
+Message-ID: <393700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393699/commits/6900384c1bd2d2ce42c31ae72bc0f37e44faa10c
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393700
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using `buildNodeModules` to create `node_modules` commands like `npm install` & `npm add` that writes packages & executables needs to be used with `--package-lock-only`.
----
- doc/languages-frameworks/javascript.section.md | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### Describe the package
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 9acfd4181108..354fa000d1ba 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -369,6 +369,15 @@ pkgs.mkShell {
- ```
- will create a development shell where a `node_modules` directory is created & packages symlinked to the Nix store when activated.
- 
-+:::{.note}
-+Commands like `npm install` & `npm add` that writes packages & executables needs to be used with `--package-lock-only`.
-+
-+This means `npm` installs dependencies by writing into `package-lock.json` without modifying the `node_modules` folder. Installation happens through reloading the devShell.
-+This might be best practice since it gives the `nix shell` virtually exclusive ownership over your `node_modules` folder.
-+
-+It's recommended to set `package-lock-only = true` in your project-local [`.npmrc`](https://docs.npmjs.com/cli/v11/configuring-npm/npmrc).
-+:::
-+
- ### corepack {#javascript-corepack}
- 
- This package puts the corepack wrappers for pnpm and yarn in your PATH, and they will honor the `packageManager` setting in the `package.json`.
+I've never packaged a Zig application before, so some assistance would be awesome.
+
+### Upstream homepage
+
+https://lightpanda.io
+
+### Source URL
+
+https://github.com/lightpanda-io/browser
+
+### License
+
+AGPL-3.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/393700

@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages.whisper: cleanup
-Date: Thu, 27 Mar 2025 01:22:51 +0000
-Message-ID: <382964.c2756182234@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 01:27:28 +0000
+Message-ID: <382964.c2756192196@nixpkgs.nixlore.dev>
 In-Reply-To: <382964@nixpkgs.nixlore.dev>
 References: <382964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382964#issuecomment-2756182234
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382964#issuecomment-2756192196
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `imp` module was removed in Python 3.12.
+I did what I could. `carbon.routers` now imports fine, but the test still fails.
 
-https://docs.python.org/3.12/library/imp.html
+On `master`, we cannot even reach this stage, so there is no regression.

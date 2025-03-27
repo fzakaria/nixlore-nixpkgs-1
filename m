@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty-theme: 0-unstable-2025-02-20 -> 0-unstable-2025-03-20
-Date: Thu, 27 Mar 2025 10:11:22 +0000
-Message-ID: <393672.patch.4141c8113f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <393672@nixpkgs.nixlore.dev>
-References: <393672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdp: build against sdl3
+Date: Thu, 27 Mar 2025 10:13:53 +0000
+Message-ID: <393673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393672/commits/4141c8113f4c7673097a266ab6aef3fd47278577
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393673
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alacritty-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The sdl3 based client was stabilized in freerdp 3.9.0 release [1].
 
-diff --git a/pkgs/by-name/al/alacritty-theme/package.nix b/pkgs/by-name/al/alacritty-theme/package.nix
-index ad0825d4ec95..5df6dc00cd65 100644
---- a/pkgs/by-name/al/alacritty-theme/package.nix
-+++ b/pkgs/by-name/al/alacritty-theme/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (self: {
-   pname = "alacritty-theme";
--  version = "0-unstable-2025-02-20";
-+  version = "0-unstable-2025-03-20";
- 
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "687675f3f2245c80ff8bfe8180b0eb40dfc0bc86";
--    hash = "sha256-kxOPURbK/tzHSO7eZRCV2l4XOj7BNT5bCTc0Qcifuww=";
-+    rev = "86c578469e2bf784faf6f916883bf48349ff4f6d";
-+    hash = "sha256-0phAQvPPiwE7MneaN7XoLZKPgAIDGYf3fYvYUjhbts8=";
-     sparseCheckout = [ "themes" ];
-   };
- 
+[1] https://www.freerdp.com/2024/10/21/3_9_0-release
+
+followup to #392754
+
+Currently this is somewhat untested - this compiles, and upstream release notes claim this is fine, but i do have to run it through the tests to make sure. Relevant is the `sdl-freerdp` output. This was not even a thing on freerdp 2.x package, so realistically this should not break anything.
+
+I might add a nixos test, this depends on how motivated i am.
+
+Maintainer ping: @peterhoeg
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393673
+base-commit: c1bdb17d00d772ffe08b78e9912d13b5700ae170

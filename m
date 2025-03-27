@@ -1,25 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: use breakpointHook to debug tests with pdb & ssh; add `dump()` function
-Date: Thu, 27 Mar 2025 22:05:20 +0000
-Message-ID: <392117.rc2017657045@nixpkgs.nixlore.dev>
-In-Reply-To: <392117.rc2009084631@nixpkgs.nixlore.dev>
-References: <392117@nixpkgs.nixlore.dev> <392117.rc2009084631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 17.2.0 -> 17.9.1
+Date: Thu, 27 Mar 2025 22:24:27 +0000
+Message-ID: <392089.rc2017672137@nixpkgs.nixlore.dev>
+In-Reply-To: <392089.patch.7dcaf4d07d41@nixpkgs.nixlore.dev>
+References: <392089@nixpkgs.nixlore.dev> <392089.patch.7dcaf4d07d41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392117#discussion_r2017657045
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392089#discussion_r2017672137
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
-> @@ -48,6 +48,10 @@ def error(self, *args, **kwargs) -> None:  # type: ignore
->      def log_test_error(self, *args, **kwargs) -> None:  # type:ignore
->          pass
+> diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+> @@ -50,13 +55,26 @@ buildGoModule rec {
+>      rm executors/docker/services_test.go
+>    '';
 >  
-> +    @abstractmethod
-> +    def dump(self, *args, **kwargs) -> None:  # type:ignore
+> +  postPatch = ''
+> +    substituteInPlace Makefile --replace-fail "export VERSION := \$(shell ./ci/version)" "export VERSION := ${version}"
+> +    substituteInPlace Makefile --replace-fail "REVISION := \$(shell git rev-parse --short=8 HEAD || echo unknown)" "REVISION := v${version}"
 
-So, on one hand I agree. OTOH I think it's kinda weird to override `print()` and give it special behavior (unless `file=` is set).
-
-For me, this was the less intrusive/controversial change, but I'm very open to do what @bew suggested. What do the maintainers think?
+Perhaps I am wrong but, I think the `.git` folder is stripped out, so `git rev-parse` won't work.
+Have you tested this?

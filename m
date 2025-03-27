@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Thu, 27 Mar 2025 08:56:00 +0000
-Message-ID: <393448.rc2015991103@nixpkgs.nixlore.dev>
-In-Reply-To: <393448.rc2015136817@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev> <393448.rc2015136817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpv: 0.39.0 -> 0.40.0
+Date: Thu, 27 Mar 2025 08:58:26 +0000
+Message-ID: <393399.c2757241596@nixpkgs.nixlore.dev>
+In-Reply-To: <393399@nixpkgs.nixlore.dev>
+References: <393399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2015991103
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393399#issuecomment-2757241596
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "openpubkey";
-> +    repo = "opkssh";
-> +    rev = version;
-> +    hash = "sha256-RtTo/wj4v+jtJ4xZJD0YunKtxT7zZ1esgJOSEtxnLOg=";
-> +  };
-> +
-> +  vendorHash = "sha256-MK7lEBKMVZv4jbYY2Vf0zYjw7YV+13tB0HkO3tCqzEI=";
-> +
+> Please split the commit into two, one where you add yourself, one to update the package.
 
-No, this will work when you will have switched back to using `tag` in `fetchFromGitHub`.
+Thank you for your reply.
+I will do that in about an hour.
+Have a great day!

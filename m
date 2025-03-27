@@ -1,39 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] strace: split man pages off
-Date: Thu, 27 Mar 2025 11:44:34 +0000
-Message-ID: <393694.patch.0f07bcbaea1a@nixpkgs.nixlore.dev>
-In-Reply-To: <393694@nixpkgs.nixlore.dev>
-References: <393694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] qt6: 6.8.2 -> 6.8.3
+Date: Thu, 27 Mar 2025 11:44:56 +0000
+Message-ID: <393695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393694/commits/0f07bcbaea1aacb1744dcecdfdc9569aba580819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393695
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-strace is on every NixOS system. Some people may want to skip `man`
-pages to save a bit of closure size, so it makes sense to also do it on
-a package like this.
+Bot-based backport to `staging-24.11`, triggered by a label in #393652.
 
-(cherry picked from commit 240d333419d417f24439ba3534884d1daa5c9b3e)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/st/strace/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
-index 26e249ac8563..68930c92d64d 100644
---- a/pkgs/by-name/st/strace/package.nix
-+++ b/pkgs/by-name/st/strace/package.nix
-@@ -20,6 +20,11 @@ stdenv.mkDerivation rec {
- 
-   separateDebugInfo = true;
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ perl ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/393695
+base-commit: 314eaa3298ad146e1a2ba10891b5b200afab9d77

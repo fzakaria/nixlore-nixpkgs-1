@@ -1,123 +1,109 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python312Packages.comicapi: init at 3.2.0
-Date: Thu, 27 Mar 2025 01:09:19 +0000
-Message-ID: <393574.patch.58c277834780@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python312Packages.scholarly: init at 1.7.11
+Date: Thu, 27 Mar 2025 01:09:20 +0000
+Message-ID: <393574.patch.f44c9b44d818@nixpkgs.nixlore.dev>
 In-Reply-To: <393574@nixpkgs.nixlore.dev>
 References: <393574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/58c27783478043370d7674c5af2ee903af7c23fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/f44c9b44d818a287427c4fc4373ef6b70594ef5e
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f66e7e71cf70816e76e0e1eb153f803ffefc6d0)
+(cherry picked from commit 75cf9bd326d0ec07bcdb62573e8cf0dcf50c244f)
 ---
- .../python-modules/comicapi/default.nix       | 83 +++++++++++++++++++
+ .../python-modules/scholarly/default.nix      | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/development/python-modules/comicapi/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scholarly/default.nix
 
-diff --git a/pkgs/development/python-modules/comicapi/default.nix b/pkgs/development/python-modules/comicapi/default.nix
+diff --git a/pkgs/development/python-modules/scholarly/default.nix b/pkgs/development/python-modules/scholarly/default.nix
 new file mode 100644
-index 000000000000..4a6721359728
+index 000000000000..39f24bbc2781
 --- /dev/null
-+++ b/pkgs/development/python-modules/comicapi/default.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/development/python-modules/scholarly/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
-+  stdenv,
++  arrow,
++  beautifulsoup4,
++  bibtexparser,
 +  buildPythonPackage,
++  deprecated,
++  fake-useragent,
 +  fetchFromGitHub,
-+  importlib-metadata,
-+  natsort,
-+  pillow,
-+  py7zr,
-+  pycountry,
-+  pyicu,
-+  pytestCheckHook,
-+  pythonOlder,
-+  rapidfuzz,
-+  rarfile,
++  free-proxy,
++  httpx,
++  python-dotenv,
++  requests,
++  selenium,
 +  setuptools,
-+  setuptools-scm,
-+  text2digits,
++  sphinx-rtd-theme,
++  stem,
++  typing-extensions,
 +  wheel,
-+  wordninja,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "comicapi";
-+  version = "3.2.0";
++  pname = "scholarly";
++  version = "1.7.11";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
-+
 +  src = fetchFromGitHub {
-+    owner = "comictagger";
-+    repo = "comicapi";
-+    rev = "2bf8332114e49add0bbc0fd3d85bdbba02de3d1a";
-+    hash = "sha256-Cd3ILy/4PqWUj1Uu9of9gCpdVp2R6CXjPOuSXgrB894=";
++    owner = "scholarly-python-package";
++    repo = "scholarly";
++    tag = "v${version}";
++    hash = "sha256-yvew63tGwSjwseHK7wDqm26xiyCztUzxMqBpwwLD798=";
 +  };
 +
 +  build-system = [
 +    setuptools
-+    setuptools-scm
 +    wheel
 +  ];
 +
 +  dependencies = [
-+    importlib-metadata
-+    natsort
-+    pillow
-+    pycountry
-+    rapidfuzz
-+    text2digits
-+    wordninja
++    arrow
++    beautifulsoup4
++    bibtexparser
++    deprecated
++    fake-useragent
++    free-proxy
++    httpx
++    python-dotenv
++    requests
++    selenium
++    sphinx-rtd-theme
++    typing-extensions
 +  ];
 +
 +  optional-dependencies = {
-+    _7z = [ py7zr ];
-+
-+    all = [
-+      py7zr
-+      rarfile
-+    ] ++ lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isLinux) pyicu;
-+
-+    cbr = [ rarfile ];
-+
-+    icu = lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isLinux) pyicu;
++    tor = [ stem ];
 +  };
 +
-+  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
++  nativeCheckInputs = lib.flatten (lib.attrValues optional-dependencies);
 +
-+  pythonRelaxDeps = [ "pycountry" ];
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_copy_from_archive"
-+  ];
-+
-+  pythonImportsCheck = [ "comicapi" ];
++  pythonImportsCheck = [ "scholarly" ];
 +
 +  meta = {
-+    description = "Comic archive (cbr/cbz/cbt) and metadata utilities";
-+    homepage = "https://github.com/comictagger/comicapi";
-+    license = lib.licenses.asl20;
++    description = "Retrieve author and publication information from Google Scholar";
++    homepage = "https://scholarly.readthedocs.io/";
++    changelog = "https://github.com/scholarly-python-package/scholarly/releases/tag/${src.tag}";
++    license = lib.licenses.unlicense;
 +    maintainers = with lib.maintainers; [ getchoo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f2ed654f5f19..e639954f1973 100644
+index e639954f1973..07e7c40a41c4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2575,6 +2575,8 @@ self: super: with self; {
+@@ -15320,6 +15320,8 @@ self: super: with self; {
  
-   cometblue-lite = callPackage ../development/python-modules/cometblue-lite { };
+   schiene = callPackage ../development/python-modules/schiene { };
  
-+  comicapi = callPackage ../development/python-modules/comicapi { };
++  scholarly = callPackage ../development/python-modules/scholarly { };
 +
-   comicon = callPackage ../development/python-modules/comicon { };
+   schwifty = callPackage ../development/python-modules/schwifty { };
  
-   comm = callPackage ../development/python-modules/comm { };
+   scienceplots = callPackage ../development/python-modules/scienceplots { };

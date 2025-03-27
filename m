@@ -1,86 +1,117 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_45/66]_localsearch:_3.9.rc_=E2=86=92_3.9.0?=
-Date: Thu, 27 Mar 2025 16:31:59 +0000
-Message-ID: <393771.patch.ad4383f695ed@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_46/66]_orc:_0.4.40_=E2=86=92_0.4.41?=
+Date: Thu, 27 Mar 2025 16:32:00 +0000
+Message-ID: <393771.patch.661f82f8258d@nixpkgs.nixlore.dev>
 In-Reply-To: <393771@nixpkgs.nixlore.dev>
 References: <393771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/ad4383f695ed3a14284f4343b12c343f2b2c954b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/661f82f8258d39747c5b2a4453ddd69f976dc808
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/localsearch/-/compare/3.9.rc...3.9.0
+https://gitlab.freedesktop.org/gstreamer/orc/-/compare/0.4.40...0.4.41
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+Also perform some cleanups:
+
+- Dereference `docbook_xsl` alias with `docbook-xsl-nons`.
+- Use `finalAttrs` pattern.
+- Use `mesonEnable` instead of conditional flags.
+- Avoid inheriting from `lib` just for one use each.
+- Move `outputs` under `name` and `postPatch` to imperative section.
+- Update changelog link to current Git frontend.
+
+(cherry picked from commit f15dd64e37bcd56faf639da6cc1d861f7bdf0036)
 ---
- pkgs/by-name/lo/localsearch/package.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ pkgs/by-name/or/orc/package.nix | 39 ++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/lo/localsearch/package.nix b/pkgs/by-name/lo/localsearch/package.nix
-index 31a0419b176d..b37450d50a2f 100644
---- a/pkgs/by-name/lo/localsearch/package.nix
-+++ b/pkgs/by-name/lo/localsearch/package.nix
-@@ -19,11 +19,11 @@
-   bzip2,
-   dbus,
-   exempi,
-+  ffmpeg,
-   giflib,
-   glib,
-   gobject-introspection,
-   gnome,
--  gst_all_1,
-   icu,
-   json-glib,
-   libcue,
-@@ -39,7 +39,6 @@
-   libtiff,
-   libuuid,
-   libxml2,
--  networkmanager,
-   poppler,
-   systemd,
-   taglib,
-@@ -50,11 +49,11 @@
+diff --git a/pkgs/by-name/or/orc/package.nix b/pkgs/by-name/or/orc/package.nix
+index 7cc98b93f7ee..d88ff17b0312 100644
+--- a/pkgs/by-name/or/orc/package.nix
++++ b/pkgs/by-name/or/orc/package.nix
+@@ -5,7 +5,7 @@
+   meson,
+   ninja,
+   file,
+-  docbook_xsl,
++  docbook-xsl-nons,
+   gtk-doc ? null,
+   buildDevDoc ? gtk-doc != null,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "localsearch";
--  version = "3.9.rc";
-+  version = "3.9.0";
+@@ -14,18 +14,21 @@
+   gst_all_1,
+   qt6,
+   vips,
+-
+ }:
+-let
+-  inherit (lib) optional optionals;
+-in
+-stdenv.mkDerivation rec {
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "orc";
+-  version = "0.4.40";
++  version = "0.4.41";
++
++  outputs = [
++    "out"
++    "dev"
++  ] ++ lib.optional buildDevDoc "devdoc";
++  outputBin = "dev"; # compilation tools
  
    src = fetchurl {
-     url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
--    hash = "sha256-URqEYD5RT4icF7MnH5vD+9dUeyrkKBFE0TjyjdMZmMs=";
-+    hash = "sha256-1C9AjcP7KP5U9amrv18d7PWBjbnC6exRwJRkvf0MFLk=";
+-    url = "https://gstreamer.freedesktop.org/src/orc/${pname}-${version}.tar.xz";
+-    hash = "sha256-P8K+5437fEH9lgUGH8aRONt98Afq4vZpofVui6zvdKs=";
++    url = "https://gstreamer.freedesktop.org/src/orc/orc-${finalAttrs.version}.tar.xz";
++    hash = "sha256-yxv9T2VSic05vARkLVl76d5UJ2I/CGHB/BnAjZhGf6I=";
    };
  
-   patches = [
-@@ -87,16 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
-       bzip2
-       dbus
-       exempi
-+      ffmpeg
-       giflib
-       gexiv2
-       totem-pl-parser
-       tinysparql
--      gst_all_1.gst-plugins-base
--      gst_all_1.gst-plugins-good
--      gst_all_1.gst-plugins-bad
--      gst_all_1.gst-plugins-ugly
--      gst_all_1.gstreamer
--      gst_all_1.gst-libav
-       icu
-       json-glib
-       libcue
-@@ -116,7 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+@@ -33,23 +36,19 @@ stdenv.mkDerivation rec {
+     sed -i '/memcpy_speed/d' testsuite/meson.build
+   '';
+ 
+-  outputs = [
+-    "out"
+-    "dev"
+-  ] ++ optional buildDevDoc "devdoc";
+-  outputBin = "dev"; # compilation tools
+-
+-  mesonFlags = optionals (!buildDevDoc) [ "-Dgtk_doc=disabled" ];
++  mesonFlags = [
++    (lib.mesonEnable "gtk_doc" buildDevDoc)
++  ];
+ 
+   nativeBuildInputs =
+     [
+       meson
+       ninja
      ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-       libseccomp
--      networkmanager
-       systemd
-       upower
-     ]
+-    ++ optionals buildDevDoc [
++    ++ lib.optionals buildDevDoc [
+       gtk-doc
+       file
+-      docbook_xsl
++      docbook-xsl-nons
+     ];
+ 
+   # https://gitlab.freedesktop.org/gstreamer/orc/-/issues/41
+@@ -70,7 +69,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Oil Runtime Compiler";
+     homepage = "https://gstreamer.freedesktop.org/projects/orc.html";
+-    changelog = "https://cgit.freedesktop.org/gstreamer/orc/plain/RELEASE?h=${version}";
++    changelog = "https://gitlab.freedesktop.org/gstreamer/orc/-/blob/${finalAttrs.version}/RELEASE";
+     # The source code implementing the Marsenne Twister algorithm is licensed
+     # under the 3-clause BSD license. The rest is 2-clause BSD license.
+     license = with licenses; [
+@@ -80,4 +79,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = [ ];
+   };
+-}
++})

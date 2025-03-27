@@ -1,28 +1,26 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-shana: switch from buildrustpackage to mkderivation
-Date: Thu, 27 Mar 2025 13:26:48 +0000
-Message-ID: <393432.rc2016582258@nixpkgs.nixlore.dev>
-In-Reply-To: <393432.rc2015904046@nixpkgs.nixlore.dev>
-References: <393432@nixpkgs.nixlore.dev> <393432.rc2015904046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
+Date: Thu, 27 Mar 2025 13:27:46 +0000
+Message-ID: <393260.rc2016585498@nixpkgs.nixlore.dev>
+In-Reply-To: <393260.rc2016510586@nixpkgs.nixlore.dev>
+References: <393260@nixpkgs.nixlore.dev> <393260.rc2016510586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393432#discussion_r2016582258
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016585498
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-shana/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-shana/package.nix
-> @@ -18,29 +21,32 @@ rustPlatform.buildRustPackage rec {
->      hash = "sha256-9uie6VFyi7sO8DbthUTgpEc68MvvLA+bUwyV/DSpKkE=";
+> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
+> @@ -36,18 +52,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      stripRoot = false;
 >    };
 >  
-> +  useFetchCargoVendor = true;
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    inherit pname version src;
-> +    hash = "sha256-oPFUQI8cRqIMGA6+apYjxJZzdeKOhhlEhiFAaUS7F1Y=";
+> -  npmDepsHash = "sha256-PLX/mN7xu8gMh2BkkyTncP3+rJ3nBmX+pHxl0ONXbe4=";
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +
 
-Yep,
-Sorry, my bad
-I think i mixed match the hash
-Commited right now
+From your last 2 comments, I'm still trying to understand if your changes are working or not. Can you be a bit clearer?

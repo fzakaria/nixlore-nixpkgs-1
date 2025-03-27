@@ -1,47 +1,52 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-eval-jobs: 2.25.0 -> 2.26.0
-Date: Thu, 27 Mar 2025 05:58:19 +0000
-Message-ID: <393621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-eval-jobs: 2.25.0 -> 2.26.0
+Date: Thu, 27 Mar 2025 05:58:20 +0000
+Message-ID: <393621.patch.34d86191d7e7@nixpkgs.nixlore.dev>
+In-Reply-To: <393621@nixpkgs.nixlore.dev>
+References: <393621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393621/commits/34d86191d7e712b679c9677039b205801a7fc0bf
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/nix-community/nix-eval-jobs/compare/v2.25.0...v2.26.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix-eval-jobs/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                         | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393621
-base-commit: bd748ffa083e3ee97712a097103ca79d4fc56fc6
+diff --git a/pkgs/tools/package-management/nix-eval-jobs/default.nix b/pkgs/tools/package-management/nix-eval-jobs/default.nix
+index 3fc90e6fe356..4924db5e6fd6 100644
+--- a/pkgs/tools/package-management/nix-eval-jobs/default.nix
++++ b/pkgs/tools/package-management/nix-eval-jobs/default.nix
+@@ -13,12 +13,12 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "nix-eval-jobs";
+-  version = "2.25.0";
++  version = "2.26.0";
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-63i7TgirD3FiJM1z8ZuOOcXWj4ZhgK357NHmf90WNig=";
++    hash = "sha256-Lo4KFBNcY8tmBuCmEr2XV0IUZtxXHmbXPNLkov/QSU0=";
+   };
+   buildInputs = [
+     boost
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5812fa981add..0884dfa7f0b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17322,7 +17322,7 @@ with pkgs;
+     ({ inherit pkgs lib; } // attrs);
+ 
+   nix-eval-jobs = callPackage ../tools/package-management/nix-eval-jobs {
+-    nix = nixVersions.nix_2_25;
++    nix = nixVersions.nix_2_26;
+   };
+ 
+   nix-delegate = haskell.lib.compose.justStaticExecutables haskellPackages.nix-delegate;

@@ -1,43 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adfaure" <adfaure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reindeer: 2025.03.10.00 -> 2025.03.24.00
-Date: Thu, 27 Mar 2025 13:45:19 +0000
-Message-ID: <393737.patch.8a46f4c1bc8c@nixpkgs.nixlore.dev>
-In-Reply-To: <393737@nixpkgs.nixlore.dev>
-References: <393737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: add separate Nixpkgs release notes
+Date: Thu, 27 Mar 2025 13:46:17 +0000
+Message-ID: <393738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393737/commits/8a46f4c1bc8cabbb3976f633bfb1de12ebacf549
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393738
+X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reindeer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+As agreed with @fricklerhandwerk, I’m opening a new PR to replace the previous one: [#371930](https://github.com/NixOS/nixpkgs/pull/371930).
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 12af6b74fa77..0470a12b2cc9 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "reindeer";
--  version = "2025.03.10.00";
-+  version = "2025.03.24.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "reindeer";
-     tag = "v${version}";
--    hash = "sha256-yE1ARmsEbuG9OskipZfPKbA0c/4VBVBFHFEiy5nzwXg=";
-+    hash = "sha256-Rv6EtrsDISR/lHo0Fimh2cNToSxUE5bxVdURmjs8/g4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-VU0mLaQ8pWQw/pFTB35/ZOKUnqEVEO9f1IKZ0gAmqj8=";
-+  cargoHash = "sha256-mzYpqI+PT5083exelS+kyGLZ+M8bTiTSxAoTwqV2ubc=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+- Due to significant changes in the involved files, I started from scratch.
+- I updated the redirect files to fix the CI.
+- Since I handled the split myself, please let me know if the separation between nixpkgs and nixos is correct.
+
+Todo(s) address this comment:
+- [ ] https://github.com/NixOS/nixpkgs/pull/371930#discussion_r1993797372
+
+Initial message from @fricklerhandwerk :
+the initial change was already made ad hoc in 10a75ab, in response to the recently introduced enforced redirects mapping that is supposed to keep stable URLs.
+
+due to the redirect mechanism's current limitation to locations within the same site (that is, either the Nixpkgs xor the NixOS manual), and the observation that noteworthy Nixpkgs changes tend to be self-contained, it seemed reasonable to introduce a seperate release notes document. it also has the advantage that users of only Nixpkgs don't have to deal with release notes that are only relevant for NixOS.
+
+the original change was already lossless for NixOS users, since the Nixpkgs release notes are appended to the NixOS release notes.
+
+this change moves the pre-existing Nixpkgs notes to the new dedicated page.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393738
+base-commit: d2e19a0277fbed91fac2f5c0539eff5d175fe104

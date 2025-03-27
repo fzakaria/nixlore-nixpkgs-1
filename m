@@ -1,74 +1,72 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] python312Packages.wordninja: init at 2.0.0
-Date: Thu, 27 Mar 2025 01:09:17 +0000
-Message-ID: <393574.patch.bfb42d4341a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python312Packages.text2digits: init at 0.1.0
+Date: Thu, 27 Mar 2025 01:09:18 +0000
+Message-ID: <393574.patch.52ca3255942a@nixpkgs.nixlore.dev>
 In-Reply-To: <393574@nixpkgs.nixlore.dev>
 References: <393574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/bfb42d4341a6e154cd49aac1b59bc6b960243a97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/52ca3255942ae033cf72a073fb3aa0ea8b68b90f
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3e2dace1a02015541349a0ebc33b11c5b5c4b0a)
+(cherry picked from commit 3601d5e8a6356972f53c6f865d2b3bacf7e69c35)
 ---
- .../python-modules/wordninja/default.nix      | 34 +++++++++++++++++++
+ .../python-modules/text2digits/default.nix    | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/wordninja/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/text2digits/default.nix
 
-diff --git a/pkgs/development/python-modules/wordninja/default.nix b/pkgs/development/python-modules/wordninja/default.nix
+diff --git a/pkgs/development/python-modules/text2digits/default.nix b/pkgs/development/python-modules/text2digits/default.nix
 new file mode 100644
-index 000000000000..69617bc2bafc
+index 000000000000..2dd59134a1aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/wordninja/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/text2digits/default.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  setuptools,
-+  setuptools-scm,
-+  wheel,
++  pypaInstallHook,
++  setuptoolsBuildHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wordninja";
-+  version = "2.0.0";
-+  pyproject = true;
++  pname = "text2digits";
++  version = "0.1.0";
++  pyproject = false;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-GhzH7BRq0Z1vcZQe6CrvPTEiFwDw2L+EQTbPjfedKBo=";
++    hash = "sha256-oB2NyNVxediIulid9A4Ccw878t2JKrIsN1OOR5lyi7I=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+    wheel
++  nativeBuildInputs = [
++    pypaInstallHook
++    setuptoolsBuildHook
 +  ];
 +
-+  pythonImportsCheck = [ "wordninja" ];
++  pythonImportsCheck = [ "text2digits" ];
 +
 +  meta = {
-+    description = "Probabilistically split concatenated words using NLP based on English Wikipedia unigram frequencies";
-+    homepage = "https://github.com/keredson/wordninja";
++    description = "Converts text such as 'twenty three' to number/digit '23' in any sentence";
++    homepage = "https://github.com/ShailChoksi/text2digits";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ getchoo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52499d870da3..ba82cf9c6f99 100644
+index ba82cf9c6f99..f2ed654f5f19 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18219,6 +18219,8 @@ self: super: with self; {
+@@ -16894,6 +16894,8 @@ self: super: with self; {
  
-   wordfreq = callPackage ../development/python-modules/wordfreq { };
+   text-unidecode = callPackage ../development/python-modules/text-unidecode { };
  
-+  wordninja = callPackage ../development/python-modules/wordninja { };
++  text2digits = callPackage ../development/python-modules/text2digits { };
 +
-   world-bank-data = callPackage ../development/python-modules/world-bank-data { };
+   textacy = callPackage ../development/python-modules/textacy { };
  
-   worldengine = callPackage ../development/python-modules/worldengine { };
+   textdistance = callPackage ../development/python-modules/textdistance { };

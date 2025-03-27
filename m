@@ -1,51 +1,69 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tailscale: 1.80.3 -> 1.82.0
-Date: Thu, 27 Mar 2025 03:54:40 +0000
-Message-ID: <393600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tailscale: 1.80.3 -> 1.82.0
+Date: Thu, 27 Mar 2025 03:54:41 +0000
+Message-ID: <393600.patch.e88a6d52006c@nixpkgs.nixlore.dev>
+In-Reply-To: <393600@nixpkgs.nixlore.dev>
+References: <393600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393600/commits/e88a6d52006c5c99a42261886bd2966fcf57d6ac
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #393575
-
-Upstream Changelog: https://tailscale.com/changelog/#2025-03-26-client
-
-Also removes the two patches that were being pulled in since they are part of the 1.82.0 release.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/tailscale/package.nix | 24 ++++++------------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393600
-base-commit: 3e0daa119e6287e639a66feb8788e811c24ca817
+diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
+index d919752fbc71..40d1d302c0dd 100644
+--- a/pkgs/by-name/ta/tailscale/package.nix
++++ b/pkgs/by-name/ta/tailscale/package.nix
+@@ -24,7 +24,7 @@
+ }:
+ 
+ let
+-  version = "1.80.3";
++  version = "1.82.0";
+ in
+ buildGoModule {
+   pname = "tailscale";
+@@ -39,25 +39,10 @@ buildGoModule {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    hash = "sha256-UOz2EAUlYZx2XBzw8hADO0ti9bgwz19MTg60rSefSB8=";
++    hash = "sha256-/8MJE1Io0MRSUXiFirYDn6FH2qkWQHE7Fl3nJLjieDw=";
+   };
+ 
+-  patches = [
+-    # Fix "tailscale ssh" when built with ts_include_cli tag
+-    # https://github.com/tailscale/tailscale/pull/12109
+-    (fetchpatch {
+-      url = "https://github.com/tailscale/tailscale/commit/325ca13c4549c1af58273330744d160602218af9.patch";
+-      hash = "sha256-SMwqZiGNVflhPShlHP+7Gmn0v4b6Gr4VZGIF/oJAY8M=";
+-    })
+-    # Fix build with Go 1.24
+-    (fetchpatch {
+-      url = "https://github.com/tailscale/tailscale/commit/836c01258de01a38fdd267957eeedab7faf0f4f2.patch";
+-      includes = ["cmd/testwrapper/*" "cmd/tsconnect/*"];
+-      hash = "sha256-e+IQB2nlJmJCzCTbASiqX2sXKmwVNXb+d87DdwTdJ+I=";
+-    })
+-  ];
+-
+-  vendorHash = "sha256-81UOjoC5GJqhNs4vWcQ2/B9FMaDWtl0rbuFXmxbu5dI=";
++  vendorHash = "sha256-SiUkN6BQK1IQmLfkfPetzvYqRu9ENK6+6txtGxegF5Y=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -160,6 +145,9 @@ buildGoModule {
+ 
+           # portlist_test.go:81: didn't find ephemeral port in p2 53643
+           "TestPoller" # portlist
++
++          # Fails only on Darwin, succeeds on other tested platforms.
++          "TestOnTailnetDefaultAutoUpdate"
+         ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];

@@ -1,12 +1,12 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vpkedit: init at 4.4.2
-Date: Thu, 27 Mar 2025 00:28:09 +0000
-Message-ID: <391455.rc2015170501@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 00:28:20 +0000
+Message-ID: <391455.rc2015170615@nixpkgs.nixlore.dev>
 In-Reply-To: <391455.patch.7a8f7eaaef4b@nixpkgs.nixlore.dev>
 References: <391455@nixpkgs.nixlore.dev> <391455.patch.7a8f7eaaef4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#discussion_r2015170501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#discussion_r2015170615
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/vp/vpkedit/package.nix b/pkgs/by-name/vp/vpkedit/package.nix
 > @@ -0,0 +1,64 @@
 > [...]
+> +      --replace-fail "/opt/vpkedit/vpkedit" "vpkedit"
+> +    mkdir -p $out/share/licenses/vpkedit
+> +    mv $out/LICENSE $out/share/licenses/vpkedit/LICENSE
 > +
-> +  buildInputs = [ dpkg ];
-> +
-> +  dontUnpack = true;
-> +  dontBuild = true;
-> +  dontStrip = true;
-> +
-> +  installPhase = ''
+> +    # Create symlink libxcb-cursor library
+> +    ln -s ${openssl.out}/lib/libcrypto.so.3 $out/libcrypto.so.3
+> +    ln -s ${openssl.out}/lib/libssl.so.3 $out/libssl.so.3
+> +    ln -s ${xcb-util-cursor.out}/lib/libxcb-cursor.so.0 $out/libxcb-cursor.so.0
 
-its good practice to run the {pre,post}Install hooks incase someone modifies the derivation
 ```suggestion
-  installPhase = ''
-    runHook preInstall
+    ln -s ${xcb-util-cursor.out}/lib/libxcb-cursor.so.0 $out/libxcb-cursor.so.0
+    runHook postInstall
 ```

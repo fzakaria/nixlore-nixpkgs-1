@@ -1,18 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] strace: 6.13 -> 6.14, split man output
-Date: Thu, 27 Mar 2025 13:16:17 +0000
-Message-ID: <393694.c2758009654@nixpkgs.nixlore.dev>
-In-Reply-To: <393694@nixpkgs.nixlore.dev>
-References: <393694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPluginsUpdater: fix nvim-tree-sitter update
+Date: Thu, 27 Mar 2025 13:17:25 +0000
+Message-ID: <393721.c2758013073@nixpkgs.nixlore.dev>
+In-Reply-To: <393721@nixpkgs.nixlore.dev>
+References: <393721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393694#issuecomment-2758009654
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393721#issuecomment-2758013073
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we promise that disabling man pages will mean you never
-get them.  Personally wouldn't have backported the output change as
-people can rely on outputs, but doubt that's happening in this case so
-not a big deal and not worth reverting.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393721`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater

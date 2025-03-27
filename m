@@ -1,29 +1,19 @@
 From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grub2_pvgrub_image, grub: Refactor, add PVH support
-Date: Thu, 27 Mar 2025 07:43:52 +0000
-Message-ID: <374753.rc2015850447@nixpkgs.nixlore.dev>
-In-Reply-To: <374753.rc2014774480@nixpkgs.nixlore.dev>
-References: <374753@nixpkgs.nixlore.dev> <374753.rc2014774480@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 09:04:39 +0000
+Message-ID: <374753.c2757256718@nixpkgs.nixlore.dev>
+In-Reply-To: <374753@nixpkgs.nixlore.dev>
+References: <374753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753#discussion_r2015850447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753#issuecomment-2757256718
 X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3550,6 +3550,16 @@ with pkgs;
-> [...]
-> +    xenPvhSupport = true;
-> +  };
-> +
-> +  grub2_pvgrub_image = callPackage ../by-name/gr/grub2_xen_images/package.nix {
-> +    grubPlatform = "xen";
-> +  };
-> +
-> +  grub2_pvhgrub_image = callPackage ../by-name/gr/grub2_xen_images/package.nix {};
+And then a final nitpicky point I want to get rid of: The entire thing has nothing to do with EFI, but the attrset `efiSystemsBuild` is there and was moved from the original `grub2_pvgrub_image`.
 
-done.
+I did a brief archaeology, it looks like [it's there when being created](https://github.com/NixOS/nixpkgs/commit/55208cc2e18bf40a76e6c9ae7c16108d80fed666), and maybe was derived from the main package of GRUB [for reuse purposes](https://github.com/NixOS/nixpkgs/blob/d02d88f8de5b882ccdde0465d8fa2db3aa1169f7/pkgs/tools/misc/grub/default.nix#L158-L159).
 
-Despite similarities, I ended up not liking the large pile of `lib.optionalString` stacked together, so I made them 2 separate strings.🫠
+Changed to avoid further confusion.

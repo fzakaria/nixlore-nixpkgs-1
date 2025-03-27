@@ -1,62 +1,223 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pwncat-cs
-Date: Thu, 27 Mar 2025 16:46:03 +0000
-Message-ID: <393774@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pwncat-cs
+Date: Thu, 27 Mar 2025 16:49:33 +0000
+Message-ID: <393774.c2758741274@nixpkgs.nixlore.dev>
+In-Reply-To: <393774@nixpkgs.nixlore.dev>
+References: <393774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393774#issuecomment-2758741274
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+Here is a rough start:
 
-`pwncat-cs` is a fancy reverse and bind shell handler. It's a fork of the original `pwncat` which has been kept up to date.
+> `pwncat`
 
-Missing dependencies are:
-- `zeo`
-- `zodburi`
-- `paramiko-ng`
-- `zodb3`
+```nix
+{
+  lib,
+  python3Packages,
+  fetchFromGitHub,
+}:
 
-### Upstream homepage
+python3Packages.buildPythonApplication rec {
+  pname = "pwncat-cs";
+  version = "0.5.4";
+  pyproject = true;
 
-https://github.com/calebstewart/pwncat
+  src = fetchFromGitHub {
+    owner = "calebstewart";
+    repo = "pwncat";
+    tag = "v${version}";
+    hash = "sha256-tKtij53ezkycDjrQLw8tCsAS4pUOS2jeC4gvGJJ6yuY=";
+  };
 
-### Source URL
+  build-system = with python3Packages; [
+    poetry-core
+  ];
 
-https://github.com/calebstewart/pwncat
+  dependencies = with python3Packages; [
+    jinja2
+    pynacl
+    zodb3
+    netifaces
+    paramiko-ng
+    prompt-toolkit
+    pycryptodome
+    python-rapidjson
+    requests
+    rich
+    zodburi
+  ];
 
-### License
+  pythonRelaxDeps = [
+    "packaging"
+    "rich"
+  ];
 
-MIT
+  # Tests requires to start containers
+  doCheck = false;
 
-### Platforms
+  meta = {
+    description = "Fancy reverse and bind shell handler";
+    license = lib.licenses.mit;
+  };
+}
+```
 
-aarch64-linux, x86_64-linux
+> `zeo`
+```cs
+{
+  lib,
+  buildPythonPackage,
+  fetchFromGitHub,
+  pytestCheckHook,
+  setuptools,
+  zodb,
+  transaction,
+  persistent,
+  zc-lockfile,
+  zconfig,
+  zdaemon,
+  zope-interface,
+  zope-testing
+}:
 
-### Additional context
+buildPythonPackage rec {
+  pname = "zeo";
+  version = "6.0.0";
+  pyproject = true;
 
-_No response_
+  src = fetchFromGitHub {
+    owner = "zopefoundation";
+    repo = "ZEO";
+    tag = version;
+    hash = "sha256-wFfIMUzWTSVKsVyJQkckrJ+r/9uLteuCB1B4cQP9Sb8=";
+  };
 
-### I assert that this issue is relevant for Nixpkgs
+  build-system = [ setuptools ];
 
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+  dependencies = [
+    zodb
+    transaction
+    persistent
+    zc-lockfile
+    zconfig
+    zdaemon
+    zope-interface
+  ];
 
-### For this package's maintainers:
+  nativeCheckInputs = [
+    pytestCheckHook
+    zope-testing
+  ];
 
+  meta = {
+    description = "ZODB Client-Server framework ";
+    homepage = "https://github.com/zopefoundation/ZEO";
+    license = lib.licenses.zpl21;
+  };
+}
+```
 
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+> `zodburi`
 
----
+> [!NOTE]
+> license to investigate
 
-Add a :+1: [reaction] to [issues you find important].
+```nix
+{
+  lib,
+  buildPythonPackage,
+  fetchFromGitHub,
+  pytestCheckHook,
+  setuptools,
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+  zodb,
+  zconfig,
+  zeo,
+}:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/393774
+buildPythonPackage rec {
+  pname = "zodburi";
+  version = "3.0.0";
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "Pylons";
+    repo = "zodburi";
+    tag = version;
+    hash = "sha256-1NX41nkyz8dpV14uD5+6aOMq/tFsf+DVzHfKKcEzoY0=";
+  };
+
+  build-system = [ setuptools ];
+
+  dependencies = [
+    zodb
+    zconfig
+    zeo
+  ];
+
+  nativeCheckInputs = [ pytestCheckHook ];
+
+  meta = {
+    description = "Construct ZODB storage instances from URIs";
+    homepage = "https://docs.pylonsproject.org/projects/zodburi/en/latest/";
+    downloadPage = "https://github.com/Pylons/zodburi";
+  };
+}
+```
+
+> `paramiko-ng`
+```nix
+{
+  lib,
+  bcrypt,
+  buildPythonPackage,
+  cryptography,
+  fetchFromGitHub,
+  gssapi,
+  invoke,
+  pyasn1,
+  pynacl,
+  pytestCheckHook,
+  setuptools,
+}:
+
+buildPythonPackage rec {
+  pname = "paramiko-ng";
+  version = "2.9.0";
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "ploxiln";
+    repo = "paramiko-ng";
+    tag = version;
+    hash = "sha256-WYq2MGoXNxbiSgQkOtyAUlkrPxad6AiG6zC1i58wJ94=";
+  };
+
+  build-system = [ setuptools ];
+
+  dependencies = [
+    bcrypt
+    cryptography
+    pynacl
+    pyasn1
+    gssapi
+    invoke
+  ];
+
+  nativeCheckInputs = [ pytestCheckHook ];
+
+  pythonImportsCheck = [ "paramiko" ];
+
+  meta = {
+    homepage = "https://github.com/ploxiln/paramiko-ng";
+    description = "Python SSHv2 protocol library (paramiko fork)";
+    license = lib.licenses.lgpl21Plus;
+  };
+}
+```

@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python313Packages.reflex: 0.7.4a0 -> 0.7.5
-Date: Thu, 27 Mar 2025 17:48:06 +0000
-Message-ID: <392890.rc2017296246@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 17:49:06 +0000
+Message-ID: <392890.rc2017298523@nixpkgs.nixlore.dev>
 In-Reply-To: <392890.patch.df481d6d9499@nixpkgs.nixlore.dev>
 References: <392890@nixpkgs.nixlore.dev> <392890.patch.df481d6d9499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392890#discussion_r2017296246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392890#discussion_r2017298523
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
 > @@ -0,0 +1,85 @@
 > [...]
-> +  pname = "granian";
-> +  version = "2.2.0";
-> +  pyproject = true;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "emmett-framework";
-> +    repo = "granian";
-> +    rev = "v${version}";
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-asyncio
+> +    websockets
+> +    httpx
+> +    sniffio
+> +  ];
 
 ```suggestion
-    tag = "v${version}";
+    versionCheckHook
+  ];
+  versionCheckProgramArg = "--version";
 ```
+Can you try this please?

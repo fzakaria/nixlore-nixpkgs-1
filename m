@@ -1,49 +1,61 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro: fix default meta and passthru
-Date: Thu, 27 Mar 2025 22:09:08 +0000
-Message-ID: <393840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro: fix default meta and passthru
+Date: Thu, 27 Mar 2025 22:09:09 +0000
+Message-ID: <393840.patch.4c9ea5f89fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <393840@nixpkgs.nixlore.dev>
+References: <393840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393840/commits/4c9ea5f89fb712b76eb3fc14169eabab3aa3c8da
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They're being overwritten by whatever was called in mkLibretroCore instead of merging the result.
-
-Should fix `meta.maintainers`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+They're being overwritten by whatever was called in mkLibretroCore
+instead of merging the result.
 ---
+ .../emulators/libretro/mkLibretroCore.nix     | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393840
-base-commit: e34feb47b7bc6c107000b261cf0c164ba3e8e95e
+diff --git a/pkgs/applications/emulators/libretro/mkLibretroCore.nix b/pkgs/applications/emulators/libretro/mkLibretroCore.nix
+index da4d73bb121e..35ad4776ef89 100644
+--- a/pkgs/applications/emulators/libretro/mkLibretroCore.nix
++++ b/pkgs/applications/emulators/libretro/mkLibretroCore.nix
+@@ -33,11 +33,13 @@ let
+     "zlib"
+ 
+     "core"
+-    "makefile"
+     "extraBuildInputs"
+     "extraNativeBuildInputs"
+     "libretroCore"
++    "makefile"
+     "normalizeCore"
++    "passthru"
++    "meta"
+   ];
+ in
+ stdenv.mkDerivation (
+@@ -88,15 +90,12 @@ stdenv.mkDerivation (
+       updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+     } // (args.passthru or { });
+ 
+-    meta =
+-      with lib;
+-      {
+-        inherit mainProgram;
+-        inherit (retroarch-bare.meta) platforms;
+-        homepage = "https://www.libretro.com/";
+-        maintainers = with maintainers; teams.libretro.members;
+-      }
+-      // (args.meta or { });
++    meta = {
++      inherit mainProgram;
++      inherit (retroarch-bare.meta) platforms;
++      homepage = "https://www.libretro.com/";
++      maintainers = with lib.maintainers; [ ] ++ lib.teams.libretro.members;
++    } // (args.meta or { });
+   }
+   // extraArgs
+ )

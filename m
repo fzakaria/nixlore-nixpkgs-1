@@ -1,35 +1,66 @@
 From: "Tygo van den Hurk" <91738110+Tygo-van-den-Hurk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add Tygo-van-den-Hurk
-Date: Thu, 27 Mar 2025 13:33:11 +0000
-Message-ID: <393730.patch.e4052af2f035@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ergogen: init at 4.1.0
+Date: Thu, 27 Mar 2025 13:33:12 +0000
+Message-ID: <393730.patch.f782e1b6a0eb@nixpkgs.nixlore.dev>
 In-Reply-To: <393730@nixpkgs.nixlore.dev>
 References: <393730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393730/commits/e4052af2f035b6856a5b545901788b9d576076fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393730/commits/f782e1b6a0ebf864e35733a32eebe9aa3f3884da
 X-GitHub-Login: Tygo-van-den-Hurk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+added the nodePackages entry.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e03316f08360..f61e20142562 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24669,6 +24669,12 @@
-     github = "TyberiusPrime";
-     githubId = 1257580;
-   };
-+  Tygo-van-den-Hurk = {
-+    name = "Tygo van den Hurk";
-+    github = "Tygo-van-den-Hurk";
-+    githubId = 91738110;
-+    keys = [ { fingerprint = "1AAE 628A 2D49 0597 17AE  A7F8 7CA2 CBB2 7505 8A44"; } ];
+ergogen: init at 4.1.0
+---
+ pkgs/by-name/er/ergogen/package.nix | 38 +++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/er/ergogen/package.nix
+
+diff --git a/pkgs/by-name/er/ergogen/package.nix b/pkgs/by-name/er/ergogen/package.nix
+new file mode 100644
+index 000000000000..aa1477b2e02b
+--- /dev/null
++++ b/pkgs/by-name/er/ergogen/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "ergogen";
++  version = "4.1.0";
++
++  forceGitDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "ergogen";
++    repo = "ergogen";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Y4Ri5nLxbQ78LvyGARPxsvoZ9gSMxY14QuxZJg6Cu3Y=";
 +  };
-   tylerjl = {
-     email = "tyler+nixpkgs@langlois.to";
-     github = "tylerjl";
++
++  npmDepsHash = "sha256-BQbf/2lWLYnrSjwWjDo6QceFyR+J/vhDcVgCaytGfl0=";
++  makeCacheWritable = true;
++  dontNpmBuild = true;
++  npmPackFlags = [ "--ignore-scripts" ];
++  NODE_OPTIONS = "--openssl-legacy-provider";
++  doInstallCheck = true;
++  nativeInstallCheck = [ versionCheckHook ];
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Ergonomic keyboard layout generator.";
++    homepage = "https://ergogen.xyz";
++    mainProgram = "ergogen";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ Tygo-van-den-Hurk ];
++  };
++})

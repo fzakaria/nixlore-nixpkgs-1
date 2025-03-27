@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flaci: init at 0-unstable-2024-12-10
-Date: Wed, 26 Feb 2025 15:53:56 +0000
-Message-ID: <276142.merged.1740585236@nixpkgs.nixlore.dev>
-In-Reply-To: <276142@nixpkgs.nixlore.dev>
-References: <276142@nixpkgs.nixlore.dev>
+Subject: Re: loupe: not reproducible
+Date: Thu, 27 Mar 2025 14:26:32 +0000
+Message-ID: <276442.c2758257665@nixpkgs.nixlore.dev>
+In-Reply-To: <276442@nixpkgs.nixlore.dev>
+References: <276442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276142
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276442#issuecomment-2758257665
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81b2e80142398dee65a456501af2d6153bf4a1f1.
+haven't seen this for a while, perhaps it's been fixed upstream - let's close for now and re-open when we see it again.

@@ -1,47 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPluginsUpdater: fix nvim-tree-sitter update
-Date: Thu, 27 Mar 2025 13:17:25 +0000
-Message-ID: <393721.c2758013073@nixpkgs.nixlore.dev>
-In-Reply-To: <393721@nixpkgs.nixlore.dev>
-References: <393721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapscii: mark as broken
+Date: Thu, 27 Mar 2025 13:18:52 +0000
+Message-ID: <393712.c2758017146@nixpkgs.nixlore.dev>
+In-Reply-To: <393712@nixpkgs.nixlore.dev>
+References: <393712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393721#issuecomment-2758013073
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393712#issuecomment-2758017146
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Could also add this instead
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393721`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
+```nix
+  # remove broken links to build tools
+  postInstall = ''
+    rm -r $out/lib/node_modules/mapscii/node_modules/.bin
+  '';
+```

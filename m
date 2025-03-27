@@ -1,61 +1,15 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] cargo-tauri: 2.3.1 -> 2.4.0
-Date: Thu, 27 Mar 2025 13:29:08 +0000
-Message-ID: <393727.patch.583bcb9af2ed@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_053/100]_[Backport_24.11]_jetbrains:_2024.3.4_->_2024.3.?= =?utf-8?q?6;_jetbrains:_2024.3_-=E2=80=A6?=
+Date: Thu, 27 Mar 2025 13:29:09 +0000
+Message-ID: <393727.patch.9876430775d5@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/583bcb9af2ed4adff2a041510d9c9f00d304014f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/9876430775d5dd2bfb27cf1925b642d8e0abe1ab
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tauri-apps/tauri/compare/tauri-cli-v2.3.1...tauri-cli-v2.4.0
-
-Changelog: https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.4.0
-(cherry picked from commit 5751af5d1dc8e9e99043b153b7c6991df30b40c2)
----
- pkgs/by-name/ca/cargo-tauri/package.nix  | 6 +++---
- pkgs/by-name/ca/cargo-tauri/test-app.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
-index f6ba6386956c..3c5027f8cf4c 100644
---- a/pkgs/by-name/ca/cargo-tauri/package.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tauri";
--  version = "2.3.1";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "tauri-apps";
-     repo = "tauri";
-     tag = "tauri-cli-v${version}";
--    hash = "sha256-EQ/df2fPhB4j6HcBjnwwSES8l65QU0VUjkMJfDBh5MA=";
-+    hash = "sha256-koNbtmNC/F5t10z/joP/+J0VAlu336E6t4N7tfnu8+8=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-d+d2QFZfGZ9n3wefxWaQC3ePmokAV5J5743jLYjfI2s=";
-+  cargoHash = "sha256-Os/9VArYsPGAkjqsCjpR0+m9wds4l/HTFKdacacLU1I=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-index 38f1725a5c6e..4d43087d2c4e 100644
---- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       ;
- 
--    hash = "sha256-qomBrnpJeFuDr3Vz173uYrMxTvVgu/qJvMAOYII4smI=";
-+    hash = "sha256-U/wYt+cEDGqEIg/Q9nC0Xo4wyW0ljfd77929+b8iSnE=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 9876430775d5dd2bfb27cf1925b642d8e0abe1ab is a merge and has no patch of its own.]

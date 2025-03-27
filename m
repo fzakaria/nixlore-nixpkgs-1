@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Thu, 27 Mar 2025 17:54:01 +0000
-Message-ID: <393448.c2758962855@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 17:54:15 +0000
+Message-ID: <393448.c2758963513@nixpkgs.nixlore.dev>
 In-Reply-To: <393448@nixpkgs.nixlore.dev>
 References: <393448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#issuecomment-2758962855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#issuecomment-2758963513
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 393448`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 

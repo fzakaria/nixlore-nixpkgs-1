@@ -1,44 +1,40 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] sdl3: 3.2.6 -> 3.2.8
-Date: Thu, 27 Mar 2025 13:28:58 +0000
-Message-ID: <393727.patch.1ca55ea2eea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] vencord: 1.11.6 -> 1.11.7
+Date: Thu, 27 Mar 2025 13:28:59 +0000
+Message-ID: <393727.patch.6d41f30cd468@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/1ca55ea2eea4c47f9617be8acffc50e98eed445a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/6d41f30cd4688cd40df8f5c6e6fafe588a3d9a07
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libsdl-org/SDL/compare/release-3.2.6...release-3.2.8
-
-Changelog: https://github.com/libsdl-org/SDL/releases/tag/release-3.2.8
-(cherry picked from commit 3630050b75e4fb20973b8d3fce67a5d5755ce77d)
+Diff: https://github.com/Vendicated/Vencord/compare/v1.11.6...v1.11.7
+(cherry picked from commit 239e1d3f88d7492f4d087070c9e1f35450bddc95)
 ---
- pkgs/by-name/sd/sdl3/package.nix | 4 ++--
+ pkgs/by-name/ve/vencord/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index b0d4e3c07a42..c613493587ee 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -57,7 +57,7 @@ assert lib.assertMsg (
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 6c1dc3119ee9..48c98890d081 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl3";
--  version = "3.2.6";
-+  version = "3.2.8";
+   pname = "vencord";
+-  version = "1.11.6";
++  version = "1.11.7";
  
-   outputs = [
-     "lib"
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libsdl-org";
-     repo = "SDL";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-SEL/JIenmueYayxZlWlMO3lTUOcqiaZZC6RJbbH4DmE=";
-+    hash = "sha256-BpNo8t0st8v2cTV2iSrjvjCPiDa26NwkWXgMGKFkeAQ=";
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-8KAt7yFGT/DBlg2VJ7ejsOJ67Sp5cuuaKEWK3+VpL4E=";
++    hash = "sha256-WzmRz0wf/Ss90FmXXp6gaylC0k/k/QkFaFddlnLo+Xk=";
    };
  
-   postPatch =
+   pnpmDeps = pnpm_10.fetchDeps {

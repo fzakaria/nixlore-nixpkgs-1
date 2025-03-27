@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] terraform-providers.proxmox: 2.9.14 -> 3.0.1-rc6
-Date: Wed, 26 Mar 2025 18:10:45 +0000
-Message-ID: <383041.merged.1743012645@nixpkgs.nixlore.dev>
-In-Reply-To: <383041@nixpkgs.nixlore.dev>
-References: <383041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.whisper: cleanup
+Date: Thu, 27 Mar 2025 01:05:42 +0000
+Message-ID: <382964.c2756146123@nixpkgs.nixlore.dev>
+In-Reply-To: <382964@nixpkgs.nixlore.dev>
+References: <382964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383041
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382964#issuecomment-2756146123
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 92434601082767fa6bf4e398a509d0e58d930f82.
+`nixosTests.graphite` is failing, `twistd[876]: builtins.ModuleNotFoundError: No module named 'imp'`

@@ -1,15 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bear: 3.1.5 -> 3.1.6
-Date: Thu, 27 Mar 2025 17:46:28 +0000
-Message-ID: <392770.merged.1743097588@nixpkgs.nixlore.dev>
-In-Reply-To: <392770@nixpkgs.nixlore.dev>
-References: <392770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python313Packages.reflex: 0.7.4a0 -> 0.7.5
+Date: Thu, 27 Mar 2025 17:48:06 +0000
+Message-ID: <392890.rc2017296246@nixpkgs.nixlore.dev>
+In-Reply-To: <392890.patch.df481d6d9499@nixpkgs.nixlore.dev>
+References: <392890@nixpkgs.nixlore.dev> <392890.patch.df481d6d9499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392770
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392890#discussion_r2017296246
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3239c06288b22609110f6eb4f7c896a00ce5314.
+> diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  pname = "granian";
+> +  version = "2.2.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "emmett-framework";
+> +    repo = "granian";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```

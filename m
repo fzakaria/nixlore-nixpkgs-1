@@ -1,15 +1,15 @@
-From: "arc-d3v" <arc-d3v@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad: 2025.3 -> 2025.5
-Date: Wed, 26 Mar 2025 22:58:19 +0000
-Message-ID: <387819.c2755922748@nixpkgs.nixlore.dev>
-In-Reply-To: <387819@nixpkgs.nixlore.dev>
-References: <387819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: make executable runnable
+Date: Thu, 27 Mar 2025 16:42:10 +0000
+Message-ID: <388010.merged.1743093730@nixpkgs.nixlore.dev>
+In-Reply-To: <388010@nixpkgs.nixlore.dev>
+References: <388010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387819#issuecomment-2755922748
-X-GitHub-Login: arc-d3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388010
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2025.5 is here now.
+Merged into staging as 1da8df70f6058e34e92129e5b9fbc430d2ef29c0.

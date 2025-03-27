@@ -1,17 +1,31 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "arcuru" <arcuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 1.5.1 -> 1.5.2
-Date: Thu, 27 Mar 2025 18:06:58 +0000
-Message-ID: <393786.r2722971282@nixpkgs.nixlore.dev>
-In-Reply-To: <393786@nixpkgs.nixlore.dev>
-References: <393786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 7.26.0 -> 8.1.1
+Date: Thu, 27 Mar 2025 18:15:19 +0000
+Message-ID: <393676.c2759017866@nixpkgs.nixlore.dev>
+In-Reply-To: <393676@nixpkgs.nixlore.dev>
+References: <393676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393786#pullrequestreview-2722971282
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393676#issuecomment-2759017866
+X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+LGTM. Release Notes for this Calibre release are here: https://calibre-ebook.com/new-in/seventeen
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+I manually tested the resulting binaries against my existing Calibre library for a few minutes and didn't see any issues.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393676`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook

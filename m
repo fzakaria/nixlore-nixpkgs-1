@@ -1,17 +1,29 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/systems: use Darwin architecture names for `config` and `uname`
-Date: Thu, 27 Mar 2025 14:02:41 +0000
-Message-ID: <393213.c2758172457@nixpkgs.nixlore.dev>
-In-Reply-To: <393213@nixpkgs.nixlore.dev>
-References: <393213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 27 Mar 2025 14:05:17 +0000
+Message-ID: <393359.c2758180192@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393213#issuecomment-2758172457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2758180192
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should probably have `gnu.target`, `llvm.target`, and so on, but that’s pretty out of scope.
+## Stdenv
 
-This is something I heavily agree upon that zig could also benefit from.
+We have no blockers.
+
+## LLVM
+
+None at this time, things are on track with LLVM 20.
+
+## Zig
+
+None here.
+
+## Flutter
+
+We have #384617 but that should be landing soon.

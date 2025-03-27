@@ -1,47 +1,296 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPluginsUpdater: fix nvim-tree-sitter update
-Date: Thu, 27 Mar 2025 13:08:03 +0000
-Message-ID: <393721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPluginsUpdater: fix nvim-tree-sitter update
+Date: Thu, 27 Mar 2025 13:08:04 +0000
+Message-ID: <393721.patch.0195aa79db84@nixpkgs.nixlore.dev>
+In-Reply-To: <393721@nixpkgs.nixlore.dev>
+References: <393721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393721/commits/0195aa79db845f22b5f98b27d3d30fdf57b6cecb
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving the update scripts to the utils directory and pointing back at the generated location
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Moving the update scripts to the utils directory and pointing back at
+the generated location
 ---
+ .../plugins/nvim-treesitter/update-shell.nix  |  23 ----
+ .../vim/plugins/nvim-treesitter/update.py     |  98 -----------------
+ .../utils/nvim-treesitter/update-shell.nix    |  23 ++++
+ .../plugins/utils/nvim-treesitter/update.py   | 101 ++++++++++++++++++
+ 4 files changed, 124 insertions(+), 121 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vim/plugins/nvim-treesitter/update-shell.nix
+ delete mode 100755 pkgs/applications/editors/vim/plugins/nvim-treesitter/update.py
+ create mode 100644 pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix
+ create mode 100755 pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393721
-base-commit: dfc26bfb08786fcf6c43837296a8e0b52d284841
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/update-shell.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/update-shell.nix
+deleted file mode 100644
+index a81c4daa32f8..000000000000
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/update-shell.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  pkgs ? import ../../../../../.. { },
+-}:
+-
+-with pkgs;
+-
+-let
+-  inherit (vimPlugins) nvim-treesitter;
+-
+-  neovim = pkgs.neovim.override {
+-    configure.packages.all.start = [ nvim-treesitter ];
+-  };
+-in
+-
+-mkShell {
+-  packages = [
+-    neovim
+-    nurl
+-    python3
+-  ];
+-
+-  NVIM_TREESITTER = nvim-treesitter;
+-}
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/nvim-treesitter/update.py
+deleted file mode 100755
+index 8ed3cbffa1d3..000000000000
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/update.py
++++ /dev/null
+@@ -1,98 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell update-shell.nix -i python
+-
+-import json
+-import logging
+-import subprocess
+-from concurrent.futures import ThreadPoolExecutor
+-import os
+-import sys
+-from os.path import join
+-
+-log = logging.getLogger("vim-updater")
+-
+-
+-def generate_grammar(lang, rev, cfg):
+-    """Generate grammar for a language"""
+-    info = cfg["install_info"]
+-    url = info["url"]
+-
+-    generated = f"""  {lang} = buildGrammar {{
+-    language = "{lang}";
+-    version = "0.0.0+rev={rev[:7]}";
+-    src = """
+-
+-    generated += subprocess.check_output(["nurl", url, rev, "--indent=4"], text=True)
+-    generated += ";"
+-
+-    location = info.get("location")
+-    if location:
+-        generated += f"""
+-    location = "{location}";"""
+-
+-    if info.get("requires_generate_from_grammar"):
+-        generated += """
+-    generate = true;"""
+-
+-    generated += f"""
+-    meta.homepage = "{url}";
+-  }};
+-"""
+-
+-    return generated
+-
+-
+-def update_grammars(nvim_treesitter_dir: str):
+-    """
+-    The lockfile contains just revisions so we start neovim to dump the
+-    grammar information in a better format
+-    """
+-    # the lockfile
+-    cmd = [
+-        "nvim",
+-        "--headless",
+-        "-u",
+-        "NONE",
+-        "--cmd",
+-        f"set rtp^={nvim_treesitter_dir}",
+-        "+lua io.write(vim.json.encode(require('nvim-treesitter.parsers').get_parser_configs()))",
+-        "+quit!",
+-    ]
+-    log.debug("Running command: %s", ' '.join(cmd))
+-    configs = json.loads(subprocess.check_output(cmd))
+-
+-    generated_file = """# generated by pkgs/applications/editors/vim/plugins/nvim-treesitter/update.py
+-
+-{ buildGrammar, """
+-
+-    generated_file += subprocess.check_output(["nurl", "-Ls", ", "], text=True)
+-
+-    generated_file += """ }:
+-
+-{
+-"""
+-
+-    lockfile_path = os.path.join(nvim_treesitter_dir, "lockfile.json")
+-    log.debug("Opening %s", lockfile_path)
+-    with open(lockfile_path) as lockfile_fd:
+-        lockfile = json.load(lockfile_fd)
+-
+-        def _generate_grammar(item):
+-            lang, lock = item
+-            cfg = configs.get(lang)
+-            if not cfg:
+-                return ""
+-            return generate_grammar(lang, lock["revision"], cfg)
+-
+-        for generated in ThreadPoolExecutor(max_workers=5).map(
+-            _generate_grammar, lockfile.items()
+-        ):
+-            generated_file += generated
+-
+-        generated_file += "}\n"
+-    return generated_file
+-
+-
+-if __name__ == "__main__":
+-    generated = update_grammars(sys.argv[1])
+-    open(join(os.path.dirname(__file__), "generated.nix"), "w").write(generated)
+diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix
+new file mode 100644
+index 000000000000..573c98993f3a
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix
+@@ -0,0 +1,23 @@
++{
++  pkgs ? import ../../../../../../.. { },
++}:
++
++with pkgs;
++
++let
++  inherit (vimPlugins) nvim-treesitter;
++
++  neovim = pkgs.neovim.override {
++    configure.packages.all.start = [ nvim-treesitter ];
++  };
++in
++
++mkShell {
++  packages = [
++    neovim
++    nurl
++    python3
++  ];
++
++  NVIM_TREESITTER = nvim-treesitter;
++}
+diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
+new file mode 100755
+index 000000000000..7e6650ace1d2
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
+@@ -0,0 +1,101 @@
++#!/usr/bin/env nix-shell
++#!nix-shell update-shell.nix -i python
++
++import json
++import logging
++import os
++import subprocess
++import sys
++from concurrent.futures import ThreadPoolExecutor
++
++log = logging.getLogger("vim-updater")
++
++
++def generate_grammar(lang, rev, cfg):
++    """Generate grammar for a language"""
++    info = cfg["install_info"]
++    url = info["url"]
++
++    generated = f"""  {lang} = buildGrammar {{
++    language = "{lang}";
++    version = "0.0.0+rev={rev[:7]}";
++    src = """
++
++    generated += subprocess.check_output(["nurl", url, rev, "--indent=4"], text=True)
++    generated += ";"
++
++    location = info.get("location")
++    if location:
++        generated += f"""
++    location = "{location}";"""
++
++    if info.get("requires_generate_from_grammar"):
++        generated += """
++    generate = true;"""
++
++    generated += f"""
++    meta.homepage = "{url}";
++  }};
++"""
++
++    return generated
++
++
++def update_grammars(nvim_treesitter_dir: str):
++    """
++    The lockfile contains just revisions so we start neovim to dump the
++    grammar information in a better format
++    """
++    # the lockfile
++    cmd = [
++        "nvim",
++        "--headless",
++        "-u",
++        "NONE",
++        "--cmd",
++        f"set rtp^={nvim_treesitter_dir}",
++        "+lua io.write(vim.json.encode(require('nvim-treesitter.parsers').get_parser_configs()))",
++        "+quit!",
++    ]
++    log.debug("Running command: %s", ' '.join(cmd))
++    configs = json.loads(subprocess.check_output(cmd))
++
++    generated_file = """# generated by pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
++
++{ buildGrammar, """
++
++    generated_file += subprocess.check_output(["nurl", "-Ls", ", "], text=True)
++
++    generated_file += """ }:
++
++{
++"""
++
++    lockfile_path = os.path.join(nvim_treesitter_dir, "lockfile.json")
++    log.debug("Opening %s", lockfile_path)
++    with open(lockfile_path) as lockfile_fd:
++        lockfile = json.load(lockfile_fd)
++
++        def _generate_grammar(item):
++            lang, lock = item
++            cfg = configs.get(lang)
++            if not cfg:
++                return ""
++            return generate_grammar(lang, lock["revision"], cfg)
++
++        for generated in ThreadPoolExecutor(max_workers=5).map(
++            _generate_grammar, lockfile.items()
++        ):
++            generated_file += generated
++
++        generated_file += "}\n"
++    return generated_file
++
++
++if __name__ == "__main__":
++    generated = update_grammars(sys.argv[1])
++    output_path = os.path.join(
++        os.path.dirname(__file__),
++        "../../nvim-treesitter/generated.nix"
++    )
++    open(output_path, "w").write(generated)

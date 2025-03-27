@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.11.1_=E2=86=92_5.12.0?=
-Date: Thu, 27 Mar 2025 04:01:50 +0000
-Message-ID: <390714.c2756566107@nixpkgs.nixlore.dev>
-In-Reply-To: <390714@nixpkgs.nixlore.dev>
-References: <390714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.flask-limiter: 3.10.1 -> 3.12
+Date: Thu, 27 Mar 2025 10:52:53 +0000
+Message-ID: <391053.rc2016232145@nixpkgs.nixlore.dev>
+In-Reply-To: <391053.patch.b2d3cfadbeb8@nixpkgs.nixlore.dev>
+References: <391053@nixpkgs.nixlore.dev> <391053.patch.b2d3cfadbeb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390714#issuecomment-2756566107
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391053#discussion_r2016232145
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #393601
+> diff --git a/pkgs/development/python-modules/flask-limiter/default.nix b/pkgs/development/python-modules/flask-limiter/default.nix
+> @@ -21,7 +21,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "flask-limiter";
+> -  version = "3.10.1";
+> +  version = "3.12";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.9";
+
+```suggestion
+  disabled = pythonOlder "3.10";
+```

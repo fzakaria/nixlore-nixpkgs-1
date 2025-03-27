@@ -1,17 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers: jacekpoz -> poz, detail updates
-Date: Thu, 27 Mar 2025 17:23:48 +0000
-Message-ID: <388580.r2722792359@nixpkgs.nixlore.dev>
-In-Reply-To: <388580@nixpkgs.nixlore.dev>
-References: <388580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ed-odyssey-materials-helper: init at 2.156
+Date: Thu, 27 Mar 2025 17:44:06 +0000
+Message-ID: <389035.c2758936902@nixpkgs.nixlore.dev>
+In-Reply-To: <389035@nixpkgs.nixlore.dev>
+References: <389035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388580#pullrequestreview-2722792359
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389035#issuecomment-2758936902
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+I will test it as well like that, i used nixpkgs-review before and started firefox from within the shell it makes.

@@ -1,47 +1,32 @@
-From: "emneo-dev" <emneo-dev@users.noreply.github.com>
+From: "Emily Flion" <emneo@kreog.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] various: remove emneo as package maintainer
-Date: Thu, 27 Mar 2025 13:46:44 +0000
-Message-ID: <393739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] concord: change maintainer to sigmanificient
+Date: Thu, 27 Mar 2025 13:46:45 +0000
+Message-ID: <393739.patch.977e51bf9067@nixpkgs.nixlore.dev>
+In-Reply-To: <393739@nixpkgs.nixlore.dev>
+References: <393739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393739/commits/977e51bf906731b49ccba5a0da385a17bba705f8
 X-GitHub-Login: emneo-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use nix anymore, so the unique package I maintained can now be maintained by @Sigmanificient
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Emily Flion <emneo@kreog.com>
 ---
+ pkgs/by-name/co/concord/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393739
-base-commit: ef65b42f08469c7f9fdab66b78ea5cd32ff0287c
+diff --git a/pkgs/by-name/co/concord/package.nix b/pkgs/by-name/co/concord/package.nix
+index 5f65b6a0258b..b2e1659f5c9b 100644
+--- a/pkgs/by-name/co/concord/package.nix
++++ b/pkgs/by-name/co/concord/package.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://cogmasters.github.io/concord/";
+     changelog = "https://github.com/Cogmasters/concord/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ emneo ];
++    maintainers = with lib.maintainers; [ sigmanificient ];
+     platforms = lib.platforms.unix;
+   };
+ })

@@ -1,15 +1,19 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "MichaelMcDonnell" <MichaelMcDonnell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] artisan: init at 3.1.0
-Date: Thu, 27 Mar 2025 21:34:31 +0000
-Message-ID: <393753.c2759525016@nixpkgs.nixlore.dev>
-In-Reply-To: <393753@nixpkgs.nixlore.dev>
-References: <393753@nixpkgs.nixlore.dev>
+Subject: Re: nixos/installer/cd-dvd: UEFI boot doesn't work
+Date: Thu, 27 Mar 2025 21:36:24 +0000
+Message-ID: <393759.c2759528218@nixpkgs.nixlore.dev>
+In-Reply-To: <393759@nixpkgs.nixlore.dev>
+References: <393759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393753#issuecomment-2759525016
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393759#issuecomment-2759528218
+X-GitHub-Login: MichaelMcDonnell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's `gpl3Only` not `agpl3Only`. Unless i missed something. PS: remove checkmark in module section
+I switched from the RPM version of GNOME Boxes to the Flatpak and now it works! It looks like [the UEFI support in GNOME Boxes is broken unless you use Flatpak](https://discourse.gnome.org/t/using-boxes-to-run-gnome-os/19522/6).
+
+Sorry for the confusion! And thank you for your help @ElvishJerricco.
+
+Now, I'll try to figure out why my Framework 13 AMD is still not booting the ISO images.

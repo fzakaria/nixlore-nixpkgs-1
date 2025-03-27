@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deskflow: 1.19.0 -> 1.20.1
-Date: Thu, 27 Mar 2025 11:59:08 +0000
-Message-ID: <393400.c2757783045@nixpkgs.nixlore.dev>
-In-Reply-To: <393400@nixpkgs.nixlore.dev>
-References: <393400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.22.1 -> 0.23.0
+Date: Thu, 27 Mar 2025 12:02:56 +0000
+Message-ID: <393196.c2757793981@nixpkgs.nixlore.dev>
+In-Reply-To: <393196@nixpkgs.nixlore.dev>
+References: <393196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393400#issuecomment-2757783045
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393196#issuecomment-2757793981
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I was waiting for ofborg to run on x86_64-linux too but I guess manual tests + aarch64 pass is good enough.. Thank for the reviews!
 
-https://discourse.nixos.org/t/how-to-install-deskflow/59861/4
+@NixOS/nixpkgs-merge-bot merge

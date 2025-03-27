@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocketchat-desktop: 4.2.0 -> 4.3.0
-Date: Thu, 27 Mar 2025 22:11:50 +0000
-Message-ID: <393841.patch.7382a53be6b8@nixpkgs.nixlore.dev>
-In-Reply-To: <393841@nixpkgs.nixlore.dev>
-References: <393841@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.hypothesis: HealthCheck.too_slow causes spurious test failures
+Date: Thu, 27 Mar 2025 22:13:53 +0000
+Message-ID: <393637.c2759603080@nixpkgs.nixlore.dev>
+In-Reply-To: <393637@nixpkgs.nixlore.dev>
+References: <393637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393841/commits/7382a53be6b8bd9f202ed8b8c029b296f994eabf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393637#issuecomment-2759603080
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rocketchat-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have been running into this fairly regularly with my builds. I agree that disabling some health checks would make sense. 
 
-diff --git a/pkgs/by-name/ro/rocketchat-desktop/package.nix b/pkgs/by-name/ro/rocketchat-desktop/package.nix
-index 081215e4dc39..1745964765c9 100644
---- a/pkgs/by-name/ro/rocketchat-desktop/package.nix
-+++ b/pkgs/by-name/ro/rocketchat-desktop/package.nix
-@@ -10,11 +10,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "rocketchat-desktop";
--  version = "4.2.0";
-+  version = "4.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/${version}/rocketchat-${version}-linux-amd64.deb";
--    hash = "sha256-6eoZbjmwzvXz7u+zkyrvzebens8GF9jGQA40cKxX26M=";
-+    hash = "sha256-WyRZfUdUAX8YIXXoAUPp6Icr52xad4S7t5V99SxIU/w=";
-   };
- 
-   nativeBuildInputs = [
+Here is some more discussion from the hypothesis  team that basically agrees with disabling these health checks in CI environments, and I would extrapolate to mean in nix builds too. https://github.com/HypothesisWorks/hypothesis/issues/2195

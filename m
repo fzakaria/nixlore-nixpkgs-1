@@ -1,37 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh: 0.33.0 -> 0.34.0
-Date: Thu, 27 Mar 2025 22:06:51 +0000
-Message-ID: <393775.r2723474272@nixpkgs.nixlore.dev>
-In-Reply-To: <393775@nixpkgs.nixlore.dev>
-References: <393775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/caddy: validate at build-time"
+Date: Thu, 27 Mar 2025 22:09:05 +0000
+Message-ID: <393806.merged.1743113345@nixpkgs.nixlore.dev>
+In-Reply-To: <393806@nixpkgs.nixlore.dev>
+References: <393806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393775#pullrequestreview-2723474272
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393806
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393775`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- iroh
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- iroh
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Merged into master as e34feb47b7bc6c107000b261cf0c164ba3e8e95e.

@@ -1,34 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretls: init at 3.8.1
-Date: Thu, 27 Mar 2025 19:00:11 +0000
-Message-ID: <393761.rc2017452833@nixpkgs.nixlore.dev>
-In-Reply-To: <393761.patch.1e71d05f752c@nixpkgs.nixlore.dev>
-References: <393761@nixpkgs.nixlore.dev> <393761.patch.1e71d05f752c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localized: Move some more apps to by-name
+Date: Thu, 27 Mar 2025 19:02:17 +0000
+Message-ID: <393789.r2723136488@nixpkgs.nixlore.dev>
+In-Reply-To: <393789@nixpkgs.nixlore.dev>
+References: <393789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393761#discussion_r2017452833
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393789#pullrequestreview-2723136488
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libretls/package.nix b/pkgs/by-name/li/libretls/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    openssl
-> +    pkg-config
-> +  ];
-> +
-> +  # https://git.causal.agency/libretls/about/
-> +  updateAutotoolsGnuConfigScriptsPhase = ''
-> +    autoreconf -fi
-> +  '';
+Approved.
 
-Based on their readme I would have assumed you could just do this in the `preConfigure` hook. Is there a reason why you chose this phase instead?
+LGTM
 
-```suggestion
-  # https://git.causal.agency/libretls/about/
-  preConfigure = ''
-    autoreconf -fi
-  '';
-```
+Reviewed-by: drupol <drupol@users.noreply.github.com>

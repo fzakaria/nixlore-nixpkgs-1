@@ -1,47 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-dap-vscode-js: init at 2023-03-06
-Date: Thu, 27 Mar 2025 14:22:10 +0000
-Message-ID: <393734.c2758243017@nixpkgs.nixlore.dev>
-In-Reply-To: <393734@nixpkgs.nixlore.dev>
-References: <393734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rke2: version updates for CVE-2025-1974
+Date: Thu, 27 Mar 2025 14:22:12 +0000
+Message-ID: <393736.r2721886153@nixpkgs.nixlore.dev>
+In-Reply-To: <393736@nixpkgs.nixlore.dev>
+References: <393736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393734#issuecomment-2758243017
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393736#pullrequestreview-2721886153
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks, LGTM.
 
-Command: `nixpkgs-review pr 393734 --package vimPlugins.nvim-dap-vscode-js`
+Just a heads up: The automatic backport won't work unfortunately because we recently changed the RKE2 build.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.nvim-dap-vscode-js
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.nvim-dap-vscode-js
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.nvim-dap-vscode-js
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.nvim-dap-vscode-js
+Reviewed-by: rorosen <rorosen@users.noreply.github.com>

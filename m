@@ -1,25 +1,23 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: add panchoh as maintainer
-Date: Thu, 27 Mar 2025 08:49:04 +0000
-Message-ID: <393504.c2757217543@nixpkgs.nixlore.dev>
-In-Reply-To: <393504@nixpkgs.nixlore.dev>
-References: <393504@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: improve Package setup hooks
+Date: Thu, 27 Mar 2025 08:52:48 +0000
+Message-ID: <393496.c2757226658@nixpkgs.nixlore.dev>
+In-Reply-To: <393496@nixpkgs.nixlore.dev>
+References: <393496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393504#issuecomment-2757217543
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393496#issuecomment-2757226658
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the warm welcome, folks.
+> But it would have never occurred to me that I can just use it right from <nixpkgs> (because it's not a package, right?).
 
-And I appreciate your words of encouragement.
+Actually, the hook is a package and its builder is `makeSetupHook`. It could have been in `pkgs/by-name` (like some others) but I choose to add it to `pkgs/build-support/setup-hooks/` which is where all the other setup hooks were.
 
-Yes, I’ll gladly add myself to the Emacs team, and help with the rest of the ecosystem, thanks for bringing that up!
+Many builders (all of them) are using `stdenv.mkDerivation` so, they will inherit from it.
 
-Now that we are at it, I’ll ask: how do you coordinate as a team? Any room on Matrix, or by any other means?
+Writing the PR https://github.com/NixOS/nixpkgs/pull/370869 was something new for me, and it was not easy because the document on how to properly write a setup hook is clearly missing. I noticed many different ways of writing them and I decided to pick one of them.
 
-Ah, I’m also a big fan of pair programming, so if you ever fancy a session, just ping me and we’ll make it happen.
-
-Again, thanks for this. <3
+Feel free to let me know how we could improve the documentation and we can work on that.

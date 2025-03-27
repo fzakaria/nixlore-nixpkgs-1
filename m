@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opengamepadui: 0.37.0 -> 0.39.0
-Date: Thu, 27 Mar 2025 00:20:20 +0000
-Message-ID: <393557.patch.391f8c94bd2a@nixpkgs.nixlore.dev>
-In-Reply-To: <393557@nixpkgs.nixlore.dev>
-References: <393557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] sonarr: 4.0.13.2932 -> 4.0.14.2939
+Date: Thu, 27 Mar 2025 00:26:10 +0000
+Message-ID: <393558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393557/commits/391f8c94bd2a8754285a60fccbc023c2028af4d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393558
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opengamepadui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #391400.
 
-diff --git a/pkgs/by-name/op/opengamepadui/package.nix b/pkgs/by-name/op/opengamepadui/package.nix
-index 155f3342bed4..807b5ad92204 100644
---- a/pkgs/by-name/op/opengamepadui/package.nix
-+++ b/pkgs/by-name/op/opengamepadui/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opengamepadui";
--  version = "0.37.0";
-+  version = "0.39.0";
- 
-   buildType = if withDebug then "debug" else "release";
- 
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ShadowBlip";
-     repo = "OpenGamepadUI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kzGFyzOu4Pkj+a7kExFwxFu35qfoLoWz3uqd8COUTNA=";
-+    hash = "sha256-eBHDJVbPL4Lw1TDOOJT4rzvSb+F7J6EdsLbL4co69nk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393558
+base-commit: 1b4fe582baa6fcf09ec72de2648c69acaee3231c

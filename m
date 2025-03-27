@@ -1,17 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "ryze312" <ryze312@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rke2: version updates for CVE-2025-1974
-Date: Thu, 27 Mar 2025 14:24:06 +0000
-Message-ID: <393736.c2758249679@nixpkgs.nixlore.dev>
-In-Reply-To: <393736@nixpkgs.nixlore.dev>
-References: <393736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ff2mpv-rust: 1.1.5 -> 1.1.6
+Date: Thu, 27 Mar 2025 14:24:10 +0000
+Message-ID: <393576.r2721908178@nixpkgs.nixlore.dev>
+In-Reply-To: <393576@nixpkgs.nixlore.dev>
+References: <393576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393736#issuecomment-2758249679
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393576#pullrequestreview-2721908178
+X-GitHub-Login: ryze312
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a heads up: The automatic backport won't work unfortunately because we recently changed the RKE2 build.
+Approved.
 
-Ah thank you to let me know. Will you take care of the backport, then? :)
+Reviewed-by: ryze312 <ryze312@users.noreply.github.com>

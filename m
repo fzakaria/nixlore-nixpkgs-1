@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
-Date: Thu, 27 Mar 2025 11:03:11 +0000
-Message-ID: <393260.c2757620698@nixpkgs.nixlore.dev>
-In-Reply-To: <393260@nixpkgs.nixlore.dev>
-References: <393260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.setuptools-scm: roll back tomli for < 3.11 support
+Date: Thu, 27 Mar 2025 11:15:19 +0000
+Message-ID: <393122.c2757657847@nixpkgs.nixlore.dev>
+In-Reply-To: <393122@nixpkgs.nixlore.dev>
+References: <393122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#issuecomment-2757620698
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393122#issuecomment-2757657847
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can add the `versionCheckHook` within this PR, in a new commit.
+Oh, right. Now that it applies to all versions it causes too many rebuilds for `master`.
+I think the preferred approach would be to make it conditional on master, then make it unconditional on staging.

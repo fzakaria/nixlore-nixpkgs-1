@@ -1,15 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] key: 2.12.2 -> 2.12.3
-Date: Thu, 27 Mar 2025 20:27:15 +0000
-Message-ID: <393499.merged.1743107235@nixpkgs.nixlore.dev>
-In-Reply-To: <393499@nixpkgs.nixlore.dev>
-References: <393499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
+Date: Thu, 27 Mar 2025 20:27:22 +0000
+Message-ID: <393287.rc2017556601@nixpkgs.nixlore.dev>
+In-Reply-To: <393287.rc2016504912@nixpkgs.nixlore.dev>
+References: <393287@nixpkgs.nixlore.dev> <393287.rc2016504912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393499
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#discussion_r2017556601
+X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 1825b23f1d12598b3b26988ee2bbb7121b981280.
+> diff --git a/nixos/modules/virtualisation/xen-dom0.nix b/nixos/modules/virtualisation/xen-dom0.nix
+> @@ -609,12 +664,6 @@ in
+> [...]
+>          message = "Xen is currently not supported on ${pkgs.stdenv.hostPlatform.system}.";
+>        }
+> -      {
+> -        assertion =
+> -          config.boot.loader.systemd-boot.enable
+> -          || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable;
+> -        message = "Xen only supports booting on systemd-boot or Lanzaboote.";
+> -      }
+
+I've re-added and updated the assertion

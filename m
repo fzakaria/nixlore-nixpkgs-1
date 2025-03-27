@@ -1,17 +1,27 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sshuttle:_1.3.0_=E2=86=92_1.3.1?=
-Date: Thu, 27 Mar 2025 09:13:01 +0000
-Message-ID: <393222.r2720448285@nixpkgs.nixlore.dev>
-In-Reply-To: <393222@nixpkgs.nixlore.dev>
-References: <393222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firejail: 0.9.72 -> 0.9.74
+Date: Thu, 27 Mar 2025 09:14:17 +0000
+Message-ID: <393185.c2757282021@nixpkgs.nixlore.dev>
+In-Reply-To: <393185@nixpkgs.nixlore.dev>
+References: <393185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393222#pullrequestreview-2720448285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393185#issuecomment-2757282021
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393185`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firejail
+- orjail

@@ -1,51 +1,49 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.11]: rke2: version updates for CVE-2025-1974
-Date: Thu, 27 Mar 2025 15:08:59 +0000
-Message-ID: <393756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rke2_latest: 1.31.1+rke2r1 -> 1.32.3+rke2r1
+Date: Thu, 27 Mar 2025 15:09:00 +0000
+Message-ID: <393756.patch.b632336d4939@nixpkgs.nixlore.dev>
+In-Reply-To: <393756@nixpkgs.nixlore.dev>
+References: <393756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393756/commits/b632336d4939e4ccf7d9f08f673bcb2a28fe7ba7
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Manual backport of https://github.com/NixOS/nixpkgs/pull/393736.
-
-Additionally, mark the `rke2_testing` package as vulnerable because the RKE2 testing channel no longer serves releases.
-
-@zimbatm @sheepforce
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/rancher/rke2/releases/tag/v1.32.3%2Brke2r1
 ---
+ .../cluster/rke2/latest/versions.nix          | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393756
-base-commit: 2332f3658f3f9c0b7c5c8357329c0737d5757331
+diff --git a/pkgs/applications/networking/cluster/rke2/latest/versions.nix b/pkgs/applications/networking/cluster/rke2/latest/versions.nix
+index 90019cfa2c46..51ad6245208c 100644
+--- a/pkgs/applications/networking/cluster/rke2/latest/versions.nix
++++ b/pkgs/applications/networking/cluster/rke2/latest/versions.nix
+@@ -1,14 +1,14 @@
+ {
+-  rke2Version = "1.31.1+rke2r1";
+-  rke2Commit = "909d20d6a28cd7656b7177190f06f69f57927613";
+-  rke2TarballHash = "sha256-9ZryOX6QMNpjDtsOXLOVNPjCc6AMAa+XDLOn1EpyCcg=";
+-  rke2VendorHash = "sha256-7nWbWi4oJTOWZ5iZr9ptECDJJakPg4qZ7hW+tU7LBsI=";
+-  k8sVersion = "v1.31.1";
+-  k8sImageTag = "v1.31.1-rke2r1-build20240912";
+-  etcdVersion = "v3.5.13-k3s1-build20240910";
++  rke2Version = "1.32.3+rke2r1";
++  rke2Commit = "18005e93ee0b015b78be47cf6515ae6d3a9afd55";
++  rke2TarballHash = "sha256-rDqSq38WoNN+9dMPTg/iteqkfX/pnlRtzt1HmhkAbRI=";
++  rke2VendorHash = "sha256-GwwNXW4JmhvO47V9SysOiKTfK2z55PkWpTDUE2qJgpA=";
++  k8sVersion = "v1.32.3";
++  k8sImageTag = "v1.32.3-rke2r1-build20250312";
++  etcdVersion = "v3.5.19-k3s1-build20250306";
+   pauseVersion = "3.6";
+-  ccmVersion = "v1.31.0-build20240910";
+-  dockerizedVersion = "v1.31.1-rke2r1";
+-  golangVersion = "go1.22.6";
+-  eol = "2025-10-28";
++  ccmVersion = "v1.32.0-rc3.0.20241220224140-68fbd1a6b543-build20250101";
++  dockerizedVersion = "v1.32.3-rke2r1";
++  golangVersion = "go1.23.6";
++  eol = "2026-02-28";
+ }

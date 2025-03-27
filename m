@@ -1,16 +1,21 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manim-slides: 5.4.2 -> 5.5.0
-Date: Thu, 27 Mar 2025 12:28:10 +0000
-Message-ID: <393279.c2757865026@nixpkgs.nixlore.dev>
-In-Reply-To: <393279@nixpkgs.nixlore.dev>
-References: <393279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpv: 0.39.0 -> 0.40.0
+Date: Thu, 27 Mar 2025 12:35:22 +0000
+Message-ID: <393399.c2757887438@nixpkgs.nixlore.dev>
+In-Reply-To: <393399@nixpkgs.nixlore.dev>
+References: <393399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393279#issuecomment-2757865026
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393399#issuecomment-2757887438
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bpeetz merge not permitted (#305350): 
-pkgs/development/python-modules/manim-slides/default.nix is not in pkgs/by-name/
+> Just a note to the author @SchweGELBin : The author name and email fields of the three commits are filled a bit inconsistently. I'm not sure if this is intended, so I'd like to make you aware of this.
+> 
+> Otherweise this looks good and it works for me!
+
+Shall I use lowercase letters instead?
+
+Edit: Oh, I see, what you mean. I merged the code snippet via GitHub, not git. This wasn't intended, but it should be fine, thanks for the tip.

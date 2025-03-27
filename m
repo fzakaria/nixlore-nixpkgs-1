@@ -1,39 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_17/66]_glycin-loaders:_1.2.rc_=E2=86=92_1.2.0?=
-Date: Thu, 27 Mar 2025 16:31:31 +0000
-Message-ID: <393771.patch.16f47861c678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_18/66]_gnome-online-accounts:_3.52.3.1_=E2=86=92_3.53.2?=
+Date: Thu, 27 Mar 2025 16:31:32 +0000
+Message-ID: <393771.patch.4d78bb4ad82f@nixpkgs.nixlore.dev>
 In-Reply-To: <393771@nixpkgs.nixlore.dev>
 References: <393771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/16f47861c678e249c1a8b1f866557009e252eacf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/4d78bb4ad82f55d4f7a124e8b99afb24cef905fc
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/1.2.rc...1.2.0
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.52.3.1...3.53.2
 ---
- pkgs/by-name/gl/glycin-loaders/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-online-accounts/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-index fcdbeba4df6b..2ede0de13ff2 100644
---- a/pkgs/by-name/gl/glycin-loaders/package.nix
-+++ b/pkgs/by-name/gl/glycin-loaders/package.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/by-name/gn/gnome-online-accounts/package.nix b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+index 7339926f7dc0..35a39d6ae188 100644
+--- a/pkgs/by-name/gn/gnome-online-accounts/package.nix
++++ b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+@@ -32,7 +32,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glycin-loaders";
--  version = "1.2.rc";
-+  version = "1.2.0";
+   pname = "gnome-online-accounts";
+-  version = "3.52.3.1";
++  version = "3.53.2";
+ 
+   outputs =
+     [
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-n9kqQEdMIJzUA75GBL1cT42jah6mXnuG0D3KPx7bxhE=";
-+    hash = "sha256-FqtKSDmGOe9wHHw+J6LTEHWzDg3K8/FlLJB7GI9CkNA=";
+     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Se1yfW/ElHSZb6ft8JGbIeT8hW6jfm4w8XtQsQOvlwE=";
++    hash = "sha256-QNWo1yErqc9R52F8XGvvAEUD42wL9o+a0I6bsnMaFhY=";
    };
  
-   patches = [
+   mesonFlags = [

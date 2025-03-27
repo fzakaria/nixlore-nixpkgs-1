@@ -1,19 +1,49 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] androidenv: simplify updating, track latest, and recurseIntoAttrs all packages
-Date: Thu, 27 Mar 2025 11:36:53 +0000
-Message-ID: <379534.c2757727861@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 11:41:29 +0000
+Message-ID: <379534.c2757739699@nixpkgs.nixlore.dev>
 In-Reply-To: <379534@nixpkgs.nixlore.dev>
 References: <379534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2757727861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2757739699
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue [in this run](https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14104317074/job/39507275729), was trying to build only `androidenv.test-suite` and `android-studio-full`, it failed halfway to `androidenv.test-suite` due to insufficient space. (turns out 128 GB is not enough! yeah I am not running that locally)
+## `nixpkgs-review` result
 
-I will start another run with just `android-studio-full`, I won't find time to run this locally unfortunately.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-EDIT: [nor 253GB is enough](https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14104317074/job/39507277119) on `aarch64-darwin`
+Command: `nixpkgs-review pr 379534`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14104317074
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- androidenv.test-suite
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- androidenv.test-suite
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- androidenv.test-suite
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- androidenv.test-suite

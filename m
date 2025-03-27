@@ -1,19 +1,65 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: remove emneo as package maintainer
-Date: Thu, 27 Mar 2025 14:00:47 +0000
-Message-ID: <393739.r2721661770@nixpkgs.nixlore.dev>
-In-Reply-To: <393739@nixpkgs.nixlore.dev>
-References: <393739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gnunet{-gtk}: 0.23.1 -> 0.24.0
+Date: Thu, 27 Mar 2025 14:02:02 +0000
+Message-ID: <393685.c2758170638@nixpkgs.nixlore.dev>
+In-Reply-To: <393685@nixpkgs.nixlore.dev>
+References: <393685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393739#pullrequestreview-2721661770
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393685#issuecomment-2758170638
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Hope you will have a great time with gentoo
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Command: `nixpkgs-review pr 393685`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gnunet
+- gnunet-gtk
+- taler-challenger
+- taler-exchange
+- taler-merchant
+- taler-sync
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gnunet
+- gnunet-gtk
+- taler-challenger
+- taler-exchange
+- taler-merchant
+- taler-sync
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gnunet-gtk
+
+  :white_check_mark: 1 package built:
+
+- gnunet
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gnunet-gtk
+
+  :white_check_mark: 1 package built:
+
+- gnunet

@@ -1,45 +1,42 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krdp: backport freerdp3 support to fix build
-Date: Thu, 27 Mar 2025 11:02:56 +0000
-Message-ID: <393686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krdp: backport freerdp3 support to fix build
+Date: Thu, 27 Mar 2025 11:02:57 +0000
+Message-ID: <393686.patch.4d47b3a8561c@nixpkgs.nixlore.dev>
+In-Reply-To: <393686@nixpkgs.nixlore.dev>
+References: <393686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393686/commits/4d47b3a8561c1ec9eb7aea9110483d221afbeca1
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/kde/plasma/krdp/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393686
-base-commit: f42205ed7f7bd9493a6b20c182a8fc0641cc69d3
+diff --git a/pkgs/kde/plasma/krdp/default.nix b/pkgs/kde/plasma/krdp/default.nix
+index 0ba2cd1c2df6..2fa1c15f53fe 100644
+--- a/pkgs/kde/plasma/krdp/default.nix
++++ b/pkgs/kde/plasma/krdp/default.nix
+@@ -6,6 +6,7 @@
+   pkg-config,
+   qtwayland,
+   freerdp,
++  fetchpatch,
+   wayland,
+   wayland-protocols,
+ }:
+@@ -16,6 +17,11 @@ mkKdeDerivation {
+     (replaceVars ./hardcode-openssl-path.patch {
+       openssl = lib.getExe openssl;
+     })
++    (fetchpatch {
++      # support for freerdp3, can be dropped with krdp 6.4
++      url = "https://invent.kde.org/plasma/krdp/-/merge_requests/69.patch";
++      hash = "sha256-5x9JUbFTw/POxBW8G/BOlo/wtcUjPU9J1V/wba1EI/o=";
++    })
+   ];
+ 
+   extraNativeBuildInputs = [ pkg-config ];

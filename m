@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghthor" <ghthor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add rusty rain
-Date: Thu, 27 Mar 2025 01:33:32 +0000
-Message-ID: <393284.c2756207877@nixpkgs.nixlore.dev>
-In-Reply-To: <393284@nixpkgs.nixlore.dev>
-References: <393284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby: 0.24.0 -> 0.26.0
+Date: Thu, 27 Mar 2025 01:34:29 +0000
+Message-ID: <393336.c2756210339@nixpkgs.nixlore.dev>
+In-Reply-To: <393336@nixpkgs.nixlore.dev>
+References: <393336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393284#issuecomment-2756207877
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393336#issuecomment-2756210339
+X-GitHub-Login: ghthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5321
+@NixOS/nixpkgs-merge-bot merge

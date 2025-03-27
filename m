@@ -1,13 +1,13 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
-Date: Thu, 27 Mar 2025 14:28:28 +0000
-Message-ID: <393260.rc2016805548@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 14:31:07 +0000
+Message-ID: <393260.rc2016811724@nixpkgs.nixlore.dev>
 In-Reply-To: <393260.rc2016510586@nixpkgs.nixlore.dev>
 References: <393260@nixpkgs.nixlore.dev> <393260.rc2016510586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016805548
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016811724
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-One thing I am missing is `version = copilot-language-server.version;` in `buildFHSEnv`.
+I don't even think this is required.

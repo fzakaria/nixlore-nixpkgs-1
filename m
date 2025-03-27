@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grub2_pvgrub_image, grub: Refactor, add PVH support
-Date: Thu, 27 Mar 2025 03:40:57 +0000
-Message-ID: <374753.rc2015551390@nixpkgs.nixlore.dev>
-In-Reply-To: <374753.patch.47881f96c7ef@nixpkgs.nixlore.dev>
-References: <374753@nixpkgs.nixlore.dev> <374753.patch.47881f96c7ef@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 07:35:04 +0000
+Message-ID: <374753.rc2015831585@nixpkgs.nixlore.dev>
+In-Reply-To: <374753.rc2015551390@nixpkgs.nixlore.dev>
+References: <374753@nixpkgs.nixlore.dev> <374753.rc2015551390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753#discussion_r2015551390
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374753#discussion_r2015831585
+X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  grub2_pvgrub_image = (callPackage ../by-name/gr/grub2_pvhgrub_image/package.nix { }).override {
 
-```suggestion
-  grub2_pvgrub_image = grub2_pvhgrub_image.override {
-```
+done

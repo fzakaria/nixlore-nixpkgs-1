@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.swh-core: enable `systemd` tests
-Date: Thu, 27 Mar 2025 17:31:07 +0000
-Message-ID: <393769.r2722822585@nixpkgs.nixlore.dev>
-In-Reply-To: <393769@nixpkgs.nixlore.dev>
-References: <393769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nextcloud31Packages.apps.recognize: add hash for nextcloud 31
+Date: Thu, 27 Mar 2025 17:35:27 +0000
+Message-ID: <393782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393769#pullrequestreview-2722822585
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #387037.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393782
+base-commit: a21553bc2ca68418e0f17023873441b6ef00d378

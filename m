@@ -1,45 +1,56 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite3-to-mysql: 2.3.2 -> 2.4.0
-Date: Thu, 27 Mar 2025 10:25:33 +0000
-Message-ID: <393678.patch.7c4ffbd2f57a@nixpkgs.nixlore.dev>
-In-Reply-To: <393678@nixpkgs.nixlore.dev>
-References: <393678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gnunet_0.23.1_=E2=86=92_0.24.0?=
+Date: Thu, 27 Mar 2025 10:26:59 +0000
+Message-ID: <393679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393678/commits/7c4ffbd2f57abff5018e6af98e8d531c75add5ac
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393679
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/techouse/sqlite3-to-mysql/releases/tag/v2.4.0
+### Nixpkgs version
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+- Unstable (25.05)
+
+### Package name
+
+gnunet
+
+### Upstream version
+
+0.24.0
+
+### Nixpkgs version
+
+0.23.1
+
+### Changelog
+
+https://git.gnunet.org/gnunet.git/log
+
+### Notify maintainers
+
+@pstn 
+
 ---
- pkgs/by-name/sq/sqlite3-to-mysql/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sq/sqlite3-to-mysql/package.nix b/pkgs/by-name/sq/sqlite3-to-mysql/package.nix
-index 5ec42ba23d1d..f4993d52c1b5 100644
---- a/pkgs/by-name/sq/sqlite3-to-mysql/package.nix
-+++ b/pkgs/by-name/sq/sqlite3-to-mysql/package.nix
-@@ -10,16 +10,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "sqlite3-to-mysql";
--  version = "2.3.2";
-+  version = "2.4.0";
-   format = "pyproject";
- 
--  disabled = python3Packages.pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "techouse";
-     repo = "sqlite3-to-mysql";
-     tag = "v${version}";
--    hash = "sha256-2zylVnPlptPCxUFwU9j9g//T5fzPJgXc3hQc6iMoLLE=";
-+    hash = "sha256-1XYDCHR1GitMr6wgpj+roCzf5q4tMr6eGLMWzZgzpBY=";
-   };
- 
-   build-system = with python3Packages; [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/393679

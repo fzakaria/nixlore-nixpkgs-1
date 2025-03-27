@@ -1,109 +1,77 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python312Packages.scholarly: init at 1.7.11
-Date: Thu, 27 Mar 2025 01:09:20 +0000
-Message-ID: <393574.patch.f44c9b44d818@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python312Packages.urlobject: init at 2.4.3
+Date: Thu, 27 Mar 2025 01:09:21 +0000
+Message-ID: <393574.patch.e460b445298d@nixpkgs.nixlore.dev>
 In-Reply-To: <393574@nixpkgs.nixlore.dev>
 References: <393574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/f44c9b44d818a287427c4fc4373ef6b70594ef5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/e460b445298daa61932aa4e61228f5e247dca92d
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75cf9bd326d0ec07bcdb62573e8cf0dcf50c244f)
+(cherry picked from commit b168e51ab17d501eb9d8e8b8e354e571f45a7621)
 ---
- .../python-modules/scholarly/default.nix      | 69 +++++++++++++++++++
+ .../python-modules/urlobject/default.nix      | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/scholarly/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/urlobject/default.nix
 
-diff --git a/pkgs/development/python-modules/scholarly/default.nix b/pkgs/development/python-modules/scholarly/default.nix
+diff --git a/pkgs/development/python-modules/urlobject/default.nix b/pkgs/development/python-modules/urlobject/default.nix
 new file mode 100644
-index 000000000000..39f24bbc2781
+index 000000000000..5c0a1371c101
 --- /dev/null
-+++ b/pkgs/development/python-modules/scholarly/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/urlobject/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
-+  arrow,
-+  beautifulsoup4,
-+  bibtexparser,
 +  buildPythonPackage,
-+  deprecated,
-+  fake-useragent,
 +  fetchFromGitHub,
-+  free-proxy,
-+  httpx,
-+  python-dotenv,
-+  requests,
-+  selenium,
-+  setuptools,
-+  sphinx-rtd-theme,
-+  stem,
-+  typing-extensions,
-+  wheel,
++  pypaInstallHook,
++  setuptoolsBuildHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "scholarly";
-+  version = "1.7.11";
-+  pyproject = true;
++  pname = "urlobject";
++  version = "2.4.3";
++  pyproject = false;
 +
 +  src = fetchFromGitHub {
-+    owner = "scholarly-python-package";
-+    repo = "scholarly";
++    owner = "zacharyvoase";
++    repo = "urlobject";
 +    tag = "v${version}";
-+    hash = "sha256-yvew63tGwSjwseHK7wDqm26xiyCztUzxMqBpwwLD798=";
++    hash = "sha256-4UuQZTkVre8jXlchW7/TjeaADYvLnGMpGbJR/sdeKv4=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    wheel
++  nativeBuildInputs = [
++    pypaInstallHook
++    setuptoolsBuildHook
 +  ];
 +
-+  dependencies = [
-+    arrow
-+    beautifulsoup4
-+    bibtexparser
-+    deprecated
-+    fake-useragent
-+    free-proxy
-+    httpx
-+    python-dotenv
-+    requests
-+    selenium
-+    sphinx-rtd-theme
-+    typing-extensions
-+  ];
++  # Tests use `nose`
++  doInstallCheck = false;
 +
-+  optional-dependencies = {
-+    tor = [ stem ];
-+  };
-+
-+  nativeCheckInputs = lib.flatten (lib.attrValues optional-dependencies);
-+
-+  pythonImportsCheck = [ "scholarly" ];
++  pythonImportsCheck = [ "urlobject" ];
 +
 +  meta = {
-+    description = "Retrieve author and publication information from Google Scholar";
-+    homepage = "https://scholarly.readthedocs.io/";
-+    changelog = "https://github.com/scholarly-python-package/scholarly/releases/tag/${src.tag}";
++    description = "Python library for manipulating URLs (and some URIs) in a more natural way";
++    homepage = "http://zacharyvoase.github.com/urlobject";
 +    license = lib.licenses.unlicense;
 +    maintainers = with lib.maintainers; [ getchoo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e639954f1973..07e7c40a41c4 100644
+index 07e7c40a41c4..678a602b4b2e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15320,6 +15320,8 @@ self: super: with self; {
+@@ -17752,6 +17752,8 @@ self: super: with self; {
  
-   schiene = callPackage ../development/python-modules/schiene { };
+   urlman = callPackage ../development/python-modules/urlman { };
  
-+  scholarly = callPackage ../development/python-modules/scholarly { };
++  urlobject = callPackage ../development/python-modules/urlobject { };
 +
-   schwifty = callPackage ../development/python-modules/schwifty { };
+   urlpy = callPackage ../development/python-modules/urlpy { };
  
-   scienceplots = callPackage ../development/python-modules/scienceplots { };
+   urwid = callPackage ../development/python-modules/urwid { };

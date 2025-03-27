@@ -1,15 +1,33 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_074/100]_[Backport_release-24.11]_format_and_sort_top-le?= =?utf-8?q?vel/python-packages.ni=E2=80=A6?=
-Date: Thu, 27 Mar 2025 13:29:30 +0000
-Message-ID: <393727.patch.0a068903fa94@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] linux_6_13: 6.13.7 -> 6.13.8
+Date: Thu, 27 Mar 2025 13:29:31 +0000
+Message-ID: <393727.patch.59ff06e098d1@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/0a068903fa94fbad79f3c9ed87a2d66c97b7e5c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/59ff06e098d174803443bc45f837f8cffcde6158
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0a068903fa94fbad79f3c9ed87a2d66c97b7e5c7 is a merge and has no patch of its own.]
+(cherry picked from commit a4b8638971a85816eab926ccd939d1c36cac3b37)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 26cc76b25e66..51de30430c9c 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -32,7 +32,7 @@
+         "hash": "sha256:0cb5ri6xsd9fyf0s48xrrsbhqzbgjd0iddnid6qk8i60prbz0fyp"
+     },
+     "6.13": {
+-        "version": "6.13.7",
+-        "hash": "sha256:07c08x68fgcsgriss5z8w427h69y52s887vas91jzb5p70hbcf9s"
++        "version": "6.13.8",
++        "hash": "sha256:1fqsfnam0ca2lyqgi9vh7x6xa24yjk6ym6z85bn6nrrxsxczm6i5"
+     }
+ }

@@ -1,61 +1,63 @@
 From: "Leif Huhn" <lb.github@lisbethmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Include amdsmi python package as a dependency for vllm.
-Date: Thu, 27 Mar 2025 23:56:47 +0000
-Message-ID: <393864.patch.583beb7400a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Set vllm version back to 0.7.3.
+Date: Thu, 27 Mar 2025 23:56:48 +0000
+Message-ID: <393864.patch.71786b58f395@nixpkgs.nixlore.dev>
 In-Reply-To: <393864@nixpkgs.nixlore.dev>
 References: <393864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393864/commits/583beb7400a30bc1d042036090fde4351daf02c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393864/commits/71786b58f395f22a9a2a0673f05ee49dde793fb0
 X-GitHub-Login: volfyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vllm/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/python-modules/vllm/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 4b5e208f7d57..67ef3c3b4730 100644
+index 67ef3c3b4730..94c8892a25c6 100644
 --- a/pkgs/development/python-modules/vllm/default.nix
 +++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -58,6 +58,7 @@
-   depyf,
-   opencv-python-headless,
-   python-multipart,
-+  python-amdsmi,
+@@ -246,7 +246,7 @@ in
  
-   awscli,
-   boto3,
-@@ -118,6 +119,7 @@ let
-       rocm-runtime
-       clr.icd
-       hipify
-+      amdsmi
-     ];
+ buildPythonPackage rec {
+   pname = "vllm";
+-  version = "0.6.6";
++  version = "0.7.3";
+   pyproject = true;
  
-     # Fix `setuptools` not being found
-@@ -413,6 +415,9 @@ buildPythonPackage rec {
-     ++ lib.optionals cudaSupport [
-       cupy
-       pynvml
-+    ]
-+    ++ lib.optionals rocmSupport [
-+      python-amdsmi
-     ];
+   stdenv = if cudaSupport then cudaPackages.backendStdenv else args.stdenv;
+@@ -255,13 +255,13 @@ buildPythonPackage rec {
+     owner = "vllm-project";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-PVuMu/w2WFpZoNw/3oklV/MPypFbk5phqKU6jSPyDl4="; # 0.6.6
++    hash = "sha256-gudlikAjwZNkniKRPJYm7beoti8eHp5LaRV2/UNEibo=";
+   };
  
-   dontUseCmakeConfigure = true;
-@@ -476,6 +481,12 @@ buildPythonPackage rec {
-   # updates the cutlass fetcher instead
-   passthru.skipBulkUpdate = true;
+   patches = [
+     ./0002-setup.py-nix-support-respect-cmakeFlags.patch
+-    #./0003-propagate-pythonpath.patch
+-    #./0004-drop-lsmod.patch
++    ./0003-propagate-pythonpath.patch
++    ./0004-drop-lsmod.patch
+   ];
  
-+  postFixup =
-+    # expose runtime libraries necessary to use the gpu
-+    lib.optionalString rocmSupport ''
-+      wrapProgram "$out/bin/vllm" --set-default ROCM_PATH '${rocmtoolkit_joined}'
-+    '';
-+
-   meta = with lib; {
-     description = "High-throughput and memory-efficient inference and serving engine for LLMs";
-     changelog = "https://github.com/vllm-project/vllm/releases/tag/v${version}";
+   # Ignore the python version check because it hard-codes minor versions and
+@@ -306,10 +306,12 @@ buildPythonPackage rec {
+         'and torch.version.hip is not None' \
+         ' '
+ 
++      # Instead of getting the version number via looking at the .so, let's
++      # just use the version via the Nix expression.
+       substituteInPlace setup.py \
+         --replace-fail \
+-        'hipcc_version = get_hipcc_rocm_version()' \
+-        'hipcc_version = "0.0"'
++        'rocm_version = get_rocm_version()' \
++        'rocm_version = "${rocmPackages.rocm-core.version}"'
+ 
+       # Relax torch dependency manually because the nonstandard requirements format
+       # is not caught by pythonRelaxDeps

@@ -1,70 +1,49 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] overskride: cleanup
-Date: Thu, 27 Mar 2025 16:14:23 +0000
-Message-ID: <393766.patch.4fa835e958b7@nixpkgs.nixlore.dev>
-In-Reply-To: <393766@nixpkgs.nixlore.dev>
-References: <393766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python313Packages.unstructured: 0.16.15 -> 0.17.2
+Date: Thu, 27 Mar 2025 16:15:26 +0000
+Message-ID: <393767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393766/commits/4fa835e958b71597185b8fa311c2a07fb4eb38fb
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393767
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's better to use the finalAttrs pattern now that Rust builder has support, just for overridablity's sake
+Diff: https://github.com/Unstructured-IO/unstructured/compare/refs/tags/0.16.15...0.17.2
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
+Changelog: https://github.com/Unstructured-IO/unstructured/blob/0.17.2/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ov/overskride/package.nix | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/ov/overskride/package.nix b/pkgs/by-name/ov/overskride/package.nix
-index d8bd7df8e4a9..54a670422bbe 100644
---- a/pkgs/by-name/ov/overskride/package.nix
-+++ b/pkgs/by-name/ov/overskride/package.nix
-@@ -17,20 +17,14 @@
-   bluez,
-   libpulseaudio,
- }:
--let
--
--  version = "0.6.2";
--
--in
--rustPlatform.buildRustPackage {
--
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "overskride";
--  inherit version;
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "kaii-lb";
-     repo = "overskride";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-eMT0wNTpW75V08rmwFtU6NkmZ4auiujzYgbcktewNcI=";
-   };
- 
-@@ -70,17 +64,16 @@ rustPlatform.buildRustPackage {
-   doCheck = false;
- 
-   preFixup = ''
--    glib-compile-schemas $out/share/gsettings-schemas/overskride-${version}/glib-2.0/schemas
-+    glib-compile-schemas $out/share/gsettings-schemas/overskride-${finalAttrs.version}/glib-2.0/schemas
-   '';
- 
-   meta = {
-     description = "Bluetooth and Obex client that is straight to the point, DE/WM agnostic, and beautiful";
-     homepage = "https://github.com/kaii-lb/overskride";
--    changelog = "https://github.com/kaii-lb/overskride/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/kaii-lb/overskride/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     mainProgram = "overskride";
-     maintainers = with lib.maintainers; [ mrcjkb ];
-     platforms = lib.platforms.linux;
-   };
--
--}
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393767
+base-commit: 25125c6e6b12df85d808dbfac34d6e4dd1efd589

@@ -1,47 +1,50 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] bign-handheld-thumbnailer: 1.1.1 -> 1.1.2
-Date: Thu, 27 Mar 2025 13:28:41 +0000
-Message-ID: <393727.patch.b48eaa06ae39@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] skim: 0.16.0 -> 0.16.1
+Date: Thu, 27 Mar 2025 13:28:42 +0000
+Message-ID: <393727.patch.48258f999796@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/b48eaa06ae39f5ae42d7ed5fff9225bea774ab5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/48258f999796240de5567be7e74e7400ba13f9b8
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MateusRodCosta/bign-handheld-thumbnailer/compare/v1.1.1...v1.1.2
-
-Changelog: https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v1.1.2
-(cherry picked from commit cf2ffff09a1e644e13a1a1c8b4d068bfddbcc3ee)
+(cherry picked from commit 06210b25bfbe5e35c9136127f6a3d51e4bb560d3)
 ---
- pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix | 7 ++++---
+ pkgs/by-name/sk/skim/package.nix | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-index 4e01e22af5e0..c8a82da9e1b1 100644
---- a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-+++ b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-@@ -11,16 +11,17 @@
+diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
+index 00ef53d2315d..044abb9c98c0 100644
+--- a/pkgs/by-name/sk/skim/package.nix
++++ b/pkgs/by-name/sk/skim/package.nix
+@@ -12,7 +12,7 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "bign-handheld-thumbnailer";
--  version = "1.1.1";
-+  version = "1.1.2";
+   pname = "skim";
+-  version = "0.16.0";
++  version = "0.16.1";
  
-   src = fetchFromGitHub {
-     owner = "MateusRodCosta";
-     repo = "bign-handheld-thumbnailer";
+   outputs = [
+     "out"
+@@ -24,14 +24,15 @@ rustPlatform.buildRustPackage rec {
+     owner = "skim-rs";
+     repo = "skim";
      tag = "v${version}";
--    hash = "sha256-rRKMIkeTBb16GF8DgQ36Vdx/1I6zuzpuL/jusFJ0OZw=";
-+    hash = "sha256-DJbJ4l1QqaEuBI5lja3iCEq0QnlAgwPXg2N4MBPBvUY=";
+-    hash = "sha256-6enC7LjhYuHQ2XyjcsuEDM0r3qMWE9MUuDvYGMswmOc=";
++    hash = "sha256-lIVOML7UNR778RkmYvMvj4ynoOdMnb5lcsxFiO9BZAI=";
    };
  
--  cargoHash = "sha256-e6KuE6tlBfTfqTW4oyNIchB3/1tsl8CbR0x4ZUTKDVA=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-cnl8H4+rqIS0sfwq+breJSuabX3vT16xLtaVnK96Q/4=";
+   postPatch = ''
+     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
+   '';
  
-   strictDeps = true;
+-  cargoHash = "sha256-3IAft5ZP9da62SIBg2SmikirCAUgicmFUmkcI6yeWV8=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-llvVss7P9Bl9/6A4EtntXtmnFc5XbMvKms1lYNtaZaw=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
  

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.psd-tools: 1.10.4 -> 1.10.7
-Date: Wed, 26 Mar 2025 21:49:10 +0000
-Message-ID: <389676.merged.1743025750@nixpkgs.nixlore.dev>
-In-Reply-To: <389676@nixpkgs.nixlore.dev>
-References: <389676@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_zulip_5.11.1_=E2=86=92_5.12.0?=
+Date: Thu, 27 Mar 2025 04:01:09 +0000
+Message-ID: <389765.closed.1743048069@nixpkgs.nixlore.dev>
+In-Reply-To: <389765@nixpkgs.nixlore.dev>
+References: <389765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389676
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389765
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e50d7654d051a5c40bf200c5530917815d32a6a8.
+Closed.

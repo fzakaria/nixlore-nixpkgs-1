@@ -1,21 +1,61 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: mark darwin platforms as badPlatforms
-Date: Thu, 27 Mar 2025 09:37:21 +0000
-Message-ID: <392215.r2720525597@nixpkgs.nixlore.dev>
-In-Reply-To: <392215@nixpkgs.nixlore.dev>
-References: <392215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport_16: 16.4.17 -> 16.4.18; teleport_17: 17.3.3 -> 17.4.0
+Date: Thu, 27 Mar 2025 10:45:54 +0000
+Message-ID: <392197.c2757573495@nixpkgs.nixlore.dev>
+In-Reply-To: <392197@nixpkgs.nixlore.dev>
+References: <392197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392215#pullrequestreview-2720525597
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392197#issuecomment-2757573495
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-This is one of the few breaking darwin packages: https://github.com/imincik/nix-utils/actions/runs/14076556982
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Best to merge before https://github.com/NixOS/nixpkgs/issues/393359
+Command: `nixpkgs-review pr 392197`
 
-Reviewed-by: usertam <usertam@users.noreply.github.com>
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/14103280190
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_17
+- teleport_17.client
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- teleport_17
+- teleport_17.client

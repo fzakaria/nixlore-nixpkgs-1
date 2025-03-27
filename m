@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages: update on 2025-03-27
-Date: Thu, 27 Mar 2025 14:37:01 +0000
-Message-ID: <393598.c2758303037@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 14:43:05 +0000
+Message-ID: <393598.c2758328214@nixpkgs.nixlore.dev>
 In-Reply-To: <393598@nixpkgs.nixlore.dev>
 References: <393598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393598#issuecomment-2758303037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393598#issuecomment-2758328214
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,15 +20,6 @@ Command: `nixpkgs-review pr 393598`
 
 ---
 ### `x86_64-linux`
-
-  :x: 6 packages failed to build:
-
-- lua51Packages.lualine-nvim
-- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
-- lua53Packages.lualine-nvim
-- lua54Packages.lualine-nvim
-- luajitPackages.lualine-nvim
-- vimPlugins.lualine-nvim
 
   :white_check_mark: 32 packages built:
 
@@ -68,15 +59,6 @@ Command: `nixpkgs-review pr 393598`
 ---
 ### `aarch64-linux`
 
-  :x: 6 packages failed to build:
-
-- lua51Packages.lualine-nvim
-- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
-- lua53Packages.lualine-nvim
-- lua54Packages.lualine-nvim
-- luajitPackages.lualine-nvim
-- vimPlugins.lualine-nvim
-
   :white_check_mark: 32 packages built:
 
 - lua51Packages.fzf-lua
@@ -115,15 +97,6 @@ Command: `nixpkgs-review pr 393598`
 ---
 ### `x86_64-darwin`
 
-  :x: 6 packages failed to build:
-
-- lua51Packages.lualine-nvim
-- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
-- lua53Packages.lualine-nvim
-- lua54Packages.lualine-nvim
-- luajitPackages.lualine-nvim
-- vimPlugins.lualine-nvim
-
   :white_check_mark: 32 packages built:
 
 - lua51Packages.fzf-lua
@@ -161,15 +134,6 @@ Command: `nixpkgs-review pr 393598`
 
 ---
 ### `aarch64-darwin`
-
-  :x: 6 packages failed to build:
-
-- lua51Packages.lualine-nvim
-- luaPackages.lualine-nvim (lua52Packages.lualine-nvim)
-- lua53Packages.lualine-nvim
-- lua54Packages.lualine-nvim
-- luajitPackages.lualine-nvim
-- vimPlugins.lualine-nvim
 
   :white_check_mark: 32 packages built:
 

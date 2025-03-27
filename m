@@ -1,34 +1,39 @@
 From: "Maxwell L-T" <maxwell.lt@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] itgmania: add maxwell-lt as a maintainer
-Date: Thu, 27 Mar 2025 02:07:36 +0000
-Message-ID: <393590.patch.baeb309c7404@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] itgmania: 1.0.0 -> 1.0.2
+Date: Thu, 27 Mar 2025 02:07:37 +0000
+Message-ID: <393590.patch.bd674955578e@nixpkgs.nixlore.dev>
 In-Reply-To: <393590@nixpkgs.nixlore.dev>
 References: <393590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393590/commits/baeb309c7404d9ee2e017786b290520b15c0a297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393590/commits/bd674955578e4a3563d345fc3279579756f61cdc
 X-GitHub-Login: Maxwell-lt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/it/itgmania/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/it/itgmania/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/it/itgmania/package.nix b/pkgs/by-name/it/itgmania/package.nix
-index 9247d8596b47..489fb38fcfd5 100644
+index 489fb38fcfd5..930b8fb38aef 100644
 --- a/pkgs/by-name/it/itgmania/package.nix
 +++ b/pkgs/by-name/it/itgmania/package.nix
-@@ -88,7 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Fork of StepMania 5.1, improved for the post-ITG community";
-     platforms = lib.platforms.linux;
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ftsimas ];
-+    maintainers = with lib.maintainers; [
-+      ftsimas
-+      maxwell-lt
-+    ];
-     mainProgram = "itgmania";
+@@ -23,14 +23,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "itgmania";
+-  version = "1.0.0";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "itgmania";
+     repo = "itgmania";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-GzpsyyjR7NhgCQ9D7q8G4YU7HhV1C1es1C1355gHnV8=";
++    hash = "sha256-OGOvC7/NmEsWXVw4bFjqdT/Hg3Ypbwct//uWuW3/f1o=";
    };
- })
+ 
+   nativeBuildInputs = [

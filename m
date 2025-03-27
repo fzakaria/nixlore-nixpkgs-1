@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: 0.12.0-unstable-2025-03-12 -> 0.12.0-unstable-2025-03-25
-Date: Thu, 27 Mar 2025 08:23:46 +0000
-Message-ID: <393646.patch.4adf8159d9b4@nixpkgs.nixlore.dev>
-In-Reply-To: <393646@nixpkgs.nixlore.dev>
-References: <393646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapcraft: 8.7.2 -> 8.7.3
+Date: Thu, 27 Mar 2025 08:28:43 +0000
+Message-ID: <393633.merged.1743064123@nixpkgs.nixlore.dev>
+In-Reply-To: <393633@nixpkgs.nixlore.dev>
+References: <393633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393646/commits/4adf8159d9b4aa70edf0fc73af3aa667eabf009d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393633
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index ec6f9539fac9..274dbcf2cf35 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "0.12.0-unstable-2025-03-12";
-+  version = "0.12.0-unstable-2025-03-25";
- 
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "d886c1761bbdfd23833996489afba6b75f312a4a";
--    sha256 = "sha256-I8Epwh0NcWtz2T2qAuKOv6iXBO8GmNdCR86HOgUPKCU=";
-+    rev = "68dbbc8d411d0d4961fd0837b00244a6bba1eefd";
-+    sha256 = "sha256-H9zoytYqmQmKevAiE8Y/gFcfIcC/zypBF8bH6yEi8m0=";
-   };
- 
-   sourceRoot = "${src.name}/klippy";
+Merged into master as 5c9053c434dfa2cba9e1ccd460b8b9c1801a1d54.

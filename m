@@ -1,12 +1,12 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 5.12.3 -> 5.13.0
-Date: Thu, 27 Mar 2025 11:16:36 +0000
-Message-ID: <393545.c2757665389@nixpkgs.nixlore.dev>
-In-Reply-To: <393545@nixpkgs.nixlore.dev>
-References: <393545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-03-15 -> 0-unstable-2025-03-26
+Date: Thu, 27 Mar 2025 11:25:27 +0000
+Message-ID: <393535.c2757692823@nixpkgs.nixlore.dev>
+In-Reply-To: <393535@nixpkgs.nixlore.dev>
+References: <393535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393545#issuecomment-2757665389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393535#issuecomment-2757692823
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,34 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 393545`
+Command: `nixpkgs-review pr 393535`
 
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14103550013
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14104271307
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- telegram-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- telegram-desktop
+- libretro.ppsspp
+- retroarch-free
+- retroarch-full
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- telegram-desktop
+- libretro.ppsspp
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- telegram-desktop
+- libretro.ppsspp

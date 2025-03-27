@@ -1,21 +1,19 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.xf86videovmware: fix 3d support with mesa
-Date: Thu, 27 Mar 2025 13:34:44 +0000
-Message-ID: <392492.c2758062494@nixpkgs.nixlore.dev>
-In-Reply-To: <392492@nixpkgs.nixlore.dev>
-References: <392492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: fix session termination bug
+Date: Thu, 27 Mar 2025 14:13:44 +0000
+Message-ID: <392258.r2721780877@nixpkgs.nixlore.dev>
+In-Reply-To: <392258@nixpkgs.nixlore.dev>
+References: <392258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492#issuecomment-2758062494
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392258#pullrequestreview-2721780877
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, I was busy with other real life things. Do we know the closure size impact of readding XA?
+Approved.
 
-@K900  Yes, I used the following command: `nix path-info -Sh $(nix-build --no-out-link -A mesa)`:
-WIth XA: 859.2 MiB
-Without XA: 845.9 MiB
+lgtm
 
-That means a closure size increase of only 1.57% which is in my opinion ok.
+Reviewed-by: hatch01 <hatch01@users.noreply.github.com>

@@ -1,47 +1,71 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] irqbalance: link against libsystemd
-Date: Thu, 27 Mar 2025 09:17:43 +0000
-Message-ID: <393656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] irqbalance: link against libsystemd
+Date: Thu, 27 Mar 2025 09:17:44 +0000
+Message-ID: <393656.patch.01cbc86e6718@nixpkgs.nixlore.dev>
+In-Reply-To: <393656@nixpkgs.nixlore.dev>
+References: <393656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393656/commits/01cbc86e671872cb99b5312d16a56ee6b8bef044
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This enables irqbalance to provide systemd-native journal output
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ir/irqbalance/package.nix | 30 ++++++++++++++++----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393656
-base-commit: 34df4721f862840978015688234afe0efe5778e9
+diff --git a/pkgs/by-name/ir/irqbalance/package.nix b/pkgs/by-name/ir/irqbalance/package.nix
+index 5b97c7225290..3b62b7f45950 100644
+--- a/pkgs/by-name/ir/irqbalance/package.nix
++++ b/pkgs/by-name/ir/irqbalance/package.nix
+@@ -7,6 +7,8 @@
+   glib,
+   ncurses,
+   libcap_ng,
++  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
++  systemdMinimal,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -24,21 +26,27 @@ stdenv.mkDerivation rec {
+     autoreconfHook
+     pkg-config
+   ];
+-  buildInputs = [
+-    glib
+-    ncurses
+-    libcap_ng
+-  ];
++  buildInputs =
++    [
++      glib
++      ncurses
++      libcap_ng
++    ]
++    ++ (lib.optionals enableSystemd [
++      systemdMinimal
++    ]);
+ 
+-  LDFLAGS = "-lncurses";
++  configureFlags = lib.optionals enableSystemd [
++    "--with-systemd"
++  ];
+ 
+   postInstall = ''
+     # Systemd service
+-    mkdir -p $out/lib/systemd/system
+-    grep -vi "EnvironmentFile" misc/irqbalance.service >$out/lib/systemd/system/irqbalance.service
+-    substituteInPlace $out/lib/systemd/system/irqbalance.service \
+-      --replace /usr/sbin/irqbalance $out/bin/irqbalance \
+-      --replace ' $IRQBALANCE_ARGS' ""
++    mkdir -p "$out/lib/systemd/system"
++    grep -vi "EnvironmentFile" misc/irqbalance.service >"$out/lib/systemd/system/irqbalance.service"
++    substituteInPlace "$out/lib/systemd/system/irqbalance.service" \
++      --replace-fail /usr/sbin/irqbalance "$out/bin/irqbalance --journal" \
++      --replace-fail ' $IRQBALANCE_ARGS' ""
+   '';
+ 
+   meta = with lib; {

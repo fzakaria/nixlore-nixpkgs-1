@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1348 -> 3.0.1349
-Date: Thu, 27 Mar 2025 06:40:18 +0000
-Message-ID: <393625.patch.6debff2cb649@nixpkgs.nixlore.dev>
-In-Reply-To: <393625@nixpkgs.nixlore.dev>
-References: <393625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.3.10 -> 3.4.0
+Date: Thu, 27 Mar 2025 06:42:46 +0000
+Message-ID: <393582.r2719981382@nixpkgs.nixlore.dev>
+In-Reply-To: <393582@nixpkgs.nixlore.dev>
+References: <393582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393625/commits/6debff2cb649ba4d95fd95ac8f0f3dee80bfbd22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393582#pullrequestreview-2719981382
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1348...3.0.1349
+Approved.
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1349/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change looks good to me.
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 8f36cdc6d71f..ea9171015ac2 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1348";
-+  version = "3.0.1349";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-cKSeey6erm+iXwPwaS/lan+5UDOxMTJVoJErDFCikWI=";
-+    hash = "sha256-7vVFKqr3QLSp5/6IRQVmCKYi+GYWsRPXT1xBmLrG1CU=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

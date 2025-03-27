@@ -1,28 +1,21 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localized: Migrate ruby admin tools to by-name
-Date: Thu, 27 Mar 2025 17:24:08 +0000
-Message-ID: <393779.c2758881141@nixpkgs.nixlore.dev>
-In-Reply-To: <393779@nixpkgs.nixlore.dev>
-References: <393779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.deepdiff: 8.2.0 -> 8.4.1
+Date: Thu, 27 Mar 2025 17:26:22 +0000
+Message-ID: <393688.c2758888865@nixpkgs.nixlore.dev>
+In-Reply-To: <393688@nixpkgs.nixlore.dev>
+References: <393688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393779#issuecomment-2758881141
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393688#issuecomment-2758888865
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+These are the regressions:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393779`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- fastlane
-- itamae
-- oxidized
+ - poetryPlugins.poetry-audit-plugin
+ - poetryPlugins.poetry-plugin-export
+ - poetryPlugins.poetry-plugin-shell
+ - poetryPlugins.poetry-plugin-up
+ - scap-security-guide

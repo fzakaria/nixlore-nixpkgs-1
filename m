@@ -1,31 +1,38 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] ceph: Add benaryorg as co-maintainer
-Date: Thu, 27 Mar 2025 13:28:47 +0000
-Message-ID: <393727.patch.5b488749b854@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] ceph: add upstream patch for GCC 14
+Date: Thu, 27 Mar 2025 13:28:48 +0000
+Message-ID: <393727.patch.7eb146d08c65@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/5b488749b854e5bb6ed12fbc47dbe16504a16508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/7eb146d08c65cb11206c4ecff29f16ee89d6478f
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da349fc2bae199a89f069caa5cb2555cdaf542ea)
+Closes: #369777
+
+(cherry picked from commit eef74a139b437531b81296927754cada5207c39e)
 ---
- pkgs/tools/filesystems/ceph/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/filesystems/ceph/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 5fde26dee5bc..2a88d1085106 100644
+index 2a88d1085106..f7429b42ac95 100644
 --- a/pkgs/tools/filesystems/ceph/default.nix
 +++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -173,6 +173,7 @@ let
-       johanot
-       krav
-       nh2
-+      benaryorg
+@@ -355,6 +355,12 @@ rec {
+         stripLen = 1;
+         extraPrefix = "src/s3select/";
+       })
++
++      (fetchpatch2 {
++        name = "ceph-gcc-14.patch";
++        url = "https://github.com/ceph/ceph/commit/0eace4ea9ea42412d4d6a16d24a8660642e41173.patch?full_index=1";
++        hash = "sha256-v+AExf/npe4NgmVl2j6o8860nwF9YuzC/vR0TWxTrIE=";
++      })
      ];
-     platforms = [
-       "x86_64-linux"
+ 
+     nativeBuildInputs = [

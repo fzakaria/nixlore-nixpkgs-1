@@ -1,17 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
-Date: Wed, 26 Mar 2025 17:37:36 +0000
-Message-ID: <369283.c2755228308@nixpkgs.nixlore.dev>
-In-Reply-To: <369283@nixpkgs.nixlore.dev>
-References: <369283@nixpkgs.nixlore.dev>
+Subject: Re: Enlightenment session missing in GDM
+Date: Thu, 27 Mar 2025 14:40:30 +0000
+Message-ID: <369335.c2758318569@nixpkgs.nixlore.dev>
+In-Reply-To: <369335@nixpkgs.nixlore.dev>
+References: <369335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2755228308
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369335#issuecomment-2758318569
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The builder seems to be mostly copying stuff around, so it is probably fine to take into master.
+Have you enabled enlightenment in your configuration?
 
-Please make sure to fix or disable the broken packages before going for the merge.
+```nix
+    services.xserver.desktopManager.enlightenment.enable = true;
+```
+
+I encountered another issue: GDM is failing to start the X server. It happens with every window manager I try, including enlightenment, jwm, awesome, icewm, and windowmaker.

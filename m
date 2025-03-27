@@ -1,13 +1,13 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
-Date: Thu, 27 Mar 2025 13:17:32 +0000
-Message-ID: <393260.rc2016563062@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 13:18:32 +0000
+Message-ID: <393260.rc2016565066@nixpkgs.nixlore.dev>
 In-Reply-To: <393260.rc2016512182@nixpkgs.nixlore.dev>
 References: <393260@nixpkgs.nixlore.dev> <393260.rc2016512182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016563062
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016565066
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  npmDepsHash = "sha256-PLX/mN7xu8gMh2BkkyTncP3+rJ3nBmX+pHxl0ONXbe4=";
 
-I think it just went under the radar in the code changes introduced in #388201.
-Should I make a new commit for such a change?
+Nah, it's fine

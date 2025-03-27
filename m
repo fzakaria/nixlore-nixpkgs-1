@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_64/66]_gst=5Fall=5F1.gst-editing-services:_1.24.10_?= =?utf-8?q?=E2=86=92_1.26.0?=
-Date: Thu, 27 Mar 2025 16:32:18 +0000
-Message-ID: <393771.patch.984b42fe0567@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_65/66]_python3.pkgs.gst-python:_1.24.10_=E2=86=92_1.26.0?=
+Date: Thu, 27 Mar 2025 16:32:19 +0000
+Message-ID: <393771.patch.b854a959e333@nixpkgs.nixlore.dev>
 In-Reply-To: <393771@nixpkgs.nixlore.dev>
 References: <393771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/984b42fe0567a9d08e18cced0775cf0d10213120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393771/commits/b854a959e333657372191bfc7d36e7c282ae3963
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,90 +14,96 @@ Content-Transfer-Encoding: 8bit
 
 - Update https://gstreamer.freedesktop.org/releases/1.26/
 - Format expression
-- Use `finalAttrs` pattern
 - Add `updateScript`
 
-(cherry picked from commit 44d89904c4732f8154aa6e582ef683864873a5a3)
+(cherry picked from commit 0e136003a008c775e2e4d74b9ce668931bbb43cb)
 ---
- .../libraries/gstreamer/ges/default.nix       | 50 +++++++++++--------
- 1 file changed, 29 insertions(+), 21 deletions(-)
+ .../python-modules/gst-python/default.nix     | 34 ++++++++++++++++---
+ 1 file changed, 30 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index d0591ba26dd4..b163f017b724 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -1,24 +1,28 @@
--{ lib, stdenv
--, fetchurl
--, meson
--, ninja
--, pkg-config
--, python3
--, bash-completion
--, gst-plugins-base
--, gst-plugins-bad
--, gst-devtools
--, libxml2
--, flex
--, gettext
--, gobject-introspection
--# Checks meson.is_cross_build(), so even canExecute isn't enough.
--, enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  python3,
-+  bash-completion,
-+  gst-plugins-base,
-+  gst-plugins-bad,
-+  gst-devtools,
-+  libxml2,
-+  flex,
-+  gettext,
-+  gobject-introspection,
-+  # Checks meson.is_cross_build(), so even canExecute isn't enough.
-+  enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
-+  hotdoc,
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index 8b744206d148..4713fa320f27 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchurl,
++  fetchpatch,
+   meson,
+   ninja,
+ 
+@@ -11,11 +12,12 @@
+   gobject-introspection,
+   gst_all_1,
+   isPy3k,
 +  directoryListingUpdater,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-editing-services";
+ buildPythonPackage rec {
+   pname = "gst-python";
 -  version = "1.24.10";
 +  version = "1.26.0";
  
-   outputs = [
-     "out"
-@@ -26,8 +30,8 @@ stdenv.mkDerivation rec {
+   format = "other";
+ 
+@@ -25,10 +27,21 @@ buildPythonPackage rec {
    ];
  
    src = fetchurl {
--    url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-bwCxG05eNMKjLWTfUh3Kd1GdYm/MXjhjwCGL0SNn4XQ=";
-+    url = "https://gstreamer.freedesktop.org/src/gst-editing-services/gst-editing-services-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-r1sn9ck2MCc3IQDKwLrxkFUoBynfHMWN1ORU72mOsf8=";
+-    url = "https://gstreamer.freedesktop.org/src/gst-python/${pname}-${version}.tar.xz";
+-    hash = "sha256-E1vPi28UaLwx5WYECf6O04EJ8B3sRHQ1FKovprOGMwk";
++    url = "https://gstreamer.freedesktop.org/src/gst-python/gst-python-${version}.tar.xz";
++    hash = "sha256-5QRqBdd6uxVnGtAc0ZCNF9YuWgb114Qb5DQq3io/uNs=";
    };
  
-   nativeBuildInputs = [
-@@ -63,6 +67,10 @@ stdenv.mkDerivation rec {
-       scripts/extract-release-date-from-doap-file.py
-   '';
++  patches = [
++    # Fix segfault with PyGObject>=3.52.0
++    # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/8653
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/e430b469451d264169eaff57c3291c0c2f1295c2.patch";
++      stripLen = 3;
++      extraPrefix = "";
++      hash = "sha256-keBZk9Unoqc9w+0RZJbiQq0T7rEaO3c7RMr2Kqy2mno=";
++    })
++  ];
++
+   # Python 2.x is not supported.
+   disabled = !isPy3k;
+ 
+@@ -42,21 +55,34 @@ buildPythonPackage rec {
+     gst_all_1.gst-plugins-base
+   ];
+ 
++  buildInputs = [
++    # for gstreamer-analytics-1.0
++    gst_all_1.gst-plugins-bad
++  ];
++
+   propagatedBuildInputs = [
+     gst_all_1.gst-plugins-base
+     pygobject3
+   ];
+ 
++  checkInputs = [
++    gst_all_1.gst-rtsp-server
++  ];
++
+   mesonFlags = [
+     "-Dpygi-overrides-dir=${placeholder "out"}/${python.sitePackages}/gi/overrides"
+     # Exec format error during configure
+-    "-Dpython=${python.pythonOnBuildForHost.interpreter}"
++    "-Dpython-exe=${python.pythonOnBuildForHost.interpreter}"
+   ];
+ 
+   # TODO: Meson setup hook does not like buildPythonPackage
+   # https://github.com/NixOS/nixpkgs/issues/47390
+   installCheckPhase = "meson test --print-errorlogs";
  
 +  passthru = {
 +    updateScript = directoryListingUpdater { };
 +  };
 +
    meta = with lib; {
-     description = "Library for creation of audio/video non-linear editors";
-     mainProgram = "ges-launch-1.0";
-@@ -71,4 +79,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = [ ];
-   };
--}
-+})
+     homepage = "https://gstreamer.freedesktop.org";
+     description = "Python bindings for GStreamer";
